@@ -277,6 +277,16 @@ def test_reg018_dd_part4_sha1_preserved_and_erratum_capped_density_exact() -> No
     new_d = err4.capped_token_density(id_sae2, tok_tail, max_tokens=250, chunk=64)
     assert old_d[1] > old_d[0] and new_d[0] > new_d[1] and new_d[1] == 0.0
 
+    # Verify compare_store_densities summary & ±25% control-pool comparison helper
+    cmp = err4.compare_store_densities(
+        id_sae2, tok_tail, max_tokens=250, chunk=64, latent=0, live_threshold=1e-4, device="cpu"
+    )
+    assert cmp["legacy_tokens_actually_summed"] == 256
+    assert cmp["n_crossed_live_threshold"] == 1
+    assert cmp["crossed_live_latents"] == [1]
+    assert cmp["target_latent_control_pool"]["latent"] == 0
+    assert cmp["target_latent_control_pool"]["density_capped"] == pytest.approx(2.0 / 250.0)
+
 
 # ── §9.4 Removed Energy E(S) = 1_S^T C 1_S & Last-Layer Linear Readout Oracle ────────────────────
 

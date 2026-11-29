@@ -120,18 +120,22 @@ def build_targets():
     out["subset"] = np.sort(sub)
     H.mkdir(parents=True, exist_ok=True)
     (H / "probe_c.json").write_text(json.dumps({"c": float(d.c)}))
-    # Cross-check damped Newton against the ladder's Probe on well-balanced targets AND the rarest
-    # binary target (imbalanced classes previously diverged under undamped Newton).
+    # Cross-check damped Newton against tightly-converged sklearn L-BFGS on well-balanced targets
+    # AND the rarest binary target (sklearn's default tol=1e-4 stops ~5 NLL early on 1.5%-pos targets).
+    from sklearn.linear_model import LogisticRegression
+
     rarest = min(keep, key=lambda f: min(out[f"{f}|y"][out[f"{f}|tr"]].mean(), 1.0 - out[f"{f}|y"][out[f"{f}|tr"]].mean()))
     for f in dict.fromkeys([*keep[:2], rarest]):
         rows, tr = out[f"{f}|rows"], out[f"{f}|tr"]
         X, y = d.mats["A1"][rows], out[f"{f}|y"]
-        ref = AXS.Probe(X[tr], y[tr], d.c).d(X[~tr])
         mu, sd = X[tr].mean(0), np.maximum(X[tr].std(0), 1e-9)
-        w, b = newton_logistic((X[tr] - mu) / sd, y[tr].astype(float), float(d.c))
-        new = (X[~tr] - mu) / sd @ w + b
-        print(f, "Newton vs Probe AUC", AXS.fast_auc(y[~tr], new), AXS.fast_auc(y[~tr], ref), "r", np.corrcoef(new, ref)[0, 1])
-        assert abs(AXS.fast_auc(y[~tr], new) - AXS.fast_auc(y[~tr], ref)) < 1e-3
+        Xs = (X - mu) / sd
+        w, b = newton_logistic(Xs[tr], y[tr].astype(float), float(d.c))
+        new = Xs[~tr] @ w + b
+        clf_ref = LogisticRegression(C=float(d.c), max_iter=20000, tol=1e-10).fit(Xs[tr], y[tr])
+        ref = Xs[~tr] @ clf_ref.coef_[0] + float(clf_ref.intercept_[0])
+        print(f, "Newton vs sklearn(1e-10) AUC", AXS.fast_auc(y[~tr], new), AXS.fast_auc(y[~tr], ref), "r", np.corrcoef(new, ref)[0, 1])
+        assert abs(AXS.fast_auc(y[~tr], new) - AXS.fast_auc(y[~tr], ref)) < 1e-4
     np.savez(H / "targets.npz", **out, meta=json.dumps(meta))
     print(json.dumps({"n_ids": len(ids), "extras": len(extra), "val": int(val.sum()), "targets": {m["name"]: [int(out[m["name"] + "|tr"].sum()), int((~out[m["name"] + "|tr"]).sum())] for m in meta}}, indent=1))
 

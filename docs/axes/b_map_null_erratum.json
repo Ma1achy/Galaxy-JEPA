@@ -1,0 +1,155 @@
+{
+ "note": "R\u00b2 of each GZ axis score from 18 directions: the physical set (map's own), 18 shuffled-target w's,\nand 18 random directions drawn from the cleaned space's covariance N(0, \u03a3) via Cholesky factor S.\n\nUsage:\n    .venv/bin/python artifacts/axes_b_mapnull.py --out docs/axes/b_map_null_erratum.json\n",
+ "r2": {
+  "t01_smooth_or_features_a01_smooth": {
+   "physical": 0.838977997863772,
+   "shuffled_target_directions": 0.03208996142450371,
+   "random_directions": 0.44259591505835916
+  },
+  "t01_smooth_or_features_a02_features_or_disk": {
+   "physical": 0.8244022853681369,
+   "shuffled_target_directions": 0.035320187420238236,
+   "random_directions": 0.42744596503542176
+  },
+  "t02_edgeon_a04_yes": {
+   "physical": 0.9368552864245437,
+   "shuffled_target_directions": 0.041540423468312326,
+   "random_directions": 0.23068811931600008
+  },
+  "t02_edgeon_a05_no": {
+   "physical": 0.9369143612203591,
+   "shuffled_target_directions": 0.04811907286830641,
+   "random_directions": 0.23543234994666673
+  },
+  "t03_bar_a06_bar": {
+   "physical": 0.6902793688415998,
+   "shuffled_target_directions": 0.040957768097566793,
+   "random_directions": 0.2434974482634461
+  },
+  "t03_bar_a07_no_bar": {
+   "physical": 0.6698927121135391,
+   "shuffled_target_directions": 0.043216808403182205,
+   "random_directions": 0.2751193489112045
+  },
+  "t04_spiral_a08_spiral": {
+   "physical": 0.8765773339543774,
+   "shuffled_target_directions": 0.033891684594922755,
+   "random_directions": 0.435088608623764
+  },
+  "t04_spiral_a09_no_spiral": {
+   "physical": 0.8752310824047249,
+   "shuffled_target_directions": 0.04127121117203225,
+   "random_directions": 0.430557687199279
+  },
+  "t05_bulge_prominence_a10_no_bulge": {
+   "physical": 0.693873831771747,
+   "shuffled_target_directions": 0.024354109345116837,
+   "random_directions": 0.09014051794854405
+  },
+  "t05_bulge_prominence_a11_just_noticeable": {
+   "physical": 0.7978194244051346,
+   "shuffled_target_directions": 0.07073593299793446,
+   "random_directions": 0.3360720528532618
+  },
+  "t05_bulge_prominence_a12_obvious": {
+   "physical": 0.9193058401280757,
+   "shuffled_target_directions": 0.0424382177279925,
+   "random_directions": 0.3525873465125777
+  },
+  "t05_bulge_prominence_a13_dominant": {
+   "physical": 0.4841126726035918,
+   "shuffled_target_directions": 0.06613259970523144,
+   "random_directions": 0.2502526189080342
+  },
+  "t06_odd_a14_yes": {
+   "physical": 0.5201521935990643,
+   "shuffled_target_directions": 0.02967677911189559,
+   "random_directions": 0.1482607857249788
+  },
+  "t06_odd_a15_no": {
+   "physical": 0.5274213285937288,
+   "shuffled_target_directions": 0.024442753449334886,
+   "random_directions": 0.14644840398085668
+  },
+  "t07_rounded_a16_completely_round": {
+   "physical": 0.9308205952137811,
+   "shuffled_target_directions": 0.07164380922234859,
+   "random_directions": 0.2859217518674949
+  },
+  "t07_rounded_a17_in_between": {
+   "physical": 0.6719948492377148,
+   "shuffled_target_directions": 0.05551410318544436,
+   "random_directions": 0.21783304885890875
+  },
+  "t07_rounded_a18_cigar_shaped": {
+   "physical": 0.943547403094202,
+   "shuffled_target_directions": 0.04871482119690518,
+   "random_directions": 0.25484818802970755
+  },
+  "t08_odd_feature_a19_ring": {
+   "physical": 0.7187816624199326,
+   "shuffled_target_directions": 0.06675724671322092,
+   "random_directions": 0.2617065328789424
+  },
+  "t08_odd_feature_a20_lens_or_arc": {
+   "physical": 0.6196016661547525,
+   "shuffled_target_directions": 0.03539909212939285,
+   "random_directions": 0.27985613618249194
+  },
+  "t08_odd_feature_a21_disturbed": {
+   "physical": 0.42960264921055935,
+   "shuffled_target_directions": 0.045287215339529285,
+   "random_directions": 0.37369731624985003
+  },
+  "t08_odd_feature_a22_irregular": {
+   "physical": 0.6940344173274583,
+   "shuffled_target_directions": 0.029138197502963537,
+   "random_directions": 0.31704397266116957
+  },
+  "t08_odd_feature_a23_other": {
+   "physical": 0.6003815674271362,
+   "shuffled_target_directions": 0.06393496768551876,
+   "random_directions": 0.35571274150705645
+  },
+  "t08_odd_feature_a24_merger": {
+   "physical": 0.47988401439648043,
+   "shuffled_target_directions": 0.03866366869056048,
+   "random_directions": 0.34955681950839645
+  },
+  "t08_odd_feature_a38_dust_lane": {
+   "physical": 0.5555232446981804,
+   "shuffled_target_directions": 0.04135249029968446,
+   "random_directions": 0.2309009070157345
+  },
+  "t09_bulge_shape_a25_rounded": {
+   "physical": 0.6687933178837996,
+   "shuffled_target_directions": 0.04826736847289881,
+   "random_directions": 0.10391130973571927
+  },
+  "t09_bulge_shape_a27_no_bulge": {
+   "physical": 0.6554115190739952,
+   "shuffled_target_directions": 0.0466515406097503,
+   "random_directions": 0.08758812905646562
+  },
+  "t10_arms_winding_a28_tight": {
+   "physical": 0.3673508886642659,
+   "shuffled_target_directions": 0.043068322646223955,
+   "random_directions": 0.13036716570850293
+  },
+  "t10_arms_winding_a30_loose": {
+   "physical": 0.5987292197326747,
+   "shuffled_target_directions": 0.044997217796508115,
+   "random_directions": 0.25954672421350156
+  },
+  "t11_arms_number_a32_2": {
+   "physical": 0.4259286070887255,
+   "shuffled_target_directions": 0.03278785560055941,
+   "random_directions": 0.08316711393495335
+  },
+  "t11_arms_number_a37_cant_tell": {
+   "physical": 0.5769307791439313,
+   "shuffled_target_directions": 0.03322557091977263,
+   "random_directions": 0.1408836182578499
+  }
+ }
+}
