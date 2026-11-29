@@ -345,21 +345,22 @@ def fit_target(d, AXS, name, y, j, null_scores=True):
     return rec, arr
 
 
-def step_fit(only=None, out_name="b_fit_erratum.json", force=False):
+def step_fit(only=None, out_name="b_fit_erratum.json", force=False, fits_dir=None):
     AXS, d = A.load()
     z = np.load(B / "measures.npz")
     assert np.array_equal(z["ids"], d.union)
     names = [k for k in z.files if k != "ids"]
     f = DOC / out_name
     out = json.loads(f.read_text()) if (f.exists() and not force) else {}
-    (B / "fits").mkdir(exist_ok=True)
+    fdir = Path(fits_dir) if fits_dir is not None else (B / "fits")
+    fdir.mkdir(parents=True, exist_ok=True)
     for j, n in enumerate(names):
         if (only and n not in only) or (n in out and not only and not force):
             continue
         t0 = time.perf_counter()
         rec, arr = fit_target(d, AXS, n, z[n], j)
         out[n] = rec
-        np.savez(B / "fits" / (n.replace("/", "_").replace(" ", "_") + ".npz"), name=n, **arr)
+        np.savez(fdir / (n.replace("/", "_").replace(" ", "_") + ".npz"), name=n, **arr)
         save(out_name, out)
         k = rec.get("cleaned", rec["raw"])
         A.log(f"B {n} {time.perf_counter() - t0:.0f}s label {rec['label']} spearman A1 {k['enc']['A1']['spearman']:.3f} untr {k['untrained_spearman_range'][1]:.3f} partial {k['enc']['A1']['partial']:.3f}")
@@ -582,9 +583,14 @@ if __name__ == "__main__":
         help="Output filename under docs/axes/ for `fit` (defaults to versioned erratum file).",
     )
     ap.add_argument("--force", action="store_true", help="Re-fit even targets present in out file.")
+    ap.add_argument(
+        "--fits-dir",
+        default=None,
+        help="Optional directory for per-target fit .npz files (keeps historical runs/ untouched).",
+    )
     a = ap.parse_args()
     (
-        step_fit(a.only, out_name=a.out_name, force=a.force)
+        step_fit(a.only, out_name=a.out_name, force=a.force, fits_dir=a.fits_dir)
         if a.step == "fit"
         else globals()["step_" + a.step]()
     )

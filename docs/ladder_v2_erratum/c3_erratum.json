@@ -1,0 +1,82 @@
+{
+  "draws": 200000,
+  "seed": 20261127,
+  "alpha": 0.05,
+  "k_original": 1.1096,
+  "k_known_sigma_repro": 1.1033,
+  "k_plugin_95": 5.7967,
+  "false_call_rate_unfloored": 0.33157,
+  "false_call_rate_original_under_known_sigma": 0.04931,
+  "false_call_rate_original_under_1df_plugin": 0.16689,
+  "false_call_rate_calibrated_under_1df_plugin": 0.05,
+  "observed_rescoring": {
+    "N": {
+      "A": [
+        0.261,
+        0.365
+      ],
+      "M": [
+        0.541,
+        0.48
+      ],
+      "s_M": 0.043134,
+      "gap_up": -0.28,
+      "gap_down": 0.115,
+      "F_original": 0.047861,
+      "state_original": "CLEANER",
+      "F_plugin": 0.250034,
+      "state_plugin": "SAME"
+    },
+    "PR": {
+      "A": [
+        16.53,
+        11.53
+      ],
+      "M": [
+        9.63,
+        13.19
+      ],
+      "s_M": 2.5173,
+      "gap_up": -1.66,
+      "gap_down": -6.9,
+      "F_original": 2.793196,
+      "state_original": "SAME",
+      "F_plugin": 14.59214,
+      "state_plugin": "SAME"
+    },
+    "offset_flagged": {
+      "A": [
+        0.0028,
+        0.0011
+      ],
+      "M": [
+        0.2757,
+        0.5036
+      ],
+      "s_M": 0.16115,
+      "gap_up": -0.5025,
+      "gap_down": 0.2729,
+      "F_original": 0.178812,
+      "state_original": "LOWER",
+      "F_plugin": 0.934143,
+      "state_plugin": "SAME"
+    },
+    "Mo": {
+      "A": [
+        0.0,
+        0.085
+      ],
+      "M": [
+        0.0,
+        0.0
+      ],
+      "s_M": 0.0,
+      "gap_up": 0.0,
+      "gap_down": -0.085,
+      "F_original": 0.0,
+      "state_original": "SAME",
+      "F_plugin": 0.0,
+      "state_plugin": "SAME"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "defect": "REG-018",
+  "pinned_dd_part4_preserved": true,
+  "device": "mps",
+  "stores": {
+    "M_b11_x8": {
+      "sae_ckpt": "runs/dd/sae/M_b11_x8.pt",
+      "tokens": "runs/dd/sae_tokens/M_b11_sae_eval.npy",
+      "n_tokens_total": 1280000,
+      "max_tokens": 256000,
+      "chunk": 65536,
+      "legacy_tokens_actually_summed": 262144,
+      "n_latents": 3072,
+      "n_live_legacy": 961,
+      "n_live_capped": 961,
+      "n_crossed_live_threshold": 0,
+      "crossed_live_latents": [],
+      "n_gt_1_legacy": 0,
+      "n_gt_1_capped": 0,
+      "max_abs_diff": 0.013765625000000004,
+      "median_abs_diff_active": 7.812500000000007e-06,
+      "max_rel_diff_active": 1.0,
+      "median_rel_diff_active": 0.0033127022247173748,
+      "spearman_rank_corr_active": 0.9997437727653709,
+      "top100_set_overlap": 100,
+      "top100_exact_position_matches": 67,
+      "target_latent_control_pool": {
+        "latent": 328,
+        "density_legacy": 0.43764453125,
+        "density_capped": 0.4241953125,
+        "abs_diff": 0.013449218750000047,
+        "rel_diff": 0.031705250750501984,
+        "pool_size_legacy": 22,
+        "pool_size_capped": 22,
+        "pool_jaccard": 1.0,
+        "pool_only_in_legacy": [],
+        "pool_only_in_capped": [],
+        "seeded_control_legacy": 2526,
+        "seeded_control_capped": 2526,
+        "seeded_control_changed": false
+      }
+    },
+    "A1_b11_x8": {
+      "sae_ckpt": "runs/ladder_v2/a1/dd/sae/A1_b11_x8.pt",
+      "tokens": "runs/ladder_v2/a1/dd/sae_tokens/A1_b11_sae_eval.npy",
+      "n_tokens_total": 1279744,
+      "max_tokens": 256000,
+      "chunk": 65536,
+      "legacy_tokens_actually_summed": 262144,
+      "n_latents": 3072,
+      "n_live_legacy": 1415,
+      "n_live_capped": 1411,
+      "n_crossed_live_threshold": 4,
+      "crossed_live_latents": [
+        1057,
+        1256,
+        2257,
+        2734
+      ],
+      "n_gt_1_legacy": 0,
+      "n_gt_1_capped": 0,
+      "max_abs_diff": 0.014808593749999988,
+      "median_abs_diff_active": 3.9062500000000035e-06,
+      "max_rel_diff_active": 3.1428571428571432,
+      "median_rel_diff_active": 0.002246318160989454,
+      "spearman_rank_corr_active": 0.9994806114461842,
+      "top100_set_overlap": 100,
+      "top100_exact_position_matches": 64,
+      "target_latent_control_pool": {
+        "latent": 328,
+        "density_legacy": 0.01113671875,
+        "density_capped": 0.01113671875,
+        "abs_diff": 0.0,
+        "rel_diff": 0.0,
+        "pool_size_legacy": 131,
+        "pool_size_capped": 137,
+        "pool_jaccard": 0.900709219858156,
+        "pool_only_in_legacy": [
+          522,
+          1474,
+          2081,
+          2833
+        ],
+        "pool_only_in_capped": [
+          69,
+          82,
+          189,
+          277,
+          511,
+          962,
+          1236,
+          1520,
+          2131,
+          3047
+        ],
+        "seeded_control_legacy": 2509,
+        "seeded_control_capped": 2502,
+        "seeded_control_changed": true
+      }
+    }
+  }
+}
