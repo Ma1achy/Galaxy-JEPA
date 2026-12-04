@@ -17,6 +17,7 @@ from __future__ import annotations
 import dataclasses
 import logging
 import math
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -128,6 +129,8 @@ def train_objective(
     collapse_floor: CollapseFloorFreeze | None = None,
     resume: bool = True,
     stop_after: int | None = None,
+    grad_clip: float | None = None,
+    batch_transform: Callable[[dict[str, Any], int], dict[str, Any]] | None = None,
 ) -> TrainResult:
     """Run an objective's pretrain loop with the collapse monitor live; export a frozen checkpoint.
 
@@ -152,6 +155,8 @@ def train_objective(
         raise ValueError(
             "fp16 autocast requires GradScaler, which is not wired; use torch.bfloat16 or None"
         )
+    if grad_clip is not None and (not math.isfinite(grad_clip) or grad_clip <= 0.0):
+        raise ValueError(f"grad_clip must be finite and > 0 (or None), got {grad_clip!r}")
     cfg = obj.config
     obj.to(device)
     opt = obj.make_optimiser()
@@ -202,6 +207,8 @@ def train_objective(
         bar = _progress(cfg.steps, start=start_step, desc=obj.name)
     for step in bar:
         batch = _to_device(next(data), device)
+        if batch_transform is not None:
+            batch = batch_transform(batch, cfg.seed + step)
         lr = learning_rate(step, cfg)
         for group in opt.param_groups:
             group["lr"] = lr
@@ -219,6 +226,11 @@ def train_objective(
             halted = True
             break
         loss.backward()
+        if grad_clip is not None:
+            trainable = [
+                p for group in opt.param_groups for p in group["params"] if p.grad is not None
+            ]
+            torch.nn.utils.clip_grad_norm_(trainable, grad_clip)
         opt.step()
         obj.momentum_update(step)
         done = step + 1

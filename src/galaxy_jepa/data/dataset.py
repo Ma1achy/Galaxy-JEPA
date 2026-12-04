@@ -16,7 +16,7 @@ Carried alongside the image:
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Collection, Iterator, Mapping, Sequence
 from typing import Any
 
 import numpy as np
@@ -51,12 +51,16 @@ class StampDataset(Dataset):
         pixel_scale: float = NATIVE_PIXEL_SCALE,
         label_fraction_col: str | None = None,
         scalars: np.ndarray | None = None,
+        exclude_ids: Collection[int] | None = None,
     ):
         self.cache = cache
         self.rows = rows
         self.pixel_scale = float(pixel_scale)
         self.label_fraction_col = label_fraction_col
-        self.object_ids: list[int] = [int(o) for o in object_ids if int(o) in cache]
+        excluded = {int(o) for o in exclude_ids} if exclude_ids is not None else set()
+        self.object_ids: list[int] = [
+            int(o) for o in object_ids if int(o) in cache and int(o) not in excluded
+        ]
         # `scalars` is the cache's index-aligned petroRad_r array (data.cache.write_scalars).
         # Given it, the dataset needs nothing from `rows` for pretraining, so the 4.07 GB
         # metadata table stops being resident for the whole run: gathered here into one array
