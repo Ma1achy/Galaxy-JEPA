@@ -90,6 +90,7 @@ def test_grad_clip_bounds_step_and_rejects_invalid_values() -> None:
     assert disp_clipped > 0.0 and disp_clipped < disp_unclipped
 
 
+@pytest.mark.integration
 def test_deterministic_resume_parity_with_d4_and_grad_clip(
     pretraining_corpus: Path, tmp_path: Path
 ) -> None:
