@@ -147,7 +147,7 @@ A typed proposal (implement as JSON Schema + runtime checks in Python and TypeSc
 
 ```ts
 type Intent = 'generate' | 'edit' | 'resample' | 'undo' | 'redo' | 'clarify' | 'unsupported';
-type Op = 'set' | 'increase' | 'decrease' | 'preserve' | 'allow' | 'unset';
+type Op = 'set' | 'increase' | 'decrease' | 'multiply' | 'preserve' | 'allow' | 'unset';
 type Strength = 'slight' | 'normal' | 'strong' | 'extreme' | 'absurd';
 type PriorRegime = 'realistic' | 'extrapolative' | 'unrestricted';
 type Field = string; // compile to registry enum; never accept arbitrary executable strings
@@ -574,14 +574,52 @@ $$x_0 = \mathcal{R}(p, \epsilon),\qquad x_1 = \mathcal{R}(p + \Delta p, \epsilon
 
 These pairs provide direct, zero-identity-drift supervision for **both realistic and extreme interventions** — enabling controlled training and exact pixel/structural benchmarking of adaptive steering fields (§8.3), source-conditioned residual editors (§8.4), finite-time edit maps (§8.6), and morphology-preserving novel-view renderers (§9.3). Always audit synthetic-to-real transfer on held-out SDSS galaxies so procedural supervision complements rather than degrades observational realism.
 
-### 9A.3 Hybrid neural-procedural architecture
+### 9A.3 Hybrid neural-procedural architecture & persistent state $\mathcal G = (z, p, c, h)$
 
-Where §6.7’s latent extrapolation audit shows pure `c4_lejepa_d4` embeddings saturating or entangling (e.g. `> 4` spiral arms, concentric rings, extreme bar-to-disc ratios), investigate a **hybrid architecture** combining:
-1. **Frozen `384`-d LeJEPA `mean_b11` embedding** (rich observational appearance, texture, ISM, colour, and realistic galaxy structure learned from `809k` SDSS galaxies);
-2. **Explicit unbounded structural parameters $p_{\rm struct}$** (and separate camera/observation parameters $c_{\rm view}$);
-3. **Optional procedural spatial conditioning maps** (ControlNet-style [27] lightweight spatial encoder feeding structural arm/bar/ring/bulge guidance into the `256²` pixel U-Net, or Concept-Slider-style [28] low-rank adaptors) that let the one-/few-step neural generator render photorealistic astronomical texture onto arbitrary, extreme, or counterfactual geometries!
+Rather than representing a galaxy solely as a rendered image or a single `384`-d vector, model every active object in the sandbox as a **persistent, serialisable hybrid state** supporting non-destructive editing, undo/redo, and branching:
 
-Always benchmark **purely learned LeJEPA** vs **purely procedural** vs **hybrid neural-procedural** on both realistic and extreme evaluation suites before adding complexity to the browser runtime.
+$$\mathcal G = (z,\, p,\, c,\, h),$$
+
+where:
+- **$z \in \mathbb R^{384}$**: frozen `c4_lejepa_d4` `mean_b11` learned morphology & appearance embedding;
+- **$p$**: explicit, unbounded procedural structural parameters (arm count, pitch/winding, concentric rings, Sérsic bulge, bar geometry, disc thickness/ellipticity, asymmetry, dust, clumps, colour gradients);
+- **$c$**: camera and astronomical observation parameters (inclination, PA, azimuth, viewing scale, distance, FoV, PSF/seeing, noise/exposure, bandpass/tone-map);
+- **$h$**: immutable reference image $x_0$, persistent stochastic realisation/seed $e$, cached source spatial features, and cumulative edit state (so repeated edits re-apply cleanly against $(x_0, z_0, p_0, c_0, h_0)$ instead of recursively degrading the latest output!).
+
+Where §6.7’s latent extrapolation audit shows pure `c4_lejepa_d4` embeddings saturating or entangling (e.g. `> 4` spiral arms, concentric rings, extreme bar-to-disc ratios), let the procedural renderer emit spatial conditioning maps $m = \mathcal R(p, c, h)$ and compare **three** neural–procedural rendering heads experimentally:
+1. **Direct flow-map generation from pure noise conditioned on $(z, m, c, h)$:** $x = G_\theta(e, z, m, c, h)$ (testing channel concatenation, ControlNet-style [27] spatial injection, cross-attention, and FiLM modulation, with conditional dropout on $m$ for realistic SDSS stamps and on $z$ for extreme procedural stamps so the neural renderer does not ignore extreme $m$ and collapse back to ordinary 2-arm spirals).
+2. **Procedural-anchored bridge / rectified flow (strongest guard against condition collapse):** define the flow interpolant starting directly from the procedural flux image plus controlled texture noise $\sigma_0 e$,
+   $$y_t = (1 - t)\,x_{\rm target} + t\,\big(\mathcal R_{\rm flux}(p, c, h) + \sigma_0 e\big),$$
+   so at $t = 1$ the state already carries the exact 12-arm / 3-ring / extended-bar geometry and the 1-step neural map only translates procedural flux into realistic astronomical texture/ISM/noise — giving exact visual continuity with the `5–16 ms` procedural drag preview!
+3. **Direct residual neural refinement:** $x = \mathcal R_{\rm flux}(p, c, h) + \Delta_\theta(z, m, c, h)$ in `stamps.f16` space (deterministic or noise-seeded $\Delta_\theta$).
+
+**Unified shared-backbone option (cutting multi-model ceiling by ~2–3×):** Rather than shipping separate `40M` generator/editor and `20M` novel-view networks, benchmark a **single shared native-`256²` U-Net backbone** with zero-initialised extra input channels `[y_t (3), x_src_or_zero (3), m_proc_or_zero (C_m), valid_and_edit_mask (2)]` plus lightweight task-mode FiLM / LoRA adapters (`mode ∈ {generate, edit, novel_view}`). Sharing >95% of weights cuts download size, GPU memory, and WebGPU shader compilation overhead dramatically while keeping one compiled inference pipeline.
+
+**Astrophysics-native 3D option (Phase 10):** If extending to continuous 3D camera movement, note that unlike opaque natural scenes in standard 3D Gaussian Splatting [31] (which require per-frame depth radix-sorting), **galaxies are optically thin emitters with selective dust extinction**: `2k–10k` anisotropic 3D Gaussians with `(emission_gri, dust_tau)` render pure additive stellar light **order-independently in WebGPU with zero sorting**, require only a coarse front-to-back pass for dust splats, and support **exact analytic 2D PSF convolution** ($\Sigma_{\rm obs} = \Sigma_{\rm proj} + \sigma_{\rm PSF}^2 I$)! Compare this against Zero-1-to-3-style [30] 2D pose-conditioned flow models on TNG50-SKIRT DR2 before committing to 3D.
+
+Maintain three cleanly grouped training data streams with zero cross-split object/seed leakage: **(1) Observational SDSS DR17** (`pretrain_v2`/`probe_v2`, texture & realistic prior), **(2) GPU Procedural synthetic** ($\mathcal R(p, \epsilon)$, exact structural labels, extreme combinations, counterfactual pairs $(x_0, x_1)$), and **(3) Physically motivated multi-view simulations** (TNG50-SKIRT DR2, inclination, dust/occlusion, novel-view consistency, and optional future volumetric density/emission fields $\rho_\theta(\mathbf r; z, p, h),\, j_\theta(\mathbf r, \lambda; z, p, h)$).
+
+### 9A.4 Dual-path interactive rendering & browser-native deployment tiers
+
+Make **browser-native local execution (WebGPU + WebAssembly, static weight hosting, zero inference server)** a first-class engineering constraint using a **dual-path interactive loop** so dragging sliders feels instantaneous without requiring 60 FPS neural inference:
+1. **Immediate interactive path (`1–16 ms` target):** on every slider drag, update $\mathcal G = (z, p, c, h)$ in CPU/WASM and render an immediate **WGSL procedural preview** (or deterministic screen-space rotation/zoom when only $c_{\rm viewport}$ changes — zero neural inference!).
+2. **Debounced neural refinement path (`33–500 ms` target depending on model/NFE):** once controls settle (or on explicit render), coalesce superseded requests via monotonic IDs and run one-/few-step WebGPU neural generation, source-conditioned editing, or novel-view synthesis on GPU-resident buffers, followed by optional async verification.
+3. **Runtime & empirical WebGPU engineering guardrails (2025–2026 ORT Web findings):** Prototype browser inference first with **ONNX Runtime Web (WebGPU EP)** (`https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html`; ref. Web Stable Diffusion `https://github.com/mlc-ai/web-stable-diffusion`), introducing custom WGSL compute kernels where profiling proves a meaningful gain (`GN+FiLM+SiLU` fusion, NHWC `vec4`, procedural compute shaders). Enforce three non-negotiable ORT Web practices:
+   - **Static shapes & GPU-resident IO binding (`keepTensorDataOnGPU`):** dynamic shapes break WebGPU graph capture, and JS↔GPU readbacks destroy interactive budgets.
+   - **Device-verified FP16 vs INT4 (`MatMulNBits`) selection:** WebGPU inference is predominantly memory-bandwidth bound (FP16 yields ~3–5× speedups over FP32 on desktop), while `MatMulNBits` INT4 can suffer severe driver fallback slowdowns on certain mobile GPUs; run a tiny startup micro-benchmark and cache the fastest verified precision per device.
+   - **Explicit FP32 layer whitelisting:** keep GroupNorm reductions (2-pass FP32), state updates, edit masks, and `sinh` tone-mapping in FP32 so masked pixel-to-pixel editing never suffers FP16 PSNR/banding regressions.
+   Use lazy loading, IndexedDB/Cache-API persistent local weight caching, and adaptive hardware capability tiers (testing on available **M5 Max** and **RTX 2080 Super** dev hardware, plus integrated/mobile/procedural-only fallback when WebGPU is unavailable).
+
+**Reconciled browser parameter & weight-storage budgets (two deployment tiers; raw weights only, excluding activations/workspaces):**
+
+| Deployment tier | Components included | Params | FP16 weights | Mixed / Quantised (INT8/INT4 LM & encoder, FP16 gen) |
+|---|---|---:|---:|---:|
+| **Core Sandbox (PR #10–#11a, default eager load)** | `2.41–3.43M` pixel U-Net (`generator_brief.md`), `2.2M` L2 parser, `384`-d controller + `10k × 384` bank (`7.68 MB`), WGSL procedural shader | **~4.6–5.6M** | **~17–19 MB** *(incl. bank)* | **~15–17 MB** |
+| **Full Multi-Model Ceiling (PR #11b–c, lazy-loaded & cached)** | Optional frozen ViT-S/16 (`~21.7M`, `43.4 MB` FP16, for user image import / async verify) + `7.5M` L3 parser (`15 MB`) + `2M` steering (`4 MB`) + up to `40M` shared generator/editor (`80 MB`) + up to `20M` novel-view (`40 MB`) | **≤ ~91.2M** | **≤ ~182 MB** | **≤ ~91 MB (INT8) / ~46 MB (INT4)** |
+
+Test mixed precision empirically (aggressive INT8/INT4 quantisation for the parser, weight-only quantisation for optional ViT-S/16, FP16 convs with mandatory FP32 GroupNorm/state/`sinh` boundaries for generation) rather than forcing uniform precision across all modules.
+
+**Key unresolved technical risks & experimental gates:** (1) avoiding condition collapse where the neural renderer ignores extreme procedural maps $m$; (2) preventing cumulative identity degradation across repeated edits (mitigated by immutable $(x_0, z_0, p_0, c_0, h_0)$ + cumulative deltas); (3) quantifying synthetic-to-real domain shift between procedural/SKIRT renders and SDSS DR17; (4) verifying whether a single compact shared backbone can serve generation, editing, and novel-view synthesis without degrading any single task; and (5) measuring real cold-start, shader-compile, warm GPU/CPU latency, and mobile thermal throttling rather than trusting theoretical FLOP estimates.
 
 ## 10. Application state, APIs and deployment
 
@@ -687,6 +725,8 @@ The following bibliography is a starting research map (as of 6 December 2026). C
 27. Zhang, L., Rao, A. and Agrawala, M. (2023) ‘Adding Conditional Control to Text-to-Image Diffusion Models’ (ControlNet). https://arxiv.org/abs/2302.05543 *(spatial structural conditioning alongside a frozen generative backbone)*
 28. Gandikota, R. et al. (2023) ‘Concept Sliders: LoRA Adaptors for Precise Control in Diffusion Models’. https://arxiv.org/abs/2311.12092 *(continuous attribute sliders & semantic steering)*
 29. Shen, Y. et al. (2020) ‘InterFaceGAN: Interpreting the Disentangled Face Representation Learned by GANs’. https://arxiv.org/abs/1911.09267 *(linear semantic subspaces, conditional projection & latent extrapolation)*
+30. Liu, R. et al. (2023) ‘Zero-1-to-3: Zero-shot One Image to 3D Object’. https://arxiv.org/abs/2303.11328 *(relative camera-pose conditioning for novel-view synthesis)*
+31. Kerbl, B. et al. (2023) ‘3D Gaussian Splatting for Real-Time Radiance Field Rendering’. https://arxiv.org/abs/2308.04079 *(anisotropic 3D Gaussian primitives; optically-thin emission simplifies to order-independent splatting with exact analytic 2D PSF convolution)*
 
 ## 14. Final design decision
 
