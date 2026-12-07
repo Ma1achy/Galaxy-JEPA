@@ -42,17 +42,26 @@ To preserve strict scientific fidelity to native `256 × 256` SDSS DR17 observat
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Non-Negotiable Division of Labour
+### Non-Negotiable Division of Labour & Persistent State $\mathcal{G} = (z, p, h, s, c, b)$
 
+Represent every galaxy as a persistent, serialisable 6-tuple separating intrinsic structure from camera and instrument state:
+$$\mathcal{G} = (z,\, p,\, h,\, s,\, c,\, b), \qquad S = Q_\psi(z, p, h, s), \qquad x = R(S, c, b),$$
+where $z \in \mathbb R^{384}$ is the frozen `c4_lejepa_d4` morphology embedding, $p$ is explicit intrinsic structural parameters, $h$ is a compact stochastic scene latent, $s$ is a persistent deterministic root seed, $c$ is camera geometry (orbit, inclination, PA, zoom), and $b$ is observation/instrument parameters (wavelength band, PSF, diffraction spikes, glare, detector noise). **Changing $c$ or $b$ never regenerates $S$**; changing zoom reveals persistent LOD detail rather than re-rolling stars.
+
+- **Two complementary interactive renderers (Retain the Flow Map as First-Class!):**
+  - **Layer 1 Flow Map (`128²–256²` batched thumbnails):** Rapid visual exploration engine — type a prompt, generate a batch of diverse `256²` thumbnails in milliseconds, pick a favourite $x_F$, then **commit $x_F$** to a persistent 3D radiative Gaussian scene $S = Q_\psi(z, p, h, s, x_F)$!
+  - **Layer 2 SR + Layer 3 Radiative 3DGS (`512²/1024²` + continuous 3D orbit/zoom):** Persistent editable 3D scene construction, learned high-res detail, multi-wavelength rendering, and moment-conserving deep zoom.
 - **Neural networks still learn all realistic pixel detail, super-resolution, and 3D structure:**
   - **Layer 1** learns the real `256 × 256` SDSS / Galaxy Zoo distribution from `pretrain_v2`.
   - **Layer 2** learns real sub-arcsecond H II knots, dust filaments, and spiral spurs from high-resolution surveys/simulations (never faked with ad-hoc Perlin noise).
-  - **Layer 3** learns physically realistic 3D radiative Gaussian parameters from multi-view `TNG50-SKIRT Atlas DR2` (`arXiv:2608.01908`) so orbiting to edge-on / oblique views exhibits real 3D dust lanes and bulge/disc projection.
+  - **Layer 3** learns physically realistic 3D radiative Gaussian parameters from multi-view `TNG50-SKIRT Atlas DR2` (`arXiv:2608.01908`) and `SKIRT-Auriga` (Kapoor et al. 2021) so orbiting to edge-on / oblique views exhibits real 3D dust lanes and bulge/disc projection.
 - **`Ma1achy/Rosse` serves strictly as the 3D structural engine & WebGPU runtime around those learned models:**
   1. Instant **`5–16 ms` interactive drag preview** while sliders move;
   2. **3D particle/dust scaffold** initialising Layer 3 splats (preventing single-view 2D billboard collapse) and emitting **2D spatial conditioning maps `m`** for extreme/absurd modes;
   3. **Unlimited exact `(LR_256, HR_1024, 3D)` photometric pairs** for extreme morphologies absent from SDSS/HSC/HST;
   4. **Zero-sort WebGPU splat rasteriser** (extending Rosse's existing WGSL shaders) plus optional **moment-conserving micro-clusters** when zooming past `1024px`.
+
+*(Verification note on **GalaxyGS**, [`arXiv:2611.24723`](https://arxiv.org/abs/2611.24723): as of December 2026 no public code repository or fitted-scene release is indexed yet. Plan clean-room reproduction from the paper's equations while optionally contacting the authors regarding implementation/fitted-scene availability.)*
 
 ---
 
@@ -121,7 +130,14 @@ $$
 **Three exact physical properties follow immediately:**
 1. **Exact flux conservation across resolution & PSF:** $\iint_{\mathbb R^2} G(\mathbf x;\,\boldsymbol\mu_k, \Sigma_{{\rm obs},k})\,d\mathbf x = 1$ for every $\sigma_{\rm PSF}$ and zoom scale — changing $\sigma_{\rm PSF}$ from `0.05″` (HST) to `1.4″` (SDSS) or downscaling `1024² → 256²` automatically conserves photon flux in every band.
 2. **Exact wavelength-dependent dust reddening:** Using Cardelli/Calzetti relative extinction weights $k_g > k_r > k_i$ (e.g. $k_g \approx 1.22,\, k_r \approx 0.88,\, k_i \approx 0.66$ normalised to $A_V$) naturally reddens stars behind the galactic disc and produces crisp edge-on dust lanes.
-3. **Zero per-frame depth sorting in WebGPU:** Because $\tau_k(\mathbf p_k, \mathbf v_{\rm cam})$ is evaluated analytically per splat in the projection compute shader (from the 3D dust slab + dust-lane field), the final splat sum over $k$ is **commutative and order-independent** (`ONE, ONE` additive blend into `rgba16float`), completely bypassing the hierarchical WGSL radix-sort bottleneck of opaque 3DGS viewers like **WebSplatter** ([`arXiv:2602.03207`](https://arxiv.org/abs/2602.03207)).
+3. **Zero per-frame depth sorting in WebGPU:** Because $\tau_k(\mathbf p_k, \mathbf v_{\rm cam})$ is evaluated analytically per splat in the projection compute shader (from the 3D dust slab + 3D dust volume), the final splat sum over $k$ is **commutative and order-independent** (`ONE, ONE` additive blend into `rgba16float`), completely bypassing the hierarchical WGSL radix-sort bottleneck of opaque 3DGS viewers like **WebSplatter** ([`arXiv:2602.03207`](https://arxiv.org/abs/2602.03207)).
+
+**Pre-registered radiative physics ablations (benchmarked against SKIRT ground truth):**
+- **Attenuation law:** Compare our additive + 3D-dust-volume formulation against GalaxyGS front-to-back compositing $\alpha(p) = (1 - e^{-\tau_0})G(p)$ and Beer–Lambert $\alpha(p) = 1 - e^{-\tau_0 G(p)}$ (which agree in the optically-thin limit but diverge in dense edge-on dust lanes!), noting that scattering and dust heating remain outside simplified non-scattering radiative transfer.
+- **Physically constrained stellar spectra (Bruzual & Charlot 2003, [`astro-ph/0309134`](https://arxiv.org/abs/astro-ph/0309134)):** Following GalaxyGS, parameterise each stellar Gaussian's multi-band SED via a compact bounded PCA spectral basis instead of unconstrained RGB:
+  $$e_k = \operatorname{softplus}(a_k)\,\operatorname{softmax}\!\left(X_{\rm mean} + B\,\big(\beta\tanh(u_k)\big)\right),$$
+  preventing unphysical colours in `Realistic` mode, unlocking **multi-wavelength exploration** (`UV → Optical → NIR → MIR → FIR → Submm`) when supervised on multi-band SKIRT-Auriga / TNG50-SKIRT DR2 (always badging inferred non-optical bands on imported SDSS RGB galaxies as posterior estimates!), and optionally relaxing the spectral constraint in `Unrestricted` creative mode.
+- **Separate intrinsic physics from telescope artefacts:** Keep diffraction spikes, PSF halos, glare, detector saturation, and sky noise strictly inside the observation model $b$ so the same 3D scene $S$ renders identically across simulated telescopes.
 
 ---
 
@@ -200,6 +216,29 @@ struct ProjectedSplat2D {
   - `splats_3d.bin` (`RadiativeSplat3D[]` + camera intrinsics/extrinsics + parameter JSON `p`).
 - **Differentiable PyTorch twin (`src/galaxy_jepa/splats/renderer.py`):** Exact PyTorch/Triton/MPS implementation of §2.4's `ProjectedSplat2D` analytic PSF-convolved Gaussian renderer, unit-tested against `splat.wgsl` to `max|Δ| < 1e-4` in FP32 so training gradients in Layer 3 match browser WebGPU rendering bit-for-bit up to FP32 accumulation tolerance!
 
+### 3.1 Learned Procedural Parameter Decoder (`fromVotes` + Residual MLP)
+
+Bridge `c4_lejepa_d4` (`384`-d `mean_b11`) directly into Rosse's physical/structural parameter schema (`bulge`, `bulgeSize`, `bulgeFlat`, `sersicN`, `thick`, `halo`, `arms`, `pitch`, `armStrength`, `armWidth`, `flocc`, `bar`, `barLen`, `ring`, `ringR`, `dust`, `knots`, `patchy`, `starMix`, `incl`, `pa`, `az` — separating artistic ink knobs from measurable physical quantities!). Benchmark six progressively richer decoders:
+1. Hand-engineered `fromVotes(v)` baseline (`Ma1achy/Rosse/src/extras/from-votes.ts`);
+2. Linear ridge/logistic decoder from `384`-d `c4_lejepa_d4`;
+3. Compact nonlinear MLP (`384 → 256 → 256 → 64`, **`~181K` params / `< 400 KB` FP16**);
+4. **Learned residual over `fromVotes`:** $p = p_{\rm base} + \Delta p_\theta(z)$ (retains Rosse's strong structural prior while fixing heuristic bias);
+5. Probabilistic conditional decoder (predicting distributions for underdetermined params);
+6. Spatially conditioned parameter fields.
+
+Discrete/unbounded parameters (e.g. user-requested `arm_count = 50` or `10` concentric rings) always support direct override without ever clamping back to GZ2 vote categories.
+
+### 3.2 Deterministic Identity Root Seed & Canonical-Coordinate Deformation
+
+- **Immutable `z_original` root seed (no avalanche scrambling on edits!):** Derive a reproducible root seed once at galaxy creation via a platform-stable hash (never a process-dependent runtime hash) over canonically quantised `z_original`:
+  ```text
+  root_seed = StableHash(CanonicalQuantise(z_original), variation_key, gen_version)
+  ```
+  Persist `root_seed` on the state; **never recompute it from `z_current` after morphological edits** (a `1e-5` embedding nudge would avalanche-scramble every star!). Derive domain-separated streams (`stellar`, `dust`, `bulge`, `arms`, `clumps`, `halo`) using Rosse's existing `pcg4d` counter-based RNG (Salmon et al. 2011; Jarzynski & Olano 2020) so adding dust clouds never shifts star positions. Keep training seeds independently sampled; embedding-derived seeding is an inference reproducibility policy.
+- **Persistent primitive identity under edits (canonical-coordinate deformation):** Parameterise primitive world positions as
+  $$\mathbf p_k = \mathcal{T}_{\rm proc}(p,\, \mathbf u_{{\rm canon}, k}) + \Delta\mathbf p_{{\rm learned}, k},$$
+  so changing continuous parameters $p$ (bulge size, disc thickness, pitch angle, bar length) smoothly transports existing stars/clumps instead of resampling them (explicitly documenting which topology changes, such as adding new spiral arms, require partial component spawning).
+
 ---
 
 ## 4. Layer 2 Engineering Spec: Learned Null-Space Super-Resolution (`256² → 512² / 1024²`)
@@ -212,8 +251,10 @@ Never train a super-resolution network *solely* on SDSS `256²` without scale or
 |---|---|---|---|
 | **1. Nearby low-$z$ SDSS scale-transfer** *(zero extra download)* | `64/128 → 256` on nearby ($z < 0.03$) large `pretrain_v2` galaxies | Immediate real SDSS sub-kpc clumps/arms/dust supervision in exact `(g,r,i)` bands | `pretrain_v2` train IDs only (`probe_v2` strictly excluded) |
 | **2. Paired & self-degraded high-res optical surveys** | **HSC-SSP** (`0.168″/px`, `~0.6″` seeing, exact `g,r,i`), **DECaLS** (`0.262″/px`), **Euclid VIS** (`0.10″/px`), **HST ACS/WFC** (`0.05″/px`, GZ: Hubble & `FluxFlow` 19.5k DESI–HST [`arXiv:2605.03749`](https://arxiv.org/abs/2605.03749)), optional **JWST NIRCam** (`0.031″/px`, *see IR caveat below*) | Primary real sub-arcsecond H II knots, dust lanes, and spiral spurs (`256² → 512²/1024²`) — works **without matched SDSS pairs** by applying exact $\mathcal D_{\rm SDSS}$ forward degradation (`1.0″–1.8″` PSF + `0.396″/px` bin + SDSS sky noise) to any HR optical image! | Cross-match on `(RA, Dec)` (`< 3″`) and exclude any object within `10″` of `probe_test` / audit holdouts. **Never mix non-SDSS surveys into Layer 1 (`256²`)** so Layer 1 stays pure SDSS/GZ2. |
-| **3. TNG50-SKIRT Atlas DR2** ([`arXiv:2608.01908`](https://arxiv.org/abs/2608.01908)) | `1,154` $z=0$ galaxies × multi-angle high-res radiative transfer | Paired 3D-consistent HR multi-band dust & star-forming clumps | Split strictly by Subhalo ID (`80/10/10`) |
+| **3. Multi-view radiative-transfer simulations** | **TNG50-SKIRT Atlas DR2** ([`arXiv:2608.01908`](https://arxiv.org/abs/2608.01908), `1,154` $z=0$ galaxies) + **SKIRT-Auriga** (Kapoor et al. 2021, `30` Milky Way-type galaxies × `18` views × `50` UV–submm bands at `2048²–3072²`, `50 pc/px`) + candidate **ARTEMIS / EAGLE-SKIRT** | Paired 3D-consistent HR multi-band stellar emission, dust attenuation & dust emission (note: `50 pc/px` sampling does not resolve literal single stars) | Split strictly by intrinsic galaxy / Subhalo ID (`80/10/10`); never leak viewpoints across splits |
 | **4. Rosse Photometric Extreme Pairs** | `LR_256 @ 1.4″` ↔ `HR_1024 @ 0.05″–0.3″` across 45 presets + unbounded extremes | Prevents SR collapse on 12-arm spirals, 3 rings, extended bars, mergers, lenses | Disjoint seed ranges for train/val/test; always audited separately from real observational benchmarks |
+
+**Reproducible matched-catalogue deliverable (M0/S2 prerequisite):** Do not assume object-level GZ2–HST/HSC/Euclid overlaps before performing an actual coordinate + exposure-footprint cross-match (starting from GZ2–DECaLS's published `33,124` cross-classified overlap in Walmsley et al. 2022, plus **PHANGS–HST** for unpaired parsec-scale arm/cluster/dust patch supervision). Emit a versioned manifest recording `galaxy_id, sdss_objid, ra, dec, redshift, survey, observation_id, filter, pixel_scale, psf_metadata, image_footprint, resolution, registration_transform, valid_region_mask, calibration_metadata, provenance, licence` and report exact counts of full-galaxy, partial, nuclear, and spiral-arm patch matches.
 
 **Bandpass hygiene & "Telescope Detail" conditioning (`survey_id`, $\sigma_{\rm PSF, tgt}$):**
 - **Exact optical anchors first:** HSC-SSP (`g, r, i`) and DECaLS (`g, r, z`) drop straight into SDSS photometry; HST/Euclid optical filters are mapped via linear colour-term regression calibrated on overlap galaxies.
@@ -276,10 +317,11 @@ Rather than storing millions of individual stars in VRAM (which would crush brow
    - **Crack-free volumetric cross-fading:** Unlike mesh LOD (which suffers T-junctions/cracks), additive radiative Gaussians smoothly cross-fade $(1-\alpha_{\rm lod})\,G_{\rm parent} + \alpha_{\rm lod}\sum_j G_{{\rm child},j}$ across $r_{\rm px} \in [4, 12]\text{ px}$; combined with moment conservation (§5.4 step 4), transitions have **zero brightness jump and zero popping**.
    - Even for a virtual **`1,000,000+`-star galaxy**, active GPU memory and draw count stay flat at **`~10k–30k` splats (`60–120 FPS` zero-sort additive rendering in WebGPU!)**.
    - **Fast 3D heterogeneous dust attenuation (`1 MB` 3D Dust Volume):** Instead of $O(N_{\rm stars}\times N_{\rm dust})$ loops or pointer-heavy BVH traversal, splat Layer 3's learned `GalaxyGS` dust-attenuation Gaussians **once per galaxy edit** (`< 0.3 ms`) into a thin **`128 × 128 × 32` `r16float` 3D dust-density texture (`1 MB` VRAM)**. On every 60–120 FPS frame, each visible stellar splat integrates exact foreground optical depth $\tau_k$ via `8–12` hardware-trilinear `textureSampleLevel` steps along the camera ray (`< 0.2 ms` total), supporting arbitrary 3D clumpy/filamentary dust lanes with **zero depth sorting**.
-3. **Tiny WGSL-Resident Neural Sub-Splat Decoder MLP (`~50K–200K` params, `< 0.5 MB` FP16, `< 1 ms` compute):**
-   - Takes `(f_k, population_k, tau_k, local_frame_k, lod_level, rng(seed, parent_id, j))` and predicts learned child offsets, anisotropic scales (e.g. thin dark dust filaments vs compact star clusters), and `(g, r, i)` colour/flux splits.
+3. **Factorised On-Demand Neural Procedural Field (`~50K–200K` params, `< 0.5 MB` FP16, `< 1 ms` compute):**
+   - Factorise detail evaluation (inspired by on-demand 3D solid texture synthesis, Gutierrez et al. [`arXiv:2001.04528`](https://arxiv.org/abs/2001.04528); hierarchical `GSGAN` [`arXiv:2406.02968`](https://arxiv.org/abs/2406.02968); and `3DGS-MCMC` [`arXiv:2404.09591`](https://arxiv.org/abs/2404.09591)) so global state is computed **once per edit** and local detail evaluates lazily on GPU without storing huge per-Gaussian feature vectors:
+     $$g_{\rm global} = \mathrm{MLP}_{\rm global}(z, p, h), \qquad g_{\rm child} = \mathrm{MLP}_{\rm local}\!\left(g_{\rm global}, f_k, \mathbf r_{\rm local}, \mathrm{pop}_k, \tau_k, \mathrm{lod}, \mathrm{rng}(s, \mathrm{parent\_id}, j)\right).$$
    - **Training data:** Parsec-scale resolved nearby galaxy imaging (e.g. **PHANGS–HST** / nearby HST spirals where individual OB associations, H II regions, and dark dust lanes inside spiral arms are genuinely resolved!) paired with Rosse's deterministic procedural sub-splats as an instant fallback and extreme-mode prior.
-   - **Deterministic revisitability:** Because child draws use Rosse's counter-based RNG keyed by `(seed, parent_id, j)`, zooming out and diving back into the exact same spiral arm always reveals the exact same stars and dust filaments with zero popping.
+   - **Deterministic revisitability:** Because child draws use Rosse's counter-based RNG keyed by `(s, parent_id, j)`, zooming out and diving back into the exact same spiral arm always reveals the exact same stars and dust filaments with zero popping.
 4. **Hard Moment-Conserving Projection Layer (Zero Downscale Drift):**
    Whether child sub-splats come from the **Neural Sub-Splat Decoder** or **Rosse's procedural fallback**, the final layer analytically enforces exact conservation of the parent Gaussian's zeroth, first, and second spatial moments $(F, \boldsymbol\mu, \Sigma)$:
 
@@ -292,9 +334,38 @@ $$
 *Exact $O(m)$ projection in WGSL compute:*
 1. Normalise predicted/sampled positive weights $w_j > 0$ so $F_j = F \cdot w_j / \sum_l w_l$.
 2. Centre the weighted child offsets $\boldsymbol\delta_j$ so $\sum (F_j/F)\boldsymbol\delta_j = 0$, compute their empirical covariance $C_\delta = \sum (F_j/F)\boldsymbol\delta_j\boldsymbol\delta_j^\top$, and pick split variance share $\eta \in (0.3, 0.7)$.
-3. Set child positions $\boldsymbol\mu_j = \boldsymbol\mu + \sqrt{\eta}\,L_\Sigma C_\delta^{-1/2}\boldsymbol\delta_j$ (where $\Sigma = L_\Sigma L_\Sigma^\top$) and child covariances $\Sigma_j = (1 - \eta)\,\Sigma$ (with an analogous dust-optical-depth conservation constraint for fine dust filaments).
+3. Set child positions $\boldsymbol\mu_j = \boldsymbol\mu + \sqrt{\eta}\,L_\Sigma C_\delta^{-1/2}\boldsymbol\delta_j$ (where $\Sigma = L_\Sigma L_\Sigma^\top$) and child covariances $\Sigma_j = (1 - \eta)\,\Sigma$. *(Note on nonlinear dust: because $e^{-\tau}$ is nonlinear, preserving integrated dust optical depth $\sum \tau_j = \tau$ does not alone guarantee identical transmittance — validate coarse-vs-fine dust transmittance separately across inclination!)*
 
 **Mathematical consequence:** Zooming into a spiral arm reveals **neurally learned stars, H II regions, and dust lanes at `60–120 FPS`**, and zooming back out or applying $\mathcal D_{\rm PSF}$ mathematically collapses the entire neural micro-cluster hierarchy back to $x_{\rm HR}$ (`1024²`) and $I_{256}$ (`256²` GZ2) with **zero photometric drift**.
+
+### 5.5 Preview-to-Scene Consistency & Independently Anchored Bidirectional Distillation
+
+When a user selects a favourite `256²` Flow-Map thumbnail $x_F$ and commits it to 3D, **never silently substitute an unrelated galaxy**:
+- **Thumbnail-conditioned 3D decoding:** Condition Layer 3 explicitly on the selected thumbnail's spatial features, $S = Q_\psi(z, p, h, s, x_F)$, penalising preview-to-scene mismatch $\mathcal L_{\rm match} = \|\mathcal D_{\rm PSF}(R(S, c, b)) - x_F\|$ (with optional 50-step post-commit refinement).
+- **Bidirectional distillation without mutual error reinforcement (Stage A–H curriculum):**
+  - *Flow Map → Gaussian Decoder (`L_F_to_S`):* Frozen Layer-1 flow-map snapshots provide supplementary observational texture/appearance supervision for the Gaussian decoder (filtered by independent `supervised_vit_s16` / `statmorph` checks so bad samples never poison 3D geometry).
+  - *Gaussian/Rosse → Flow Map (`L_S_to_F`):* Controlled Rosse/3DGS renders supply exact structural supervision for extreme morphologies (`12–50` arms, `10` rings, extended bars) and multi-view preview consistency while retaining dominant real-SDSS supervision.
+  - *Strict anti-collapse curriculum:* **(A)** Freeze LeJEPA → **(B)** Train Flow Map on real SDSS → **(C)** Train Radiative Gaussian Decoder on real SDSS + Rosse + multi-view SKIRT-Auriga/TNG50-SKIRT (plus offline per-galaxy **GalaxyGS** teacher scenes amortised into $Q_\psi$ via rendered/field/component-statistic losses, respecting Gaussian permutation invariance!) → **(D)** Frozen Flow appearance distillation into 3DGS → **(E–F)** Controlled 3DGS/Rosse counterfactual & extreme augmentation into Flow Map (keeping heavy real-SDSS weight) → **(G)** Preview-to-scene alignment → **(H)** Iterate *only* if independent held-out evaluators improve!
+
+### 5.6 Core Scientific Experiment (Extending GalaxyGS to Single-View) & Publication Roadmap
+
+To test cleanly whether LeJEPA + Rosse structural priors solve GalaxyGS's explicitly stated future-work bottleneck (single-view radiative galaxy reconstruction), pre-register the **8-arm held-out multi-view benchmark** on TNG50-SKIRT DR2 & SKIRT-Auriga:
+
+| Arm | Method | Role |
+|---|---|---|
+| **A** | Multi-view GalaxyGS per-scene optimisation | Reference upper bound (not attainable from 1 view) |
+| **B** | Single-view GalaxyGS optimisation, no structural prior | Unconstrained 1-view lower baseline |
+| **C** | Single-view optimisation + Rosse procedural prior | Isolates explicit geometric prior |
+| **D** | Single-view optimisation + frozen LeJEPA (`c4_lejepa_d4`) prior | Isolates learned SSL morphological prior |
+| **E** | Single-view optimisation + **both Rosse & LeJEPA priors** | Tests synergy of explicit + learned priors |
+| **F** | Amortised feed-forward conditional Gaussian decoder $Q_\psi$ (Mode A) | Real-time browser inference test |
+| **G** | Amortised decoder + short per-scene refinement (Mode B) | Speed–accuracy Pareto frontier |
+| **H** | Amortised decoder + anchored bidirectional flow-map distillation | Tests cross-renderer distillation gain |
+
+**Three-paper research roadmap** (subject to experimental outcomes & novelty audits):
+1. **Paper 1 — *Galaxy-JEPA*:** Self-supervised physical morphology representations (`c4_lejepa_d4` vs I-JEPA/MoCo/MAE/Supervised, full `E0–E23` ladder, `Axes A–H`, `S.Cleaner` causal circuits).
+2. **Paper 2 — *Galaxy Gaussian Splatter*:** Extending GalaxyGS to single-view amortised radiative Gaussian fields via LeJEPA + Rosse structural priors (Arms `A–H`, multi-view/multi-wavelength evaluation, optional bidirectional flow-map distillation).
+3. **Paper 3 — *Neural Procedural Galaxy Generation*:** Embedding-derived deterministic seeds, moment-conserving hierarchical LOD splats, matched-survey SR, unrestricted extreme editing, and zero-sort WebGPU browser execution.
 
 ---
 
@@ -340,4 +411,12 @@ Sequenced strictly **after PR #8 (`exp/phase5-d4-and-moco`) → PR #9 (`exp/phas
 14. **Kerbl, B., Kopanas, G., Leimkühler, T. & Drettakis, G. (2023)** ‘3D Gaussian Splatting for Real-Time Radiance Field Rendering’. https://arxiv.org/abs/2308.04079
 15. **Lu, T., Yu, M., Xu, L., Xiangli, Y., Wang, L., Lin, D. & Dai, B. (2024)** ‘Scaffold-GS: Structured 3D Gaussians for View-Adaptive Rendering’ (CVPR 2024). https://arxiv.org/abs/2312.00109
 16. **Ren, K., Jiang, L., Lu, T., Yu, M., Xu, L., Ni, Z. & Dai, B. (2024)** ‘Octree-GS: Towards Consistent Real-time Rendering with LOD-Structured 3D Gaussians’. https://arxiv.org/abs/2403.17898
-17. **Rosse** — Browser-native WebGPU/WGSL 3D galaxy geometry & hand-drawn ink engine (CPU worker twin, counter-based RNG, 3D Sérsic/boxy-peanut bulges, `dust_tau` ray-slab optical depth, N-body mergers/shells, GPU lensing, GZ2 `fromVotes`): https://github.com/Ma1achy/Rosse
+17. **Bruzual, G. & Charlot, S. (2003)** ‘Stellar population synthesis at the resolution of 2003’, *MNRAS*. https://arxiv.org/abs/astro-ph/0309134
+18. **Kapoor, A.U. et al. (2021)** ‘High-resolution synthetic UV–submm images for simulated Milky Way-type galaxies from the Auriga project’ (**SKIRT-Auriga**), *MNRAS*. https://doi.org/10.1093/mnras/stab2043
+19. **Walmsley, M. et al. (2022)** ‘Galaxy Zoo DECaLS: Detailed visual morphology measurements from volunteers and deep learning for 314 000 galaxies’ (33,124 GZ2 cross-classified overlap), *MNRAS*, 509(3), 3966. https://academic.oup.com/mnras/article/509/3/3966/6378289
+20. **Hyun, S. & Heo, J.-P. (2024)** ‘GSGAN: Adversarial Learning for Hierarchical Generation of 3D Gaussian Splats’ (NeurIPS 2024). https://arxiv.org/abs/2406.02968
+21. **Kheradmand, S. et al. (2024)** ‘3D Gaussian Splatting as Markov Chain Monte Carlo’. https://arxiv.org/abs/2404.09591
+22. **Gutierrez, J., Rabin, J., Galerne, B. & Hurtut, T. (2020)** ‘On Demand Solid Texture Synthesis Using Deep 3D Networks’. https://arxiv.org/abs/2001.04528
+23. **Salmon, J.K., Moraes, M.A., Dror, R.O. & Shaw, D.E. (2011)** ‘Parallel Random Numbers: As Easy as 1, 2, 3’. https://doi.org/10.1145/2063384.2063405
+24. **Jarzynski, M. & Olano, M. (2020)** ‘Hash Functions for GPU Rendering’, *JCGT*. https://jcgt.org/published/0009/03/02/
+25. **Rosse** — Browser-native WebGPU/WGSL 3D galaxy geometry & hand-drawn ink engine (CPU worker twin, counter-based RNG, 3D Sérsic/boxy-peanut bulges, `dust_tau` ray-slab optical depth, N-body mergers/shells, GPU lensing, GZ2 `fromVotes`): https://github.com/Ma1achy/Rosse
