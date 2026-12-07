@@ -564,6 +564,8 @@ A generator trained solely on SDSS DR17 observations cannot reliably invent stru
 
 ### 9A.1 GPU-accelerated procedural galaxy renderer $\mathcal{R}(p, c, h)$ & `Ma1achy/Rosse` integration
 
+*(For the complete WGSL struct layout, 5 non-breaking Rosse upgrades, Layer-2 learned null-space SR, and Layer-3 `GalaxyGS`/`Flash3D`/`SRGS` radiative 3DGS blueprint, see [`docs/spec/rosse_3dgs_sr_bridge.md`](rosse_3dgs_sr_bridge.md).)*
+
 Build a differentiable / PyTorch-accelerated offline parametric galaxy renderer (drawing on GalSim [25], ProFit, and GPU-native AstroPhot [26]) **paired with [`Ma1achy/Rosse`](https://github.com/Ma1achy/Rosse) [34] as the primary browser-native WebGPU/WGSL 3D procedural geometry candidate**:
 
 - **Why reuse `Ma1achy/Rosse` directly:** Rosse already implements and tests a complete WebGPU/WGSL 3D compute pipeline (`src/shaders/compute/*.wgsl`) with a bit-matched TypeScript CPU worker fallback (`src/fallback/kernels/*.ts`), counter-based deterministic RNG (`src/core/rng.ts`, keying `(seed, stream, index)` so camera orbits never re-roll marks — matching our persistent `h` state), deprojected 3D Sérsic + boxy-peanut bulges (`ADR 0076`), thin 3D discs with dust-layer occlusion (`ADR 0075, 0083, 0086, 0087`), 3D spiral arms/bars/rings/jets/clumps/stellar populations (`ADR 0082, 0089–0091`), 3D spheroidal ellipticals (`ADR 0094`), live N-body mergers + tidal tails + shells (`ADR 0093, 0095–0100`), GPU gravitational lensing (`ADR 0008, 0097`), and GZ2 `fromVotes` mapping (`src/extras/from-votes.ts`).
