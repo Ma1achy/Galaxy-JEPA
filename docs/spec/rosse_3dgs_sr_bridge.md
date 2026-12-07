@@ -211,9 +211,14 @@ Never train a super-resolution network *solely* on SDSS `256²` without scale or
 | Stream | Resolution & Seeing | Physical Role | Provenance & Split Rule |
 |---|---|---|---|
 | **1. Nearby low-$z$ SDSS scale-transfer** *(zero extra download)* | `64/128 → 256` on nearby ($z < 0.03$) large `pretrain_v2` galaxies | Immediate real SDSS sub-kpc clumps/arms/dust supervision in exact `(g,r,i)` bands | `pretrain_v2` train IDs only (`probe_v2` strictly excluded) |
-| **2. Paired ground-to-space / sharp-ground observations** | **SDSS ↔ HSC-SSP** (`0.168″/px`, `~0.6″` seeing), **DECaLS** (`0.262″/px`), **HST** (`0.05″/px`), and **FluxFlow DESI–HST** (`19,500` co-registered pairs, [`arXiv:2605.03749`](https://arxiv.org/abs/2605.03749)) | Primary real sub-arcsecond H II knots, dust lanes, and spiral spurs (`256² → 512²/1024²`) | Cross-match on `(RA, Dec)` (`< 3″`) and exclude any match within `10″` of `probe_test` / audit holdouts! |
+| **2. Paired & self-degraded high-res optical surveys** | **HSC-SSP** (`0.168″/px`, `~0.6″` seeing, exact `g,r,i`), **DECaLS** (`0.262″/px`), **Euclid VIS** (`0.10″/px`), **HST ACS/WFC** (`0.05″/px`, GZ: Hubble & `FluxFlow` 19.5k DESI–HST [`arXiv:2605.03749`](https://arxiv.org/abs/2605.03749)), optional **JWST NIRCam** (`0.031″/px`, *see IR caveat below*) | Primary real sub-arcsecond H II knots, dust lanes, and spiral spurs (`256² → 512²/1024²`) — works **without matched SDSS pairs** by applying exact $\mathcal D_{\rm SDSS}$ forward degradation (`1.0″–1.8″` PSF + `0.396″/px` bin + SDSS sky noise) to any HR optical image! | Cross-match on `(RA, Dec)` (`< 3″`) and exclude any object within `10″` of `probe_test` / audit holdouts. **Never mix non-SDSS surveys into Layer 1 (`256²`)** so Layer 1 stays pure SDSS/GZ2. |
 | **3. TNG50-SKIRT Atlas DR2** ([`arXiv:2608.01908`](https://arxiv.org/abs/2608.01908)) | `1,154` $z=0$ galaxies × multi-angle high-res radiative transfer | Paired 3D-consistent HR multi-band dust & star-forming clumps | Split strictly by Subhalo ID (`80/10/10`) |
 | **4. Rosse Photometric Extreme Pairs** | `LR_256 @ 1.4″` ↔ `HR_1024 @ 0.05″–0.3″` across 45 presets + unbounded extremes | Prevents SR collapse on 12-arm spirals, 3 rings, extended bars, mergers, lenses | Disjoint seed ranges for train/val/test; always audited separately from real observational benchmarks |
+
+**Bandpass hygiene & "Telescope Detail" conditioning (`survey_id`, $\sigma_{\rm PSF, tgt}$):**
+- **Exact optical anchors first:** HSC-SSP (`g, r, i`) and DECaLS (`g, r, z`) drop straight into SDSS photometry; HST/Euclid optical filters are mapped via linear colour-term regression calibrated on overlap galaxies.
+- **JWST near-IR dust caveat:** JWST NIRCam probes near-IR wavelengths that see *through* optical dust lanes rather than being absorbed by them. If incorporating JWST fine stellar structure, always isolate it behind an explicit `survey_id` token and enforce optical SDSS `(g, r, i)` range-space locking via $\mathcal D_{\rm PSF}$ so optical dust absorption and `(g - r)` colours are never overridden.
+- **User-facing "Telescope Seeing / Detail" slider:** Conditioning Layer 2 on `(survey_id, σ_PSF_tgt)` lets users smoothly dial sharpness across **`SDSS (1.4″ native 256px) → HSC (0.6″) → Euclid (0.1″) → HST (0.05″)`**, with every setting locked via $\mathcal D_{\rm PSF}$ to downscale back to the exact same `256 × 256` SDSS/GZ2 galaxy.
 
 ### 4.2 Conservative Pixel-Space SR Model & Training Objective
 
@@ -257,9 +262,18 @@ $$
 
 incorporating **SRGS** ([`arXiv:2404.10318`](https://arxiv.org/abs/2404.10318)) sub-pixel constraints and **GaussianSR** ([`arXiv:2406.10111`](https://arxiv.org/abs/2406.10111)) redundant-primitive pruning so no floaters appear off the galactic plane.
 
-### 5.4 Ultra-Deep Zoom (`> 1024px`, e.g. `4×–9×` Dives) via Exact Moment-Conserving Splitting
+### 5.4 Deep-Zoom Into Spiral Arms, Stars & Dust Lanes (`> 1024px`, `4×–20×` Dives): Neural Anchor-LOD Splats (`Scaffold-GS` / `Octree-GS`) + Moment Conservation
 
-Up to `512² / 1024²`, **the learned SR network and learned 3D splats supply all detail**. If the user zooms deeper than the learned SR limit (e.g. a `4×–9×` Rosse `pen-dive` into H II knots and individual star clusters), Rosse's deterministic counter-based RNG spawns child sub-splats from each coarse parent clump $(F, \boldsymbol\mu, \Sigma)$ **strictly constrained to conserve the parent's zeroth, first, and second spatial moments**:
+Rather than storing millions of individual stars in VRAM (which would crush browser memory and fill rate) or relying purely on hand-crafted procedural noise when zooming deep into a spiral arm, implement **frustum-culled Neural Hierarchical Level-of-Detail (LOD) Gaussian Splats**, directly combining **Scaffold-GS** ([`arXiv:2312.00109`](https://arxiv.org/abs/2312.00109)), **Octree-GS** ([`arXiv:2403.17898`](https://arxiv.org/abs/2403.17898)), and Rosse's deterministic counter-RNG:
+
+1. **Compact Neural Anchor Features (`f_k ∈ ℝ¹⁶`):** Alongside its geometric/flux fields, each coarse parent `RadiativeSplat3D` carries a small learned `16`-d local astrophysical feature vector `f_k` predicted by Layer 3's encoder (encoding local context: *dusty spiral arm ridge, H II star-forming complex, young OB cluster, old bulge core, tidal stream, or inter-arm disc*).
+2. **Frustum + Screen-Size LOD Culling (Bounded Active Splat Budget):** At every camera frame, a single WGSL compute pass culls off-screen splats and checks each visible parent's projected screen radius $r_{\rm px}$. Only the `~50–300` parent splats **inside the view frustum with $r_{\rm px} > \tau_{\rm split}$** expand on demand into `m = 16–64` child sub-splats (resolved blue OB clusters, H II knots, fine dark dust filaments). Even for a virtual **`1,000,000+`-star galaxy**, **active GPU memory and draw count stay strictly capped at `~10k–30k` splats (`60–120 FPS` zero-sort additive rendering in WebGPU!)**.
+3. **Tiny WGSL-Resident Neural Sub-Splat Decoder MLP (`~50K–200K` params, `< 0.5 MB` FP16, `< 1 ms` compute):**
+   - Takes `(f_k, population_k, tau_k, local_frame_k, lod_level, rng(seed, parent_id, j))` and predicts learned child offsets, anisotropic scales (e.g. thin dark dust filaments vs compact star clusters), and `(g, r, i)` colour/flux splits.
+   - **Training data:** Parsec-scale resolved nearby galaxy imaging (e.g. **PHANGS–HST** / nearby HST spirals where individual OB associations, H II regions, and dark dust lanes inside spiral arms are genuinely resolved!) paired with Rosse's deterministic procedural sub-splats as an instant fallback and extreme-mode prior.
+   - **Deterministic revisitability:** Because child draws use Rosse's counter-based RNG keyed by `(seed, parent_id, j)`, zooming out and diving back into the exact same spiral arm always reveals the exact same stars and dust filaments with zero popping.
+4. **Hard Moment-Conserving Projection Layer (Zero Downscale Drift):**
+   Whether child sub-splats come from the **Neural Sub-Splat Decoder** or **Rosse's procedural fallback**, the final layer analytically enforces exact conservation of the parent Gaussian's zeroth, first, and second spatial moments $(F, \boldsymbol\mu, \Sigma)$:
 
 $$
 \sum_{j=1}^{m} F_j = F,\qquad
@@ -267,12 +281,12 @@ $$
 \sum_{j=1}^{m} \frac{F_j}{F}\!\left(\Sigma_j + (\boldsymbol\mu_j - \boldsymbol\mu)(\boldsymbol\mu_j - \boldsymbol\mu)^\top\right) = \Sigma.
 $$
 
-*Construction (exact, O(m) in WGSL compute):*
-1. Sample $m$ deterministic offsets $\tilde{\boldsymbol\delta}_j \sim \mathcal N(0, I_3)$ and positive weights $w_j > 0$ from `rng(seed, STREAM_SUBSPLAT, parent_id, j)`, normalise $F_j = F \cdot w_j / \sum w_l$.
-2. Centre the weighted offsets so $\sum (F_j/F)\boldsymbol\delta_j = 0$, compute their weighted empirical covariance $C_\delta = \sum (F_j/F)\boldsymbol\delta_j\boldsymbol\delta_j^\top$, and pick a split fraction $\eta \in (0.3, 0.7)$.
-3. Set child positions $\boldsymbol\mu_j = \boldsymbol\mu + \sqrt{\eta}\,L_\Sigma C_\delta^{-1/2}\boldsymbol\delta_j$ (where $\Sigma = L_\Sigma L_\Sigma^\top$) and child covariances $\Sigma_j = (1 - \eta)\,\Sigma$.
+*Exact $O(m)$ projection in WGSL compute:*
+1. Normalise predicted/sampled positive weights $w_j > 0$ so $F_j = F \cdot w_j / \sum_l w_l$.
+2. Centre the weighted child offsets $\boldsymbol\delta_j$ so $\sum (F_j/F)\boldsymbol\delta_j = 0$, compute their empirical covariance $C_\delta = \sum (F_j/F)\boldsymbol\delta_j\boldsymbol\delta_j^\top$, and pick split variance share $\eta \in (0.3, 0.7)$.
+3. Set child positions $\boldsymbol\mu_j = \boldsymbol\mu + \sqrt{\eta}\,L_\Sigma C_\delta^{-1/2}\boldsymbol\delta_j$ (where $\Sigma = L_\Sigma L_\Sigma^\top$) and child covariances $\Sigma_j = (1 - \eta)\,\Sigma$ (with an analogous dust-optical-depth conservation constraint for fine dust filaments).
 
-By construction, the child mixture has **the exact same total flux, centroid, and covariance** as the parent splat! Therefore, zooming back out or applying $\mathcal D_{\rm PSF}$ mathematically collapses the `9×` micro-cluster view straight back to $x_{\rm HR}$ and $I_{256}$ with **zero photometric drift**.
+**Mathematical consequence:** Zooming into a spiral arm reveals **neurally learned stars, H II regions, and dust lanes at `60–120 FPS`**, and zooming back out or applying $\mathcal D_{\rm PSF}$ mathematically collapses the entire neural micro-cluster hierarchy back to $x_{\rm HR}$ (`1024²`) and $I_{256}$ (`256²` GZ2) with **zero photometric drift**.
 
 ---
 
@@ -316,4 +330,6 @@ Sequenced strictly **after PR #8 (`exp/phase5-d4-and-moco`) → PR #9 (`exp/phas
 12. **Szymanowicz, S., Insafutdinov, E., Zheng, C., Campbell, D., Henriques, J.F., Rupprecht, C. & Vedaldi, A. (2024/2025)** ‘Flash3D: Feed-Forward Generalisable 3D Scene Reconstruction from a Single Image’ (3DV 2025). https://arxiv.org/abs/2406.04343
 13. **Han, Y., Xu, C., Ye, X., Bi, W., Dong, Z. & Ma, Y. (2026)** ‘WebSplatter: Enabling Cross-Device Efficient Gaussian Splatting in Web Browsers via WebGPU’. https://arxiv.org/abs/2602.03207
 14. **Kerbl, B., Kopanas, G., Leimkühler, T. & Drettakis, G. (2023)** ‘3D Gaussian Splatting for Real-Time Radiance Field Rendering’. https://arxiv.org/abs/2308.04079
-15. **Rosse** — Browser-native WebGPU/WGSL 3D galaxy geometry & hand-drawn ink engine (CPU worker twin, counter-based RNG, 3D Sérsic/boxy-peanut bulges, `dust_tau` ray-slab optical depth, N-body mergers/shells, GPU lensing, GZ2 `fromVotes`): https://github.com/Ma1achy/Rosse
+15. **Lu, T., Yu, M., Xu, L., Xiangli, Y., Wang, L., Lin, D. & Dai, B. (2024)** ‘Scaffold-GS: Structured 3D Gaussians for View-Adaptive Rendering’ (CVPR 2024). https://arxiv.org/abs/2312.00109
+16. **Ren, K., Jiang, L., Lu, T., Yu, M., Xu, L., Ni, Z. & Dai, B. (2024)** ‘Octree-GS: Towards Consistent Real-time Rendering with LOD-Structured 3D Gaussians’. https://arxiv.org/abs/2403.17898
+17. **Rosse** — Browser-native WebGPU/WGSL 3D galaxy geometry & hand-drawn ink engine (CPU worker twin, counter-based RNG, 3D Sérsic/boxy-peanut bulges, `dust_tau` ray-slab optical depth, N-body mergers/shells, GPU lensing, GZ2 `fromVotes`): https://github.com/Ma1achy/Rosse
