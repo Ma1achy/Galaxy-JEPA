@@ -48,7 +48,7 @@ Each layer is independently shippable and scientifically gated:
 │ LAYER 3 CORE — MVP-2 & MVP-3 / PR #11a–b: Rosse Photometric + Radiative 3DGS │
 │   MVP-2 (PR #11a): Rosse splat.wgsl + continuous dust reddening + L2 parser  │
 │   MVP-3 (PR #11b): GalaxyGS 3-field radiative 3DGS on TNG50-SKIRT DR2        │
-│   Mode A: Feed-forward Flash3D-style residual CNN (~2–4 MB, ~30–60 ms)       │
+│   Mode A: Frozen LeJEPA ViT-S/16 + ~2–3M DPT/conv skip (~35–80 ms on commit) │
 │   Mode B: Optional "Refine 3D" multi-scale SRGS + GalaxyGS optimisation      │
 │   + One-click toggle: Photometric 3DGS ↔ Rosse Paper/Chalkboard Ink          │
 └──────────────────────────────────┬───────────────────────────────────────────┘
@@ -250,26 +250,31 @@ high-res noiseless model sky (unified linear nMgy / nJy; 1 nMgy = 3631 nJy)
 
 ## 5. Layer 3: Learned Radiative 3D Gaussian Splats & Paper-2 Benchmark
 
-### 5.1 Browser-Compact Mode A (Feed-Forward Residual Predictor) & Mode B (*"Refine 3D"*)
+### 5.1 Mode A (LeJEPA ViT-S/16 + DPT Skip Lifter) & Mode B (*"Refine 3D"*)
 
-- **Mode A — Interactive Feed-Forward Residual Predictor (`~2–4M` params, `~4–8 MB` FP16, `~30–60 ms` WebGPU):**
-  - *Crucial browser optimisation:* Do **NOT** load the `43.4 MB` frozen `ViT-S/16` into the interactive browser commit path (`generator_brief.md:299`)! Instead, feed `(I_256, optional x_HR_512, Rosse 3D scaffold depth/population/dust projections)` into a compact **`~2–4M` spatial CNN encoder–decoder** (`Flash3D` [`2406.04343`](https://arxiv.org/abs/2406.04343) / `Splatter Image` [`2312.13150`](https://arxiv.org/abs/2312.13150) pattern, FiLM-conditioned on cached `384`-d `z`) predicting **per-splat residuals** $(\Delta\mathbf p_k, \Delta\mathbf s_k, \Delta\mathbf q_k, \Delta L_k, \Delta\tau_k)$ + `3–4` depth-layered pixel-aligned Gaussians in the galaxy's canonical pose-free frame (`NoPoSplat` [`2410.24207`](https://arxiv.org/abs/2410.24207)). *(Offline ablation: compare this `2–4M` spatial CNN against frozen `c4_lejepa_d4` `16×16×384` patch tokens on TNG50-SKIRT DR2!)*
+- **Mode A — Interactive Feed-Forward 3D Lifter (`Frozen LeJEPA ViT-S/16` + `~2–3M` DPT/Conv Skip Head, `~35–80 ms` once on commit, `0` neural passes during `60–120 FPS` orbit):**
+  - *Why keep frozen LeJEPA ViT-S/16 (`44 MB` FP16 / `~22 MB` INT8, OPFS-cached) as the primary backbone:*
+    1. **Cadence, not per-frame cost:** Orbiting and zooming run purely in Rosse's WebGPU splat rasteriser (`< 2–4 ms`, `60–120 FPS`); dragging sliders uses Rosse procedural previews (`5–16 ms`). Mode A fires **once on commit**, where `~15–40 ms` for a `256²` ViT-S/16 pass is imperceptible.
+    2. **Zero wasted bytes:** `44 MB` FP16 (or `~22 MB` INT8) is cached once in browser storage and is **already required for real-photo import (`image → z`) and optional morphology verification** — sharing the exact same weights across import, verification, and 3D lifting.
+    3. **Sim-to-real transfer on `923` TNG50-SKIRT galaxies:** Training a `3–4M` CNN from scratch on `923` simulated galaxies risks overfitting to TNG50 quirks. Freezing our `200k+`-galaxy **LeJEPA ViT-S/16** (`c4_lejepa_d4`, `0.8765` AUC) and extracting **multi-layer tokens (blocks `3, 6, 9, 11`)** supplies a rich real-galaxy 3D/morphological prior — and scales automatically to `4×` sharper `32×32` spatial grids when our future **`8×8` patch** LeJEPA arrives!
+  - *DPT-style pixel alignment:* Because `16×16` ViT patches alone are too coarse to snap thin dust lanes and H II knots (`CLS_KNOT`) to exact pixels, fuse multi-layer LeJEPA tokens with a compact **`~2–3M` multi-scale conv/DPT pixel-skip head** (`Flash3D` [`2406.04343`](https://arxiv.org/abs/2406.04343) / `Splatter Image` [`2312.13150`](https://arxiv.org/abs/2312.13150) / `NoPoSplat` [`2410.24207`](https://arxiv.org/abs/2410.24207) pattern) ingesting `(I_256, optional x_HR_512, Rosse 3D scaffold projections)` to predict per-splat residuals $(\Delta\mathbf p_k, \Delta\mathbf s_k, \Delta\mathbf q_k, \Delta L_k, \Delta\tau_k)$ + `3–4` depth-layered pixel-aligned Gaussians in the canonical pose-free frame. *(Retain a standalone `~3–4M` scratch CNN as both the **mobile/low-VRAM tier** and a direct ablation control on TNG50-SKIRT DR2 + zero-shot SKIRT-Auriga!)*
   - **Preventing blurry edge-on pancakes (stochastic vertical latent $\eta_{\rm 3D}$):** Parameterise ambiguous vertical degrees of freedom (`z_pos, s_z, dust_z_profile`) via a tiny conditional CVAE/2-step flow latent $\eta_{\rm 3D}$ drawn deterministically from `seed` (preventing L1/L2 regression-to-the-mean when tilting a face-on galaxy edge-on, and enabling *"Reroll 3D depth"* while locking the `256²` face-on view!).
-  - **Overfitting guard on `923` TNG50-SKIRT train galaxies:** Keep $Q_\psi$ aggressively regularised (`≤ 3–5M` params, residual-only over Rosse's 3D scaffold, full `SO(2)` azimuth + flip augmentation across views) and report train-vs-test novel-view gaps explicitly.
+  - **Overfitting guard on `923` TNG50-SKIRT train galaxies:** Keep the trainable DPT/conv head aggressively regularised (`≤ 2–3M` trainable params over frozen LeJEPA + Rosse's 3D scaffold, full `SO(2)` azimuth + flip augmentation across views) and report train-vs-test novel-view gaps explicitly.
   - **Direct supervision (no noisy offline GalaxyGS teachers needed!):** Supervise $Q_\psi$ directly through our differentiable PyTorch radiative splat renderer on held-out multi-view **TNG50-SKIRT DR2** renders (plus optional direct voxelised 3D stellar/dust density fields from the TNG50 particle snapshots themselves — zero permutation ambiguity and zero offline teacher bias!).
 - **Mode B — Optional *"Refine 3D"* (`100–300` Adam steps, `SRGS` [`2404.10318`](https://arxiv.org/abs/2404.10318) + `GalaxyGS` [`2611.24723`](https://arxiv.org/abs/2611.24723)):**
   $$\mathcal L(G) = \left\|M_{\rm valid}^{\rm eroded}\odot\big(\mathcal{D}_{\rm PSF}(R_{\rm HR}(G, \mathrm{cam}_0)) - I_{256}\big)\right\|_1 + \lambda_{\rm HR}\left\|R_{\rm HR}(G, \mathrm{cam}_0) - x_{\rm HR}\right\|_{\rm asinh} + \lambda_{\rm mv}\mathcal L_{\rm mv}(G) + \lambda_{\rm mip}\mathcal L_{\rm 3D\text{-}freq}(G).$$
 
 ### 5.2 Reconciled End-to-End Browser Memory & Latency Budget
 
-| Component (Interactive Core Sandbox) | Params | FP16 Weights | Peak Live Activations | Target Warm Latency |
+| Component (Interactive Desktop/Apple Silicon Sandbox) | Params | Storage (OPFS-cached) | Peak Live Activations | Target Warm Latency |
 |---|---:|---:|---:|---:|
 | Tiny `L2` parser + `384`-d controller + `10k` bank | `2.2M` | `~12.7 MB` | `< 5 MB` | `≤ 20–50 ms` (on submit) |
-| **Layer 1:** `256²` Flow-Map U-Net (`generator_brief`) | `2.4–3.4M` | `4.8–6.9 MB` | `~20 MB` | `≤ 33 ms` (`1` NFE) |
-| **Layer 2 (optional eager/lazy):** `512²` unshuffled SR | `~4–6M` | `~8–12 MB` | `~50 MB` (`< 128 MiB`!) | `~40–90 ms` (`2` NFE) |
-| **Layer 3 (lazy on 3D commit):** Mode-A Residual CNN | `~3–4M` | `~6–8 MB` | `~30 MB` | `~30–60 ms` (once on commit) |
+| **Shared Frozen LeJEPA ViT-S/16** *(photo import + 3D lift + verify)* | `22.0M` | `44 MB` FP16 (`~22 MB` INT8) | `~18 MB` | `~15–40 ms` (once on commit) |
+| **Layer 1:** `256²` Flow-Map U-Net (`generator_brief`) | `2.4–3.4M` | `4.8–6.9 MB` FP16 | `~20 MB` | `≤ 33 ms` (`1` NFE) |
+| **Layer 2 (eager/lazy):** `512²` unshuffled SR | `~4–6M` | `~8–12 MB` FP16 | `~50 MB` (`< 128 MiB`!) | `~40–90 ms` (`2` NFE) |
+| **Layer 3 (lazy on 3D commit):** DPT/Conv Skip Head *(+ `3M` mobile CNN fallback)* | `~2–3M` | `~4–6 MB` FP16 | `~25 MB` | `~20–40 ms` (once on commit) |
 | **Rosse WebGPU 3DGS + `1 MB` Dust Volume** | N/A | `< 1 MB` WGSL | `~2–4 MB` (`10k` splats) | **`< 2–4 ms` (`60–120 FPS` orbit!)** |
-| **Total Core Browser Bundle** *(no ViT-S/16 in hot path)* | **`~12–16M`** | **`~32–41 MB`** | **`< 100 MB` peak** | **`5–16 ms` drag → `~120–200 ms` commit → `60+ FPS` 3D** |
+| **Total Core Browser Bundle** *(shared ViT-S/16 included!)* | **`~33–37M`** | **`~74–83 MB` FP16 (`~52–61 MB` INT8 ViT)** | **`< 110 MB` peak** | **`5–16 ms` drag → `~130–220 ms` commit → `60+ FPS` 3D** |
 
 ### 5.3 Deep Zoom (`> 1024px`) via Safe Sub-PSF Moment-Conserving Rosse Splitting
 
@@ -290,7 +295,7 @@ All single-view Arms **B–G** receive the **exact same single-view input observ
 | **C** | Single-view optimisation + Rosse 3D prior | Isolates explicit geometric/disc-thickness prior |
 | **D** | Single-view optimisation + **inclination-projected-out `c4_lejepa_d4` prior** | Penalises `S.Cleaner` intrinsic-morphology drift across views (explicitly projecting out `c4_lejepa_d4`'s `0.9156` inclination subspace so novel edge-on views are NOT forced face-on!) |
 | **E** | Single-view optimisation + **Rosse + intrinsic LeJEPA priors** | Tests synergy of explicit + learned SSL priors |
-| **F** | Amortised feed-forward Mode A $Q_\psi$ (ablating `z_LeJEPA` vs `z_supervised` vs no-`z` CNN control on identical TNG50-SKIRT split!) | Real-time browser inference test |
+| **F** | Amortised feed-forward Mode A $Q_\psi$ (ablating **Frozen LeJEPA ViT-S/16 + DPT skip** vs `z_supervised` ViT vs scratch `3–4M` CNN control on identical TNG50-SKIRT split!) | Real-time browser commit test |
 | **G** | Mode A + short Mode B refinement (`100–300` steps) | Speed–accuracy Pareto frontier |
 
 **Three-paper publication roadmap** (contingent on experimental gates):
@@ -308,7 +313,7 @@ Sequenced strictly **after PR #8 → PR #9 → PR #10 (MVP-1 / Layer 1)**:
 |---|---|---|
 | **S0 · Rosse Photometric Splat Pass & PyTorch Twin (MVP-2 / PR #11a)** | Core-WebGPU `splat.wgsl` (`vec4` SoA, exposure pre-scale $S_{\rm exp}$, flux-adaptive $q_{\max,k}$, `rgba16float` 4-Z-packed dust volume, AABB-clipped `24–48`-step raymarch, sub-dust-height / 3–4 slab attenuation) + PyTorch twin + raw-only `fromVotes` + pose-decoupled `f_θ(z)`. | `splat.wgsl` vs PyTorch parity `max\|Δ\| < 1e-4` FP32; zero `rgba16float` overflow up to `x_i = 50` (`~10⁵` nMgy); `i = 0°→90°` flux conservation `< 0.5%`; all 582 Rosse v21 ink goldens 100% green; `≥ 60 FPS` at `1024²` for `10k` splats. |
 | **S1 · Layer 1 Native `256²` Anchor (MVP-1 / PR #10)** | Native `256²` SDSS/GZ2 flow generator (`FM → SoFlow / pMF / Shortcut`) conditioned on `c4_lejepa_d4` `mean_b11` (+ conditional-dropout Rosse `m` for extreme mode). | Clears PR #10 gates (`supervised_vit_s16` Galaxy-FD/KID, `statmorph`, `≤ 33 ms` WebGPU p95). |
-| **S2 · Differentiable `GalaxyGS` & Feed-Forward 3DGS (MVP-3 / PR #11b — Paper 2)** | Clean-room `GalaxyGS` + Mode-A `~3–4M` residual CNN (`η_3D` stochastic vertical latent) + Arms `A–G` on TNG50-SKIRT DR2 & zero-shot SKIRT-Auriga. | Beats 2D bulge+disc warp & Arm B on held-out novel-view SSIM/asinh-PSNR & `(g-r)` reddening slope; Mode A `≤ 60 ms` WebGPU recovering `≥ 90%` of Mode B; zero edge-on billboard collapse. |
+| **S2 · Differentiable `GalaxyGS` & Feed-Forward 3DGS (MVP-3 / PR #11b — Paper 2)** | Clean-room `GalaxyGS` + Mode-A **Frozen LeJEPA ViT-S/16 + `~2–3M` DPT/conv skip** (`η_3D` stochastic vertical latent; plus `3–4M` scratch CNN mobile/ablation arm) + Arms `A–G` on TNG50-SKIRT DR2 & zero-shot SKIRT-Auriga. | Beats 2D bulge+disc warp & Arm B on held-out novel-view SSIM/asinh-PSNR & `(g-r)` reddening slope; Mode A `≤ 80 ms` once-on-commit WebGPU recovering `≥ 90%` of Mode B; zero edge-on billboard collapse. |
 | **S3 · Forward-Model Band Registry & Layer 2 Null-Space SR (MVP-4 / PR #11c)** | `BandSpec` / `ForwardObservationOperator` (SVO FPS, integer-oversampled FFT PSF, $P_N(u,v)$ correlated-noise weighting) + `256² → 512²` browser-safe unshuffled `pMF`/`FluxFlow` SR + Wiener consistency. | `D_PSF(x_HR)` matches $I_{256}$ (`< 1%` flux error, eroded `validity_mask`); beats bicubic & unconstrained SR on held-out HSC/DESI–HST `statmorph`; `< 100 MB` peak WebGPU VRAM (`< 128 MiB` per binding). |
 | **S4 · Unified Browser Sandbox** | End-to-end WebGPU app: `L2` parser + `384`-d $(\lambda,\beta)$ controller + Layer 1 (`256²`) + Layer 3 (`GalaxyGS` splats) + Layer 2 (`512²` SR) + sub-PSF moment-conserving Rosse dives + **3DGS ↔ Rosse Ink** toggle. | Zero non-finite outputs; `5–16 ms` drag → `~120–200 ms` commit → `60+ FPS` 3D orbit; sub-PSF `9×` dive `< 0.5%` flux drift; tested on desktop GPU + CPU worker fallback. |
 
