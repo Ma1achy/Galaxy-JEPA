@@ -43,6 +43,7 @@ from galaxy_jepa.splats.spectra import (
 )
 from galaxy_jepa.splats.structs import (
     SPLAT_FLAG_DUST_EMISSION,
+    SPLAT_FLAG_DUST_EXTINCTION,
     SPLAT_FLAG_FOREGROUND_STAR,
     STREAM_PHOTO_DUST,
     STREAM_PHOTO_FGSTARS,
@@ -50,6 +51,7 @@ from galaxy_jepa.splats.structs import (
     STREAM_PHOTO_STELLAR,
     STREAM_PHOTO_VARIATION,
     RadiativeSplat3D,
+    SplatArchetype,
     SplatComponent,
     SplatProvenance,
     SplatResidual,
@@ -1081,11 +1083,21 @@ def generate_procedural_galaxy(
         ).astype(np.float32)
         t_rk = np.clip(rc_exp / 3.2, 0.0, 1.0)
         u_k[:, 1] = ((1.0 - t_rk) * 0.05 + t_rk * (-0.30)).astype(np.float32)
+        u_k[:, 3] = (
+            np.zeros(n_knots, dtype=np.float32)
+            if p.scaffold_only
+            else np.where(is_hii_core, 1.05, 0.75).astype(np.float32)
+        )
         f_neb_k = np.where(
             is_hii_core,
             float(cfg_sf["hii_nebular_fraction"]),
             float(cfg_sf["ob_nebular_fraction"]),
         ).astype(np.float32)
+        flags_k = np.where(
+            is_hii_core,
+            int(SplatArchetype.HII_NEBULA) << 6,
+            int(SplatArchetype.STAR_CLUSTER) << 6,
+        ).astype(np.int64)
 
         pos_list.append(pos_k)
         scale_list.append(scale_k)
@@ -1095,7 +1107,7 @@ def generate_procedural_galaxy(
         dn_list.append(f_neb_k)
         cls_list.append(np.full(n_knots, CLS_KNOT, dtype=np.int64))
         comp_list.append(np.full(n_knots, int(SplatComponent.CLUMP), dtype=np.int64))
-        flags_list.append(np.zeros(n_knots, dtype=np.int64))
+        flags_list.append(flags_k)
 
     # Build 3D dust volume BEFORE placing G_dust so G_dust importance-samples rho_dust directly
     # and enforces 12-direction absorbed-to-IR bolometric energy balance!
@@ -1236,11 +1248,19 @@ def generate_procedural_galaxy(
             )
             u_de[:, 0] = q_pah_de.astype(np.float32)
             u_de[:, 1] = np.log10(u_local).astype(np.float32)
+            tau_base = float(np.clip(p.dust * (72.0 / max(n_de, 16)), 0.04, 1.65))
+            u_de[:, 2] = (tau_base * (0.7 + 0.6 * du3)).astype(np.float32)
+            u_de[:, 3] = 0.0 if p.scaffold_only else 1.2
             gamma_pdr = np.where(
                 arm_d > 0.45,
                 float(cfg_du["pdr_gamma_arm"]) * arm_d,
                 float(cfg_du["pdr_gamma_diffuse"]),
             ).astype(np.float32)
+            dust_flags = (
+                SPLAT_FLAG_DUST_EMISSION
+                | SPLAT_FLAG_DUST_EXTINCTION
+                | (int(SplatArchetype.FRACTAL_DUST) << 6)
+            )
 
             pos_list.append(pos_de)
             scale_list.append(scale_de)
@@ -1250,7 +1270,7 @@ def generate_procedural_galaxy(
             dn_list.append(gamma_pdr)
             cls_list.append(np.full(n_de, CLS_DUST, dtype=np.int64))
             comp_list.append(np.full(n_de, int(SplatComponent.DUST_EMISSION), dtype=np.int64))
-            flags_list.append(np.full(n_de, SPLAT_FLAG_DUST_EMISSION, dtype=np.int64))
+            flags_list.append(np.full(n_de, dust_flags, dtype=np.int64))
 
     # 8. Foreground Milky Way test stars (for PSF & MaskBit.FOREGROUND_STAR validation)
     n_fg = max(0, int(p.n_fg_stars))

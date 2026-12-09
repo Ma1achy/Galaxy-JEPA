@@ -1,20 +1,21 @@
 import rngWgsl from '../rosse-core/rng.wgsl?raw';
 import noiseWgsl from '../rosse-core/noise.wgsl?raw';
 import splatTypesWgsl from '../shaders/photometric/splat-types.wgsl?raw';
-import dustVolumeWgsl from '../shaders/photometric/dust-volume.wgsl?raw';
 import splatLodWgsl from '../shaders/photometric/splat-lod.wgsl?raw';
-import splatProjectWgsl from '../shaders/photometric/splat-project.wgsl?raw';
-import splatDrawWgsl from '../shaders/photometric/splat-draw.wgsl?raw';
-import radiativeComposeWgsl from '../shaders/photometric/radiative-compose.wgsl?raw';
+import tileCullCountWgsl from '../shaders/photometric/tile-cull-count.wgsl?raw';
+import tilePrefixScatterWgsl from '../shaders/photometric/tile-prefix-scatter.wgsl?raw';
+import tileSortWgsl from '../shaders/photometric/tile-sort.wgsl?raw';
+import tileRadiativeRasterWgsl from '../shaders/photometric/tile-radiative-raster.wgsl?raw';
+import skyAndLensingWgsl from '../shaders/photometric/sky-and-lensing.wgsl?raw';
 import defaultsRaw from './procedural_defaults.json';
 import {
   cameraFocalPx,
   cameraRefOrigin,
   cameraRotationMatrix,
   cameraScalePx,
-  computeSharedViewDepthSlabs,
   type CameraState,
 } from '../rosse-core/camera';
+import { compileLensAndSkyUniforms } from './lensing';
 import {
   FourArySplatHierarchy,
   type HierarchyDebugSnapshot,
@@ -23,9 +24,15 @@ import {
 import { generateProceduralSplats, type GeneratedSplatBuffers } from './procedural';
 import { BAND_LUT_TOTAL_VEC4S, compileBandLut } from './spectra';
 import {
-  PROJECTED_SPLAT_2D_FLOATS,
+  CameraStarfieldRefiner,
+  type CameraStarfieldStats,
+  type OctreeCellDebugBox,
+} from './subsystems/camera-starfield';
+import { tierBudgets } from './subsystems/galaxy-field';
+import {
   RADIATIVE_SPLAT_3D_FLOATS,
   SPLAT_RESIDUAL_FLOATS,
+  TILE_PROJECTED_PRIM_FLOATS,
   type ObsState,
   type ProceduralGalaxyParams,
 } from './types';
@@ -38,11 +45,16 @@ function resolveShaderImports(src: string): string {
     .replace(/^\/\/\s*#import\s+\.\.\/\.\.\/rosse-core\/noise\.wgsl\s*$/gm, noiseResolved);
 }
 
+const TILE_SIZE_PX = 16;
+const MAX_TILE_PAIRS = 12582912; // 12.58M sorted (depth_u32, prim_idx_u32) pairs = 96 MB (< 128 MB WebGPU baseline limit)
+const MAX_LOD_PASSES = 4; // 4 x 256-byte-aligned uniform slots for causal per-level L1 -> L2 -> L3 dispatch
+
 export interface FrameTelemetry {
   backend: 'webgpu' | 'canvas2d-fallback';
   baseSplatCount: number;
   activeSplatCount: number;
   hierarchy: HierarchyStats;
+  starfield: CameraStarfieldStats;
   modelRebuilds: number;
   cpuMs: number;
   frameMs: number;
@@ -52,12 +64,12 @@ export interface FrameTelemetry {
 export interface ParityFixtureInput {
   splatsBytes: Uint8Array;
   residualsBytes: Uint8Array;
-  dustPackedF16Bytes: Uint8Array; // (nz/4, ny, nx, 4) uint16 f16 raw bytes
-  dustNx: number;
-  dustNy: number;
-  dustNz: number;
-  dustBoundsXy: number;
-  dustBoundsZ: number;
+  dustPackedF16Bytes?: Uint8Array;
+  dustNx?: number;
+  dustNy?: number;
+  dustNz?: number;
+  dustBoundsXy?: number;
+  dustBoundsZ?: number;
   numSplats: number;
   camera: CameraState;
   obs: ObsState;
@@ -70,39 +82,54 @@ export class PhotometricGalaxyRenderer {
   private format: GPUTextureFormat = 'bgra8unorm';
   private hasFloat32Blendable = false;
 
-  // Compute & render pipelines
-  private dustPipe: GPUComputePipeline | null = null;
+  // Compute & presentation pipelines
   private lodPipe: GPUComputePipeline | null = null;
-  private projPipe: GPUComputePipeline | null = null;
-  private drawPipe: GPURenderPipeline | null = null;
-  private composeDisplayPipe: GPURenderPipeline | null = null;
-  private composeLinearPipe: GPURenderPipeline | null = null;
+  private clearTilesPipe: GPUComputePipeline | null = null;
+  private cullCountPipe: GPUComputePipeline | null = null;
+  private prefixTilesPipe: GPUComputePipeline | null = null;
+  private scatterTilesPipe: GPUComputePipeline | null = null;
+  private sortTilesPipe: GPUComputePipeline | null = null;
+  private rasterTilesPipe: GPUComputePipeline | null = null;
+  private skyDisplayPipe: GPURenderPipeline | null = null;
+  private skyLinearPipe: GPURenderPipeline | null = null;
 
-  // Persistent GPU buffers & textures
-  private dustTex: GPUTexture | null = null;
-  private dustTexDims = '';
-  private dustSampler: GPUSampler | null = null;
-  private slabTexs: GPUTexture[] = [];
-  private slabSizeKey = '';
-
+  // Persistent GPU uniform & LUT buffers
   private obsBuf: GPUBuffer | null = null;
-  private dustUniformBuf: GPUBuffer | null = null;
+  private skyExtraBuf: GPUBuffer | null = null;
   private bandLutBuf: GPUBuffer | null = null;
   private lodUniformBuf: GPUBuffer | null = null;
   private spawnQueueBuf: GPUBuffer | null = null;
 
+  // Persistent GPU primitive & tile buffers
   private splatsBuf: GPUBuffer | null = null;
   private residualsBuf: GPUBuffer | null = null;
   private lodWeightsBuf: GPUBuffer | null = null;
-  private projBuf: GPUBuffer | null = null;
+  private projPrimsBuf: GPUBuffer | null = null;
+  private tileBoundsBuf: GPUBuffer | null = null;
   private allocatedSplatSlots = 0;
 
+  private tileCountsBuf: GPUBuffer | null = null;
+  private tileOffsetsBuf: GPUBuffer | null = null;
+  private tileCapsBuf: GPUBuffer | null = null;
+  private tileCursorsBuf: GPUBuffer | null = null;
+  private tileEntriesBuf: GPUBuffer | null = null;
+  private allocatedTiles = 0;
+
+  private fgEmissionBuf: GPUBuffer | null = null;
+  private fgTransBuf: GPUBuffer | null = null;
+  private allocatedPixels = 0;
+
   private readonly hierarchy: FourArySplatHierarchy;
+  private readonly starfield: CameraStarfieldRefiner;
   private lodWeightsCpu = new Float32Array(0);
+  private dynamicStarsCpu = new Float32Array(0);
   private spawnTasksWords = new Uint32Array(0);
 
   private lastModelKey = '';
+  private lastLutKey = '';
   private currentData: GeneratedSplatBuffers | null = null;
+  private currentBaseStarCount = 0;
+  private currentDynamicCap = 0;
   private modelRebuilds = 0;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -116,6 +143,7 @@ export class PhotometricGalaxyRenderer {
       rFadePx: defaultsRaw.hierarchy.r_fade_px,
       etaSpread: defaultsRaw.hierarchy.eta_spread,
     });
+    this.starfield = new CameraStarfieldRefiner();
     this.spawnTasksWords = new Uint32Array(Math.max(1024, this.hierarchy.maxSpawnsPerFrame) * 4);
   }
 
@@ -134,7 +162,18 @@ export class PhotometricGalaxyRenderer {
       requiredFeatures.push('float32-blendable');
     }
 
-    const device = await adapter.requestDevice({ requiredFeatures });
+    const canUse32kWg = adapter.limits.maxComputeWorkgroupStorageSize >= 32768;
+    const device = await adapter.requestDevice({
+      requiredFeatures,
+      requiredLimits: canUse32kWg ? { maxComputeWorkgroupStorageSize: 32768 } : undefined,
+    });
+    const adaptWgCap = (wgslCode: string): string =>
+      canUse32kWg
+        ? wgslCode
+        : wgslCode
+            .replace('const MAX_PRIMS_PER_TILE: u32 = 4096u;', 'const MAX_PRIMS_PER_TILE: u32 = 2048u;')
+            .replace('array<u32, 4096>', 'array<u32, 2048>')
+            .replace('array<u32, 4096>', 'array<u32, 2048>');
     this.device = device;
     device.lost.then(() => {
       this.device = null;
@@ -146,13 +185,6 @@ export class PhotometricGalaxyRenderer {
     this.format = navigator.gpu.getPreferredCanvasFormat();
     ctx.configure({ device, format: this.format, alphaMode: 'opaque' });
 
-    this.dustPipe = device.createComputePipeline({
-      layout: 'auto',
-      compute: {
-        module: device.createShaderModule({ code: resolveShaderImports(dustVolumeWgsl) }),
-        entryPoint: 'main',
-      },
-    });
     this.lodPipe = device.createComputePipeline({
       layout: 'auto',
       compute: {
@@ -160,60 +192,65 @@ export class PhotometricGalaxyRenderer {
         entryPoint: 'main',
       },
     });
-    this.projPipe = device.createComputePipeline({
+
+    this.cullCountPipe = device.createComputePipeline({
       layout: 'auto',
       compute: {
-        module: device.createShaderModule({ code: resolveShaderImports(splatProjectWgsl) }),
+        module: device.createShaderModule({ code: resolveShaderImports(tileCullCountWgsl) }),
         entryPoint: 'main',
       },
     });
 
-    const drawMod = device.createShaderModule({ code: resolveShaderImports(splatDrawWgsl) });
-    const additiveTarget: GPUColorTargetState = {
-      format: 'rgba16float',
-      blend: {
-        color: { srcFactor: 'one', dstFactor: 'one', operation: 'add' },
-        alpha: { srcFactor: 'one', dstFactor: 'one', operation: 'add' },
-      },
-    };
-    this.drawPipe = device.createRenderPipeline({
+    const prefixScatterMod = device.createShaderModule({
+      code: adaptWgCap(resolveShaderImports(tilePrefixScatterWgsl)),
+    });
+    this.clearTilesPipe = device.createComputePipeline({
       layout: 'auto',
-      vertex: { module: drawMod, entryPoint: 'vs_main' },
-      fragment: {
-        module: drawMod,
-        entryPoint: 'fs_main',
-        // 4 x rgba16float = 32 bytes/sample (Core WebGPU baseline limit)
-        targets: [additiveTarget, additiveTarget, additiveTarget, additiveTarget],
-      },
-      primitive: { topology: 'triangle-strip' },
+      compute: { module: prefixScatterMod, entryPoint: 'clear_tiles' },
+    });
+    this.prefixTilesPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: { module: prefixScatterMod, entryPoint: 'prefix_sum_tiles' },
+    });
+    this.scatterTilesPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: { module: prefixScatterMod, entryPoint: 'scatter_tiles' },
     });
 
-    const compMod = device.createShaderModule({ code: resolveShaderImports(radiativeComposeWgsl) });
-    this.composeDisplayPipe = device.createRenderPipeline({
+    this.sortTilesPipe = device.createComputePipeline({
       layout: 'auto',
-      vertex: { module: compMod, entryPoint: 'vs_main' },
-      fragment: { module: compMod, entryPoint: 'fs_main', targets: [{ format: this.format }] },
-    });
-    this.composeLinearPipe = device.createRenderPipeline({
-      layout: 'auto',
-      vertex: { module: compMod, entryPoint: 'vs_main' },
-      fragment: { module: compMod, entryPoint: 'fs_main', targets: [{ format: 'rgba32float' }] },
+      compute: {
+        module: device.createShaderModule({ code: adaptWgCap(resolveShaderImports(tileSortWgsl)) }),
+        entryPoint: 'main',
+      },
     });
 
-    this.dustSampler = device.createSampler({
-      magFilter: 'linear',
-      minFilter: 'linear',
-      addressModeU: 'clamp-to-edge',
-      addressModeV: 'clamp-to-edge',
-      addressModeW: 'clamp-to-edge',
+    this.rasterTilesPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: {
+        module: device.createShaderModule({ code: resolveShaderImports(tileRadiativeRasterWgsl) }),
+        entryPoint: 'main',
+      },
+    });
+
+    const skyMod = device.createShaderModule({ code: resolveShaderImports(skyAndLensingWgsl) });
+    this.skyDisplayPipe = device.createRenderPipeline({
+      layout: 'auto',
+      vertex: { module: skyMod, entryPoint: 'vs_main' },
+      fragment: { module: skyMod, entryPoint: 'fs_main', targets: [{ format: this.format }] },
+    });
+    this.skyLinearPipe = device.createRenderPipeline({
+      layout: 'auto',
+      vertex: { module: skyMod, entryPoint: 'vs_main' },
+      fragment: { module: skyMod, entryPoint: 'fs_main', targets: [{ format: 'rgba32float' }] },
     });
 
     this.obsBuf = device.createBuffer({
       size: 256,
       usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
     });
-    this.dustUniformBuf = device.createBuffer({
-      size: 80, // 5 x vec4<f32>
+    this.skyExtraBuf = device.createBuffer({
+      size: 64,
       usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
     });
     this.bandLutBuf = device.createBuffer({
@@ -221,61 +258,30 @@ export class PhotometricGalaxyRenderer {
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
     this.lodUniformBuf = device.createBuffer({
-      size: 32,
+      size: MAX_LOD_PASSES * 256,
       usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
     });
     this.spawnQueueBuf = device.createBuffer({
       size: Math.max(1024, this.hierarchy.maxSpawnsPerFrame) * 16,
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
-
-    this.ensureDustTexture(128, 128, 32);
-    return 'webgpu';
-  }
-
-  private ensureDustTexture(nx: number, ny: number, nz: number): void {
-    if (!this.device) return;
-    const key = `${nx}x${ny}x${nz}`;
-    if (this.dustTex && this.dustTexDims === key) return;
-    this.dustTex?.destroy();
-    this.dustTex = this.device.createTexture({
-      size: [nx, ny, nz >> 2],
-      dimension: '3d',
-      format: 'rgba16float',
-      usage:
-        GPUTextureUsage.STORAGE_BINDING |
-        GPUTextureUsage.TEXTURE_BINDING |
-        GPUTextureUsage.COPY_DST,
+    this.tileEntriesBuf = device.createBuffer({
+      size: MAX_TILE_PAIRS * 8,
+      usage: GPUBufferUsage.STORAGE,
     });
-    this.dustTexDims = key;
-  }
 
-  private ensureSlabTextures(width: number, height: number): void {
-    if (!this.device) return;
-    const key = `${width}x${height}`;
-    if (this.slabTexs.length === 4 && this.slabSizeKey === key) return;
-    for (const t of this.slabTexs) t.destroy();
-    this.slabTexs = [];
-    for (let m = 0; m < 4; m++) {
-      this.slabTexs.push(
-        this.device.createTexture({
-          size: [width, height],
-          format: 'rgba16float',
-          usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING,
-        }),
-      );
-    }
-    this.slabSizeKey = key;
+    return 'webgpu';
   }
 
   private ensureSplatBuffers(totalSlots: number): void {
     if (!this.device) return;
     if (this.splatsBuf && this.allocatedSplatSlots >= totalSlots) return;
-    const cap = Math.max(totalSlots, 2048);
+    const cap = Math.max(totalSlots, 4096);
     this.splatsBuf?.destroy();
     this.residualsBuf?.destroy();
     this.lodWeightsBuf?.destroy();
-    this.projBuf?.destroy();
+    this.projPrimsBuf?.destroy();
+    this.tileBoundsBuf?.destroy();
 
     this.splatsBuf = this.device.createBuffer({
       size: cap * RADIATIVE_SPLAT_3D_FLOATS * 4,
@@ -289,58 +295,124 @@ export class PhotometricGalaxyRenderer {
       size: cap * 4,
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
-    this.projBuf = this.device.createBuffer({
-      size: cap * PROJECTED_SPLAT_2D_FLOATS * 4,
+    this.projPrimsBuf = this.device.createBuffer({
+      size: cap * TILE_PROJECTED_PRIM_FLOATS * 4,
+      usage: GPUBufferUsage.STORAGE,
+    });
+    this.tileBoundsBuf = this.device.createBuffer({
+      size: cap * 16,
       usage: GPUBufferUsage.STORAGE,
     });
     this.lodWeightsCpu = new Float32Array(new ArrayBuffer(cap * 4));
     this.allocatedSplatSlots = cap;
   }
 
+  private ensureViewportBuffers(width: number, height: number): {
+    tilesX: number;
+    tilesY: number;
+    numTiles: number;
+  } {
+    const tilesX = Math.max(1, Math.ceil(width / TILE_SIZE_PX));
+    const tilesY = Math.max(1, Math.ceil(height / TILE_SIZE_PX));
+    const numTiles = tilesX * tilesY;
+    const numPixels = width * height;
+
+    if (this.device) {
+      if (!this.tileCountsBuf || this.allocatedTiles < numTiles) {
+        const capTiles = Math.max(numTiles, 1024);
+        this.tileCountsBuf?.destroy();
+        this.tileOffsetsBuf?.destroy();
+        this.tileCapsBuf?.destroy();
+        this.tileCursorsBuf?.destroy();
+
+        this.tileCountsBuf = this.device.createBuffer({
+          size: capTiles * 4,
+          usage: GPUBufferUsage.STORAGE,
+        });
+        this.tileOffsetsBuf = this.device.createBuffer({
+          size: capTiles * 4,
+          usage: GPUBufferUsage.STORAGE,
+        });
+        this.tileCapsBuf = this.device.createBuffer({
+          size: capTiles * 4,
+          usage: GPUBufferUsage.STORAGE,
+        });
+        this.tileCursorsBuf = this.device.createBuffer({
+          size: capTiles * 4,
+          usage: GPUBufferUsage.STORAGE,
+        });
+        this.allocatedTiles = capTiles;
+      }
+
+      if (!this.fgEmissionBuf || this.allocatedPixels < numPixels) {
+        const capPix = Math.max(numPixels, 65536);
+        this.fgEmissionBuf?.destroy();
+        this.fgTransBuf?.destroy();
+        this.fgEmissionBuf = this.device.createBuffer({
+          size: capPix * 16,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
+        });
+        this.fgTransBuf = this.device.createBuffer({
+          size: capPix * 16,
+          usage: GPUBufferUsage.STORAGE,
+        });
+        this.allocatedPixels = capPix;
+      }
+    }
+
+    return { tilesX, tilesY, numTiles };
+  }
+
   private writeObsAndLutBuffers(
+    params: ProceduralGalaxyParams,
     camera: CameraState,
     obs: ObsState,
     activeSlots: number,
-    dustBoundsXy: number,
-    dustBoundsZ: number,
-    dustNx: number,
-    dustNz: number,
+    tilesX: number,
+    tilesY: number,
+    numTiles: number,
+    showCritCaustics = false,
   ): void {
-    if (!this.device || !this.obsBuf || !this.bandLutBuf) return;
+    if (!this.device || !this.obsBuf || !this.bandLutBuf || !this.skyExtraBuf) return;
 
+    const lutKey = `${obs.surveyPreset}:${obs.bandIds.join(',')}:${obs.bandWavelengthsUm.join(',')}:${obs.distanceMpc}:${obs.redshiftZ}:${obs.halphaNarrowbandWeight ?? ''}`;
     const compiledLut = compileBandLut(obs);
-    this.device.queue.writeBuffer(this.bandLutBuf, 0, compiledLut.lut);
+    if (lutKey !== this.lastLutKey) {
+      this.device.queue.writeBuffer(this.bandLutBuf, 0, compiledLut.lut);
+      this.lastLutKey = lutKey;
+    }
+
+    const lensSky = compileLensAndSkyUniforms(params, camera, obs, showCritCaustics);
+    this.device.queue.writeBuffer(this.skyExtraBuf, 0, lensSky.extraUniformF32);
 
     const rCam = cameraRotationMatrix(camera);
     const scalePx = cameraScalePx(camera);
     const focalPx = cameraFocalPx(camera);
     const refOrig = cameraRefOrigin(camera);
     const isFly = camera.mode === 'fly';
-    const nearClip = Math.max(camera.nearClip ?? 0.035, 0.02);
-    const slabs = computeSharedViewDepthSlabs(camera, dustBoundsXy, dustBoundsZ);
+    const nearClip = Math.max(camera.nearClip ?? 0.02, 0.012);
 
     const obsBytes = new ArrayBuffer(256);
     const f32 = new Float32Array(obsBytes);
     const u32 = new Uint32Array(obsBytes);
 
-    // cam_r0..2
     f32.set([rCam[0] ?? 1, rCam[1] ?? 0, rCam[2] ?? 0, camera.width * 0.5], 0);
     f32.set([rCam[3] ?? 0, rCam[4] ?? 1, rCam[5] ?? 0, camera.height * 0.5], 4);
     f32.set([rCam[6] ?? 0, rCam[7] ?? 0, rCam[8] ?? 1, scalePx], 8);
-    // inv_cam_r0..2 = R_cam^T + ref_origin.xyz (panGal in Orbit, flyPos in Fly)
+
     f32.set([rCam[0] ?? 1, rCam[3] ?? 0, rCam[6] ?? 0, refOrig[0] ?? 0], 12);
     f32.set([rCam[1] ?? 0, rCam[4] ?? 1, rCam[7] ?? 0, refOrig[1] ?? 0], 16);
     f32.set([rCam[2] ?? 0, rCam[5] ?? 0, rCam[8] ?? 1, refOrig[2] ?? 0], 20);
-    // screen_cfg
+
     f32.set([camera.width, camera.height, camera.persp, obs.displayPsfSigmaPx], 24);
-    // flux_cfg
-    f32.set([obs.exposureScale, 1e-3, 0.008, obs.enableDust ? 1.0 : 0.0], 28);
-    // dust_bounds
-    f32.set([dustBoundsXy, dustBoundsZ, dustNx, dustNz], 32);
+    // flux_cfg: x = base_scale_256, y = flux_cut_eps, z = min_scale_3d, w = enable_dust
+    f32.set([camera.baseScale256, 1e-3, 0.008, obs.enableDust ? 1.0 : 0.0], 28);
+    // tile_cfg: x = tiles_x, y = tiles_y, z = num_tiles, w = max_tile_pairs
+    f32.set([tilesX, tilesY, numTiles, MAX_TILE_PAIRS], 32);
     // k_ext_flags
     f32.set([compiledLut.kExt[0], compiledLut.kExt[1], compiledLut.kExt[2], obs.provenanceFilter], 36);
-    // slab_z_bounds
-    f32.set(slabs, 40);
+    // lens_cfg0
+    f32.set(lensSky.lensCfg0, 40);
     // display_weights
     f32.set(
       [
@@ -351,12 +423,15 @@ export class PhotometricGalaxyRenderer {
       ],
       44,
     );
-    // reserved0: x = proj_mode (0=orbit, 1=pinhole_fly), y = focal_px, z = near_clip, w = 0
-    f32.set([isFly ? 1.0 : 0.0, focalPx, nearClip, 0.0], 48);
-    // counts_pad at offset 60 u32s (byte 240..255)
-    const stepsPerSlab = Math.min(Math.max(Math.round(obs.dustStepsPerSlab ?? 10), 4), 24);
+    // reserved0: x = proj_mode, y = focal_px, z = near_clip, w = exposure_scale
+    f32.set([isFly ? 1.0 : 0.0, focalPx, nearClip, obs.exposureScale], 48);
+    // lens_cfg1
+    f32.set(lensSky.lensCfg1, 52);
+    // sky_cfg
+    f32.set(lensSky.skyCfg, 56);
+    // counts_pad: x = num_splats, y = galaxy_seed, z = present_mode, w = debug_mode
     const dbgMode = obs.presentMode === 1 ? (obs.shaderDebugMode ?? 0) : 0;
-    u32.set([activeSlots >>> 0, stepsPerSlab, obs.presentMode, dbgMode], 60);
+    u32.set([activeSlots >>> 0, params.seed >>> 0, obs.presentMode, dbgMode], 60);
 
     this.device.queue.writeBuffer(this.obsBuf, 0, obsBytes);
   }
@@ -370,15 +445,34 @@ export class PhotometricGalaxyRenderer {
     this.lastModelKey = key;
     this.modelRebuilds++;
 
+    const { baseStars, baseCount } = this.starfield.setModel(
+      key,
+      data.structureCtx,
+      data.resolvedStarLum1e6LsunR,
+    );
+    this.currentBaseStarCount = baseCount;
+    const budgets = tierBudgets(params.qualityTier);
+    this.currentDynamicCap = baseCount > 0 ? budgets.octreeDynamicCap : 0;
+    if (this.dynamicStarsCpu.length < this.currentDynamicCap * RADIATIVE_SPLAT_3D_FLOATS) {
+      this.dynamicStarsCpu = new Float32Array(
+        new ArrayBuffer(Math.max(1, this.currentDynamicCap) * RADIATIVE_SPLAT_3D_FLOATS * 4),
+      );
+    }
+
     if (!this.device) return;
-    this.ensureDustTexture(128, 128, 32);
-    const totalSlots = data.count + this.hierarchy.childPoolCapacity;
+    const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
+    const totalSlots = macroAndLodSlots + baseCount + this.currentDynamicCap;
     this.ensureSplatBuffers(totalSlots);
 
-    // Zero child residual slots once on resize/rebuild, upload base L0 splats & residuals
+    // Zero entire splat & residual pools on rebuild so unoccupied child LOD slots never retain stale presets
+    const zeroSplats = new Float32Array(new ArrayBuffer(totalSlots * RADIATIVE_SPLAT_3D_FLOATS * 4));
+    zeroSplats.set(data.splats, 0);
+    if (baseCount > 0) {
+      zeroSplats.set(baseStars, macroAndLodSlots * RADIATIVE_SPLAT_3D_FLOATS);
+    }
     const zeroRes = new Float32Array(new ArrayBuffer(totalSlots * SPLAT_RESIDUAL_FLOATS * 4));
     zeroRes.set(data.residuals, 0);
-    this.device.queue.writeBuffer(this.splatsBuf!, 0, data.splats);
+    this.device.queue.writeBuffer(this.splatsBuf!, 0, zeroSplats);
     this.device.queue.writeBuffer(this.residualsBuf!, 0, zeroRes);
 
     this.hierarchy.setBaseScene(
@@ -387,49 +481,6 @@ export class PhotometricGalaxyRenderer {
       params.seed,
       defaultsRaw.hierarchy.brick_size,
     );
-
-    // Dispatch 128 x 128 x 8 rgba16float 3D dust density grid build once on model change
-    const armsEff = params.unrestricted ? params.arms : Math.min(params.arms, 6);
-    const du = new Float32Array([
-      params.dust,
-      data.hRDust,
-      data.hZDust,
-      params.armStrength,
-      armsEff,
-      params.pitchDeg,
-      params.bar,
-      params.barLen,
-      (params.barAngleDeg * Math.PI) / 180,
-      0.45,
-      params.scaffoldOnly ? 1.0 : 0.0,
-      params.seed >>> 0,
-      4.5,
-      0.6,
-      128.0,
-      32.0,
-      params.ring,
-      data.ringREff,
-      0.0,
-      0.0,
-    ]);
-    this.device.queue.writeBuffer(this.dustUniformBuf!, 0, du);
-
-    const enc = this.device.createCommandEncoder();
-    const pass = enc.beginComputePass();
-    pass.setPipeline(this.dustPipe!);
-    pass.setBindGroup(
-      0,
-      this.device.createBindGroup({
-        layout: this.dustPipe!.getBindGroupLayout(0),
-        entries: [
-          { binding: 0, resource: { buffer: this.dustUniformBuf! } },
-          { binding: 1, resource: this.dustTex!.createView() },
-        ],
-      }),
-    );
-    pass.dispatchWorkgroups(16, 16, 8);
-    pass.end();
-    this.device.queue.submit([enc.finish()]);
   }
 
   getHierarchy(): FourArySplatHierarchy {
@@ -440,11 +491,147 @@ export class PhotometricGalaxyRenderer {
     return this.hierarchy.getDebugSnapshot();
   }
 
+  getDebugOctreeBoxes(): readonly OctreeCellDebugBox[] {
+    return this.starfield.getDebugOctreeBoxes();
+  }
+
+  private encodeTileRadiativePasses(
+    enc: GPUCommandEncoder,
+    activeSlots: number,
+    tilesX: number,
+    tilesY: number,
+    numTiles: number,
+  ): void {
+    const dev = this.device!;
+
+    // Pass 1a: Clear tile counts & cursors
+    const clearPass = enc.beginComputePass();
+    clearPass.setPipeline(this.clearTilesPipe!);
+    clearPass.setBindGroup(
+      0,
+      dev.createBindGroup({
+        layout: this.clearTilesPipe!.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: this.obsBuf! } },
+          { binding: 2, resource: { buffer: this.tileCountsBuf! } },
+          { binding: 4, resource: { buffer: this.tileCapsBuf! } },
+          { binding: 5, resource: { buffer: this.tileCursorsBuf! } },
+        ],
+      }),
+    );
+    clearPass.dispatchWorkgroups(Math.ceil(numTiles / 256));
+    clearPass.end();
+
+    // Pass 1b: 3DGRT ellipsoid setup, BandLutBuffer eval, frustum cull, and per-tile counting
+    const cullPass = enc.beginComputePass();
+    cullPass.setPipeline(this.cullCountPipe!);
+    cullPass.setBindGroup(
+      0,
+      dev.createBindGroup({
+        layout: this.cullCountPipe!.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: this.obsBuf! } },
+          { binding: 1, resource: { buffer: this.splatsBuf! } },
+          { binding: 2, resource: { buffer: this.residualsBuf! } },
+          { binding: 3, resource: { buffer: this.bandLutBuf! } },
+          { binding: 4, resource: { buffer: this.lodWeightsBuf! } },
+          { binding: 5, resource: { buffer: this.projPrimsBuf! } },
+          { binding: 6, resource: { buffer: this.tileBoundsBuf! } },
+          { binding: 7, resource: { buffer: this.tileCountsBuf! } },
+        ],
+      }),
+    );
+    cullPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
+    cullPass.end();
+
+    // Pass 2: Single-workgroup exclusive prefix sum across tiles
+    const prefPass = enc.beginComputePass();
+    prefPass.setPipeline(this.prefixTilesPipe!);
+    prefPass.setBindGroup(
+      0,
+      dev.createBindGroup({
+        layout: this.prefixTilesPipe!.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: this.obsBuf! } },
+          { binding: 2, resource: { buffer: this.tileCountsBuf! } },
+          { binding: 3, resource: { buffer: this.tileOffsetsBuf! } },
+          { binding: 4, resource: { buffer: this.tileCapsBuf! } },
+          { binding: 5, resource: { buffer: this.tileCursorsBuf! } },
+        ],
+      }),
+    );
+    prefPass.dispatchWorkgroups(1);
+    prefPass.end();
+
+    // Pass 3: Atomic scatter into contiguous per-tile slices
+    const scatPass = enc.beginComputePass();
+    scatPass.setPipeline(this.scatterTilesPipe!);
+    scatPass.setBindGroup(
+      0,
+      dev.createBindGroup({
+        layout: this.scatterTilesPipe!.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: this.obsBuf! } },
+          { binding: 1, resource: { buffer: this.tileBoundsBuf! } },
+          { binding: 2, resource: { buffer: this.tileCountsBuf! } },
+          { binding: 3, resource: { buffer: this.tileOffsetsBuf! } },
+          { binding: 4, resource: { buffer: this.tileCapsBuf! } },
+          { binding: 5, resource: { buffer: this.tileCursorsBuf! } },
+          { binding: 6, resource: { buffer: this.tileEntriesBuf! } },
+        ],
+      }),
+    );
+    scatPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
+    scatPass.end();
+
+    // Pass 4: Deterministic workgroup-local Bitonic Sort per 16x16 tile
+    const sortPass = enc.beginComputePass();
+    sortPass.setPipeline(this.sortTilesPipe!);
+    sortPass.setBindGroup(
+      0,
+      dev.createBindGroup({
+        layout: this.sortTilesPipe!.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: this.obsBuf! } },
+          { binding: 1, resource: { buffer: this.tileOffsetsBuf! } },
+          { binding: 2, resource: { buffer: this.tileCursorsBuf! } },
+          { binding: 3, resource: { buffer: this.tileCapsBuf! } },
+          { binding: 4, resource: { buffer: this.tileEntriesBuf! } },
+        ],
+      }),
+    );
+    sortPass.dispatchWorkgroups(numTiles);
+    sortPass.end();
+
+    // Pass 5: 16x16 shared-memory front-to-back f32 3DGRT radiative integrator
+    const rastPass = enc.beginComputePass();
+    rastPass.setPipeline(this.rasterTilesPipe!);
+    rastPass.setBindGroup(
+      0,
+      dev.createBindGroup({
+        layout: this.rasterTilesPipe!.getBindGroupLayout(0),
+        entries: [
+          { binding: 0, resource: { buffer: this.obsBuf! } },
+          { binding: 1, resource: { buffer: this.projPrimsBuf! } },
+          { binding: 2, resource: { buffer: this.tileOffsetsBuf! } },
+          { binding: 3, resource: { buffer: this.tileCapsBuf! } },
+          { binding: 4, resource: { buffer: this.tileEntriesBuf! } },
+          { binding: 5, resource: { buffer: this.fgEmissionBuf! } },
+          { binding: 6, resource: { buffer: this.fgTransBuf! } },
+          { binding: 7, resource: { buffer: this.tileCountsBuf! } },
+        ],
+      }),
+    );
+    rastPass.dispatchWorkgroups(tilesX, tilesY, 1);
+    rastPass.end();
+  }
+
   render(
     params: ProceduralGalaxyParams,
     camera: CameraState,
     obs: ObsState,
     collectDebug = false,
+    showCritCaustics = false,
   ): FrameTelemetry {
     const t0 = performance.now();
     const w = Math.max(64, Math.floor(camera.width));
@@ -461,16 +648,16 @@ export class PhotometricGalaxyRenderer {
       !this.device ||
       !this.context ||
       !this.lodPipe ||
-      !this.projPipe ||
-      !this.drawPipe ||
-      !this.composeDisplayPipe
+      !this.cullCountPipe ||
+      !this.rasterTilesPipe ||
+      !this.skyDisplayPipe
     ) {
       this.renderCanvas2DFallback(data, camera, obs);
       const dt = performance.now() - t0;
       return {
         backend: 'canvas2d-fallback',
-        baseSplatCount: data.count,
-        activeSplatCount: data.count,
+        baseSplatCount: data.count + this.currentBaseStarCount,
+        activeSplatCount: data.count + this.currentBaseStarCount,
         hierarchy: {
           activeL0: data.count,
           activeL1: 0,
@@ -483,6 +670,14 @@ export class PhotometricGalaxyRenderer {
           visibleBricks: 0,
           culledBricks: 0,
         },
+        starfield: {
+          baseStarCount: this.currentBaseStarCount,
+          dynamicPrimCount: 0,
+          activeOctreeLevels: 0,
+          cachedCells: 0,
+          cellHits: 0,
+          cellMisses: 0,
+        },
         modelRebuilds: this.modelRebuilds,
         cpuMs: dt,
         frameMs: dt,
@@ -490,15 +685,37 @@ export class PhotometricGalaxyRenderer {
       };
     }
 
-    this.ensureSlabTextures(w, h);
+    const { tilesX, tilesY, numTiles } = this.ensureViewportBuffers(w, h);
 
-    // Evaluate L0 -> L2/L3 4-ary hierarchy weights & newly spawned child blocks
+    // 1. Evaluate L0 -> L2 4-ary macro hierarchy weights
     const tCpu0 = performance.now();
-    const { tasks, activeTotalSlots, stats } = this.hierarchy.update(
+    const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
+    const { tasks, stats } = this.hierarchy.update(camera, this.lodWeightsCpu, collectDebug);
+
+    // 2. Enable persistent Level-0 galaxy resolved stars + update dynamic Level 1..5 camera octree
+    const baseStarEnd = macroAndLodSlots + this.currentBaseStarCount;
+    if (this.currentBaseStarCount > 0) {
+      this.lodWeightsCpu.fill(1.0, macroAndLodSlots, baseStarEnd);
+    }
+    const sfStats = this.starfield.updateDynamicOctree(
       camera,
+      this.dynamicStarsCpu,
       this.lodWeightsCpu,
+      baseStarEnd,
+      this.currentDynamicCap,
       collectDebug,
     );
+    if (sfStats.dynamicPrimCount > 0) {
+      this.device.queue.writeBuffer(
+        this.splatsBuf!,
+        baseStarEnd * RADIATIVE_SPLAT_3D_FLOATS * 4,
+        this.dynamicStarsCpu.buffer,
+        0,
+        sfStats.dynamicPrimCount * RADIATIVE_SPLAT_3D_FLOATS * 4,
+      );
+    }
+
+    const activeTotalSlots = baseStarEnd + sfStats.dynamicPrimCount;
     this.device.queue.writeBuffer(
       this.lodWeightsBuf!,
       0,
@@ -507,14 +724,25 @@ export class PhotometricGalaxyRenderer {
       activeTotalSlots * 4,
     );
 
-    this.writeObsAndLutBuffers(camera, obs, activeTotalSlots, 4.5, 0.6, 128, 32);
+    this.writeObsAndLutBuffers(
+      params,
+      camera,
+      obs,
+      activeTotalSlots,
+      tilesX,
+      tilesY,
+      numTiles,
+      showCritCaustics,
+    );
 
     const enc = this.device.createCommandEncoder();
 
-    // Optional Pass 0: Synthesise newly split L1/L2 tetrahedral children into unified splatsBuf
+    // Pass 0: Synthesise newly split L1 -> L2 -> L3 tetrahedral children in causal level order
+    // (separate compute pass per level guarantees L1 writes finish before L2 reads parent slots!)
     if (tasks.length > 0) {
-      for (let i = 0; i < tasks.length; i++) {
-        const t = tasks[i]!;
+      const sortedTasks = [...tasks].sort((a, b) => a.childLevel - b.childLevel);
+      for (let i = 0; i < sortedTasks.length; i++) {
+        const t = sortedTasks[i]!;
         const o = i * 4;
         this.spawnTasksWords[o + 0] = t.parentGlobalIndex >>> 0;
         this.spawnTasksWords[o + 1] = t.childSlotBase >>> 0;
@@ -526,82 +754,57 @@ export class PhotometricGalaxyRenderer {
         0,
         this.spawnTasksWords.buffer,
         0,
-        tasks.length * 16,
+        sortedTasks.length * 16,
       );
 
-      const lodUniBytes = new ArrayBuffer(32);
-      new Uint32Array(lodUniBytes, 0, 4).set([
-        params.seed >>> 0,
-        tasks.length >>> 0,
-        data.count >>> 0,
-        this.hierarchy.childPoolCapacity >>> 0,
-      ]);
-      new Float32Array(lodUniBytes, 16, 4).set([this.hierarchy.etaSpread, 0, 0, 0]);
-      this.device.queue.writeBuffer(this.lodUniformBuf!, 0, lodUniBytes);
+      let startIdx = 0;
+      let passSlot = 0;
+      while (startIdx < sortedTasks.length && passSlot < MAX_LOD_PASSES) {
+        const lvl = sortedTasks[startIdx]!.childLevel;
+        let endIdx = startIdx + 1;
+        while (endIdx < sortedTasks.length && sortedTasks[endIdx]!.childLevel === lvl) {
+          endIdx++;
+        }
+        const lvlCount = endIdx - startIdx;
+        const uniOffset = passSlot * 256;
 
-      const lPass = enc.beginComputePass();
-      lPass.setPipeline(this.lodPipe);
-      lPass.setBindGroup(
-        0,
-        this.device.createBindGroup({
-          layout: this.lodPipe.getBindGroupLayout(0),
-          entries: [
-            { binding: 0, resource: { buffer: this.lodUniformBuf! } },
-            { binding: 1, resource: { buffer: this.spawnQueueBuf! } },
-            { binding: 2, resource: { buffer: this.splatsBuf! } },
-          ],
-        }),
-      );
-      lPass.dispatchWorkgroups(Math.ceil(tasks.length / 64));
-      lPass.end();
+        const lodUniBytes = new ArrayBuffer(32);
+        new Uint32Array(lodUniBytes, 0, 4).set([
+          params.seed >>> 0,
+          lvlCount >>> 0,
+          data.count >>> 0,
+          this.hierarchy.childPoolCapacity >>> 0,
+        ]);
+        new Float32Array(lodUniBytes, 16, 4).set([this.hierarchy.etaSpread, startIdx, 0, 0]);
+        this.device.queue.writeBuffer(this.lodUniformBuf!, uniOffset, lodUniBytes);
+
+        const lPass = enc.beginComputePass();
+        lPass.setPipeline(this.lodPipe);
+        lPass.setBindGroup(
+          0,
+          this.device.createBindGroup({
+            layout: this.lodPipe.getBindGroupLayout(0),
+            entries: [
+              { binding: 0, resource: { buffer: this.lodUniformBuf!, offset: uniOffset, size: 32 } },
+              { binding: 1, resource: { buffer: this.spawnQueueBuf! } },
+              { binding: 2, resource: { buffer: this.splatsBuf! } },
+            ],
+          }),
+        );
+        lPass.dispatchWorkgroups(Math.ceil(lvlCount / 64));
+        lPass.end();
+
+        startIdx = endIdx;
+        passSlot++;
+      }
     }
 
     const cpuMs = performance.now() - tCpu0;
 
-    // Pass 1: Project active L0..L2 splats + 4-slab view-depth erf weights
-    const pPass = enc.beginComputePass();
-    pPass.setPipeline(this.projPipe);
-    pPass.setBindGroup(
-      0,
-      this.device.createBindGroup({
-        layout: this.projPipe.getBindGroupLayout(0),
-        entries: [
-          { binding: 0, resource: { buffer: this.obsBuf! } },
-          { binding: 1, resource: { buffer: this.splatsBuf! } },
-          { binding: 2, resource: { buffer: this.residualsBuf! } },
-          { binding: 3, resource: { buffer: this.bandLutBuf! } },
-          { binding: 4, resource: { buffer: this.lodWeightsBuf! } },
-          { binding: 5, resource: { buffer: this.projBuf! } },
-        ],
-      }),
-    );
-    pPass.dispatchWorkgroups(Math.ceil(Math.max(activeTotalSlots, 1) / 64));
-    pPass.end();
+    // Passes 1..5: Tile-binned, Bitonic-sorted, 16x16 shared-memory front-to-back f32 3DGRT rasteriser
+    this.encodeTileRadiativePasses(enc, activeTotalSlots, tilesX, tilesY, numTiles);
 
-    // Pass 2: Single-pass 4-attachment rgba16float MRT additive splat rasterisation
-    const dPass = enc.beginRenderPass({
-      colorAttachments: this.slabTexs.map((tex) => ({
-        view: tex.createView(),
-        loadOp: 'clear' as const,
-        storeOp: 'store' as const,
-        clearValue: { r: 0, g: 0, b: 0, a: 0 },
-      })),
-    });
-    dPass.setPipeline(this.drawPipe);
-    dPass.setBindGroup(
-      0,
-      this.device.createBindGroup({
-        layout: this.drawPipe.getBindGroupLayout(0),
-        entries: [
-          { binding: 0, resource: { buffer: this.obsBuf! } },
-          { binding: 1, resource: { buffer: this.projBuf! } },
-        ],
-      }),
-    );
-    dPass.draw(4, activeTotalSlots);
-    dPass.end();
-
-    // Pass 3: Per-pixel 3D dust raymarch + 4-slab homogeneous radiative transfer + presentation
+    // Pass 6: Keeton NIE Lensing + 4-pi Cosmological Deep Field + MW Diffraction Spikes + Lupton HDR
     const cPass = enc.beginRenderPass({
       colorAttachments: [
         {
@@ -612,19 +815,16 @@ export class PhotometricGalaxyRenderer {
         },
       ],
     });
-    cPass.setPipeline(this.composeDisplayPipe);
+    cPass.setPipeline(this.skyDisplayPipe);
     cPass.setBindGroup(
       0,
       this.device.createBindGroup({
-        layout: this.composeDisplayPipe.getBindGroupLayout(0),
+        layout: this.skyDisplayPipe.getBindGroupLayout(0),
         entries: [
           { binding: 0, resource: { buffer: this.obsBuf! } },
-          { binding: 1, resource: this.slabTexs[0]!.createView() },
-          { binding: 2, resource: this.slabTexs[1]!.createView() },
-          { binding: 3, resource: this.slabTexs[2]!.createView() },
-          { binding: 4, resource: this.slabTexs[3]!.createView() },
-          { binding: 5, resource: this.dustTex!.createView() },
-          { binding: 6, resource: this.dustSampler! },
+          { binding: 1, resource: { buffer: this.skyExtraBuf! } },
+          { binding: 2, resource: { buffer: this.fgEmissionBuf! } },
+          { binding: 3, resource: { buffer: this.fgTransBuf! } },
         ],
       }),
     );
@@ -632,11 +832,14 @@ export class PhotometricGalaxyRenderer {
     cPass.end();
 
     this.device.queue.submit([enc.finish()]);
+
+    const macroActive = stats.activeL0 + stats.activeL1 + stats.activeL2 + (stats.activeL3 ?? 0);
     return {
       backend: 'webgpu',
-      baseSplatCount: data.count,
-      activeSplatCount: stats.activeL0 + stats.activeL1 + stats.activeL2 + (stats.activeL3 ?? 0),
+      baseSplatCount: data.count + this.currentBaseStarCount,
+      activeSplatCount: macroActive + this.currentBaseStarCount + sfStats.dynamicPrimCount,
       hierarchy: stats,
+      starfield: sfStats,
       modelRebuilds: this.modelRebuilds,
       cpuMs,
       frameMs: performance.now() - t0,
@@ -645,27 +848,25 @@ export class PhotometricGalaxyRenderer {
   }
 
   /**
-   * Canonical linear offscreen render + float32 GPU readback (`present_mode = 0`, `rgba32float`
-   * output, `L0` weights = `1.0`) for automated headless Playwright WebGPU <-> PyTorch parity tests.
+   * Canonical linear offscreen render + float32 GPU readback (`present_mode = 0`, pure `f32`
+   * foreground radiative integration) for headless Playwright WebGPU <-> PyTorch parity tests.
    * Returns planar `(3, H, W)` float32 linear flux in `nMgy / px`.
    */
-  async renderFixtureLinearReadback(fix: ParityFixtureInput): Promise<Float32Array> {
-    if (!this.device || !this.projPipe || !this.drawPipe || !this.composeLinearPipe) {
+  async renderFixtureLinearReadback(fix: ParityFixtureInput, seed = 7): Promise<Float32Array> {
+    if (!this.device || !this.cullCountPipe || !this.rasterTilesPipe || !this.skyLinearPipe) {
       throw new Error('WebGPU device not initialised for linear parity readback');
     }
-    this.lastModelKey = ''; // invalidate interactive model cache after fixture upload
+    this.lastModelKey = '';
+    this.lastLutKey = '';
     const w = Math.floor(fix.camera.width);
     const h = Math.floor(fix.camera.height);
-    this.ensureSlabTextures(w, h);
-    this.ensureDustTexture(fix.dustNx, fix.dustNy, fix.dustNz);
+    const { tilesX, tilesY, numTiles } = this.ensureViewportBuffers(w, h);
     this.ensureSplatBuffers(fix.numSplats);
 
     const splatCopy = new Uint8Array(new ArrayBuffer(fix.splatsBytes.byteLength));
     splatCopy.set(fix.splatsBytes);
     const resCopy = new Uint8Array(new ArrayBuffer(fix.residualsBytes.byteLength));
     resCopy.set(fix.residualsBytes);
-    const dustCopy = new Uint8Array(new ArrayBuffer(fix.dustPackedF16Bytes.byteLength));
-    dustCopy.set(fix.dustPackedF16Bytes);
 
     this.device.queue.writeBuffer(this.splatsBuf!, 0, splatCopy);
     this.device.queue.writeBuffer(this.residualsBuf!, 0, resCopy);
@@ -673,134 +874,55 @@ export class PhotometricGalaxyRenderer {
     ones.fill(1.0);
     this.device.queue.writeBuffer(this.lodWeightsBuf!, 0, ones);
 
-    this.device.queue.writeTexture(
-      { texture: this.dustTex! },
-      dustCopy,
-      { bytesPerRow: fix.dustNx * 8, rowsPerImage: fix.dustNy },
-      [fix.dustNx, fix.dustNy, fix.dustNz >> 2],
-    );
-
-    const linearObs: ObsState = { ...fix.obs, presentMode: 0, displayPsfSigmaPx: 0 };
+    const dummyParams = { seed } as ProceduralGalaxyParams;
+    const linearObs: ObsState = {
+      ...fix.obs,
+      presentMode: 0,
+      displayPsfSigmaPx: 0,
+      enableDeepField: false,
+      enableMilkyWayStars: false,
+      enableLensing: false,
+    };
     this.writeObsAndLutBuffers(
+      dummyParams,
       fix.camera,
       linearObs,
       fix.numSplats,
-      fix.dustBoundsXy,
-      fix.dustBoundsZ,
-      fix.dustNx,
-      fix.dustNz,
+      tilesX,
+      tilesY,
+      numTiles,
+      false,
     );
 
-    const outTex = this.device.createTexture({
-      size: [w, h],
-      format: 'rgba32float',
-      usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
-    });
-    const bytesPerRow = Math.ceil((w * 16) / 256) * 256;
+    const readBytes = w * h * 16;
     const readBuf = this.device.createBuffer({
-      size: bytesPerRow * h,
+      size: readBytes,
       usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
     });
 
     const enc = this.device.createCommandEncoder();
-
-    const pPass = enc.beginComputePass();
-    pPass.setPipeline(this.projPipe);
-    pPass.setBindGroup(
-      0,
-      this.device.createBindGroup({
-        layout: this.projPipe.getBindGroupLayout(0),
-        entries: [
-          { binding: 0, resource: { buffer: this.obsBuf! } },
-          { binding: 1, resource: { buffer: this.splatsBuf! } },
-          { binding: 2, resource: { buffer: this.residualsBuf! } },
-          { binding: 3, resource: { buffer: this.bandLutBuf! } },
-          { binding: 4, resource: { buffer: this.lodWeightsBuf! } },
-          { binding: 5, resource: { buffer: this.projBuf! } },
-        ],
-      }),
-    );
-    pPass.dispatchWorkgroups(Math.ceil(Math.max(fix.numSplats, 1) / 64));
-    pPass.end();
-
-    const dPass = enc.beginRenderPass({
-      colorAttachments: this.slabTexs.map((tex) => ({
-        view: tex.createView(),
-        loadOp: 'clear' as const,
-        storeOp: 'store' as const,
-        clearValue: { r: 0, g: 0, b: 0, a: 0 },
-      })),
-    });
-    dPass.setPipeline(this.drawPipe);
-    dPass.setBindGroup(
-      0,
-      this.device.createBindGroup({
-        layout: this.drawPipe.getBindGroupLayout(0),
-        entries: [
-          { binding: 0, resource: { buffer: this.obsBuf! } },
-          { binding: 1, resource: { buffer: this.projBuf! } },
-        ],
-      }),
-    );
-    dPass.draw(4, fix.numSplats);
-    dPass.end();
-
-    const cPass = enc.beginRenderPass({
-      colorAttachments: [
-        {
-          view: outTex.createView(),
-          loadOp: 'clear',
-          storeOp: 'store',
-          clearValue: { r: 0, g: 0, b: 0, a: 1 },
-        },
-      ],
-    });
-    cPass.setPipeline(this.composeLinearPipe);
-    cPass.setBindGroup(
-      0,
-      this.device.createBindGroup({
-        layout: this.composeLinearPipe.getBindGroupLayout(0),
-        entries: [
-          { binding: 0, resource: { buffer: this.obsBuf! } },
-          { binding: 1, resource: this.slabTexs[0]!.createView() },
-          { binding: 2, resource: this.slabTexs[1]!.createView() },
-          { binding: 3, resource: this.slabTexs[2]!.createView() },
-          { binding: 4, resource: this.slabTexs[3]!.createView() },
-          { binding: 5, resource: this.dustTex!.createView() },
-          { binding: 6, resource: this.dustSampler! },
-        ],
-      }),
-    );
-    cPass.draw(3);
-    cPass.end();
-
-    enc.copyTextureToBuffer({ texture: outTex }, { buffer: readBuf, bytesPerRow, rowsPerImage: h }, [
-      w,
-      h,
-      1,
-    ]);
+    this.encodeTileRadiativePasses(enc, fix.numSplats, tilesX, tilesY, numTiles);
+    enc.copyBufferToBuffer(this.fgEmissionBuf!, 0, readBuf, 0, readBytes);
     this.device.queue.submit([enc.finish()]);
 
     await readBuf.mapAsync(GPUMapMode.READ);
     const mapped = new Float32Array(readBuf.getMappedRange());
     const planar = new Float32Array(3 * h * w);
-    const floatsPerRow = bytesPerRow / 4;
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const srcOff = y * floatsPerRow + x * 4;
-        const dstIdx = y * w + x;
-        planar[0 * h * w + dstIdx] = mapped[srcOff + 0] ?? 0;
-        planar[1 * h * w + dstIdx] = mapped[srcOff + 1] ?? 0;
-        planar[2 * h * w + dstIdx] = mapped[srcOff + 2] ?? 0;
-      }
+    for (let idx = 0; idx < w * h; idx++) {
+      planar[0 * h * w + idx] = mapped[idx * 4 + 0] ?? 0;
+      planar[1 * h * w + idx] = mapped[idx * 4 + 1] ?? 0;
+      planar[2 * h * w + idx] = mapped[idx * 4 + 2] ?? 0;
     }
     readBuf.unmap();
     readBuf.destroy();
-    outTex.destroy();
     return planar;
   }
 
-  private renderCanvas2DFallback(data: GeneratedSplatBuffers, camera: CameraState, _obs: ObsState): void {
+  private renderCanvas2DFallback(
+    data: GeneratedSplatBuffers,
+    camera: CameraState,
+    _obs: ObsState,
+  ): void {
     const ctx = this.canvas.getContext('2d');
     if (!ctx) return;
     ctx.fillStyle = '#03050a';
@@ -808,7 +930,7 @@ export class PhotometricGalaxyRenderer {
     ctx.globalCompositeOperation = 'lighter';
     const rCam = cameraRotationMatrix(camera);
     const scalePx = cameraScalePx(camera);
-    for (let i = 0; i < data.count; i += 2) {
+    for (let i = 0; i < data.count; i += 4) {
       const o = i * RADIATIVE_SPLAT_3D_FLOATS;
       const x = (data.splats[o] ?? 0) - (camera.panGal[0] ?? 0);
       const y = (data.splats[o + 1] ?? 0) - (camera.panGal[1] ?? 0);

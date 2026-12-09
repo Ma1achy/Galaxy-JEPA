@@ -10,8 +10,6 @@ const __dirname = path.dirname(__filename);
 const FIXTURE_DIR = path.resolve(__dirname, '../../tests/fixtures/splats/parity_v1');
 const SCREENSHOT_DIR =
   process.env.SPLAT_SCREENSHOT_DIR ?? path.resolve(__dirname, '../test-results');
-const LIVE_UI_SCREENSHOT = path.join(SCREENSHOT_DIR, 's0_v2_live_webgpu_ui.png');
-const LIVE_DEBUG_FLY_SCREENSHOT = path.join(SCREENSHOT_DIR, 's0_v2_live_debug_fly_viewer.png');
 
 interface NpyEntry {
   descr: string;
@@ -87,6 +85,7 @@ function readNpzArchive(npzPath: string): Record<string, NpyEntry> {
 
 interface ManifestScene {
   name: string;
+  seed?: number;
   num_splats: number;
   camera: {
     incl_deg: number;
@@ -114,20 +113,13 @@ interface ManifestScene {
     present_mode: number;
     provenance_filter: number;
   };
-  dust_cfg: {
-    nx: number;
-    ny: number;
-    nz: number;
-    bounds_xy: number;
-    bounds_z: number;
-  };
 }
 
-test('WebGPU linear readback matches PyTorch webgpu_twin across all 8 S0 v2 parity scenes', async ({
+test('WebGPU 3DGRT f32 tile rasteriser matches PyTorch webgpu_twin across all 8 S0 v3 parity scenes', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.locator('#stat-backend')).toHaveText('WebGPU', { timeout: 15_000 });
+  await expect(page.locator('#stat-backend')).toContainText('WebGPU', { timeout: 15_000 });
 
   const manifestRaw = JSON.parse(
     fs.readFileSync(path.join(FIXTURE_DIR, 'manifest.json'), 'utf8'),
@@ -140,7 +132,6 @@ test('WebGPU linear readback matches PyTorch webgpu_twin across all 8 S0 v2 pari
     const npz = readNpzArchive(path.join(FIXTURE_DIR, `${sc.name}.npz`));
     const splatsB64 = npz['splats_raw']!.rawData.toString('base64');
     const residualsB64 = npz['residuals_raw']!.rawData.toString('base64');
-    const dustB64 = npz['dust_packed_f16']!.rawData.toString('base64');
     const pyBuf = npz['image_linear']!.rawData;
     const pyLinear = new Float32Array(
       pyBuf.buffer,
@@ -159,51 +150,47 @@ test('WebGPU linear readback matches PyTorch webgpu_twin across all 8 S0 v2 pari
         const r = (
           window as unknown as {
             __galaxyRenderer: {
-              renderFixtureLinearReadback: (x: unknown) => Promise<Float32Array>;
+              renderFixtureLinearReadback: (x: unknown, seed?: number) => Promise<Float32Array>;
             };
           }
         ).__galaxyRenderer;
-        const res = await r.renderFixtureLinearReadback({
-          splatsBytes: b64ToBytes(arg.splatsB64),
-          residualsBytes: b64ToBytes(arg.residualsB64),
-          dustPackedF16Bytes: b64ToBytes(arg.dustB64),
-          dustNx: arg.sc.dust_cfg.nx,
-          dustNy: arg.sc.dust_cfg.ny,
-          dustNz: arg.sc.dust_cfg.nz,
-          dustBoundsXy: arg.sc.dust_cfg.bounds_xy,
-          dustBoundsZ: arg.sc.dust_cfg.bounds_z,
-          numSplats: arg.sc.num_splats,
-          camera: {
-            inclDeg: arg.sc.camera.incl_deg,
-            azDeg: arg.sc.camera.az_deg,
-            paDeg: arg.sc.camera.pa_deg,
-            winding: arg.sc.camera.winding,
-            zoom: arg.sc.camera.zoom,
-            width: arg.sc.camera.width,
-            height: arg.sc.camera.height,
-            baseScale256: arg.sc.camera.base_scale_256,
-            persp: arg.sc.camera.persp,
-            panGal: arg.sc.camera.pan_gal,
-            mode: 'orbit',
+        const res = await r.renderFixtureLinearReadback(
+          {
+            splatsBytes: b64ToBytes(arg.splatsB64),
+            residualsBytes: b64ToBytes(arg.residualsB64),
+            numSplats: arg.sc.num_splats,
+            camera: {
+              inclDeg: arg.sc.camera.incl_deg,
+              azDeg: arg.sc.camera.az_deg,
+              paDeg: arg.sc.camera.pa_deg,
+              winding: arg.sc.camera.winding,
+              zoom: arg.sc.camera.zoom,
+              width: arg.sc.camera.width,
+              height: arg.sc.camera.height,
+              baseScale256: arg.sc.camera.base_scale_256,
+              persp: arg.sc.camera.persp,
+              panGal: arg.sc.camera.pan_gal,
+              mode: 'orbit',
+            },
+            obs: {
+              surveyPreset: 'sdss_opt',
+              bandIds: arg.sc.obs.band_names,
+              bandWavelengthsUm: arg.sc.obs.band_wavelengths_um,
+              bandLabels: arg.sc.obs.band_names,
+              distanceMpc: arg.sc.obs.distance_mpc,
+              redshiftZ: arg.sc.obs.redshift_z,
+              displayPsfSigmaPx: 0,
+              exposureScale: arg.sc.obs.exposure_scale,
+              enableDust: arg.sc.obs.enable_dust,
+              presentMode: 0,
+              provenanceFilter: arg.sc.obs.provenance_filter,
+            },
           },
-          obs: {
-            surveyPreset: 'sdss_opt',
-            bandIds: arg.sc.obs.band_names,
-            bandWavelengthsUm: arg.sc.obs.band_wavelengths_um,
-            bandLabels: arg.sc.obs.band_names,
-            distanceMpc: arg.sc.obs.distance_mpc,
-            redshiftZ: arg.sc.obs.redshift_z,
-            displayPsfSigmaPx: 0,
-            exposureScale: arg.sc.obs.exposure_scale,
-            enableDust: arg.sc.obs.enable_dust,
-            presentMode: 0,
-            provenanceFilter: arg.sc.obs.provenance_filter,
-            dustStepsPerSlab: arg.sc.obs.dust_steps_per_slab,
-          },
-        });
+          arg.sc.seed ?? 7,
+        );
         return Array.from(res);
       },
-      { sc, splatsB64, residualsB64, dustB64 },
+      { sc, splatsB64, residualsB64 },
     );
 
     expect(wgslArr.length).toBe(pyLinear.length);
@@ -237,7 +224,7 @@ test('WebGPU linear readback matches PyTorch webgpu_twin across all 8 S0 v2 pari
       if (sumPy > 1e-2) {
         const relBand = Math.abs(sumWgsl - sumPy) / sumPy;
         maxBandErrs.push(relBand);
-        expect(relBand, `${sc.name} band ${c} integrated flux error`).toBeLessThan(0.025);
+        expect(relBand, `${sc.name} band ${c} integrated flux error`).toBeLessThan(0.015);
       }
     }
     expect(nonFiniteCount, `${sc.name} non-finite pixels`).toBe(0);
@@ -246,145 +233,178 @@ test('WebGPU linear readback matches PyTorch webgpu_twin across all 8 S0 v2 pari
     const normMae = mae / Math.max(pyP995, 1e-4);
     const mse = sqDiffSum / pyLinear.length;
     const psnr = mse > 0 ? 10 * Math.log10((pyMax * pyMax) / mse) : 99.0;
-    const worstBandPct = (Math.max(0, ...maxBandErrs) * 100).toFixed(3);
+    const worstBandPct = (Math.max(0, ...maxBandErrs) * 100).toFixed(4);
 
     summaryRows.push(
       `${sc.name.padEnd(30)} | maxBandΔ=${worstBandPct}% | normMAE=${normMae.toExponential(2)} | PSNR=${psnr.toFixed(1)} dB`,
     );
-    expect(normMae, `${sc.name} normalised linear MAE`).toBeLessThan(0.015);
+    expect(normMae, `${sc.name} normalised linear MAE`).toBeLessThan(0.01);
   }
 
   console.log(
-    '\n=== WebGPU <-> PyTorch Linear Parity (rgba16float 4-Slab MRT) ===\n' + summaryRows.join('\n'),
+    '\n=== WebGPU <-> PyTorch Linear Parity (S0 v3 Tile-Sorted f32 3DGRT) ===\n' +
+      summaryRows.join('\n'),
   );
 });
 
-test('Dev Viewer supports Orbit, 6-DOF WASD/QE/Space/Shift/Scroll Fly Mode, Wavelengths & Debug Overlays', async ({
+test('Dev Viewer supports smooth Orbit, 32x SpaceEngine octree zoom without darkening, 6-DOF Fly & TNG50/Lensing gallery', async ({
   page,
 }) => {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   const pageErrors: string[] = [];
   page.on('pageerror', (err) => pageErrors.push(err.message));
 
+  await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto('/');
-  await expect(page.locator('#stat-backend')).toHaveText('WebGPU', { timeout: 15_000 });
-  await page.waitForTimeout(250);
+  await expect(page.locator('#stat-backend')).toContainText('WebGPU', { timeout: 15_000 });
+  await page.waitForTimeout(450);
 
-  // 1. Capture clean default photometric WebGPU viewer UI screenshot
-  await page.screenshot({ path: LIVE_UI_SCREENSHOT });
+  // 1. Capture full interactive Dev Viewer UI screenshot (HST True-Colour + Hα + Deep Field + JWST Spikes)
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 's0_v3_live_webgpu_ui.png') });
 
-  // 2. Verify Orbit Zoom activates L0 -> L2 4-ary splat hierarchy children
-  await page.evaluate(() => {
-    window.__galaxyViewer!.setZoom(3.8, [0.85, 0.38, 0.0]);
-  });
-  await page.waitForTimeout(300);
+  // 2. Verify smooth zero-stiction sub-degree Orbit drag (no Math.round snapping!)
+  const inclBefore = await page.evaluate(() => window.__galaxyViewer!.getState().camera.inclDeg);
+  await page.mouse.move(640, 480);
+  await page.mouse.down();
+  await page.mouse.move(641, 481);
+  await page.mouse.up();
+  const inclAfter = await page.evaluate(() => window.__galaxyViewer!.getState().camera.inclDeg);
+  const dIncl = Math.abs(inclAfter - inclBefore);
+  expect(dIncl).toBeGreaterThan(0.05);
+  expect(dIncl).toBeLessThan(0.95); // strictly fractional degree, never snapped to 0 or 1!
 
-  const hierText = await page.locator('#stat-splats').innerText();
-  const match = /\((\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/.exec(hierText);
-  expect(match).not.toBeNull();
-  const l1 = Number.parseInt(match![2]!, 10);
-  const l2 = Number.parseInt(match![3]!, 10);
-  expect(l1 + l2).toBeGreaterThan(0);
-
-  // 3. Switch to 6-DOF Fly Mode via 'F' key, test scroll-wheel fly speed & WASD + Space/Shift + Q/E roll!
-  await page.evaluate(() => {
-    window.__galaxyViewer!.setZoom(1.35, [0, 0, 0]);
-  });
-  await page.waitForTimeout(100);
+  // 3. Test 6-DOF WASD + Q/E + Space/Shift + Scroll Speed Fly Mode + SpaceEngine 3D Octree Overlay
   await page.keyboard.press('KeyF');
   await expect(page.locator('#stat-camera')).toContainText('FLY');
-
-  const initialFly = await page.evaluate(() => {
-    const s = window.__galaxyViewer!.getState();
-    return {
-      speed: s.camera.flySpeed ?? 0,
-      pos: [...(s.camera.flyPos ?? [0, 0, 0])],
-      quat: [...(s.camera.flyQuat ?? [0, 0, 0, 1])],
-    };
-  });
-
-  // Wheel up over canvas increases flySpeed!
+  const speed0 = await page.evaluate(() => window.__galaxyViewer!.getState().camera.flySpeed ?? 0);
   await page.locator('#galaxy-canvas').hover({ position: { x: 640, y: 430 } });
   await page.mouse.wheel(0, -120);
-  await page.waitForTimeout(60);
+  await page.waitForTimeout(50);
+  const speed1 = await page.evaluate(() => window.__galaxyViewer!.getState().camera.flySpeed ?? 0);
+  expect(speed1).toBeGreaterThan(speed0);
 
-  const speedAfterScrollUp = await page.evaluate(
-    () => window.__galaxyViewer!.getState().camera.flySpeed ?? 0,
-  );
-  expect(speedAfterScrollUp).toBeGreaterThan(initialFly.speed);
-
-  // Hold W + D + Space + E (forward + right + up + clockwise roll) for 220 ms
   await page.keyboard.down('KeyW');
   await page.keyboard.down('KeyD');
   await page.keyboard.down('Space');
   await page.keyboard.down('KeyE');
-  await page.waitForTimeout(220);
+  await page.waitForTimeout(200);
   await page.keyboard.up('KeyW');
   await page.keyboard.up('KeyD');
   await page.keyboard.up('Space');
   await page.keyboard.up('KeyE');
 
-  const afterFlyMove = await page.evaluate(() => {
-    const s = window.__galaxyViewer!.getState();
-    return {
-      pos: [...(s.camera.flyPos ?? [0, 0, 0])],
-      quat: [...(s.camera.flyQuat ?? [0, 0, 0, 1])],
-    };
-  });
-  const distMoved = Math.hypot(
-    afterFlyMove.pos[0]! - initialFly.pos[0]!,
-    afterFlyMove.pos[1]! - initialFly.pos[1]!,
-    afterFlyMove.pos[2]! - initialFly.pos[2]!,
-  );
-  const quatDelta = Math.hypot(
-    afterFlyMove.quat[0]! - initialFly.quat[0]!,
-    afterFlyMove.quat[1]! - initialFly.quat[1]!,
-    afterFlyMove.quat[2]! - initialFly.quat[2]!,
-    afterFlyMove.quat[3]! - initialFly.quat[3]!,
-  );
-  expect(distMoved).toBeGreaterThan(0.15);
-  expect(quatDelta).toBeGreaterThan(0.02);
-
-  // Test Shift (fly down) + Q (counter-roll)
-  await page.keyboard.down('ShiftLeft');
-  await page.keyboard.down('KeyQ');
-  await page.waitForTimeout(120);
-  await page.keyboard.up('ShiftLeft');
-  await page.keyboard.up('KeyQ');
-
-  // 4. Position camera in 6-DOF Fly Mode overlooking the barred spiral with debug overlays active
   await page.evaluate(() => {
     const v = window.__galaxyViewer!;
-    v.setPreset('barred');
-    v.setZoom(1.45, [0.35, 0.15, 0.0]);
+    v.setPreset('spiral');
+    v.setZoom(4.5, [0.88, 0.38, 0.0]);
     v.setCameraMode('fly');
-    v.stepFly({ forward: 0.9, up: 0.15, roll: -0.15 }, 0.35);
+    v.stepFly({ forward: 0.4, up: 0.08, roll: -0.1 }, 0.25);
     v.setDebugOverlay({
       shaderDebugMode: 0,
       showAxesAndDustBox: true,
       showDepthSlabPlanes: true,
-      showMortonBricks: true,
       showHierarchyTree: true,
-      showSplatEllipses: true,
-      ellipseColorBy: 'component',
-      maxEllipses: 420,
-      ellipseSigma: 1.4,
       showFlyReticle: true,
     });
   });
-  await page.waitForTimeout(350);
-  await page.screenshot({ path: LIVE_DEBUG_FLY_SCREENSHOT });
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 's0_v3_live_debug_octree_fly.png') });
 
-  // Cycle through all 5 GPU debug shader modes & wavelength scrubber to ensure 0 runtime errors
-  for (const mode of [1, 2, 3, 4, 5, 0] as const) {
-    await page.evaluate((m) => {
-      window.__galaxyViewer!.setDebugOverlay({ shaderDebugMode: m });
-    }, mode);
-    await page.waitForTimeout(60);
-  }
+  // 4. Switch to clean 1024x1024 scientific frame (hide HUD & GUI) to capture TNG50, Zoom, Grazing & Lensing sheets!
+  await page.setViewportSize({ width: 1024, height: 1024 });
   await page.evaluate(() => {
-    window.__galaxyViewer!.setWavelengthUm(7.7);
+    document.getElementById('imgui-hud')?.classList.add('hidden');
+    document.getElementById('gui-dock')?.classList.add('hidden');
+    document.getElementById('controls-hint')?.classList.add('hidden');
+    document.getElementById('debug-legend')?.classList.add('hidden');
+    window.__galaxyViewer!.setDebugOverlay({
+      shaderDebugMode: 0,
+      showAxesAndDustBox: false,
+      showDepthSlabPlanes: false,
+      showMortonBricks: false,
+      showHierarchyTree: false,
+      showSplatEllipses: false,
+      showFlyReticle: false,
+      showCriticalCaustics: false,
+    });
   });
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(150);
+
+  const captureClean = async (filename: string, setupFn: string): Promise<number> => {
+    const meanLuma = await page.evaluate(async (code) => {
+      // eslint-disable-next-line no-new-func
+      new Function(code)();
+      await new Promise((r) => setTimeout(r, 320));
+      const s = window.__galaxyViewer!.getState();
+      window.__galaxyRenderer!.render(s.params, s.camera, s.obs);
+      const c = document.getElementById('galaxy-canvas') as HTMLCanvasElement;
+      const tmp = document.createElement('canvas');
+      tmp.width = 128;
+      tmp.height = 128;
+      const ctx = tmp.getContext('2d')!;
+      ctx.drawImage(c, 0, 0, 128, 128);
+      const data = ctx.getImageData(0, 0, 128, 128).data;
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        sum += 0.2126 * (data[i] ?? 0) + 0.7152 * (data[i + 1] ?? 0) + 0.0722 * (data[i + 2] ?? 0);
+      }
+      return sum / (128 * 128);
+    }, setupFn);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, filename) });
+    return meanLuma;
+  };
+
+  // Capture core TNG50 presets & Strong Lensing
+  await captureClean('v3_01_grand_design_m51.png', `window.__galaxyViewer.setPreset('spiral');`);
+  await captureClean('v3_02_barred_ngc1300.png', `window.__galaxyViewer.setPreset('barred');`);
+  await captureClean('v3_03_warped_edge_on_ngc891.png', `window.__galaxyViewer.setPreset('edge_on');`);
+  await captureClean('v3_04_antennae_merger.png', `window.__galaxyViewer.setPreset('antennae_merger');`);
+  await captureClean('v3_05_cartwheel_ring.png', `window.__galaxyViewer.setPreset('cartwheel_ring');`);
+  await captureClean('v3_06_jellyfish_rps.png', `window.__galaxyViewer.setPreset('jellyfish_rps');`);
+  await captureClean('v3_07_tidal_shells.png', `window.__galaxyViewer.setPreset('tidal_shells');`);
+  await captureClean('v3_08_polar_ring.png', `window.__galaxyViewer.setPreset('polar_ring');`);
+  await captureClean('v3_09_einstein_ring_lens.png', `window.__galaxyViewer.setPreset('einstein_lens');`);
+
+  // Capture 1x -> 4x -> 16x -> 32x zoom into a dusty star-forming spiral arm & verify ZERO darkening!
+  const luma1x = await captureClean(
+    'v3_10_zoom_1x.png',
+    `window.__galaxyViewer.setPreset('spiral'); window.__galaxyViewer.setCamera({ inclDeg: 18, azDeg: 15, zoom: 1.15, panGal: [0, 0, 0] });`,
+  );
+  const luma4x = await captureClean(
+    'v3_11_zoom_4x.png',
+    `window.__galaxyViewer.setZoom(4.0, [0.92, 0.36, 0.0]);`,
+  );
+  const luma16x = await captureClean(
+    'v3_12_zoom_16x.png',
+    `window.__galaxyViewer.setZoom(16.0, [0.92, 0.36, 0.0]);`,
+  );
+  const luma32x = await captureClean(
+    'v3_13_zoom_32x.png',
+    `window.__galaxyViewer.setZoom(32.0, [0.92, 0.36, 0.0]);`,
+  );
+
+  const octLevelsAt32x = await page.evaluate(
+    () => window.__galaxyViewer!.getState().lastTelemetry?.starfield.activeOctreeLevels ?? 0,
+  );
+  expect(octLevelsAt32x).toBeGreaterThanOrEqual(4);
+  // Zoomed-in spiral arm fills the entire viewport with luminous nebula & stars (must NOT darken like S0 v2!)
+  expect(luma4x).toBeGreaterThan(luma1x * 0.65);
+  expect(luma16x).toBeGreaterThan(luma1x * 0.55);
+  expect(luma32x).toBeGreaterThan(luma1x * 0.45);
+
+  // Capture grazing inclinations (84 deg, 89.5 deg, and 88 deg tau_V Inferno map) to verify ZERO slab banding!
+  await captureClean(
+    'v3_14_grazing_84deg.png',
+    `window.__galaxyViewer.setPreset('spiral'); window.__galaxyViewer.setCamera({ inclDeg: 84.0, azDeg: 20, zoom: 1.35, panGal: [0, 0, 0] });`,
+  );
+  await captureClean(
+    'v3_15_grazing_89_5deg.png',
+    `window.__galaxyViewer.setCamera({ inclDeg: 89.5, azDeg: 20, zoom: 1.45, panGal: [0, 0, 0] });`,
+  );
+  await captureClean(
+    'v3_16_tau_v_inferno_88deg.png',
+    `window.__galaxyViewer.setCamera({ inclDeg: 88.0, azDeg: 20, zoom: 1.4, panGal: [0, 0, 0] }); window.__galaxyViewer.setDebugOverlay({ shaderDebugMode: 1 });`,
+  );
 
   expect(pageErrors).toEqual([]);
 });

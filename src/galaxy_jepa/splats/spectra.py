@@ -214,6 +214,7 @@ class SpectralLibrary:
         distance_mpc: float = 100.0,
         redshift_z: float = 0.023,
         custom_band_weights: np.ndarray | None = None,
+        halpha_narrowband_weight: float = 0.0,
     ) -> tuple[np.ndarray, tuple[float, float, float]]:
         """Build the ``(331, 4)`` float32 ``BandLutBuffer`` + 3-band ``k_ext`` tuple.
 
@@ -233,6 +234,9 @@ class SpectralLibrary:
             "sdss_g": "sdss.g",
             "sdss_r": "sdss.r",
             "sdss_i": "sdss.i",
+            "hst_f438w": "hst.wfc3.f438w",
+            "hst_f555w": "hst.wfc3.f555w",
+            "hst_f657n": "hst.wfc3.f657n",
             "hst_f814w": "hst.acs.f814w",
             "euclid_vis": "euclid.vis",
             "roman_f158": "roman.wfi.f158",
@@ -274,6 +278,11 @@ class SpectralLibrary:
             dd_3[:, :, c] = dd
             dp_3[:, :, c] = dp
             k_list.append(kv)
+
+        if halpha_narrowband_weight > 0.0 and "hst.wfc3.f657n" in self.bands:
+            _, sn_ha, _, _, _ = self._interp_band_z("hst.wfc3.f657n", 0.0)
+            sn_3[:, :, 0] += float(halpha_narrowband_weight) * sn_ha
+            sn_3[:, :, 2] += 0.16 * float(halpha_narrowband_weight) * sn_ha
 
         lut = np.zeros((BAND_LUT_TOTAL_VEC4S, 4), dtype=np.float32)
         header = np.zeros((44,), dtype=np.float32)

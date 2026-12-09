@@ -1,8 +1,9 @@
 {
-  "version": "parity_v2",
+  "version": "parity_v3",
   "scenes": [
     {
       "name": "01_smooth_elliptical",
+      "seed": 101,
       "num_splats": 384,
       "camera": {
         "incl_deg": 28.0,
@@ -46,6 +47,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -57,15 +59,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 8.923652648925781,
+      "max_linear": 11.917017936706543,
       "sum_linear": [
-        251.7783966064453,
-        180.0352783203125,
-        85.42388916015625
+        209.11109924316406,
+        149.55799865722656,
+        70.99165344238281
       ]
     },
     {
       "name": "02_grand_design_face_on",
+      "seed": 42,
       "num_splats": 544,
       "camera": {
         "incl_deg": 18.0,
@@ -109,6 +112,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -120,15 +124,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 2.007589340209961,
+      "max_linear": 1.9275678396224976,
       "sum_linear": [
-        179.6461944580078,
-        136.8744354248047,
-        82.48042297363281
+        170.81942749023438,
+        130.36398315429688,
+        80.30397033691406
       ]
     },
     {
       "name": "03_edge_on_dust_lane",
+      "seed": 891,
       "num_splats": 608,
       "camera": {
         "incl_deg": 86.0,
@@ -172,6 +177,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -183,15 +189,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 1.4720035791397095,
+      "max_linear": 1.1247591972351074,
       "sum_linear": [
-        119.48788452148438,
-        85.13319396972656,
-        44.487030029296875
+        90.74708557128906,
+        63.728145599365234,
+        32.41658020019531
       ]
     },
     {
       "name": "04_hooked_barred_ringed",
+      "seed": 1300,
       "num_splats": 544,
       "camera": {
         "incl_deg": 40.0,
@@ -235,6 +242,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -246,15 +254,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 1.3527222871780396,
+      "max_linear": 1.5275578498840332,
       "sum_linear": [
-        179.93801879882812,
-        136.4325714111328,
-        80.97859191894531
+        173.069580078125,
+        130.7270050048828,
+        77.99269104003906
       ]
     },
     {
       "name": "05_foreground_stars_and_spiral",
+      "seed": 77,
       "num_splats": 454,
       "camera": {
         "incl_deg": 55.0,
@@ -298,6 +307,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -309,15 +319,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 11.250771522521973,
+      "max_linear": 3.7240428924560547,
       "sum_linear": [
-        190.40438842773438,
-        142.6663055419922,
-        82.59335327148438
+        176.891357421875,
+        133.46524047851562,
+        79.7433853149414
       ]
     },
     {
       "name": "06_galex_uv_young_arms",
+      "seed": 206,
       "num_splats": 512,
       "camera": {
         "incl_deg": 32.0,
@@ -361,6 +372,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -372,15 +384,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 0.6036005020141602,
+      "max_linear": 0.879831850528717,
       "sum_linear": [
-        82.85838317871094,
-        16.060049057006836,
-        14.223166465759277
+        74.83917999267578,
+        13.051339149475098,
+        11.669214248657227
       ]
     },
     {
       "name": "07_nir_roman_jwst",
+      "seed": 307,
       "num_splats": 512,
       "camera": {
         "incl_deg": 72.0,
@@ -424,6 +437,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -435,15 +449,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 5.074278831481934,
+      "max_linear": 4.557341575622559,
       "sum_linear": [
-        317.38006591796875,
-        331.932373046875,
-        271.3869934082031
+        299.78851318359375,
+        308.236572265625,
+        246.1808624267578
       ]
     },
     {
       "name": "08_jwst_miri_pah_dust",
+      "seed": 408,
       "num_splats": 512,
       "camera": {
         "incl_deg": 25.0,
@@ -487,6 +502,7 @@
           1.38
         ],
         "display_gain": 0.42,
+        "halpha_narrowband_weight": 0.0,
         "provenance_filter": -1
       },
       "dust_cfg": {
@@ -498,11 +514,11 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 1.9846677780151367,
+      "max_linear": 3.1987063884735107,
       "sum_linear": [
-        287.2787780761719,
-        367.5719299316406,
-        293.3604736328125
+        354.43060302734375,
+        447.1882019042969,
+        354.20245361328125
       ]
     }
   ]

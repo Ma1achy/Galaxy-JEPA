@@ -40,6 +40,25 @@ bands:
     grad_geometry: false
     svo_filter_id: GALEX/GALEX.NUV
 
+  hst.wfc3.f438w:
+    band_id: hst.wfc3.f438w
+    survey: HST
+    instrument: WFC3_UVIS
+    filter_name: F438W
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.4326
+    bandwidth_um: 0.0618
+    pixel_scale_arcsec: 0.040
+    typical_psf_fwhm_arcsec: 0.070
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: HST/WFC3_UVIS2.F438W
+
   sdss.g:
     band_id: sdss.g
     survey: SDSS
@@ -59,6 +78,25 @@ bands:
     grad_geometry: true
     svo_filter_id: SLOAN/SDSS.g
 
+  hst.wfc3.f555w:
+    band_id: hst.wfc3.f555w
+    survey: HST
+    instrument: WFC3_UVIS
+    filter_name: F555W
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.5308
+    bandwidth_um: 0.1562
+    pixel_scale_arcsec: 0.040
+    typical_psf_fwhm_arcsec: 0.075
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: HST/WFC3_UVIS2.F555W
+
   sdss.r:
     band_id: sdss.r
     survey: SDSS
@@ -77,6 +115,25 @@ bands:
     default_loss_mode: pixel_resolved
     grad_geometry: true
     svo_filter_id: SLOAN/SDSS.r
+
+  hst.wfc3.f657n:
+    band_id: hst.wfc3.f657n
+    survey: HST
+    instrument: WFC3_UVIS
+    filter_name: F657N
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.6567
+    bandwidth_um: 0.0121
+    pixel_scale_arcsec: 0.040
+    typical_psf_fwhm_arcsec: 0.080
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: HST/WFC3_UVIS2.F657N
 
   sdss.i:
     band_id: sdss.i

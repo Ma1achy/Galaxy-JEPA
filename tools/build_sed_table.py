@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 C_LIGHT_UM_HZ = 2.99792458e14  # speed of light in um * Hz
 C_LIGHT_AA_HZ = 2.99792458e18  # speed of light in Angstrom * Hz
@@ -102,7 +102,7 @@ DL07_UMIN_STRS: list[tuple[str, float]] = [
     ("25.0", 25.0),
 ]
 
-REDSHIFT_GRID = [0.0, 0.025, 0.05, 0.10, 0.20]
+REDSHIFT_GRID = [0.0, 0.025, 0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 4.00]
 
 
 def sha256_file(path: Path) -> str:

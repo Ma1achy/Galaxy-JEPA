@@ -18,6 +18,7 @@ import {
   type CameraState,
 } from '../rosse-core/camera';
 import type { ActiveSplatDebug, HierarchyDebugSnapshot } from './lod-cache';
+import type { OctreeCellDebugBox } from './subsystems/camera-starfield';
 import { SplatComponent, type DebugOverlayConfig } from './types';
 
 const BOX_EDGES: readonly [number, number][] = [
@@ -135,6 +136,7 @@ export function renderDebugOverlay(
   snap: HierarchyDebugSnapshot | null,
   dustBoundsXy = 4.5,
   dustBoundsZ = 0.6,
+  octreeBoxes: readonly OctreeCellDebugBox[] = [],
 ): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -195,23 +197,30 @@ export function renderDebugOverlay(
     }
   }
 
-  // 2. Shared 4-slab view-depth slicing planes intersecting the galaxy plane
+  // 2. SpaceEngine Camera-Centred 3D Star Octree Cells (Levels 1..5)
   if (cfg.showDepthSlabPlanes) {
-    const [s0, , dzSlab] = computeSharedViewDepthSlabs(cam, dustBoundsXy, dustBoundsZ);
-    const r = cameraRotationMatrix(cam);
-    const orig = cameraRefOrigin(cam);
-    // Inverse R_cam^T columns map view coords (xv, yv, zv) -> galaxy coords
-    const slabColors = [
-      'rgba(48, 232, 248, 0.65)',
-      'rgba(58, 232, 110, 0.65)',
-      'rgba(255, 190, 48, 0.65)',
-      'rgba(248, 72, 152, 0.65)',
-      'rgba(180, 190, 210, 0.45)',
-    ];
-    const halfSpan = 2.6;
-    for (let pIdx = 0; pIdx <= 4; pIdx++) {
-      const zv = s0 - pIdx * dzSlab;
-      if (cam.mode === 'fly' && -zv <= (cam.nearClip ?? 0.035)) continue;
+    if (octreeBoxes.length > 0) {
+      for (const box of octreeBoxes) {
+        draw3DBox(
+          ctx,
+          cam,
+          box.minX,
+          box.minY,
+          box.minZ,
+          box.maxX,
+          box.maxY,
+          box.maxZ,
+          levelColorHex(Math.min(box.level, 3), 0.25 + 0.45 * box.weight),
+          1.1,
+          false,
+        );
+      }
+    } else {
+      const [s0, , dzSlab] = computeSharedViewDepthSlabs(cam, dustBoundsXy, dustBoundsZ);
+      const r = cameraRotationMatrix(cam);
+      const orig = cameraRefOrigin(cam);
+      const zv = s0 - 2 * dzSlab;
+      const halfSpan = 2.2;
       const quadView: [number, number, number][] = [
         [-halfSpan, -halfSpan, zv],
         [halfSpan, -halfSpan, zv],
@@ -224,20 +233,18 @@ export function renderDebugOverlay(
         const gz = orig[2] + (r[2] ?? 0) * xv + (r[5] ?? 0) * yv + (r[8] ?? 1) * zz;
         return projectPoint3DToScreen(cam, gx, gy, gz);
       });
-      if (pts.some((pt) => pt === null)) continue;
-      ctx.save();
-      ctx.strokeStyle = slabColors[pIdx] ?? 'rgba(255,255,255,0.4)';
-      ctx.lineWidth = 1.25;
-      ctx.setLineDash([6, 4]);
-      ctx.beginPath();
-      ctx.moveTo(pts[0]![0], pts[0]![1]);
-      for (let k = 1; k < 4; k++) ctx.lineTo(pts[k]![0], pts[k]![1]);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillStyle = slabColors[pIdx] ?? '#fff';
-      ctx.fillText(`s${pIdx} (z_v=${zv.toFixed(2)})`, pts[0]![0] + 5, pts[0]![1] - 4);
-      ctx.restore();
+      if (!pts.some((pt) => pt === null)) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pts[0]![0], pts[0]![1]);
+        for (let k = 1; k < 4; k++) ctx.lineTo(pts[k]![0], pts[k]![1]);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
     }
   }
 

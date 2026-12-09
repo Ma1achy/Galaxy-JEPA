@@ -230,8 +230,15 @@ class FourArySplatHierarchy:
             fl_i: int,
         ) -> None:
             is_fg = (fl_i & SPLAT_FLAG_FOREGROUND_STAR) != 0
+            arch_i = (fl_i >> 6) & 0x7
             r_px = _proj_major_radius_px(p3, s3, rq3)
-            if is_fg or level >= self.max_level or r_px <= self.r_split_px:
+            if (
+                is_fg
+                or arch_i == 4
+                or root_i >= 65535
+                or level >= self.max_level
+                or r_px <= self.r_split_px
+            ):
                 if level == 0:
                     base_weights[root_i] = w_in
                 else:

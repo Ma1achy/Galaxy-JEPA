@@ -47,7 +47,7 @@ export function defaultCamera(width = 512, height = 512): CameraState {
   return {
     inclDeg: 45,
     azDeg: 20,
-    paDeg: 15,
+    paDeg: 0,
     winding: 1,
     zoom: 1,
     width,
@@ -60,7 +60,7 @@ export function defaultCamera(width = 512, height = 512): CameraState {
     flyQuat: [0, 0, 0, 1],
     fovYDeg: 55,
     flySpeed: 2.2,
-    nearClip: 0.035,
+    nearClip: 0.02,
   };
 }
 
@@ -238,15 +238,103 @@ export function enterOrbitFromFly(cam: CameraState): void {
   const backX = r[6] ?? 0;
   const backY = r[7] ?? 0;
   const backZ = Math.min(Math.max(r[8] ?? 1, -1), 1);
-  const inclRad = Math.acos(Math.min(Math.max(backZ, 0), 1));
-  cam.inclDeg = Math.round(Math.min(Math.max((inclRad * 180) / Math.PI, 0), 90));
+  const inclRad = Math.acos(backZ);
+  cam.inclDeg = Number(Math.min(Math.max((inclRad * 180) / Math.PI, 0), 180).toFixed(3));
   if (Math.hypot(backX, backY) > 1e-4) {
-    cam.azDeg = Math.round((Math.atan2(backX, backY) * 180) / Math.PI);
+    cam.azDeg = Number(((Math.atan2(backX, backY) * 180) / Math.PI).toFixed(3));
   }
   const focalPx = cameraFocalPx(cam);
   const basePx = cam.baseScale256 * (Math.min(cam.width, cam.height) / 256);
-  cam.zoom = Number(Math.min(Math.max(focalPx / Math.max(dEye * basePx, 1e-3), 0.25), 12.0).toFixed(2));
+  cam.zoom = Number(Math.min(Math.max(focalPx / Math.max(dEye * basePx, 1e-3), 0.18), 96.0).toFixed(4));
   cam.mode = 'orbit';
+}
+
+/**
+ * Smooth, zero-stiction screen-aligned arcball orbit drag.
+ * Unrotates (dxPx, dyPx) by `-paDeg` so horizontal/vertical mouse drags always match screen axes
+ * regardless of position angle, and avoids integer rounding so slow drags never stick.
+ */
+export function orbitDragScreenDelta(cam: CameraState, dxPx: number, dyPx: number): void {
+  const paRad = (cam.paDeg * Math.PI) / 180;
+  const cp = Math.cos(paRad);
+  const sp = Math.sin(paRad);
+  const u = cp * dxPx + sp * dyPx;
+  const v = -sp * dxPx + cp * dyPx;
+  const w = cam.winding >= 0 ? 1 : -1;
+
+  // Near-side galaxy surface follows the user's cursor right (+u) and down (+v) smoothly across 0..180 deg
+  const nextAz = (((cam.azDeg - u * 0.36 * w) % 360) + 540) % 360 - 180;
+  const nextIncl = Math.min(Math.max(cam.inclDeg - v * 0.32, 0.0), 180.0);
+  cam.azDeg = Number(nextAz.toFixed(4));
+  cam.inclDeg = Number(nextIncl.toFixed(4));
+}
+
+/**
+ * Exact 1:1 pixel-locked 3D camera-plane pan (`panGal -= (dx/s) * camRight + (dy/s) * camDown`).
+ */
+export function panOrbitScreenDelta(cam: CameraState, dxPx: number, dyPx: number): void {
+  const r = cameraRotationMatrix(cam);
+  const invScale = 1.0 / Math.max(cameraScalePx(cam), 1e-4);
+  const ux = dxPx * invScale;
+  const uy = dyPx * invScale;
+  cam.panGal = [
+    (cam.panGal[0] ?? 0) - ux * (r[0] ?? 1) - uy * (r[3] ?? 0),
+    (cam.panGal[1] ?? 0) - ux * (r[1] ?? 0) - uy * (r[4] ?? 1),
+    (cam.panGal[2] ?? 0) - ux * (r[2] ?? 0) - uy * (r[5] ?? 0),
+  ];
+}
+
+/**
+ * Intersect a screen pixel `(px, py)` with the 3D galaxy disc midplane (`z_gal = 0`) when viewing
+ * away from edge-on, or shift in the active camera view plane when near edge-on (`|R_z.z| <= 0.14`).
+ */
+export function screenPointToGalaxyTarget3D(
+  cam: CameraState,
+  px: number,
+  py: number,
+): [number, number, number] {
+  const r = cameraRotationMatrix(cam);
+  const s = Math.max(cameraScalePx(cam), 1e-4);
+  const vx = (px - 0.5 * cam.width) / s;
+  const vy = (py - 0.5 * cam.height) / s;
+  const ox = (cam.panGal[0] ?? 0) + vx * (r[0] ?? 1) + vy * (r[3] ?? 0);
+  const oy = (cam.panGal[1] ?? 0) + vx * (r[1] ?? 0) + vy * (r[4] ?? 1);
+  const oz = (cam.panGal[2] ?? 0) + vx * (r[2] ?? 0) + vy * (r[5] ?? 0);
+  const bz = r[8] ?? 1;
+  if (Math.abs(bz) > 0.14) {
+    const t = Math.min(Math.max(-oz / bz, -12.0), 12.0);
+    return [ox + t * (r[6] ?? 0), oy + t * (r[7] ?? 0), oz + t * bz];
+  }
+  return [ox, oy, oz];
+}
+
+/**
+ * Cursor-anchored Orbit wheel zoom up to 96x so zooming into a spiral arm, cluster, or nebula
+ * keeps the feature under the mouse cursor stationary on screen.
+ */
+export function zoomOrbitAtScreenPoint(
+  cam: CameraState,
+  factor: number,
+  px: number,
+  py: number,
+): void {
+  const prevZoom = Math.max(cam.zoom, 0.18);
+  const nextZoom = Number(Math.min(Math.max(prevZoom * factor, 0.18), 96.0).toFixed(4));
+  if (Math.abs(nextZoom - prevZoom) < 1e-6) return;
+
+  const r = cameraRotationMatrix(cam);
+  const sPrev = Math.max(cameraScalePx(cam), 1e-4);
+  const dx = px - 0.5 * cam.width;
+  const dy = py - 0.5 * cam.height;
+  cam.zoom = nextZoom;
+  const sNext = Math.max(cameraScalePx(cam), 1e-4);
+  // Keep p_view under cursor fixed: delta_pan = dx * (1/sPrev - 1/sNext) * r0 + dy * (1/sPrev - 1/sNext) * r1
+  const k = 1.0 / sPrev - 1.0 / sNext;
+  cam.panGal = [
+    (cam.panGal[0] ?? 0) + dx * k * (r[0] ?? 1) + dy * k * (r[3] ?? 0),
+    (cam.panGal[1] ?? 0) + dx * k * (r[1] ?? 0) + dy * k * (r[4] ?? 1),
+    (cam.panGal[2] ?? 0) + dx * k * (r[2] ?? 0) + dy * k * (r[5] ?? 0),
+  ];
 }
 
 /** Advance 6-DOF Fly camera by `dtSec` under WASD + Space/Shift + Q/E Roll + Mouse-Look. */

@@ -3,6 +3,10 @@ import {
   cameraRotationMatrix,
   computeSharedViewDepthSlabs,
   defaultCamera,
+  orbitDragScreenDelta,
+  panOrbitScreenDelta,
+  projectPoint3DToScreen,
+  zoomOrbitAtScreenPoint,
 } from '../../src/rosse-core/camera';
 import { fbm3d, vnoise2d } from '../../src/rosse-core/noise';
 import { pcg4d, randF32 } from '../../src/rosse-core/rng';
@@ -13,6 +17,7 @@ import {
   exportSplatsToDotSplat,
   exportSplatsToPly,
 } from '../../src/photometric/export';
+import { compileLensAndSkyUniforms } from '../../src/photometric/lensing';
 import {
   encodeNodeKey32,
   FourArySplatHierarchy,
@@ -22,7 +27,9 @@ import {
   defaultParams,
   fromVotesPhotometric,
   generateProceduralSplats,
+  PRESETS,
 } from '../../src/photometric/procedural';
+import { CameraStarfieldRefiner } from '../../src/photometric/subsystems/camera-starfield';
 import {
   attenuationKLambda,
   BAND_LUT_HEADER_VEC4S,
@@ -217,5 +224,88 @@ describe('L0 -> L2 4-Ary Splat Hierarchy (Uint32Array open-addressing + pin-safe
     expect(new TextDecoder().decode(ply.slice(0, 32))).toContain('ply\nformat binary_little_endian');
     const dotSplat = exportSplatsToDotSplat(gen.splats, gen.count);
     expect(dotSplat.byteLength).toBe(gen.count * 32);
+  });
+});
+
+describe('Stage S0 v3 Arcball Camera, TNG50 Presets, SpaceEngine Starfield & Keeton Lensing', () => {
+  it('supports smooth sub-degree orbitDragScreenDelta, 1:1 rotated pan, and 96x cursor zoom', () => {
+    const cam = defaultCamera(800, 800);
+    cam.inclDeg = 40.0;
+    cam.azDeg = 20.0;
+    cam.paDeg = 60.0;
+
+    // Tiny 1.5 px drag produces smooth fractional float inclination/azimuth (zero Math.round stiction!)
+    orbitDragScreenDelta(cam, 1.5, 1.5);
+    expect(Number.isInteger(cam.inclDeg)).toBe(false);
+    expect(Number.isInteger(cam.azDeg)).toBe(false);
+
+    // 1:1 screen pan moves projected origin by exact pixel delta regardless of paDeg/inclDeg/azDeg
+    const before = projectPoint3DToScreen(cam, 0, 0, 0)!;
+    panOrbitScreenDelta(cam, 24.0, -16.0);
+    const after = projectPoint3DToScreen(cam, 0, 0, 0)!;
+    expect(after[0] - before[0]).toBeCloseTo(24.0, 3);
+    expect(after[1] - before[1]).toBeCloseTo(-16.0, 3);
+
+    zoomOrbitAtScreenPoint(cam, 96.0, 520, 310);
+    expect(cam.zoom).toBe(96.0);
+  });
+
+  it('compiles HST True-Colour + F657N H-alpha LUT, Keeton NIE lensing, and deterministic SpaceEngine octree stars', () => {
+    const hstCfg = SURVEY_PRESETS.hst_true_halpha;
+    const hstObs: ObsState = {
+      ...makeTestObs(),
+      surveyPreset: 'hst_true_halpha',
+      bandIds: [...hstCfg.bandIds] as [string, string, string],
+      bandWavelengthsUm: [...hstCfg.wavelengthsUm] as [number, number, number],
+      bandLabels: [...hstCfg.bandLabels] as [string, string, string],
+      halphaNarrowbandWeight: 0.95,
+      enableLensing: true,
+      einsteinRadius: 1.25,
+    };
+    const lutHa = compileBandLut(hstObs);
+    const lutNoHa = compileBandLut({ ...hstObs, halphaNarrowbandWeight: 0.0 });
+    const offSc = BAND_LUT_HEADER_VEC4S * 4;
+    const offSn = (BAND_LUT_HEADER_VEC4S + BAND_LUT_N_STAR) * 4;
+    // Continuum is untouched by narrowband H-alpha excess, whereas young nebular line excess (ia=0) boosts Red!
+    expect(lutHa.lut[offSc]).toBeCloseTo(lutNoHa.lut[offSc] ?? 0, 6);
+    expect(lutHa.lut[offSn] ?? 0).toBeGreaterThan(lutNoHa.lut[offSn] ?? 0);
+
+    const cam = defaultCamera(512, 512);
+    const lensUni = compileLensAndSkyUniforms(PRESETS.antennae_merger, cam, hstObs, true);
+    expect(lensUni.lensCfg0[0]).toBe(1.0);
+    expect(lensUni.lensCfg0[1]).toBeGreaterThan(50.0);
+    // Merger preset activates secondary companion NIE halo deflection
+    expect(lensUni.extraUniformF32[2]).toBe(1.0);
+
+    // Verify all TNG50 presets generate finite buffers and SpaceEngine octree stars hit cache on revisit
+    for (const preset of Object.values(PRESETS)) {
+      const g = generateProceduralSplats({ ...preset, nStellar: 120, nDustEmit: preset.nDustEmit > 0 ? 32 : 0 });
+      expect(g.count).toBeGreaterThan(0);
+      expect(g.splats.every((v) => Number.isFinite(v))).toBe(true);
+    }
+
+    const spiralGen = generateProceduralSplats({
+      ...PRESETS.spiral,
+      qualityTier: 'laptop_32k',
+      nStellar: 1200,
+      nDustEmit: 240,
+    });
+    const refiner = new CameraStarfieldRefiner();
+    const base = refiner.setModel('test_spiral', spiralGen.structureCtx, spiralGen.resolvedStarLum1e6LsunR);
+    expect(base.baseCount).toBeGreaterThan(1000);
+
+    cam.zoom = 12.0;
+    cam.panGal = [1.1, 0.3, 0.0];
+    const dynBuf = new Float32Array(4096 * RADIATIVE_SPLAT_3D_FLOATS);
+    const lodW = new Float32Array(8192);
+    const s1 = refiner.updateDynamicOctree(cam, dynBuf, lodW, 100, 4096, true);
+    expect(s1.dynamicPrimCount).toBeGreaterThan(0);
+    expect(s1.cellMisses).toBeGreaterThan(0);
+
+    // Revisit same 3D volume -> 0 misses, 100% deterministic cached stars & sub-clouds
+    const s2 = refiner.updateDynamicOctree(cam, dynBuf, lodW, 100, 4096, false);
+    expect(s2.dynamicPrimCount).toBe(s1.dynamicPrimCount);
+    expect(s2.cellMisses).toBe(0);
+    expect(s2.cellHits).toBeGreaterThan(0);
   });
 });

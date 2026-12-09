@@ -58,6 +58,40 @@ STREAM_PHOTO_FGSTARS: int = 70
 #: Splat bitflags stored in bits 14..31 of pos_pop.w
 SPLAT_FLAG_DUST_EMISSION: int = 1
 SPLAT_FLAG_FOREGROUND_STAR: int = 2
+SPLAT_FLAG_DUST_EXTINCTION: int = 4
+
+
+class SplatArchetype(IntEnum):
+    """3DGRT volumetric micro-structure archetype stored in bits 6..8 of ``flags``."""
+
+    DIFFUSE_STELLAR = 0
+    FRACTAL_DUST = 1
+    HII_NEBULA = 2
+    STAR_CLUSTER = 3
+    POINT_STAR = 4
+    AGN_OUTFLOW = 5
+
+
+def pack_splat_flags(
+    *,
+    is_dust_emission: bool = False,
+    is_foreground_star: bool = False,
+    is_dust_extinction: bool = False,
+    hierarchy_level: int = 0,
+    archetype: SplatArchetype | int = SplatArchetype.DIFFUSE_STELLAR,
+) -> int:
+    """Encode 18-bit ``flags`` payload for ``RadiativeSplat3D``."""
+    f = 0
+    if is_dust_emission:
+        f |= SPLAT_FLAG_DUST_EMISSION
+    if is_foreground_star:
+        f |= SPLAT_FLAG_FOREGROUND_STAR
+    if is_dust_extinction:
+        f |= SPLAT_FLAG_DUST_EXTINCTION
+    f |= (int(hierarchy_level) & 0x3) << 4
+    f |= (int(archetype) & 0x7) << 6
+    return f
+
 
 #: Measured binary struct sizes (bytes) — asserted against WGSL layouts via wgsl_reflect.
 RADIATIVE_SPLAT_3D_BYTES: int = 64
@@ -431,6 +465,8 @@ class ObsUniform(RunConfig):
     #: Presentation-only RGB white-balance weights and Lupton gain (ignored when present_mode == 0).
     display_weights_rgb: tuple[float, float, float] = (0.78, 1.00, 1.38)
     display_gain: float = 0.42
+    #: Optional rest-frame HST WFC3 F657N continuum-subtracted H-alpha line weight blended into R.
+    halpha_narrowband_weight: float = 0.0
     #: Provenance filter (-1 = all, 0 = scaffold, 1 = residual, 2 = sub-PSF hierarchy).
     provenance_filter: int = -1
 
@@ -448,15 +484,15 @@ class RadiativeSplat3D:
     log_amp: (
         torch.Tensor
     )  # (N,) softplus intrinsic luminosity parameter (10^6 L_sun,r or L_sun,bol)
-    u_spec: (
-        torch.Tensor
-    )  # (N, 4) physical SED coords: [log10_age, log10_Z, 0, 0] or [q_pah, log10_Umin, 0, 0]
+    u_spec: torch.Tensor  # (N, 4) [log10_age/q_pah, log10_Z/log10_Umin, tau_v0, micro_detail]
     dust_or_neb: torch.Tensor  # (N,) f_neb in [0,1] (G_star) or gamma_pdr in [0,1] (G_dust)
     cls_id: torch.Tensor  # (N,) int64 Rosse class id
     component: torch.Tensor  # (N,) int64 SplatComponent
     provenance: torch.Tensor  # (N,) int64 SplatProvenance
-    parent_id: torch.Tensor  # (N,) int64 deterministic parent identifier
-    flags: torch.Tensor  # (N,) int64 bitflags (bit 0 = dust_emit, bit 1 = foreground_star)
+    parent_id: torch.Tensor  # (N,) int64 deterministic parent / phase seed identifier
+    flags: (
+        torch.Tensor
+    )  # (N,) int64 bitflags (dust_emit=1, fg_star=2, dust_ext=4, lvl=4..5, arch=6..8)
 
     @property
     def num_splats(self) -> int:
@@ -469,6 +505,14 @@ class RadiativeSplat3D:
     @property
     def is_foreground_star(self) -> torch.Tensor:
         return (self.flags & SPLAT_FLAG_FOREGROUND_STAR) != 0
+
+    @property
+    def is_dust_extinction(self) -> torch.Tensor:
+        return (self.flags & SPLAT_FLAG_DUST_EXTINCTION) != 0
+
+    @property
+    def archetype(self) -> torch.Tensor:
+        return (self.flags >> 6) & 0x7
 
     def to_binary(self) -> np.ndarray:
         """Pack into 64-byte structured NumPy array matching WGSL ``RadiativeSplat3D``."""

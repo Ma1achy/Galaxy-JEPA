@@ -186,8 +186,11 @@ def test_procedural_galaxy_dust_edge_on_reddening_and_unrestricted_mode() -> Non
     assert torch.isfinite(r_face.image_linear).all()
     assert torch.isfinite(r_edge.image_linear).all()
     assert torch.isfinite(r_miri.image_linear).all()
-    # Edge-on dusty disc experiences higher optical depth and redder i/g ratio than face-on
-    assert float(r_edge.slab_taus_v.sum(dim=0).mean()) > float(r_face.slab_taus_v.sum(dim=0).mean())
+    # Edge-on dusty disc experiences higher peak midplane optical depth (while 2D-integrated
+    # dust mass is conserved by Fubini's theorem) and a redder i/g ratio than face-on
+    tau_edge = r_edge.slab_taus_v.sum(dim=0)
+    tau_face = r_face.slab_taus_v.sum(dim=0)
+    assert float(tau_edge.max()) > float(tau_face.max()) * 1.8
     ratio_face = float(
         r_face.image_linear[2].sum() / torch.clamp(r_face.image_linear[0].sum(), min=1e-9)
     )

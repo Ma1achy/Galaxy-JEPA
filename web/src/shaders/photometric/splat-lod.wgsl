@@ -9,7 +9,7 @@
 struct LodUniform {
   // x = seed, y = num_tasks, z = n_base, w = child_pool_capacity
   cfg: vec4<u32>,
-  // x = eta_spread (0.58), yzw = unused
+  // x = eta_spread (0.58), y = f32(task_offset), zw = unused
   params: vec4<f32>,
 }
 
@@ -72,6 +72,14 @@ fn synthesize_child_splat(
   let lvl_bits = (min(task.child_level, 3u) & 3u) << 18u;
   let pop_child = (pop_in & ~((3u << 12u) | (3u << 18u))) | (2u << 12u) | lvl_bits;
 
+  let u_hi = unpack2x16float(bitcast<u32>(parent.spec_parent.z));
+  let tau_child = u_hi.x * (share / max(1.0 - eta, 0.20));
+  let z_packed = select(
+    parent.spec_parent.z,
+    bitcast<f32>(pack2x16float(vec2<f32>(tau_child, min(u_hi.y * 1.12, 1.45)))),
+    u_hi.x > 0.0 || u_hi.y > 0.0,
+  );
+
   var out: RadiativeSplat3D;
   out.pos_pop = vec4<f32>(parent.pos_pop.xyz + (delta_gal - mean_shift), bitcast<f32>(pop_child));
   out.scale_dust = vec4<f32>(child_scale, parent.scale_dust.w);
@@ -79,8 +87,8 @@ fn synthesize_child_splat(
   out.spec_parent = vec4<f32>(
     log_amp_child,
     parent.spec_parent.y,
-    parent.spec_parent.z,
-    bitcast<f32>(task.parent_global_index),
+    z_packed,
+    bitcast<f32>(task.key32 ^ (j * 2654435761u)),
   );
   return out;
 }
@@ -91,7 +99,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   if (ti >= u_lod.cfg.y) {
     return;
   }
-  let task = spawn_queue[ti];
+  let task_offset = u32(u_lod.params.y);
+  let task = spawn_queue[task_offset + ti];
   let parent = all_splats[task.parent_global_index];
   let seed = u_lod.cfg.x;
   let eta = clamp(u_lod.params.x, 0.20, 0.80);

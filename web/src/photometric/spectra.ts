@@ -63,6 +63,8 @@ export interface SurveyPresetConfig {
   /** Presentation-only white-balance weights [w_R, w_G, w_B] (ignored in canonical linear mode). */
   displayWeightsRgb: [number, number, number];
   displayGain: number;
+  /** Optional rest-frame HST WFC3 F657N continuum-subtracted H-alpha line weight blended into R. */
+  halphaNarrowbandWeight?: number;
   description: string;
 }
 
@@ -72,7 +74,7 @@ export interface RegisteredBandInfo {
   effectiveWavelengthUm: number;
 }
 
-/** All 16 SVO-integrated filters baked into `default_sed_v2.json`, sorted short -> long wavelength. */
+/** All 19 SVO-integrated filters baked into `default_sed_v2.json`, sorted short -> long wavelength. */
 export const REGISTERED_BANDS: readonly RegisteredBandInfo[] = Object.entries(SED_TABLE.bands)
   .map(([id, entry]) => ({
     id,
@@ -82,20 +84,37 @@ export const REGISTERED_BANDS: readonly RegisteredBandInfo[] = Object.entries(SE
   .sort((a, b) => a.effectiveWavelengthUm - b.effectiveWavelengthUm);
 
 /**
- * Kept S0 v2 display palettes: SDSS Optical + 1 NIR + 1 UV, plus MIRI dust-emission diagnostic.
+ * S0 v3 display palettes: HST / Astrophotography True-Colour + H-alpha (default), SDSS Optical,
+ * JWST/Roman NIR, GALEX UV, and JWST MIRI dust-emission diagnostic.
  * Display weights are strictly presentation-only; canonical linear outputs are unweighted nMgy/px.
  */
 export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
+  hst_true_halpha: {
+    id: 'hst_true_halpha',
+    label: 'HST True-Colour + Hα (F814W+F657N, F555W, F438W)',
+    bandIds: ['hst.acs.f814w', 'hst.wfc3.f555w', 'hst.wfc3.f438w'],
+    bandLabels: [
+      'HST F814W + F657N Hα (0.80 + 0.66 µm)',
+      'HST WFC3 F555W V (0.53 µm)',
+      'HST WFC3 F438W B (0.43 µm)',
+    ],
+    wavelengthsUm: [0.8057, 0.5308, 0.4326],
+    displayPsfSigmaPx: 0.65,
+    displayWeightsRgb: [0.74, 0.96, 1.66],
+    displayGain: 0.50,
+    halphaNarrowbandWeight: 0.16,
+    description: 'Hubble Heritage B-V-I + narrowband F657N Hα (ruby-pink H II nebulae & blue OB stars)',
+  },
   sdss_opt: {
     id: 'sdss_opt',
     label: 'SDSS Optical (i, r, g)',
     bandIds: ['sdss.i', 'sdss.r', 'sdss.g'],
     bandLabels: ['SDSS i (0.75 µm)', 'SDSS r (0.62 µm)', 'SDSS g (0.47 µm)'],
     wavelengthsUm: [0.748, 0.6166, 0.4686],
-    displayPsfSigmaPx: 1.15,
+    displayPsfSigmaPx: 1.05,
     displayWeightsRgb: [0.78, 1.0, 1.38],
     displayGain: 0.42,
-    description: 'SDSS Lupton (i, r, g) optical colour balance',
+    description: 'SDSS Lupton (i, r, g) optical survey colour balance',
   },
   nir_roman_jwst: {
     id: 'nir_roman_jwst',
@@ -103,9 +122,9 @@ export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
     bandIds: ['jwst.nircam.f200w', 'roman.wfi.f158', 'jwst.nircam.f115w'],
     bandLabels: ['NIRCam F200W (1.99 µm)', 'Roman F158 (1.58 µm)', 'NIRCam F115W (1.15 µm)'],
     wavelengthsUm: [1.9886, 1.577, 1.1543],
-    displayPsfSigmaPx: 0.75,
+    displayPsfSigmaPx: 0.72,
     displayWeightsRgb: [0.88, 1.0, 1.15],
-    displayGain: 0.32,
+    displayGain: 0.34,
     description: 'Dust-penetrating near-IR stellar mass view',
   },
   galex_uv: {
@@ -114,7 +133,7 @@ export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
     bandIds: ['sdss.g', 'galex.nuv', 'galex.fuv'],
     bandLabels: ['SDSS g (0.47 µm)', 'GALEX NUV (0.23 µm)', 'GALEX FUV (0.15 µm)'],
     wavelengthsUm: [0.4686, 0.2316, 0.1539],
-    displayPsfSigmaPx: 1.65,
+    displayPsfSigmaPx: 1.45,
     displayWeightsRgb: [0.36, 1.15, 1.65],
     displayGain: 0.65,
     description: 'Young OB complexes & strong UV dust extinction',
@@ -125,7 +144,7 @@ export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
     bandIds: ['jwst.miri.f2100w', 'jwst.miri.f1130w', 'jwst.miri.f770w'],
     bandLabels: ['MIRI F2100W (20.8 µm)', 'MIRI F1130W (11.3 µm)', 'MIRI F770W (7.6 µm)'],
     wavelengthsUm: [20.795, 11.3085, 7.6393],
-    displayPsfSigmaPx: 0.95,
+    displayPsfSigmaPx: 0.9,
     displayWeightsRgb: [0.85, 1.0, 1.15],
     displayGain: 0.55,
     description: 'Draine & Li (2007) PAH & warm dust emission diagnostic',
@@ -265,6 +284,13 @@ export function compileBandLut(obs: ObsState): CompiledBandLut {
     }
   }
 
+  const preset =
+    obs.surveyPreset !== 'custom_lambda' && obs.surveyPreset !== 'custom_bands'
+      ? SURVEY_PRESETS[obs.surveyPreset]
+      : null;
+
+  const halphaWeight = obs.halphaNarrowbandWeight ?? preset?.halphaNarrowbandWeight ?? 0;
+
   for (let c = 0; c < 3; c++) {
     const bid = obs.bandIds[c] ?? '';
     const lam = obs.bandWavelengthsUm[c] ?? 0.55;
@@ -274,11 +300,19 @@ export function compileBandLut(obs: ObsState): CompiledBandLut {
         : scrubberBandTables(lam, obs.redshiftZ);
     kExt[c] = tab.kExt;
 
+    // Hubble Heritage narrowband H-alpha + Case-B H-beta Balmer excess (100% into Red, 16% into Blue -> ruby-pink!)
+    const haMult = c === 0 ? halphaWeight : c === 2 ? 0.16 * halphaWeight : 0;
+    const haSn =
+      haMult > 0 && 'hst.wfc3.f657n' in SED_TABLE.bands
+        ? interpBandZ('hst.wfc3.f657n', 0.0).sn
+        : null;
+
     for (let iz = 0; iz < BAND_LUT_N_Z; iz++) {
       for (let ia = 0; ia < BAND_LUT_N_AGE; ia++) {
         const idx = (iz * BAND_LUT_N_AGE + ia) * 4;
+        const extraHa = haSn ? haMult * (haSn[iz]?.[ia] ?? 0) : 0;
         lut[offSc + idx + c] = (tab.sc[iz]?.[ia] ?? 0) * fluxScale;
-        lut[offSn + idx + c] = (tab.sn[iz]?.[ia] ?? 0) * fluxScale;
+        lut[offSn + idx + c] = ((tab.sn[iz]?.[ia] ?? 0) + extraHa) * fluxScale;
       }
     }
     for (let iq = 0; iq < BAND_LUT_N_QPAH; iq++) {
@@ -290,10 +324,6 @@ export function compileBandLut(obs: ObsState): CompiledBandLut {
     }
   }
 
-  const preset =
-    obs.surveyPreset !== 'custom_lambda' && obs.surveyPreset !== 'custom_bands'
-      ? SURVEY_PRESETS[obs.surveyPreset]
-      : null;
   const gainMult = obs.displayGainMult ?? 1.0;
   return {
     lut,

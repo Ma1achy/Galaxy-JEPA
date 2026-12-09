@@ -729,11 +729,31 @@ export class FourArySplatHierarchy {
       wIn: number,
     ): void => {
       const popU = f32BitsToU32(buf[off + 3] ?? 0);
+      const clsId = popU & 0xff;
+      const comp = (popU >>> 8) & 0xf;
       const flags = (popU >>> 14) & 0x3ffff;
       const isFg = (flags & SplatFlags.IS_FOREGROUND_STAR) !== 0;
-      const rPx = projMajorRadiusPx(buf, off);
+      const arch = (flags >>> 6) & 0x7;
+      // In full-scale scenes (nBase >= 1000), skip splitting smooth zero-variance background envelopes
+      // (Bulge, Halo, Bar, Shells, and old smooth clsId==0 disc sheets) so 100% of the 4-ary child pool
+      // refines structured spiral arms, fractal dust clouds, H II nebulae, and star clusters without core pile-up.
+      const isSmoothEnvelope =
+        nBase >= 1000 &&
+        arch === 0 &&
+        (clsId === 0 ||
+          comp === SplatComponent.BULGE ||
+          comp === SplatComponent.HALO ||
+          comp === SplatComponent.BAR);
+      const rPx = isSmoothEnvelope ? 0 : projMajorRadiusPx(buf, off);
 
-      if (isFg || level >= this.maxLevel || rPx <= this.rSplitPx) {
+      if (
+        isFg ||
+        arch === 4 ||
+        isSmoothEnvelope ||
+        rootIdx >= 65535 ||
+        level >= this.maxLevel ||
+        rPx <= this.rSplitPx
+      ) {
         lodWeightsOut[globalIdx] = wIn;
         if (wIn > 1e-6) {
           addLevelCount(level);

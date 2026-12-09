@@ -75,9 +75,9 @@
     "brick_size": 64,
     "child_pool_capacity": 16384,
     "hash_table_capacity": 8192,
-    "max_spawns_per_frame": 128,
-    "r_split_px": 6.0,
-    "r_fade_px": 14.0,
+    "max_spawns_per_frame": 256,
+    "r_split_px": 52.0,
+    "r_fade_px": 96.0,
     "eta_spread": 0.58
   }
 }
