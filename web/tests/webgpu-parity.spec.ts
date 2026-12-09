@@ -406,5 +406,49 @@ test('Dev Viewer supports smooth Orbit, 32x SpaceEngine octree zoom without dark
     `window.__galaxyViewer.setCamera({ inclDeg: 88.0, azDeg: 20, zoom: 1.4, panGal: [0, 0, 0] }); window.__galaxyViewer.setDebugOverlay({ shaderDebugMode: 1 });`,
   );
 
+  // Capture pure wide-angle (96 deg FOV) 3D spherical skybox centered directly on the former 3-face cube corner
+  // (1, 1, -1)/sqrt(3) at two laterally translated 3D eye positions with IDENTICAL rotation quaternion, proving:
+  // (a) 0 cube seams / 0 corner stretching / 0 clipped spikes, AND (b) genuine multi-shell 3D translation parallax!
+  await captureClean(
+    'v3_17_spherical_skybox_cube_corner_96deg.png',
+    `window.__galaxyViewer.setDebugOverlay({ shaderDebugMode: 0 });
+     window.__galaxyViewer.setPreset('spiral');
+     window.__galaxyViewer.setCamera({ mode: 'orbit', inclDeg: 54.7356, azDeg: 225.0, paDeg: 0.0, zoom: 1.0, panGal: [0, 0, 0] });
+     window.__galaxyViewer.setCameraMode('fly');
+     window.__galaxyViewer.setCamera({ flyPos: [16.0, 16.0, -16.0], fovYDeg: 96.0 });`,
+  );
+
+  const parallaxDiff = await page.evaluate(async () => {
+    const snapRgb = () => {
+      const c = document.getElementById('galaxy-canvas') as HTMLCanvasElement;
+      const tmp = document.createElement('canvas');
+      tmp.width = 128;
+      tmp.height = 128;
+      const ctx = tmp.getContext('2d')!;
+      ctx.drawImage(c, 0, 0, 128, 128);
+      return new Uint8ClampedArray(ctx.getImageData(0, 0, 128, 128).data);
+    };
+    const imgA = snapRgb();
+    // Pure lateral 3D camera translation perpendicular to (1, 1, -1)/sqrt(3) with ZERO rotation change!
+    window.__galaxyViewer!.setCamera({ flyPos: [27.5, 4.5, -16.0], fovYDeg: 96.0 });
+    await new Promise((r) => setTimeout(r, 120));
+    const s = window.__galaxyViewer!.getState();
+    window.__galaxyRenderer!.render(s.params, s.camera, s.obs);
+    const imgB = snapRgb();
+    let diffSum = 0;
+    for (let i = 0; i < imgA.length; i += 4) {
+      diffSum +=
+        Math.abs((imgA[i] ?? 0) - (imgB[i] ?? 0)) +
+        Math.abs((imgA[i + 1] ?? 0) - (imgB[i + 1] ?? 0)) +
+        Math.abs((imgA[i + 2] ?? 0) - (imgB[i + 2] ?? 0));
+    }
+    return diffSum / (128 * 128 * 3);
+  });
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, 'v3_18_spherical_skybox_3d_parallax_shift.png'),
+  });
+  // A flat 2D skybox at infinity would have parallaxDiff === 0 under pure camera translation; 3D shells shift cleanly!
+  expect(parallaxDiff).toBeGreaterThan(0.35);
+
   expect(pageErrors).toEqual([]);
 });

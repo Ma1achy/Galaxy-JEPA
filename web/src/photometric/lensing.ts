@@ -86,14 +86,24 @@ export function compileLensAndSkyUniforms(
     }
   }
 
-  // World celestial direction of the dedicated lensed background source galaxy
+  // World celestial direction of the dedicated lensed background source galaxy (matching WGSL pixel_to_world_dir)
   const rCam = cameraRotationMatrix(camera);
+  const sPx = Math.max(cameraScalePx(camera), 1e-4);
   const pxPerRad =
-    camera.mode === 'fly' ? Math.max(cameraFocalPx(camera), 256) : Math.max(cameraScalePx(camera) * 14, 128);
+    camera.mode === 'fly' ? Math.max(cameraFocalPx(camera), 128) : Math.max(sPx * 14, 128);
+  let panVxPx = 0;
+  let panVyPx = 0;
+  if (camera.mode !== 'fly') {
+    const pgx = camera.panGal[0] ?? 0;
+    const pgy = camera.panGal[1] ?? 0;
+    const pgz = camera.panGal[2] ?? 0;
+    panVxPx = ((rCam[0] ?? 1) * pgx + (rCam[1] ?? 0) * pgy + (rCam[2] ?? 0) * pgz) * sPx;
+    panVyPx = ((rCam[3] ?? 0) * pgx + (rCam[4] ?? 1) * pgy + (rCam[5] ?? 0) * pgz) * sPx;
+  }
   const offXPx = (obs.sourceOffsetX ?? 0.055) * sLensPx;
   const offYPx = (obs.sourceOffsetY ?? 0.025) * sLensPx;
-  const dvx = (lensCx + offXPx - camera.width * 0.5) / pxPerRad;
-  const dvy = (lensCy + offYPx - camera.height * 0.5) / pxPerRad;
+  const dvx = (lensCx + offXPx - camera.width * 0.5 + panVxPx) / pxPerRad;
+  const dvy = (lensCy + offYPx - camera.height * 0.5 + panVyPx) / pxPerRad;
   const dvz = -1.0;
   const dvn = Math.hypot(dvx, dvy, dvz);
   const ux = dvx / dvn;

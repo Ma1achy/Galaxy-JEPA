@@ -57,22 +57,96 @@ fn u32_to_u01(v: u32) -> f32 {
   return f32(v >> 8u) * (1.0 / 16777216.0);
 }
 
-// Map 3D unit sphere direction d -> (face_id 0..5, u in [-1, 1], v in [-1, 1])
-fn dir_to_cubemap(d: vec3<f32>) -> vec3<f32> {
-  let ad = abs(d);
-  if (ad.x >= ad.y && ad.x >= ad.z) {
-    let inv = 1.0 / max(ad.x, 1e-6);
-    if (d.x > 0.0) { return vec3<f32>(0.0, -d.z * inv, -d.y * inv); }
-    return vec3<f32>(1.0, d.z * inv, -d.y * inv);
+// Bijective 3D signed-integer voxel hash for SO(3)-invariant 3D spherical-shell sky sampling
+fn pcg3d_voxel(ix: i32, iy: i32, iz: i32, salt: u32) -> vec3<u32> {
+  let ux = bitcast<u32>(ix) ^ salt;
+  let uy = bitcast<u32>(iy) ^ (salt * 0x9e3779b9u);
+  let uz = bitcast<u32>(iz) ^ (salt * 0x85ebca6bu);
+  return pcg3d_sky(ux, uy, uz);
+}
+
+// Equivalent telescope focal length (px / rad) and pan-locked view-space ray origin shift
+fn sky_focal_and_pan_px() -> vec3<f32> {
+  let is_pinhole = obs.reserved0.x > 0.5;
+  if (is_pinhole) {
+    return vec3<f32>(max(obs.reserved0.y, 128.0), 0.0, 0.0);
   }
-  if (ad.y >= ad.x && ad.y >= ad.z) {
-    let inv = 1.0 / max(ad.y, 1e-6);
-    if (d.y > 0.0) { return vec3<f32>(2.0, d.x * inv, d.z * inv); }
-    return vec3<f32>(3.0, d.x * inv, -d.z * inv);
+  let s_px = max(obs.cam_r2.w, 1e-4);
+  let f_eq = max(s_px * 14.0, 128.0);
+  let pan_gal = vec3<f32>(obs.inv_cam_r0.w, obs.inv_cam_r1.w, obs.inv_cam_r2.w);
+  let pan_vx = dot(obs.cam_r0.xyz, pan_gal) * s_px;
+  let pan_vy = dot(obs.cam_r1.xyz, pan_gal) * s_px;
+  return vec3<f32>(f_eq, pan_vx, pan_vy);
+}
+
+// Continuous 3D observer position in galaxy scale-length units (h_R), seamless across Orbit <-> 6-DOF Fly ('F' key)
+fn camera_eye_world_3d() -> vec3<f32> {
+  let ref_orig = vec3<f32>(obs.inv_cam_r0.w, obs.inv_cam_r1.w, obs.inv_cam_r2.w);
+  if (obs.reserved0.x > 0.5) {
+    return ref_orig;
   }
-  let inv = 1.0 / max(ad.z, 1e-6);
-  if (d.z > 0.0) { return vec3<f32>(4.0, d.x * inv, -d.y * inv); }
-  return vec3<f32>(5.0, -d.x * inv, -d.y * inv);
+  // Matches enterFlyFromOrbit() in camera.ts (55 deg reference eyepiece: 0.5 / tan(27.5 deg) = 0.960491)
+  let focal_55 = 0.960491 * obs.screen_cfg.y;
+  let d_eye = focal_55 / max(obs.cam_r2.w, 1e-3);
+  return ref_orig + d_eye * obs.cam_r2.xyz;
+}
+
+struct ShellHit3D {
+  u_dir: vec3<f32>,
+  eye_eff: vec3<f32>,
+  persp_scale: f32,
+  t_hit: f32,
+}
+
+// Ray-intersect a concentric 3D world-space sphere ||X|| = r_shell from 3D camera eye for true 3D parallax & perspective
+fn intersect_world_shell_3d(eye_world: vec3<f32>, ray_dir: vec3<f32>, r_shell: f32) -> ShellHit3D {
+  if (r_shell >= 1e5) {
+    return ShellHit3D(ray_dir, vec3<f32>(0.0), 1.0, 1e6);
+  }
+  // Smoothly compress extreme excursions (> 0.64 * r_shell) so the camera never punctures or clips a shell
+  let max_e = 0.64 * r_shell;
+  let e2 = dot(eye_world, eye_world);
+  let eye_eff = eye_world * inverseSqrt(1.0 + e2 / max(max_e * max_e, 1e-4));
+  let b = dot(eye_eff, ray_dir);
+  let c = dot(eye_eff, eye_eff) - r_shell * r_shell;
+  let t_hit = -b + sqrt(max(b * b - c, 1e-4));
+  let u_dir = normalize(eye_eff + t_hit * ray_dir);
+  let persp_scale = clamp(r_shell / max(t_hit, 0.28 * r_shell), 0.58, 2.55);
+  return ShellHit3D(u_dir, eye_eff, persp_scale, t_hit);
+}
+
+// Convert screen pixel coordinates p_px to 3D unit sphere world direction on S^2
+fn pixel_to_world_dir(p_px: vec2<f32>) -> vec3<f32> {
+  let cx = obs.cam_r0.w;
+  let cy = obs.cam_r1.w;
+  let fp = sky_focal_and_pan_px();
+  let dv = normalize(vec3<f32>((p_px.x - cx + fp.y) / fp.x, (p_px.y - cy + fp.z) / fp.x, -1.0));
+  return normalize(
+    vec3<f32>(
+      dot(obs.inv_cam_r0.xyz, dv),
+      dot(obs.inv_cam_r1.xyz, dv),
+      dot(obs.inv_cam_r2.xyz, dv),
+    ),
+  );
+}
+
+// Project a 3D unit sphere world direction s_dir onto exact screen pixel coordinates (.xy) and front depth (.z = -sv.z)
+fn world_dir_to_pixel(s_dir: vec3<f32>) -> vec3<f32> {
+  let sv = vec3<f32>(
+    dot(obs.cam_r0.xyz, s_dir),
+    dot(obs.cam_r1.xyz, s_dir),
+    dot(obs.cam_r2.xyz, s_dir),
+  );
+  if (sv.z >= -0.04) {
+    return vec3<f32>(-1e6, -1e6, -1.0);
+  }
+  let fp = sky_focal_and_pan_px();
+  let inv_z = 1.0 / (-sv.z);
+  return vec3<f32>(
+    obs.cam_r0.w - fp.y + fp.x * sv.x * inv_z,
+    obs.cam_r1.w - fp.z + fp.x * sv.y * inv_z,
+    -sv.z,
+  );
 }
 
 // Keeton (2001, astro-ph/0102341 Eqs. 23-25) Non-Singular Isothermal Ellipsoid deflection (px)
@@ -160,77 +234,201 @@ fn k_corrected_bg_color(z_gal: f32, is_early_type: bool, lam_um: f32) -> vec3<f3
   return base;
 }
 
-// Evaluate one procedural Voronoi-grid deep-field galaxy layer on cube face
-fn eval_deep_field_layer(
-  face_u: u32,
-  uv_face: vec2<f32>,
+// 3D Cosmic Web filament & cluster node density on S^2 in [0, 1] (dark 3D voids vs luminous filament ridges)
+fn eval_cosmic_web_3d(u_dir: vec3<f32>, seed: u32) -> f32 {
+  let warp = vec3<f32>(
+    vnoise3_f32(u_dir * 2.1 + vec3<f32>(3.1, 1.7, 5.3), seed ^ 0x13579bdfu),
+    vnoise3_f32(u_dir * 2.1 + vec3<f32>(8.4, 2.9, 1.2), seed ^ 0x2468ace0u),
+    vnoise3_f32(u_dir * 2.1 + vec3<f32>(1.9, 7.6, 4.8), seed ^ 0x369cf258u),
+  ) - vec3<f32>(0.5);
+  let p = u_dir * 3.35 + warp * 0.68;
+  let r0 = 1.0 - abs(2.0 * vnoise3_f32(p, seed ^ 0x9e3779b9u) - 1.0);
+  let r1 = 1.0 - abs(2.0 * vnoise3_f32(p * 2.15, seed ^ 0x517cc1b7u) - 1.0);
+  return pow(clamp(0.64 * r0 + 0.36 * r1, 0.0, 1.0), 2.35);
+}
+
+// Foreground 3D Integrated Flux Nebula (IFN) / galactic dust cirrus wisps at finite 3D shell radius (rgb + tau)
+fn eval_galactic_cirrus_3d(u_dir: vec3<f32>, persp_scale: f32, lam_um: f32, seed: u32) -> vec4<f32> {
+  // Gently concentrate cirrus along an inclined outer galactic plane while keeping delicate high-latitude 3D wisps
+  let gal_n = normalize(vec3<f32>(0.28, -0.46, 0.84));
+  let lat_env = 0.38 + 0.62 * exp(-abs(dot(u_dir, gal_n)) * 2.1);
+  let w0 = vnoise3_f32(u_dir * 2.6 + vec3<f32>(4.2, 1.5, 6.7), seed ^ 0x7f4a7c15u);
+  let w1 = vnoise3_f32(u_dir * 5.9 + vec3<f32>(w0 * 1.45), seed ^ 0x6c8e9cf5u);
+  let w2 = vnoise3_f32(u_dir * 12.8 - vec3<f32>(w1 * 0.90), seed ^ 0x1b56c4e9u);
+  let fbm = 0.52 * w0 + 0.32 * w1 + 0.16 * w2;
+  let wisp = pow(smoothstep(0.42, 0.84, fbm), 1.65) * lat_env;
+  if (wisp <= 1e-4) {
+    return vec4<f32>(0.0);
+  }
+  let col_opt = vec3<f32>(0.34, 0.48, 0.76); // Scattered starlight off high-latitude 3D galactic dust (IFN)
+  let col_mir = vec3<f32>(0.94, 0.54, 0.30); // JWST MIRI warm PAH cirrus filaments
+  let col = select(col_opt, col_mir, lam_um > 4.5);
+  let amp = select(0.017, 0.028, lam_um > 4.5) * clamp(persp_scale, 0.75, 1.45);
+  let tau = select(0.24, 0.04, lam_um > 2.0) * wisp;
+  return vec4<f32>(col * (wisp * amp), tau);
+}
+
+// Evaluate one 3D spherical-shell galaxy layer at world radius r_shell (with 3D parallax, protruding 3D bulges,
+// near-side 3D dust-lane silhouettes, per-object Cosmic-Web clustering at s_dir, and back-to-front occlusion tau in .w).
+fn eval_deep_field_shell_3d(
+  eye_world: vec3<f32>,
+  dir_bg: vec3<f32>,
+  r_shell: f32,
   grid_res: f32,
   spawn_prob: f32,
-  size_scale: f32,
+  size_cells: f32,
   flux_scale: f32,
   z_min: f32,
   z_max: f32,
+  web_seed: u32,
   seed_salt: u32,
   lam_um: f32,
-) -> vec3<f32> {
-  let g_pos = (uv_face * 0.5 + 0.5) * grid_res;
-  let base_cell = vec2<i32>(floor(g_pos));
-  var acc = vec3<f32>(0.0);
+) -> vec4<f32> {
+  let hit = intersect_world_shell_3d(eye_world, dir_bg, r_shell);
+  let dir_s = hit.u_dir;
+  let p3 = dir_s * grid_res;
+  let base_c = vec3<i32>(floor(p3));
+  // Bound perspective scale inside [0.62, 1.45] so max_chord2 strictly satisfies the 3x3x3 Pythagorean shell bound < 0.80/R!
+  let p_size = clamp(hit.persp_scale, 0.62, 1.45);
+  let ang_scale = max((size_cells * p_size) / grid_res, 1e-5);
+  let max_ang = ang_scale * 1.25;
+  let max_chord2 = 17.5 * max_ang * max_ang;
+  // Constant per-voxel pre-filter upper bound (never depends on pixel dir_s, preventing mid-galaxy contour slicing!)
+  let max_voxel_spawn = min(spawn_prob * 1.75, 0.96);
+  let flux_persp = pow(clamp(hit.persp_scale, 0.65, 2.1), 1.35);
 
-  for (var dy: i32 = -1; dy <= 1; dy = dy + 1) {
-    for (var dx: i32 = -1; dx <= 1; dx = dx + 1) {
-      let cx = base_cell.x + dx;
-      let cy = base_cell.y + dy;
-      if (cx < 0 || cy < 0 || cx >= i32(grid_res) || cy >= i32(grid_res)) {
-        continue;
-      }
-      let h0 = pcg3d_sky(seed_salt ^ face_u, u32(cx), u32(cy));
-      if (u32_to_u01(h0.x) > spawn_prob) {
-        continue;
-      }
-      let h1 = pcg3d_sky(h0.y, u32(cx) + 17u, u32(cy) + 31u);
-      let centre = vec2<f32>(f32(cx) + 0.18 + 0.64 * u32_to_u01(h0.y), f32(cy) + 0.18 + 0.64 * u32_to_u01(h0.z));
-      let rel = (g_pos - centre) / max(size_scale, 1e-4);
-      if (dot(rel, rel) > 18.0) {
-        continue;
-      }
+  var acc_rgb = vec3<f32>(0.0);
+  var acc_tau = 0.0;
 
-      let pa = u32_to_u01(h1.x) * 6.2831853;
-      let c_pa = cos(pa);
-      let s_pa = sin(pa);
-      let q_ax = 0.16 + 0.82 * u32_to_u01(h1.y);
-      let u_g = c_pa * rel.x + s_pa * rel.y;
-      let v_g = (-s_pa * rel.x + c_pa * rel.y) / q_ax;
-      let r_g = sqrt(u_g * u_g + v_g * v_g + 0.015);
-
-      let z_gal = mix(z_min, z_max, pow(u32_to_u01(h1.z), 0.75));
-      let is_early = ((h0.z >> 10u) & 3u) == 0u;
-      let lum_draw = 0.25 + 1.85 * pow(u32_to_u01(h0.x ^ h1.y), 2.2);
-      // Cosmological Tolman dimming
-      let tolman = 1.0 / pow(1.0 + z_gal * 0.55, 2.4);
-
-      let bulge_i = 1.45 * exp(-2.35 * pow(r_g, 0.65));
-      var disc_i = exp(-1.25 * r_g);
-      if (!is_early) {
-        let theta = atan2(v_g, u_g);
-        let wind = select(-1.0, 1.0, (h1.x & 256u) == 0u);
-        let arm_phase = 2.0 * (theta - wind * 2.35 * log(r_g + 0.28));
-        let arm_boost = 1.0 + 0.68 * smoothstep(0.18, 0.75, r_g) * max(cos(arm_phase), -0.4);
-        disc_i = disc_i * arm_boost;
-        // Edge-on midplane dust lane when q_ax < 0.28
-        if (q_ax < 0.28) {
-          let lane = 1.0 - 0.72 * exp(-abs(rel.y * c_pa - rel.x * s_pa) * 5.5) * exp(-abs(u_g) * 0.9);
-          disc_i = disc_i * lane;
+  for (var dz: i32 = -1; dz <= 1; dz = dz + 1) {
+    for (var dy: i32 = -1; dy <= 1; dy = dy + 1) {
+      for (var dx: i32 = -1; dx <= 1; dx = dx + 1) {
+        let cx = base_c.x + dx;
+        let cy = base_c.y + dy;
+        let cz = base_c.z + dz;
+        let h0 = pcg3d_voxel(cx, cy, cz, seed_salt);
+        let u_spawn = u32_to_u01(h0.x);
+        if (u_spawn > max_voxel_spawn) {
+          continue;
         }
-      }
+        let h1 = pcg3d_sky(h0.y, bitcast<u32>(cx) + 17u, bitcast<u32>(cy) + 31u);
+        let h2 = pcg3d_sky(h0.z, bitcast<u32>(cz) + 47u, h1.x);
 
-      let col_disc = k_corrected_bg_color(z_gal, is_early, lam_um);
-      let col_bulge = k_corrected_bg_color(min(z_gal + 0.35, 4.5), true, lam_um);
-      let gal_rgb = (col_bulge * bulge_i * 0.55 + col_disc * disc_i) * (flux_scale * lum_draw * tolman);
-      acc = acc + gal_rgb;
+        let q = vec3<f32>(
+          f32(cx) + u32_to_u01(h0.y),
+          f32(cy) + u32_to_u01(h0.z),
+          f32(cz) + u32_to_u01(h1.x),
+        );
+        let q_norm = length(q);
+        if (q_norm < grid_res - 0.5 || q_norm >= grid_res + 0.5) {
+          continue;
+        }
+        let s_dir = q / max(q_norm, 1e-6);
+        let diff = dir_s - s_dir;
+        if (dot(diff, diff) > max_chord2) {
+          continue;
+        }
+
+        // Evaluate 3D Cosmic Web filament density at the galaxy's OWN fixed 3D position s_dir (100% pixel-invariant!)
+        let gal_web = eval_cosmic_web_3d(s_dir, web_seed);
+        if (u_spawn > spawn_prob * mix(0.28, 1.75, gal_web)) {
+          continue;
+        }
+
+        // Pole-free random orthonormal tangent frame (t1, t2) on S^2 at s_dir
+        let rv = vec3<f32>(
+          u32_to_u01(h1.y) * 2.0 - 1.0,
+          u32_to_u01(h1.z) * 2.0 - 1.0,
+          u32_to_u01(h2.x) * 2.0 - 1.0 + 0.0013,
+        );
+        var t1 = cross(s_dir, rv);
+        if (dot(t1, t1) < 1e-5) {
+          t1 = cross(
+            s_dir,
+            select(vec3<f32>(1.0, 0.0, 0.0), vec3<f32>(0.0, 1.0, 0.0), abs(s_dir.x) > 0.8),
+          );
+        }
+        t1 = normalize(t1);
+        let t2 = cross(s_dir, t1);
+
+        // Individual galaxy size draw (nearby group & cluster cD galaxies vary naturally in 3D scale)
+        let size_jit = 0.62 + 0.62 * u32_to_u01(h1.y ^ h2.z);
+        let rel = vec2<f32>(dot(diff, t1), dot(diff, t2)) / (ang_scale * size_jit);
+        let r2_rel = dot(rel, rel);
+        if (r2_rel > 17.5) {
+          continue;
+        }
+
+        let outer_taper = smoothstep(17.5, 10.2, r2_rel);
+        let q_ax = 0.16 + 0.82 * u32_to_u01(h2.y);
+        let u_g = rel.x;
+        let v_disc = rel.y / q_ax;
+        let r_disc = sqrt(u_g * u_g + v_disc * v_disc + 0.014);
+
+        // True 3D protruding spheroidal bulge (remains round/prolate even when the 3D spiral disc is edge-on!)
+        let q_bulge = mix(0.68, 1.0, q_ax);
+        let r_bulge = sqrt(u_g * u_g + (rel.y / q_bulge) * (rel.y / q_bulge) + 0.010);
+
+        let z_gal = mix(z_min, z_max, pow(u32_to_u01(h2.z), 0.78));
+        // Richer early-type fraction inside dense 3D cosmic-web cluster cores (Dressler morphology-density relation!)
+        let early_thresh = mix(0.22, 0.50, gal_web);
+        let is_early = u32_to_u01(h0.z) < early_thresh;
+        let lum_draw = 0.28 + 1.95 * pow(u32_to_u01(h0.x ^ h2.y), 2.15);
+        let tolman = 1.0 / pow(1.0 + z_gal * 0.52, 2.35);
+
+        var bulge_i = 1.62 * exp(-2.35 * pow(r_bulge, 0.64));
+        var disc_i = exp(-1.22 * r_disc);
+        var hii_i = 0.0;
+        var gal_tau = 0.0;
+
+        if (!is_early) {
+          let theta = atan2(v_disc, u_g);
+          let wind = select(-1.0, 1.0, (h1.x & 256u) == 0u);
+          let m_arms = select(2.0, 3.0, (h1.z & 7u) == 0u);
+          let arm_phase = m_arms * (theta - wind * 2.45 * log(r_disc + 0.26));
+          let arm_wave = max(cos(arm_phase), -0.45);
+          let arm_boost = 1.0 + 0.78 * smoothstep(0.16, 0.78, r_disc) * arm_wave;
+          disc_i = disc_i * arm_boost;
+
+          // Star-forming H II knots along 3D spiral arms on nearby & intermediate shells
+          if (z_gal < 1.35) {
+            let knot_wave = max(sin(u_g * 7.5 + cos(v_disc * 6.8)) * cos(v_disc * 7.1 - sin(u_g * 6.3)), 0.0);
+            hii_i = 1.35 * exp(-1.05 * r_disc) * smoothstep(0.25, 0.85, r_disc) * max(arm_wave, 0.0) * pow(knot_wave, 2.4);
+          }
+
+          // 3D near-side vs far-side inclined dust-lane silhouette across the protruding 3D golden bulge!
+          let incl_sin = sqrt(max(1.0 - q_ax * q_ax, 0.0));
+          if (incl_sin > 0.52 && lam_um < 3.5) {
+            let near_sign = select(-1.0, 1.0, (h2.x & 512u) == 0u);
+            let lane_offset = near_sign * 0.14 * incl_sin * (1.0 - q_ax);
+            let dy_lane = (rel.y - lane_offset) / max(0.065 + 0.14 * q_ax, 0.05);
+            let lane_profile = exp(-dy_lane * dy_lane) * exp(-0.65 * abs(u_g));
+            let dust_strength = clamp((incl_sin - 0.52) * 2.05, 0.0, 0.88);
+            // Near half of the tilted 3D disc silhouettes strongly in front of the 3D bulge
+            let near_mask = smoothstep(-0.08, 0.16, rel.y * near_sign + 0.06);
+            bulge_i = bulge_i * (1.0 - 0.84 * dust_strength * lane_profile * near_mask);
+            disc_i = disc_i * (1.0 - 0.66 * dust_strength * lane_profile);
+            gal_tau = 0.95 * dust_strength * lane_profile * outer_taper;
+          } else {
+            gal_tau = 0.24 * exp(-1.1 * r_disc) * outer_taper;
+          }
+        } else {
+          // 3D Giant Elliptical / cD cluster halo envelope
+          disc_i = 0.42 * exp(-0.92 * r_bulge);
+          gal_tau = 0.10 * exp(-1.6 * r_bulge) * outer_taper;
+        }
+
+        let col_disc = k_corrected_bg_color(z_gal, is_early, lam_um);
+        let col_bulge = k_corrected_bg_color(min(z_gal + 0.38, 4.5), true, lam_um);
+        let col_hii = select(vec3<f32>(0.85, 0.92, 1.65), vec3<f32>(1.55, 0.52, 0.92), lam_um > 0.55);
+        let scale_f = flux_scale * flux_persp * lum_draw * tolman * outer_taper;
+        let gal_rgb = (col_bulge * bulge_i * 0.58 + col_disc * disc_i + col_hii * hii_i * 0.45) * scale_f;
+        acc_rgb = acc_rgb + gal_rgb;
+        acc_tau = acc_tau + gal_tau;
+      }
     }
   }
-  return acc;
+  return vec4<f32>(acc_rgb, min(acc_tau, 3.5));
 }
 
 // High-detail background source galaxy behind the lens (produces Cosmic Horseshoe / SMACS 0723 arcs!)
@@ -279,25 +477,36 @@ fn star_teff_rgb(u_teff: f32) -> vec3<f32> {
   return vec3<f32>(0.68, 0.90, 1.52);                        // O/B sapphire blue
 }
 
-// Telescope aperture diffraction spikes around a bright star at pixel offset d_px
-fn eval_diffraction_psf(d_px: vec2<f32>, star_rgb: vec3<f32>, lum: f32, spike_mode: u32, spike_str: f32) -> vec3<f32> {
+// Telescope aperture diffraction spikes around a bright star at exact screen pixel offset d_px
+fn eval_diffraction_psf(
+  d_px: vec2<f32>,
+  star_rgb: vec3<f32>,
+  lum: f32,
+  spike_mode: u32,
+  spike_str: f32,
+  max_r_px: f32,
+) -> vec3<f32> {
   let r2 = dot(d_px, d_px);
+  if (r2 > max_r_px * max_r_px) {
+    return vec3<f32>(0.0);
+  }
+  let r_px = sqrt(r2);
+  let outer_fade = smoothstep(max_r_px, max_r_px * 0.62, r_px);
   // Crisp Moffat-like star core + seeing halo
-  let core = lum * (1.45 * exp(-0.78 * r2) + 0.14 / pow(1.0 + r2 * 0.18, 1.8));
+  let core = lum * (1.45 * exp(-0.78 * r2) + 0.14 / pow(1.0 + r2 * 0.18, 1.8)) * outer_fade;
   var out_rgb = star_rgb * core;
 
-  if (spike_mode == 3u || spike_str <= 1e-3 || lum < 0.25 || r2 > 16000.0) {
+  if (spike_mode == 3u || spike_str <= 1e-3 || lum < 0.25) {
     return out_rgb;
   }
   if (spike_mode == 2u) {
     // Ground Moffat atmospheric halo only
-    return out_rgb + star_rgb * (lum * spike_str * 0.18 / pow(1.0 + r2 * 0.05, 1.35));
+    return out_rgb + star_rgb * (lum * spike_str * 0.18 * outer_fade / pow(1.0 + r2 * 0.05, 1.35));
   }
 
   var spike_sum = vec3<f32>(0.0);
   if (spike_mode == 0u) {
     // JWST 6+2 hexagonal primary mirror + horizontal secondary strut diffraction spikes!
-    // 3 primary axes at 30, 90, 150 deg -> 6 prominent rays + 1 fainter horizontal axis at 0 deg -> 2 rays
     let axes = array<vec2<f32>, 4>(
       vec2<f32>(0.8660254, 0.5),
       vec2<f32>(0.0, 1.0),
@@ -310,7 +519,6 @@ fn eval_diffraction_psf(d_px: vec2<f32>, star_rgb: vec3<f32>, lum: f32, spike_mo
       let perp = abs(d_px.x * ax.y - d_px.y * ax.x);
       let w_ax = select(1.0, 0.34, a == 3u);
       let profile = exp(-perp * perp * 0.72) / (1.0 + 0.055 * along + 0.0022 * along * along);
-      // Subtle wavelength-dependent diffraction modulation along spike arm
       let chroma = vec3<f32>(
         0.88 + 0.24 * cos(along * 0.21),
         0.88 + 0.24 * cos(along * 0.26),
@@ -333,12 +541,14 @@ fn eval_diffraction_psf(d_px: vec2<f32>, star_rgb: vec3<f32>, lum: f32, spike_mo
     }
   }
 
-  return out_rgb + spike_sum * (lum * spike_str * 0.34);
+  return out_rgb + spike_sum * (lum * spike_str * 0.34 * outer_fade);
 }
 
-// Milky Way stars on the 4-pi sphere (projected back to pixel space for crisp isotropic spikes!)
-fn eval_milky_way_stars(
+// 3D Milky Way / Outer Halo stars on a world-space 3D spherical shell r_shell, projected from 3D camera eye to screen pixels!
+fn eval_milky_way_stars_shell_3d(
+  eye_world: vec3<f32>,
   dir_world: vec3<f32>,
+  r_shell: f32,
   p_px: vec2<f32>,
   px_per_rad: f32,
   grid_res: f32,
@@ -348,31 +558,53 @@ fn eval_milky_way_stars(
   spike_str: f32,
   seed_salt: u32,
 ) -> vec3<f32> {
-  let cm = dir_to_cubemap(dir_world);
-  let face_u = u32(cm.x);
-  let g_pos = (cm.yz * 0.5 + 0.5) * grid_res;
-  let base_cell = vec2<i32>(floor(g_pos));
-  let cell_px = max((2.0 / grid_res) * px_per_rad, 1.0);
+  let hit = intersect_world_shell_3d(eye_world, dir_world, r_shell);
+  let dir_s = hit.u_dir;
+  let p3 = dir_s * grid_res;
+  let base_c = vec3<i32>(floor(p3));
+  // Pythagorean shell bound with 3D obliquity factor cos(gamma) >= 0.768 (||eye_eff|| <= 0.64 * r_shell): zero 3x3x3 clipping!
+  let max_ang_rad = 0.80 / grid_res;
+  let safe_px_bound = max_ang_rad * px_per_rad * min(0.75 * hit.persp_scale, 1.0);
+  let max_r_px = select(min(116.0, safe_px_bound), min(9.5, safe_px_bound), spike_mode == 3u);
+  let max_chord2 = max_ang_rad * max_ang_rad;
+  let lum_persp = pow(clamp(hit.persp_scale, 0.62, 2.15), 1.35);
   var acc = vec3<f32>(0.0);
 
-  for (var dy: i32 = -1; dy <= 1; dy = dy + 1) {
-    for (var dx: i32 = -1; dx <= 1; dx = dx + 1) {
-      let cx = base_cell.x + dx;
-      let cy = base_cell.y + dy;
-      if (cx < 0 || cy < 0 || cx >= i32(grid_res) || cy >= i32(grid_res)) {
-        continue;
+  for (var dz: i32 = -1; dz <= 1; dz = dz + 1) {
+    for (var dy: i32 = -1; dy <= 1; dy = dy + 1) {
+      for (var dx: i32 = -1; dx <= 1; dx = dx + 1) {
+        let cx = base_c.x + dx;
+        let cy = base_c.y + dy;
+        let cz = base_c.z + dz;
+        let h = pcg3d_voxel(cx, cy, cz, seed_salt);
+        if (u32_to_u01(h.x) > spawn_prob) {
+          continue;
+        }
+        let h2 = pcg3d_sky(h.y, bitcast<u32>(cx) + 59u, bitcast<u32>(cy) + 83u);
+        let q = vec3<f32>(
+          f32(cx) + u32_to_u01(h.y),
+          f32(cy) + u32_to_u01(h.z),
+          f32(cz) + u32_to_u01(h2.z),
+        );
+        let q_norm = length(q);
+        if (q_norm < grid_res - 0.5 || q_norm >= grid_res + 0.5) {
+          continue;
+        }
+        let s_dir = q / max(q_norm, 1e-6);
+        let diff = dir_s - s_dir;
+        if (dot(diff, diff) > max_chord2) {
+          continue;
+        }
+        let star_ray = select(normalize(s_dir * r_shell - hit.eye_eff), s_dir, r_shell >= 1e5);
+        let star_proj = world_dir_to_pixel(star_ray);
+        if (star_proj.z <= 0.0) {
+          continue;
+        }
+        let d_px = p_px - star_proj.xy;
+        let lum = lum_scale * lum_persp * (0.18 + 3.8 * pow(u32_to_u01(h2.x), 3.4));
+        let s_rgb = star_teff_rgb(u32_to_u01(h2.y));
+        acc = acc + eval_diffraction_psf(d_px, s_rgb, lum, spike_mode, spike_str, max_r_px);
       }
-      let h = pcg3d_sky(seed_salt ^ face_u, u32(cx), u32(cy));
-      if (u32_to_u01(h.x) > spawn_prob) {
-        continue;
-      }
-      let h2 = pcg3d_sky(h.y, u32(cx) + 59u, u32(cy) + 83u);
-      let star_cell = vec2<f32>(f32(cx) + 0.15 + 0.70 * u32_to_u01(h.y), f32(cy) + 0.15 + 0.70 * u32_to_u01(h.z));
-      let d_px = (g_pos - star_cell) * cell_px;
-      let lum = lum_scale * (0.18 + 3.8 * pow(u32_to_u01(h2.x), 3.4));
-      let s_rgb = star_teff_rgb(u32_to_u01(h2.y));
-      acc = acc + eval_diffraction_psf(d_px, s_rgb, lum, spike_mode, spike_str);
-      let _unused = p_px.x;
     }
   }
   return acc;
@@ -402,25 +634,7 @@ fn colormap_turbo(t_in: f32) -> vec3<f32> {
   );
 }
 
-// Convert screen pixel coordinates p_px to 3D celestial world ray direction
-fn pixel_to_world_dir(p_px: vec2<f32>) -> vec3<f32> {
-  let cx = obs.cam_r0.w;
-  let cy = obs.cam_r1.w;
-  let is_pinhole = obs.reserved0.x > 0.5;
-  var f_eq = max(obs.reserved0.y, 256.0);
-  if (!is_pinhole) {
-    // Equivalent telescope focal length for Orbit mode (scales proportionally with zoom!)
-    f_eq = max(obs.cam_r2.w * 14.0, 128.0);
-  }
-  let dv = normalize(vec3<f32>((p_px.x - cx) / f_eq, (p_px.y - cy) / f_eq, -1.0));
-  return normalize(
-    vec3<f32>(
-      dot(obs.inv_cam_r0.xyz, dv),
-      dot(obs.inv_cam_r1.xyz, dv),
-      dot(obs.inv_cam_r2.xyz, dv),
-    ),
-  );
-}
+// Remove duplicate pixel_to_world_dir (defined above with world_dir_to_pixel)
 
 @fragment
 fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
@@ -456,52 +670,92 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
   let p_px = vec2<f32>(in.pos.x, in.pos.y);
   var i_total = i_fg;
 
-  // Background Cosmological Deep Field + Keeton (2001) NIE Gravitational Lensing + Milky Way Stars
+  // Volumetric 3D Multi-Shell Universe: 4 concentric 3D galaxy shells + 3D Cosmic Web + 3D IFN Cirrus + 3-tier 3D Starfield
   if (debug_mode == 0u) {
-    let is_pinhole = obs.reserved0.x > 0.5;
-    let px_per_rad = select(max(obs.cam_r2.w * 14.0, 128.0), max(obs.reserved0.y, 256.0), is_pinhole);
+    let fp = sky_focal_and_pan_px();
+    let px_per_rad = fp.x;
+    let eye_3d = camera_eye_world_3d();
     let alpha_px = total_lens_deflection_px(p_px);
-    let beta_px = p_px - alpha_px;
-    let dir_bg = pixel_to_world_dir(beta_px);
+    let dir_bg_inf = pixel_to_world_dir(p_px - alpha_px);
+    let dir_bg_deep = pixel_to_world_dir(p_px - alpha_px * 0.88);
+    let dir_bg_mid = pixel_to_world_dir(p_px - alpha_px * 0.65);
+    let dir_bg_near = pixel_to_world_dir(p_px - alpha_px * 0.30);
     let dir_unlens = pixel_to_world_dir(p_px);
     let seed = obs.counts_pad.y;
     let lam_um = u_sky.wave_and_flags.x;
 
     var i_bg = vec3<f32>(0.0);
     if (obs.sky_cfg.x > 0.5) {
-      let cm = dir_to_cubemap(dir_bg);
-      let face_u = u32(cm.x);
       let dens = clamp(u_sky.wave_and_flags.y, 0.2, 2.5);
-      // True deep-space astronomical sky background (#020308)
-      i_bg = vec3<f32>(0.0014, 0.0018, 0.0030) * dens;
-      // Layer A: Crisp distant z ~ 0.2-1.1 spirals, edge-on dusty discs, and golden ellipticals (5-14 px at 1x)
-      i_bg = i_bg + eval_deep_field_layer(
-        face_u, cm.yz, 114.0, min(0.28 * dens, 0.86), 0.115, 0.34, 0.20, 1.10, seed ^ 0x517cc1b7u, lam_um,
-      );
-      // Layer B: Rich high-z (z ~ 1.0-4.2) SMACS-0723 / HUDF jewel-like deep-field galaxies
-      i_bg = i_bg + eval_deep_field_layer(
-        face_u, cm.yz, 240.0, min(0.46 * dens, 0.92), 0.135, 0.22, 1.00, 4.20, seed ^ 0x9e3779b9u, lam_um,
-      );
-    }
+      // 3D Cosmic Web filament density at asymptotic horizon & mid-cluster shell
+      let web_inf = eval_cosmic_web_3d(dir_bg_inf, seed ^ 0x10203040u);
+      let hit_web_mid = intersect_world_shell_3d(eye_3d, dir_bg_mid, 152.0);
+      let web_mid = eval_cosmic_web_3d(hit_web_mid.u_dir, seed ^ 0x50607080u);
 
-    // Dedicated lensed background source galaxy behind the foreground galaxy
-    i_bg = i_bg + eval_dedicated_lensed_source(dir_bg, lam_um);
+      // Deep cosmic void baseline (#010206) + subtle unresolved Intra-Cluster Light (ICL) tracing 3D Cosmic Web ridges
+      let void_sky = vec3<f32>(0.0008, 0.0011, 0.0020) * dens;
+      let web_glow_col = select(vec3<f32>(0.0052, 0.0046, 0.0070), vec3<f32>(0.0080, 0.0054, 0.0036), lam_um > 1.2);
+      i_bg = void_sky + web_glow_col * ((0.45 * web_inf + 0.55 * web_mid) * dens);
+
+      // Shell 4 (R = inf, z ~ 1.8-4.5): Ultra-deep JWST/HUDF horizon galaxies clustered along distant Cosmic Web
+      let sh4 = eval_deep_field_shell_3d(
+        eye_3d, dir_bg_inf, 1e6, 152.0, min(0.42 * dens, 0.92), 0.102, 0.22, 1.80, 4.50, seed ^ 0x10203040u, seed ^ 0x9e3779b9u, lam_um,
+      );
+      i_bg = i_bg + sh4.xyz;
+
+      // Dedicated high-z lensed background source galaxy behind the foreground lens
+      i_bg = i_bg + eval_dedicated_lensed_source(dir_bg_inf, lam_um);
+
+      // Shell 3 (R = 390 h_R, z ~ 0.75-2.0): Deep redshift galaxies with subtle 3D parallax & back-to-front occlusion
+      let sh3 = eval_deep_field_shell_3d(
+        eye_3d, dir_bg_deep, 390.0, 96.0, min(0.32 * dens, 0.88), 0.102, 0.28, 0.75, 2.00, seed ^ 0x10203040u, seed ^ 0x3c6ef372u, lam_um,
+      );
+      i_bg = i_bg * exp(-sh3.w) + sh3.xyz;
+
+      // Shell 2 (R = 152 h_R, z ~ 0.22-0.85): Mid-range 3D Galaxy Clusters & Cosmic-Web Filaments (3D bulges + dust lanes!)
+      let sh2 = eval_deep_field_shell_3d(
+        eye_3d, dir_bg_mid, 152.0, 54.0, min(0.24 * dens, 0.82), 0.103, 0.34, 0.22, 0.85, seed ^ 0x50607080u, seed ^ 0x517cc1b7u, lam_um,
+      );
+      i_bg = i_bg * exp(-sh2.w) + sh2.xyz;
+
+      // Shell 1 (R = 56 h_R, z ~ 0.04-0.25): Nearby Local-Volume / Group Neighbour Galaxies (strong 3D parallax & occlusion!)
+      let sh1 = eval_deep_field_shell_3d(
+        eye_3d, dir_bg_near, 56.0, 21.0, min(0.085 * dens, 0.45), 0.103, 0.38, 0.04, 0.25, seed ^ 0xa5a55a5au, seed ^ 0xbb67ae85u, lam_um,
+      );
+      i_bg = i_bg * exp(-sh1.w) + sh1.xyz;
+    } else {
+      i_bg = eval_dedicated_lensed_source(dir_bg_inf, lam_um);
+    }
 
     let spike_mode = u32(obs.sky_cfg.z);
     let spike_str = obs.sky_cfg.w;
     var i_mw_fg = vec3<f32>(0.0);
     if (obs.sky_cfg.y > 0.5) {
-      // Faint background Milky Way field stars (behind galaxy dust, unlensed since inside Milky Way!)
-      i_bg = i_bg + eval_milky_way_stars(
-        dir_unlens, p_px, px_per_rad, 185.0, 0.26, 0.26, 3u, 0.0, seed ^ 0x27d4eb2du,
+      // Far 3D Milky Way star curtain (R = 240 h_R, subtle 3D parallax, clean Moffat pinpoints behind galaxy dust)
+      i_bg = i_bg + eval_milky_way_stars_shell_3d(
+        eye_3d, dir_unlens, 240.0, p_px, px_per_rad, 98.0, 0.20, 0.22, 3u, 0.0, seed ^ 0x27d4eb2du,
       );
-      // Sparse prominent foreground Milky Way stars (1-3 in 1x FOV) with JWST 6+2 / HST 4-Vane spikes!
-      i_mw_fg = eval_milky_way_stars(
-        dir_unlens, p_px, px_per_rad, 26.0, 0.095, 2.05, spike_mode, spike_str, seed ^ 0x85ebca6bu,
+      // Mid-volume 3D Milky Way field stars (R = 88 h_R, medium 3D parallax, crisp chromatic Airy/Moffat halos without mini-snowflakes!)
+      i_bg = i_bg + eval_milky_way_stars_shell_3d(
+        eye_3d, dir_unlens, 88.0, p_px, px_per_rad, 52.0, 0.16, 0.36, 2u, 0.55, seed ^ 0x6a09e667u,
+      );
+      // Mid-bright 3D halo stars (R = 64 h_R, medium-strong 3D parallax + full-radius telescope diffraction spikes!)
+      i_bg = i_bg + eval_milky_way_stars_shell_3d(
+        eye_3d, dir_unlens, 64.0, p_px, px_per_rad, 9.5, 0.18, 1.15, spike_mode, spike_str * 0.72, seed ^ 0x3c6ef372u,
+      );
+      // Foreground 3D Integrated Flux Nebula (IFN) galactic dust cirrus wisps at R = 40 h_R (glides over cosmic web!)
+      if (obs.sky_cfg.x > 0.5) {
+        let hit_cirrus = intersect_world_shell_3d(eye_3d, dir_unlens, 40.0);
+        let cirrus = eval_galactic_cirrus_3d(hit_cirrus.u_dir, hit_cirrus.persp_scale, lam_um, seed);
+        i_bg = i_bg * exp(-cirrus.w) + cirrus.xyz;
+      }
+      // Near 3D halo / foreground stars (R = 28 h_R, strong 3D flight/orbit parallax + crisp screen JWST 6+2 / HST spikes!)
+      i_mw_fg = eval_milky_way_stars_shell_3d(
+        eye_3d, dir_unlens, 28.0, p_px, px_per_rad, 5.8, 0.19, 2.05, spike_mode, spike_str, seed ^ 0x85ebca6bu,
       );
     }
 
-    // Physical radiative composition: foreground galaxy + foreground dust-attenuated lensed sky + MW foreground
+    // Physical radiative composition: foreground galaxy + foreground dust-attenuated 3D lensed universe + near 3D stars
     i_total = i_fg + t_fg * i_bg + i_mw_fg;
 
     // Optional numerical Jacobian magnification / tangential & radial critical-curve debug highlight
