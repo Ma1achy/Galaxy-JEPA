@@ -1,0 +1,118 @@
+# Tunable astrophysical heuristic constants for Stage S0 v2 procedural galaxy generation.
+# All values here are configurable heuristic parameters physically motivated by extragalactic
+# literature (Prugniel & Simien 1997; Xilouris et al. 1999; Buta & Combes 1996; Egusa et al. 2009),
+# NOT fitted empirical calibrations. Both Python and TypeScript load this schema.
+version: v2
+
+# --- Observation defaults (intrinsic L_sun,r -> observed nMgy conversion) ---
+default_distance_mpc: 100.0
+default_redshift_z: 0.023
+
+# --- 3D Prugniel-Simien bulge (equal-mass splats with local density-derived smoothing) ---
+bulge:
+  # Ratio of 3D half-mass radius to 2D projected effective radius R_e (Prugniel & Simien 1997).
+  r3d_to_re_ratio: 1.35
+  # Outer radial truncation in units of bulge scale radius.
+  sersic_cut_re: 8.0
+  # Smoothing scale multiplier kappa on local mean inter-particle spacing (N * rho)^(-1/3).
+  density_scale_kappa: 0.85
+  # Softened minimum and maximum 3D Gaussian semi-axis (disc scale lengths) to avoid central spikes.
+  min_sigma_scale: 0.035
+  max_sigma_scale: 0.65
+  # Heuristic radial metallicity gradient d(log10 Z/Z_sun) / d(log10(r / R_e)), negative outward.
+  radial_log_z_grad_dex: -0.22
+  # Mean stellar log10(age / yr) and log10(Z / Z_sun) for old bulge populations.
+  mean_log10_age_yr: 9.98
+  mean_log10_z_solar: 0.08
+  # Boxy-peanut vertical thickening amplitude along bar axis when bar > 0.3 (inspired by Rosse ADR 0076).
+  peanut_vertical_amp: 2.2
+
+# --- Flared thin/thick exponential disc & spiral density waves ---
+disc:
+  # Fraction of disc stellar mass in the thin vs thick vertical layer.
+  thin_layer_fraction: 0.85
+  thick_layer_scale_mult: 2.3
+  # Radial disc flaring factor: h_z(R) = h_z0 * (1 + flare_slope * R).
+  flare_slope: 0.12
+  # Smooth outer disc radial taper start and end (in disc scale lengths h_R).
+  taper_start_hr: 3.5
+  taper_end_hr: 4.8
+  # Per-arm variation (inspired by Rosse makeVariation / ADR 0106, 0108).
+  arm_pitch_spread: 0.04
+  arm_rmax_min_hr: 3.0
+  arm_rmax_span_hr: 0.8
+  arm_taper_hr: 0.9
+  # Transverse arm splat scale reduction factor when arm count m > 2: min(1, ref_m / m).
+  arm_transverse_ref_m: 2.4
+  # Secondary spiral spurs / feathers branching off main arms.
+  max_spurs: 6
+  spur_pitch_mult_min: 1.7
+  spur_pitch_mult_max: 2.4
+  # Radial age and metallicity profiles across the stellar disc.
+  inner_log10_age_yr: 9.75
+  outer_log10_age_yr: 9.15
+  young_arm_log10_age_yr: 7.55
+  inner_log10_z_solar: 0.05
+  outer_log10_z_solar: -0.35
+
+# --- Quartic hooked bar & resonance rings (inspired by Rosse ADR 0117, 0129, 0130; Buta & Combes 1996) ---
+bar_and_rings:
+  bar_hook_u: 0.70
+  bar_tip_y: 0.28
+  ansae_fraction: 0.18
+  inner_ring_to_bar_ratio: 1.10
+  outer_ring_to_inner_ratio: 2.19
+  outer_ring_max_hr: 3.20
+  outer_ring_axis_ratio_q: 0.82
+
+# --- Hierarchical star-forming complexes (replaces isolated 1D beads-on-a-string knots) ---
+star_formation:
+  # Base number of parent GMC/OB complexes per spiral arm at knots = 1.0.
+  complexes_per_arm: 22
+  subsplats_per_complex: 8
+  # Power-law cluster luminosity slope alpha in dN/dL ~ L^(-alpha) (Pareto draw).
+  pareto_luminosity_alpha: 1.9
+  # Configurable angular phase offsets (radians) downstream of the concave dust ridge
+  # (heuristic proxy inspired by spiral shock age progression, Egusa et al. 2009).
+  dust_shock_upstream_rad: -0.14
+  hii_core_downstream_rad: 0.03
+  ob_assoc_downstream_rad: 0.11
+  hii_log10_age_yr: 7.05
+  ob_assoc_log10_age_yr: 7.42
+  hii_nebular_fraction: 0.16
+  ob_nebular_fraction: 0.06
+
+# --- 3D volumetric dust extinction & Draine & Li (2007) dust emission ---
+dust:
+  # Dust-to-stellar scale-length and scale-height ratios (motivated by Xilouris et al. 1999; Bianchi 2007).
+  h_r_dust_to_star_ratio: 1.35
+  h_z_dust_to_thin_ratio: 0.40
+  # Solid-angle quadrature directions used once at scene creation for absorbed-to-IR energy balance.
+  energy_balance_directions: 12
+  # Default diffuse Milky Way PAH mass fraction (q_PAH in [0.0047, 0.0458]) and radiation field bounds.
+  default_q_pah: 0.035
+  hii_core_q_pah: 0.014
+  umin_inner: 4.5
+  umin_outer: 0.45
+  pdr_gamma_arm: 0.18
+  pdr_gamma_diffuse: 0.02
+
+# --- Foreground Milky Way test stars (for PSF & MaskBit.FOREGROUND_STAR validation) ---
+foreground_stars:
+  # Placed in front of the dust AABB so galaxy dust never attenuates foreground stars.
+  front_z_offset_hr: 3.5
+  # Apparent flux range relative to total galaxy flux.
+  rel_flux_min: 0.004
+  rel_flux_max: 0.045
+
+# --- L0 -> L2 4-ary tetrahedral splat hierarchy ---
+hierarchy:
+  max_level: 2
+  brick_size: 64
+  child_pool_capacity: 16384
+  hash_table_capacity: 8192
+  max_spawns_per_frame: 128
+  r_split_px: 6.0
+  r_fade_px: 14.0
+  # Fraction of parent 2nd moment placed into child centroid offsets (child scale = sqrt(1 - eta)).
+  eta_spread: 0.58

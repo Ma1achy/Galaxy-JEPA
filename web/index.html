@@ -3,83 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Galaxy-JEPA · Photometric 3D Gaussian Splat Sandbox (S0)</title>
+    <title>Galaxy-JEPA · Photometric 3DGS Dev Viewer (S0 v2)</title>
   </head>
   <body>
-    <div id="app">
-      <aside class="panel">
-        <header class="panel-header">
-          <h1>Galaxy-JEPA <span>3DGS S0</span></h1>
-          <p class="subtitle">WebGPU Multi-Wavelength Radiative Splatter</p>
-          <div id="status-badge" class="badge">Initialising WebGPU…</div>
-        </header>
+    <div id="viewport-root">
+      <canvas id="galaxy-canvas"></canvas>
+      <canvas id="debug-overlay"></canvas>
 
-        <section class="group">
-          <h2>Galaxy Preset</h2>
-          <select id="preset-select"></select>
-          <div class="row-checks">
-            <label><input type="checkbox" id="chk-unrestricted" /> Unrestricted</label>
-            <label><input type="checkbox" id="chk-scaffold" /> Scaffold-Only</label>
-            <label><input type="checkbox" id="chk-dust" checked /> 3D Dust</label>
+      <!-- Dear-ImGui-style floating telemetry & camera-mode HUD window -->
+      <div id="imgui-hud" class="imgui-window">
+        <div class="imgui-titlebar">
+          <span class="imgui-dot"></span>
+          <span class="imgui-title">Galaxy-JEPA :: 3DGS Radiative Dev Viewer (S0 v2)</span>
+          <span id="stat-backend" class="imgui-badge">Init…</span>
+        </div>
+        <div class="imgui-body">
+          <div class="mode-strip">
+            <button id="btn-mode-orbit" type="button" class="mode-btn active">Orbit + Zoom</button>
+            <button id="btn-mode-fly" type="button" class="mode-btn">6-DOF Fly (WASD+QE)</button>
+            <button id="btn-toggle-gui" type="button" class="mode-btn subtle" title="Toggle Inspector (H)">GUI [H]</button>
           </div>
-        </section>
-
-        <section class="group">
-          <h2>Wavelength &amp; Telescope</h2>
-          <select id="survey-select"></select>
-          <div class="slider-row">
-            <label>Continuous λ <span id="val-lambda">0.62 µm</span></label>
-            <input type="range" id="sld-lambda" min="-0.82" max="2.45" step="0.01" value="-0.21" />
+          <div class="kv-grid">
+            <span class="k">Frame / CPU</span><span id="stat-fps" class="v">—</span>
+            <span class="k">Active Splats</span><span id="stat-splats" class="v">—</span>
+            <span class="k">4-Ary Pool</span><span id="stat-pool" class="v">—</span>
+            <span class="k">Morton Bricks</span><span id="stat-bricks" class="v">—</span>
+            <span class="k">Camera</span><span id="stat-camera" class="v">—</span>
+            <span class="k">Spectrum / λ</span><span id="stat-band" class="v">—</span>
           </div>
-          <div id="band-note" class="band-note">Simulated Procedural · SDSS i / r / g</div>
-        </section>
-
-        <section class="group">
-          <h2>Intrinsic Morphology</h2>
-          <div class="slider-row"><label>Bulge <span id="val-bulge">0.25</span></label><input type="range" id="sld-bulge" min="0" max="1" step="0.01" value="0.25" /></div>
-          <div class="slider-row"><label>Sérsic n <span id="val-sersic">2.2</span></label><input type="range" id="sld-sersic" min="0.5" max="8" step="0.1" value="2.2" /></div>
-          <div class="slider-row"><label>Spiral Arms <span id="val-arms">2</span></label><input type="range" id="sld-arms" min="0" max="20" step="1" value="2" /></div>
-          <div class="slider-row"><label>Pitch (°) <span id="val-pitch">18</span></label><input type="range" id="sld-pitch" min="5" max="55" step="1" value="18" /></div>
-          <div class="slider-row"><label>Bar <span id="val-bar">0.00</span></label><input type="range" id="sld-bar" min="0" max="1" step="0.02" value="0" /></div>
-          <div class="slider-row"><label>Bar Length <span id="val-barlen">0.90</span></label><input type="range" id="sld-barlen" min="0.3" max="3.0" step="0.05" value="0.9" /></div>
-          <div class="slider-row"><label>Ring <span id="val-ring">0.00</span></label><input type="range" id="sld-ring" min="0" max="1" step="0.02" value="0" /></div>
-          <div class="slider-row"><label>Rings Count <span id="val-nrings">1</span></label><input type="range" id="sld-nrings" min="1" max="5" step="1" value="1" /></div>
-          <div class="slider-row"><label>Dust τ_V <span id="val-dust">0.42</span></label><input type="range" id="sld-dust" min="0" max="1.5" step="0.02" value="0.42" /></div>
-          <div class="slider-row"><label>H II Knots <span id="val-knots">0.42</span></label><input type="range" id="sld-knots" min="0" max="1" step="0.02" value="0.42" /></div>
-        </section>
-
-        <section class="group">
-          <h2>Camera &amp; Provenance</h2>
-          <div class="slider-row"><label>Inclination <span id="val-incl">45°</span></label><input type="range" id="sld-incl" min="0" max="90" step="1" value="45" /></div>
-          <div class="slider-row"><label>Zoom <span id="val-zoom">1.0×</span></label><input type="range" id="sld-zoom" min="0.4" max="5.0" step="0.05" value="1.0" /></div>
-          <div class="slider-row"><label>3D Fly-Through <span id="val-persp">Ortho</span></label><input type="range" id="sld-persp" min="0" max="0.22" step="0.01" value="0" /></div>
-          <select id="prov-select">
-            <option value="-1">Provenance: Full Composite</option>
-            <option value="0">Provenance: Rosse Macro-Scaffold Only</option>
-            <option value="1">Provenance: Learned Residual Only (0 in S0)</option>
-            <option value="2">Provenance: Sub-PSF LOD Only</option>
-          </select>
-        </section>
-
-        <section class="group actions">
-          <div class="btn-row">
-            <button id="btn-undo" type="button">Undo</button>
-            <button id="btn-redo" type="button">Redo</button>
-            <button id="btn-reroll" type="button">New Seed</button>
+          <div id="debug-legend" class="debug-legend hidden"></div>
+          <div id="controls-hint" class="controls-hint">
+            L-Drag: Orbit · R-Drag / Shift+Drag: Pan · Wheel: Zoom · [F]: 6-DOF Fly Mode
           </div>
-          <div class="btn-row">
-            <button id="btn-png" type="button">PNG</button>
-            <button id="btn-ply" type="button">.PLY</button>
-            <button id="btn-splat" type="button">.SPLAT</button>
-            <button id="btn-json" type="button">JSON</button>
-          </div>
-        </section>
-      </aside>
+        </div>
+      </div>
 
-      <main class="viewport">
-        <canvas id="galaxy-canvas" width="768" height="768"></canvas>
-        <div id="hud" class="hud">Drag to orbit · Scroll to zoom</div>
-      </main>
+      <!-- Dock container for lil-gui immediate-mode-style collapsible dev inspector -->
+      <div id="gui-dock"></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

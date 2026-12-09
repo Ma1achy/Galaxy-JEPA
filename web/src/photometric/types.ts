@@ -1,8 +1,8 @@
 import type { CameraState } from '../rosse-core/camera';
 
-export const RADIATIVE_SPLAT_3D_FLOATS = 16; // 64 bytes
-export const SPLAT_RESIDUAL_FLOATS = 16; // 64 bytes
-export const PROJECTED_SPLAT_2D_FLOATS = 12; // 48 bytes
+export const RADIATIVE_SPLAT_3D_FLOATS = 16; // 64 bytes (measured via wgsl_reflect)
+export const SPLAT_RESIDUAL_FLOATS = 16; // 64 bytes (measured via wgsl_reflect)
+export const PROJECTED_SPLAT_2D_FLOATS = 16; // 64 bytes (expanded with 4-slab weights vec4<f32>)
 
 export const SplatComponent = {
   BULGE: 0,
@@ -13,8 +13,7 @@ export const SplatComponent = {
   STREAM: 5,
   CLUMP: 6,
   DUST_EMISSION: 7,
-  SHELL: 8,
-  TIDAL: 9,
+  FOREGROUND_STAR: 8,
 } as const;
 
 export const SplatProvenance = {
@@ -24,21 +23,48 @@ export const SplatProvenance = {
   LEARNED_SUB_PSF_LOD: 3,
 } as const;
 
+export const SplatFlags = {
+  IS_DUST_EMISSION: 1,
+  IS_FOREGROUND_STAR: 2,
+} as const;
+
 export type SurveyPresetId =
-  | 'galex_uv'
   | 'sdss_opt'
-  | 'hst_opt'
-  | 'euclid_vis_nir'
-  | 'roman_wfi'
-  | 'jwst_nircam'
+  | 'nir_roman_jwst'
+  | 'galex_uv'
   | 'jwst_miri'
-  | 'herschel_fir'
+  | 'custom_bands'
   | 'custom_lambda';
+
+/**
+ * GPU shader inspection modes (packed in ObsUniform.counts_pad.w when presentMode == 1):
+ * 0 = Photometric Radiative Composite
+ * 1 = 3D Dust Optical Depth tau_V Heatmap (Inferno)
+ * 2 = Shared 4-Slab View-Depth Slice Map (Cyan/Green/Amber/Magenta)
+ * 3 = 4-Ary Splat Hierarchy Level False-Colour (L0 Blue / L1 Green / L2 Gold / L3 Magenta)
+ * 4 = Astrophysical Component ID False-Colour (Bulge/Disc/Bar/Ring/SF Clump/Halo/Dust/FG)
+ * 5 = Splat Footprint Overdraw Heatmap (Turbo)
+ */
+export type ShaderDebugMode = 0 | 1 | 2 | 3 | 4 | 5;
+
+export interface DebugOverlayConfig {
+  shaderDebugMode: ShaderDebugMode;
+  showAxesAndDustBox: boolean;
+  showDepthSlabPlanes: boolean;
+  showMortonBricks: boolean;
+  showHierarchyTree: boolean;
+  showSplatEllipses: boolean;
+  ellipseColorBy: 'component' | 'hierarchy';
+  maxEllipses: number;
+  ellipseSigma: number;
+  showFlyReticle: boolean;
+}
 
 export interface ProceduralGalaxyParams {
   seed: number;
   nStellar: number;
   nDustEmit: number;
+  nFgStars: number;
   bulge: number;
   bulgeSize: number;
   bulgeFlat: number;
@@ -58,7 +84,8 @@ export interface ProceduralGalaxyParams {
   nRings: number;
   dust: number;
   knots: number;
-  totalFluxNmgy: number;
+  /** Intrinsic rest-frame SDSS r-band luminosity in units of 10^6 L_{sun,r}. */
+  intrinsicLum1e6LsunR: number;
   photometricLit: boolean;
   scaffoldOnly: boolean;
   unrestricted: boolean;
@@ -66,19 +93,29 @@ export interface ProceduralGalaxyParams {
 
 export interface ObsState {
   surveyPreset: SurveyPresetId;
+  bandIds: [string, string, string];
   bandWavelengthsUm: [number, number, number];
   bandLabels: [string, string, string];
-  psfSigmaPx: number;
+  /** Luminosity distance D_L in Mpc (converts intrinsic L_r -> observed nMgy). */
+  distanceMpc: number;
+  redshiftZ: number;
+  /** Display-only viewport PSF smoothing sigma (px); ignored in canonical linear mode. */
+  displayPsfSigmaPx: number;
   exposureScale: number;
   enableDust: boolean;
-  redshiftZ: number;
-  spikeMode: 0 | 1 | 2; // 0=off, 1=HST 4-spike, 2=JWST 6-spike
-  provenanceFilter: -1 | 0 | 1 | 2; // -1 = all, 0 = scaffold, 1 = residual, 2 = sub-PSF LOD
-  observedBandNote: 'Simulated Procedural' | 'Observed Band' | 'Predicted Band';
+  /** 0 = canonical linear pre-tonemap output (nMgy/px); 1 = presentation Lupton tonemap. */
+  presentMode: 0 | 1;
+  provenanceFilter: -1 | 0 | 1 | 2;
+  /** Raymarch samples per view-depth slab (default 10; configurable 4..24 in debug GUI). */
+  dustStepsPerSlab?: number;
+  /** Presentation Lupton brightness gain multiplier (default 1.0). */
+  displayGainMult?: number;
+  /** GPU false-colour shader inspection mode (0 = normal photometric). */
+  shaderDebugMode?: ShaderDebugMode;
 }
 
 export interface PersistentGalaxyState {
-  version: 'galaxy-jepa-s0-v1';
+  version: 'galaxy-jepa-s0-v2';
   params: ProceduralGalaxyParams;
   camera: CameraState;
   obs: ObsState;
@@ -123,11 +160,7 @@ export function packPopulationWord(
   provenance = 0,
   flags = 0,
 ): number {
-  return (
-    ((clsId & 0xff) |
-      ((component & 0xf) << 8) |
-      ((provenance & 0x3) << 12) |
-      ((flags & 0x3ffff) << 14)) >>>
-    0
+  return u32BitsAsF32(
+    ((clsId & 0xff) | ((component & 0xf) << 8) | ((provenance & 0x3) << 12) | ((flags & 0x3ffff) << 14)) >>> 0,
   );
 }

@@ -1,13 +1,14 @@
-"""Canonical binary structs, camera math, ``pcg4d`` RNG, and flux calibration.
+"""Canonical binary structs, camera math, ``pcg4d`` RNG, ``erf``, and flux calibration.
 
 Every struct layout here matches ``web/src/shaders/photometric/splat-types.wgsl`` byte
-for byte (``vec4``-packed, zero implicit ``vec3`` padding):
+for byte (``vec4``-packed, zero implicit ``vec3`` padding, verified by ``wgsl_reflect``):
 
 * ``RadiativeSplat3D``: 64 bytes (4 × ``vec4<f32>``)
 * ``SplatResidual``: 64 bytes (4 × ``vec4<f32>``, zero-initialised in S0)
-* ``ProjectedSplat2D``: 48 bytes (3 × ``vec4<f32>``)
+* ``ProjectedSplat2D``: 64 bytes (4 × ``vec4<f32>``, including 4-slab ``erf`` weights)
+* ``ObsUniform``: 256 bytes (16 × ``vec4<f32>``)
 
-Rosse's ``pcg4d`` stream namespace ``0..63`` is frozen/reserved so future bidirectional
+Rosse's ``pcg4d`` stream namespace ``0..63`` is permanently reserved so future bidirectional
 port-back (``splats-to-samples.wgsl``) never collides with any Rosse ink draw.
 """
 
@@ -44,18 +45,25 @@ PRETRAIN_V2_STD: tuple[float, float, float] = (
 )
 PRETRAIN_V2_SKY_SIGMA_NMGY: tuple[float, float, float] = (0.0166, 0.0268, 0.0448)
 
-#: Rosse ink streams 0..63 are permanently reserved; new photometric streams start at 64.
+#: Rosse ink streams 0..63 are permanently reserved; photometric streams start at 64.
 ROSSE_RESERVED_STREAM_LIMIT: int = 64
 STREAM_PHOTO_STELLAR: int = 64
 STREAM_PHOTO_DUST: int = 65
 STREAM_PHOTO_KNOTS: int = 66
 STREAM_PHOTO_LOD: int = 67
-STREAM_PHOTO_SPECIALS: int = 68
+STREAM_PHOTO_VARIATION: int = 68
+STREAM_PHOTO_NOISE: int = 69
+STREAM_PHOTO_FGSTARS: int = 70
 
-#: Exact binary struct sizes (bytes) — asserted against WGSL layouts in tests.
+#: Splat bitflags stored in bits 14..31 of pos_pop.w
+SPLAT_FLAG_DUST_EMISSION: int = 1
+SPLAT_FLAG_FOREGROUND_STAR: int = 2
+
+#: Measured binary struct sizes (bytes) — asserted against WGSL layouts via wgsl_reflect.
 RADIATIVE_SPLAT_3D_BYTES: int = 64
 SPLAT_RESIDUAL_BYTES: int = 64
-PROJECTED_SPLAT_2D_BYTES: int = 48
+PROJECTED_SPLAT_2D_BYTES: int = 64
+OBS_UNIFORM_BYTES: int = 256
 
 RADIATIVE_SPLAT_3D_DTYPE = np.dtype(
     [
@@ -78,6 +86,7 @@ PROJECTED_SPLAT_2D_DTYPE = np.dtype(
         ("centre_extent", "<f4", (4,)),
         ("inv_cov_norm", "<f4", (4,)),
         ("flux_qmax", "<f4", (4,)),
+        ("slab_weights", "<f4", (4,)),
     ]
 )
 
@@ -95,15 +104,27 @@ class SplatComponent(IntEnum):
     DUST_EMISSION = 7
     SHELL = 8
     TIDAL = 9
+    FOREGROUND_STAR = 10
 
 
 class SplatProvenance(IntEnum):
-    """Provenance tag encoded in bits 12..13 of ``pos_pop.w`` for 4-panel attribution."""
+    """Provenance tag encoded in bits 12..13 of ``pos_pop.w`` for attribution filtering."""
 
     PROCEDURAL_SCAFFOLD = 0
     LEARNED_RESIDUAL = 1
     PROCEDURAL_SUB_PSF_LOD = 2
     LEARNED_SUB_PSF_LOD = 3
+
+
+def erf_approx_f32(x: torch.Tensor) -> torch.Tensor:
+    """Abramowitz & Stegun 7.1.26 odd-symmetric float32 ``erf`` matching WGSL ``erf_approx_f32``."""
+    ax = torch.abs(x)
+    t = 1.0 / (1.0 + 0.3275911 * ax)
+    poly = (
+        ((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592
+    ) * t
+    y = 1.0 - poly * torch.exp(-torch.clamp(ax * ax, max=80.0))
+    return torch.where(x >= 0.0, y, -y)
 
 
 def pack_population_word(
@@ -143,7 +164,7 @@ def pack_f16x4_into_f32x2(u_scores: np.ndarray) -> np.ndarray:
     """Pack ``(N, 4)`` floats into ``(N, 2)`` ``float32`` bit-patterns (WGSL ``pack2x16float``)."""
     arr = np.asarray(u_scores, dtype=np.float16)
     if arr.ndim != 2 or arr.shape[1] != 4:
-        raise ValueError(f"Expected (N, 4) spectral scores, got {arr.shape}")
+        raise ValueError(f"Expected (N, 4) spectral coordinates, got {arr.shape}")
     return np.ascontiguousarray(arr).view(np.float32).reshape(-1, 2)
 
 
@@ -169,7 +190,7 @@ def f32_bits_to_u32(values: np.ndarray) -> np.ndarray:
 
 
 def pcg4d(a: int, b: int, c: int, d: int) -> tuple[int, int, int, int]:
-    """Bit-exact Python twin of Rosse's ``src/core/rng.ts`` & ``common/rng.wgsl``."""
+    """Bit-exact integer Python twin of Rosse's ``src/core/rng.ts`` & ``common/rng.wgsl``."""
     mask = 0xFFFFFFFF
     x = ((a * 1664525) + 1013904223) & mask
     y = ((b * 1664525) + 1013904223) & mask
@@ -230,16 +251,16 @@ def pcg4d_vec(
 def rand_f32(seed: int, stream: int, index: int, draw: int) -> float:
     """Exact ``f32(u >> 8) * 2^-24`` uniform draw in ``[0, 1)`` matching Rosse."""
     u = pcg4d(seed, stream, index, draw)[0]
-    return float((u >> 8) * (1.0 / 16777216.0))
+    return float(np.float32(u >> 8) * np.float32(1.0 / 16777216.0))
 
 
 def rand_f32_vec(seed: int, stream: int, indices: np.ndarray, draw: int) -> np.ndarray:
-    """Vectorised exact ``[0, 1)`` float32 draw matching Rosse ``randF32``."""
+    """Vectorised ``[0, 1)`` float32 draw matching Rosse ``randF32``."""
     x, _, _, _ = pcg4d_vec(seed, stream, indices, draw)
     return ((x >> np.uint32(8)).astype(np.float32)) * np.float32(1.0 / 16777216.0)
 
 
-# --- Exact stamps.f16 ↔ linear nMgy surface-brightness bijection -------------------
+# --- stamps.f16 ↔ linear nMgy surface-brightness bijection -------------------------
 
 
 def nmgy_to_stamps_f16(
@@ -249,12 +270,7 @@ def nmgy_to_stamps_f16(
     mean: tuple[float, ...] = PRETRAIN_V2_MEAN,
     std: tuple[float, ...] = PRETRAIN_V2_STD,
 ) -> torch.Tensor:
-    """Exact differentiable map from linear ``nMgy/(0.396")²`` to ``stamps.f16`` space.
-
-    Matches :class:`~galaxy_jepa.data.transforms.AsinhStretch` followed by
-    :class:`~galaxy_jepa.data.transforms.Normalise` in float64 to avoid drift.
-    Accepts ``(..., C, H, W)`` tensors.
-    """
+    """Differentiable map from linear ``nMgy/(0.396")²`` to ``stamps.f16`` space."""
     orig_dtype = flux_nmgy.dtype
     x64 = flux_nmgy.to(torch.float64)
     c = x64.shape[-3]
@@ -277,7 +293,7 @@ def stamps_f16_to_nmgy(
     mean: tuple[float, ...] = PRETRAIN_V2_MEAN,
     std: tuple[float, ...] = PRETRAIN_V2_STD,
 ) -> torch.Tensor:
-    """Exact inverse of :func:`nmgy_to_stamps_f16` (strictly evaluated in float64)."""
+    """Inverse of :func:`nmgy_to_stamps_f16` (evaluated in float64)."""
     orig_dtype = normalised.dtype
     x64 = normalised.to(torch.float64)
     c = x64.shape[-3]
@@ -294,31 +310,25 @@ def stamps_f16_to_nmgy(
     return flux.to(orig_dtype)
 
 
-# --- Camera & Observation Uniforms (exact match to Rosse camera.wgsl) --------------
+# --- Camera & Observation Uniforms -------------------------------------------------
 
 
 class CameraView(RunConfig):
-    """Rosse-compatible 3D camera state separating Telescope Zoom from 3D Fly-Through.
-
-    Galaxy frame: ``(x, y)`` in disc scale lengths, ``z`` along the disc spin axis.
-    View frame: ``x`` right, ``y`` down the image, ``z`` towards the observer.
-    """
+    """Rosse-compatible 3D camera state with 3D galaxy-frame pan target for arm zoom."""
 
     incl_deg: float = 45.0
     az_deg: float = 0.0
     pa_deg: float = 0.0
-    winding: float = 1.0  # +1.0 or -1.0 chirality mirror
+    winding: float = 1.0
     zoom: float = 1.0
     width: int = 256
     height: int = 256
-    #: Base pixels per galaxy scale length at zoom=1 and width=256 (scales linearly with width).
     base_scale_256: float = 36.0
-    #: 0.0 = orthographic Telescope Zoom (exact flux conservation); > 0 = pinhole 1/d_cam.
     persp: float = 0.0
+    pan_gal: tuple[float, float, float] = (0.0, 0.0, 0.0)
 
     @property
     def scale_px(self) -> float:
-        """Pixels per galaxy scale length at the active image resolution."""
         return self.base_scale_256 * (self.width / 256.0) * self.zoom
 
     @property
@@ -332,11 +342,7 @@ class CameraView(RunConfig):
     def rotation_matrix(
         self, dtype: torch.dtype = torch.float32, device: torch.device | None = None
     ) -> torch.Tensor:
-        """Exact 3×3 matrix matching Rosse ``rot_fwd`` + ``pa`` roll in view frame.
-
-        Applies winding mirror on ``x``, azimuth rotation about ``z``, inclination tilt
-        about ``x``, and position-angle roll in the image ``(x, y)`` plane.
-        """
+        """3×3 rotation matrix mapping galaxy frame to view frame (``+z`` towards observer)."""
         inc = math.radians(self.incl_deg)
         az = math.radians(self.az_deg)
         pa = math.radians(self.pa_deg)
@@ -345,8 +351,6 @@ class CameraView(RunConfig):
         cp, sp = math.cos(pa), math.sin(pa)
         w = 1.0 if self.winding >= 0 else -1.0
 
-        # rot_fwd(p): x = w*p.x*ca - p.y*sa; ya = w*p.x*sa + p.y*ca;
-        #             y = ya*ci - p.z*si;    z  = ya*si + p.z*ci
         r_fwd = torch.tensor(
             [
                 [w * ca, -sa, 0.0],
@@ -356,8 +360,6 @@ class CameraView(RunConfig):
             dtype=dtype,
             device=device,
         )
-        # Image-plane PA roll matches Rosse to_plate / to_screen:
-        # px = cx + (x*cp - y*sp)*scale; py = cy + (x*sp + y*cp)*scale
         r_pa = torch.tensor(
             [
                 [cp, -sp, 0.0],
@@ -370,27 +372,67 @@ class CameraView(RunConfig):
         return r_pa @ r_fwd
 
 
-class ObsUniform(RunConfig):
-    """Observation & instrument state passed identically to PyTorch and WGSL."""
+def compute_shared_view_depth_slabs(
+    camera: CameraView,
+    bounds_xy: float = 4.5,
+    bounds_z: float = 0.6,
+) -> tuple[float, float, float, float]:
+    """Compute shared per-view camera-depth slab bounds ``(s0, s4, dz_slab, inv_dz_slab)``.
 
-    #: Display/output band labels (3 channels for RGB/false-colour rendering).
-    band_names: tuple[str, str, str] = ("sdss_g", "sdss_r", "sdss_i")
-    #: Effective wavelengths (microns) corresponding to the 3 active channels.
-    band_wavelengths_um: tuple[float, float, float] = (0.4686, 0.6166, 0.7480)
-    #: Instrument PSF Gaussian sigma in pixels (sigma = FWHM / 2.35482).
-    psf_sigma_px: float = 1.5
+    Projects all 8 corners of ``[-bounds_xy, +bounds_xy]^2 × [-bounds_z, +bounds_z]`` into
+    camera view depth ``z_view`` (``+z`` towards observer), returning ``s0 = z_max`` (front)
+    and ``s4 = z_min`` (back) shared across all pixels and splats for this camera view.
+    """
+    r_cam = camera.rotation_matrix(dtype=torch.float64).numpy()
+    pan = np.asarray(camera.pan_gal, dtype=np.float64)
+    corners = np.array(
+        [
+            [sx * bounds_xy, sy * bounds_xy, sz * bounds_z]
+            for sx in (-1.0, 1.0)
+            for sy in (-1.0, 1.0)
+            for sz in (-1.0, 1.0)
+        ],
+        dtype=np.float64,
+    )
+    z_views = ((corners - pan[None, :]) @ r_cam.T)[:, 2]
+    s0 = float(z_views.max() + 1e-3)
+    s4 = float(z_views.min() - 1e-3)
+    span = max(s0 - s4, 1e-3)
+    dz = span / 4.0
+    return s0, s4, dz, 1.0 / dz
+
+
+class ObsUniform(RunConfig):
+    """Observation & display configuration passed to PyTorch and WGSL.
+
+    Canonical output (``present_mode = 0``) produces unweighted linear ``nMgy / px`` band
+    images without cosmetic display PSF smoothing or tonemapping.
+    """
+
+    #: Active 3 band IDs / aliases (default ordered [R=i, G=r, B=g] or [g, r, i] per caller).
+    band_names: tuple[str, str, str] = ("sdss.i", "sdss.r", "sdss.g")
+    band_wavelengths_um: tuple[float, float, float] = (0.7480, 0.6166, 0.4686)
+    #: Luminosity distance D_L (Mpc) and redshift z converting intrinsic L_r -> observed nMgy.
+    distance_mpc: float = 100.0
+    redshift_z: float = 0.023
+    #: Display-only PSF Gaussian sigma in pixels (applied ONLY when present_mode == 1).
+    psf_sigma_px: float = 0.0
     #: Flux cutoff floor epsilon_cut (nMgy) for flux-adaptive q_max.
     flux_cut_eps_nmgy: float = 1e-3
-    #: Mip-Splatting minimum 3D scale floor (in galaxy scale units) to avoid sub-pixel aliasing.
+    #: Minimum 3D Gaussian scale floor (disc scale lengths).
     min_scale_3d: float = 0.008
-    #: Per-scene exposure pre-scale S_exp keeping rgba16float peak around ~1000.
+    #: Exposure pre-scale S_exp keeping rgba16float HDR slab accumulation well inside fp16 range.
     exposure_scale: float = 1.0
-    #: Number of coarse front-to-back depth slabs (1 = pure zero-sort additive).
-    num_depth_slabs: int = 1
-    #: Whether dust raymarching is enabled.
+    #: Dust raymarch steps per slab (4 slabs * 10 = 40 total steps along the dust interval).
+    dust_steps_per_slab: int = 10
     enable_dust: bool = True
-    #: Redshift z (0.0 for rest-frame / local galaxies).
-    redshift_z: float = 0.0
+    #: 0 = canonical pre-tonemap linear nMgy/px output; 1 = viewport presentation mode.
+    present_mode: int = 0
+    #: Presentation-only RGB white-balance weights and Lupton gain (ignored when present_mode == 0).
+    display_weights_rgb: tuple[float, float, float] = (0.78, 1.00, 1.38)
+    display_gain: float = 0.42
+    #: Provenance filter (-1 = all, 0 = scaffold, 1 = residual, 2 = sub-PSF hierarchy).
+    provenance_filter: int = -1
 
 
 # --- Differentiable PyTorch containers with binary WGSL packing --------------------
@@ -398,23 +440,23 @@ class ObsUniform(RunConfig):
 
 @dataclass
 class RadiativeSplat3D:
-    """SoA tensor bundle for ``N`` 3D radiative Gaussians matching ``splat-types.wgsl``.
-
-    All fields are differentiable PyTorch tensors except integer metadata (``cls_id``,
-    ``component``, ``provenance``, ``flags``, ``parent_id``).
-    """
+    """SoA tensor bundle for ``N`` 3D radiative Gaussians matching ``splat-types.wgsl`` (64 B)."""
 
     pos: torch.Tensor  # (N, 3) galaxy-frame 3D position
     scale: torch.Tensor  # (N, 3) positive 3D semi-axes
     quat: torch.Tensor  # (N, 4) unit quaternion (x, y, z, w)
-    log_amp: torch.Tensor  # (N,) softplus amplitude scalar a_k (GalaxyGS Eq. 4)
-    u_spec: torch.Tensor  # (N, 4) bounded spectral basis scores (PCA or PAH/VSG/MBB)
-    dust_or_neb: torch.Tensor  # (N,) w_neb (for G_star) or tau_V weight (for G_dust/G_att)
+    log_amp: (
+        torch.Tensor
+    )  # (N,) softplus intrinsic luminosity parameter (10^6 L_sun,r or L_sun,bol)
+    u_spec: (
+        torch.Tensor
+    )  # (N, 4) physical SED coords: [log10_age, log10_Z, 0, 0] or [q_pah, log10_Umin, 0, 0]
+    dust_or_neb: torch.Tensor  # (N,) f_neb in [0,1] (G_star) or gamma_pdr in [0,1] (G_dust)
     cls_id: torch.Tensor  # (N,) int64 Rosse class id
     component: torch.Tensor  # (N,) int64 SplatComponent
     provenance: torch.Tensor  # (N,) int64 SplatProvenance
     parent_id: torch.Tensor  # (N,) int64 deterministic parent identifier
-    flags: torch.Tensor  # (N,) int64 bitflags (bit 0 = is_dust_emission)
+    flags: torch.Tensor  # (N,) int64 bitflags (bit 0 = dust_emit, bit 1 = foreground_star)
 
     @property
     def num_splats(self) -> int:
@@ -422,10 +464,14 @@ class RadiativeSplat3D:
 
     @property
     def is_dust_emission(self) -> torch.Tensor:
-        return (self.flags & 1) != 0
+        return (self.flags & SPLAT_FLAG_DUST_EMISSION) != 0
+
+    @property
+    def is_foreground_star(self) -> torch.Tensor:
+        return (self.flags & SPLAT_FLAG_FOREGROUND_STAR) != 0
 
     def to_binary(self) -> np.ndarray:
-        """Pack into exact 64-byte structured NumPy array matching WGSL ``RadiativeSplat3D``."""
+        """Pack into 64-byte structured NumPy array matching WGSL ``RadiativeSplat3D``."""
         n = self.num_splats
         out = np.zeros(n, dtype=RADIATIVE_SPLAT_3D_DTYPE)
         pos_np = self.pos.detach().cpu().numpy().astype(np.float32)
@@ -460,19 +506,15 @@ class RadiativeSplat3D:
 
 @dataclass
 class SplatResidual:
-    """Optional learned per-splat residual matching WGSL ``SplatResidual`` (64 B).
+    """Optional learned per-splat residual matching WGSL ``SplatResidual`` (64 B)."""
 
-    Zero-initialised throughout S0 so Mode-A/Mode-B neural predictors bolt straight on
-    in S2 without changing a single WGSL or PyTorch renderer line.
-    """
-
-    dpos: torch.Tensor  # (N, 3)
-    dlog_amp: torch.Tensor  # (N,)
-    dlog_scale: torch.Tensor  # (N, 3)
-    ddust_or_neb: torch.Tensor  # (N,)
-    dquat: torch.Tensor  # (N, 4)
-    du_spec: torch.Tensor  # (N, 4) — only first 3 stored in f32 or 4 in f16x4
-    confidence: torch.Tensor  # (N,)
+    dpos: torch.Tensor
+    dlog_amp: torch.Tensor
+    dlog_scale: torch.Tensor
+    ddust_or_neb: torch.Tensor
+    dquat: torch.Tensor
+    du_spec: torch.Tensor
+    confidence: torch.Tensor
 
     @classmethod
     def zeros_like(cls, splats: RadiativeSplat3D) -> SplatResidual:
@@ -507,23 +549,26 @@ class SplatResidual:
 
 @dataclass
 class ProjectedSplat2D:
-    """Screen-space projected 2D Gaussians matching WGSL ``ProjectedSplat2D`` (48 B)."""
+    """Screen-space projected 2D Gaussians matching WGSL ``ProjectedSplat2D`` (64 B)."""
 
     centre: torch.Tensor  # (N, 2) px
     extent: torch.Tensor  # (N, 2) half-extent px
     inv_cov: torch.Tensor  # (N, 3) (inv_xx, inv_xy, inv_yy)
-    norm_coeff: torch.Tensor  # (N,) 1 / (2*pi*sqrt(det))
-    flux_prescaled: torch.Tensor  # (N, 3) S_exp * L_att
-    q_max: torch.Tensor  # (N,) flux-adaptive cutoff
+    norm_coeff: torch.Tensor  # (N,) r^2 / (2*pi*sqrt(det))
+    flux_prescaled: torch.Tensor  # (N, 3) S_exp * F_unatt_obs_nmgy
+    q_max: torch.Tensor  # (N,) flux-adaptive cutoff (negative -q_max signals foreground star!)
+    slab_weights: torch.Tensor  # (N, 4) shared-view-depth 4-slab erf weights (sum = 1)
 
 
 @dataclass
 class SplatScene:
-    """Complete renderable 3D galaxy scene combining base splats, optional residual & dust."""
+    """Renderable 3D galaxy scene combining base splats, optional residual & 3D dust grid."""
 
     splats: RadiativeSplat3D
     residual: SplatResidual | None = None
-    dust_volume: torch.Tensor | None = None  # (D, H, W) = (32, 128, 128) optical depth density
+    dust_volume: torch.Tensor | None = None  # (nz, ny, nx) = (32, 128, 128) optical depth density
     dust_bounds_xy: float = 4.5
     dust_bounds_z: float = 0.6
     seed: int = 7
+    absorbed_bol_1e6_lsun: float = 0.0
+    emitted_ir_1e6_lsun: float = 0.0

@@ -31,8 +31,9 @@ def _mini_scene(
     scale = (torch.rand((n, 3), generator=g) * 0.15 + 0.08).to(dtype)
     quat = torch.tensor([[0.0, 0.0, 0.0, 1.0]] * n, dtype=dtype)
     log_amp = torch.full((n,), flux_amp, dtype=dtype)
-    u_spec = torch.zeros((n, 4), dtype=dtype)
-    dn = torch.zeros((n,), dtype=dtype)
+    # Interior physical FSPS coordinates: log10(age/yr)=9.2, log10(Z/Z_sun)=-0.25
+    u_spec = torch.tensor([[9.2, -0.25, 0.0, 0.0]] * n, dtype=dtype)
+    dn = torch.full((n,), 0.1, dtype=dtype)
     sp = RadiativeSplat3D(
         pos=pos,
         scale=scale,
@@ -77,9 +78,9 @@ def test_multiresolution_surface_brightness_conservation() -> None:
     scene = _mini_scene(n=6, flux_amp=3.5)
     renderer = RadiativeSplatRenderer(backend="webgpu_twin")
 
-    # Scale PSF sigma linearly with resolution so physical angular PSF is identical
-    obs_lo = ObsUniform(psf_sigma_px=1.8, enable_dust=False)
-    obs_hi = ObsUniform(psf_sigma_px=3.6, enable_dust=False)
+    # Scale display PSF sigma linearly with resolution in present_mode=1
+    obs_lo = ObsUniform(psf_sigma_px=1.8, present_mode=1, enable_dust=False)
+    obs_hi = ObsUniform(psf_sigma_px=3.6, present_mode=1, enable_dust=False)
     r_lo = renderer.render(scene, CameraView(incl_deg=35.0, width=64, height=64), obs_lo)
     r_hi = renderer.render(scene, CameraView(incl_deg=35.0, width=128, height=128), obs_hi)
 
@@ -164,10 +165,12 @@ def test_procedural_galaxy_dust_edge_on_reddening_and_unrestricted_mode() -> Non
 
     renderer = RadiativeSplatRenderer(backend="webgpu_twin")
     obs_opt = ObsUniform(
-        band_names=("sdss_g", "sdss_r", "sdss_i"), band_wavelengths_um=(0.4686, 0.6166, 0.7480)
+        band_names=("sdss.g", "sdss.r", "sdss.i"),
+        band_wavelengths_um=(0.4686, 0.6166, 0.7480),
     )
     obs_miri = ObsUniform(
-        band_names=("miri_770", "miri_1130", "miri_2100"), band_wavelengths_um=(7.7, 11.3, 21.0)
+        band_names=("jwst.miri.f770w", "jwst.miri.f1130w", "jwst.miri.f2100w"),
+        band_wavelengths_um=(7.7, 11.3, 21.0),
     )
 
     r_face = renderer.render(
@@ -183,8 +186,8 @@ def test_procedural_galaxy_dust_edge_on_reddening_and_unrestricted_mode() -> Non
     assert torch.isfinite(r_face.image_linear).all()
     assert torch.isfinite(r_edge.image_linear).all()
     assert torch.isfinite(r_miri.image_linear).all()
-    # Edge-on dusty disc experiences higher median optical depth and redder i/g ratio than face-on
-    assert float(r_edge.tau_v.mean()) > float(r_face.tau_v.mean())
+    # Edge-on dusty disc experiences higher optical depth and redder i/g ratio than face-on
+    assert float(r_edge.slab_taus_v.sum(dim=0).mean()) > float(r_face.slab_taus_v.sum(dim=0).mean())
     ratio_face = float(
         r_face.image_linear[2].sum() / torch.clamp(r_face.image_linear[0].sum(), min=1e-9)
     )
@@ -192,7 +195,7 @@ def test_procedural_galaxy_dust_edge_on_reddening_and_unrestricted_mode() -> Non
         r_edge.image_linear[2].sum() / torch.clamp(r_edge.image_linear[0].sum(), min=1e-9)
     )
     assert ratio_edge > ratio_face
-    # JWST MIRI band renders strong positive PAH dust emission!
+    # JWST MIRI band renders positive PAH dust emission
     assert float(r_miri.image_linear[0].sum()) > 0.0
 
 

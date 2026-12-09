@@ -1,16 +1,15 @@
-"""Differentiable 3D volumetric dust grid & AABB-clipped raymarch.
+"""Differentiable 3D volumetric dust grid, slab raymarching, and point-to-observer raymarch.
 
-Replaces Rosse's four ink-mode dust culls (``dustTau`` binary deletion, ``inclKeep``
-double-counting, 2D screen-space lane carving, and circular ``V.dust`` holes) with one
-physically consistent 3D optical-depth density field ``ρ_dust(x, y, z)``:
-
-* Grid dimensions: ``(D, H, W) = (32, 128, 128)`` (``1 MB`` in FP16), packable into a
-  100% Core-WebGPU-valid ``128 × 128 × 8`` ``rgba16float`` 3D storage texture (4 Z slices
-  per texel — zero optional WebGPU extensions required).
-* Raymarch: clips each stellar splat's view ray against the dust slab AABB
-  ``|x|, |y| <= bounds_xy, |z| <= bounds_z`` and integrates with adaptive step size
-  ``Δl <= 1.0`` voxel (``24–48`` steps along grazing edge-on rays) so thin dust lanes
-  never alias or strobe across ``incl = 75° → 90°``.
+Provides:
+1. ``build_dust_volume``: Synthesises the ``(nz, ny, nx) = (32, 128, 128)`` 3D V-band
+   extinction density grid with thin dust disc geometry, concave spiral shock lanes,
+   quartic hooked leading-edge bar lanes, ring lanes, and 3-octave float32 ``pcg4d`` FBM
+   clumping matching ``web/src/shaders/photometric/dust-volume.wgsl``.
+2. ``raymarch_pixel_slab_taus``: Integrates V-band optical depth ``Δτ_{V,m}(y, x)`` per
+   screen pixel across ``K`` shared camera view-depth slabs (used by both the 4-slab
+   ``webgpu_twin`` renderer and the 64-slab float32 numerical reference).
+3. ``raymarch_dust_tau`` / ``raymarch_dust_tau_dir``: Point-to-direction optical depth
+   integrator used for 12-direction solid-angle dust energy balance and ``galaxygs_exact``.
 """
 
 from __future__ import annotations
@@ -22,7 +21,8 @@ import torch
 import torch.nn.functional as F
 
 from galaxy_jepa.core.config import RunConfig
-from galaxy_jepa.splats.structs import CameraView
+from galaxy_jepa.splats.noise import NOISE_SALT_DUST_3D, fbm3d
+from galaxy_jepa.splats.structs import CameraView, compute_shared_view_depth_slabs
 
 
 class DustVolumeConfig(RunConfig):
@@ -31,8 +31,8 @@ class DustVolumeConfig(RunConfig):
     nx: int = 128
     ny: int = 128
     nz: int = 32
-    bounds_xy: float = 4.5  # galaxy disc scale lengths
-    bounds_z: float = 0.6  # galaxy disc scale lengths
+    bounds_xy: float = 4.5
+    bounds_z: float = 0.6
     min_steps: int = 24
     max_steps: int = 48
 
@@ -40,93 +40,107 @@ class DustVolumeConfig(RunConfig):
 def build_dust_volume(
     *,
     tau_face_on: float = 0.35,
-    h_r_dust: float = 1.4,
-    h_z_dust: float = 0.08,
+    h_r_dust: float = 1.35,
+    h_z_dust: float = 0.055,
     arms: int = 2,
     pitch_deg: float = 18.0,
     arm_strength: float = 0.45,
     bar: float = 0.0,
     bar_len: float = 0.9,
     bar_angle_rad: float = 0.0,
-    clumpiness: float = 0.25,
+    ring: float = 0.0,
+    ring_r: float = 1.1,
+    clumpiness: float = 0.45,
+    seed: int = 7,
     scaffold_only: bool = False,
     cfg: DustVolumeConfig | None = None,
     device: torch.device | None = None,
     dtype: torch.dtype = torch.float32,
 ) -> torch.Tensor:
-    """Synthesise a smooth + spiral/bar shock-lane 3D dust extinction density volume.
-
-    The returned tensor has shape ``(nz, ny, nx)`` in units of V-band optical depth per
-    unit galaxy scale length, normalised so a vertical ray at ``(x=0, y=0)`` integrates
-    to ``tau_face_on`` for the smooth disc component.
-    """
+    """Synthesise a 3D V-band dust optical-depth density volume ``(nz, ny, nx)``."""
     c = cfg or DustVolumeConfig()
     if tau_face_on <= 0.0:
         return torch.zeros((c.nz, c.ny, c.nx), dtype=dtype, device=device)
 
-    xs = torch.linspace(-c.bounds_xy, c.bounds_xy, c.nx, dtype=dtype, device=device)
-    ys = torch.linspace(-c.bounds_xy, c.bounds_xy, c.ny, dtype=dtype, device=device)
-    zs = torch.linspace(-c.bounds_z, c.bounds_z, c.nz, dtype=dtype, device=device)
-    zz, yy, xx = torch.meshgrid(zs, ys, xs, indexing="ij")  # (nz, ny, nx)
+    xs = np.linspace(-c.bounds_xy, c.bounds_xy, c.nx, dtype=np.float32)
+    ys = np.linspace(-c.bounds_xy, c.bounds_xy, c.ny, dtype=np.float32)
+    zs = np.linspace(-c.bounds_z, c.bounds_z, c.nz, dtype=np.float32)
+    zz, yy, xx = np.meshgrid(zs, ys, xs, indexing="ij")  # (nz, ny, nx)
 
-    r = torch.sqrt(xx * xx + yy * yy + 1e-6)
-    theta = torch.atan2(yy, xx)
+    r = np.sqrt(xx * xx + yy * yy + np.float32(1e-6))
+    theta = np.arctan2(yy, xx)
 
-    # Smooth exponential disc in R and sech^2 / exponential vertically (integral over z = 2*h_z)
-    hz = max(h_z_dust, 0.02)
-    hr = max(h_r_dust, 0.25)
-    # Central density rho_0 = tau_face_on / (2 * hz) so vertical integral equals tau_face_on
-    rho_smooth = (tau_face_on / (2.0 * hz)) * torch.exp(-r / hr) * torch.exp(-torch.abs(zz) / hz)
+    hz = max(float(h_z_dust), 0.018)
+    hr = max(float(h_r_dust), 0.25)
+    rho0 = float(tau_face_on) / (2.0 * hz)
 
-    # Smooth outer truncation matching Rosse discAuto (3.5 -> 4.5 scale lengths)
-    outer_taper = torch.sigmoid((3.8 - r) * 3.0)
-    rho = rho_smooth * outer_taper
+    outer_taper = 1.0 / (1.0 + np.exp(-(3.8 - r) * 3.0))
+    rho = (rho0 * np.exp(-r / hr) * np.exp(-np.abs(zz) / hz) * outer_taper).astype(np.float32)
 
-    # Volumetric concave-side spiral shock lanes (dust lanes sit slightly inside stellar arm ridge)
+    # Asymmetric concave-side spiral dust shock lanes
     if arms > 0 and arm_strength > 0.0:
-        cot_pitch = 1.0 / math.tan(math.radians(max(min(pitch_deg, 65.0), 4.0)))
-        r_safe = torch.clamp(r, min=0.25)
-        # Concave inner-edge phase offset (~0.18 rad upstream of stellar arm)
-        phase = float(arms) * (theta - cot_pitch * torch.log(r_safe) - 0.18)
-        # Narrow filamentary ridge along concave edge, concentrated in thin dust midplane
-        arm_ridge = torch.pow(0.5 * (1.0 + torch.cos(phase)), 4.0)
-        radial_gate = torch.sigmoid((r - 0.35) * 6.0) * torch.sigmoid((3.4 - r) * 2.5)
-        lane_z = torch.exp(-torch.abs(zz) / (0.65 * hz))
+        cot_pitch = 1.0 / math.tan(math.radians(max(min(float(pitch_deg), 65.0), 4.0)))
+        r_safe = np.maximum(r, np.float32(0.25))
+        r0_arm = max(0.85 * bar_len, 0.25) if bar > 0.15 else 0.25
+        phase = float(arms) * (theta - cot_pitch * np.log(r_safe / r0_arm) + 0.14)
+        wave = 0.5 * (1.0 + np.cos(phase))
+        arm_ridge = np.power(wave, 6.0)
+        r_in = max(0.75 * bar_len, 0.30) if bar > 0.15 else 0.30
+        radial_gate = (1.0 / (1.0 + np.exp(-(r - r_in) * 6.0))) * (
+            1.0 / (1.0 + np.exp(-(3.5 - r) * 2.5))
+        )
+        lane_z = np.exp(-np.abs(zz) / (0.60 * hz))
         rho = rho + (
-            1.35 * arm_strength * (tau_face_on / (2.0 * hz))
-        ) * arm_ridge * radial_gate * lane_z * torch.exp(-r / (1.15 * hr))
+            (1.65 * arm_strength * rho0)
+            * arm_ridge
+            * radial_gate
+            * lane_z
+            * np.exp(-r / (1.15 * hr))
+        ).astype(np.float32)
 
-    # Leading-edge bar dust lanes (Rosse ADR 0125/0129 straight shock lanes offset along bar)
+    # Quartic hooked leading-edge bar shock lanes (inspired by Rosse ADR 0125, 0129)
     if bar > 0.15 and bar_len > 0.2:
         cb, sb = math.cos(bar_angle_rad), math.sin(bar_angle_rad)
         xb = xx * cb + yy * sb
         yb = -xx * sb + yy * cb
-        # Two opposite leading-edge lanes offset by +-0.12*bar_len
-        along = torch.sigmoid((bar_len - torch.abs(xb)) * 8.0) * torch.sigmoid(
-            (torch.abs(xb) - 0.12) * 12.0
+        u_bar = np.abs(xb) / max(bar_len, 1e-3)
+        along = (1.0 / (1.0 + np.exp(-(0.96 - u_bar) * 14.0))) * (
+            1.0 / (1.0 + np.exp(-(u_bar - 0.10) * 16.0))
         )
-        y_off = 0.11 * bar_len * torch.sign(xb + 1e-5)
-        across = torch.exp(-0.5 * ((yb - y_off) / max(0.055 * bar_len, 0.03)) ** 2)
-        bar_z = torch.exp(-torch.abs(zz) / (0.6 * hz))
-        rho = rho + (0.9 * bar * (tau_face_on / (2.0 * hz))) * along * across * bar_z
+        sgn = np.where(xb >= 0.0, 1.0, -1.0)
+        y_off = sgn * bar_len * (0.08 + 0.06 * u_bar * u_bar)
+        # Follow quartic bar hook past u = 0.70
+        uh = np.maximum(u_bar - 0.70, 0.0) / 0.30
+        y_off = y_off + sgn * bar_len * (0.28 * (uh**4))
+        w_lane = max(0.045 * bar_len, 0.025)
+        across = np.exp(-0.5 * ((yb - y_off) / w_lane) ** 2)
+        bar_z = np.exp(-np.abs(zz) / (0.55 * hz))
+        rho = rho + ((1.25 * bar * rho0) * along * across * bar_z).astype(np.float32)
 
-    # Gentle deterministic trigonometric clumping (disabled in scaffold_only mode!)
+    # Resonance ring dust concentration
+    if ring > 0.1 and ring_r > 0.2:
+        ring_prof = np.exp(-0.5 * ((r - ring_r) / max(0.09 * ring_r, 0.04)) ** 2)
+        ring_z = np.exp(-np.abs(zz) / (0.60 * hz))
+        rho = rho + ((0.95 * ring * rho0) * ring_prof * ring_z).astype(np.float32)
+
+    # 3-octave float32 pcg4d 3D FBM filamentary clumping (disabled in scaffold_only mode)
     if not scaffold_only and clumpiness > 0.0:
-        mod = 0.5 * torch.sin(4.7 * xx + 2.3 * yy + 9.0 * zz) * torch.cos(
-            3.9 * yy - 5.1 * xx - 7.0 * zz
-        ) + 0.35 * torch.sin(9.3 * xx - 8.1 * yy)
-        rho = rho * torch.clamp(1.0 + clumpiness * mod, min=0.25, max=2.2)
+        n3 = fbm3d(
+            xx * np.float32(2.4),
+            yy * np.float32(2.4),
+            zz * np.float32(8.0),
+            seed=int(seed),
+            salt=NOISE_SALT_DUST_3D,
+            octaves=3,
+        )
+        mod = (n3 - np.float32(0.48)) * np.float32(2.4)
+        rho = rho * np.clip(1.0 + float(clumpiness) * mod, 0.20, 2.60).astype(np.float32)
 
-    return torch.clamp(rho, min=0.0)
+    return torch.as_tensor(np.maximum(rho, 0.0), dtype=dtype, device=device)
 
 
 def pack_dust_volume_rgba16f(dust_vol: torch.Tensor) -> np.ndarray:
-    """Pack ``(32, 128, 128)`` dust grid into Core-WebGPU ``(8, 128, 128, 4)`` float16.
-
-    Packs 4 consecutive Z slices into RGBA channels of a ``128 × 128 × 8``
-    ``rgba16float`` 3D texture (valid Core WebGPU ``STORAGE_BINDING`` without
-    ``texture-formats-tier1``).
-    """
+    """Pack ``(32, 128, 128)`` dust grid into Core-WebGPU ``(8, 128, 128, 4)`` float16."""
     arr = dust_vol.detach().cpu().numpy().astype(np.float16)
     nz, ny, nx = arr.shape
     if nz % 4 != 0:
@@ -134,42 +148,138 @@ def pack_dust_volume_rgba16f(dust_vol: torch.Tensor) -> np.ndarray:
     return np.ascontiguousarray(arr.reshape(nz // 4, 4, ny, nx).transpose(0, 2, 3, 1))
 
 
-def raymarch_dust_tau(
-    pos_galaxy: torch.Tensor,
+def _sample_dust_trilinear(
+    pts_gal: torch.Tensor,
+    dust_volume: torch.Tensor,
+    bounds_xy: float,
+    bounds_z: float,
+) -> torch.Tensor:
+    """Trilinear lookup on ``(nz, ny, nx)`` returning 0 strictly outside the dust AABB."""
+    orig_shape = pts_gal.shape[:-1]
+    p = pts_gal.reshape(-1, 3)
+    inside = (
+        (torch.abs(p[:, 0]) <= bounds_xy)
+        & (torch.abs(p[:, 1]) <= bounds_xy)
+        & (torch.abs(p[:, 2]) <= bounds_z)
+    )
+    gx = p[:, 0] / bounds_xy
+    gy = p[:, 1] / bounds_xy
+    gz = p[:, 2] / bounds_z
+    grid = torch.stack([gx, gy, gz], dim=-1).view(1, 1, 1, -1, 3)
+    vol5 = dust_volume.unsqueeze(0).unsqueeze(0)
+    sampled = F.grid_sample(
+        vol5,
+        grid,
+        mode="bilinear",
+        padding_mode="zeros",
+        align_corners=True,
+    ).view(-1)
+    sampled = torch.where(inside, sampled, torch.zeros_like(sampled))
+    return sampled.view(orig_shape)
+
+
+def raymarch_pixel_slab_taus(
     dust_volume: torch.Tensor,
     camera: CameraView,
+    *,
+    n_slabs: int = 4,
+    steps_per_slab: int = 10,
+    bounds_xy: float = 4.5,
+    bounds_z: float = 0.6,
+) -> torch.Tensor:
+    """Integrate V-band optical depth ``Δτ_{V,m}(y, x)`` across ``n_slabs`` view-depth slabs.
+
+    Matches ``web/src/shaders/photometric/radiative-compose.wgsl`` when ``n_slabs = 4``,
+    and provides the ``n_slabs = 64`` numerical reference when benchmarking slab count.
+
+    Returns:
+        ``(n_slabs, H, W)`` non-negative V-band optical depths ordered front-to-back
+        (``m = 0`` closest to observer -> ``m = n_slabs - 1`` farthest from observer).
+    """
+    dev, dt = dust_volume.device, dust_volume.dtype
+    h, w = int(camera.height), int(camera.width)
+    s0, s4, _, _ = compute_shared_view_depth_slabs(camera, bounds_xy=bounds_xy, bounds_z=bounds_z)
+    dz_slab = (s0 - s4) / float(n_slabs)
+
+    px = torch.arange(w, dtype=dt, device=dev) + 0.5
+    py = torch.arange(h, dtype=dt, device=dev) + 0.5
+    gy, gx = torch.meshgrid(py, px, indexing="ij")  # (H, W)
+    dx_scr = gx - float(camera.cx)
+    dy_scr = gy - float(camera.cy)
+    scale_px = max(float(camera.scale_px), 1e-6)
+    persp_abs = abs(float(camera.persp))
+
+    xv0 = dx_scr / scale_px
+    yv0 = dy_scr / scale_px
+    orig_v = torch.stack([xv0, yv0, torch.zeros_like(xv0)], dim=-1)
+    dir_v = torch.stack([-persp_abs * xv0, -persp_abs * yv0, torch.ones_like(xv0)], dim=-1)
+    dl_fac = torch.sqrt(1.0 + dir_v[..., 0] * dir_v[..., 0] + dir_v[..., 1] * dir_v[..., 1])
+
+    r_cam = camera.rotation_matrix(dtype=dt, device=dev)  # (3, 3)
+    pan = torch.tensor(camera.pan_gal, dtype=dt, device=dev)
+    orig_gal = pan[None, None, :] + torch.matmul(orig_v, r_cam)
+    dir_gal = torch.matmul(dir_v, r_cam)
+
+    # Clip each pixel's ray parameter zv to the exact 3D dust AABB [-bxy, bxy]^2 x [-bz, bz]
+    t_min = torch.full((h, w), float(s4), dtype=dt, device=dev)
+    t_max = torch.full((h, w), float(s0), dtype=dt, device=dev)
+    for ax_i, b_lim in enumerate((float(bounds_xy), float(bounds_xy), float(bounds_z))):
+        o_ax = orig_gal[..., ax_i]
+        d_ax = dir_gal[..., ax_i]
+        parallel = torch.abs(d_ax) < 1e-7
+        safe_d = torch.where(parallel, torch.ones_like(d_ax), d_ax)
+        t1 = (-b_lim - o_ax) / safe_d
+        t2 = (b_lim - o_ax) / safe_d
+        lo_ax = torch.minimum(t1, t2)
+        hi_ax = torch.maximum(t1, t2)
+        miss_parallel = parallel & (torch.abs(o_ax) > b_lim)
+        t_min = torch.where(parallel, t_min, torch.maximum(t_min, lo_ax))
+        t_max = torch.where(parallel, t_max, torch.minimum(t_max, hi_ax))
+        t_max = torch.where(miss_parallel, t_min - 1.0, t_max)
+
+    n_steps = max(steps_per_slab, 1)
+    taus = torch.zeros((n_slabs, h, w), dtype=dt, device=dev)
+    for m in range(n_slabs):
+        z_top = s0 - float(m) * dz_slab
+        z_bot = z_top - dz_slab
+        seg_lo = torch.clamp(t_min, min=z_bot)
+        seg_hi = torch.clamp(t_max, max=z_top)
+        seg_len = torch.clamp(seg_hi - seg_lo, min=0.0)
+        if float(seg_len.max().item()) <= 1e-7:
+            continue
+        dz_sub = seg_len / float(n_steps)
+        slab_acc = torch.zeros((h, w), dtype=dt, device=dev)
+        for q in range(n_steps):
+            zv = seg_hi - (float(q) + 0.5) * dz_sub
+            p_gal = orig_gal + zv[..., None] * dir_gal
+            rho = _sample_dust_trilinear(p_gal, dust_volume, bounds_xy, bounds_z)
+            slab_acc = slab_acc + rho * (dz_sub * dl_fac)
+        taus[m] = torch.where(
+            seg_len > 1e-7, torch.clamp(slab_acc, min=0.0), torch.zeros_like(slab_acc)
+        )
+
+    return taus
+
+
+def raymarch_dust_tau_dir(
+    pos_galaxy: torch.Tensor,
+    dust_volume: torch.Tensor,
+    ray_dir_galaxy: torch.Tensor,
     cfg: DustVolumeConfig | None = None,
 ) -> torch.Tensor:
-    """Integrate V-band optical depth ``τ_V`` from each 3D splat towards the observer.
-
-    Clips the ray ``p(t) = pos_galaxy + t * d_obs`` (``t >= 0``) against the dust AABB
-    ``[-bounds_xy, +bounds_xy]^2 × [-bounds_z, +bounds_z]`` and integrates via trilinear
-    sampling with adaptive step count in ``[min_steps, max_steps]``.
-
-    Args:
-        pos_galaxy: ``(N, 3)`` splat centres in galaxy frame.
-        dust_volume: ``(nz, ny, nx)`` V-band extinction density per unit length.
-        camera: active :class:`CameraView` defining view direction.
-    Returns:
-        ``(N,)`` non-negative V-band optical depth ``τ_V`` along the line of sight.
-    """
+    """Integrate V-band optical depth ``τ_V`` from ``pos_galaxy`` along ``ray_dir_galaxy``."""
     c = cfg or DustVolumeConfig()
     dev, dt = pos_galaxy.device, pos_galaxy.dtype
-    n = pos_galaxy.shape[0]
+    n = int(pos_galaxy.shape[0])
     if n == 0:
         return torch.zeros((0,), dtype=dt, device=dev)
 
-    # View-frame +z points towards the observer; map (0, 0, +1) back to galaxy frame.
-    # Because rot_fwd includes winding on x, R_cam^T * (0, 0, 1) is the exact unit direction
-    # in galaxy coordinates that increases view depth z_view!
-    r_cam = camera.rotation_matrix(dtype=dt, device=dev)
-    ray_dir = r_cam[2, :]  # (3,) unit vector (winding^2 = 1 so rows are orthonormal!)
+    ray_dir = ray_dir_galaxy.to(dtype=dt, device=dev)
     ray_dir = ray_dir / torch.clamp(torch.linalg.norm(ray_dir), min=1e-8)
 
     b_min = torch.tensor([-c.bounds_xy, -c.bounds_xy, -c.bounds_z], dtype=dt, device=dev)
     b_max = torch.tensor([c.bounds_xy, c.bounds_xy, c.bounds_z], dtype=dt, device=dev)
 
-    # Slab intersection in galaxy frame (safe against near-zero ray components)
     inv_d = torch.where(
         torch.abs(ray_dir) > 1e-7,
         1.0 / torch.where(torch.abs(ray_dir) > 1e-7, ray_dir, torch.ones_like(ray_dir)),
@@ -184,40 +294,21 @@ def raymarch_dust_tau(
     t_end = torch.clamp(t_far, min=0.0)
     ray_len = torch.clamp(t_end - t_start, min=0.0)
 
-    # Choose step count so median active step size <= 1 voxel, clamped to [min_steps, max_steps]
-    voxel_xy = (2.0 * c.bounds_xy) / max(c.nx - 1, 1)
-    voxel_z = (2.0 * c.bounds_z) / max(c.nz - 1, 1)
-    voxel_eff = float(
-        1.0
-        / math.sqrt(
-            (float(ray_dir[0]) ** 2 + float(ray_dir[1]) ** 2) / (voxel_xy**2)
-            + (float(ray_dir[2]) ** 2) / (voxel_z**2)
-            + 1e-12
-        )
-    )
-    max_len = float(ray_len.max().detach().cpu()) if n > 0 else 0.0
-    n_steps = max(c.min_steps, min(c.max_steps, int(math.ceil(max_len / max(voxel_eff, 1e-4)))))
-
-    # Midpoint rule along each ray segment [t_start, t_end]
-    u = (torch.arange(n_steps, dtype=dt, device=dev) + 0.5) / float(n_steps)  # (S,)
-    t_vals = t_start[:, None] + ray_len[:, None] * u[None, :]  # (N, S)
-    pts = pos_galaxy[:, None, :] + t_vals[:, :, None] * ray_dir[None, None, :]  # (N, S, 3)
-
-    # Normalise to [-1, 1] for F.grid_sample (grid layout: x, y, z matching W, H, D)
-    gx = pts[:, :, 0] / c.bounds_xy
-    gy = pts[:, :, 1] / c.bounds_xy
-    gz = pts[:, :, 2] / c.bounds_z
-    grid = torch.stack([gx, gy, gz], dim=-1).view(1, 1, n, n_steps, 3)
-
-    vol = dust_volume.to(dtype=dt, device=dev).view(1, 1, c.nz, c.ny, c.nx)
-    sampled = F.grid_sample(
-        vol,
-        grid,
-        mode="bilinear",
-        padding_mode="zeros",
-        align_corners=True,
-    ).view(n, n_steps)
-
+    n_steps = c.min_steps
     dt_step = ray_len / float(n_steps)
-    tau = sampled.sum(dim=-1) * dt_step
-    return torch.clamp(tau, min=0.0)
+    s_idx = (torch.arange(n_steps, dtype=dt, device=dev) + 0.5) / float(n_steps)
+    t_samples = t_start[:, None] + ray_len[:, None] * s_idx[None, :]
+    pts = pos_galaxy[:, None, :] + t_samples[:, :, None] * ray_dir[None, None, :]
+    rho = _sample_dust_trilinear(pts, dust_volume, c.bounds_xy, c.bounds_z)
+    return torch.clamp(rho.sum(dim=-1) * dt_step, min=0.0)
+
+
+def raymarch_dust_tau(
+    pos_galaxy: torch.Tensor,
+    dust_volume: torch.Tensor,
+    camera: CameraView,
+    cfg: DustVolumeConfig | None = None,
+) -> torch.Tensor:
+    """Integrate V-band optical depth ``τ_V`` from each 3D splat centre towards the camera."""
+    r_cam = camera.rotation_matrix(dtype=pos_galaxy.dtype, device=pos_galaxy.device)
+    return raymarch_dust_tau_dir(pos_galaxy, dust_volume, r_cam[2, :], cfg=cfg)

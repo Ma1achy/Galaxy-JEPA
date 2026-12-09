@@ -10,13 +10,19 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate:wgsl": "node tools/validate-wgsl.mjs",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run tests/unit",
+    "test:parity": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "@webgpu/types": "^0.1.60",
     "typescript": "^5.8.2",
     "vite": "^6.2.0",
     "vitest": "^3.0.9",
     "wgsl_reflect": "^1.3.4"
+  },
+  "dependencies": {
+    "lil-gui": "^0.21.0"
   }
 }

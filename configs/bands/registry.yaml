@@ -154,6 +154,25 @@ bands:
     grad_geometry: true
     svo_filter_id: Roman/WFI.F158
 
+  jwst.nircam.f115w:
+    band_id: jwst.nircam.f115w
+    survey: JWST
+    instrument: NIRCam
+    filter_name: F115W
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 1.1543
+    bandwidth_um: 0.2250
+    pixel_scale_arcsec: 0.031
+    typical_psf_fwhm_arcsec: 0.040
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: JWST/NIRCam.F115W
+
   jwst.nircam.f200w:
     band_id: jwst.nircam.f200w
     survey: JWST
@@ -210,6 +229,25 @@ bands:
     default_loss_mode: pixel_resolved
     grad_geometry: true
     svo_filter_id: JWST/MIRI.F770W
+
+  jwst.miri.f1130w:
+    band_id: jwst.miri.f1130w
+    survey: JWST
+    instrument: MIRI
+    filter_name: F1130W
+    physics_regime: mir_pah
+    detector_type: photon
+    effective_wavelength_um: 11.3085
+    bandwidth_um: 0.7000
+    pixel_scale_arcsec: 0.110
+    typical_psf_fwhm_arcsec: 0.375
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: JWST/MIRI.F1130W
 
   jwst.miri.f2100w:
     band_id: jwst.miri.f2100w

@@ -1,4 +1,4 @@
-"""Export 10 frozen cross-engine PyTorch <-> WebGPU parity fixture scenes (S0.1)."""
+"""Export frozen cross-engine PyTorch <-> WebGPU parity fixture scenes (Stage S0 v2)."""
 
 from __future__ import annotations
 
@@ -15,129 +15,124 @@ from galaxy_jepa.splats.structs import CameraView, ObsUniform
 
 PARITY_SCENES: tuple[tuple[str, ProceduralGalaxyParams, CameraView, ObsUniform], ...] = (
     (
-        "01_smooth_elliptical_bright_core",
+        "01_smooth_elliptical",
         ProceduralGalaxyParams(
             seed=101,
-            n_stellar=128,
+            n_stellar=384,
             n_dust_emit=0,
-            bulge=0.95,
-            bulge_size=0.55,
+            bulge=0.96,
+            bulge_size=0.58,
             sersic_n=4.0,
             arms=0,
             arm_strength=0.0,
             dust=0.0,
             knots=0.0,
-            total_flux_nmgy=25000.0,
+            intrinsic_lum_1e6_lsun_r=22000.0,
         ),
-        CameraView(incl_deg=25.0, az_deg=15.0, pa_deg=10.0, width=64, height=64),
-        ObsUniform(exposure_scale=0.1, enable_dust=False),
+        CameraView(incl_deg=28.0, az_deg=15.0, pa_deg=10.0, width=64, height=64),
+        ObsUniform(present_mode=0, enable_dust=False),
     ),
     (
         "02_grand_design_face_on",
         ProceduralGalaxyParams(
-            seed=102, n_stellar=192, n_dust_emit=48, arms=2, pitch_deg=18.0, dust=0.35
+            seed=42, n_stellar=448, n_dust_emit=96, arms=2, pitch_deg=18.0, dust=0.55, knots=0.65
         ),
-        CameraView(incl_deg=8.0, az_deg=0.0, pa_deg=20.0, width=64, height=64),
-        ObsUniform(enable_dust=True),
+        CameraView(incl_deg=18.0, az_deg=10.0, pa_deg=20.0, width=64, height=64),
+        ObsUniform(present_mode=0, enable_dust=True),
     ),
     (
-        "03_grand_design_edge_on_dust",
+        "03_edge_on_dust_lane",
         ProceduralGalaxyParams(
-            seed=102, n_stellar=192, n_dust_emit=48, arms=2, pitch_deg=18.0, dust=0.65
+            seed=891, n_stellar=512, n_dust_emit=96, arms=2, pitch_deg=17.0, dust=0.90, knots=0.50
         ),
-        CameraView(incl_deg=86.0, az_deg=30.0, pa_deg=12.0, width=64, height=64),
-        ObsUniform(enable_dust=True),
+        CameraView(incl_deg=86.0, az_deg=25.0, pa_deg=12.0, width=64, height=64),
+        ObsUniform(present_mode=0, enable_dust=True),
     ),
     (
-        "04_barred_ringed_spiral",
+        "04_hooked_barred_ringed",
         ProceduralGalaxyParams(
             seed=104,
-            n_stellar=192,
-            n_dust_emit=48,
-            bar=0.85,
+            n_stellar=448,
+            n_dust_emit=96,
+            bar=0.88,
             bar_len=1.05,
-            ring=0.75,
+            ring=0.76,
             ring_r=1.15,
             arms=2,
-            dust=0.40,
+            dust=0.50,
+            knots=0.60,
         ),
-        CameraView(incl_deg=42.0, az_deg=60.0, pa_deg=45.0, width=64, height=64),
-        ObsUniform(enable_dust=True),
+        CameraView(incl_deg=40.0, az_deg=55.0, pa_deg=35.0, width=64, height=64),
+        ObsUniform(present_mode=0, enable_dust=True),
     ),
     (
-        "05_unrestricted_12_arms_3_rings",
+        "05_foreground_stars_and_spiral",
         ProceduralGalaxyParams(
-            seed=105,
-            n_stellar=256,
-            n_dust_emit=48,
-            arms=12,
-            n_rings=3,
-            ring=0.7,
-            dust=0.4,
-            unrestricted=True,
+            seed=42,
+            n_stellar=384,
+            n_dust_emit=64,
+            n_fg_stars=6,
+            arms=2,
+            dust=0.60,
+            knots=0.60,
         ),
-        CameraView(incl_deg=35.0, az_deg=110.0, pa_deg=0.0, width=64, height=64),
-        ObsUniform(enable_dust=True),
+        CameraView(incl_deg=55.0, az_deg=30.0, pa_deg=0.0, width=64, height=64),
+        ObsUniform(present_mode=0, enable_dust=True),
     ),
     (
-        "06_scaffold_only_no_clumps",
+        "06_galex_uv_young_arms",
         ProceduralGalaxyParams(
-            seed=106, n_stellar=160, n_dust_emit=32, arms=2, dust=0.35, scaffold_only=True
+            seed=42, n_stellar=448, n_dust_emit=64, arms=2, knots=0.72, dust=0.50
         ),
-        CameraView(incl_deg=50.0, az_deg=90.0, pa_deg=15.0, width=64, height=64),
-        ObsUniform(enable_dust=True),
-    ),
-    (
-        "07_galex_uv_young_arms",
-        ProceduralGalaxyParams(
-            seed=107, n_stellar=192, n_dust_emit=48, arms=2, knots=0.6, dust=0.45
-        ),
-        CameraView(incl_deg=30.0, az_deg=45.0, pa_deg=0.0, width=64, height=64),
+        CameraView(incl_deg=32.0, az_deg=40.0, pa_deg=0.0, width=64, height=64),
         ObsUniform(
-            band_names=("galex_fuv", "galex_nuv", "sdss_g"),
-            band_wavelengths_um=(0.1539, 0.2316, 0.4686),
+            band_names=("sdss.g", "galex.nuv", "galex.fuv"),
+            band_wavelengths_um=(0.4686, 0.2316, 0.1539),
+            present_mode=0,
         ),
     ),
     (
-        "08_jwst_nircam_transparent_dust",
-        ProceduralGalaxyParams(seed=108, n_stellar=192, n_dust_emit=48, bar=0.8, arms=2, dust=0.70),
+        "07_nir_roman_jwst",
+        ProceduralGalaxyParams(
+            seed=104, n_stellar=448, n_dust_emit=64, bar=0.85, arms=2, dust=0.75
+        ),
         CameraView(incl_deg=72.0, az_deg=20.0, pa_deg=30.0, width=64, height=64),
         ObsUniform(
-            band_names=("nircam_150", "nircam_200", "nircam_444"),
-            band_wavelengths_um=(1.50, 2.00, 4.44),
+            band_names=("jwst.nircam.f200w", "roman.wfi.f158", "jwst.nircam.f115w"),
+            band_wavelengths_um=(1.9886, 1.5770, 1.1543),
+            present_mode=0,
         ),
     ),
     (
-        "09_jwst_miri_pah_glow",
-        ProceduralGalaxyParams(seed=109, n_stellar=160, n_dust_emit=96, arms=2, dust=0.60),
+        "08_jwst_miri_pah_dust",
+        ProceduralGalaxyParams(
+            seed=42, n_stellar=384, n_dust_emit=128, arms=2, dust=0.65, knots=0.65
+        ),
         CameraView(incl_deg=25.0, az_deg=15.0, pa_deg=0.0, width=64, height=64),
         ObsUniform(
-            band_names=("miri_770", "miri_1130", "miri_2100"), band_wavelengths_um=(7.7, 11.3, 21.0)
+            band_names=("jwst.miri.f2100w", "jwst.miri.f1130w", "jwst.miri.f770w"),
+            band_wavelengths_um=(20.795, 11.3085, 7.6393),
+            present_mode=0,
         ),
-    ),
-    (
-        "10_pinhole_3d_flythrough",
-        ProceduralGalaxyParams(seed=110, n_stellar=160, n_dust_emit=32, arms=3, dust=0.35),
-        CameraView(
-            incl_deg=60.0, az_deg=75.0, pa_deg=22.0, zoom=1.4, persp=0.08, width=64, height=64
-        ),
-        ObsUniform(enable_dust=True),
     ),
 )
 
 
 def export_parity_fixtures(out_dir: Path) -> list[Path]:
-    """Generate and save all 10 binary+JSON PyTorch<->WGSL parity fixtures."""
+    """Generate and save binary + JSON PyTorch <-> WebGPU parity fixtures."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    renderer = RadiativeSplatRenderer(backend="webgpu_twin")
-    dcfg = DustVolumeConfig(nx=32, ny=32, nz=16)  # compact fixture grid (< 64 KB each)
+    for stale in out_dir.glob("*.npz"):
+        stale.unlink()
+
+    renderer = RadiativeSplatRenderer(backend="webgpu_twin", emulate_fp16_accum=True)
+    dcfg = DustVolumeConfig(nx=32, ny=32, nz=16)
     written: list[Path] = []
     manifest: list[dict[str, object]] = []
 
     for name, params, cam, obs in PARITY_SCENES:
         scene = generate_procedural_galaxy(params, dust_cfg=dcfg)
         with torch.no_grad():
-            res = renderer.render(scene, cam, obs, dust_cfg=dcfg)
+            res = renderer.render(scene, cam, obs)
 
         npz_path = out_dir / f"{name}.npz"
         assert scene.dust_volume is not None
@@ -153,7 +148,7 @@ def export_parity_fixtures(out_dir: Path) -> list[Path]:
             projected_norm_coeff=res.projected.norm_coeff.cpu().numpy().astype(np.float32),
             projected_flux=res.projected.flux_prescaled.cpu().numpy().astype(np.float32),
             projected_qmax=res.projected.q_max.cpu().numpy().astype(np.float32),
-            tau_v=res.tau_v.cpu().numpy().astype(np.float32),
+            projected_slab_w=res.projected.slab_weights.cpu().numpy().astype(np.float32),
             image_linear=res.image_linear.cpu().numpy().astype(np.float32),
         )
         manifest.append(
@@ -171,7 +166,7 @@ def export_parity_fixtures(out_dir: Path) -> list[Path]:
 
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(
-        json.dumps({"version": "parity_v1", "scenes": manifest}, indent=2), encoding="utf-8"
+        json.dumps({"version": "parity_v2", "scenes": manifest}, indent=2), encoding="utf-8"
     )
     written.append(manifest_path)
     return written

@@ -1,11 +1,117 @@
 // #import ./splat-types.wgsl
 
+// Projects 3D radiative Gaussians into screen-space 2D ellipses, evaluates physical
+// FSPS v3.2 / Draine & Li (2007) observed band fluxes from the shared 2D bilinear
+// BandLutBuffer, applies L0-L3 hierarchy cross-fade weights, supports both Orbit and
+// 6-DOF Pinhole Fly cameras, and partitions line-of-sight profiles across 4 shared depth slabs.
+
 @group(0) @binding(0) var<uniform> obs: ObsUniform;
 @group(0) @binding(1) var<storage, read> base_splats: array<RadiativeSplat3D>;
 @group(0) @binding(2) var<storage, read> residuals: array<SplatResidual>;
-@group(0) @binding(3) var<storage, read_write> projected: array<ProjectedSplat2D>;
-@group(0) @binding(4) var dust_tex: texture_3d<f32>;
-@group(0) @binding(5) var dust_sampler: sampler;
+@group(0) @binding(3) var<storage, read> band_lut: array<vec4<f32>>;
+@group(0) @binding(4) var<storage, read> lod_weights: array<f32>;
+@group(0) @binding(5) var<storage, read_write> projected: array<ProjectedSplat2D>;
+
+const BAND_LUT_HEADER_VEC4S: u32 = 11u;
+const BAND_LUT_N_AGE: u32 = 22u;
+const BAND_LUT_N_STAR: u32 = 110u; // 5 * 22
+const BAND_LUT_N_UMIN: u32 = 10u;
+const BAND_LUT_N_DUST: u32 = 50u;  // 5 * 10
+
+fn lut_header_f32(idx: u32) -> f32 {
+  return band_lut[idx / 4u][idx % 4u];
+}
+
+fn find_interval(val: f32, offset: u32, count: u32) -> vec3<f32> {
+  let k_first = lut_header_f32(offset);
+  let k_last = lut_header_f32(offset + count - 1u);
+  let x = clamp(val, k_first, k_last);
+  var hi: u32 = 1u;
+  for (var i: u32 = 1u; i < count - 1u; i = i + 1u) {
+    if (lut_header_f32(offset + i) <= x) {
+      hi = i + 1u;
+    }
+  }
+  let lo = hi - 1u;
+  let k_lo = lut_header_f32(offset + lo);
+  let k_hi = lut_header_f32(offset + hi);
+  let frac = clamp((x - k_lo) / max(k_hi - k_lo, 1e-8), 0.0, 1.0);
+  return vec3<f32>(f32(lo), f32(hi), frac);
+}
+
+fn eval_band_lut(log_amp: f32, u_vec: vec4<f32>, dust_or_neb: f32, is_dust_emit: bool) -> vec3<f32> {
+  let amp = softplus_f32(log_amp);
+  if (is_dust_emit) {
+    let iq = find_interval(u_vec.x, 27u, 5u);
+    let iu = find_interval(u_vec.y, 32u, 10u);
+    let iq0 = u32(iq.x); let iq1 = u32(iq.y); let fq = iq.z;
+    let iu0 = u32(iu.x); let iu1 = u32(iu.y); let fu = iu.z;
+
+    let off_dd = BAND_LUT_HEADER_VEC4S + 2u * BAND_LUT_N_STAR;
+    let off_dp = off_dd + BAND_LUT_N_DUST;
+
+    let d00 = iq0 * BAND_LUT_N_UMIN + iu0;
+    let d01 = iq0 * BAND_LUT_N_UMIN + iu1;
+    let d10 = iq1 * BAND_LUT_N_UMIN + iu0;
+    let d11 = iq1 * BAND_LUT_N_UMIN + iu1;
+
+    let w00 = (1.0 - fq) * (1.0 - fu);
+    let w01 = (1.0 - fq) * fu;
+    let w10 = fq * (1.0 - fu);
+    let w11 = fq * fu;
+
+    let dd = w00 * band_lut[off_dd + d00].xyz + w01 * band_lut[off_dd + d01].xyz
+           + w10 * band_lut[off_dd + d10].xyz + w11 * band_lut[off_dd + d11].xyz;
+    let dp = w00 * band_lut[off_dp + d00].xyz + w01 * band_lut[off_dp + d01].xyz
+           + w10 * band_lut[off_dp + d10].xyz + w11 * band_lut[off_dp + d11].xyz;
+    let gp = clamp(dust_or_neb, 0.0, 1.0);
+    return amp * mix(dd, dp, gp);
+  }
+
+  let ia = find_interval(u_vec.x, 5u, 22u);
+  let iz = find_interval(u_vec.y, 0u, 5u);
+  let ia0 = u32(ia.x); let ia1 = u32(ia.y); let fa = ia.z;
+  let iz0 = u32(iz.x); let iz1 = u32(iz.y); let fz = iz.z;
+
+  let off_sc = BAND_LUT_HEADER_VEC4S;
+  let off_sn = off_sc + BAND_LUT_N_STAR;
+
+  let s00 = iz0 * BAND_LUT_N_AGE + ia0;
+  let s01 = iz0 * BAND_LUT_N_AGE + ia1;
+  let s10 = iz1 * BAND_LUT_N_AGE + ia0;
+  let s11 = iz1 * BAND_LUT_N_AGE + ia1;
+
+  let w00 = (1.0 - fz) * (1.0 - fa);
+  let w01 = (1.0 - fz) * fa;
+  let w10 = fz * (1.0 - fa);
+  let w11 = fz * fa;
+
+  let sc = w00 * band_lut[off_sc + s00].xyz + w01 * band_lut[off_sc + s01].xyz
+         + w10 * band_lut[off_sc + s10].xyz + w11 * band_lut[off_sc + s11].xyz;
+  let sn = w00 * band_lut[off_sn + s00].xyz + w01 * band_lut[off_sn + s01].xyz
+         + w10 * band_lut[off_sn + s10].xyz + w11 * band_lut[off_sn + s11].xyz;
+  let f_neb = clamp(dust_or_neb, 0.0, 1.0);
+  return amp * (sc + f_neb * sn);
+}
+
+fn debug_level_color(lvl: u32) -> vec3<f32> {
+  if (lvl == 0u) { return vec3<f32>(0.22, 0.56, 1.00); } // L0 Royal Blue
+  if (lvl == 1u) { return vec3<f32>(0.16, 0.92, 0.48); } // L1 Emerald Green
+  if (lvl == 2u) { return vec3<f32>(1.00, 0.72, 0.14); } // L2 Amber Gold
+  return vec3<f32>(0.98, 0.24, 0.88);                    // L3 Vivid Magenta
+}
+
+fn debug_component_color(comp: u32, is_fg: bool, is_dust: bool) -> vec3<f32> {
+  if (is_fg) { return vec3<f32>(1.0, 1.0, 1.0); }
+  if (is_dust || comp == 7u) { return vec3<f32>(0.95, 0.22, 0.20); } // Dust Emit Crimson
+  if (comp == 1u) { return vec3<f32>(1.00, 0.78, 0.24); } // Bulge Gold
+  if (comp == 2u) { return vec3<f32>(1.00, 0.46, 0.14); } // Bar Coral Orange
+  if (comp == 3u) { return vec3<f32>(0.16, 0.90, 0.92); } // Ring Cyan
+  if (comp == 4u) { return vec3<f32>(0.24, 0.54, 1.00); } // Disc Sapphire Blue
+  if (comp == 5u) { return vec3<f32>(0.56, 0.42, 0.92); } // Halo Violet
+  if (comp == 6u) { return vec3<f32>(0.98, 0.25, 0.78); } // SF Clump Magenta
+  return vec3<f32>(0.65, 0.70, 0.78);
+}
 
 fn quat_to_mat3(q_in: vec4<f32>) -> mat3x3<f32> {
   let q = normalize(q_in);
@@ -13,7 +119,6 @@ fn quat_to_mat3(q_in: vec4<f32>) -> mat3x3<f32> {
   let xx = x * x; let yy = y * y; let zz = z * z;
   let xy = x * y; let xz = x * z; let yz = y * z;
   let wx = w * x; let wy = w * y; let wz = w * z;
-  // WGSL mat3x3 columns
   return mat3x3<f32>(
     vec3<f32>(1.0 - 2.0 * (yy + zz), 2.0 * (xy + wz), 2.0 * (xz - wy)),
     vec3<f32>(2.0 * (xy - wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz + wx)),
@@ -21,88 +126,9 @@ fn quat_to_mat3(q_in: vec4<f32>) -> mat3x3<f32> {
   );
 }
 
-// Sample the 128 x 128 x 8 rgba16float 4-Z-packed dust volume with exact trilinear Z interpolation
-fn sample_dust_3d(pos: vec3<f32>) -> f32 {
-  let bxy = obs.dust_bounds.x;
-  let bz = obs.dust_bounds.y;
-  let nz = obs.dust_bounds.w;
-  let u = (pos.x / bxy) * 0.5 + 0.5;
-  let v = (pos.y / bxy) * 0.5 + 0.5;
-  if (u < 0.0 || u > 1.0 || v < 0.0 || v > 1.0 || abs(pos.z) > bz) {
-    return 0.0;
-  }
-  let zf = ((pos.z / bz) * 0.5 + 0.5) * (nz - 1.0);
-  let z0 = clamp(u32(floor(zf)), 0u, u32(nz) - 1u);
-  let z1 = min(z0 + 1u, u32(nz) - 1u);
-  let tz = fract(zf);
-
-  let nz_packed = nz * 0.25;
-  let s0 = textureSampleLevel(dust_tex, dust_sampler, vec3<f32>(u, v, (f32(z0 / 4u) + 0.5) / nz_packed), 0.0);
-  let s1 = textureSampleLevel(dust_tex, dust_sampler, vec3<f32>(u, v, (f32(z1 / 4u) + 0.5) / nz_packed), 0.0);
-  return mix(s0[z0 % 4u], s1[z1 % 4u], tz);
-}
-
-// AABB-clipped adaptive 24-48 step raymarch towards the observer (+z in view frame)
-fn raymarch_dust(pos: vec3<f32>) -> f32 {
-  let bxy = obs.dust_bounds.x;
-  let bz = obs.dust_bounds.y;
-  let b_min = vec3<f32>(-bxy, -bxy, -bz);
-  let b_max = vec3<f32>(bxy, bxy, bz);
-  let ray_dir = normalize(obs.cam_r2.xyz);
-
-  let safe_d = vec3<f32>(
-    select(1e-7, ray_dir.x, abs(ray_dir.x) > 1e-7),
-    select(1e-7, ray_dir.y, abs(ray_dir.y) > 1e-7),
-    select(1e-7, ray_dir.z, abs(ray_dir.z) > 1e-7),
-  );
-  let inv_d = 1.0 / safe_d;
-  let t1 = (b_min - pos) * inv_d;
-  let t2 = (b_max - pos) * inv_d;
-  let t_near = max(max(min(t1.x, t2.x), min(t1.y, t2.y)), min(t1.z, t2.z));
-  let t_far = min(min(max(t1.x, t2.x), max(t1.y, t2.y)), max(t1.z, t2.z));
-
-  let t_start = max(t_near, 0.0);
-  let t_end = max(t_far, 0.0);
-  let ray_len = max(t_end - t_start, 0.0);
-  if (ray_len <= 1e-5) {
-    return 0.0;
-  }
-
-  let steps = clamp(obs.counts_pad.y, 24u, 48u);
-  let dt = ray_len / f32(steps);
-  var tau = 0.0;
-  for (var s: u32 = 0u; s < steps; s = s + 1u) {
-    let t = t_start + (f32(s) + 0.5) * dt;
-    tau += sample_dust_3d(pos + ray_dir * t);
-  }
-  return max(tau * dt, 0.0);
-}
-
-fn eval_band_flux(log_amp: f32, u_vec: vec4<f32>, dust_or_neb: f32, is_dust_emit: bool) -> vec3<f32> {
-  let amp = softplus_f32(log_amp);
-  if (is_dust_emit) {
-    // 4-component softmax [PAH, warm VSG, 45K warm MBB, 22K cold MBB] -> active 3 bands
-    let m = max(max(u_vec.x, u_vec.y), max(u_vec.z, u_vec.w));
-    let ex = exp(u_vec - vec4<f32>(m));
-    let w = ex / (ex.x + ex.y + ex.z + ex.w);
-    return amp * vec3<f32>(
-      dot(w, obs.dust_mat_r),
-      dot(w, obs.dust_mat_g),
-      dot(w, obs.dust_mat_b),
-    );
-  }
-  // Bounded tanh PCA stellar emission + 1-param nebular blend
-  let tu = tanh(u_vec);
-  let star_rgb = max(
-    obs.star_mean_rgb.xyz + vec3<f32>(
-      dot(tu, obs.star_pca_r),
-      dot(tu, obs.star_pca_g),
-      dot(tu, obs.star_pca_b),
-    ),
-    vec3<f32>(1e-5),
-  );
-  let wn = clamp(dust_or_neb, 0.0, 0.65);
-  return amp * mix(star_rgb, obs.neb_rgb.xyz, wn);
+fn upper_tail_gauss(plane_z: f32, mu_z: f32, sigma_z: f32) -> f32 {
+  let u = (plane_z - mu_z) / (1.41421356 * max(sigma_z, 1e-4));
+  return 0.5 * (1.0 - erf_approx_f32(u));
 }
 
 @compute @workgroup_size(64)
@@ -112,96 +138,191 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     return;
   }
 
+  let w_lod = lod_weights[idx];
+  if (w_lod <= 1e-6) {
+    projected[idx] = ProjectedSplat2D(vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0));
+    return;
+  }
+
   let sp = base_splats[idx];
   let res = residuals[idx];
 
   let pop_u = bitcast<u32>(sp.pos_pop.w);
+  let comp = (pop_u >> 8u) & 0xfu;
   let prov = (pop_u >> 12u) & 3u;
   let flags = (pop_u >> 14u) & 0x3FFFFu;
   let is_dust_emit = (flags & 1u) != 0u;
+  let is_fg_star = (flags & 2u) != 0u;
+  let hier_lvl = select(0u, max((flags >> 4u) & 3u, 1u), prov == 2u);
 
-  // Optional provenance filter for 4-panel provenance inspector (-1 = render all)
-  if (obs.k_ext_flags.w >= 0.0 && i32(prov) != i32(obs.k_ext_flags.w)) {
-    projected[idx] = ProjectedSplat2D(vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0));
+  let prov_filter = i32(obs.k_ext_flags.w);
+  if (prov_filter >= 0 && i32(prov) != prov_filter) {
+    projected[idx] = ProjectedSplat2D(vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0));
     return;
   }
 
+  let min_s3 = obs.flux_cfg.z;
   let pos = sp.pos_pop.xyz + res.dpos_da.xyz;
-  let min_s = obs.flux_cfg.z;
-  let scale = max(sp.scale_dust.xyz * exp(clamp(res.dscale_dtau.xyz, vec3<f32>(-4.0), vec3<f32>(4.0))), vec3<f32>(min_s));
+  let scale = max(sp.scale_dust.xyz * exp(clamp(res.dscale_dtau.xyz, vec3<f32>(-4.0), vec3<f32>(4.0))), vec3<f32>(min_s3));
   let quat = sp.quat + res.dquat;
   let log_amp = sp.spec_parent.x + res.dpos_da.w;
   let u_vec = unpack_u_scores(sp.spec_parent.yz) + unpack_u_scores(res.du_flags.xy);
-  let dn = max(sp.scale_dust.w + res.dscale_dtau.w, 0.0);
+  let dust_or_neb = max(sp.scale_dust.w + res.dscale_dtau.w, 0.0);
 
-  // 1. Multi-wavelength intrinsic band flux
-  var flux = eval_band_flux(log_amp, u_vec, dn, is_dust_emit);
+  let present_mode = obs.counts_pad.z;
+  let debug_mode = select(0u, obs.counts_pad.w, present_mode == 1u);
 
-  // 2. 3D Dust extinction (attenuates G_star only; G_dust is optically thin in MIR/FIR)
-  if (obs.flux_cfg.w > 0.5 && !is_dust_emit) {
-    let tau_v = raymarch_dust(pos);
-    flux *= exp(-vec3<f32>(tau_v) * obs.k_ext_flags.xyz);
+  var flux_obs_nmgy = eval_band_lut(log_amp, u_vec, dust_or_neb, is_dust_emit) * w_lod;
+  let lum_scalar = max(flux_obs_nmgy.x + flux_obs_nmgy.y + flux_obs_nmgy.z, 1e-5) * 0.35;
+  if (debug_mode == 3u) {
+    flux_obs_nmgy = debug_level_color(hier_lvl) * lum_scalar;
+  } else if (debug_mode == 4u) {
+    let base_lum = select(lum_scalar, max(lum_scalar, 0.45 * w_lod), is_dust_emit);
+    flux_obs_nmgy = debug_component_color(comp, is_fg_star, is_dust_emit) * base_lum;
   }
 
-  // 3. Camera projection (R_cam rows stored in cam_r0..r2)
-  let r_cam = transpose(mat3x3<f32>(obs.cam_r0.xyz, obs.cam_r1.xyz, obs.cam_r2.xyz));
-  let p_view = r_cam * pos;
-  let persp = obs.screen_cfg.z;
+  let pan = vec3<f32>(obs.inv_cam_r0.w, obs.inv_cam_r1.w, obs.inv_cam_r2.w);
+  let p_rel = pos - pan;
+  let r0 = obs.cam_r0.xyz;
+  let r1 = obs.cam_r1.xyz;
+  let r2 = obs.cam_r2.xyz;
+  let p_view = vec3<f32>(dot(r0, p_rel), dot(r1, p_rel), dot(r2, p_rel));
+
+  let is_pinhole = obs.reserved0.x > 0.5;
+  var s_eff = 1.0;
   var k_persp = 1.0;
-  if (persp != 0.0) {
-    k_persp = 1.0 / max(1.0 - p_view.z * abs(persp), 0.25);
+  let persp = obs.screen_cfg.z;
+
+  if (is_pinhole) {
+    let depth = -p_view.z;
+    let near_clip = max(obs.reserved0.z, 0.02);
+    if (depth <= near_clip) {
+      projected[idx] = ProjectedSplat2D(vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0));
+      return;
+    }
+    let focal_px = max(obs.reserved0.y, 16.0);
+    s_eff = focal_px / depth;
+  } else {
+    if (persp != 0.0) {
+      k_persp = 1.0 / max(1.0 - p_view.z * abs(persp), 0.25);
+    }
+    s_eff = obs.cam_r2.w * k_persp;
   }
-  let s_eff = obs.cam_r2.w * k_persp;
-  let centre = vec2<f32>(obs.cam_r0.w + p_view.x * s_eff, obs.cam_r1.w + p_view.y * s_eff);
 
-  // 4. 3D -> 2D Covariance projection + Mip/PSF convolution
-  let rq = quat_to_mat3(quat);
-  let m0 = (r_cam * rq[0]) * scale.x;
-  let m1 = (r_cam * rq[1]) * scale.y;
-  let m2 = (r_cam * rq[2]) * scale.z;
+  let cx = obs.cam_r0.w + p_view.x * s_eff;
+  let cy = obs.cam_r1.w + p_view.y * s_eff;
 
-  // Sigma_view = M * M^T
-  let sv00 = m0.x * m0.x + m1.x * m1.x + m2.x * m2.x;
-  let sv01 = m0.x * m0.y + m1.x * m1.y + m2.x * m2.y;
-  let sv11 = m0.y * m0.y + m1.y * m1.y + m2.y * m2.y;
+  let r_cam = mat3x3<f32>(
+    vec3<f32>(r0.x, r1.x, r2.x),
+    vec3<f32>(r0.y, r1.y, r2.y),
+    vec3<f32>(r0.z, r1.z, r2.z),
+  );
+  let r_q = quat_to_mat3(quat);
+  let m = r_cam * r_q * mat3x3<f32>(
+    vec3<f32>(scale.x, 0.0, 0.0),
+    vec3<f32>(0.0, scale.y, 0.0),
+    vec3<f32>(0.0, 0.0, scale.z),
+  );
+  let sig = m * transpose(m);
+  let sigma_z = max(sqrt(max(sig[2][2], 1e-8)), 1e-4);
 
-  var cov00 = sv00 * s_eff * s_eff;
-  var cov01 = sv01 * s_eff * s_eff;
-  var cov11 = sv11 * s_eff * s_eff;
-
-  if (persp != 0.0) {
-    let sv02 = m0.x * m0.z + m1.x * m1.z + m2.x * m2.z;
-    let sv12 = m0.y * m0.z + m1.y * m1.z + m2.y * m2.z;
-    let sv22 = m0.z * m0.z + m1.z * m1.z + m2.z * m2.z;
+  var cov00 = 0.0;
+  var cov01 = 0.0;
+  var cov11 = 0.0;
+  if (is_pinhole) {
+    let inv_depth = 1.0 / max(-p_view.z, 0.02);
+    let j02 = s_eff * p_view.x * inv_depth;
+    let j12 = s_eff * p_view.y * inv_depth;
+    let v00 = s_eff * sig[0][0] + j02 * sig[2][0];
+    let v01 = s_eff * sig[0][1] + j02 * sig[2][1];
+    let v02 = s_eff * sig[0][2] + j02 * sig[2][2];
+    let v10 = s_eff * sig[1][0] + j12 * sig[2][0];
+    let v11 = s_eff * sig[1][1] + j12 * sig[2][1];
+    let v12 = s_eff * sig[1][2] + j12 * sig[2][2];
+    cov00 = v00 * s_eff + v02 * j02;
+    cov01 = v01 * s_eff + v02 * j12;
+    cov11 = v11 * s_eff + v12 * j12;
+  } else if (persp == 0.0) {
+    let s2 = s_eff * s_eff;
+    cov00 = sig[0][0] * s2;
+    cov01 = sig[0][1] * s2;
+    cov11 = sig[1][1] * s2;
+  } else {
     let pk = abs(persp) * k_persp;
     let j02 = s_eff * pk * p_view.x;
     let j12 = s_eff * pk * p_view.y;
-    cov00 += 2.0 * s_eff * j02 * sv02 + j02 * j02 * sv22;
-    cov01 += s_eff * (j12 * sv02 + j02 * sv12) + j02 * j12 * sv22;
-    cov11 += 2.0 * s_eff * j12 * sv12 + j12 * j12 * sv22;
+    let v00 = s_eff * sig[0][0] + j02 * sig[2][0];
+    let v01 = s_eff * sig[0][1] + j02 * sig[2][1];
+    let v02 = s_eff * sig[0][2] + j02 * sig[2][2];
+    let v10 = s_eff * sig[1][0] + j12 * sig[2][0];
+    let v11 = s_eff * sig[1][1] + j12 * sig[2][1];
+    let v12 = s_eff * sig[1][2] + j12 * sig[2][2];
+    cov00 = v00 * s_eff + v02 * j02;
+    cov01 = v01 * s_eff + v02 * j12;
+    cov11 = v11 * s_eff + v12 * j12;
   }
 
-  let psf_var = obs.screen_cfg.w * obs.screen_cfg.w + 0.09;
+  let disp_psf = select(0.0, obs.screen_cfg.w, present_mode == 1u);
+  let psf_var = disp_psf * disp_psf + 0.09;
   let a = cov00 + psf_var;
   let b = cov01;
-  let c = cov11 + psf_var;
-  let det = max(a * c - b * b, 1e-8);
+  let c_val = cov11 + psf_var;
+
+  let det = max(a * c_val - b * b, 1e-8);
   let inv_det = 1.0 / det;
-  let inv_cov = vec3<f32>(c * inv_det, -b * inv_det, a * inv_det);
+  let inv_xx = c_val * inv_det;
+  let inv_xy = -b * inv_det;
+  let inv_yy = a * inv_det;
 
-  let res_ratio = obs.screen_cfg.x / 256.0;
-  let norm_coeff = (res_ratio * res_ratio) / (6.28318530718 * sqrt(det));
+  let res_ratio = min(obs.screen_cfg.x, obs.screen_cfg.y) / 256.0;
+  var norm_coeff = (res_ratio * res_ratio) / (6.28318530718 * sqrt(det));
 
-  // Flux-adaptive cutoff q_max,k (eliminates 3-sigma core rings!)
-  let peak_flux = max(max(flux.x, max(flux.y, flux.z)) * norm_coeff, 1e-12);
-  let q_max = clamp(2.0 * log(peak_flux / max(obs.flux_cfg.y, 1e-12)), 9.0, 64.0);
-  let sqrt_q = sqrt(q_max);
-  let extent = vec2<f32>(max(sqrt_q * sqrt(max(a, 1e-6)), 1.0), max(sqrt_q * sqrt(max(c, 1e-6)), 1.0));
+  let peak_f = max(max(flux_obs_nmgy.x, max(flux_obs_nmgy.y, flux_obs_nmgy.z)) * norm_coeff, 1e-12);
+  let q_adapt = 2.0 * log(peak_f / max(obs.flux_cfg.y, 1e-12));
+  var q_max = clamp(q_adapt, 9.0, 64.0);
+  if (debug_mode == 5u) {
+    // Splat footprint / overdraw mode: each splat contributes ~1 inside its 2.2-sigma ellipse
+    norm_coeff = 1.0;
+    flux_obs_nmgy = vec3<f32>(w_lod);
+    q_max = 4.84;
+  }
+
+  let sq = sqrt(q_max);
+  var ext_x = max(sq * sqrt(max(a, 1e-6)), 1.0);
+  var ext_y = max(sq * sqrt(max(c_val, 1e-6)), 1.0);
+  if (is_pinhole) {
+    let max_ext = max(obs.screen_cfg.x, obs.screen_cfg.y) * 0.75;
+    ext_x = min(ext_x, max_ext);
+    ext_y = min(ext_y, max_ext);
+  }
+
+  // Cull splats completely off-screen
+  if (cx + ext_x < 0.0 || cx - ext_x > obs.screen_cfg.x || cy + ext_y < 0.0 || cy - ext_y > obs.screen_cfg.y) {
+    projected[idx] = ProjectedSplat2D(vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0), vec4<f32>(0.0));
+    return;
+  }
+
+  let s0 = obs.slab_z_bounds.x;
+  let dz = obs.slab_z_bounds.z;
+  let s1 = s0 - dz;
+  let s2 = s0 - 2.0 * dz;
+  let s3 = s0 - 3.0 * dz;
+
+  let c1 = upper_tail_gauss(s1, p_view.z, sigma_z);
+  let c2 = upper_tail_gauss(s2, p_view.z, sigma_z);
+  let c3 = upper_tail_gauss(s3, p_view.z, sigma_z);
+  let slab_w = select(
+    vec4<f32>(max(c1, 0.0), max(c2 - c1, 0.0), max(c3 - c2, 0.0), max(1.0 - c3, 0.0)),
+    vec4<f32>(0.0),
+    is_fg_star,
+  );
 
   let s_exp = obs.flux_cfg.x;
+  let q_signed = select(q_max, -q_max, is_fg_star);
   projected[idx] = ProjectedSplat2D(
-    vec4<f32>(centre.x, centre.y, extent.x, extent.y),
-    vec4<f32>(inv_cov.x, inv_cov.y, inv_cov.z, norm_coeff),
-    vec4<f32>(flux.x * s_exp, flux.y * s_exp, flux.z * s_exp, q_max),
+    vec4<f32>(cx, cy, ext_x, ext_y),
+    vec4<f32>(inv_xx, inv_xy, inv_yy, norm_coeff),
+    vec4<f32>(flux_obs_nmgy * s_exp, q_signed),
+    slab_w,
   );
 }

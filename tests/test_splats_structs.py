@@ -22,6 +22,8 @@ from galaxy_jepa.splats.structs import (
     SplatComponent,
     SplatProvenance,
     SplatResidual,
+    compute_shared_view_depth_slabs,
+    erf_approx_f32,
     nmgy_to_stamps_f16,
     pack_f16x4_into_f32x2,
     pack_population_word,
@@ -40,7 +42,23 @@ from galaxy_jepa.splats.structs import (
 def test_wgsl_struct_byte_sizes() -> None:
     assert RADIATIVE_SPLAT_3D_DTYPE.itemsize == RADIATIVE_SPLAT_3D_BYTES == 64
     assert SPLAT_RESIDUAL_DTYPE.itemsize == SPLAT_RESIDUAL_BYTES == 64
-    assert PROJECTED_SPLAT_2D_DTYPE.itemsize == PROJECTED_SPLAT_2D_BYTES == 48
+    assert PROJECTED_SPLAT_2D_DTYPE.itemsize == PROJECTED_SPLAT_2D_BYTES == 64
+
+
+@pytest.mark.unit
+@pytest.mark.invariant
+def test_shared_erf_polynomial_and_view_slabs() -> None:
+    x = torch.linspace(-5.0, 5.0, 201, dtype=torch.float32)
+    approx = erf_approx_f32(x)
+    exact = torch.erf(x)
+    torch.testing.assert_close(approx, exact, atol=2e-6, rtol=2e-6)
+    torch.testing.assert_close(erf_approx_f32(-x), -approx, atol=1e-7, rtol=1e-7)
+
+    cam = CameraView(incl_deg=75.0, az_deg=30.0)
+    s0, s4, dz, inv_dz = compute_shared_view_depth_slabs(cam, bounds_xy=4.5, bounds_z=0.6)
+    assert s0 > s4
+    assert dz == pytest.approx((s0 - s4) / 4.0)
+    assert dz * inv_dz == pytest.approx(1.0)
 
 
 @pytest.mark.unit

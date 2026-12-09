@@ -3,7 +3,7 @@ import {
   type PersistentGalaxyState,
 } from './types';
 
-/** Serialise persistent 6-tuple galaxy state cleanly to compact JSON. */
+/** Serialise persistent galaxy state cleanly to formatted JSON. */
 export function serializeGalaxyState(state: PersistentGalaxyState): string {
   return JSON.stringify(state, null, 2);
 }
@@ -27,15 +27,14 @@ export function decodeStateFromHash(hash: string): PersistentGalaxyState | null 
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const parsed = JSON.parse(new TextDecoder().decode(bytes)) as PersistentGalaxyState;
-    return parsed?.version === 'galaxy-jepa-s0-v1' ? parsed : null;
+    return parsed?.version === 'galaxy-jepa-s0-v2' ? parsed : null;
   } catch {
     return null;
   }
 }
 
 /**
- * Export standard binary little-endian 3DGS `.ply` file (compatible with Blender / SuperSplat /
- * antimatter15 / standard 3D Gaussian Splatting viewers).
+ * Export standard binary little-endian 3DGS `.ply` file (compatible with Blender / SuperSplat).
  */
 export function exportSplatsToPly(splats: Float32Array, count: number): Uint8Array<ArrayBuffer> {
   const header = [
@@ -80,8 +79,8 @@ export function exportSplatsToPly(splats: Float32Array, count: number): Uint8Arr
     const qz = splats[s + 10] ?? 0;
     const qw = splats[s + 11] ?? 1;
     const logAmp = splats[s + 12] ?? 0;
-    const lum = Math.min(Math.max(logAmp > 20 ? logAmp : Math.log1p(Math.exp(logAmp)), 0.01), 10);
-    const dc = (Math.min(lum * 0.35, 1.0) - 0.5) / 0.28209479;
+    const lum = Math.min(Math.max(logAmp > 20 ? logAmp : Math.log1p(Math.exp(logAmp)), 0.01), 50);
+    const dc = (Math.min(lum * 0.08, 1.0) - 0.5) / 0.28209479;
 
     view.setFloat32(off + 0, x, true);
     view.setFloat32(off + 4, y, true);
@@ -89,11 +88,11 @@ export function exportSplatsToPly(splats: Float32Array, count: number): Uint8Arr
     view.setFloat32(off + 12, dc, true);
     view.setFloat32(off + 16, dc, true);
     view.setFloat32(off + 20, dc, true);
-    view.setFloat32(off + 24, 0.5, true); // logit opacity
+    view.setFloat32(off + 24, 0.5, true);
     view.setFloat32(off + 28, sx, true);
     view.setFloat32(off + 32, sy, true);
     view.setFloat32(off + 36, sz, true);
-    view.setFloat32(off + 40, qw, true); // standard 3DGS PLY orders rot as (w, x, y, z)
+    view.setFloat32(off + 40, qw, true);
     view.setFloat32(off + 44, qx, true);
     view.setFloat32(off + 48, qy, true);
     view.setFloat32(off + 52, qz, true);
@@ -102,7 +101,7 @@ export function exportSplatsToPly(splats: Float32Array, count: number): Uint8Arr
 }
 
 /**
- * Export compact 32-byte-per-splat `.splat` format (popularised by antimatter15/splat).
+ * Export compact 32-byte-per-splat `.splat` format.
  */
 export function exportSplatsToDotSplat(splats: Float32Array, count: number): Uint8Array<ArrayBuffer> {
   const bytesPerSplat = 32;
@@ -121,7 +120,6 @@ export function exportSplatsToDotSplat(splats: Float32Array, count: number): Uin
     out[o + 25] = 210;
     out[o + 26] = 240;
     out[o + 27] = 160;
-    // Quantised quaternion (w, x, y, z) in [0, 255]
     out[o + 28] = Math.round(((splats[s + 11] ?? 1) * 0.5 + 0.5) * 255);
     out[o + 29] = Math.round(((splats[s + 8] ?? 0) * 0.5 + 0.5) * 255);
     out[o + 30] = Math.round(((splats[s + 9] ?? 0) * 0.5 + 0.5) * 255);

@@ -1,31 +1,31 @@
 // #import ./splat-types.wgsl
 // #import ../../rosse-core/rng.wgsl
 
-// Tier-2 Sparse Morton Octree / GPU Child Ring-Buffer LOD compute shader.
-// Implements orthonormal m = 4 moment-conserving sub-PSF child splitting (zero matrix inversion /
-// zero NaN) with an isolated `synthesize_child_splat` function so a future ~10K-param trained
-// WGSL MLP drops straight in post-S4 with zero renderer rewrite!
+// L0 -> L2 4-Ary Tetrahedral Splat Hierarchy GPU Compute Synthesizer.
+// Reads parent splats from `all_splats[task.parent_global_index]` and writes 4 tetrahedral
+// children into `all_splats[n_base + task.child_slot_base + j]`, rotating inside the parent's
+// local quaternion frame R(q_p) and conserving multi-band luminosity and 3D centroid.
 
 struct LodUniform {
-  // x = seed, y = max_spawn_per_frame, z = pool_capacity (32768), w = lod_level
+  // x = seed, y = num_tasks, z = n_base, w = child_pool_capacity
   cfg: vec4<u32>,
-  // x = split_radius_px (4.0), y = full_fade_px (12.0), z = eta_spread (0.55), w = unused
+  // x = eta_spread (0.58), yzw = unused
   params: vec4<f32>,
 }
 
 struct SpawnTask {
-  parent_index: u32,
+  parent_global_index: u32,
   child_slot_base: u32,
-  morton_key: u32,
-  lod_level: u32,
+  key32: u32,
+  child_level: u32,
 }
 
 @group(0) @binding(0) var<uniform> u_lod: LodUniform;
-@group(0) @binding(1) var<storage, read> parents: array<RadiativeSplat3D>;
-@group(0) @binding(2) var<storage, read> spawn_queue: array<SpawnTask>;
-@group(0) @binding(3) var<storage, read_write> child_pool: array<RadiativeSplat3D>;
+@group(0) @binding(1) var<storage, read> spawn_queue: array<SpawnTask>;
+@group(0) @binding(2) var<storage, read_write> all_splats: array<RadiativeSplat3D>;
 
-// Regular tetrahedron orthonormal whitened template (4 vertices: exact sum = 0, cov = I_3!)
+const STREAM_PHOTO_LOD: u32 = 67u;
+
 fn ortho_tet_offset(j: u32) -> vec3<f32> {
   if (j == 0u) { return vec3<f32>( 1.0,  1.0,  1.0) * 0.57735027; }
   if (j == 1u) { return vec3<f32>( 1.0, -1.0, -1.0) * 0.57735027; }
@@ -33,40 +33,55 @@ fn ortho_tet_offset(j: u32) -> vec3<f32> {
   return vec3<f32>(-1.0, -1.0,  1.0) * 0.57735027;
 }
 
-// Isolated child synthesis hook: analytical Rosse sub-PSF split now; drop-in WGSL MLP post-S4!
-fn synthesize_child_splat(parent: RadiativeSplat3D, task: SpawnTask, j: u32) -> RadiativeSplat3D {
-  let seed = u_lod.cfg.x;
-  let stream_lod = 67u; // STREAM_PHOTO_LOD >= 64 (Rosse streams 0..63 untouched)
-  let key_idx = task.parent_index * 16u + task.lod_level * 4u + j;
+fn quat_to_mat3_lod(q_in: vec4<f32>) -> mat3x3<f32> {
+  let q = normalize(q_in);
+  let x = q.x; let y = q.y; let z = q.z; let w = q.w;
+  let xx = x * x; let yy = y * y; let zz = z * z;
+  let xy = x * y; let xz = x * z; let yz = y * z;
+  let wx = w * x; let wy = w * y; let wz = w * z;
+  return mat3x3<f32>(
+    vec3<f32>(1.0 - 2.0 * (yy + zz), 2.0 * (xy + wz), 2.0 * (xz - wy)),
+    vec3<f32>(2.0 * (xy - wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz + wx)),
+    vec3<f32>(2.0 * (xz + wy), 2.0 * (yz - wx), 1.0 - 2.0 * (xx + yy)),
+  );
+}
 
-  // Deterministic per-parent random rotation of the orthonormal tetrahedron
-  let phi = 6.2831853 * rand_f32(seed, stream_lod, task.parent_index, 0u);
-  let c = cos(phi);
-  let s = sin(phi);
-  let tet = ortho_tet_offset(j);
-  let rot_tet = vec3<f32>(tet.x * c - tet.y * s, tet.x * s + tet.y * c, tet.z);
+fn inv_softplus_f32(y_in: f32) -> f32 {
+  let y = max(y_in, 1e-6);
+  if (y > 20.0) {
+    return y;
+  }
+  return log(exp(y) - 1.0);
+}
 
-  // Moment-conserving 2nd-moment split:
-  // sum_j (1/4) * (Sigma_child + delta_j delta_j^T) = Sigma_parent
-  // => delta_j = sqrt(eta) * scale_parent * rot_tet, scale_child = sqrt(1 - eta) * scale_parent
-  let eta = clamp(u_lod.params.z, 0.25, 0.75);
-  let delta_local = rot_tet * parent.scale_dust.xyz * sqrt(eta);
+// Isolated child synthesis hook (analytical moment/flux-conserving split in S0; drop-in MLP later)
+fn synthesize_child_splat(
+  parent: RadiativeSplat3D,
+  task: SpawnTask,
+  j: u32,
+  delta_gal: vec3<f32>,
+  mean_shift: vec3<f32>,
+  share: f32,
+) -> RadiativeSplat3D {
+  let eta = clamp(u_lod.params.x, 0.20, 0.80);
   let child_scale = parent.scale_dust.xyz * sqrt(1.0 - eta);
-
-  // Exact luminosity conservation: L_child = L_parent / 4 (softplus inverse approximation)
   let l_parent = softplus_f32(parent.spec_parent.x);
-  let l_child = max(l_parent * 0.25, 1e-6);
-  let log_amp_child = select(log(exp(l_child) - 1.0), l_child, l_child > 20.0);
+  let log_amp_child = inv_softplus_f32(l_parent * share);
 
-  // Tag provenance = 2 (PROCEDURAL_SUB_PSF_LOD) in bits 12..13 of pos_pop.w
   let pop_in = bitcast<u32>(parent.pos_pop.w);
-  let pop_child = (pop_in & ~(3u << 12u)) | (2u << 12u);
+  let lvl_bits = (min(task.child_level, 3u) & 3u) << 18u;
+  let pop_child = (pop_in & ~((3u << 12u) | (3u << 18u))) | (2u << 12u) | lvl_bits;
 
   var out: RadiativeSplat3D;
-  out.pos_pop = vec4<f32>(parent.pos_pop.xyz + delta_local, bitcast<f32>(pop_child));
+  out.pos_pop = vec4<f32>(parent.pos_pop.xyz + (delta_gal - mean_shift), bitcast<f32>(pop_child));
   out.scale_dust = vec4<f32>(child_scale, parent.scale_dust.w);
   out.quat = parent.quat;
-  out.spec_parent = vec4<f32>(log_amp_child, parent.spec_parent.y, parent.spec_parent.z, bitcast<f32>(task.parent_index));
+  out.spec_parent = vec4<f32>(
+    log_amp_child,
+    parent.spec_parent.y,
+    parent.spec_parent.z,
+    bitcast<f32>(task.parent_global_index),
+  );
   return out;
 }
 
@@ -77,10 +92,54 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     return;
   }
   let task = spawn_queue[ti];
-  let parent = parents[task.parent_index];
-  let cap = u_lod.cfg.z;
+  let parent = all_splats[task.parent_global_index];
+  let seed = u_lod.cfg.x;
+  let eta = clamp(u_lod.params.x, 0.20, 0.80);
+  let sq_eta = sqrt(eta);
+
+  let pop_u = bitcast<u32>(parent.pos_pop.w);
+  let cls_id = pop_u & 0xffu;
+  let comp = (pop_u >> 8u) & 0xfu;
+
+  var c_var = 0.0;
+  if (comp == 6u) {
+    c_var = 0.85;
+  } else if (comp == 4u || comp == 3u) {
+    c_var = select(0.15, 0.40, cls_id == 1u);
+  }
+
+  var shares = vec4<f32>(1.0);
+  for (var j: u32 = 0u; j < 4u; j = j + 1u) {
+    shares[j] = 1.0 + c_var * (rand_f32(seed, STREAM_PHOTO_LOD, task.key32, 1u + j) - 0.5);
+  }
+  shares = shares / (shares.x + shares.y + shares.z + shares.w);
+
+  let phi = 6.28318530718 * rand_f32(seed, STREAM_PHOTO_LOD, task.key32, 0u);
+  let cp = cos(phi);
+  let sp = sin(phi);
+  let rq = quat_to_mat3_lod(parent.quat);
+
+  var deltas: array<vec3<f32>, 4>;
+  var mean_shift = vec3<f32>(0.0);
+  for (var j: u32 = 0u; j < 4u; j = j + 1u) {
+    let t = ortho_tet_offset(j);
+    let d_loc = vec3<f32>(t.x * cp - t.y * sp, t.x * sp + t.y * cp, t.z) * parent.scale_dust.xyz * sq_eta;
+    let d_gal = rq * d_loc;
+    deltas[j] = d_gal;
+    mean_shift += shares[j] * d_gal;
+  }
+
+  let n_base = u_lod.cfg.z;
+  let cap = u_lod.cfg.w;
   for (var j: u32 = 0u; j < 4u; j = j + 1u) {
     let slot = (task.child_slot_base + j) % cap;
-    child_pool[slot] = synthesize_child_splat(parent, task, j);
+    all_splats[n_base + slot] = synthesize_child_splat(
+      parent,
+      task,
+      j,
+      deltas[j],
+      mean_shift,
+      shares[j],
+    );
   }
 }

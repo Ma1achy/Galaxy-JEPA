@@ -30,7 +30,7 @@ function collectWgsl(dir) {
 const EXPECTED_STRUCT_SIZES = {
   RadiativeSplat3D: 64,
   SplatResidual: 64,
-  ProjectedSplat2D: 48,
+  ProjectedSplat2D: 64,
   ObsUniform: 256,
   RosseSample: 32,
 };

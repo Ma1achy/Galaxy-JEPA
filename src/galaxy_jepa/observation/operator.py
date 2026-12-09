@@ -204,6 +204,7 @@ class ForwardObservationOperator(Configurable):
             base_scale_256=camera_native.base_scale_256,
             persp=camera_native.persp,
         )
+        use_native_svo = band.band_id in renderer.spectra.bands
         obs_os = ObsUniform(
             band_names=(band.band_id, band.band_id, band.band_id),
             band_wavelengths_um=(
@@ -211,12 +212,25 @@ class ForwardObservationOperator(Configurable):
                 band.effective_wavelength_um,
                 band.effective_wavelength_um,
             ),
-            psf_sigma_px=0.25,  # Band PSF is applied explicitly post-RT below!
+            psf_sigma_px=0.0,
+            present_mode=0,
             enable_dust=True,
             redshift_z=ctx.redshift_z,
         )
-        res_os = renderer.render(safe_scene, cam_os, obs_os, band_weights=bw3)
+        res_os = renderer.render(
+            safe_scene,
+            cam_os,
+            obs_os,
+            band_weights=None if use_native_svo else bw3,
+        )
         img_os = res_os.image_linear[0:1].unsqueeze(0)  # (1, 1, H*s, W*s)
+        if use_native_svo and ctx.galactic_ebv > 0.0:
+            k_mw_arr = attenuation_curve_k_lambda(
+                np.array([band.effective_wavelength_um]), r_v=self.r_v_mw
+            )
+            assert isinstance(k_mw_arr, np.ndarray)
+            mw_tr = float(10.0 ** (-0.4 * self.r_v_mw * ctx.galactic_ebv * float(k_mw_arr[0])))
+            img_os = img_os * mw_tr
 
         # Convolve with position-sampled oversampled PSF
         if ctx.local_psf_kernel is not None:

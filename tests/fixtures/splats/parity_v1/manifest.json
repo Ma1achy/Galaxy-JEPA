@@ -1,11 +1,11 @@
 {
-  "version": "parity_v1",
+  "version": "parity_v2",
   "scenes": [
     {
-      "name": "01_smooth_elliptical_bright_core",
-      "num_splats": 128,
+      "name": "01_smooth_elliptical",
+      "num_splats": 384,
       "camera": {
-        "incl_deg": 25.0,
+        "incl_deg": 28.0,
         "az_deg": 15.0,
         "pa_deg": 10.0,
         "winding": 1.0,
@@ -13,26 +13,40 @@
         "width": 64,
         "height": 64,
         "base_scale_256": 36.0,
-        "persp": 0.0
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
       },
       "obs": {
         "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
+          "sdss.i",
+          "sdss.r",
+          "sdss.g"
         ],
         "band_wavelengths_um": [
-          0.4686,
+          0.748,
           0.6166,
-          0.748
+          0.4686
         ],
-        "psf_sigma_px": 1.5,
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
         "flux_cut_eps_nmgy": 0.001,
         "min_scale_3d": 0.008,
-        "exposure_scale": 0.1,
-        "num_depth_slabs": 1,
+        "exposure_scale": 1.0,
+        "dust_steps_per_slab": 10,
         "enable_dust": false,
-        "redshift_z": 0.0
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
       },
       "dust_cfg": {
         "nx": 32,
@@ -43,45 +57,59 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 1.190348744392395,
+      "max_linear": 8.923652648925781,
       "sum_linear": [
-        22.594282150268555,
-        17.237709045410156,
-        14.285151481628418
+        251.7783966064453,
+        180.0352783203125,
+        85.42388916015625
       ]
     },
     {
       "name": "02_grand_design_face_on",
-      "num_splats": 240,
+      "num_splats": 544,
       "camera": {
-        "incl_deg": 8.0,
-        "az_deg": 0.0,
+        "incl_deg": 18.0,
+        "az_deg": 10.0,
         "pa_deg": 20.0,
         "winding": 1.0,
         "zoom": 1.0,
         "width": 64,
         "height": 64,
         "base_scale_256": 36.0,
-        "persp": 0.0
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
       },
       "obs": {
         "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
+          "sdss.i",
+          "sdss.r",
+          "sdss.g"
         ],
         "band_wavelengths_um": [
-          0.4686,
+          0.748,
           0.6166,
-          0.748
+          0.4686
         ],
-        "psf_sigma_px": 1.5,
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
         "flux_cut_eps_nmgy": 0.001,
         "min_scale_3d": 0.008,
         "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
+        "dust_steps_per_slab": 10,
         "enable_dust": true,
-        "redshift_z": 0.0
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
       },
       "dust_cfg": {
         "nx": 32,
@@ -92,241 +120,59 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 0.015195787884294987,
+      "max_linear": 2.007589340209961,
       "sum_linear": [
-        0.6128753423690796,
-        0.7619414925575256,
-        0.8531712293624878
+        179.6461944580078,
+        136.8744354248047,
+        82.48042297363281
       ]
     },
     {
-      "name": "03_grand_design_edge_on_dust",
-      "num_splats": 240,
+      "name": "03_edge_on_dust_lane",
+      "num_splats": 608,
       "camera": {
         "incl_deg": 86.0,
-        "az_deg": 30.0,
+        "az_deg": 25.0,
         "pa_deg": 12.0,
         "winding": 1.0,
         "zoom": 1.0,
         "width": 64,
         "height": 64,
         "base_scale_256": 36.0,
-        "persp": 0.0
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
       },
       "obs": {
         "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
+          "sdss.i",
+          "sdss.r",
+          "sdss.g"
         ],
         "band_wavelengths_um": [
-          0.4686,
+          0.748,
           0.6166,
-          0.748
-        ],
-        "psf_sigma_px": 1.5,
-        "flux_cut_eps_nmgy": 0.001,
-        "min_scale_3d": 0.008,
-        "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
-        "enable_dust": true,
-        "redshift_z": 0.0
-      },
-      "dust_cfg": {
-        "nx": 32,
-        "ny": 32,
-        "nz": 16,
-        "bounds_xy": 4.5,
-        "bounds_z": 0.6,
-        "min_steps": 24,
-        "max_steps": 48
-      },
-      "max_linear": 0.003804323263466358,
-      "sum_linear": [
-        0.23239754140377045,
-        0.3868412375450134,
-        0.502643346786499
-      ]
-    },
-    {
-      "name": "04_barred_ringed_spiral",
-      "num_splats": 240,
-      "camera": {
-        "incl_deg": 42.0,
-        "az_deg": 60.0,
-        "pa_deg": 45.0,
-        "winding": 1.0,
-        "zoom": 1.0,
-        "width": 64,
-        "height": 64,
-        "base_scale_256": 36.0,
-        "persp": 0.0
-      },
-      "obs": {
-        "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
-        ],
-        "band_wavelengths_um": [
-          0.4686,
-          0.6166,
-          0.748
-        ],
-        "psf_sigma_px": 1.5,
-        "flux_cut_eps_nmgy": 0.001,
-        "min_scale_3d": 0.008,
-        "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
-        "enable_dust": true,
-        "redshift_z": 0.0
-      },
-      "dust_cfg": {
-        "nx": 32,
-        "ny": 32,
-        "nz": 16,
-        "bounds_xy": 4.5,
-        "bounds_z": 0.6,
-        "min_steps": 24,
-        "max_steps": 48
-      },
-      "max_linear": 0.011770863085985184,
-      "sum_linear": [
-        0.6107144355773926,
-        0.7917944192886353,
-        0.8947339057922363
-      ]
-    },
-    {
-      "name": "05_unrestricted_12_arms_3_rings",
-      "num_splats": 304,
-      "camera": {
-        "incl_deg": 35.0,
-        "az_deg": 110.0,
-        "pa_deg": 0.0,
-        "winding": 1.0,
-        "zoom": 1.0,
-        "width": 64,
-        "height": 64,
-        "base_scale_256": 36.0,
-        "persp": 0.0
-      },
-      "obs": {
-        "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
-        ],
-        "band_wavelengths_um": [
-          0.4686,
-          0.6166,
-          0.748
-        ],
-        "psf_sigma_px": 1.5,
-        "flux_cut_eps_nmgy": 0.001,
-        "min_scale_3d": 0.008,
-        "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
-        "enable_dust": true,
-        "redshift_z": 0.0
-      },
-      "dust_cfg": {
-        "nx": 32,
-        "ny": 32,
-        "nz": 16,
-        "bounds_xy": 4.5,
-        "bounds_z": 0.6,
-        "min_steps": 24,
-        "max_steps": 48
-      },
-      "max_linear": 0.013124896213412285,
-      "sum_linear": [
-        0.5904621481895447,
-        0.7659565806388855,
-        0.872244119644165
-      ]
-    },
-    {
-      "name": "06_scaffold_only_no_clumps",
-      "num_splats": 192,
-      "camera": {
-        "incl_deg": 50.0,
-        "az_deg": 90.0,
-        "pa_deg": 15.0,
-        "winding": 1.0,
-        "zoom": 1.0,
-        "width": 64,
-        "height": 64,
-        "base_scale_256": 36.0,
-        "persp": 0.0
-      },
-      "obs": {
-        "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
-        ],
-        "band_wavelengths_um": [
-          0.4686,
-          0.6166,
-          0.748
-        ],
-        "psf_sigma_px": 1.5,
-        "flux_cut_eps_nmgy": 0.001,
-        "min_scale_3d": 0.008,
-        "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
-        "enable_dust": true,
-        "redshift_z": 0.0
-      },
-      "dust_cfg": {
-        "nx": 32,
-        "ny": 32,
-        "nz": 16,
-        "bounds_xy": 4.5,
-        "bounds_z": 0.6,
-        "min_steps": 24,
-        "max_steps": 48
-      },
-      "max_linear": 0.014181694015860558,
-      "sum_linear": [
-        0.5682131052017212,
-        0.7311525344848633,
-        0.839894711971283
-      ]
-    },
-    {
-      "name": "07_galex_uv_young_arms",
-      "num_splats": 240,
-      "camera": {
-        "incl_deg": 30.0,
-        "az_deg": 45.0,
-        "pa_deg": 0.0,
-        "winding": 1.0,
-        "zoom": 1.0,
-        "width": 64,
-        "height": 64,
-        "base_scale_256": 36.0,
-        "persp": 0.0
-      },
-      "obs": {
-        "band_names": [
-          "galex_fuv",
-          "galex_nuv",
-          "sdss_g"
-        ],
-        "band_wavelengths_um": [
-          0.1539,
-          0.2316,
           0.4686
         ],
-        "psf_sigma_px": 1.5,
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
         "flux_cut_eps_nmgy": 0.001,
         "min_scale_3d": 0.008,
         "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
+        "dust_steps_per_slab": 10,
         "enable_dust": true,
-        "redshift_z": 0.0
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
       },
       "dust_cfg": {
         "nx": 32,
@@ -337,16 +183,205 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 0.013510368764400482,
+      "max_linear": 1.4720035791397095,
       "sum_linear": [
-        0.10712681710720062,
-        0.2738320231437683,
-        0.6026031970977783
+        119.48788452148438,
+        85.13319396972656,
+        44.487030029296875
       ]
     },
     {
-      "name": "08_jwst_nircam_transparent_dust",
-      "num_splats": 240,
+      "name": "04_hooked_barred_ringed",
+      "num_splats": 544,
+      "camera": {
+        "incl_deg": 40.0,
+        "az_deg": 55.0,
+        "pa_deg": 35.0,
+        "winding": 1.0,
+        "zoom": 1.0,
+        "width": 64,
+        "height": 64,
+        "base_scale_256": 36.0,
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "obs": {
+        "band_names": [
+          "sdss.i",
+          "sdss.r",
+          "sdss.g"
+        ],
+        "band_wavelengths_um": [
+          0.748,
+          0.6166,
+          0.4686
+        ],
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
+        "flux_cut_eps_nmgy": 0.001,
+        "min_scale_3d": 0.008,
+        "exposure_scale": 1.0,
+        "dust_steps_per_slab": 10,
+        "enable_dust": true,
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
+      },
+      "dust_cfg": {
+        "nx": 32,
+        "ny": 32,
+        "nz": 16,
+        "bounds_xy": 4.5,
+        "bounds_z": 0.6,
+        "min_steps": 24,
+        "max_steps": 48
+      },
+      "max_linear": 1.3527222871780396,
+      "sum_linear": [
+        179.93801879882812,
+        136.4325714111328,
+        80.97859191894531
+      ]
+    },
+    {
+      "name": "05_foreground_stars_and_spiral",
+      "num_splats": 454,
+      "camera": {
+        "incl_deg": 55.0,
+        "az_deg": 30.0,
+        "pa_deg": 0.0,
+        "winding": 1.0,
+        "zoom": 1.0,
+        "width": 64,
+        "height": 64,
+        "base_scale_256": 36.0,
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "obs": {
+        "band_names": [
+          "sdss.i",
+          "sdss.r",
+          "sdss.g"
+        ],
+        "band_wavelengths_um": [
+          0.748,
+          0.6166,
+          0.4686
+        ],
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
+        "flux_cut_eps_nmgy": 0.001,
+        "min_scale_3d": 0.008,
+        "exposure_scale": 1.0,
+        "dust_steps_per_slab": 10,
+        "enable_dust": true,
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
+      },
+      "dust_cfg": {
+        "nx": 32,
+        "ny": 32,
+        "nz": 16,
+        "bounds_xy": 4.5,
+        "bounds_z": 0.6,
+        "min_steps": 24,
+        "max_steps": 48
+      },
+      "max_linear": 11.250771522521973,
+      "sum_linear": [
+        190.40438842773438,
+        142.6663055419922,
+        82.59335327148438
+      ]
+    },
+    {
+      "name": "06_galex_uv_young_arms",
+      "num_splats": 512,
+      "camera": {
+        "incl_deg": 32.0,
+        "az_deg": 40.0,
+        "pa_deg": 0.0,
+        "winding": 1.0,
+        "zoom": 1.0,
+        "width": 64,
+        "height": 64,
+        "base_scale_256": 36.0,
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "obs": {
+        "band_names": [
+          "sdss.g",
+          "galex.nuv",
+          "galex.fuv"
+        ],
+        "band_wavelengths_um": [
+          0.4686,
+          0.2316,
+          0.1539
+        ],
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
+        "flux_cut_eps_nmgy": 0.001,
+        "min_scale_3d": 0.008,
+        "exposure_scale": 1.0,
+        "dust_steps_per_slab": 10,
+        "enable_dust": true,
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
+      },
+      "dust_cfg": {
+        "nx": 32,
+        "ny": 32,
+        "nz": 16,
+        "bounds_xy": 4.5,
+        "bounds_z": 0.6,
+        "min_steps": 24,
+        "max_steps": 48
+      },
+      "max_linear": 0.6036005020141602,
+      "sum_linear": [
+        82.85838317871094,
+        16.060049057006836,
+        14.223166465759277
+      ]
+    },
+    {
+      "name": "07_nir_roman_jwst",
+      "num_splats": 512,
       "camera": {
         "incl_deg": 72.0,
         "az_deg": 20.0,
@@ -356,26 +391,40 @@
         "width": 64,
         "height": 64,
         "base_scale_256": 36.0,
-        "persp": 0.0
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
       },
       "obs": {
         "band_names": [
-          "nircam_150",
-          "nircam_200",
-          "nircam_444"
+          "jwst.nircam.f200w",
+          "roman.wfi.f158",
+          "jwst.nircam.f115w"
         ],
         "band_wavelengths_um": [
-          1.5,
-          2.0,
-          4.44
+          1.9886,
+          1.577,
+          1.1543
         ],
-        "psf_sigma_px": 1.5,
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
         "flux_cut_eps_nmgy": 0.001,
         "min_scale_3d": 0.008,
         "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
+        "dust_steps_per_slab": 10,
         "enable_dust": true,
-        "redshift_z": 0.0
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
       },
       "dust_cfg": {
         "nx": 32,
@@ -386,16 +435,16 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 0.007719435263425112,
+      "max_linear": 5.074278831481934,
       "sum_linear": [
-        0.8988052606582642,
-        0.7630845308303833,
-        0.3202130198478699
+        317.38006591796875,
+        331.932373046875,
+        271.3869934082031
       ]
     },
     {
-      "name": "09_jwst_miri_pah_glow",
-      "num_splats": 256,
+      "name": "08_jwst_miri_pah_dust",
+      "num_splats": 512,
       "camera": {
         "incl_deg": 25.0,
         "az_deg": 15.0,
@@ -405,26 +454,40 @@
         "width": 64,
         "height": 64,
         "base_scale_256": 36.0,
-        "persp": 0.0
+        "persp": 0.0,
+        "pan_gal": [
+          0.0,
+          0.0,
+          0.0
+        ]
       },
       "obs": {
         "band_names": [
-          "miri_770",
-          "miri_1130",
-          "miri_2100"
+          "jwst.miri.f2100w",
+          "jwst.miri.f1130w",
+          "jwst.miri.f770w"
         ],
         "band_wavelengths_um": [
-          7.7,
-          11.3,
-          21.0
+          20.795,
+          11.3085,
+          7.6393
         ],
-        "psf_sigma_px": 1.5,
+        "distance_mpc": 100.0,
+        "redshift_z": 0.023,
+        "psf_sigma_px": 0.0,
         "flux_cut_eps_nmgy": 0.001,
         "min_scale_3d": 0.008,
         "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
+        "dust_steps_per_slab": 10,
         "enable_dust": true,
-        "redshift_z": 0.0
+        "present_mode": 0,
+        "display_weights_rgb": [
+          0.78,
+          1.0,
+          1.38
+        ],
+        "display_gain": 0.42,
+        "provenance_filter": -1
       },
       "dust_cfg": {
         "nx": 32,
@@ -435,60 +498,11 @@
         "min_steps": 24,
         "max_steps": 48
       },
-      "max_linear": 0.0022474152501672506,
+      "max_linear": 1.9846677780151367,
       "sum_linear": [
-        0.8053661584854126,
-        0.5178171396255493,
-        0.2707022428512573
-      ]
-    },
-    {
-      "name": "10_pinhole_3d_flythrough",
-      "num_splats": 192,
-      "camera": {
-        "incl_deg": 60.0,
-        "az_deg": 75.0,
-        "pa_deg": 22.0,
-        "winding": 1.0,
-        "zoom": 1.4,
-        "width": 64,
-        "height": 64,
-        "base_scale_256": 36.0,
-        "persp": 0.08
-      },
-      "obs": {
-        "band_names": [
-          "sdss_g",
-          "sdss_r",
-          "sdss_i"
-        ],
-        "band_wavelengths_um": [
-          0.4686,
-          0.6166,
-          0.748
-        ],
-        "psf_sigma_px": 1.5,
-        "flux_cut_eps_nmgy": 0.001,
-        "min_scale_3d": 0.008,
-        "exposure_scale": 1.0,
-        "num_depth_slabs": 1,
-        "enable_dust": true,
-        "redshift_z": 0.0
-      },
-      "dust_cfg": {
-        "nx": 32,
-        "ny": 32,
-        "nz": 16,
-        "bounds_xy": 4.5,
-        "bounds_z": 0.6,
-        "min_steps": 24,
-        "max_steps": 48
-      },
-      "max_linear": 0.01207940187305212,
-      "sum_linear": [
-        0.522693395614624,
-        0.6693939566612244,
-        0.758804440498352
+        287.2787780761719,
+        367.5719299316406,
+        293.3604736328125
       ]
     }
   ]
