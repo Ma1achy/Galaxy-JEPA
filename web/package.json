@@ -1,0 +1,22 @@
+{
+  "name": "@galaxy-jepa/splat-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-native WebGPU photometric multi-wavelength 3D Gaussian splatting engine for Galaxy-JEPA (Stage S0).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "validate:wgsl": "node tools/validate-wgsl.mjs",
+    "test:unit": "vitest run"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.60",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9",
+    "wgsl_reflect": "^1.3.4"
+  }
+}

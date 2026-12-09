@@ -1,0 +1,269 @@
+# Multi-Survey Forward-Model Band Registry (docs/spec/rosse_3dgs_sr_bridge.md §4.1A)
+# Adding a new survey or filter requires only a declarative entry here — zero code changes.
+version: v1
+bands:
+  galex.fuv:
+    band_id: galex.fuv
+    survey: GALEX
+    instrument: FUV
+    filter_name: FUV
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.1539
+    bandwidth_um: 0.0255
+    pixel_scale_arcsec: 1.5
+    typical_psf_fwhm_arcsec: 4.3
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 5
+    noise_model: diag_ivar
+    default_loss_mode: coarse_spatial
+    grad_geometry: false
+    svo_filter_id: GALEX/GALEX.FUV
+
+  galex.nuv:
+    band_id: galex.nuv
+    survey: GALEX
+    instrument: NUV
+    filter_name: NUV
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.2316
+    bandwidth_um: 0.0730
+    pixel_scale_arcsec: 1.5
+    typical_psf_fwhm_arcsec: 5.3
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 5
+    noise_model: diag_ivar
+    default_loss_mode: coarse_spatial
+    grad_geometry: false
+    svo_filter_id: GALEX/GALEX.NUV
+
+  sdss.g:
+    band_id: sdss.g
+    survey: SDSS
+    instrument: SDSS
+    filter_name: g
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.4686
+    bandwidth_um: 0.1280
+    pixel_scale_arcsec: 0.396
+    typical_psf_fwhm_arcsec: 1.40
+    psf_backend: analytic_gmm
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: diag_ivar
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: SLOAN/SDSS.g
+
+  sdss.r:
+    band_id: sdss.r
+    survey: SDSS
+    instrument: SDSS
+    filter_name: r
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.6166
+    bandwidth_um: 0.1150
+    pixel_scale_arcsec: 0.396
+    typical_psf_fwhm_arcsec: 1.32
+    psf_backend: analytic_gmm
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: diag_ivar
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: SLOAN/SDSS.r
+
+  sdss.i:
+    band_id: sdss.i
+    survey: SDSS
+    instrument: SDSS
+    filter_name: i
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.7480
+    bandwidth_um: 0.1239
+    pixel_scale_arcsec: 0.396
+    typical_psf_fwhm_arcsec: 1.26
+    psf_backend: analytic_gmm
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: diag_ivar
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: SLOAN/SDSS.i
+
+  hst.acs.f814w:
+    band_id: hst.acs.f814w
+    survey: HST
+    instrument: ACS_WFC
+    filter_name: F814W
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.8057
+    bandwidth_um: 0.1536
+    pixel_scale_arcsec: 0.050
+    typical_psf_fwhm_arcsec: 0.090
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: HST/ACS_WFC.F814W
+
+  euclid.vis:
+    band_id: euclid.vis
+    survey: Euclid
+    instrument: VIS
+    filter_name: VIS
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 0.7150
+    bandwidth_um: 0.3600
+    pixel_scale_arcsec: 0.100
+    typical_psf_fwhm_arcsec: 0.170
+    psf_backend: empirical_gaia_dr4
+    psf_oversampling: 2
+    n_quad_nodes: 5
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: Euclid/VIS.vis
+
+  roman.wfi.f158:
+    band_id: roman.wfi.f158
+    survey: Roman
+    instrument: WFI
+    filter_name: F158
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 1.5770
+    bandwidth_um: 0.3920
+    pixel_scale_arcsec: 0.110
+    typical_psf_fwhm_arcsec: 0.145
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: Roman/WFI.F158
+
+  jwst.nircam.f200w:
+    band_id: jwst.nircam.f200w
+    survey: JWST
+    instrument: NIRCam
+    filter_name: F200W
+    physics_regime: uv_opt_nir
+    detector_type: photon
+    effective_wavelength_um: 1.9886
+    bandwidth_um: 0.4570
+    pixel_scale_arcsec: 0.031
+    typical_psf_fwhm_arcsec: 0.066
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: JWST/NIRCam.F200W
+
+  jwst.nircam.f335m:
+    band_id: jwst.nircam.f335m
+    survey: JWST
+    instrument: NIRCam
+    filter_name: F335M
+    physics_regime: mir_pah
+    detector_type: photon
+    effective_wavelength_um: 3.3621
+    bandwidth_um: 0.3470
+    pixel_scale_arcsec: 0.063
+    typical_psf_fwhm_arcsec: 0.111
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: JWST/NIRCam.F335M
+
+  jwst.miri.f770w:
+    band_id: jwst.miri.f770w
+    survey: JWST
+    instrument: MIRI
+    filter_name: F770W
+    physics_regime: mir_pah
+    detector_type: photon
+    effective_wavelength_um: 7.6393
+    bandwidth_um: 1.9500
+    pixel_scale_arcsec: 0.110
+    typical_psf_fwhm_arcsec: 0.269
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: JWST/MIRI.F770W
+
+  jwst.miri.f2100w:
+    band_id: jwst.miri.f2100w
+    survey: JWST
+    instrument: MIRI
+    filter_name: F2100W
+    physics_regime: mir_pah
+    detector_type: photon
+    effective_wavelength_um: 20.7950
+    bandwidth_um: 4.5800
+    pixel_scale_arcsec: 0.110
+    typical_psf_fwhm_arcsec: 0.674
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: pixel_resolved
+    grad_geometry: true
+    svo_filter_id: JWST/MIRI.F2100W
+
+  wise.w3:
+    band_id: wise.w3
+    survey: WISE
+    instrument: WISE
+    filter_name: W3
+    physics_regime: mir_pah
+    detector_type: photon
+    effective_wavelength_um: 11.5608
+    bandwidth_um: 5.5056
+    pixel_scale_arcsec: 2.75
+    typical_psf_fwhm_arcsec: 6.5
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 5
+    noise_model: multiscale_corr
+    default_loss_mode: coarse_spatial
+    grad_geometry: false
+    svo_filter_id: WISE/WISE.W3
+
+  herschel.spire.psw:
+    band_id: herschel.spire.psw
+    survey: Herschel
+    instrument: SPIRE
+    filter_name: PSW_250
+    physics_regime: fir_submm
+    detector_type: energy
+    effective_wavelength_um: 250.0
+    bandwidth_um: 76.0
+    pixel_scale_arcsec: 6.0
+    typical_psf_fwhm_arcsec: 18.1
+    psf_backend: fft_oversampled
+    psf_oversampling: 2
+    n_quad_nodes: 3
+    noise_model: multiscale_corr
+    default_loss_mode: integrated_aperture
+    grad_geometry: false
+    svo_filter_id: Herschel/SPIRE.PSW
