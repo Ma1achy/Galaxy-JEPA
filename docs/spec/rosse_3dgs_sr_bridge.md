@@ -63,6 +63,8 @@ Each layer is independently shippable and scientifically gated:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
+*(Runtime cadence summary — see [§5.3](#53-three-tier-neural-execution-cadence--deep-zoom-procedural-detail): heavy semantic networks (**LeJEPA ViT-S/16**, flow maps, DPT 3D lifter) run **once on commit**, live 3D fine-scale detail runs **on-demand per zoom crossing** inside a `< 1 ms` cached WGSL compute shader, and orbiting/zooming runs at **60–120 FPS** with optional `1–3 ms` screen-space optics.)*
+
 *(Verification note on **GalaxyGS**, [`arXiv:2611.24723`](https://arxiv.org/abs/2611.24723): as of December 2026 no public code repository or fitted-scene release is indexed yet. Plan clean-room reproduction from the paper's equations while optionally contacting the authors regarding implementation availability.)*
 
 ---
@@ -276,13 +278,29 @@ high-res noiseless model sky (unified linear nMgy / nJy; 1 nMgy = 3631 nJy)
 | **Rosse WebGPU 3DGS + `1 MB` Dust Volume** | N/A | `< 1 MB` WGSL | `~2–4 MB` (`10k` splats) | **`< 2–4 ms` (`60–120 FPS` orbit!)** |
 | **Total Core Browser Bundle** *(shared ViT-S/16 included!)* | **`~33–37M`** | **`~74–83 MB` FP16 (`~52–61 MB` INT8 ViT)** | **`< 110 MB` peak** | **`5–16 ms` drag → `~130–220 ms` commit → `60+ FPS` 3D** |
 
-### 5.3 Deep Zoom (`> 1024px`) via Safe Sub-PSF Moment-Conserving Rosse Splitting
+### 5.3 Three-Tier Neural Execution Cadence & Deep-Zoom Procedural Detail
 
-For MVP-4 / Phase 10, keep `> 1024px` (`4×–20×`) deep zoom **zero-training deterministic procedural** in Rosse's WGSL compute shader (seeded by `(seed, parent_id, j)`), with **four mandatory mathematical guards** (fixing singular-$C_\delta$ and colour/dust traps):
-1. **Orthonormal $m \ge 4$ template (zero `NaN` / zero matrix inversion):** Sample $m \ge 4$ non-coplanar child offsets from an explicit orthonormal whitened template in the parent's eigenframe (or regularised Cholesky $L_\delta L_\delta^\top = C_\delta + \epsilon I$, $\sim 15$ FLOPs — never raw $C_\delta^{-1/2}$!).
-2. **Sub-PSF validity bound:** Trigger splitting only when the parent's projected scale satisfies $\sqrt{\eta\lambda_{\max}(\Sigma_{\rm proj})} \ll \sigma_{\rm PSF, ref}$ (and cross-fade smoothly across $r_{\rm px} \in [4, 12]\text{ px}$). Under locally uniform dust, this preserves exact 0th/1st/2nd moments and keeps PSF-convolved `256²` flux drift **`< 0.5%`** (noting explicitly that higher cumulants and Jensen's inequality under steep dust gradients prevent mathematical zero drift on large non-sub-PSF splits!).
-3. **Multi-band colour consistency:** Either share parent `(g, r, i)` colour ratios across children or solve an explicit $m \ge 4$ per-band linear weight balance so centroids remain aligned across all 3 bands.
-4. **Frustum culling:** Only visible parents (`~50–300`) split on demand, keeping active GPU splats capped at `~10k–30k`.
+Separate neural compute strictly by **timescale and 3D invariance** so heavy models never bottleneck frame rate, learnable procedural detail stays **100% view-consistent (zero shimmer)**, and MVP-1–4 ships cleanly with a zero-rewrite drop-in path for learned WGSL detail:
+
+| Tier & Cadence | What Executes | Size | GPU Cost | Strict Architectural Role |
+|---|---|---:|---:|---|
+| **Tier 1 · Semantic Commit** *(1× on edit / slider release / photo import)* | Frozen **LeJEPA ViT-S/16** + DPT 3D lifter + Layer 1 (`256²`) / Layer 2 (`512²`) flow maps + `g_ctx = MLP_global(z, p, η_3D) ∈ ℝ³²` | `~33–37M` (`~74–83 MB` FP16) | `~40–150 ms` once | Builds the persistent base splat set $S_{\rm base}$ (`~5k–10k` parents) and uploads a `128`-byte `g_ctx` uniform buffer. **Never runs during orbiting or zooming.** |
+| **Tier 2 · Live 3D World-Space Procedural** *(on-demand per frame on zoom/LOD crossings)* | **Rosse WGSL LOD compute pass** (`pcg4d(seed, parent_id, lod, j)`): analytical Rosse rules in MVP-2–4 → drop-in **`~8K–32K`-param fused WGSL MLP** post-S4 | `< 64 KB` FP16 weights (fits in WGSL shared mem!) | **`0 ms` on orbit; `< 0.5–1.5 ms` on zoom crossing** | Generates persistent 3D child splats (sub-arm dust spurs, H II knots, star clusters) **only for newly-crossed visible parents**, cached in a persistent GPU ring buffer. **Zero ONNX dispatch overhead; zero "shower-door" shimmer.** |
+| **Tier 3 · Optional Every-Frame Screen-Space** *(60–120 FPS)* | Analytic WGSL or tiny **`~0.1–0.3M` depthwise-separable CNN** | `< 1 MB` | **`1–3 ms/frame`** | Strictly **screen-space optics & display**: telescope PSF diffraction spikes/halos, optical glare, `BandSpec`-matched detector noise, anti-aliasing/fast upscaling, calibrated `asinh`/multi-band tone-map. **Hard rule:** never invents 3D stars/dust in 2D screen space (prevents swimming/shimmer on transparent additive galaxies). |
+
+#### Tier 2 GPU Ring-Buffer Cache & Fused WGSL Procedural MLP Design
+1. **Persistent GPU Child Pool (`~2.5 MB` SoA, `0 ms` on constant-zoom orbit):** Maintain a `32,768`-slot child splat ring buffer indexed by a compact open-addressed GPU hash table keyed by `(parent_id, lod_level)`. During frustum culling each frame:
+   - **Cache hit** (orbiting or revisiting a spiral arm): read cached child splats directly (**`0` MLP / procedural evaluations**).
+   - **Cache miss** (zooming deeper into a spiral arm): push to a bounded `spawn_queue` (**capped at `64–128` parents/frame** → max `~512–1,024` child evaluations/frame = **`< 0.5–1.5 ms`**), write generated children into LRU slots, and cross-fade smoothly over `r_px ∈ [4, 12]` px (or 3–4 frames) for zero hitching and zero popping.
+2. **Fused WGSL MLP Drop-In Contract (`Scaffold-GS` [`2312.00109`](https://arxiv.org/abs/2312.00109) / `Gutierrez et al.` [`2001.04528`](https://arxiv.org/abs/2001.04528)):**
+   - **MVP-2–4 (Day 1):** The ring buffer and `(parent_id, lod_level, j)` compute shader ship with **zero-training analytical Rosse splitting**.
+   - **Post-S4 upgrade (zero renderer rewrite):** Swap *only* the inner WGSL child-synthesis function to a **`2`-hidden-layer `32–48`-wide SiLU MLP** (`~8K–20K` FP16 weights exported directly from PyTorch as a raw `Float16Array`, loaded into `var<workgroup>` shared memory). Input (`~24` floats): broadcast `g_ctx` (or `8`-d per-component FiLM), parent local coordinates `(r/R_d, |z|/h_z, spiral_phase, component_id, log_scale, lod_level)`, `pcg4d(seed, parent_id, lod, j)`, and 3D periodic Fourier/hash noise; outputs child displacement, scale ratio, orientation delta, spectral-basis perturbation $\Delta u_j$, and dust optical-depth delta $\Delta\tau_j$.
+   - **Training & parity gates:** Train offline in PyTorch against real nearby high-res **PHANGS HST+JWST** spiral-arm crops via `ForwardObservationOperator` (§4.1A, teaching real knot clustering, dust spurs, and MIRI PAH filaments) + **Rosse synthetic extremes** (keeping 12-arm/3-ring extrapolations well-behaved). Require **PyTorch↔WGSL FP16 parity `max|Δ| < 1e-3`**, **`0` cache misses on `360°` constant-zoom orbit**, and **`< 0.5%` PSF-convolved flux drift**.
+3. **Four Mandatory Moment-Conservation & Geometry Guards (Applying to Both Analytical & Learned Tier-2 Splits):**
+   - **Orthonormal $m \ge 4$ template (zero `NaN` / zero matrix inversion):** Project child offsets through an explicit orthonormal whitened template in the parent's eigenframe (or regularised Cholesky $L_\delta L_\delta^\top = C_\delta + \epsilon I$, $\sim 15$ FLOPs — never raw $C_\delta^{-1/2}$!).
+   - **Sub-PSF validity bound:** Split only when $\sqrt{\eta\lambda_{\max}(\Sigma_{\rm proj})} \ll \sigma_{\rm PSF, ref}$ (cross-fading across $r_{\rm px} \in [4, 12]\text{ px}$). Under locally uniform dust, this preserves exact 0th/1st/2nd moments and keeps PSF-convolved `256²` flux drift **`< 0.5%`** (noting explicitly that higher cumulants and Jensen's inequality under steep dust gradients prevent mathematical zero drift on large non-sub-PSF splits!).
+   - **Multi-band colour consistency:** Either share parent spectral ratios across children or solve an explicit $m \ge 4$ per-band linear weight balance so centroids remain aligned across all active bands.
+   - **Frustum culling:** Only visible parents (`~50–300`) split on demand, keeping active GPU splats capped at `~10k–30k`.
 
 ### 5.4 Core Scientific Experiment (Paper 2: Extending GalaxyGS to Single-View)
 
@@ -322,7 +340,7 @@ Sequenced strictly **after PR #8 → PR #9 → PR #10 (MVP-1 / Layer 1)**:
 ## 7. Future Research Extensions (Explicitly Deferred Post-Phase 10)
 
 To prevent scope sprawl during MVP-1 through MVP-4, the following promising extensions are explicitly deferred until S0–S4 pass all acceptance gates:
-1. **Neural Anchor-LOD Sub-Splat Decoder & Implicit Morton Octree (`Scaffold-GS` [`2312.00109`](https://arxiv.org/abs/2312.00109) / `Octree-GS` [`2403.17898`](https://arxiv.org/abs/2403.17898) / `Gutierrez et al.` [`2001.04528`](https://arxiv.org/abs/2001.04528)):** Upgrading §5.3's procedural Rosse sub-splat splitter to a tiny `~50K–200K` factorised MLP trained on PHANGS–HST/JWST (scoped carefully for spiral discs only).
+1. **Tier-2 Learned WGSL Anchor-LOD MLP & Optional Tier-3 Optics CNN ([§5.3](#53-three-tier-neural-execution-cadence--deep-zoom-procedural-detail)):** The GPU child ring buffer, `(parent_id, lod_level)` hash cache, and analytical Rosse splitting ship in S4; dropping in the trained `~8K–20K`-param WGSL MLP (trained on PHANGS HST+JWST + Rosse extremes) and optional `~0.1–0.3M` screen-space optics CNN requires zero renderer rewrite and executes cleanly post-S4.
 2. **Coupled Multi-Wavelength Optical ↔ FIR/Submm Dust Energy Balance:** Soft local FIR (`λ ≥ 60 μm`) modified-blackbody coupling $L_{{\rm IR},k} \approx \eta_{\rm local} M_{{\rm dust},k} U(\mathbf p_k)$ with UV self-shielding $\exp(-\kappa_{\rm UV}\rho_{\rm dust})$ + separate PAH (`3.3/7.7/11.3 μm`) warm-dust template for JWST MIRI, validated against **DustPedia** & **SKIRT-Auriga** (never conflating equilibrium FIR MBB with stochastic MIR PAH emission!).
 3. **Anchored Bidirectional Flow ↔ 3DGS Distillation:** Only explored if S1–S2 reveal a clear appearance gap that real SDSS + TNG50-SKIRT supervision alone cannot close.
 
