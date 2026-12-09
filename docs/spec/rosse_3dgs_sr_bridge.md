@@ -130,30 +130,53 @@ Combining **Mip-Splatting** ([`arXiv:2311.16493`](https://arxiv.org/abs/2311.164
 
 ---
 
-## 3. `Ma1achy/Rosse` Audit, Core-WebGPU Photometric Pass & Parameter Decoder
+## 3. `Ma1achy/Rosse` Audit, Photometric 3DGS Pass & Bidirectional Port-Back Contract
 
-Direct audit of [`Ma1achy/Rosse`](https://github.com/Ma1achy/Rosse) (`stipple-types.wgsl`, `instance.wgsl`, `project.wgsl`, `sprite.wgsl`, `rng.ts`, `from-votes.ts`) confirms ~90% of the structural & deterministic GPU machinery already exists. Five clean, non-breaking upgrades add a parallel **photometric radiative splat mode** while leaving all 582 v21 ink goldens untouched (giving a one-click **Photometric 3DGS ↔ Rosse Ink** UI toggle):
+Direct full-source audit of [`Ma1achy/Rosse`](https://github.com/Ma1achy/Rosse) `main` (ADRs `0001–0132`: `stipple-types.wgsl`, `stipple.wgsl`, `project.wgsl`, `sprite.wgsl`, `composite.wgsl`, `model/{galaxy,bulge,dust,clumps,lanes,scene}.ts`, `core/{params,schema,rng,streams}.ts`, `extras/from-votes.ts`, `render/{tiers,frame,merger,lens,shells}.ts`) confirms ~85–90% of the deterministic 3D macro-astrophysics, `pcg4d` RNG, and `model/view/present` caching already exists.
 
-### 3.1 Core-WebGPU-Safe WGSL Structs, Exposure Scaling & Dust Volume (Upgrade 1–3)
+### 3.0 Repo Boundary, Untouched Ink Modes & Bidirectional Port-Back Contract
+- **Leave `Ma1achy/Rosse` 100% untouched for now** (never alter or delete its Paper/Chalkboard hand-drawn modes or 582 goldens). Build the photometric 3DGS engine in **`Galaxy-JEPA/web/`** (extracting only ~850 LOC of pure, atlas-free math/RNG/camera code into `web/src/rosse-core/` pinned to upstream Rosse SHA) alongside the differentiable PyTorch twin in **`src/galaxy_jepa/splats/`** so `PyTorch ↔ WGSL` parity runs in one CI.
+- **Bidirectional port-back contract (drives *both* Photorealistic 3DGS and Rosse Paper/Chalkboard 1:1 later):**
+  1. Preserve Rosse's exact 3D galaxy frame & camera transform (`rot_fwd`, `(incl, az, pa, winding, zoom)`).
+  2. Keep Rosse `pcg4d` streams `0..63` **frozen/reserved**; allocate all new photometric, dust-volume, and Tier-2 LOD streams at **`Stream >= 64`**.
+  3. Keep Rosse's `Params` schema as the core subset (strictly additive `scaffoldOnly`, `photometricLit`, `unrestricted`, multi-ring, and SED extensions).
+  4. Pack Rosse's `(cls, comp)` semantic tags in `RadiativeSplat3D.pos_pop.w` so a **`~40-line splats-to-samples.wgsl` adapter** maps any upgraded procedural or ML-lifted galaxy straight into Rosse's unmodified 32-byte `Sample` buffer for Paper/Chalkboard rendering.
+- **5 verified `Rosse` `main` traps fixed in photometric mode (without touching ink mode):**
+  1. Replace the 4 inconsistent ink dust culls (`stipple.wgsl:858-921` permanent dust holes, `project.wgsl:145-150` binary culling floored at `NATURAL_TAU_FLOOR=0.5`, Driver `incl_keep` double-counting, and 2D `near_carve`/`in_lane` screen hacks) with **one unified 3D volumetric dust grid**.
+  2. Emit variable linear flux + anisotropic 3D ellipsoids + always-on 3D Sérsic (disabling `FLAG_SERSIC2D` and fixing `wd = max(0, 1 - ...)` disc starvation at `galaxy.ts:328-333`).
+  3. Bypass `palette.ts` 15-ink sRGB ramps and `tintOf`/`laneRed` fake dust tinting in favour of **compact physical spectral coordinates** (below).
+  4. Add `fromVotesPhotometric` (enabling literature flags `*Lit`/`*Auto` that default to `0` in `DEF`, fixing the double `p.stars` multiply at `from-votes.ts:185-186` and hardcoded `barLen=0.45`, and gating by `GZ2_CONDITIONS` reach counts) plus `unrestricted` mode lifting `MAX_ARMS = 6` and `sersicN <= 6`.
+  5. Replace cartoon embedded `rstar`/sparkle icons and flat `z = 0` clumps (`clumps.ts:125`) with a physical H II power-law luminosity function ($dN/dL \propto L^{-2}$) + thin-disc vertical scatter ($h_{z,\mathrm{HII}} \approx 0.4 h_{z,\mathrm{thin}}$), and split orthographic **Telescope Zoom** (`persp = 0`) cleanly from true pinhole **3D Fly-Through**.
 
-1. **SoA-friendly `vec4`-packed WGSL structs (zero `vec3` alignment fragility, exact byte offsets):**
+### 3.1 Core-WebGPU-Safe WGSL Structs, Multi-Wavelength Basis & Dust Volume
+
+1. **SoA-friendly `vec4`-packed WGSL structs + zero-init ML residual hook (`SplatResidual`):**
    ```wgsl
-   // 64 bytes — Core 3D radiative Gaussian primitive (SoA sidecars hold optional f16 f_k / BC03 PCA u_k)
+   // 64 bytes — Core 3D radiative Gaussian primitive (day-1 procedural OR ML-lifted)
    struct RadiativeSplat3D {
-     pos_pop: vec4<f32>,     // xyz = 3D galaxy-frame pos; w = bitcast<f32>(population_u32)
-     scale_dust: vec4<f32>,  // xyz = 3D semi-axes (with Mip-Splatting floor s_min); w = dust_weight
+     pos_pop: vec4<f32>,     // xyz = 3D galaxy-frame pos; w = bitcast<f32>(cls_8 | comp_4 | prov_2 | flags)
+     scale_dust: vec4<f32>,  // xyz = 3D semi-axes (with Mip-Splatting floor s_min); w = dust_tau_v_or_w_neb
      quat: vec4<f32>,        // unit quaternion (x, y, z, w) for anisotropic 3D ellipsoid
-     flux_parent: vec4<f32>, // xyz = intrinsic integrated luminosity L_gri (nMgy); w = bitcast<f32>(parent_id)
+     spec_parent: vec4<f32>, // x = log_amp a_k; yz = packed f16x4 PCA spectral scores u_k (GalaxyGS Eq. 4); w = bitcast<f32>(parent_id)
+   }
+
+   // 64 bytes — Optional learned residual buffer (bound to zeros in S0; populated by Mode A/B later with zero shader rewrite!)
+   struct SplatResidual {
+     dpos_da: vec4<f32>,     // xyz = Δpos; w = Δlog_amp
+     dscale_dtau: vec4<f32>, // xyz = Δlog_scale; w = Δtau_or_neb
+     dquat: vec4<f32>,       // Δquat (re-normalised in shader)
+     du_flags: vec4<f32>,    // xyz/xy = Δu_k spectral residual; w = provenance/confidence
    }
 
    // 48 bytes — Projected screen-space 2D Gaussian (zero-sort additive within each depth slab)
    struct ProjectedSplat2D {
      centre_extent: vec4<f32>, // xy = centre (px); zw = adaptive sqrt(q_max) bounding half-extents (px)
      inv_cov_norm: vec4<f32>,  // xyz = (inv_xx, inv_xy, inv_yy); w = r^2 / (2*pi*sqrt(det(Sigma_obs)))
-     flux_qmax: vec4<f32>,     // xyz = pre-scaled dust-attenuated flux (S_exp * L_att); w = q_max
+     flux_qmax: vec4<f32>,     // xyz = pre-scaled dust-attenuated 3-channel band flux (S_exp * L_att); w = q_max
    }
    ```
-   - **Memory budget (exact):** `4k–16k` core splats = **`256 KB–1.0 MB`** (plus optional parallel `array<array<vec4<f16>, 4>>` sidecar = `128–512 KB` for `16`-d anchor features, or spectral PCA sidecar for multi-wavelength mode).
+   - **Real-time 60–120 FPS multi-wavelength scrubbing (`0.15 µm → 500 µm`):** Storing compact wavelength-independent spectral coordinates `(a_k, u_k, w_neb)` (GalaxyGS Eq. 4 BC03 PCA for `G_star`; Draine & Li / THEMIS PAH+VSG+MBB or GalaxyGS MIR+FIR PCA for `G_dust`) means switching telescope presets (`GALEX UV`, `SDSS`, `HST`, `Euclid`, `Roman`, `JWST NIRCam/MIRI`, `Herschel FIR`) or dragging a continuous wavelength slider only uploads a **`~128`-byte SVO filter-projection uniform matrix** + 3 extinction factors $(k_1, k_2, k_3)$ on CPU (`< 0.1 ms`) and re-renders the exact same 3D splats & dust volume at 60–120 FPS! On single-band/optical photo lifts, the UI explicitly badges **Observed bands** vs **Predicted/extrapolated bands**.
+   - **Memory budget (exact):** `4k–16k` core splats = **`256 KB–1.0 MB`** (+ `256 KB–1.0 MB` optional `SplatResidual`).
 2. **Preventing `rgba16float` bright-core overflow & `3σ` core ringing:**
    - Real bright SDSS cores (`x_i ≈ 45` in `stamps.f16` $\Rightarrow F_i \approx 94,767\text{ nMgy} > 65,504$ FP16 max) and `Unrestricted` `10×` bulges **will overflow `rgba16float` to `+Inf`/`NaN` without pre-scaling**! Multiply `flux_att` by a per-scene exposure pre-scale $S_{\rm exp}$ (keeping peak pixel around `~1,000` inside `rgba16float`'s optimal range, and keeping faint arms above FP16 subnormal `6.1e-5`) and divide out $S_{\rm exp}$ in `f32` inside `sdss_tonemap.wgsl`.
    - Gate `rgba32float` parity testing behind `adapter.features.has("float32-blendable")` (with a compute-shader FP32 accumulation buffer fallback when absent).
@@ -165,8 +188,9 @@ Direct audit of [`Ma1achy/Rosse`](https://github.com/Ma1achy/Rosse) (`stipple-ty
      - **Option A (100% Core WebGPU):** Pack 4 Z-slices per texel into a `128 × 128 × 8` **`rgba16float`** `texture_storage_3d` (valid core storage format, still `1 MB`), OR
      - **Option B (100% Core WebGPU):** Splat dust into a linear `storage` buffer (`pack2x16float`) and `copyBufferToTexture` into a `128 × 128 × 32` `r16float` 3D texture (`< 0.3 ms` once per galaxy edit).
    - Clip each stellar splat's view ray against the thin dust slab AABB (`|z| ≤ z_dust_max`) and integrate with **adaptive step size $\Delta l \le 1.0$ voxel (`24–48` steps along grazing edge-on rays)** rather than `8–12` fixed steps (preventing 1–3 voxel dust-lane aliasing/strobing!).
-4. **Anisotropic ellipsoids, always-3D bulges, unbounded extremes & PyTorch twin (Upgrades 3–5):**
-   - Replace Rosse's screen-circular `vec4(c*msz, sn*msz, -sn*msz, c*msz)` with 3D anisotropic ellipsoids `(scale, quat)` + always-on 3D Sérsic/boxy-peanut bulges (`ADR 0076`, disabling v21 `FLAG_SERSIC2D`); add an `unrestricted` schema flag in `src/core/params.ts` (soft warnings, never silent clamps for `50` arms / `10` rings / `barLen > R_disc`); and build a bit-matched differentiable PyTorch twin (`src/galaxy_jepa/splats/renderer.py`, FP32 parity `max|Δ| < 1e-4` against `splat.wgsl`).
+4. **Dual PyTorch Backends & Specials Adapters:**
+   - `src/galaxy_jepa/splats/renderer.py` implements **both** our bit-matched WebGPU twin (zero-sort additive + 3D dust volume / 3–4 depth slabs, FP32 parity `max|Δ| < 1e-4`) **and** an exact **GalaxyGS Eq. 2 front-to-back sorted compositing backend** for apples-to-apples Paper-2 comparison against GalaxyGS Table 1!
+   - **Specials adapters (S0.6):** Shells (~30-line `shell_splats` off `shells.wgsl` 3D `xs`), Gravitational Lenses (~100-line `lens-splats.wgsl` mapping exact `lens-query` Jacobian $\Sigma_{\rm lensed} = J^{-1}\Sigma_{\rm src}J^{-\top}$ with zero dot duplication), Mergers (~80-line `merger-splats.wgsl` off `GpuMergerStars.current` bypassing 2D `tide-apply.wgsl`).
 
 ### 3.2 Learned Intrinsic Parameter Decoder (`fromVotes` + Residual MLP, Pose-Decoupled!)
 
@@ -308,19 +332,23 @@ Separate neural compute strictly by **timescale and 3D invariance** so heavy mod
    - **Multi-band colour consistency:** Either share parent spectral ratios across children or solve an explicit $m \ge 4$ per-band linear weight balance so centroids remain aligned across all active bands.
    - **Frustum culling:** Hierarchical BVH/octree culling ensures only visible parents (`~50–300`) split on demand, keeping active GPU splats capped at `~10k–30k`.
 
-### 5.4 Core Scientific Experiment (Paper 2: Extending GalaxyGS to Single-View)
+### 5.4 Core Scientific Experiment (Paper 2: Extending GalaxyGS to Single-View & Procedural-vs-Learned Attribution)
 
-All single-view Arms **B–G** receive the **exact same single-view input observation** (evaluated under two pinned input regimes: *(i)* native TNG50-SKIRT optical `(g, r, i)` and *(ii)* SDSS-degraded `256²` `(g, r, i)`), tested on held-out TNG50-SKIRT DR2 Subhalos AND zero-shot on all **30 SKIRT-Auriga** galaxies:
+All single-view Arms **B–G** receive the **exact same single-view input observation** (evaluated under two pinned input regimes: *(i)* native TNG50-SKIRT optical `(g, r, i)` and *(ii)* SDSS-degraded `256²` `(g, r, i)`), tested on held-out TNG50-SKIRT DR2 Subhalos AND zero-shot on all **30 SKIRT-Auriga** galaxies using **GalaxyGS's exact evaluation metrics (`NMSE`, `SAM_w`, `E_flux`, `E_SED`, `E_{R_e}`, `SW_1`, `E_{M_d}`)** + **staged 3-phase optimisation & top-10% bright-weighted `asinh`/cosine/SED losses (`arXiv:2611.24723` Eqs. 8–14)**:
 
 | Arm | Method | Exact Mathematical Definition & Control Role |
 |---|---|---|
-| **A** | Multi-view GalaxyGS per-scene optimisation | Reference upper bound (multi-view access) |
-| **B** | Single-view GalaxyGS optimisation, no prior | Unconstrained 1-view lower baseline |
-| **C** | Single-view optimisation + Rosse 3D prior | Isolates explicit geometric/disc-thickness prior |
+| **A** | Multi-view GalaxyGS per-scene optimisation (`11–14` views) | Reference upper bound (multi-view access; apples-to-apples with GalaxyGS Table 1) |
+| **M0** | **Rosse-only (`scaffoldOnly`, zero ML)** | **Pure procedural ceiling** (optimising only Rosse's ~19 structural params, $\Delta S_{\rm ML}\equiv 0$) |
+| **B / M1** | Single-view GalaxyGS optimisation, **no Rosse prior** | Unconstrained 1-view pure-ML baseline (featureless sphere/disc init) |
+| **C** | Single-view optimisation + Rosse smooth 3D prior | Isolates explicit geometric/disc-thickness prior |
 | **D** | Single-view optimisation + **inclination-projected-out `c4_lejepa_d4` prior** | Penalises `S.Cleaner` intrinsic-morphology drift across views (explicitly projecting out `c4_lejepa_d4`'s `0.9156` inclination subspace so novel edge-on views are NOT forced face-on!) |
-| **E** | Single-view optimisation + **Rosse + intrinsic LeJEPA priors** | Tests synergy of explicit + learned SSL priors |
+| **E / M2** | Single-view optimisation + **Rosse smooth scaffold + intrinsic LeJEPA priors** | Full hybrid — must beat `M0` on pixel/non-axisymmetric fidelity AND beat `B/M1` on unobserved edge-on 3D geometry & zero-shot Auriga |
+| **M3** | **Corrupted-prior adversarial control** | Deliberately wrong arm count / $2\times$ wrong $h_z/h_R$ — proves ML overrides bad scaffolds from image evidence |
 | **F** | Amortised feed-forward Mode A $Q_\psi$ (ablating **Frozen LeJEPA ViT-S/16 + DPT skip** vs `z_supervised` ViT vs scratch `3–4M` CNN control on identical TNG50-SKIRT split!) | Real-time browser commit test |
-| **G** | Mode A + short Mode B refinement (`100–300` steps) | Speed–accuracy Pareto frontier |
+| **G** | Mode A + short Mode B staged refinement (`100–300` steps) | Speed–accuracy Pareto frontier |
+
+- **Procedural-vs-Learned Attribution Metrics (Mandatory in Paper 2 & Sandbox UI):** Separate every galaxy strictly into $S = S_{\rm proc}(\texttt{scaffoldOnly}) \oplus \Delta S_{\rm ML} \oplus S_{\rm LOD}$ and report: *(1)* linear & high-pass residual flux fractions $\rho_{\rm flux}, \rho_{\rm HF}$, *(2)* pixel-aligned non-axisymmetric correlation $r_{\rm asym} = \mathrm{Corr}(I_{\rm GT} - I_{\rm axi},\, R_{\rm model} - I_{\rm axi})$ (where unconditioned procedural clumps score `~0` and genuine learned knots/lanes score strongly positive), *(3)* `Galaxy-FD` / `statmorph` drop from `M0 → M2`, and *(4)* a live **4-panel provenance viewer** in the UI (`Input | Rosse Macro-Scaffold | Learned Residual | Final + Sub-PSF LOD Mask`).
 
 **Three-paper publication roadmap** (contingent on experimental gates):
 1. **Paper 1 — *Galaxy-JEPA*:** Self-supervised physical morphology representations (`c4_lejepa_d4` vs I-JEPA/MoCo/MAE/Supervised, `E0–E23` ladder, `Axes A–H`, `S.Cleaner` circuits).
@@ -331,11 +359,11 @@ All single-view Arms **B–G** receive the **exact same single-view input observ
 
 ## 6. Staged Implementation Plan & Quantitative Acceptance Gates
 
-Sequenced strictly **after PR #8 → PR #9 → PR #10 (MVP-1 / Layer 1)**:
+Stage **S0** (deterministic procedural + photometric WebGPU/PyTorch splat engine) has zero dependency on LeJEPA/flow-matching training and can be developed cleanly in parallel (isolated git worktree, light CPU/WebGPU tests), while **S1–S4** sequence strictly after PR #8 → PR #9:
 
 | Stage | Deliverable | Concrete Quantitative Gate |
 |---|---|---|
-| **S0 · Rosse Photometric Splat Pass & PyTorch Twin (MVP-2 / PR #11a)** | Core-WebGPU `splat.wgsl` (`vec4` SoA, exposure pre-scale $S_{\rm exp}$, flux-adaptive $q_{\max,k}$, `rgba16float` 4-Z-packed dust volume, AABB-clipped `24–48`-step raymarch, sub-dust-height / 3–4 slab attenuation) + PyTorch twin + raw-only `fromVotes` + pose-decoupled `f_θ(z)`. | `splat.wgsl` vs PyTorch parity `max\|Δ\| < 1e-4` FP32; zero `rgba16float` overflow up to `x_i = 50` (`~10⁵` nMgy); `i = 0°→90°` flux conservation `< 0.5%`; all 582 Rosse v21 ink goldens 100% green; `≥ 60 FPS` at `1024²` for `10k` splats. |
+| **S0 · Photometric 3DGS Engine & PyTorch Twin (`Galaxy-JEPA/web/` + `src/galaxy_jepa/splats/`)** | **S0.1–S0.6:** Frozen `RadiativeSplat3D` + zero-init `SplatResidual` contract; differentiable PyTorch twin (fast zero-sort + exact GalaxyGS Eq. 2 compositing); Core-WebGPU `splat-{sample,project,draw,tonemap}.wgsl` + `1 MB` 4-Z-packed 3D dust volume; SVO multi-wavelength scrubbing (`0.15–500 µm`); Tier-2 sparse Morton octree + GPU ring buffer; `shells`/`lenses`/`mergers` adapters; `fromVotesPhotometric` + `scaffoldOnly` + `unrestricted`; `~40`-line `splats-to-samples` port-back contract (`Ma1achy/Rosse` untouched!). | `splat.wgsl` vs PyTorch parity `max\|Δ\| < 1e-4` FP32; zero `rgba16float` overflow up to `x_i = 50` (`~10⁵` nMgy); `i = 0°→90°` flux conservation `< 0.5%`; `0` cache misses on `360°` orbit; `≥ 60 FPS` at `1024²` for `10k` splats; `Ma1achy/Rosse` ink goldens 100% untouched. |
 | **S1 · Layer 1 Native `256²` Anchor (MVP-1 / PR #10)** | Native `256²` SDSS/GZ2 flow generator (`FM → SoFlow / pMF / Shortcut`) conditioned on `c4_lejepa_d4` `mean_b11` (+ conditional-dropout Rosse `m` for extreme mode). | Clears PR #10 gates (`supervised_vit_s16` Galaxy-FD/KID, `statmorph`, `≤ 33 ms` WebGPU p95). |
 | **S2 · Differentiable `GalaxyGS` & Feed-Forward 3DGS (MVP-3 / PR #11b — Paper 2)** | Clean-room `GalaxyGS` + Mode-A **Frozen LeJEPA ViT-S/16 + `~2–3M` DPT/conv skip** (`η_3D` stochastic vertical latent; plus `3–4M` scratch CNN mobile/ablation arm) + Arms `A–G` on TNG50-SKIRT DR2 & zero-shot SKIRT-Auriga. | Beats 2D bulge+disc warp & Arm B on held-out novel-view SSIM/asinh-PSNR & `(g-r)` reddening slope; Mode A `≤ 80 ms` once-on-commit WebGPU recovering `≥ 90%` of Mode B; zero edge-on billboard collapse. |
 | **S3 · Forward-Model Band Registry & Layer 2 Null-Space SR (MVP-4 / PR #11c)** | `BandSpec` / `ForwardObservationOperator` (SVO FPS, integer-oversampled FFT PSF, $P_N(u,v)$ correlated-noise weighting) + `256² → 512²` browser-safe unshuffled `pMF`/`FluxFlow` SR + Wiener consistency. | `D_PSF(x_HR)` matches $I_{256}$ (`< 1%` flux error, eroded `validity_mask`); beats bicubic & unconstrained SR on held-out HSC/DESI–HST `statmorph`; `< 100 MB` peak WebGPU VRAM (`< 128 MiB` per binding). |
