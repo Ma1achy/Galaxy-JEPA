@@ -1,5 +1,5 @@
 # Realism loop state
-Last updated: 2026-12-10 | Iteration: 8 | Last milestone: none
+Last updated: 2026-12-10 | Iteration: 9 | Last milestone: none
 
 ## Setup checklist (do these before any tuning, in order)
 - [x] Research notes (one file per topic under docs/realism_research/)
@@ -11,7 +11,7 @@ Last updated: 2026-12-10 | Iteration: 8 | Last milestone: none
 - [x] Automated physics test suite
 - [x] Performance suite + baseline at S1–S6
 - [x] Blind judge harness (frozen prompt, metadata stripping, 2AFC)
-- [ ] Approximations register (docs/realism_approximations.md)
+- [x] Approximations register (docs/realism_approximations.md)
 
 ## Baselines
 - **Upfront `1920×1080` Per-Pass Frame Budgets (`60 FPS` = `≤ 16.67 ms` total; `30 FPS` hard floor = `≤ 33.33 ms`):**
@@ -36,24 +36,36 @@ Last updated: 2026-12-10 | Iteration: 8 | Last milestone: none
   - `halpha_ionising_consistency`: `correct` ($R^2 = 0.99969$, zero H$\alpha$ excess for $\ge 1\,\text{Gyr}$ populations).
   - `scaling_relations`: `correct` ($(g-r) = 0.229 < 0.339 < 0.794$, $\nabla\log Z = -0.1634\,\text{dex}/h_R$).
   - `lod_and_module_conservation`: `LOD L0→L2` conserved to `99.394%`, `no_star_clusters = 0.93%`, `no_camera_stars = 1.27%`, `no_fractal_dust = 0.00%`, **fail** on `no_hii = 3.23%` (`> 1.5%` tolerance).
-- **Initial DEV Quantitative Metrics Baseline:** _To be populated in Iteration 9 alongside `docs/realism_approximations.md` before Phase 4 tuning begins._
+- **Initial DEV Quantitative & WebGPU-vs-MCRT Parity Baselines (`datasets/splat_realism_bench/dev_quantitative_baseline.json`, strictly `DEV_ONLY`):**
+  - **WebGPU 3DGRT vs 3D Peel-Off MCRT (`18°/60°/88°` × `6` bands `NUV..F770W`):** Median 12-bin radial SB correlation **$r_{\text{SB}} = 0.9771$** (`0.983–0.996` in edge-on Opt/NIR & MIR PAH); edge-on `88°` $|\Delta A_\lambda| = 0.0017\,\text{mag}$ (`sdss.g`), `0.0372 mag` (`sdss.r`), `0.0106 mag` (`F200W`); mean Opt/NIR $|\Delta A_\lambda| = 0.2500\,\text{mag}$; **NUV baseline defect confirmed:** face-on `18°` $\Delta A_{\text{NUV}} = -2.0541\,\text{mag}$ (mean $|\Delta A_{\text{NUV}}| = 0.8696\,\text{mag}$).
+  - **Mode A 4× Spatial Downsampling Conservation (`4/4` HST 512×512 scenes):** `max_flux_drift = 0.000000`, `max_colour_drift = 0.000000 mag` (`100%` passed), median small-scale clump excess flux = `13.58%`.
+  - **DEV Category Quantitative Baselines (`12` renders vs `24` `DEV` real cutouts; Zoobot ResNet-18 FID / 50-50 `DEV` CNN acc / primary GZ2 vote render vs real median / out-of-threshold distributions):**
+    - `spirals (sdss_dr17)`: `FID = 110.38`, `DEV-CNN = 72.2%`, `f_spir = 0.935 vs 0.938`, failing `['color_12']`.
+    - `barred (sdss_dr17)`: `FID = 91.29`, `DEV-CNN = 66.7%`, `f_bar = 0.479 vs 0.858`, failing `['color_12', 'sky_lag1_r']`.
+    - `edge_on (sdss_dr17)`: `FID = 120.19`, `DEV-CNN = 66.7%`, `f_edge = 0.705 vs 0.968`, failing `['color_12', 'psd_slope_low', 'zoobot_f_edge']`.
+    - `ellipticals (sdss_dr17)`: `FID = 31.60`, `DEV-CNN = 77.8%`, `f_smooth = 0.871 vs 0.862`, failing `['psd_slope_low', 'zoobot_f_smooth']`.
+    - `bright_stars (sdss_dr17)`: `FID = 153.33`, `DEV-CNN = 56.3%`, `f_star = 0.036 vs 0.074`, failing `['color_12']`.
+    - `multiband_galex_uv (galex_gr6_7)`: `FID = 159.87`, `DEV-CNN = 33.3%`, `f_feat = 0.769 vs 0.106`, failing `['color_01', 'psd_slope_high', 'sersic_n', 'zoobot_f_feat']`.
+    - `mergers (sdss_dr17)`: `FID = 87.49`, `DEV-CNN = 64.7%`, `f_merg = 0.255 vs 0.423`, failing `['color_12', 'psd_slope_low']`.
+    - `shells_streams (sdss_dr17)`: `FID = 161.85`, `DEV-CNN = 70.6%`, `f_dist = 0.166 vs 0.131`, failing `['color_12', 'psd_slope_low', 'sky_mad']`.
+    - `lenses (sdss_dr17)`: `FID = 87.63`, `DEV-CNN = 81.3%`, `f_lens = 0.170 vs 0.053`, failing `['psd_slope_low', 'zoobot_f_lens']`.
 
 ## Scorecard
 | Feature / Category | Survey | Mode | Visual Severity (1–5) | Physics Verdict | Key Metrics Status | Fool Rate | 2AFC Acc | Real-vs-Fake CNN Acc | Current Threshold / Tier | Trend |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Spiral arms | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Bars, ansae, rings | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Bulges and ellipticals | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Dust lanes & volumetric dust (edge-on / inclined / face-on) | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Gas and nebulae (HII, DIG, HI) | HST / JWST / GALEX | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Star-forming regions | HST / JWST / GALEX / SDSS | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Foreground stars (PSF, halos, spikes, bleed) | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Other artefacts & background field | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Multi-band appearance (UV / Opt / NIR / MIR) | GALEX / SDSS / DECaLS / HST / JWST / Euclid | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
-| Mergers / interactions | SDSS / DECaLS / HST | A & B | — | — | — | — | — | — | Reported separately (start Tier 1) | — |
-| Shells and streams | DECaLS LSB / SDSS / Euclid | A & B | — | — | — | — | — | — | Reported separately (start Tier 1) | — |
-| Strong lensing | SLACS / DECaLS / HST / Euclid | A & B | — | — | — | — | — | — | Reported separately (start Tier 1) | — |
-| Interior views (S5) | Milky Way panoramas / 2MASS / Planck / HST nebulae | A | — | — | — | — | — | — | Visual + Physics review | — |
+| Spiral arms | SDSS / DECaLS / HST / JWST | A & B | — (pending critic) | `correct` (arm offsets) | DEV FID 110.4; 1 fail (`color_12`) | — (M1) | — (M1) | DEV 72.2% (HOLDOUT @ M1) | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Bars, ansae, rings | SDSS / DECaLS / HST / JWST | A & B | — (pending critic) | `correct` (C1 join) | DEV FID 91.3; 2 fail (`color_12`, `sky_lag1_r`) | — (M1) | — (M1) | DEV 66.7% (HOLDOUT @ M1) | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Bulges and ellipticals | SDSS / DECaLS / HST / JWST | A & B | — (pending critic) | `correct` (15-shell MGE) | DEV FID 31.6; 2 fail (`psd_slope_low`, `f_smooth`) | — (M1) | — (M1) | DEV 77.8% (HOLDOUT @ M1) | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Dust lanes & volumetric dust (edge-on / inclined / face-on) | SDSS / DECaLS / HST / JWST | A & B | — (pending critic) | `under-review` (`APPROX-02` UV step) | DEV FID 120.2 (`edge_on`); 3 fail | — (M1) | — (M1) | DEV 66.7% (HOLDOUT @ M1) | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Gas and nebulae (HII, DIG, HI) | HST / JWST / GALEX | A & B | — (pending critic) | `wrong` (`no_hii = 3.23%` > 1.5%) | Mode A 4× drift `0.0000` | — (M1) | — (M1) | — | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Star-forming regions | HST / JWST / GALEX / SDSS | A & B | — (pending critic) | `correct` (Hα–FUV $R^2=0.9997$) | Mode A clump frac `13.6%` | — (M1) | — (M1) | — | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Foreground stars (PSF, halos, spikes, bleed) | SDSS / DECaLS / HST / JWST | A & B | — (pending critic) | `under-review` (`APPROX-10` UV Wien) | DEV FID 153.3; 1 fail (`color_12`) | — (M1) | — (M1) | DEV 56.3% (HOLDOUT @ M1) | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Other artefacts & background field | SDSS / DECaLS / HST / JWST | A & B | — (pending critic) | `under-review` (`APPROX-10` bg size) | `psd_slope_low` fail in 6 cats | — (M1) | — (M1) | — | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Multi-band appearance (UV / Opt / NIR / MIR) | GALEX / SDSS / DECaLS / HST / JWST / Euclid | A & B | — (pending critic) | `under-review` ($\Delta A_{\text{NUV}}=-2.05$ mag) | DEV FID 159.9 (GALEX); 4 fail | — (M1) | — (M1) | DEV 33.3% (HOLDOUT @ M1) | Tier 1 (≥33% / ≤75% / ≤85%) | baseline |
+| Mergers / interactions | SDSS / DECaLS / HST | A & B | — (pending critic) | `acceptable approx` (`APPROX-07` KDK) | DEV FID 87.5; 2 fail (`color_12`, `psd_slope_low`) | — (M1) | — (M1) | DEV 64.7% (HOLDOUT @ M1) | Reported separately (start Tier 1) | baseline |
+| Shells and streams | DECaLS LSB / SDSS / Euclid | A & B | — (pending critic) | `acceptable approx` (Quinn 1984) | DEV FID 161.8; 3 fail | — (M1) | — (M1) | DEV 70.6% (HOLDOUT @ M1) | Reported separately (start Tier 1) | baseline |
+| Strong lensing | SLACS / DECaLS / HST / Euclid | A & B | — (pending critic) | `correct` (Keeton NIE + Tolman) | DEV FID 87.6; 2 fail (`psd_slope_low`, `f_lens`) | — (M1) | — (M1) | DEV 81.3% (HOLDOUT @ M1) | Reported separately (start Tier 1) | baseline |
+| Interior views (S5) | Milky Way panoramas / 2MASS / Planck / HST nebulae | A | — (pending critic) | — (pending critic) | Baseline 1080p p50 `416.4 ms` | — | — | — | Visual + Physics review | baseline |
 
 ## Performance
 Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/WebGPU across all scale checkpoints `S1–S6` (hard floor: never `< 30 FPS` / `> 33.33 ms`). Upfront per-pass budgets: `CPU ≤ 2.50 ms`, `Splats/Cull/Sort ≤ 3.50 ms`, `Raster ≤ 5.50 ms`, `Volumetrics/Dust ≤ 2.70 ms`, `Compose ≤ 2.47 ms`.
@@ -83,10 +95,11 @@ _Preliminary theoretical/codebase candidates + measured baseline defects (to add
 | _None yet (feedback judge begins after setup completion)_ | — | — | — | — |
 
 ## Next target
-Complete Setup checklist item 9 (final setup item before Phase 4 tuning!): **Approximations register (`docs/realism_approximations.md`) & initial DEV quantitative baseline** — document every physical, radiative-transfer, population-synthesis, dynamical, and numerical simplification in `docs/realism_approximations.md` (what, how, why, valid regime, and measured error vs our 3D Peel-Off MCRT reference across `18°`, `60°`, and `88°` spirals in UV/Opt/NIR/MIR), and record the initial `DEV` quantitative metric baseline in `## Baselines` and `## Scorecard`.
+Begin **Phase 4 Critique-and-Tune Loop (Iteration 10 / Tuning Iteration 1)**: Target **Multi-band UV/Optical appearance, volumetric dust scattering step-integration, background deep-field scale, & H II module flux conservation** (`multiband_galex_uv` + `spirals` + `Gas/HII` — addressing the sole `wrong` automated physics test `no_hii = 3.23%`, the `-2.05 mag` NUV dust scattering blow-up `APPROX-02`, the `4` failing GALEX UV distributions / `FID = 159.9`, and the `psd_slope_low` / cartoon deep-field background galaxy giveaway `APPROX-10`). Run Visual Critic + Physics Critic + Context-Free `DEV` Feedback Judge subagents in parallel, apply modular flux-conserving fixes, and run full regression checks before moving to `S1–S6` 1080p 60 FPS performance in Iteration 11.
 
 ## Decisions
 _Decisions made autonomously during unattended operation (newest first):_
+- **2026-12-10 (Iter 9 — Complete 12-entry Approximations Register & DEV-only quantitative/MCRT baseline):** Documented all 12 physical and numerical approximations (`APPROX-01`..`APPROX-12`) in `docs/realism_approximations.md` with measured WebGPU 3DGRT vs 3D Peel-Off MCRT errors across `18°`, `60°`, and `88°` spirals in 6 bands (`NUV..F770W`), and evaluated initial `DEV`-only quantitative metrics across 9 Mode B categories + Mode A 4× downsampling conservation (`0.000000` flux/colour drift), confirming `HOLDOUT` untouched (`2c3224f2...`). All 9/9 Setup checklist items are now complete.
 - **2026-12-10 (Iter 8 — Neutral `/tmp/astro_eval_<hex>` blind staging & external secret key isolation):** Staged all blind-judge and fast-iteration feedback-judge PNGs in neutral `/tmp/astro_eval_<16-hex>/<16-hex>.png` directories (strictly verified to contain ONLY `['IHDR', 'IDAT', 'IEND']` chunks at identical `(W, H)` pixel dimensions) while writing secret answer keys outside `/tmp` under `datasets/splat_realism_bench/blind_keys/`, preventing any context-free `research` judge agent from inferring project name, split, category, or real/render identity from file paths or metadata. Enforced a hard `DEV`-only firewall on `prepare_feedback_judge_batch` and a `>= 2`-model + fresh-`HOLDOUT`-slice gate on `evaluate_ratchet_step`.
 - **2026-12-10 (Iter 7 — Apple Silicon Metal-3 TBDR render-pass timestamp deconvolution & double-buffered 1080p pacing):** On Apple Silicon Metal-3 TBDR, `GPURenderPassTimestampWrites.beginningOfPassWriteIndex` fires during the 3-vertex tiler stage (overlapping earlier compute dispatches) while `fs_main` starts after the implicit `fg_emission`/`fg_trans` compute barrier; clamped render-pass effective start to `max(begin_render, max_compute_end)` so `gpuSplatsCullSortMs + gpuRasterMs + gpuVolumetricsMs + gpuComposeMs` matches `gpuSpanMs` to `< 0.05 ms`. Used an offscreen swapchain-format target with per-frame warm-up completion and double-buffered `onSubmittedWorkDone()` pacing so macOS headless 60 Hz RAF timers neither clamp FPS nor trigger Metal's 5-second command-queue watchdog on `1.5 s` baseline `S4` frames.
 - **2026-12-10 (Iter 6 — Clean-room 3D Peel-Off MCRT validator & live TypeScript splat bridge):** Implemented a SKIRT-9-style 3D Peel-Off Monte Carlo Radiative Transfer reference (`tools/realism_loop/mcrt_reference.py`: $80\times 80\times 48$ 3D extinction grid, forced first scattering + Henyey–Greenstein peel-off + 4$\pi$ bolometric absorption integral) coupled directly to the live TypeScript procedural generator via `vite-node` (`export_splat_scene_cli.ts`). Recorded baseline `no_hii = 3.23%` stellar budget drift without prematurely tuning engine code during setup.
@@ -104,6 +117,7 @@ _Decisions made autonomously during unattended operation (newest first):_
 | _None_ | — | 0 | — |
 
 ## Iteration log
+- **Iteration 9 (2026-12-10):** Completed Setup checklist item 9 (**Approximations register & initial DEV baselines** — all `9/9` setup items now `[x]`!). Populated `docs/realism_approximations.md` with 12 complete entries (`APPROX-01` through `APPROX-12`); built `tools/realism_loop/run_dev_baseline.py` and `tests/test_realism_approximations_and_baseline.py` (`2/2` pytest passed); measured WebGPU 3DGRT vs 3D Peel-Off MCRT parity across `18°/60°/88°` × `NUV, g, r, i, F200W, F770W` (median radial SB correlation $r_{\text{SB}} = 0.9771$, edge-on `g/r/F200W` $|\Delta A_\lambda| \le 0.037\,\text{mag}$, confirming face-on NUV $\Delta A_{\text{NUV}} = -2.054\,\text{mag}$ linear in-scattering defect); and recorded initial `DEV` quantitative baselines across 9 categories + Mode A 4× conservation (`0.000000` drift).
 - **Iteration 8 (2026-12-10):** Completed Setup checklist item 8 (**Blind judge harness**). Built `tools/realism_loop/blind_judge_harness.py` and `tests/test_realism_blind_judge.py` (`5/5` pytest passed): SHA-256-locked verbatim single-image scoring prompt, 2AFC prompt, and `DEV` feedback-judge prompt verified character-for-character against `docs/realism_goal.md`; neutral `/tmp/astro_eval_<hex>/<16-hex>.png` staging with strict `['IHDR', 'IDAT', 'IEND']` PNG chunk verification and external answer-key storage; hard `DEV` vs `HOLDOUT` split firewalls and 3-milestone `HOLDOUT` slice rotation; Wilson & Clopper–Pearson 95% CIs; multi-judge (`>= 2` models) ratcheting threshold tracker (`+10 pp` fool rate capped at `real_pass_rate`, `-5 pp` 2AFC); and dynamic `run_workflow` script builders for parallel context-free `research` judge agents.
 - **Iteration 7 (2026-12-10):** Completed Setup checklist item 7 (**Performance suite + baseline at S1–S6**). Defined upfront `1920×1080` per-pass 60 FPS budgets (`CPU ≤ 2.50 ms`, `Splats/Cull/Sort ≤ 3.50 ms`, `Raster ≤ 5.50 ms`, `Volumetrics ≤ 2.70 ms`, `Compose ≤ 2.47 ms`; `16.67 ms` total, `33.33 ms` hard floor); instrumented WebGPU `timestamp-query` across all 17 compute/render pass slots + CPU stage profiler + `benchmarkCameraSequence` in `web/src/photometric/renderer.ts` & `web/src/main.ts`; built `tools/realism_loop/perf_benchmark.mjs` and `tests/test_realism_perf_suite.py` (`1/1` pytest passed, `16/16` Vitest passed, `13/13` WGSL valid); and recorded the Apple Silicon Metal-3 `1920×1080` baseline across `S1–S6` (`p50 = 37.99 ms` at `S1` → `1320.81 ms` at `S4`, pinpointing `tile-radiative-raster.wgsl` per-pixel shadow/light evaluation and `FourArySplatHierarchy.update()` JS traversal as the primary Phase 4 optimisation targets).
 - **Iteration 6 (2026-12-10):** Completed Setup checklist item 6 (**Automated physics test suite**). Built `tools/realism_loop/export_splat_scene_cli.ts`, `tools/realism_loop/mcrt_reference.py` (clean-room SKIRT-9-equivalent 3D peel-off MCRT validator with forced first scattering, Draine 2003 $\omega(\lambda), g(\lambda)$, and 3D bolometric absorption), `tools/realism_loop/physics_validator.py`, and `tests/test_realism_physics_suite.py` (`6/6` pytest passed). Baseline physics results: `6/7` checks already `correct` (`arm_offsets` `-0.043 < 0.000 < +0.132 rad`; `disc_scale_heights` `0.032 < 0.076 < 0.204 h_R`; `energy_balance` `0.075 dex` vs 3D MCRT; `inclination_series` `A_g = 0.54, 0.72, 1.03 mag`, `Delta(g-i) = +0.089 mag`, monotonic `NUV..F200W` edge-on attenuation; `halpha` $R^2 = 0.9997$; `scaling_relations` `(g-r) = 0.23 < 0.34 < 0.79`, $\nabla\log Z = -0.163\,\text{dex}/h_R$; `LOD L0->L2` `99.39%` conserved), while catching one baseline defect (`no_hii = 3.23%` stellar budget drift) queued for Phase 4 tuning.

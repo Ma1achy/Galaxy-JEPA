@@ -57,7 +57,7 @@ from tools.realism_loop.forward_model import (
     survey_cutout_to_clean_png_bytes,
 )
 BENCH_DIR = REPO_ROOT / "datasets" / "splat_realism_bench"
-MANIFEST_PATH = BENCH_DIR / "manifest.jsonl"
+MANIFEST_PATH = BENCH_DIR / "manifest.json"
 HOLDOUT_SHA256_PATH = BENCH_DIR / "holdout_sha256.txt"
 BLIND_KEYS_DIR = BENCH_DIR / "blind_keys"
 EXPECTED_HOLDOUT_SHA256 = "2c3224f29af7a01c5016132e1cf8867514469818647f8f9c52361e7ade73285f"
