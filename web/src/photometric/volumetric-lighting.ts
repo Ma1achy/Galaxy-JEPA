@@ -21,7 +21,12 @@ import {
   type CameraState,
 } from '../rosse-core/camera';
 import { evaluateDynamicalMerger, isDynamicalMergerEnabled } from './sim/merger-sim';
-import { BAND_LUT_HEADER_VEC4S, BAND_LUT_N_AGE, BAND_LUT_N_STAR } from './spectra';
+import {
+  BAND_LUT_HEADER_VEC4S,
+  BAND_LUT_N_AGE,
+  BAND_LUT_N_STAR,
+  resolveBandWavelengthsUm,
+} from './spectra';
 import {
   barTipAngle,
   barTipRadius,
@@ -185,10 +190,11 @@ export class VolumetricLightingCompiler {
     const dustStr = obs.enableDust ? Math.max(params.dust, 0.0) : 0.0;
 
     // 1. Draine (2003) 3-band albedo & HG asymmetry at rest-frame wavelengths
+    const effBandLams = resolveBandWavelengthsUm(obs);
     const inv1pZ = 1.0 / Math.max(1.0 + obs.redshiftZ, 1.0);
-    const lamR = Math.max((obs.bandWavelengthsUm[0] ?? 0.75) * inv1pZ, 0.09);
-    const lamG = Math.max((obs.bandWavelengthsUm[1] ?? 0.55) * inv1pZ, 0.09);
-    const lamB = Math.max((obs.bandWavelengthsUm[2] ?? 0.43) * inv1pZ, 0.09);
+    const lamR = Math.max(effBandLams[0] * inv1pZ, 0.09);
+    const lamG = Math.max(effBandLams[1] * inv1pZ, 0.09);
+    const lamB = Math.max(effBandLams[2] * inv1pZ, 0.09);
 
     const omR = draine2003DustAlbedo(lamR, userOmegaV);
     const omG = draine2003DustAlbedo(lamG, userOmegaV);
@@ -399,7 +405,7 @@ export class VolumetricLightingCompiler {
     }
 
       // Add top OB Super-Star Clusters (blue reflection nebulae!) & Giant H II Rosettes along spiral arms / rings
-    const anchorBoost = 4.2;
+    const anchorBoost = 1.15;
     for (let i = 0; i < this.topObHiiAnchors.length && nCand < this.candidates.length; i++) {
       const a = this.topObHiiAnchors[i]!;
       const isOb = a.kind === 1;
@@ -490,8 +496,8 @@ export class VolumetricLightingCompiler {
 
     // Write up to 24 VolumetricLightSource structs (8 floats = 32 bytes each, starting at float 40)
     const base256 = Math.max(camera.baseScale256, 1.0);
-    // Extended-disc + bulge 3D interstellar radiation field (ISRF) radiative coupling in base256^-2 surface-brightness units
-    const inv4PiBase2 = 2.85 / (4.0 * Math.PI * base256 * base256);
+    // Physical 1/(4*pi) isotropic radiation dilution in base256^-2 surface-brightness units (zero artificial UV boost!)
+    const inv4PiBase2 = 1.0 / (4.0 * Math.PI * base256 * base256);
 
     for (let i = 0; i < nKeep; i++) {
       const c = this.candidates[this.selectedOrder[i]!]!;

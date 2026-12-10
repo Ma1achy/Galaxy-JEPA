@@ -235,66 +235,75 @@ CATEGORY_RENDER_RECIPES: list[dict[str, Any]] = [
         "category": "spirals",
         "survey_id": "sdss_dr17",
         "presets": ["spiral", "flocculent", "rosse_hand_drawn_arms", "rosse_loose_open_arms"],
-        "incl_range": (18.0, 58.0),
-        "zoom_range": (0.85, 1.30),
+        "incl_range": (16.0, 72.0),
+        "zoom_range": (0.52, 0.90),
     },
     {
         "category": "barred",
         "survey_id": "sdss_dr17",
         "presets": ["barred", "rosse_ringed"],
-        "incl_range": (16.0, 54.0),
-        "zoom_range": (0.85, 1.28),
+        "incl_range": (16.0, 68.0),
+        "zoom_range": (0.52, 0.88),
     },
     {
         "category": "edge_on",
         "survey_id": "sdss_dr17",
         "presets": ["edge_on"],
-        "incl_range": (82.0, 89.2),
-        "zoom_range": (0.95, 1.38),
+        "incl_range": (82.5, 89.2),
+        "zoom_range": (0.62, 1.05),
     },
     {
         "category": "ellipticals",
         "survey_id": "sdss_dr17",
         "presets": ["elliptical", "rosse_cigar_shaped", "rosse_disc_no_arms"],
         "incl_range": (18.0, 78.0),
-        "zoom_range": (0.72, 1.18),
+        "zoom_range": (0.48, 0.85),
     },
     {
         "category": "bright_stars",
         "survey_id": "sdss_dr17",
         "presets": ["rosse_star_bright", "rosse_layered_star_beside"],
         "incl_range": (25.0, 55.0),
-        "zoom_range": (0.90, 1.25),
+        "zoom_range": (0.65, 1.05),
     },
     {
         "category": "multiband_galex_uv",
         "survey_id": "galex_gr6_7",
         "presets": ["spiral", "barred", "flocculent"],
-        "incl_range": (18.0, 62.0),
-        "zoom_range": (0.85, 1.25),
+        "incl_range": (16.0, 70.0),
+        # GALEX 128 x 1.50" = 192" FOV is 1.894x wider than SDSS 256 x 0.396" = 101.4" FOV!
+        "zoom_range": (0.30, 0.56),
     },
     {
         "category": "mergers",
         "survey_id": "sdss_dr17",
         "presets": ["rosse_merger_mice", "antennae_merger", "rosse_merger_coalescing", "rosse_merger_spiral_elliptical"],
-        "incl_range": (24.0, 58.0),
-        "zoom_range": (0.78, 1.08),
+        "incl_range": (22.0, 66.0),
+        "zoom_range": (0.52, 0.86),
     },
     {
         "category": "shells_streams",
         "survey_id": "sdss_dr17",
         "presets": ["tidal_shells", "rosse_plates_slipped"],
-        "incl_range": (25.0, 56.0),
-        "zoom_range": (0.78, 1.05),
+        "incl_range": (24.0, 62.0),
+        "zoom_range": (0.52, 0.84),
     },
     {
         "category": "lenses",
         "survey_id": "sdss_dr17",
         "presets": ["einstein_lens", "rosse_lens_quad", "rosse_sketch_lensed"],
-        "incl_range": (24.0, 52.0),
-        "zoom_range": (0.92, 1.22),
+        "incl_range": (22.0, 58.0),
+        "zoom_range": (0.58, 0.92),
     },
 ]
+
+
+def _sample_uniform_cos_incl(rng: np.random.Generator, lo_deg: float, hi_deg: float) -> float:
+    """Sample 3D disc inclination uniformly in cos(i) over [lo_deg, hi_deg]."""
+    c_hi = math.cos(math.radians(lo_deg))
+    c_lo = math.cos(math.radians(hi_deg))
+    c = float(rng.uniform(min(c_lo, c_hi), max(c_lo, c_hi)))
+    return math.degrees(math.acos(max(-1.0, min(1.0, c))))
 
 
 def measure_dev_category_baselines() -> dict[str, Any]:
@@ -325,7 +334,7 @@ def measure_dev_category_baselines() -> dict[str, Any]:
 
             for k in range(n_renders_per_cat):
                 preset_id = rec["presets"][k % len(rec["presets"])]
-                inc = float(rng.uniform(*rec["incl_range"]))
+                inc = _sample_uniform_cos_incl(rng, *rec["incl_range"])
                 az = float(rng.uniform(-160.0, 160.0))
                 pa = float(rng.uniform(-85.0, 85.0))
                 zm = float(rng.uniform(*rec["zoom_range"]))
@@ -373,7 +382,7 @@ def measure_dev_category_baselines() -> dict[str, Any]:
                     "obs": {"distanceMpc": 35.0, "redshiftZ": 0.008},
                     "linearWidth": 512,
                     "linearHeight": 512,
-                    "bandIds": ["hst.f475w", "hst.f555w", "hst.f814w"],
+                    "bandIds": ["hst.wfc3.f438w", "hst.wfc3.f555w", "hst.acs.f814w"],
                     "linearOutPath": str(p_out),
                 }
             )

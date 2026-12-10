@@ -101,6 +101,35 @@ export const REGISTERED_BANDS: readonly RegisteredBandInfo[] = Object.entries(SE
   .sort((a, b) => a.effectiveWavelengthUm - b.effectiveWavelengthUm);
 
 /**
+ * Resolve exact effective observed wavelengths [lam0, lam1, lam2] (in um) for the active 3 channels.
+ * Whenever `obs.surveyPreset !== 'custom_lambda'` and `obs.bandIds[c]` is a registered filter, returns
+ * that filter's exact SVO effective wavelength so sky/star/dust shaders match `bandIds` in linear readback.
+ */
+export function resolveBandWavelengthsUm(obs: ObsState): [number, number, number] {
+  if (obs.surveyPreset === 'custom_lambda') {
+    return [
+      obs.bandWavelengthsUm[0] ?? 0.75,
+      obs.bandWavelengthsUm[1] ?? 0.55,
+      obs.bandWavelengthsUm[2] ?? 0.44,
+    ];
+  }
+  const isDisplay = obs.presentMode === 1;
+  const preset =
+    obs.surveyPreset !== 'custom_bands' ? SURVEY_PRESETS[obs.surveyPreset] : null;
+  if (isDisplay && preset) {
+    return [...preset.wavelengthsUm] as [number, number, number];
+  }
+  const out: [number, number, number] = [0.75, 0.55, 0.44];
+  const fallbacks = [0.75, 0.55, 0.44] as const;
+  for (let c = 0; c < 3; c++) {
+    const bid = obs.bandIds[c] ?? '';
+    const entry = SED_TABLE.bands[bid];
+    out[c] = entry ? entry.effective_wavelength_um : (obs.bandWavelengthsUm[c] ?? fallbacks[c]!);
+  }
+  return out;
+}
+
+/**
  * Stage S0 v4 calibrated astronomical survey palettes (verified quantitatively against FSPS v3.2 + DL07
  * flux ratios in `default_sed_v2.json` and official STScI / SDSS / PHANGS / ESA Euclid / Roman colour recipes).
  * Display weights & multi-band presentation mixes are strictly presentation-only (`presentMode == 1`);
@@ -214,22 +243,22 @@ export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
     id: 'galex_uv',
     label: '6. GALEX Ultraviolet Atlas (NUV, Synthetic-G, FUV)',
     bandIds: ['galex.nuv', 'galex.nuv', 'galex.fuv'],
-    bandLabels: ['GALEX NUV (0.23 µm)', 'GALEX 0.72·NUV + 0.28·FUV', 'GALEX FUV (0.15 µm)'],
-    wavelengthsUm: [0.2316, 0.205, 0.1539],
+    bandLabels: ['GALEX NUV (0.23 µm)', 'GALEX 0.52·NUV + 0.48·FUV', 'GALEX FUV (0.15 µm)'],
+    wavelengthsUm: [0.2316, 0.194, 0.1539],
     displayPsfSigmaPx: 1.35,
-    displayWeightsRgb: [1.12, 1.0, 1.32],
-    displayGain: 0.72,
-    luptonQ: 8.8,
+    displayWeightsRgb: [0.86, 1.0, 1.38],
+    displayGain: 0.50,
+    luptonQ: 4.5,
     defaultSpikeMode: 'ground_moffat',
     channelMix: [
       [{ bandId: 'galex.nuv', weight: 1.0 }],
       [
-        { bandId: 'galex.nuv', weight: 0.72 },
-        { bandId: 'galex.fuv', weight: 0.28 },
+        { bandId: 'galex.nuv', weight: 0.52 },
+        { bandId: 'galex.fuv', weight: 0.48 },
       ],
       [{ bandId: 'galex.fuv', weight: 1.0 }],
     ],
-    description: 'Official Gil de Paz+07 GALEX Atlas 2-band recipe: electric cyan-blue OB XUV arms & warm amber NUV populations',
+    description: 'Calibrated Gil de Paz+07 GALEX Atlas 2-band UV composite: crisp cyan-sapphire OB/XUV arms & faint Wien-suppressed bulge',
   },
   euclid_ero: {
     id: 'euclid_ero',

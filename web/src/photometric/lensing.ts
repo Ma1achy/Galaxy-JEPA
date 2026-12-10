@@ -6,6 +6,7 @@ import {
   type CameraState,
 } from '../rosse-core/camera';
 import { evaluateDynamicalMerger, isDynamicalMergerEnabled } from './sim/merger-sim';
+import { resolveBandWavelengthsUm } from './spectra';
 import type {
   ArtefactOverlayMode,
   DiffractionSpikeMode,
@@ -260,6 +261,7 @@ export function compileLensAndSkyUniforms(
   const isEllip = wEll;
   const sbfStrength = params.sbfStrength ?? 0.55 * wEll;
 
+  const effLambdas = resolveBandWavelengthsUm(obs);
   const extra = new Float32Array(new ArrayBuffer(128));
   // vec4 0..3 (indices 0..15): backward-compatible with S0 v3 layout
   extra.set([lensCx, lensCy, compEnable, compEinsteinPx], 0);
@@ -267,7 +269,7 @@ export function compileLensAndSkyUniforms(
   extra.set([wx, wy, wz, zSrc], 8);
   extra.set(
     [
-      obs.bandWavelengthsUm[1] ?? 0.55,
+      effLambdas[1],
       obs.deepFieldDensity ?? 0.35,
       showCritCaustics ? 1.0 : 0.0,
       camera.zoom,
@@ -277,20 +279,21 @@ export function compileLensAndSkyUniforms(
   // vec4 4 (indices 16..19): all 3 active survey band wavelengths + lens topology mode
   extra.set(
     [
-      obs.bandWavelengthsUm[0] ?? 0.75,
-      obs.bandWavelengthsUm[1] ?? 0.55,
-      obs.bandWavelengthsUm[2] ?? 0.44,
+      effLambdas[0],
+      effLambdas[1],
+      effLambdas[2],
       lensModeToIndex(obs.lensMode),
     ],
     16,
   );
   // vec4 5 (indices 20..23): cosmological distance ratios + dynamical mTime + lens scale px
   extra.set([etaPrimary, etaInnerRing, params.mTime ?? 10.0, sLensPx], 20);
-  // vec4 6 (indices 24..27): SBF grain, IFN cirrus, optical pupil glare rings, CCD bleed
+  // vec4 6 (indices 24..27): SBF grain, IFN cirrus (off in canonical linear readback unless explicitly requested), pupil glare rings, CCD bleed
+  const defaultCirrus = obs.presentMode === 2 ? 0.0 : 0.04;
   extra.set(
     [
       sbfStrength,
-      obs.cirrusStrength ?? 0.14,
+      obs.cirrusStrength ?? defaultCirrus,
       obs.starRings ?? 0.0,
       obs.ccdBleed ?? 0.0,
     ],

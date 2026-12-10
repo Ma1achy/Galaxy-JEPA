@@ -160,24 +160,31 @@ def ab_band_average_fnu(
 ) -> np.ndarray:
     """Integrate rest-frame ``fnu_rest(..., N_lam)`` through an observed-frame filter in AB units.
 
-    Computes ``<fnu(lam_obs / (1 + z))>_b`` (without the cosmological ``(1 + z) / (4 pi D_L^2)``
-    flux prefactor, which is applied explicitly at render/observation time).
+    Integrates on the exact union of ``filt_lam_obs_um`` and redshifted ``lam_rest_um * (1 + z)``
+    inside the filter support so narrow nebular emission lines are never aliased or inflated by
+    coarse SVO filter grid spacing.
     """
-    lam_rest_at_filt = filt_lam_obs_um / (1.0 + redshift_z)
+    lo_obs = float(filt_lam_obs_um[0])
+    hi_obs = float(filt_lam_obs_um[-1])
+    spec_obs = lam_rest_um * (1.0 + redshift_z)
+    spec_in = spec_obs[(spec_obs >= lo_obs) & (spec_obs <= hi_obs)]
+    grid_obs = np.union1d(filt_lam_obs_um, spec_in)
+    tr_grid = np.interp(grid_obs, filt_lam_obs_um, filt_trans, left=0.0, right=0.0)
+
     if detector_type == "photon":
-        weight = filt_trans / np.maximum(filt_lam_obs_um, 1e-12)
+        weight = tr_grid / np.maximum(grid_obs, 1e-12)
     else:
-        weight = filt_trans / np.maximum(filt_lam_obs_um**2, 1e-24)
-    denom = float(np.trapezoid(weight, filt_lam_obs_um))
+        weight = tr_grid / np.maximum(grid_obs**2, 1e-24)
+    denom = float(np.trapezoid(weight, grid_obs))
     if denom <= 0.0:
         raise ValueError("Non-positive filter integral denominator")
 
-    # Vectorised linear interpolation along the wavelength axis
+    lam_rest_at_grid = grid_obs / (1.0 + redshift_z)
     flat = fnu_rest.reshape(-1, lam_rest_um.shape[0])
-    interp = np.empty((flat.shape[0], filt_lam_obs_um.shape[0]), dtype=np.float64)
+    interp = np.empty((flat.shape[0], grid_obs.shape[0]), dtype=np.float64)
     for idx in range(flat.shape[0]):
-        interp[idx] = np.interp(lam_rest_at_filt, lam_rest_um, flat[idx], left=0.0, right=0.0)
-    num = np.trapezoid(interp * weight[None, :], filt_lam_obs_um, axis=-1)
+        interp[idx] = np.interp(lam_rest_at_grid, lam_rest_um, flat[idx], left=0.0, right=0.0)
+    num = np.trapezoid(interp * weight[None, :], grid_obs, axis=-1)
     return (num / denom).reshape(fnu_rest.shape[:-1])
 
 

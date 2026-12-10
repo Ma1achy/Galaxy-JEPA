@@ -101,10 +101,13 @@ export function emitStarClustersSubsystem(
 
     if (nConeActive > 0 && nConeMax > 0) {
       const halfConeRad = (Math.min(Math.max(p.agnConeDeg ?? 32, 12), 68) * Math.PI) / 180;
-      let wMaxCone = 0.0;
-      for (let k = 0; k < nConeMax; k++) {
-        const h = 0.08 + 1.35 * Math.pow(randF32(seed, STREAM_PHOTO_KNOTS, 20000 + k, 0), 0.85);
-        wMaxCone += Math.exp(-0.55 * h);
+      let wActiveCone = 0.0;
+      for (let k = 0; k < nConeActive; k++) {
+        const entrance = exact ? 1.0 : Math.min(Math.max(nConeEff - k, 0.0), 1.0);
+        const h =
+          (0.08 + 1.35 * Math.pow(randF32(seed, STREAM_PHOTO_KNOTS, 20000 + k, 0), 0.85)) *
+          (0.35 + 0.65 * Math.pow(agnStr, 0.5));
+        wActiveCone += entrance * Math.exp(-0.55 * h);
       }
       const coneTotLum = budgets.agnLum1e6LsunR * 0.44;
       for (let k = 0; k < nConeActive; k++) {
@@ -122,7 +125,7 @@ export function emitStarClustersSubsystem(
         const lz = signZ * h;
         const q = quatFromTangentAndNormal(lx, ly, lz, 1, 0, 0);
         const lumK =
-          entrance * ((coneTotLum * Math.exp(-0.55 * h)) / Math.max(wMaxCone, 1e-8));
+          entrance * ((coneTotLum * Math.exp(-0.55 * h)) / Math.max(wActiveCone, 1e-8));
         if (lumK <= 1e-9) continue;
 
         writer.emit({
@@ -169,53 +172,52 @@ export function emitStarClustersSubsystem(
       const rScale =
         Math.max(p.bulgeSize * (1.0 + 0.38 * ctx.wEllip), 0.08) * (1.0 + 0.35 * Math.min(gcStr, 1.0));
 
-      let gcWMaxSum = 0.0;
+      let gcWActiveSum = 0.0;
       const gcRecs = new Float32Array(nGcActive * 6);
 
-      for (let i = 0; i < budgets.nGcMax; i++) {
+      for (let i = 0; i < nGcActive; i++) {
         const id = 30000 + i;
         const gMag = boxMullerF32(
           randF32(seed, STREAM_PHOTO_KNOTS, id, 3),
           randF32(seed, STREAM_PHOTO_KNOTS, id, 4),
         );
         const wGclf = Math.pow(10.0, Math.min(Math.max(0.38 * gMag, -0.85), 0.95));
-        gcWMaxSum += wGclf;
+        const entrance = exact ? 1.0 : Math.min(Math.max(nGcEff - i, 0.0), 1.0);
+        gcWActiveSum += entrance * wGclf;
 
-        if (i < nGcActive) {
-          const uR = randF32(seed, STREAM_PHOTO_KNOTS, id, 0);
-          const uCos = 2 * randF32(seed, STREAM_PHOTO_KNOTS, id, 1) - 1;
-          const phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 2);
-          const uColor = randF32(seed, STREAM_PHOTO_KNOTS, id, 5);
+        const uR = randF32(seed, STREAM_PHOTO_KNOTS, id, 0);
+        const uCos = 2 * randF32(seed, STREAM_PHOTO_KNOTS, id, 1) - 1;
+        const phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 2);
+        const uColor = randF32(seed, STREAM_PHOTO_KNOTS, id, 5);
 
-          const r3 = rScale * (0.16 + 3.4 * Math.pow(uR, 1.18));
-          const sinTh = Math.sqrt(Math.max(1 - uCos * uCos, 0));
-          const lx = r3 * sinTh * Math.cos(phi);
-          const ly = r3 * sinTh * Math.sin(phi) * (isProlate ? qFlat : 0.92);
-          const lz = r3 * uCos * (isProlate ? qFlat * 0.96 : 0.52 + 0.48 * qFlat);
+        const r3 = rScale * (0.16 + 3.4 * Math.pow(uR, 1.18));
+        const sinTh = Math.sqrt(Math.max(1 - uCos * uCos, 0));
+        const lx = r3 * sinTh * Math.cos(phi);
+        const ly = r3 * sinTh * Math.sin(phi) * (isProlate ? qFlat : 0.92);
+        const lz = r3 * uCos * (isProlate ? qFlat * 0.96 : 0.52 + 0.48 * qFlat);
 
-          let wx = cB * lx - sB * ly;
-          let wy = sB * lx + cB * ly;
-          let wz = lz;
-          if (dynMerger) {
-            const core = i % 3 === 0 ? dynMerger.core1 : dynMerger.core0;
-            wx = core[0] + wx * 0.65;
-            wy = core[1] + wy * 0.65;
-            wz = core[2] + wz * 0.65;
-          }
-
-          const isRedGc = uColor < 0.62 * Math.exp(-r3 / Math.max(1.8 * rScale, 0.15));
-          const sz = 0.0018 + 0.0022 * Math.min(Math.sqrt(wGclf) * 0.4, 1.0);
-          const o = i * 6;
-          gcRecs[o + 0] = wx;
-          gcRecs[o + 1] = wy;
-          gcRecs[o + 2] = wz;
-          gcRecs[o + 3] = sz;
-          gcRecs[o + 4] = isRedGc ? -0.32 : -1.35;
-          gcRecs[o + 5] = wGclf;
+        let wx = cB * lx - sB * ly;
+        let wy = sB * lx + cB * ly;
+        let wz = lz;
+        if (dynMerger) {
+          const core = i % 3 === 0 ? dynMerger.core1 : dynMerger.core0;
+          wx = core[0] + wx * 0.65;
+          wy = core[1] + wy * 0.65;
+          wz = core[2] + wz * 0.65;
         }
+
+        const isRedGc = uColor < 0.62 * Math.exp(-r3 / Math.max(1.8 * rScale, 0.15));
+        const sz = 0.0018 + 0.0022 * Math.min(Math.sqrt(wGclf) * 0.4, 1.0);
+        const o = i * 6;
+        gcRecs[o + 0] = wx;
+        gcRecs[o + 1] = wy;
+        gcRecs[o + 2] = wz;
+        gcRecs[o + 3] = sz;
+        gcRecs[o + 4] = isRedGc ? -0.32 : -1.35;
+        gcRecs[o + 5] = wGclf;
       }
 
-      const denomGc = Math.max(gcWMaxSum, 1e-12);
+      const denomGc = Math.max(gcWActiveSum, 1e-12);
       for (let i = 0; i < nGcActive; i++) {
         const o = i * 6;
         const entrance = exact ? 1.0 : Math.min(Math.max(nGcEff - i, 0.0), 1.0);
@@ -378,7 +380,7 @@ export function emitStarClustersSubsystem(
         const sepShare = 0.44 * sepStr;
         const polarMult = ctx.armsEff === 0 ? 0.88 : 0.48;
         const polarShare = polarMult * polar;
-        const barShare = 0.22 * Math.min(Math.max(p.bar, 0), 1.0) * (1.0 - ctx.wEllip);
+        const barShare = 0.16 * smoothstep01(0.45, 0.85, p.bar) * (1.0 - ctx.wEllip);
 
         let cursor = collShare;
         if (collShare > 1e-4 && uRole < cursor) {
@@ -439,74 +441,104 @@ export function emitStarClustersSubsystem(
           age = 6.55 + 0.85 * u0;
           logZ = -0.35;
         } else if (barShare > 1e-4 && uRole < (cursor += barShare)) {
-          // Orthogonal x2 ILR Nuclear Super-Star-Cluster Ring (60%) + Hooked Bar-Tip Ansae SSCs (40%)!
+          // Clumpy x2 ILR Nuclear SSC Ring (35%), Inner Bar-Lane Young/Intermediate Clusters (25%), and Bar-Tip Ansae (40%)!
           const bLen = Math.max(p.barLen, 0.25);
           const cB = Math.cos(ctx.barAngleRad);
           const sB = Math.sin(ctx.barAngleRad);
-          const aX2 = 0.17 * bLen;
-          const bX2 = 0.76 * aX2;
-          if (u1 < 0.60) {
+          const aX2 = 0.22 * bLen;
+          const bX2 = 0.80 * aX2;
+          if (u1 < 0.35) {
             const th = 2.0 * Math.PI * u2;
-            const lx = (bX2 + g1 * 0.014 * bLen) * Math.cos(th);
-            const ly = (aX2 + g2 * 0.014 * bLen) * Math.sin(th);
-            x = cB * lx - sB * ly;
-            y = sB * lx + cB * ly;
-            z = g3 * 0.014;
-            const twinPeaks = 1.0 + 0.85 * Math.pow(Math.cos(th - (Math.PI * 0.5 - 0.35 * chi)), 2);
-            sz = 0.0055 + 0.0065 * u0;
-            w = 1.90 * twinPeaks * evalQuench(Math.hypot(x, y));
-            age = 6.45 + 0.80 * u0;
-            logZ = 0.12;
-          } else {
-            const tipSign = i % 2 === 0 ? 1 : -1;
-            const uTip = 0.88 + 0.12 * u2;
-            const lx = tipSign * bLen * uTip + g1 * 0.045;
-            const ly = chi * tipSign * barHook(uTip) * bLen + g2 * 0.045;
+            const lx = (bX2 + g1 * 0.030 * bLen) * Math.cos(th);
+            const ly = (aX2 + g2 * 0.030 * bLen) * Math.sin(th);
             x = cB * lx - sB * ly;
             y = sB * lx + cB * ly;
             z = g3 * 0.016;
-            sz = 0.009 + 0.012 * u0;
-            w = 1.65 * evalQuench(Math.hypot(x, y));
-            age = 6.55 + 0.85 * u0;
+            const ringClump = 0.65 + 0.55 * Math.pow(0.5 + 0.5 * Math.cos(3.0 * th + 1.1), 2);
+            sz = 0.008 + 0.009 * u0;
+            w = 1.15 * ringClump * evalQuench(Math.hypot(x, y));
+            age = 6.60 + 0.95 * u0;
+            logZ = 0.12;
+          } else if (u1 < 0.60) {
+            const sideSign = i % 2 === 0 ? 1 : -1;
+            const uBar = 0.22 + 0.66 * u2;
+            const lx = sideSign * bLen * uBar + g1 * 0.060;
+            const ly = chi * sideSign * (0.090 * bLen + barHook(uBar) * bLen * 0.65) + g2 * 0.055;
+            x = cB * lx - sB * ly;
+            y = sB * lx + cB * ly;
+            z = g3 * 0.018;
+            sz = 0.010 + 0.012 * u0;
+            w = 0.68 * evalQuench(Math.hypot(x, y));
+            age = 7.05 + 1.15 * u0;
+          } else {
+            const tipSign = i % 2 === 0 ? 1 : -1;
+            const uTip = 0.78 + 0.24 * u2;
+            const lx = tipSign * bLen * uTip + g1 * 0.068;
+            const ly = chi * tipSign * barHook(Math.min(uTip, 1.0)) * bLen + g2 * 0.068;
+            x = cB * lx - sB * ly;
+            y = sB * lx + cB * ly;
+            z = g3 * 0.018;
+            sz = 0.012 + 0.015 * u0;
+            w = 1.25 * evalQuench(Math.hypot(x, y));
+            age = 6.65 + 0.95 * u0;
           }
         } else if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35) {
-          // Age-Coupled Roberts/Egusa Kinematic OB Drift + Flocculent Wavelet OB Clusters!
+          // Age-Coupled Roberts/Egusa Kinematic OB Drift + Jeans Clumping + Smooth Inner-Bar Continuity!
           const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
-          const rMin = 0.14 + ctx.wBar * (barTipRadius(ctx) - 0.14);
-          const r = rMin + (3.25 - Math.min(rMin, 2.5)) * Math.pow(u1, 0.80);
+          const bTip = barTipRadius(ctx);
+          const rMin = 0.12;
+          const r = rMin + (2.98 - rMin) * Math.pow(u1, 0.82);
 
           if (ctx.wFlocc > 0.15 && u0 < 0.72 * ctx.wFlocc && ctx.flocWavelets.length > 0) {
             const fw = ctx.flocWavelets[i % ctx.flocWavelets.length]!;
             const dPhi = (u1 * 2.0 - 1.0) * fw.dPhiHalf * 1.15;
             const phi = fw.phi0 + dPhi;
             const rFl = Math.max(
-              0.16,
+              0.14,
               fw.r0 * Math.exp(chi * dPhi * fw.tanPitchLocal) + 0.022 + g1 * fw.sigR * 0.52,
             );
             x = rFl * Math.cos(phi);
             y = rFl * Math.sin(phi);
             z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.024;
             sz = (0.009 + 0.016 * Math.pow(u2, 2.2)) * (1 + 0.6 * vdi);
-            w = (0.45 + 2.2 * Math.pow(u2, 2.5)) * evalQuench(rFl) * Math.exp(-0.26 * rFl);
+            const outerFadeFl = 1.0 - smoothstep01(2.35, 3.05, rFl);
+            w = (0.45 + 2.2 * Math.pow(u2, 2.5)) * outerFadeFl * evalQuench(rFl) * Math.exp(-0.38 * rFl);
             age = 6.55 + 1.15 * u2;
             logZ = Math.min(Math.max(0.08 - 0.11 * rFl, -1.3), 0.22);
           } else {
             const armK = i % ctx.armsEff;
             const kin = evalSpiralKinematics(ctx, r);
-            age = 6.45 + 1.25 * u2; // 2.8 Myr .. 50 Myr
-            const tMyr = Math.min(Math.pow(10.0, age - 6.0), 45.0);
-            const tDyn = 0.25 + tMyr * 0.032; // collapse + drift in 20 Myr dynamical units
+            age = 6.45 + 1.35 * u2;
+            const tMyr = Math.min(Math.pow(10.0, age - 6.0), 48.0);
+            const tDyn = 0.25 + tMyr * 0.032;
             const phaseOb = kin.dustPhaseRad + kin.driftPerUnitTime * tDyn;
-            const dispSpread = ((0.035 + 0.0032 * tMyr + 0.095 * p.flocc) / Math.max(r, 0.45)) * (2.0 - aBlend);
+            const dispSpread = ((0.038 + 0.0035 * tMyr + 0.095 * p.flocc) / Math.max(r, 0.45)) * (2.0 - aBlend);
             const phiTarget = spiralArmAngleAtR(ctx, armK, r, phaseOb);
             const phiDisc = 2.0 * Math.PI * u0;
             const phi = phiDisc + aBlend * wrapAnglePi(phiTarget + g1 * dispSpread - phiDisc);
             x = r * Math.cos(phi);
             y = r * Math.sin(phi);
             z = evalDiscWarpZ(ctx, r, phi) + g2 * 0.024;
-            sz = (0.010 + 0.018 * Math.pow(u0, 2.2)) * (1 + 0.7 * vdi);
+            sz = (0.010 + 0.019 * Math.pow(u0, 2.2)) * (1 + 0.7 * vdi);
             const shockMod = 1.0 - aBlend + aBlend * (0.32 + 0.78 * kin.shockGate);
-            w = (0.45 + 2.4 * Math.pow(u0, 2.6)) * shockMod * evalQuench(r) * Math.exp(-0.26 * r);
+            const jeans1 = 0.5 + 0.5 * Math.sin(r * 4.7 + 2.0 * phi + (seed % 97) * 0.13);
+            const jeans2 = 0.5 + 0.5 * Math.cos(r * 9.3 - 3.0 * phi + (seed % 53) * 0.29);
+            const clumpGapMod = Math.max(0.12, Math.pow(0.58 * jeans1 + 0.42 * jeans2, 1.65) * 1.85);
+            const barShearMod =
+              1.0 -
+              0.62 *
+                ctx.wBar *
+                smoothstep01(0.16, 0.34, r) *
+                (1.0 - smoothstep01(0.72 * bTip, 1.04 * bTip, r));
+            const outerFade = 1.0 - smoothstep01(2.35, 3.05, r);
+            w =
+              (0.45 + 2.4 * Math.pow(u0, 2.6)) *
+              shockMod *
+              clumpGapMod *
+              barShearMod *
+              outerFade *
+              evalQuench(r) *
+              Math.exp(-0.40 * r);
             logZ = Math.min(Math.max(0.08 - 0.11 * r, -1.3), 0.22);
           }
         } else {
@@ -524,9 +556,10 @@ export function emitStarClustersSubsystem(
       }
 
       w = Math.max(w, 1e-5);
-      wMaxSum += w;
 
       if (i < nObActive) {
+        const entrance = exact ? 1.0 : Math.min(Math.max(nObEff - i, 0.0), 1.0);
+        wMaxSum += entrance * w;
         const o = i * OB_STRIDE;
         scratch[o + 0] = x;
         scratch[o + 1] = y;

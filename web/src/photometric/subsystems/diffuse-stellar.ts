@@ -794,10 +794,10 @@ export function emitDiffuseStellarSubsystem(
       const fAnsae = 1.45 * barVal * (0.5 + 0.5 * rawBulge);
       const coords = new Float32Array(nBarActive * 11);
 
-      for (let i = 0; i < nBarMax; i++) {
+      for (let i = 0; i < nBarActive; i++) {
         const id = ID_BAR + i;
         const uMode = randF32(seed, STREAM_PHOTO_STELLAR, id, 6);
-        const isX2Nuc = uMode < 0.11 && barVal > 0.05;
+        const isX2Nuc = barVal > 0.45 && uMode < 0.09 * smoothstep01(0.45, 0.85, barVal);
         const u = 2.0 * randF32(seed, STREAM_PHOTO_STELLAR, id, 0) - 1.0;
         const au = Math.abs(u);
         // Ferrers n=1.5 shaft + compact apocentre-crowded ansae handles (Martinez-Valpuesta+06)
@@ -805,75 +805,81 @@ export function emitDiffuseStellarSubsystem(
           ? 0.85 * (0.35 + 0.65 * x2Unquenched)
           : Math.pow(Math.max(1.0 - 0.55 * u * u, 0.08), 1.5) +
             fAnsae * Math.exp(-Math.pow((au - 0.90) / 0.075, 2));
-        wMaxSum += wItem;
+        const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nBarEff - i, 0.0), 1.0);
+        wMaxSum += entrance * wItem;
 
-        if (i < nBarActive) {
-          const gLat = boxMullerF32(
-            randF32(seed, STREAM_PHOTO_STELLAR, id, 1),
-            randF32(seed, STREAM_PHOTO_STELLAR, id, 2),
-          );
-          const gZ = boxMullerF32(
-            randF32(seed, STREAM_PHOTO_STELLAR, id, 3),
-            randF32(seed, STREAM_PHOTO_STELLAR, id, 4),
-          );
-          const uJit = randF32(seed, STREAM_PHOTO_STELLAR, id, 5);
-          const baseHz = Math.max(p.thick * 0.72, 0.020);
-          const o = i * 11;
+        const gLat = boxMullerF32(
+          randF32(seed, STREAM_PHOTO_STELLAR, id, 1),
+          randF32(seed, STREAM_PHOTO_STELLAR, id, 2),
+        );
+        const gZ = boxMullerF32(
+          randF32(seed, STREAM_PHOTO_STELLAR, id, 3),
+          randF32(seed, STREAM_PHOTO_STELLAR, id, 4),
+        );
+        const uJit = randF32(seed, STREAM_PHOTO_STELLAR, id, 5);
+        const baseHz = Math.max(p.thick * 0.72, 0.020);
+        const o = i * 11;
 
-          if (isX2Nuc) {
-            // Orthogonal x2 ILR nuclear stellar ring (a_x2 = 0.17 R_bar, q = 0.76)
-            const th = (u + 1.0) * Math.PI;
-            const lx = (bX2 + gLat * 0.016 * bLen) * Math.cos(th);
-            const ly = (aX2 + gLat * 0.016 * bLen) * Math.sin(th);
-            const ltx = -bX2 * Math.sin(th);
-            const lty = aX2 * Math.cos(th);
-            coords[o + 0] = cB * lx - sB * ly;
-            coords[o + 1] = sB * lx + cB * ly;
-            coords[o + 2] = gZ * baseHz * 0.55;
-            coords[o + 3] = Math.max(0.042 * bLen, 0.018);
-            coords[o + 4] = Math.max(0.022 * bLen, 0.012);
-            coords[o + 5] = Math.max(baseHz * 0.55, 0.014);
-            coords[o + 6] = cB * ltx - sB * lty;
-            coords[o + 7] = sB * ltx + cB * lty;
-            coords[o + 8] = (7.45 + 1.15 * uJit) * x2Unquenched + 9.75 * (1.0 - x2Unquenched);
-            coords[o + 9] = wItem;
-            coords[o + 10] = 0.0; // standard ellipsoid on x2 ring
-          } else {
-            const hookLocal = chi * Math.sign(u || 1) * barHook(au) * bLen;
-            const hookSlope = chi * barHookDeriv(au);
-            const lx = u * bLen;
-            const barHalfWidth = bLen * 0.135 * (1.0 - 0.40 * au * au);
-            const ly = gLat * barHalfWidth + hookLocal;
+        if (isX2Nuc) {
+          // Orthogonal x2 ILR nuclear stellar ring (a_x2 = 0.22 R_bar, q = 0.80)
+          const th = (u + 1.0) * Math.PI;
+          const lx = (bX2 * 1.25 + gLat * 0.024 * bLen) * Math.cos(th);
+          const ly = (aX2 * 1.25 + gLat * 0.024 * bLen) * Math.sin(th);
+          const ltx = -bX2 * Math.sin(th);
+          const lty = aX2 * Math.cos(th);
+          coords[o + 0] = cB * lx - sB * ly;
+          coords[o + 1] = sB * lx + cB * ly;
+          coords[o + 2] = gZ * baseHz * 0.55;
+          coords[o + 3] = Math.max(0.046 * bLen, 0.020);
+          coords[o + 4] = Math.max(0.026 * bLen, 0.014);
+          coords[o + 5] = Math.max(baseHz * 0.55, 0.014);
+          coords[o + 6] = cB * ltx - sB * lty;
+          coords[o + 7] = sB * ltx + cB * lty;
+          coords[o + 8] = (7.85 + 1.15 * uJit) * x2Unquenched + 9.75 * (1.0 - x2Unquenched);
+          coords[o + 9] = wItem;
+          coords[o + 10] = 0.0; // standard ellipsoid on x2 ring
+        } else {
+          const hookLocal = chi * Math.sign(u || 1) * barHook(au) * bLen;
+          const hookSlope = chi * barHookDeriv(au);
+          const lx = u * bLen;
+          const barHalfWidth = bLen * 0.135 * (1.0 - 0.40 * au * au);
+          const ly = gLat * barHalfWidth + hookLocal;
 
-            const xBuckle = au / 0.46;
-            const peanutLobe = bp * xBuckle * xBuckle * Math.exp(-0.68 * xBuckle * xBuckle);
-            const lz =
-              gZ * baseHz * (1.0 + 0.85 * peanutLobe) +
-              Math.tanh(gZ * 1.65) * bLen * 0.24 * peanutLobe;
+          const xBuckle = au / 0.46;
+          const peanutLobe = bp * xBuckle * xBuckle * Math.exp(-0.68 * xBuckle * xBuckle);
+          const lz =
+            gZ * baseHz * (1.0 + 0.85 * peanutLobe) +
+            Math.tanh(gZ * 1.65) * bLen * 0.24 * peanutLobe;
 
-            const x = cB * lx - sB * ly;
-            const y = sB * lx + cB * ly;
-            // Blend orientation in ansae zone (|u| > 0.80) toward azimuthal handle arc!
-            const wAnsaeArc = smoothstep01(0.78, 0.94, au) * 0.48;
-            const barTx = cB - sB * hookSlope;
-            const barTy = sB + cB * hookSlope;
-            const phiWorld = Math.atan2(y, x);
-            const arcTx = -chi * Math.sin(phiWorld);
-            const arcTy = chi * Math.cos(phiWorld);
-            const isAnsa = smoothstep01(0.76, 0.92, au);
+          const x = cB * lx - sB * ly;
+          const y = sB * lx + cB * ly;
+          // Blend orientation in ansae zone (|u| > 0.80) toward azimuthal handle arc!
+          const wAnsaeArc = smoothstep01(0.78, 0.94, au) * 0.48;
+          const barTx = cB - sB * hookSlope;
+          const barTy = sB + cB * hookSlope;
+          const phiWorld = Math.atan2(y, x);
+          const arcTx = -chi * Math.sin(phiWorld);
+          const arcTy = chi * Math.cos(phiWorld);
+          const isAnsa = smoothstep01(0.76, 0.92, au);
+          // ~15% intermediate-age (0.6-2.0 Gyr A/F stars) bar disc-trapped population prevents pitch-black UV bar holes!
+          const barAge =
+            uMode > 0.85
+              ? 8.78 + 0.52 * uJit
+              : au > 0.80
+                ? 9.18 + (uJit - 0.5) * 0.4
+                : 9.82 + (uJit - 0.5) * 0.22;
 
-            coords[o + 0] = x;
-            coords[o + 1] = y;
-            coords[o + 2] = lz;
-            coords[o + 3] = Math.max((0.098 - 0.036 * isAnsa) * bLen, 0.032);
-            coords[o + 4] = Math.max((0.050 * (1.0 - 0.22 * au) + 0.018 * isAnsa) * bLen, 0.022);
-            coords[o + 5] = Math.max(baseHz * (0.72 + 0.9 * peanutLobe), 0.018);
-            coords[o + 6] = barTx * (1.0 - wAnsaeArc) + arcTx * wAnsaeArc;
-            coords[o + 7] = barTy * (1.0 - wAnsaeArc) + arcTy * wAnsaeArc;
-            coords[o + 8] = au > 0.80 ? 9.18 + (uJit - 0.5) * 0.4 : 9.84 + (uJit - 0.5) * 0.2;
-            coords[o + 9] = wItem;
-            coords[o + 10] = 2.26; // boxy generalized superellipsoid norm
-          }
+          coords[o + 0] = x;
+          coords[o + 1] = y;
+          coords[o + 2] = lz;
+          coords[o + 3] = Math.max((0.098 - 0.036 * isAnsa) * bLen, 0.032);
+          coords[o + 4] = Math.max((0.050 * (1.0 - 0.22 * au) + 0.018 * isAnsa) * bLen, 0.022);
+          coords[o + 5] = Math.max(baseHz * (0.72 + 0.9 * peanutLobe), 0.018);
+          coords[o + 6] = barTx * (1.0 - wAnsaeArc) + arcTx * wAnsaeArc;
+          coords[o + 7] = barTy * (1.0 - wAnsaeArc) + arcTy * wAnsaeArc;
+          coords[o + 8] = barAge;
+          coords[o + 9] = wItem;
+          coords[o + 10] = 2.26; // boxy generalized superellipsoid norm
         }
       }
 
@@ -933,13 +939,14 @@ export function emitDiffuseStellarSubsystem(
       const isR1Perp = (seed & 1) === 0;
       const totRingLum = totalStellarLum1e6LsunR * wRing;
 
-      // Full-catalog weight normalization so OLR ring fades in smoothly without dimming inner ring abruptly
-      let ringWMax = 0.0;
-      for (let i = 0; i < nRingMax; i++) {
+      // Active entrance-weighted normalization so ring conserves 100.00% of `totRingLum`!
+      let ringWActive = 0.0;
+      for (let i = 0; i < nRingActive; i++) {
+        const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nRingEff - i, 0.0), 1.0);
         const isOlrSlot = !p.unrestricted && p.nRings <= 1 && i % 3 === 2;
-        ringWMax += isOlrSlot ? 0.78 * wOlrGate : 1.12;
+        ringWActive += entrance * (isOlrSlot ? 0.78 * wOlrGate : 1.12);
       }
-      const denomRing = Math.max(ringWMax, 1e-12);
+      const denomRing = Math.max(ringWActive, 1e-12);
 
       for (let i = 0; i < nRingActive; i++) {
         const id = ID_RING + i;

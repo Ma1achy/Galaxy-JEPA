@@ -57,7 +57,7 @@ def test_6_empirical_galaxy_scaling_relations() -> None:
 
 def test_7_lod_and_module_toggle_conservation_harness() -> None:
     res = check_lod_and_module_conservation()
-    # LOD L0->L2 4-ary splitting conservation must hold strictly (< 1.5%)
+    # LOD L0->L2 4-ary splitting conservation and ALL module toggles must hold strictly (<= 1.5%)
     assert abs(res["lod_l0_to_l2_flux_ratio"] - 1.0) <= 0.015
     assert "no_hii" in res["module_toggle_stellar_r_drifts"]
-    assert res["verdict"] in ("correct", "wrong")
+    assert res["passed"], f"Module toggle / LOD flux conservation test failed: {res}"

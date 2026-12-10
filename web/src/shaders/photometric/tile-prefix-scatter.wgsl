@@ -113,15 +113,15 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
   let tiles_x_i = i32(tiles_x_u);
   let tiles_y_i = i32(u32(obs.tile_cfg.y));
 
-  // Size-prioritized splat quantile rank q16 in [0, 65535]:
-  // Wide multi-tile background splats (L0/L1/L2 diffuse discs & large clouds) shift q16 toward 0
-  // so they NEVER drop out mid-screen along a 16x16 diagonal macro_cnt contour at 32x..4096x zoom!
+  // Unbiased uniform Horvitz-Thompson splat quantile rank q16 in [0, 65535]:
+  // Every macro splat shares identical inclusion probability pi = keep_s / cnt_s so `tile_mult = cnt / keep`
+  // preserves exact relative flux and colour across diffuse old discs, H II regions, and OB clusters!
   var h_id = (idx * 747796405u + 2891336453u);
   h_id = ((h_id >> ((h_id >> 28u) + 4u)) ^ h_id) * 277803737u;
   h_id = h_id ^ (h_id >> 22u);
+  let q16_unif = h_id & 0xffffu;
   let span_tiles = u32(max((utx1 - utx0) + (uty1 - uty0), 0));
-  let size_prio_shift = min(span_tiles >> 1u, 13u);
-  let q16 = (h_id & 0xffffu) >> size_prio_shift;
+  let q16_multi = q16_unif >> min(span_tiles, 12u);
 
   let ty_lo = max(uty0, 0);
   let ty_hi = min(uty1, tiles_y_i - 1);
@@ -137,23 +137,26 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
       if (cap == 0u) {
         continue;
       }
-      let macro_cnt = tile_counts[2u * t];
-      let star_cnt = tile_counts[2u * t + 1u];
-      let budgets = compute_tile_budgets(cap, macro_cnt, star_cnt);
+      let multi_cnt = tile_counts[2u * t];
+      let single_cnt = tile_counts[2u * t + 1u];
+      let budgets = compute_tile_budgets(cap, multi_cnt, single_cnt);
 
       if (prio_tag == 1u) {
-        if (macro_cnt > budgets.x) {
-          let cnt_s = min(macro_cnt, 65535u);
-          let keep_s = min(budgets.x, cnt_s);
-          if (q16 * cnt_s >= keep_s * 65536u) {
+        // Multi-tile splat (`m_mult === 1.0`): wide splats (`span_tiles >= 3`) shift `q16_multi -> 0` so they
+        // NEVER drop out at a 16x16 tile boundary even under extreme >4,096 core pile-up!
+        if (multi_cnt > budgets.x) {
+          let cnt_m = min(multi_cnt, 65535u);
+          let keep_m = min(budgets.x, cnt_m);
+          if (q16_multi * cnt_m >= keep_m * 65536u) {
             continue;
           }
         }
       } else {
-        if (star_cnt > budgets.y) {
-          let cnt_s = min(star_cnt, 65535u);
+        // Strictly single-tile splat (zero on all 4 tile borders): seam-free unbiased quantile thinning when tot > 4,096
+        if (single_cnt > budgets.y) {
+          let cnt_s = min(single_cnt, 65535u);
           let keep_s = min(budgets.y, cnt_s);
-          if (keep_s == 0u || (q16 * cnt_s >= keep_s * 65536u)) {
+          if (keep_s == 0u || (q16_unif * cnt_s >= keep_s * 65536u)) {
             continue;
           }
         }

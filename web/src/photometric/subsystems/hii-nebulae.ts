@@ -107,7 +107,6 @@ export function emitHiiNebulaeSubsystem(
     let weight = 1.0;
     let q: [number, number, number, number] = [0, 0, 0, 1];
     let logZ = 0.02;
-    let pdrMult = 1.0;
 
     if (dynMerger) {
       const sc = dynMerger.scaleFactor;
@@ -126,7 +125,6 @@ export function emitHiiNebulaeSubsystem(
         z = dynMerger.overlapCentre[2] + g3 * 0.055 * sc;
         size = (0.024 + 0.048 * Math.pow(u2, 2.2)) * sc;
         weight = 2.95;
-        pdrMult = 1.65;
         q = quatFromTangentAndNormal(px, py, 0);
       } else {
         const pool = dynMerger.gasTracers.length > 0 ? dynMerger.gasTracers : dynMerger.tracers;
@@ -169,7 +167,9 @@ export function emitHiiNebulaeSubsystem(
       // Route 85% of H II into the tilted polar ring when host is an armless S0/E (fixes face-on disc leak!)
       const polarMult = ctx.armsEff === 0 ? 0.86 : 0.48;
       const polarShare = polarMult * polar;
-      const barShare = 0.24 * Math.min(Math.max(p.bar, 0), 1.0) * (1.0 - ctx.wEllip);
+      // Gate nuclear ILR rings & bar-tip ansae strictly to genuinely barred discs (bar > 0.45),
+      // eliminating the twin glowing nuclear eyes on unbarred/weakly-barred spirals!
+      const barShare = 0.18 * smoothstep01(0.45, 0.85, p.bar) * (1.0 - ctx.wEllip);
 
       let cursor = collShare;
       if (collShare > 1e-4 && uMode < cursor) {
@@ -263,71 +263,80 @@ export function emitHiiNebulaeSubsystem(
         q = quatFromTangentAndNormal(-Math.sin(phi), ct * Math.cos(phi), st * Math.cos(phi), 0, -st, ct);
         logZ = -0.35;
       } else if (barShare > 1e-4 && uMode < (cursor += barShare)) {
-        // Orthogonal x2 ILR Nuclear Starburst Ring (with Kenney+92 Twin-Peaks Hotspots) + Bar-Tip Ansae!
-        // Note: High-shear mid-bar shaft suppresses SF (Reynaud & Downes 1998)!
+        // Clumpy x2 ILR Nuclear Ring (35%), Offset Leading Bar-Shock SF (25%), and Dispersed Bar-Tip Ansae (40%)!
         const bLen = Math.max(p.barLen, 0.25);
         const cB = Math.cos(ctx.barAngleRad);
         const sB = Math.sin(ctx.barAngleRad);
-        const aX2 = 0.17 * bLen;
-        const bX2 = 0.76 * aX2;
-        if (u1 < 0.62) {
+        const aX2 = 0.22 * bLen;
+        const bX2 = 0.80 * aX2;
+        if (u1 < 0.35) {
           const th = 2.0 * Math.PI * u2;
-          const lx = (bX2 + g1 * 0.015 * bLen) * Math.cos(th);
-          const ly = (aX2 + g2 * 0.015 * bLen) * Math.sin(th);
+          const lx = (bX2 + g1 * 0.032 * bLen) * Math.cos(th);
+          const ly = (aX2 + g2 * 0.032 * bLen) * Math.sin(th);
           x = cB * lx - sB * ly;
           y = sB * lx + cB * ly;
-          z = g3 * 0.015;
-          const twinPeaks = 1.0 + 0.95 * Math.pow(Math.cos(th - (Math.PI * 0.5 - 0.35 * chi)), 2);
-          size = 0.020 + 0.020 * uPareto;
-          weight = 1.85 * twinPeaks * evalQuench(Math.hypot(x, y));
-          pdrMult = 2.2;
+          z = g3 * 0.018;
+          const ringClump = 0.65 + 0.55 * Math.pow(0.5 + 0.5 * Math.cos(3.0 * th + 1.1), 2);
+          size = 0.024 + 0.024 * uPareto;
+          weight = 1.15 * ringClump * evalQuench(Math.hypot(x, y));
           q = quatFromTangentAndNormal(
             cB * (-bX2 * Math.sin(th) * chi) - sB * (aX2 * Math.cos(th) * chi),
             sB * (-bX2 * Math.sin(th) * chi) + cB * (aX2 * Math.cos(th) * chi),
             0,
           );
-        } else {
-          const tipSign = i % 2 === 0 ? 1 : -1;
-          const uTip = 0.90 + 0.10 * u2;
-          const lx = tipSign * bLen * uTip + g1 * 0.048;
-          const ly = chi * tipSign * barHook(uTip) * bLen + g2 * 0.048;
+        } else if (u1 < 0.60) {
+          // Subdued star formation along offset leading bar dust-lane shocks (fills inner bar naturally in UV!)
+          const sideSign = i % 2 === 0 ? 1 : -1;
+          const uBar = 0.24 + 0.64 * u2;
+          const lx = sideSign * bLen * uBar + g1 * 0.055;
+          const ly = chi * sideSign * (0.085 * bLen + barHook(uBar) * bLen * 0.65) + g2 * 0.052;
           x = cB * lx - sB * ly;
           y = sB * lx + cB * ly;
           z = g3 * 0.018;
-          size = 0.032 + 0.028 * uPareto;
-          weight = 1.80 * evalQuench(Math.hypot(x, y));
-          pdrMult = 1.45;
+          size = 0.020 + 0.022 * uPareto;
+          weight = 0.62 * evalQuench(Math.hypot(x, y));
+          q = quatFromTangentAndNormal(cB * sideSign, sB * sideSign, 0);
+        } else {
+          const tipSign = i % 2 === 0 ? 1 : -1;
+          const uTip = 0.78 + 0.24 * u2;
+          const lx = tipSign * bLen * uTip + g1 * 0.072;
+          const ly = chi * tipSign * barHook(Math.min(uTip, 1.0)) * bLen + g2 * 0.072;
+          x = cB * lx - sB * ly;
+          y = sB * lx + cB * ly;
+          z = g3 * 0.022;
+          size = 0.036 + 0.032 * uPareto;
+          weight = 1.25 * evalQuench(Math.hypot(x, y));
           q = quatFromTangentAndNormal(-sB * chi, cB * chi, 0);
         }
       } else if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35) {
-        // Roberts (1969) / Egusa+09 Downstream H II Complexes + Bimodal Feather Rollup-Tip Beads + Flocculent Fleece!
+        // Roberts (1969) / Egusa+09 Downstream H II Complexes + Diffuse Ionised Gas (DIG, ~33% of splats)
+        // + Multi-Scale Jeans Clumping / Gaps + Smooth Bar-Interior Continuity (ZERO circular UV black hole!)
         const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
-        const rMin = 0.14 + ctx.wBar * (barTipRadius(ctx) - 0.14);
-        // Keep radial position r INVARIANT to quenchRadius (quench fades weight in-place, never pushing a fake ring!)
-        const rDraw = rMin + (3.18 - Math.min(rMin, 2.4)) * Math.pow(u1, 0.78);
+        const bTip = barTipRadius(ctx);
+        const rMin = 0.12;
+        const rDraw = rMin + (2.95 - rMin) * Math.pow(u1, 0.82);
+        const isDig = i % 3 === 0;
         let tang = 0;
         let shockMod = 1.0;
 
         if (ctx.wFlocc > 0.15 && u2 < 0.72 * ctx.wFlocc && ctx.flocWavelets.length > 0) {
           const fw = ctx.flocWavelets[i % ctx.flocWavelets.length]!;
-          const dPhi = (u1 * 2.0 - 1.0) * fw.dPhiHalf * 1.15;
+          const dPhi = (u1 * 2.0 - 1.0) * fw.dPhiHalf * (isDig ? 1.55 : 1.15);
           const phi = fw.phi0 + dPhi;
-          // H II sits on outer convex downstream edge (+0.016 h_R) of sheared flocculent wavelet
           const rFl = Math.max(
-            0.16,
-            fw.r0 * Math.exp(chi * dPhi * fw.tanPitchLocal) + 0.016 + g1 * fw.sigR * 0.45,
+            0.14,
+            fw.r0 * Math.exp(chi * dPhi * fw.tanPitchLocal) + 0.016 + g1 * fw.sigR * (isDig ? 0.95 : 0.45),
           );
           x = rFl * Math.cos(phi);
           y = rFl * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.020;
+          z = evalDiscWarpZ(ctx, rFl, phi) + g2 * (isDig ? 0.052 : 0.020);
           tang = evalFlocculentResponse(ctx, rFl, phi, 0.016).tangentAngle;
-        } else if (u2 < 0.24 * aBlend && ctx.spurs.length > 0) {
-          // Bimodal feather placement: 40% near arm-feather junction, 60% at KH rollup tips!
+        } else if (!isDig && u2 < 0.24 * aBlend && ctx.spurs.length > 0) {
           const sIdx = i % ctx.spurs.length;
           const sBimodal = uPareto < 0.4 ? 0.06 + 0.22 * u1 : 0.56 + 0.40 * u1;
           const pt = evalSpurPoint(ctx, sIdx, sBimodal, -chi * 0.022);
           const phiDisc = 2.0 * Math.PI * u1;
-          const phi = phiDisc + aBlend * wrapAnglePi(pt.phi + g1 * 0.028 - phiDisc);
+          const phi = phiDisc + aBlend * wrapAnglePi(pt.phi + g1 * 0.032 - phiDisc);
           x = pt.r * Math.cos(phi);
           y = pt.r * Math.sin(phi);
           z = evalDiscWarpZ(ctx, pt.r, phi) + g2 * 0.020;
@@ -335,25 +344,53 @@ export function emitHiiNebulaeSubsystem(
         } else {
           const armK = i % ctx.armsEff;
           const kin = evalSpiralKinematics(ctx, rDraw);
-          // Drift downstream from dust shock by t_coll (0.24 ~ 4.8 Myr) + t_HII!
-          const phaseHii = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tHiiDyn);
+          const phaseHii = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tHiiDyn + (isDig ? 0.22 : 0.0));
           const phiTarget = spiralArmAngleAtR(ctx, armK, rDraw, phaseHii);
           const scatterPhi =
-            ((0.032 + 0.085 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) * (2.2 - 1.2 * aBlend);
+            ((0.038 + 0.095 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) *
+            (2.2 - 1.15 * aBlend) *
+            (isDig ? 2.4 : 1.0);
           const phiDisc = 2.0 * Math.PI * u2;
-          const phi = phiDisc + aBlend * wrapAnglePi(phiTarget + g1 * scatterPhi - phiDisc);
+          const armConfine = isDig ? aBlend * 0.68 : aBlend;
+          const phi = phiDisc + armConfine * wrapAnglePi(phiTarget + g1 * scatterPhi - phiDisc);
           x = rDraw * Math.cos(phi);
           y = rDraw * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, rDraw, phi) + g2 * 0.022;
+          z = evalDiscWarpZ(ctx, rDraw, phi) + g2 * (isDig ? 0.056 : 0.022);
           const pitchLoc = Math.atan(ctx.tanPitch * (ctx.arms[armK]?.pitchMult ?? 1));
           tang = phi + chi * (Math.PI * 0.5 - pitchLoc);
           shockMod = 1.0 - aBlend + aBlend * (0.28 + 0.85 * kin.shockGate);
         }
         q = quatFromTangentAndNormal(Math.cos(tang), Math.sin(tang), 0);
         const rCur = Math.hypot(x, y);
-        const massDraw = 0.28 + 3.4 * Math.pow(uPareto, 3.2) * (1.0 + 1.3 * vdi);
-        size = (0.012 + 0.026 * Math.pow(uPareto, 2.2)) * (1.0 + 0.55 * vdi);
-        weight = massDraw * shockMod * evalQuench(rCur) * Math.exp(-0.27 * rCur);
+        const phiCur = Math.atan2(y, x);
+        // Multi-scale Jeans fragmentation & gap modulation (breaks uniform stencil arm ribbons into clumpy complexes!)
+        const jeans1 = 0.5 + 0.5 * Math.sin(rCur * 4.7 + 2.0 * phiCur + (seed % 97) * 0.13);
+        const jeans2 = 0.5 + 0.5 * Math.cos(rCur * 9.3 - 3.0 * phiCur + (seed % 53) * 0.29);
+        const clumpGapMod = isDig
+          ? 0.72 + 0.55 * jeans1
+          : Math.max(0.08, Math.pow(0.58 * jeans1 + 0.42 * jeans2, 1.85) * 1.95);
+        // Soft mid-bar shear suppression instead of a hard rMin circular void!
+        const barShearMod =
+          1.0 -
+          0.66 *
+            ctx.wBar *
+            smoothstep01(0.16, 0.34, rCur) *
+            (1.0 - smoothstep01(0.72 * bTip, 1.04 * bTip, rCur));
+        const outerFade = 1.0 - smoothstep01(2.35, 3.05, rCur);
+        const massDraw = isDig
+          ? 0.88 + 0.65 * uPareto
+          : 0.24 + 3.6 * Math.pow(uPareto, 3.3) * (1.0 + 1.3 * vdi);
+        size = isDig
+          ? (0.048 + 0.052 * uPareto) * (1.0 + 0.35 * vdi)
+          : (0.012 + 0.028 * Math.pow(uPareto, 2.2)) * (1.0 + 0.55 * vdi);
+        weight =
+          massDraw *
+          shockMod *
+          clumpGapMod *
+          barShearMod *
+          outerFade *
+          evalQuench(rCur) *
+          Math.exp(-0.42 * rCur);
         logZ = Math.min(Math.max(0.1 - 0.11 * rCur, -1.35), 0.22);
       } else {
         const r = 0.12 + 2.25 * Math.sqrt(u1);
@@ -370,9 +407,10 @@ export function emitHiiNebulaeSubsystem(
     }
 
     weight = Math.max(weight, 1e-5);
-    wMaxSum += weight;
 
     if (i < nActive) {
+      const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
+      wMaxSum += entrance * weight;
       const o = i * HII_STRIDE;
       scratch[o + 0] = x;
       scratch[o + 1] = y;
@@ -381,7 +419,7 @@ export function emitHiiNebulaeSubsystem(
       scratch[o + 4] = weight;
       scratch[o + 5] = age;
       scratch[o + 6] = logZ;
-      scratch[o + 7] = 0.052 * Math.max(p.dust, 0.0) * pdrMult;
+      scratch[o + 7] = i % 3 === 0 ? 1.0 : 0.0; // DIG flag (1 = Diffuse Ionised Gas, 0 = Stromgren H II shell)
       scratch[o + 8] = q[0];
       scratch[o + 9] = q[1];
       scratch[o + 10] = q[2];
@@ -404,10 +442,10 @@ export function emitHiiNebulaeSubsystem(
     const rSize = scratch[o + 3] ?? 0.025;
     const rAge = scratch[o + 5] ?? 6.25;
     const rLogZ = scratch[o + 6] ?? 0.0;
-    const pdrTau = entrance * (scratch[o + 7] ?? 0);
+    const isDigSplat = (scratch[o + 7] ?? 0) > 0.5;
 
     // Register bright Giant H II anchors (`kind = 2`) for deep-zoom ionizing OB trapezia & pillars!
-    if (ctx.anchors.length < 1600 && rSize >= 0.018 && entrance > 0.35) {
+    if (!isDigSplat && ctx.anchors.length < 1600 && rSize >= 0.018 && entrance > 0.35) {
       ctx.anchors.push({
         x: rx,
         y: ry,
@@ -424,23 +462,24 @@ export function emitHiiNebulaeSubsystem(
       x: rx,
       y: ry,
       z: rz,
-      sx: rSize * 1.22,
-      sy: rSize * 0.92,
-      sz: rSize * 0.76,
+      sx: rSize * (isDigSplat ? 1.45 : 1.22),
+      sy: rSize * (isDigSplat ? 1.18 : 0.92),
+      sz: rSize * (isDigSplat ? 1.15 : 0.76),
       qx: scratch[o + 8] ?? 0,
       qy: scratch[o + 9] ?? 0,
       qz: scratch[o + 10] ?? 0,
       qw: scratch[o + 11] ?? 1,
       lum1e6Lsun: lum,
-      u0: rAge,
+      u0: isDigSplat ? Math.min(rAge + 0.16, 6.62) : rAge,
       u1: rLogZ,
-      tauV0: pdrTau,
-      microDetail: 1.2,
-      dustOrNeb: 0.96,
+      // Keep dust extinction strictly in `ARCHETYPE_FRACTAL_DUST` so H II module toggling conserves 100.00% stellar luminosity!
+      tauV0: 0,
+      microDetail: isDigSplat ? 0.35 : 1.2,
+      dustOrNeb: isDigSplat ? 0.88 : 0.96,
       clsId: 2,
       component: SplatComponent.CLUMP,
       archetype: SplatArchetype.HII_NEBULA,
-      isDustExtinction: pdrTau > 1e-5,
+      isDustExtinction: false,
       seedId: 50000 + (scratch[o + 12] ?? i),
     });
   }

@@ -9,8 +9,8 @@ const ARCHETYPE_POINT_STAR: u32 = 4u;
 const ARCHETYPE_AGN_OUTFLOW: u32 = 5u;
 
 const TILE_SIZE_PX: u32 = 16u;
-// 2,048 sorted primitives per 16x16 tile = 16,384 B workgroup SRAM in Pass 4 -> 2x GPU core occupancy on Apple Silicon!
-const MAX_PRIMS_PER_TILE: u32 = 2048u;
+// 4,096 sorted primitives per 16x16 tile packed as 32-bit (depth13 << 19 | idx19) in 16,384 B shared SRAM!
+const MAX_PRIMS_PER_TILE: u32 = 4096u;
 const SPIKE_MACRO_TILE_PX: u32 = 64u;
 
 // Dual-Cascade 3D Extinction Volume dimensions (Cascade 0: z in [1..30]; Cascade 1: z in [33..62])
@@ -370,7 +370,7 @@ fn phase_draine_hg(cos_theta: f32, g: f32) -> f32 {
   return 0.86 * p_fwd + 0.14 * p_bck;
 }
 
-// Wrenninge 3-octave multi-scattering + Draine (2003) 3-band albedo + Nubis2 forward powder-sugar rim
+// Hillaire (2015) closed-form step-integrated 3-octave multi-scattering + Draine (2003) 3-band albedo & g(lambda)
 fn eval_volumetric_inscatter_rgb(
   dtau_v: f32,
   tau_shadow_v: f32,
@@ -378,24 +378,45 @@ fn eval_volumetric_inscatter_rgb(
   irradiance_rgb: vec3<f32>,
   k_ext: vec3<f32>,
   albedo_rgb: vec3<f32>,
-  g_mean: f32,
+  g_rgb: vec3<f32>,
   ms_boost: f32,
 ) -> vec3<f32> {
-  let powder = 1.0 + 0.85 * (1.0 - exp(-2.2 * dtau_v)) * clamp(0.5 * (1.0 + cos_theta), 0.0, 1.0);
-  let b_ms = 0.58 * clamp(ms_boost, 0.2, 1.6);
+  let tau_step_rgb = min(dtau_v * k_ext, vec3<f32>(30.0));
+  let one_minus_trans = vec3<f32>(1.0) - exp(-tau_step_rgb);
+  // Bounded dark-edge self-occlusion factor in [0.68, 1.0] (never exceeds 1.0 or violates energy conservation)
+  let powder = mix(
+    0.68 + 0.32 * (1.0 - exp(-1.8 * dtau_v)),
+    1.0,
+    clamp(0.5 * (1.0 + cos_theta), 0.0, 1.0),
+  );
+  let tau_sh_rgb = min(tau_shadow_v * k_ext, vec3<f32>(24.0));
+  let ms_occ_gate = vec3<f32>(1.0) - exp(-tau_sh_rgb);
+  let b_ms = 0.50 * clamp(ms_boost, 0.2, 1.6);
+
   var sum_ms = vec3<f32>(0.0);
   var a_n = 1.0;
   var c_n = 1.0;
   var w_oct = albedo_rgb;
+  var ph0 = vec3<f32>(1.0);
   for (var n: u32 = 0u; n < 3u; n = n + 1u) {
     let atten = exp(-min(tau_shadow_v * a_n * k_ext, vec3<f32>(24.0)));
-    let ph = phase_draine_hg(cos_theta, g_mean * c_n);
-    sum_ms = sum_ms + w_oct * atten * ph;
+    let ph = vec3<f32>(
+      phase_draine_hg(cos_theta, g_rgb.x * c_n),
+      phase_draine_hg(cos_theta, g_rgb.y * c_n),
+      phase_draine_hg(cos_theta, g_rgb.z * c_n),
+    );
+    if (n == 0u) {
+      ph0 = ph;
+      sum_ms = sum_ms + w_oct * atten * ph;
+    } else {
+      sum_ms = sum_ms + (w_oct * ms_occ_gate) * atten * ph;
+    }
     a_n = a_n * 0.52;
     c_n = c_n * 0.55;
     w_oct = w_oct * (albedo_rgb * b_ms);
   }
-  return (dtau_v * k_ext) * (powder * sum_ms * irradiance_rgb);
+  let eff_scatter = min(powder * sum_ms, vec3<f32>(0.92) * max(ph0, vec3<f32>(1.0)));
+  return one_minus_trans * (eff_scatter * irradiance_rgb);
 }
 
 // Unpack signed 16-bit tile coordinate biased by +32768
@@ -446,18 +467,18 @@ fn conic_row_tile_span_i32(
   return vec2<i32>(c0, c1);
 }
 
-fn compute_tile_budgets(cap: u32, macro_cnt: u32, star_cnt: u32) -> vec2<u32> {
+// Slot 0 (`multi_cnt`): splats crossing >= 1 tile border (NEVER thinned per-tile, multiplier === 1.0 -> zero 16x16 seams!).
+// Slot 1 (`single_cnt`): splats strictly inside a single 16x16 tile (zero at all 4 tile borders; thinnable if tot > cap).
+fn compute_tile_budgets(cap: u32, multi_cnt: u32, single_cnt: u32) -> vec2<u32> {
   if (cap == 0u) {
     return vec2<u32>(0u, 0u);
   }
-  if (macro_cnt + star_cnt <= cap) {
-    return vec2<u32>(macro_cnt, star_cnt);
+  if (multi_cnt + single_cnt <= cap) {
+    return vec2<u32>(multi_cnt, single_cnt);
   }
-  let eff_cap = max((cap * 30u) >> 5u, 16u);
-  let macro_floor = min(macro_cnt, (eff_cap * 3u) / 4u);
-  let star_keep = min(star_cnt, eff_cap - macro_floor);
-  let macro_keep = min(macro_cnt, eff_cap - star_keep);
-  return vec2<u32>(max(macro_keep, 1u), star_keep);
+  let multi_keep = min(multi_cnt, cap);
+  let single_keep = cap - multi_keep;
+  return vec2<u32>(multi_keep, single_keep);
 }
 
 fn erf_approx_f32(x: f32) -> f32 {

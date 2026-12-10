@@ -138,7 +138,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 
   let k_ext = obs.k_ext_flags.xyz;
   let albedo_rgb = u_vol.albedo_g.xyz;
-  let g_mean = u_vol.albedo_g.w;
+  let g_rgb = u_vol.hg_g_cnt.xyz;
   let halo_c = u_vol.ambient_cfg.xyz;
 
   var accum_shaft = vec3<f32>(0.0);
@@ -162,20 +162,20 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     let r_cyl = length(rel_h.xy);
     let r_sph = max(length(rel_h), 1e-3);
     let turb_wisp = 0.58 + 0.84 * textureSampleLevel(t_turb3d, s_turb3d, p_m * 0.34, 0.0).w;
-    var kv_amb = dust_param * 0.135 * exp(-r_cyl / 1.95) * exp(-abs(rel_h.z) / 0.78) * turb_wisp;
+    var kv_amb = dust_param * 0.085 * exp(-r_cyl / 1.95) * exp(-abs(rel_h.z) / 0.78) * turb_wisp;
     if (agn_str > 0.02) {
       let c_cone = abs(dot(rel_h / r_sph, u_vol.agn_cone.xyz));
       let cone_env = smoothstep(u_vol.agn_cone.w - 0.12, min(u_vol.agn_cone.w + 0.08, 0.995), c_cone);
-      kv_amb = kv_amb + agn_str * 0.24 * cone_env * exp(-r_sph / 2.4) * turb_wisp;
+      kv_amb = kv_amb + agn_str * 0.22 * cone_env * exp(-r_sph / 2.4) * turb_wisp;
     }
 
-    // Effective shaft scattering density combines tenuous ambient medium + fine splatted dust rims
-    let kv_scat = kv_amb + 0.42 * min(kv_grid, 2.6);
+    // Scatter strictly from the tenuous halo/cavity medium `kv_amb` (splatted dust `kv_grid` scatters in Pass 5,
+    // preventing double-counted single scattering!) while attenuating along `dtau_tot = (kv_grid + kv_amb) * dt`.
     let dtau_grid = kv_grid * dt;
-    let dtau_scat = kv_scat * dt;
+    let dtau_scat = kv_amb * dt;
+    let dtau_tot = dtau_grid + dtau_scat;
 
     if (dtau_scat > 1e-5) {
-      // Pick Slot 0 (Primary Bulge / AGN) + best secondary local light (OB cluster / companion core) at p_m
       var best_sec: u32 = 0u;
       var best_sec_irr = 0.0;
       for (var li: u32 = 1u; li < n_lights; li = li + 1u) {
@@ -189,6 +189,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
         }
       }
 
+      let one_minus_tr = vec3<f32>(1.0) - exp(-min(dtau_tot * k_ext, vec3<f32>(24.0)));
+      let amb_frac = dtau_scat / max(dtau_tot, 1e-6);
       var step_inscatter = vec3<f32>(0.0);
       for (var pick: u32 = 0u; pick < 2u; pick = pick + 1u) {
         if (pick == 1u && best_sec == 0u) {
@@ -202,30 +204,29 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
         let to_l = l_pos_eff - p_m;
         let d2_raw = dot(to_l, to_l);
         let inv_d = inverseSqrt(max(d2_raw, 1e-6));
-        let l_hat = to_l * inv_d; // cloud -> light
+        let l_hat = to_l * inv_d;
         let cone_fac = eval_agn_bicone_factor(-l_hat, u_vol.agn_cone, lp.flux_cone.w);
         let irr_rgb = lp.flux_cone.xyz * (cone_fac / (d2_raw + lp.pos_rad.w));
         if (max(irr_rgb.x, max(irr_rgb.y, irr_rgb.z)) <= 1e-6) {
           continue;
         }
 
-        let tau_sh = march_shadow_tau_5tap(p_m, l_pos_eff, lp.pos_rad.w) * 1.35;
-        // Forward scattering when backlit: camera -> cloud `d_gal` aligns with cloud -> light `l_hat`?
-        // Wait: photon travels from light -> cloud along `-l_hat`, and scatters along `d_gal`? NO!
-        // Photon travels from light -> cloud (`-l_hat`), then from cloud -> camera (`-d_gal`)!
-        // Scattering deflection cosine is `dot(-l_hat, -d_gal) = dot(l_hat, d_gal)` (+1 when light is behind cloud!).
+        let tau_sh = march_shadow_tau_5tap(p_m, l_pos_eff, lp.pos_rad.w);
         let cos_th = dot(l_hat, d_gal);
-        let ph = phase_draine_hg(cos_th, g_mean);
+        let ph = vec3<f32>(
+          phase_draine_hg(cos_th, g_rgb.x),
+          phase_draine_hg(cos_th, g_rgb.y),
+          phase_draine_hg(cos_th, g_rgb.z),
+        );
         let shadow_rgb = exp(-min(tau_sh * k_ext, vec3<f32>(22.0)));
-        step_inscatter = step_inscatter + (dtau_scat * k_ext) * albedo_rgb * shadow_rgb * irr_rgb * ph;
+        step_inscatter = step_inscatter + (one_minus_tr * amb_frac) * albedo_rgb * shadow_rgb * irr_rgb * ph;
       }
 
-      let step_phi = self_atten_phi(dtau_grid * k_ext);
-      accum_shaft = accum_shaft + trans_view * step_inscatter * step_phi;
+      accum_shaft = accum_shaft + trans_view * step_inscatter;
     }
 
-    if (dtau_grid > 1e-5) {
-      trans_view = trans_view * exp(-min(dtau_grid * k_ext, vec3<f32>(24.0)));
+    if (dtau_tot > 1e-5) {
+      trans_view = trans_view * exp(-min(dtau_tot * k_ext, vec3<f32>(24.0)));
       tau_view_grid = tau_view_grid + dtau_grid;
     }
   }

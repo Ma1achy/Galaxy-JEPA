@@ -599,7 +599,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
         qz: 0,
         qw: 1,
         lum1e6Lsun: lumScale,
-        u0: 8.15,
+        u0: 9.58,
         u1: 0.0,
         tauV0: 0,
         microDetail: 0,
@@ -630,8 +630,8 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
         qz: 0,
         qw: 1,
         lum1e6Lsun: (params.intrinsicLum1e6LsunR / 18000) * (12 + 65 * Math.pow(uL, 2.6)),
-        u0: 8.6 + 1.45 * uA,
-        u1: -0.1,
+        u0: uA > 0.92 ? 8.85 + 0.35 * uA : 9.42 + 0.68 * uA,
+        u1: -0.08,
         tauV0: 0,
         microDetail: 0,
         dustOrNeb: 0,
@@ -815,7 +815,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
   totalBolStellar += resolvedStarLum * bolometricUvNirPerLr(effResAge, 0.0, 0.0);
 
   const meanAbsFrac =
-    nDustMaxPool > 0 ? 1.0 - Math.exp(-0.52 * Math.min(Math.max(params.dust, 0), 1.6)) : 0.0;
+    nDustMaxPool > 0 ? 1.0 - Math.exp(-0.82 * Math.min(Math.max(params.dust, 0), 1.6)) : 0.0;
   const absorbedBol = totalBolStellar * meanAbsFrac;
 
   if (nDustMaxPool > 0) {
@@ -840,7 +840,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
       qz: 0,
       qw: 1,
       lum1e6Lsun: Math.max(primaryLum, 1e-8),
-      u0: 8.25,
+      u0: 9.62,
       u1: 0.0,
       tauV0: 0,
       microDetail: 0,
@@ -871,7 +871,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
           (params.intrinsicLum1e6LsunR / 18000) * (18 + 36 * k) * ovBright * secGate,
           1e-8,
         ),
-        u0: 9.1 + 0.35 * k,
+        u0: 9.45 + 0.25 * k,
         u1: -0.1,
         tauV0: 0,
         microDetail: 0,
@@ -906,7 +906,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
         qz: 0,
         qw: 1,
         lum1e6Lsun: fgLumBase * (0.35 + 2.4 * Math.pow(uLum, 2.2)),
-        u0: 7.2 + 2.8 * uAge,
+        u0: uAge > 0.92 ? 8.75 + 0.45 * uAge : 9.38 + 0.72 * uAge,
         u1: 0.0,
         tauV0: 0,
         microDetail: 0,

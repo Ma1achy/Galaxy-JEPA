@@ -55,7 +55,8 @@ fn splat_into_cascade(
   let vol_raw = s_raw.x * s_raw.y * s_raw.z;
   let vol_eff = max(s_eff.x * s_eff.y * s_eff.z, 1e-12);
   let s_min_raw = max(min(s_raw.x, min(s_raw.y, s_raw.z)), 1e-4);
-  let kappa_peak = tau_v0 * (vol_raw / (s_min_raw * vol_eff));
+  // 1 / sqrt(2 * pi) = 0.39894228 normalises the 1D Gaussian line integral int exp(-0.5*(z/s)^2) dz == sqrt(2*pi)*s to tau_v0
+  let kappa_peak = 0.39894228 * tau_v0 * (vol_raw / (s_min_raw * vol_eff));
   if (kappa_peak <= 2e-4) {
     return;
   }

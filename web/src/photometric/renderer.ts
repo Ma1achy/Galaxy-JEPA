@@ -1790,7 +1790,6 @@ export class PhotometricGalaxyRenderer {
     if (opts?.measureContinuity && numFrames >= 5) {
       const cw = 256;
       const ch = 144;
-      const scaleRatio = Math.min(cw, ch) / Math.max(1, Math.min(w, h));
       const meanFluxSeries: number[] = [];
       const frameRmseSeries: number[] = [];
       let prevFrame: Float32Array | null = null;
@@ -1801,7 +1800,6 @@ export class PhotometricGalaxyRenderer {
           ...baseCam,
           width: cw,
           height: ch,
-          baseScale256: baseCam.baseScale256 * scaleRatio,
         };
         const lin = await this.renderSceneLinearReadback(params, cCam, obs);
         let sum = 0;

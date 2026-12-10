@@ -1668,7 +1668,6 @@ async function boot(): Promise<void> {
         ...camera,
         width: w,
         height: h,
-        baseScale256: camera.baseScale256 * (Math.min(w, h) / Math.max(1, Math.min(camera.width, camera.height))),
       };
       const obsSnap: ObsState = {
         ...obs,
@@ -1686,9 +1685,6 @@ async function boot(): Promise<void> {
         ...camera,
         width: w,
         height: h,
-        baseScale256:
-          camera.baseScale256 *
-          (Math.min(w, h) / Math.max(1, Math.min(camera.width, camera.height))),
       };
       const obsSnap: ObsState = {
         ...obs,

@@ -116,7 +116,7 @@ async function main() {
       }
       if (job.pngOutPath) {
         fs.mkdirSync(path.dirname(job.pngOutPath), { recursive: true });
-        const canvas = page.locator('#splat-canvas');
+        const canvas = page.locator('#galaxy-canvas');
         await canvas.screenshot({ path: job.pngOutPath });
       }
       results.push({

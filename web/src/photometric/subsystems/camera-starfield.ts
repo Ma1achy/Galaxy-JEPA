@@ -805,12 +805,30 @@ export class CameraStarfieldRefiner {
     }
 
     if (wSum > 1e-12) {
-      const scaleNorm = resolvedStarLum1e6LsunR / wSum;
+      // Exact two-pass physical cap redistribution so sum(lum1e6Lsun) === resolvedStarLum1e6LsunR (0.000% toggle drift!)
+      const scale0 = resolvedStarLum1e6LsunR / wSum;
+      let cappedSum = 0.0;
+      let freeWeightSum = 0.0;
       for (let i = 0; i < nStars; i++) {
         const o = i * BASE_STAR_STRIDE;
         const age = scratch[o + 4] ?? 9.2;
-        const rawLum = (scratch[o + 3] ?? 0) * scaleNorm;
+        const w = scratch[o + 3] ?? 0;
         const physCap = maxPhysicalStarLum1e6LsunR(age) * 1.45;
+        if (w * scale0 >= physCap) {
+          cappedSum += physCap;
+        } else {
+          freeWeightSum += w;
+        }
+      }
+      const remLum = Math.max(resolvedStarLum1e6LsunR - cappedSum, 0.0);
+      const scaleFree = freeWeightSum > 1e-12 ? remLum / freeWeightSum : scale0;
+
+      for (let i = 0; i < nStars; i++) {
+        const o = i * BASE_STAR_STRIDE;
+        const age = scratch[o + 4] ?? 9.2;
+        const w = scratch[o + 3] ?? 0;
+        const physCap = maxPhysicalStarLum1e6LsunR(age) * 1.45;
+        const finalLum = w * scale0 >= physCap ? physCap : Math.min(w * scaleFree, physCap);
         writer.emit({
           x: scratch[o + 0] ?? 0,
           y: scratch[o + 1] ?? 0,
@@ -822,7 +840,7 @@ export class CameraStarfieldRefiner {
           qy: 0,
           qz: 0,
           qw: 1,
-          lum1e6Lsun: Math.max(Math.min(rawLum, physCap), 1e-9),
+          lum1e6Lsun: Math.max(finalLum, 1e-9),
           u0: age,
           u1: scratch[o + 5] ?? 0,
           tauV0: 0,

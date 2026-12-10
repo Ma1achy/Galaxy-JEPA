@@ -537,9 +537,10 @@ export function emitFractalDustSubsystem(
     const qPah = Math.min(Math.max(0.036 - 0.005 * rSph + (u3 - 0.5) * 0.012, 0.006), 0.045);
     const logUClamped = Math.min(Math.max(logUmin, -0.85), 1.35);
     const irWeight = tauV0 * sx * sy * Math.exp(-0.30 * rSph) * (1.0 + 0.65 * Math.max(logUClamped, 0));
-    irWMaxSum += irWeight;
 
     if (i < nActive) {
+      const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
+      irWMaxSum += entrance * irWeight;
       const o = i * DUST_STRIDE;
       scratch[o + 0] = x;
       scratch[o + 1] = y;

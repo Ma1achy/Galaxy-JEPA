@@ -1,8 +1,8 @@
 // #import ./splat-types.wgsl
 
 // Pass 4: Deterministic workgroup-local Bitonic Sort per 16x16 screen tile.
-// Sorts up to 2,048 (depth_bits_u32, prim_idx_u32) pairs front-to-back in exactly 16,384 B shared SRAM,
-// tie-breaking by prim_idx_u32 so atomic scatter arrival order is completely erased.
+// Sorts up to 4,096 (depth13 << 19 | prim_idx19) packed u32 entries front-to-back in exactly 16,384 B
+// shared SRAM (the guaranteed WebGPU workgroup storage limit), tie-breaking deterministically by prim_idx.
 
 @group(0) @binding(0) var<uniform> obs: ObsUniform;
 @group(0) @binding(1) var<storage, read> tile_offsets: array<u32>;
@@ -10,8 +10,15 @@
 @group(0) @binding(3) var<storage, read_write> tile_caps: array<u32>;
 @group(0) @binding(4) var<storage, read_write> tile_entries: array<vec2<u32>>;
 
-var<workgroup> sh_keys: array<u32, 2048>;
-var<workgroup> sh_vals: array<u32, 2048>;
+var<workgroup> sh_packed: array<u32, 4096>;
+
+fn pack_depth_and_idx(depth_bits: u32, prim_idx: u32) -> u32 {
+  // Positive IEEE-754 f32 depth in [2^-31 .. 2^+32]: 6-bit biased exponent + top 7-bit mantissa = 13 monotonic depth bits
+  let exp_u = clamp((depth_bits >> 23u) & 0xffu, 96u, 159u) - 96u;
+  let mant7 = (depth_bits >> 16u) & 0x7fu;
+  let depth13 = min((exp_u << 7u) | mant7, 8190u);
+  return (depth13 << 19u) | (prim_idx & 0x7ffffu);
+}
 
 @compute @workgroup_size(256)
 fn main(
@@ -30,19 +37,19 @@ fn main(
       while (np2 < cnt0 && np2 < MAX_PRIMS_PER_TILE) {
         np2 = np2 << 1u;
       }
-      sh_keys[0] = off0;
-      sh_keys[1] = cnt0;
-      sh_keys[2] = np2;
+      sh_packed[0] = off0;
+      sh_packed[1] = cnt0;
+      sh_packed[2] = np2;
     } else {
-      sh_keys[0] = 0u;
-      sh_keys[1] = 0u;
-      sh_keys[2] = 0u;
+      sh_packed[0] = 0u;
+      sh_packed[1] = 0u;
+      sh_packed[2] = 0u;
     }
   }
 
-  let off = workgroupUniformLoad(&sh_keys[0]);
-  let cnt = workgroupUniformLoad(&sh_keys[1]);
-  let n_pow2 = workgroupUniformLoad(&sh_keys[2]);
+  let off = workgroupUniformLoad(&sh_packed[0]);
+  let cnt = workgroupUniformLoad(&sh_packed[1]);
+  let n_pow2 = workgroupUniformLoad(&sh_packed[2]);
   if (cnt <= 1u) {
     return;
   }
@@ -53,11 +60,9 @@ fn main(
     if (i < n_pow2) {
       if (i < cnt) {
         let e = tile_entries[off + i];
-        sh_keys[i] = e.x;
-        sh_vals[i] = e.y;
+        sh_packed[i] = pack_depth_and_idx(e.x, e.y);
       } else {
-        sh_keys[i] = 0xffffffffu;
-        sh_vals[i] = 0xffffffffu;
+        sh_packed[i] = 0xffffffffu;
       }
     }
   }
@@ -75,17 +80,12 @@ fn main(
         if (p_idx < half_n) {
           let i = ((p_idx & ~low_mask) << 1u) | (p_idx & low_mask);
           let ixj = i + j;
-          let ka = sh_keys[i];
-          let va = sh_vals[i];
-          let kb = sh_keys[ixj];
-          let vb = sh_vals[ixj];
+          let pa = sh_packed[i];
+          let pb = sh_packed[ixj];
           let ascending = (i & k) == 0u;
-          let a_gt_b = (ka > kb) || ((ka == kb) && (va > vb));
-          if (a_gt_b == ascending) {
-            sh_keys[i] = kb;
-            sh_vals[i] = vb;
-            sh_keys[ixj] = ka;
-            sh_vals[ixj] = va;
+          if ((pa > pb) == ascending) {
+            sh_packed[i] = pb;
+            sh_packed[ixj] = pa;
           }
         }
       }
@@ -98,7 +98,8 @@ fn main(
   for (var base: u32 = 0u; base < cnt; base = base + 256u) {
     let i = base + tid;
     if (i < cnt) {
-      tile_entries[off + i] = vec2<u32>(sh_keys[i], sh_vals[i]);
+      let p = sh_packed[i];
+      tile_entries[off + i] = vec2<u32>(p >> 19u, p & 0x7ffffu);
     }
   }
 }

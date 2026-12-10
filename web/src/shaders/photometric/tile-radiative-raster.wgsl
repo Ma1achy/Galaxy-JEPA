@@ -73,14 +73,19 @@ fn main(
 
   if (tid == 0u) {
     if (tile_id < num_tiles) {
-      let macro_cnt = tile_counts_ro[2u * tile_id];
-      let star_cnt = tile_counts_ro[2u * tile_id + 1u];
-      let cap_orig = min(macro_cnt + star_cnt, MAX_PRIMS_PER_TILE);
-      let budgets = compute_tile_budgets(cap_orig, macro_cnt, star_cnt);
-      let m_mult = select(1.0, f32(macro_cnt) / f32(max(budgets.x, 1u)), macro_cnt > budgets.x);
-      let s_mult = select(1.0, f32(star_cnt) / f32(max(budgets.y, 1u)), star_cnt > budgets.y);
+      let multi_cnt = tile_counts_ro[2u * tile_id];
+      let single_cnt = tile_counts_ro[2u * tile_id + 1u];
+      let cap_orig = min(multi_cnt + single_cnt, MAX_PRIMS_PER_TILE);
+      let budgets = compute_tile_budgets(cap_orig, multi_cnt, single_cnt);
+      // CRITICAL SEAM-FREE INVARIANT: Multi-tile splats NEVER multiply by a tile-varying constant (`m_mult === 1.0`)!
+      // Only strictly single-tile splats (identically 0.0000 on all 4 tile borders) receive Horvitz-Thompson `s_mult`.
+      let s_mult = select(
+        1.0,
+        min(f32(single_cnt) / f32(max(budgets.y, 1u)), 8.0),
+        single_cnt > budgets.y && budgets.y > 0u,
+      );
       sh_tile_meta = vec2<u32>(tile_offsets[tile_id], tile_caps[tile_id]);
-      sh_tile_mult = vec2<f32>(m_mult, s_mult);
+      sh_tile_mult = vec2<f32>(1.0, s_mult);
     } else {
       sh_tile_meta = vec2<u32>(0u, 0u);
       sh_tile_mult = vec2<f32>(1.0, 1.0);
@@ -132,13 +137,14 @@ fn main(
 
   let k_ext = obs.k_ext_flags.xyz;
   let present_mode = obs.counts_pad.z;
+  let is_full_scene = present_mode >= 1u;
   let debug_mode = select(0u, obs.counts_pad.w, present_mode == 1u);
   let is_scatter_debug = debug_mode == 6u;
   let near_clip = max(obs.reserved0.z, 0.012);
 
-  let vol_scat_str = select(0.0, u_vol.cfg0.x, present_mode == 1u && (debug_mode == 0u || is_scatter_debug));
+  let vol_scat_str = select(0.0, u_vol.cfg0.x, is_full_scene && (debug_mode == 0u || is_scatter_debug));
   let albedo_rgb = u_vol.albedo_g.xyz;
-  let g_mean = u_vol.albedo_g.w;
+  let g_rgb = u_vol.hg_g_cnt.xyz;
   let ms_boost = u_vol.cfg0.z;
   let max_albedo = max(albedo_rgb.x, max(albedo_rgb.y, albedo_rgb.z));
   let enable_inscatter = (vol_scat_str > 1e-3) && (max_albedo > 1e-3) && (n_vol_lights > 0u);
@@ -163,23 +169,23 @@ fn main(
 
     if (inside && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) > 1e-3) {
       for (var k: u32 = 0u; k < batch_len; k = k + 1u) {
-        if (present_mode == 1u && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) < 1.5e-3) {
+        if (is_full_scene && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) < 1.5e-3) {
           break;
         }
         let p = sh_prims[k];
         let arch_word = bitcast<u32>(p.flux_arch.w);
         let arch = arch_word & 0xffu;
 
-        // Fast 2D screen-space Moffat point-star path in display mode (~14 FLOPs)
-        if (present_mode == 1u && arch == ARCHETYPE_POINT_STAR) {
+        // Fast 2D screen-space Moffat point-star path in Mode A display & linear readback (~14 FLOPs)
+        // Note: Only splats emitted as 2D Moffat (`p.a_row0 == 0` & `arch == ARCHETYPE_POINT_STAR`) take this branch.
+        if (is_full_scene && arch == ARCHETYPE_POINT_STAR && dot(p.a_row0.xyz, p.a_row0.xyz) < 1e-10) {
           if (!is_scatter_debug) {
             let dx_s = xp - p.mu_qmax.x;
             let dy_s = yp - p.mu_qmax.y;
             let q_2d = (dx_s * dx_s + dy_s * dy_s) * p.mu_qmax.z;
             if (q_2d <= p.mu_qmax.w) {
-              let flags_s = (arch_word >> 8u) & 0xffffu;
-              let is_gal_star = (flags_s & 2u) == 0u;
-              let s_mult = select(1.0, tile_mult.y, is_gal_star);
+              let is_single_s = (arch_word & (1u << 23u)) != 0u;
+              let s_mult = select(1.0, tile_mult.y, is_single_s);
               let env_s = 0.88 * 1.50 * exp(-0.75 * q_2d) + 0.12 * 0.36 * exp(-0.18 * q_2d);
               accum_rgb = accum_rgb + trans_rgb * (p.flux_arch.xyz * (env_s * s_mult));
               overdraw = overdraw + 1.0;
@@ -206,13 +212,11 @@ fn main(
         let q_perp = dot(u_loc, u_loc);
 
         if (q_perp <= p.mu_qmax.w) {
-          let flags = (arch_word >> 8u) & 0xffffu;
-          let is_fg_star = (flags & 2u) != 0u;
-          let is_gal_point_star = (arch == ARCHETYPE_POINT_STAR) && (!is_fg_star);
+          let is_single_tile = (arch_word & (1u << 23u)) != 0u;
           let log2_diam_px = f32((arch_word >> 24u) & 0xffu) * 0.0625;
 
           var chord_len = sqrt(d_v_norm2) * inv_dt_norm;
-          if (is_pinhole && present_mode == 1u) {
+          if (is_pinhole && is_full_scene) {
             let erf_arg = (near_clip - t_star) * sqrt(0.5 * dt_norm2);
             let front_frac = 0.5 * (1.0 - erf_approx_f32(erf_arg));
             if (front_frac <= 1e-4) {
@@ -221,22 +225,22 @@ fn main(
             chord_len = chord_len * front_frac;
           }
 
-          let ht_mult = select(tile_mult.x, tile_mult.y, is_gal_point_star && present_mode == 1u);
+          let ht_mult = select(1.0, tile_mult.y, is_single_tile && is_full_scene);
           let chord_emit = chord_len * ht_mult;
-          let chord_tau = chord_len * min(ht_mult, 4.0);
+          let chord_tau = chord_len * ht_mult;
 
           overdraw = overdraw + 1.0;
           let detail = p.a_row1.w;
           let kappa_v = p.a_row0.w;
 
           // =========================================================================
-          // Resolved Volumetric Gas & Dust Branch (`present_mode == 1u` on Dust / H II / AGN):
+          // Resolved Volumetric Gas & Dust Branch (`is_full_scene` on Dust / H II / AGN):
           //   - Smooth 1->3 point Gauss-Hermite front-to-back ray-chord quadrature (`log2_diam_px > 3.8`)
           //   - Multi-phase H II [O III] -> Ha/[N II] spectral stratification
-          //   - Tier-A 3D Draine (2003) + Wrenninge multi-scattering + Nubis2 powder rim!
+          //   - Hillaire (2015) closed-form 3D Draine (2003) multi-scattering!
           // =========================================================================
           let is_vol_cloud =
-            (present_mode == 1u) &&
+            is_full_scene &&
             (arch == ARCHETYPE_FRACTAL_DUST || arch == ARCHETYPE_HII_NEBULA || arch == ARCHETYPE_AGN_OUTFLOW);
 
           if (is_vol_cloud) {
@@ -374,8 +378,9 @@ fn main(
               let env_e_sub = w_sub * g_perp * m_emit;
               let env_t_sub = w_sub * g_perp * m_tau;
 
-              var sub_emit_rgb = select(p.flux_arch.xyz * emit_tint * (chord_emit * env_e_sub), vec3<f32>(0.0), is_scatter_debug);
+              let sub_emit_rgb = select(p.flux_arch.xyz * emit_tint * (chord_emit * env_e_sub), vec3<f32>(0.0), is_scatter_debug);
               let dtau_v = clamp(kappa_v * chord_tau * env_t_sub, 0.0, 18.0);
+              var inscatter_rgb = vec3<f32>(0.0);
 
               if (has_cloud_light && dtau_v > 1e-5) {
                 // Directional intra-cloud self-shadowing: sample turbulent ridge slightly toward Light 0!
@@ -390,24 +395,23 @@ fn main(
                   tau_intra = tau_intra + 0.42 * kappa_v * chord_tau * g_perp * sh_ridge * 0.33;
                 }
 
-                var inscatter_rgb = vec3<f32>(0.0);
                 if (max(l0_irr.x, max(l0_irr.y, l0_irr.z)) > 1e-6) {
                   inscatter_rgb = inscatter_rgb + eval_volumetric_inscatter_rgb(
-                    dtau_v, l0_tau_sh + tau_intra, l0_cos, l0_irr, k_ext, albedo_rgb, g_mean, ms_boost,
+                    dtau_v, l0_tau_sh + tau_intra, l0_cos, l0_irr, k_ext, albedo_rgb, g_rgb, ms_boost,
                   );
                 }
                 if (max(l1_irr.x, max(l1_irr.y, l1_irr.z)) > 1e-6) {
                   inscatter_rgb = inscatter_rgb + eval_volumetric_inscatter_rgb(
-                    dtau_v, l1_tau_sh + tau_intra * 0.65, l1_cos, l1_irr, k_ext, albedo_rgb, g_mean, ms_boost,
+                    dtau_v, l1_tau_sh + tau_intra * 0.65, l1_cos, l1_irr, k_ext, albedo_rgb, g_rgb, ms_boost,
                   );
                 }
-                sub_emit_rgb = sub_emit_rgb + inscatter_rgb;
               }
 
               if (dtau_v > 1e-5) {
                 let tau_rgb = dtau_v * k_ext;
                 let phi = self_atten_phi(tau_rgb);
-                accum_rgb = accum_rgb + trans_rgb * sub_emit_rgb * phi;
+                // `inscatter_rgb` already incorporates Hillaire's `(1 - exp(-tau_rgb))` exact slab integral!
+                accum_rgb = accum_rgb + trans_rgb * (sub_emit_rgb * phi + inscatter_rgb);
                 trans_rgb = trans_rgb * exp(-min(tau_rgb, vec3<f32>(30.0)));
                 accum_tau_v = accum_tau_v + dtau_v;
               } else {
@@ -425,8 +429,8 @@ fn main(
           var env_tau: f32 = 0.0;
 
           if (arch == ARCHETYPE_DIFFUSE_STELLAR) {
-            let q_taper_s = select(1.0, smoothstep(p.mu_qmax.w, p.mu_qmax.w * 0.72, q_3d), present_mode == 1u);
-            if (present_mode == 1u && detail > 1.2) {
+            let q_taper_s = select(1.0, smoothstep(p.mu_qmax.w, p.mu_qmax.w * 0.72, q_3d), is_full_scene);
+            if (is_full_scene && detail > 1.2) {
               let c_exp = clamp(detail, 1.60, 2.55);
               let q_gen = pow(
                 pow(abs(u_loc.x) + 1e-5, c_exp) +
@@ -457,7 +461,7 @@ fn main(
             env_tau = g * smoothstep(0.45, 1.35, r_u) * 1.25;
           } else if (arch == ARCHETYPE_STAR_CLUSTER) {
             var core_transfer = 1.0;
-            if (present_mode == 1u) {
+            if (is_full_scene) {
               core_transfer = 1.0 - 0.48 * smoothstep(5.8, 8.2, log2_diam_px);
             }
             let king = (0.62 * 2.2 * exp(-1.1 * q_3d) * core_transfer) + 0.38 * 0.65 * exp(-0.325 * q_3d);
@@ -465,7 +469,7 @@ fn main(
             if (detail > 1e-4) {
               let phase = phase_from_seed_u32(bitcast<u32>(p.a_row2.w));
               var ng = 0.5;
-              if (present_mode == 1u) {
+              if (is_full_scene) {
                 ng = textureSampleLevel(t_turb3d, s_turb3d, u_loc * 0.62 + phase * 0.318309886, 0.0).w;
               } else {
                 ng = vnoise3_f32(u_loc * 3.4 + phase * 6.13, 0x165667b1u);
@@ -475,7 +479,12 @@ fn main(
             env_emit = king * gran;
             env_tau = 0.0;
           } else if (arch == ARCHETYPE_POINT_STAR) {
-            env_emit = 0.84 * 1.35 * exp(-0.675 * q_3d) + 0.16 * 0.32 * exp(-0.16 * q_3d);
+            let q_taper_pt = select(1.0, smoothstep(p.mu_qmax.w, p.mu_qmax.w * 0.72, q_3d), is_full_scene);
+            env_emit = select(
+              0.84 * 1.35 * exp(-0.675 * q_3d) + 0.16 * 0.32 * exp(-0.16 * q_3d),
+              exp(-0.5 * q_3d) * q_taper_pt,
+              is_full_scene,
+            );
             env_tau = 0.0;
           } else {
             let phase = phase_from_seed_u32(bitcast<u32>(p.a_row2.w));

@@ -33,10 +33,15 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from typing import Any
 
 import numpy as np
+
+_TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
 
 from realism_loop.mcrt_reference import (
     DecodedSplatScene,
