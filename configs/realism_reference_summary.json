@@ -1,0 +1,218 @@
+{
+  "protocol_version": "splat_realism_bench_v2_frozen",
+  "generated_at_utc": "2026-12-10T02:53:35Z",
+  "total_cutouts": 2524,
+  "min_dev_holdout_sep_arcsec_measured": 171.09,
+  "holdout_rotation_policy": "Rotate holdout_slice (0 -> 1 -> 2) after every 3 milestone uses.",
+  "holdout_sha256": "2c3224f29af7a01c5016132e1cf8867514469818647f8f9c52361e7ade73285f",
+  "survey_counts": {
+    "decals_dr10": 231,
+    "euclid_q1_ero": 10,
+    "gaia_dr3_flux": 26,
+    "galex_gr6_7": 145,
+    "hsc_dr2": 23,
+    "hst_archival": 78,
+    "hst_phat": 25,
+    "ism_hi_co_halpha": 26,
+    "jwst_phangs": 10,
+    "planck_hfi_dust": 26,
+    "sdss_dr17": 1864,
+    "twomass_jhk": 8,
+    "twomass_mw_plane": 26,
+    "twomass_nebula": 18,
+    "unwise_w1w2": 8
+  },
+  "category_split_counts": {
+    "barred": {
+      "DEV": 25,
+      "HOLDOUT": 150,
+      "holdout_slices": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "sdss_dr17": 175
+      }
+    },
+    "bright_stars": {
+      "DEV": 34,
+      "HOLDOUT": 174,
+      "holdout_slices": {
+        "0": 58,
+        "1": 58,
+        "2": 58
+      },
+      "surveys": {
+        "decals_dr10": 59,
+        "hsc_dr2": 15,
+        "sdss_dr17": 134
+      }
+    },
+    "edge_on": {
+      "DEV": 29,
+      "HOLDOUT": 162,
+      "holdout_slices": {
+        "0": 54,
+        "1": 54,
+        "2": 54
+      },
+      "surveys": {
+        "sdss_dr17": 175,
+        "twomass_jhk": 8,
+        "unwise_w1w2": 8
+      }
+    },
+    "ellipticals": {
+      "DEV": 25,
+      "HOLDOUT": 150,
+      "holdout_slices": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "sdss_dr17": 175
+      }
+    },
+    "flocculent": {
+      "DEV": 25,
+      "HOLDOUT": 150,
+      "holdout_slices": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "sdss_dr17": 175
+      }
+    },
+    "irregulars": {
+      "DEV": 25,
+      "HOLDOUT": 150,
+      "holdout_slices": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "sdss_dr17": 175
+      }
+    },
+    "lenses": {
+      "DEV": 22,
+      "HOLDOUT": 151,
+      "holdout_slices": {
+        "0": 51,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "decals_dr10": 9,
+        "sdss_dr17": 164
+      }
+    },
+    "mergers": {
+      "DEV": 24,
+      "HOLDOUT": 155,
+      "holdout_slices": {
+        "0": 52,
+        "1": 52,
+        "2": 51
+      },
+      "surveys": {
+        "decals_dr10": 7,
+        "sdss_dr17": 172
+      }
+    },
+    "mode_a_hst_jwst": {
+      "DEV": 19,
+      "HOLDOUT": 86,
+      "holdout_slices": {
+        "0": 86
+      },
+      "surveys": {
+        "hst_archival": 70,
+        "hst_phat": 25,
+        "jwst_phangs": 10
+      }
+    },
+    "multiband_decals": {
+      "DEV": 24,
+      "HOLDOUT": 142,
+      "holdout_slices": {
+        "0": 71,
+        "1": 71
+      },
+      "surveys": {
+        "decals_dr10": 148,
+        "euclid_q1_ero": 10,
+        "hsc_dr2": 8
+      }
+    },
+    "multiband_galex_uv": {
+      "DEV": 23,
+      "HOLDOUT": 122,
+      "holdout_slices": {
+        "0": 61,
+        "1": 61
+      },
+      "surveys": {
+        "galex_gr6_7": 145
+      }
+    },
+    "ringed": {
+      "DEV": 25,
+      "HOLDOUT": 150,
+      "holdout_slices": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "sdss_dr17": 175
+      }
+    },
+    "s5_interior_mw": {
+      "DEV": 25,
+      "HOLDOUT": 105,
+      "holdout_slices": {
+        "0": 53,
+        "1": 52
+      },
+      "surveys": {
+        "gaia_dr3_flux": 26,
+        "hst_archival": 8,
+        "ism_hi_co_halpha": 26,
+        "planck_hfi_dust": 26,
+        "twomass_mw_plane": 26,
+        "twomass_nebula": 18
+      }
+    },
+    "shells_streams": {
+      "DEV": 23,
+      "HOLDOUT": 154,
+      "holdout_slices": {
+        "0": 52,
+        "1": 51,
+        "2": 51
+      },
+      "surveys": {
+        "decals_dr10": 8,
+        "sdss_dr17": 169
+      }
+    },
+    "spirals": {
+      "DEV": 25,
+      "HOLDOUT": 150,
+      "holdout_slices": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "surveys": {
+        "sdss_dr17": 175
+      }
+    }
+  }
+}

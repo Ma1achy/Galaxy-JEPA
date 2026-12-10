@@ -1,9 +1,9 @@
 # Realism loop state
-Last updated: 2026-12-10 | Iteration: 1 | Last milestone: none
+Last updated: 2026-12-10 | Iteration: 2 | Last milestone: none
 
 ## Setup checklist (do these before any tuning, in order)
 - [x] Research notes (one file per topic under docs/realism_research/)
-- [ ] Reference library + manifest (DEV / HOLDOUT splits per category)
+- [x] Reference library + manifest (DEV / HOLDOUT splits per category)
 - [ ] Mode B forward model (per-survey PSF, pixel scale, noise, sky,
       stretch, format)
 - [ ] Scale checkpoint camera paths S1–S6 (frozen once written)
@@ -58,11 +58,13 @@ _Preliminary theoretical/codebase candidates surfaced during Phase 1 research (t
 | _None yet (feedback judge begins after setup completion)_ | — | — | — | — |
 
 ## Next target
-Complete Setup checklist item 2: **Reference library + manifest (DEV / HOLDOUT splits per category)** — build the reproducible, provenance-tracked calibrated survey cutout builder (`SDSS DR17`, `DESI Legacy Surveys DR10`, `HSC DR3`, `GALEX`, `HST`, `JWST`, `Euclid`, `2MASS/Planck` `S5` Milky Way & close-up nebulae) with $\ge 50$ frozen `HOLDOUT` cutouts per category where data allows and zero sky-coordinate overlap ($>120''$) between `DEV` and `HOLDOUT`.
+Complete Setup checklist item 3: **Mode B forward model (per-survey PSF, pixel scale, noise, sky, stretch, format)** — implement the non-destructive post-process survey forward model (`tools/realism_loop/forward_model.py` + automated tests + optional live WebGPU `"View as SDSS / DECaLS / GALEX / HST / JWST / Euclid / Roman"` post-process toggle, OFF by default so Mode A remains crisp), matching Band Registry PSFs (with instrument spider diffraction spikes), pixel scales, sky background, correlated coadd noise, bright-star saturation/bleed, Lupton asinh stretch, and metadata-stripped PNG encoding identically between real cutouts and Mode B renders.
 
 ## Decisions
 _Decisions made autonomously during unattended operation (newest first):_
-- _None yet._
+- **2026-12-10 (Iter 2 — ESA Gaia DR3 TAP over CDS VizieR TAP):** `tapvizier.cds.unistra.fr` timed out on TCP connect; switched bright-star queries to the official ESA Gaia Archive TAP (`https://gea.esac.esa.int/tap-server/tap/sync`), retrieving 180 real Gaia DR3 bright stars ($7.2 \le G \le 14.2$) with exact `source_id`, `phot_g_mean_mag`, and `bp_rp` in `<1 s`.
+- **2026-12-10 (Iter 2 — Cross-band physical-object sky isolation & wide-FOV Galactic longitude partitioning):** Enforced a global `CoordinateRegistry` across all 15 categories so co-registered multi-band cutouts (SDSS, DECaLS, GALEX, 2MASS, unWISE) of the same galaxy share the identical `DEV` or `HOLDOUT` split, guaranteeing $>120''$ angular separation (measured minimum `171.09"`) between `DEV` and `HOLDOUT` physical objects; partitioned wide-FOV (`10°–12°`) `S5` Milky Way panels into strictly disjoint Galactic longitude sectors (`DEV`: $l \in \{30^\circ, 50^\circ, 210^\circ, 235^\circ\}$ vs `HOLDOUT`: $\ge 25^\circ$ away).
+- **2026-12-10 (Iter 2 — Pre-built ≥50-image HOLDOUT rotation slices):** Partitioned `HOLDOUT` cutouts into balanced disjoint slices (`holdout_slice ∈ {0, 1, 2}` for 11 categories with `150–174` `HOLDOUT` cutouts; `{0, 1}` for `multiband_decals` `71/71`, `multiband_galex_uv` `61/61`, `s5_interior_mw` `53/52`; `{0}` with `86` cutouts for `mode_a_hst_jwst`) so every single slice across all 15 categories has $\ge 50$ calibrated images ready for 3-milestone slice rotation, locked by `HOLDOUT SHA-256: 2c3224f29af7a01c5016132e1cf8867514469818647f8f9c52361e7ade73285f`.
 
 ## Blockers
 | Blocker | First Seen | Retry Count | Status |
@@ -70,6 +72,7 @@ _Decisions made autonomously during unattended operation (newest first):_
 | _None_ | — | 0 | — |
 
 ## Iteration log
+- **Iteration 2 (2026-12-10):** Completed Setup checklist item 2 (**Reference library + manifest**). Built `tools/realism_loop/build_reference_library.py`, `configs/realism_reference_summary.json`, and `tests/test_realism_reference_library.py` (`2/2` pytest passed), caching **2,524 calibrated `float32` cutouts** locally in gitignored `datasets/splat_realism_bench/` across **15 categories** (`spirals`, `flocculent`, `barred`, `ringed`, `edge_on` incl. multi-band NGC 891/4565/5907/M104, `ellipticals`, `irregulars`, `mergers` incl. GZ2/Darg + Arp, `shells_streams` incl. MATLAS LSB, `lenses` incl. SLACS/SuGOHI/DESI/Euclid, `bright_stars` incl. ESA Gaia DR3 $G=7.2\text{--}14.2$, `multiband_decals` incl. DECaLS DR10/HSC DR2/Euclid Q1 & ERO, `multiband_galex_uv`, `mode_a_hst_jwst` incl. PHANGS-HST/JWST NIRCam+MIRI & M31 PHAT, and `s5_interior_mw` incl. Gaia DR3 flux, Planck HFI dust, HI4PI+CO+H$\alpha$, 2MASS plane, and HST/2MASS Orion/Carina/Eagle/NGC 3603/30 Dor nebulae). Verified `171.09"` minimum `DEV`–`HOLDOUT` separation (`>120"`), $\ge 50$ images in every `HOLDOUT` rotation slice across all 15 categories, and locked `HOLDOUT SHA-256: 2c3224f29af7a01c5016132e1cf8867514469818647f8f9c52361e7ade73285f`.
 - **Iteration 1 (2026-12-10):** Completed Phase 1 Research notes (Setup checklist item 1), authoring 9 per-topic literature and open-source codebase surveys under `docs/realism_research/` (`01_splat_lod_and_hierarchy.md` through `09_stellar_populations_and_dust_templates.md`) with verified licences, reusable equations/techniques, adoption rationale, and concrete Phase 4 hypotheses. No engine code modified.
 - **Iteration 0 (2026-12-10):** Initialised frozen goal specification (`docs/realism_goal.md`), working-memory state file (`docs/realism_state.md`), empty research directory (`docs/realism_research/`), and approximations register header (`docs/realism_approximations.md`). No engine code modified.
 
