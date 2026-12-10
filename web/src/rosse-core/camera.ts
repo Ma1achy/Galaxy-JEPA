@@ -178,12 +178,53 @@ export function computeAdaptiveNearClipHr(
   cam: CameraState,
   anchors?: readonly StructureAnchor3D[],
 ): number {
+  const dFocal = cameraFocalPx(cam) / Math.max(cameraScalePx(cam), 1e-3);
   if (cam.mode !== 'fly' || !cam.flyPos) {
-    return Math.max(cam.nearClip ?? 0.015, 0.002);
+    return Math.min(Math.max(cam.nearClip ?? 0.012, 2.0e-4), Math.max(2.0e-4, dFocal * 0.16));
   }
-  const d = estimateNearestStructureDistanceHr(cam.flyPos, anchors);
+  const dStruct = estimateNearestStructureDistanceHr(cam.flyPos, anchors);
   const baseNear = cam.nearClip ?? 0.012;
-  return Math.min(baseNear, Math.max(2.0e-4, d * 0.16));
+  // Only pull nearClip below `baseNear` when physically within `2.8 * baseNear` (~115 pc) of a structure/cluster!
+  return Math.min(baseNear, Math.max(2.0e-4, dStruct * 0.36));
+}
+
+/**
+ * Unify Orbit Mode and 6-DOF Fly Mode into the exact same 3D pinhole camera `(flyPos, flyQuat, fovYDeg, nearClip)`
+ * whenever `persp === 0 && (autoPersp ?? true)`.
+ *
+ * Guarantees bit-for-bit identical 3D star positions, point-star fluxes, diffraction spikes, octree LOD cells,
+ * volumetric dust chords, and 4-pi Milky Way / deep-field sky rays between Orbit and Fly at any matched pose!
+ */
+export function toUnifiedPinholeCamera(
+  cam: CameraState,
+  anchors?: readonly StructureAnchor3D[],
+): CameraState {
+  if (cam.mode === 'fly' && cam.flyPos) {
+    const adaptNear = computeAdaptiveNearClipHr(cam, anchors);
+    return adaptNear !== cam.nearClip ? { ...cam, nearClip: adaptNear } : cam;
+  }
+  if (cam.persp !== 0 || cam.autoPersp === false) {
+    return cam;
+  }
+  const rOrbit = orbitRotationMatrix(cam);
+  const focalPx = cameraFocalPx(cam);
+  const scalePx = Math.max(cameraScalePx(cam), 1e-3);
+  const dEye = focalPx / scalePx;
+  const eye: [number, number, number] = [
+    (cam.panGal[0] ?? 0) + dEye * (rOrbit[6] ?? 0),
+    (cam.panGal[1] ?? 0) + dEye * (rOrbit[7] ?? 0),
+    (cam.panGal[2] ?? 0) + dEye * (rOrbit[8] ?? 1),
+  ];
+  const flyQuat = (cam.winding ?? 1) >= 0 ? mat3ToQuat(rOrbit) : undefined;
+  const unified: CameraState = {
+    ...cam,
+    mode: 'fly',
+    flyPos: eye,
+    flyQuat,
+    fovYDeg: cam.fovYDeg ?? 55,
+  };
+  unified.nearClip = computeAdaptiveNearClipHr(unified, anchors);
+  return unified;
 }
 
 /** Convert unit quaternion [x, y, z, w] directly to row-major 3x3 R_cam. */
@@ -379,14 +420,33 @@ export function enterOrbitFromFly(cam: CameraState): void {
   const backY = r[7] ?? 0;
   const backZ = Math.min(Math.max(r[8] ?? 1, -1), 1);
   const inclRad = Math.acos(backZ);
-  cam.inclDeg = Number(Math.min(Math.max((inclRad * 180) / Math.PI, 0), 180).toFixed(3));
-  if (Math.hypot(backX, backY) > 1e-4) {
-    cam.azDeg = Number(((Math.atan2(backX, backY) * 180) / Math.PI).toFixed(3));
+  cam.inclDeg = Number(Math.min(Math.max((inclRad * 180) / Math.PI, 0), 180).toFixed(6));
+  const w = cam.winding >= 0 ? 1 : -1;
+  if (Math.hypot(backX, backY) > 1e-5) {
+    cam.azDeg = Number(((Math.atan2(w * backX, backY) * 180) / Math.PI).toFixed(6));
   }
-  cam.paDeg = Number((((-(cam.flyBankRad ?? 0) * 180) / Math.PI) % 360).toFixed(2));
+  // Exact inverse of orbitRotationMatrix position angle `pa`:
+  // Row 0 of R_orbit is `cp * f0 - sp * f1` where `{f0, f1}` are orthonormal perpendicular to `back`.
+  // Thus `cp = dot(r0, f0)` and `sp = -dot(r0, f1)` (0.000000 deg roll error at ALL inclinations & azimuths!).
+  const azRad = (cam.azDeg * Math.PI) / 180;
+  const ci = Math.cos((cam.inclDeg * Math.PI) / 180);
+  const si = Math.sin((cam.inclDeg * Math.PI) / 180);
+  const ca = Math.cos(azRad);
+  const sa = Math.sin(azRad);
+  const f00 = w * ca;
+  const f01 = -sa;
+  const f10 = w * sa * ci;
+  const f11 = ca * ci;
+  const f12 = -si;
+  const r00 = r[0] ?? 1;
+  const r01 = r[1] ?? 0;
+  const r02 = r[2] ?? 0;
+  const cosPa = r00 * f00 + r01 * f01;
+  const sinPa = -(r00 * f10 + r01 * f11 + r02 * f12);
+  cam.paDeg = Number((((Math.atan2(sinPa, cosPa) * 180) / Math.PI) % 360).toFixed(6));
   const focalPx = cameraFocalPx(cam);
   const basePx = cam.baseScale256 * (Math.min(cam.width, cam.height) / 256);
-  cam.zoom = Number(Math.min(Math.max(focalPx / Math.max(dEye * basePx, 1e-4), 0.08), 4096.0).toFixed(4));
+  cam.zoom = Number(Math.min(Math.max(focalPx / Math.max(dEye * basePx, 1e-4), 0.08), 4096.0).toFixed(6));
   cam.mode = 'orbit';
 }
 

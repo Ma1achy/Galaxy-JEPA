@@ -11,6 +11,7 @@ import {
   evalSpiralKinematics,
   evalSpurPoint,
   quatFromTangentAndNormal,
+  sampleSfComplexHub,
   smoothstep01,
   spiralArmAngleAtR,
   type GalaxyStructureContext,
@@ -23,7 +24,7 @@ function wrapAnglePi(a: number): number {
 
 let hiiScratchCap = 0;
 let hiiF32 = new Float32Array(0);
-const HII_STRIDE = 13;
+const HII_STRIDE = 14;
 
 function ensureHiiScratch(n: number): Float32Array {
   if (n > hiiScratchCap) {
@@ -309,11 +310,11 @@ export function emitHiiNebulaeSubsystem(
           q = quatFromTangentAndNormal(-sB * chi, cB * chi, 0);
         }
       } else if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35) {
-        // Roberts (1969) / Egusa+09 Downstream H II Complexes + Multi-Scale Jeans Clumping / Gaps
-        // (100% crisp compact Stromgren H II shells/pillars; smooth DIG lives on diffuse-stellar thin-disc splats!)
+        // Soneira-Peebles 3-Tier Hierarchical H II Complexes (xi(r) ~ r^-0.80) + Tenorio-Tagle Champagne Blisters!
         const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
+        const aPos = smoothstep01(0.0, 0.38, Math.max(p.armStrength, 0.0));
         const bTip = barTipRadius(ctx);
-        const rMin = 0.12;
+        const rMin = 0.11;
         const rDraw = rMin + (2.95 - rMin) * Math.pow(u1, 0.82);
         let tang = 0;
         let shockMod = 1.0;
@@ -328,39 +329,67 @@ export function emitHiiNebulaeSubsystem(
           );
           x = rFl * Math.cos(phi);
           y = rFl * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.020;
-          tang = evalFlocculentResponse(ctx, rFl, phi, 0.016).tangentAngle;
-        } else if (u2 < 0.24 * aBlend && ctx.spurs.length > 0) {
+          z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.018;
+          tang = evalFlocculentResponse(ctx, rFl, phi, 0.016).tangentAngle + (uPareto - 0.5) * 0.85;
+        } else if (u2 < 0.84 * aBlend && ctx.sfComplexes.length > 0) {
+          // 84% drawn from shared Soneira-Peebles Tier-3 GMA Proto-Cluster Hubs with EFF power-law sub-clustering!
+          const hub = sampleSfComplexHub(ctx, u1)!;
+          const kin = evalSpiralKinematics(ctx, hub.rShock);
+          const phiHub = hub.phiShock + kin.driftPerUnitTime * (0.20 + tHiiDyn);
+          const hx = hub.rShock * Math.cos(phiHub);
+          const hy = hub.rShock * Math.sin(phiHub);
+          const uEff = Math.max(randF32(seed, STREAM_PHOTO_KNOTS, id, 11), 0.13);
+          const rLoc = Math.min(
+            0.42 * hub.radius * Math.sqrt(Math.max(Math.pow(uEff, -1.15) - 1.0, 0.0)),
+            2.35 * hub.radius,
+          );
+          const thLoc = 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 12);
+          const ctH = Math.cos(hub.tangentAngle);
+          const stH = Math.sin(hub.tangentAngle);
+          const dPar = rLoc * Math.cos(thLoc) * 1.48 + g1 * hub.radius * 0.22;
+          const dPerp = rLoc * Math.sin(thLoc) * 0.64 + g3 * hub.radius * 0.16;
+          const tx = hx + ctH * dPar - stH * dPerp;
+          const ty = hy + stH * dPar + ctH * dPerp;
+          const rHubPt = Math.max(Math.hypot(tx, ty), 0.08);
+          const phiHubPt = Math.atan2(ty, tx);
+          const phiDisc = 2.0 * Math.PI * u2;
+          const phiBlend = phiDisc + aPos * wrapAnglePi(phiHubPt - phiDisc);
+          x = rHubPt * Math.cos(phiBlend);
+          y = rHubPt * Math.sin(phiBlend);
+          z = evalDiscWarpZ(ctx, rHubPt, phiBlend) + g2 * 0.017;
+          tang = hub.tangentAngle + (uPareto - 0.5) * 0.94;
+          shockMod = 1.0 - aBlend + aBlend * (0.34 + 0.82 * kin.shockGate);
+        } else if (u2 < (0.84 + 0.08) * aBlend && ctx.spurs.length > 0) {
           const sIdx = i % ctx.spurs.length;
           const sBimodal = uPareto < 0.4 ? 0.06 + 0.22 * u1 : 0.56 + 0.40 * u1;
           const pt = evalSpurPoint(ctx, sIdx, sBimodal, -chi * 0.022);
           const phiDisc = 2.0 * Math.PI * u1;
-          const phi = phiDisc + aBlend * wrapAnglePi(pt.phi + g1 * 0.032 - phiDisc);
+          const phi = phiDisc + aPos * wrapAnglePi(pt.phi + g1 * 0.028 - phiDisc);
           x = pt.r * Math.cos(phi);
           y = pt.r * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, pt.r, phi) + g2 * 0.020;
-          tang = pt.tangentAngle;
+          z = evalDiscWarpZ(ctx, pt.r, phi) + g2 * 0.017;
+          tang = pt.tangentAngle + (uPareto - 0.5) * 0.85;
         } else {
           const armK = i % ctx.armsEff;
           const kin = evalSpiralKinematics(ctx, rDraw);
-          const phaseHii = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tHiiDyn);
+          const phaseHii = kin.dustPhaseRad + kin.driftPerUnitTime * (0.22 + tHiiDyn);
           const phiTarget = spiralArmAngleAtR(ctx, armK, rDraw, phaseHii);
           const scatterPhi =
-            ((0.036 + 0.090 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) *
-            (2.2 - 1.15 * aBlend);
+            ((0.028 + 0.080 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) *
+            (2.0 - 1.0 * aBlend);
           const phiDisc = 2.0 * Math.PI * u2;
-          const phi = phiDisc + aBlend * wrapAnglePi(phiTarget + g1 * scatterPhi - phiDisc);
+          const phi = phiDisc + aPos * wrapAnglePi(phiTarget + g1 * scatterPhi - phiDisc);
           x = rDraw * Math.cos(phi);
           y = rDraw * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, rDraw, phi) + g2 * 0.022;
+          z = evalDiscWarpZ(ctx, rDraw, phi) + g2 * 0.018;
           const pitchLoc = Math.atan(ctx.tanPitch * (ctx.arms[armK]?.pitchMult ?? 1));
-          tang = phi + chi * (Math.PI * 0.5 - pitchLoc);
+          tang = phi + chi * (Math.PI * 0.5 - pitchLoc) + (uPareto - 0.5) * 0.88;
           shockMod = 1.0 - aBlend + aBlend * (0.28 + 0.85 * kin.shockGate);
         }
         q = quatFromTangentAndNormal(Math.cos(tang), Math.sin(tang), 0);
         const rCur = Math.hypot(x, y);
         const phiCur = Math.atan2(y, x);
-        // Multi-scale Jeans fragmentation & gap modulation (breaks uniform stencil arm ribbons into clumpy complexes!)
+        // Multi-scale lognormal turbulent clumping & gap modulation (eliminates even spacing along arms!)
         const jeans1 = 0.5 + 0.5 * Math.sin(rCur * 4.7 + 2.0 * phiCur + (seed % 97) * 0.13);
         const jeans2 = 0.5 + 0.5 * Math.cos(rCur * 9.3 - 3.0 * phiCur + (seed % 53) * 0.29);
         const clumpGapMod = Math.max(0.08, Math.pow(0.58 * jeans1 + 0.42 * jeans2, 1.85) * 1.95);
@@ -372,8 +401,8 @@ export function emitHiiNebulaeSubsystem(
             smoothstep01(0.16, 0.34, rCur) *
             (1.0 - smoothstep01(0.72 * bTip, 1.04 * bTip, rCur));
         const outerFade = 1.0 - smoothstep01(2.35, 3.05, rCur);
-        const massDraw = 0.24 + 3.6 * Math.pow(uPareto, 3.3) * (1.0 + 1.3 * vdi);
-        size = (0.011 + 0.026 * Math.pow(uPareto, 2.2)) * (1.0 + 0.55 * vdi);
+        const massDraw = 0.16 + 4.2 * Math.pow(uPareto, 3.45) * (1.0 + 1.3 * vdi);
+        size = (0.0068 + 0.027 * Math.pow(uPareto, 2.55)) * (1.0 + 0.50 * vdi);
         weight =
           massDraw *
           shockMod *
@@ -403,6 +432,7 @@ export function emitHiiNebulaeSubsystem(
       const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
       wMaxSum += entrance * weight;
       const o = i * HII_STRIDE;
+      const aspectE = 1.28 + 1.18 * randF32(seed, STREAM_PHOTO_KNOTS, id, 13);
       scratch[o + 0] = x;
       scratch[o + 1] = y;
       scratch[o + 2] = z;
@@ -416,6 +446,7 @@ export function emitHiiNebulaeSubsystem(
       scratch[o + 10] = q[2];
       scratch[o + 11] = q[3];
       scratch[o + 12] = i;
+      scratch[o + 13] = aspectE;
     }
   }
 
@@ -433,14 +464,15 @@ export function emitHiiNebulaeSubsystem(
     const rSize = scratch[o + 3] ?? 0.025;
     const rAge = scratch[o + 5] ?? 6.25;
     const rLogZ = scratch[o + 6] ?? 0.0;
+    const aspectE = scratch[o + 13] ?? 1.65;
 
     // Register bright Giant H II anchors (`kind = 2`) for deep-zoom ionizing OB trapezia & pillars!
-    if (ctx.anchors.length < 1600 && rSize >= 0.016 && entrance > 0.35) {
+    if (ctx.anchors.length < 1600 && rSize >= 0.014 && entrance > 0.35) {
       ctx.anchors.push({
         x: rx,
         y: ry,
         z: rz,
-        radius: rSize * 1.45,
+        radius: rSize * 1.55,
         lum1e6Lsun: lum,
         logAge: rAge,
         logZ: rLogZ,
@@ -452,9 +484,9 @@ export function emitHiiNebulaeSubsystem(
       x: rx,
       y: ry,
       z: rz,
-      sx: rSize * 1.22,
-      sy: rSize * 0.92,
-      sz: rSize * 0.76,
+      sx: rSize * aspectE,
+      sy: rSize / Math.sqrt(aspectE),
+      sz: Math.min(rSize * 0.72, 0.023),
       qx: scratch[o + 8] ?? 0,
       qy: scratch[o + 9] ?? 0,
       qz: scratch[o + 10] ?? 0,
@@ -464,7 +496,7 @@ export function emitHiiNebulaeSubsystem(
       u1: rLogZ,
       // Keep dust extinction strictly in `ARCHETYPE_FRACTAL_DUST` so H II module toggling conserves 100.00% stellar luminosity!
       tauV0: 0,
-      microDetail: 1.2,
+      microDetail: 1.32,
       dustOrNeb: 0.96,
       clsId: 2,
       component: SplatComponent.CLUMP,

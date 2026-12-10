@@ -231,7 +231,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     var near_fade = 1.0;
     if (is_pinhole) {
       let depth = -mu_v.z;
-      let near_clip = max(obs.reserved0.z, 0.012);
+      let near_clip = max(obs.reserved0.z, 1.5e-4);
       if (depth <= near_clip) {
         tile_bounds[idx] = vec4<u32>(0u, 0u, 0u, 0u);
         return;
@@ -274,22 +274,14 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     let q_max_s = clamp(2.0 * log(max(peak_flux_unw_s, 1e-12) / eps_cut), 4.5, 6.8);
     let ext_s = max(sqrt(q_max_s * psf_var_px_s) * 1.10, 1.30);
 
-    // Astrophysical zoom-moderated diffraction spikes:
-    //   - In Orbit telescope zoom, magnifying an HST image does NOT turn faint 22nd-mag disc stars into a 256-spike plaid grid!
-    //     Only genuinely bright stars (foreground stars or extreme supergiants) bloom telescope spider spikes.
-    //   - In 3D Fly mode (`is_pinhole`), flying physically close to an OB star scales as true 1/d^2 proximity and blooms near-field spikes!
+    // Unified mode-invariant diffraction spike threshold:
+    // Depends strictly on observed post-projection 2D star flux (`star_flux_2d`, which obeys 1/d^2 identically
+    // in Orbit and Fly!) and foreground-vs-extragalactic status — ZERO branch on Orbit vs Fly!
     if (debug_mode == 0u && cx_px_s >= -150.0 && cx_px_s <= w_scr + 150.0 && cy_px_s >= -150.0 && cy_px_s <= h_scr + 150.0) {
-      let base_px_ref = max(base256 * (min(w_scr, h_scr) / 256.0), 16.0);
-      let zoom_ratio = max(s_eff_s / base_px_ref, 1.0);
-      let orbit_mod = 1.0 / max(pow(zoom_ratio, 1.55), 1.0);
-      let sp_zoom_mod = select(orbit_mod, 1.0, is_pinhole || is_fg_star);
-
-      let disp_rgb = star_flux_2d * 1.363 * sp_zoom_mod * obs.display_weights.xyz * max(obs.display_weights.w, 1e-4);
+      let disp_rgb = star_flux_2d * 1.363 * obs.display_weights.xyz * max(obs.display_weights.w, 1e-4);
       let app_peak = max(disp_rgb.x, max(disp_rgb.y, disp_rgb.z));
-      // Inside the disc (`is_pinhole && !is_fg_star`), gate diffraction spikes strictly to genuinely blinding
-      // near-camera (< 50 pc) stars (`app_peak > 750`) so midplane stars remain crisp pinpoints without a red X-grid!
-      let sp_lo = select(4.2, 750.0, is_pinhole && !is_fg_star);
-      let sp_hi = select(9.5, 1850.0, is_pinhole && !is_fg_star);
+      let sp_lo = select(750.0, 4.2, is_fg_star);
+      let sp_hi = select(1850.0, 9.5, is_fg_star);
       if (app_peak > sp_lo) {
         let sp_ramp = smoothstep(sp_lo, sp_hi, app_peak);
         let eff_peak = app_peak * sp_ramp;
@@ -372,7 +364,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 
   if (is_pinhole) {
     let depth = -mu_v.z;
-    let near_clip = max(obs.reserved0.z, 0.012);
+    let near_clip = max(obs.reserved0.z, 1.5e-4);
     if (depth + 3.6 * s_max_raw <= near_clip) {
       tile_bounds[idx] = vec4<u32>(0u, 0u, 0u, 0u);
       return;

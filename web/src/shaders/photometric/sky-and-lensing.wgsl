@@ -782,8 +782,11 @@ fn eval_diffraction_psf_ex(
     let core = lum * (1.42 * exp(-0.82 * r2) + 0.11 / pow(1.0 + r2 * 0.22, 1.85)) * outer_fade;
     out_rgb = out_rgb + star_rgb * core;
   } else if (!include_core && r_px <= max_r_px) {
-    let glare = lum * (0.12 / pow(1.0 + r2 * 0.14, 1.45)) * outer_fade;
-    out_rgb = out_rgb + star_rgb * glare;
+    // Saturated white-hot Airy core + chromatic PSF glare halo at the spike intersection
+    // (eliminates synthetic coreless X-lines floating without a brilliant saturated star core!)
+    let sat_airy = lum * 6.8 * exp(-0.30 * r2) * outer_fade;
+    let glare = lum * (0.42 / pow(1.0 + r2 * 0.10, 1.42)) * outer_fade;
+    out_rgb = out_rgb + mix(star_rgb, vec3<f32>(1.0, 0.99, 0.96), 0.78) * sat_airy + star_rgb * glare;
   }
 
   if (star_rings > 0.01 && lum > 0.55 && r_px <= max_r_px) {

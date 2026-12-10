@@ -6,12 +6,14 @@ import {
   computeSharedViewDepthSlabs,
   defaultCamera,
   enterFlyFromOrbit,
+  enterOrbitFromFly,
   estimateNearestStructureDistanceHr,
   orbitDragScreenDelta,
   panOrbitScreenDelta,
   projectPoint3DToScreen,
   startGoToPoint3D,
   stepFlyCamera,
+  toUnifiedPinholeCamera,
   zoomOrbitAtScreenPoint,
 } from '../../src/rosse-core/camera';
 import { fbm3d, vnoise2d } from '../../src/rosse-core/noise';
@@ -725,5 +727,78 @@ describe('Stage S0 v5 Zero-Deadzone C1 Slider Continuity, Merger Isolation, 2nd-
     expect(obsOff.skyCfg[3]).toBe(0);
     expect(obsHst.skyCfg[2]).toBe(1); // HST 4-vane
     expect(obsJwst.skyCfg[2]).toBe(0); // JWST 6+2
+  });
+
+  it('renders identical 3D pinhole pose, hierarchy weights, and dynamic octree stars between Orbit and Fly camera modes', () => {
+    const spiralGen = generateProceduralSplats({
+      ...PRESETS.spiral,
+      qualityTier: 'laptop_32k',
+      nStellar: 2400,
+      nDustEmit: 600,
+    });
+    const anchors = spiralGen.structureCtx.anchors;
+
+    for (const zoom of [1.0, 6.5, 48.0]) {
+      const orbitCam = defaultCamera(1920, 1080);
+      orbitCam.inclDeg = 58.25;
+      orbitCam.azDeg = -37.4;
+      orbitCam.paDeg = 41.8;
+      orbitCam.zoom = zoom;
+      orbitCam.panGal = [0.62, -0.28, 0.01];
+
+      const flyCam = { ...orbitCam, panGal: [...orbitCam.panGal] as [number, number, number] };
+      enterFlyFromOrbit(flyCam);
+
+      const uOrbit = toUnifiedPinholeCamera(orbitCam, anchors);
+      const uFly = toUnifiedPinholeCamera(flyCam, anchors);
+
+      expect(uOrbit.mode).toBe('fly');
+      expect(uFly.mode).toBe('fly');
+      for (let k = 0; k < 3; k++) {
+        expect(uOrbit.flyPos![k]!).toBeCloseTo(uFly.flyPos![k]!, 5);
+      }
+      const rO = cameraRotationMatrix(uOrbit);
+      const rF = cameraRotationMatrix(uFly);
+      for (let k = 0; k < 9; k++) {
+        expect(rO[k]!).toBeCloseTo(rF[k]!, 5);
+      }
+      expect(uOrbit.nearClip!).toBeCloseTo(uFly.nearClip!, 6);
+
+      // Verify identical dynamic octree starfield primitives & LOD weights between Orbit and Fly
+      const refOrbit = new CameraStarfieldRefiner();
+      refOrbit.setModel('parity_o', spiralGen.structureCtx, spiralGen.resolvedStarLum1e6LsunR);
+      const refFly = new CameraStarfieldRefiner();
+      refFly.setModel('parity_f', spiralGen.structureCtx, spiralGen.resolvedStarLum1e6LsunR);
+
+      const dynO = new Float32Array(12000 * RADIATIVE_SPLAT_3D_FLOATS);
+      const dynF = new Float32Array(12000 * RADIATIVE_SPLAT_3D_FLOATS);
+      const wO = new Float32Array(16000);
+      const wF = new Float32Array(16000);
+
+      const stO = refOrbit.updateDynamicOctree(uOrbit, dynO, wO, 0, 12000, false);
+      const stF = refFly.updateDynamicOctree(uFly, dynF, wF, 0, 12000, false);
+      expect(stO.dynamicPrimCount).toBe(stF.dynamicPrimCount);
+      expect(stO.activeOctreeLevels).toBe(stF.activeOctreeLevels);
+      for (let i = 0; i < stO.dynamicPrimCount; i++) {
+        expect(wO[i]!).toBeCloseTo(wF[i]!, 5);
+        expect(dynO[i * 16]!).toBeCloseTo(dynF[i * 16]!, 5);
+      }
+    }
+
+    // Verify exact Orbit -> Fly -> Orbit round-trip rotation matrix & position angle preservation
+    const rtCam = defaultCamera(1920, 1080);
+    rtCam.inclDeg = 63.5;
+    rtCam.azDeg = -48.2;
+    rtCam.paDeg = 33.75;
+    rtCam.zoom = 2.4;
+    rtCam.panGal = [0.0, 0.0, 0.0];
+    const rBefore = cameraRotationMatrix(rtCam);
+    enterFlyFromOrbit(rtCam);
+    enterOrbitFromFly(rtCam);
+    const rAfter = cameraRotationMatrix(rtCam);
+    for (let k = 0; k < 9; k++) {
+      expect(rAfter[k]!).toBeCloseTo(rBefore[k]!, 4);
+    }
+    expect(rtCam.zoom).toBeCloseTo(2.4, 3);
   });
 });

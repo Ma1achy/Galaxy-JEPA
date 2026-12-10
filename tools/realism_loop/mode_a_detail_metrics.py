@@ -29,7 +29,7 @@ from typing import Any
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, maximum_filter, minimum_filter
+from scipy.ndimage import gaussian_filter, label, maximum_filter, minimum_filter
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -358,4 +358,138 @@ def verify_forward_model_does_not_mutate_mode_a(
         "mode_a_detail_metrics_unchanged": True,
         "mode_b_shape": list(mode_b_from_copy.shape),
         "metrics_before": metrics_before,
+    }
+
+
+def compute_microscale_and_repetition_metrics(
+    png_or_rgb: str | Path | bytes | np.ndarray,
+) -> dict[str, float]:
+    """Quantify micro-scale turbulence, non-circularity, 2-pt clustering, and repetition/stripiness.
+
+    Implements ``docs/realism_goal.md`` New issues §§ 4 & 5:
+    - ``max_off_origin_autocorr``: max normalised 2D high-pass autocorrelation peak at lag >= 10 px
+      (detects periodic tiling, duplicate patterns, or regular parallel stripes; real HST/JWST < 0.22).
+    - ``structure_function_slope_zeta2``: log-log slope of 2nd-order 2D structure function
+      S_2(lag) = <|Y(x + lag) - Y(x)|^2> across lags [2, 4, 8, 16, 32] px.
+    - ``mean_clump_eccentricity`` & ``non_circular_clump_fraction``: second-moment eccentricity
+      sqrt(1 - (b/a)^2) across resolved H II / star-forming regions (penalises round blobs/donuts).
+    - ``two_point_clustering_slope``: negative power-law slope gamma of pair excess w(r) ~ r^-gamma
+      among resolved star-forming peaks across r in [5, 80] px (Grasha+17 PHANGS-HST gamma > 0.25).
+    - ``dust_stripe_coherence``: local dark-filament structure-tensor coherence index in [0, 1]
+      over macro patches (penalises uniform parallel stripes vs multi-angle turbulent feathers/webs).
+    """
+    rgb01 = load_rgb_float01(png_or_rgb)
+    h, w, _ = rgb01.shape
+    lum = _luminance(rgb01)
+
+    # 1. High-pass 2D Wiener-Khinchin autocorrelation repetition detector (lag in [10 .. min(H,W)//3] px)
+    hp = lum - gaussian_filter(lum, sigma=4.5)
+    hp_zm = hp - float(np.mean(hp))
+    wy = np.hanning(h)[:, None]
+    wx = np.hanning(w)[None, :]
+    hp_win = hp_zm * (wy * wx)
+    f_hp = np.fft.rfft2(hp_win)
+    ac2 = np.fft.irfft2(np.abs(f_hp) ** 2, s=(h, w))
+    ac0 = max(float(ac2[0, 0]), 1e-12)
+    ac_shift = np.fft.fftshift(ac2) / ac0
+    cy, cx = h // 2, w // 2
+    yy, xx = np.ogrid[:h, :w]
+    rr = np.hypot(xx - cx, yy - cy)
+    max_r = max(min(h, w) * 0.35, 16.0)
+    ring_mask = (rr >= 10.0) & (rr <= max_r)
+    max_off_ac = float(np.max(np.abs(ac_shift[ring_mask]))) if np.any(ring_mask) else 0.0
+
+    # 2. 2nd-order 2D structure function slope across lags [2, 4, 8, 16, 32] px
+    lags = [lag for lag in (2, 4, 8, 16, 32) if lag < min(h, w) // 3]
+    s2_vals: list[float] = []
+    for lag in lags:
+        dx_d = lum[:, lag:] - lum[:, :-lag]
+        dy_d = lum[lag:, :] - lum[:-lag, :]
+        s2_vals.append(0.5 * (float(np.mean(dx_d * dx_d)) + float(np.mean(dy_d * dy_d))))
+    if len(lags) >= 3 and min(s2_vals) > 1e-12:
+        zeta2 = float(np.polyfit(np.log(np.asarray(lags, dtype=np.float64)), np.log(np.asarray(s2_vals)), 1)[0])
+    else:
+        zeta2 = 0.0
+
+    # 3. Connected-component star-forming / H II clump eccentricity (penalises round blobs!)
+    # Enhance pink/ruby H-alpha + blue OB excess over smooth background
+    sf_band = np.maximum(rgb01[:, :, 0] - 0.55 * rgb01[:, :, 1], rgb01[:, :, 2] - 0.65 * rgb01[:, :, 1])
+    sf_dog = gaussian_filter(sf_band, sigma=1.0) - gaussian_filter(sf_band, sigma=7.5)
+    pos_vals = sf_dog[sf_dog > 1e-4]
+    thresh_sf = float(np.percentile(pos_vals, 84.0)) if pos_vals.size > 64 else 0.015
+    lbl, n_comp = label(sf_dog > max(thresh_sf, 0.008))
+    ecc_list: list[float] = []
+    centroids: list[tuple[float, float]] = []
+    if n_comp > 0:
+        slices = [None] * n_comp
+        from scipy.ndimage import find_objects
+
+        slices = find_objects(lbl)
+        for comp_idx, sl in enumerate(slices, start=1):
+            if sl is None:
+                continue
+            sub_m = lbl[sl] == comp_idx
+            area = int(np.count_nonzero(sub_m))
+            if area < 7 or area > 4500:
+                continue
+            sub_w = np.where(sub_m, np.maximum(sf_dog[sl], 1e-5), 0.0)
+            w_tot = float(np.sum(sub_w))
+            ly, lx = np.indices(sub_m.shape, dtype=np.float64)
+            mx = float(np.sum(sub_w * lx) / w_tot)
+            my = float(np.sum(sub_w * ly) / w_tot)
+            centroids.append((float(sl[1].start) + mx, float(sl[0].start) + my))
+            dx_c = lx - mx
+            dy_c = ly - my
+            cxx = float(np.sum(sub_w * dx_c * dx_c) / w_tot) + 1.0 / 12.0
+            cyy = float(np.sum(sub_w * dy_c * dy_c) / w_tot) + 1.0 / 12.0
+            cxy = float(np.sum(sub_w * dx_c * dy_c) / w_tot)
+            tr = cxx + cyy
+            det = max(cxx * cyy - cxy * cxy, 0.0)
+            disc = float(np.sqrt(max(0.25 * tr * tr - det, 0.0)))
+            lam1 = max(0.5 * tr + disc, 1e-6)
+            lam2 = max(0.5 * tr - disc, 1e-6)
+            ecc = float(np.sqrt(max(1.0 - lam2 / lam1, 0.0)))
+            ecc_list.append(ecc)
+
+    mean_ecc = float(np.mean(ecc_list)) if ecc_list else 0.0
+    non_circ_frac = float(np.mean([e >= 0.62 for e in ecc_list])) if ecc_list else 0.0
+
+    # 4. Two-point correlation power-law slope gamma of young cluster/H II centroids
+    gamma_2pt = 0.0
+    if len(centroids) >= 24:
+        pts = np.asarray(centroids[:900], dtype=np.float64)
+        diff = pts[:, None, :] - pts[None, :, :]
+        dists = np.hypot(diff[:, :, 0], diff[:, :, 1])
+        tri_d = dists[np.triu_indices(len(pts), k=1)]
+        bins = np.geomspace(5.0, min(90.0, min(h, w) * 0.22), 7)
+        counts, edges = np.histogram(tri_d, bins=bins)
+        ann_area = np.pi * (edges[1:] ** 2 - edges[:-1] ** 2)
+        pair_dens = counts.astype(np.float64) / np.maximum(ann_area, 1.0)
+        valid = pair_dens > 0
+        if int(np.count_nonzero(valid)) >= 3:
+            r_mid = 0.5 * (edges[:-1][valid] + edges[1:][valid])
+            slope = float(np.polyfit(np.log(r_mid), np.log(pair_dens[valid]), 1)[0])
+            gamma_2pt = max(-slope, 0.0)
+
+    # 5. Dust absorption filament global parallel-stripe coherence index (0 = isotropic/multi-angle web, 1 = parallel stripes!)
+    dust_trough = np.maximum(gaussian_filter(lum, sigma=7.0) - gaussian_filter(lum, sigma=1.1), 0.0)
+    gy_d, gx_d = np.gradient(dust_trough)
+    d_mask = dust_trough > max(float(np.percentile(dust_trough, 75.0)), 1e-4)
+    if int(np.count_nonzero(d_mask)) >= 64:
+        j_xx = float(np.mean((gx_d[d_mask]) ** 2))
+        j_yy = float(np.mean((gy_d[d_mask]) ** 2))
+        j_xy = float(np.mean(gx_d[d_mask] * gy_d[d_mask]))
+        denom_j = max(j_xx + j_yy, 1e-12)
+        stripe_coherence = float(np.hypot(j_xx - j_yy, 2.0 * j_xy) / denom_j)
+    else:
+        stripe_coherence = 0.0
+
+    return {
+        "max_off_origin_autocorr": round(max_off_ac, 5),
+        "structure_function_slope_zeta2": round(zeta2, 5),
+        "mean_clump_eccentricity": round(mean_ecc, 5),
+        "non_circular_clump_fraction": round(non_circ_frac, 5),
+        "two_point_clustering_slope": round(gamma_2pt, 5),
+        "dust_stripe_coherence": round(stripe_coherence, 5),
+        "n_measured_clumps": len(ecc_list),
     }

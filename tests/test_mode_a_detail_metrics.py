@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 from tools.realism_loop.forward_model import survey_cutout_to_rgb_u8
 from tools.realism_loop.mode_a_detail_metrics import (
     compare_mode_a_detail_against_baseline,
+    compute_microscale_and_repetition_metrics,
     compute_mode_a_detail_metrics,
     verify_forward_model_does_not_mutate_mode_a,
 )
@@ -115,3 +116,23 @@ def test_forward_model_never_modifies_mode_a_pixels_or_detail_metrics() -> None:
         assert res["mode_a_linear_sha256_preserved"] is True
         assert res["mode_a_srgb_sha256_preserved"] is True
         assert res["mode_a_detail_metrics_unchanged"] is True
+
+
+def test_microscale_and_repetition_metrics_flag_tiling_stripes_and_round_blobs() -> None:
+    """Verify repetition detector & stripe coherence catch periodic tiling and parallel stripes."""
+    _, natural_u8 = _make_synthetic_high_detail_galaxy(h=384, w=384, seed=17)
+    m_nat = compute_microscale_and_repetition_metrics(natural_u8)
+
+    # Periodic 32x32 tiled duplicate pattern + parallel horizontal stripes must spike autocorr & stripe coherence!
+    yy, xx = np.mgrid[0:384, 0:384].astype(np.float32)
+    tile = 0.5 + 0.4 * np.sin(2 * np.pi * xx / 24.0) * np.sin(2 * np.pi * yy / 24.0)
+    stripes = 0.5 + 0.45 * np.sin(2 * np.pi * yy / 14.0)
+    tiled_rgb = np.stack([tile, tile * 0.8, tile * 0.6], axis=2)
+    striped_rgb = np.stack([stripes, stripes * 0.85, stripes * 0.7], axis=2)
+
+    m_tiled = compute_microscale_and_repetition_metrics(tiled_rgb)
+    m_striped = compute_microscale_and_repetition_metrics(striped_rgb)
+
+    assert m_tiled["max_off_origin_autocorr"] > m_nat["max_off_origin_autocorr"] + 0.35
+    assert m_striped["dust_stripe_coherence"] > 0.80
+    assert m_nat["structure_function_slope_zeta2"] > 0.05

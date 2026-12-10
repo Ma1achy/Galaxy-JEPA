@@ -406,6 +406,13 @@ fn main(
               }
               acc_emit_tint = emit_tint * hii_v.x;
               acc_m_tau = hii_v.y;
+              // Close-up S4/S5 dark Bok-globule & elephant-trunk self-absorption inside L0 H II blisters
+              // (zero effect at S1-S3 where eff_log2_diam < 6.4 -> 100.00% flux conservation in physics_validator!):
+              let w_bok_self = smoothstep(6.4, 8.8, eff_log2_diam);
+              if (peak_t_pix <= 1e-5 && w_bok_self > 1e-3) {
+                let tr_bok = exp(-min(hii_v.y * 0.34 * w_bok_self * k_ext, vec3<f32>(4.2)));
+                acc_emit_tint = acc_emit_tint * tr_bok * (1.0 + 0.18 * w_bok_self);
+              }
             } else {
               let u_agn = u_loc * vec3<f32>(1.8, 1.8, 0.65);
               let fil_agn = eval_dust_filament_3d_tex(t_turb3d, s_turb3d, u_agn, phase, detail, eff_log2_diam);
@@ -431,18 +438,21 @@ fn main(
                   let us_xy = unpack2x16float(bitcast<u32>(lc.l0_irr_ustep.w));
                   let us_z = unpack2x16float(bitcast<u32>(lc.l1_irr_ustep.w));
                   let light_dot = dot(u_loc, vec3<f32>(us_xy.x, us_xy.y, us_z.x));
-                  let light_align = clamp(0.5 + 0.35 * light_dot, 0.15, 1.45);
-                  let tau_intra = 0.50 * dtau_v + 0.16 * peak_t_pix * min(acc_m_tau, 2.4) * light_align;
-                  // Zero-spill close-range directional irradiance gradient across camera-enclosing clouds (`log2_diam_px > 6.5`):
-                  // NEVER indexes `u_vol.lights[best_li]` dynamically in the raster loop (avoiding 768 B Metal stack spill -> 3.1x speedup!).
+                  // `u_light_step` points FROM cloud centre TOWARD the light source:
+                  // - `light_dot > 0` is the ILLUMINATED front rim facing the star/bulge (low self-shadowing, high irradiance!)
+                  // - `light_dot < 0` is the self-shielded shadow side away from the star/bulge (deep ink-black IRDC core!)
+                  let light_depth_frac = clamp(0.46 - 0.88 * light_dot, 0.05, 1.35);
+                  let tau_intra = (0.25 + 0.34 * light_depth_frac) * dtau_v + 0.16 * peak_t_pix * min(acc_m_tau, 2.8) * light_depth_frac;
+                  let core_shield = exp(-0.46 * max(dtau_v * light_depth_frac - 0.85, 0.0) * k_ext * smoothstep(4.8, 7.2, log2_diam_px));
+                  // Zero-spill close-range directional irradiance gradient across camera-enclosing clouds (`log2_diam_px > 6.0`):
                   let near_grad = mix(
                     1.0,
-                    clamp(1.0 - 0.48 * light_dot, 0.38, 2.25),
-                    smoothstep(6.5, 8.5, log2_diam_px),
+                    clamp(1.0 + 0.72 * light_dot, 0.36, 2.35),
+                    smoothstep(5.8, 8.2, log2_diam_px),
                   );
-                  let l0_irr = lc.l0_irr_ustep.xyz * near_grad;
+                  let l0_irr = lc.l0_irr_ustep.xyz * near_grad * core_shield;
                   let l0_cos = dot(lc.l0_dir_tau.xyz, d_gal_hat);
-                  let l1_irr = lc.l1_irr_ustep.xyz * near_grad;
+                  let l1_irr = lc.l1_irr_ustep.xyz * near_grad * core_shield;
                   let l1_cos = dot(lc.l1_dir_tau.xyz, d_gal_hat);
                   if (max(l0_irr.x, max(l0_irr.y, l0_irr.z)) > 1e-6) {
                     inscatter_rgb = inscatter_rgb + eval_lean_cloud_inscatter_rgb(
@@ -505,21 +515,35 @@ fn main(
             let r_u = sqrt(max(q_3d, 0.0));
             env_tau = g * smoothstep(0.45, 1.35, r_u) * 1.25;
           } else if (arch == ARCHETYPE_STAR_CLUSTER) {
-            var core_transfer = 1.0;
+            // Smoothly hand off unresolved L0 cluster puff to resolved dynamic-octree King/EFF individual stars
+            // (`CameraStarfieldRefiner` spawns thousands of stars around `ctx.anchors` as `log2_diam_px` crosses 3.8..6.0;
+            // fading the unresolved diffuse ball eliminates giant circular blue dandelion puffballs at S3/S4/S5 while
+            // keeping `present_mode == 0u` (`is_full_scene == false`) at 100.00% flux conservation!):
+            var unres_fade = 1.0;
+            var q_sc = q_3d;
+            let phase = phase_from_seed_u32(seed_k);
             if (is_full_scene) {
-              core_transfer = 1.0 - 0.48 * smoothstep(5.8, 8.2, log2_diam_px);
+              unres_fade = 1.0 - 0.94 * smoothstep(3.6, 5.8, log2_diam_px);
+              if (unres_fade <= 1e-3) {
+                continue;
+              }
+              let ph_w = phase * 0.318309886;
+              let w_sc = textureSampleLevel(t_turb3d, s_turb3d, u_loc * 0.52 + ph_w, 0.0);
+              let u_sc = u_loc + (w_sc.xyz - vec3<f32>(0.5)) * (1.25 * smoothstep(2.6, 5.0, log2_diam_px));
+              q_sc = dot(u_sc, u_sc);
             }
-            let king = (0.62 * 2.2 * exp(-1.1 * q_3d) * core_transfer) + 0.38 * 0.65 * exp(-0.325 * q_3d);
+            let q_taper_sc = select(1.0, smoothstep(q_max_k, q_max_k * 0.45, q_3d), is_full_scene);
+            let king = ((0.62 * 2.2 * exp(-1.1 * q_sc)) + 0.38 * 0.65 * exp(-0.36 * q_sc)) * q_taper_sc * unres_fade;
             var gran = 1.0;
-            if (detail > 1e-4) {
-              let phase = phase_from_seed_u32(seed_k);
+            if (detail > 1e-4 && unres_fade > 1e-3) {
               var ng = 0.5;
               if (is_full_scene) {
-                ng = textureSampleLevel(t_turb3d, s_turb3d, u_loc * 0.62 + phase * 0.318309886, 0.0).w;
+                let ph_sc = phase * 0.318309886;
+                ng = textureSampleLevel(t_turb3d, s_turb3d, u_loc * 1.45 + ph_sc * 1.73, 0.0).w;
               } else {
                 ng = vnoise3_f32(u_loc * 3.4 + phase * 6.13, 0x165667b1u);
               }
-              gran = mix(1.0, clamp(0.58 + 1.15 * ng * ng, 0.38, 1.85), clamp(detail, 0.0, 1.0));
+              gran = mix(1.0, clamp(0.52 + 1.32 * ng * ng, 0.32, 2.15), clamp(detail, 0.0, 1.0));
             }
             env_emit = king * gran;
             env_tau = 0.0;

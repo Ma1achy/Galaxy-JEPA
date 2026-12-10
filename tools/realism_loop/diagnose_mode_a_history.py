@@ -101,8 +101,9 @@ try {
       v.setObs({ distanceMpc: 100.0, redshiftZ: 0.023, viewSurveyMode: 'mode_a', presentMode: 1 });
       v.setCameraMode(j.camera.mode === 'fly' ? 'fly' : 'orbit');
       v.setCamera(j.camera);
-      // Allow 6 RAF frames so all L0->L2/L4 hierarchy spawns settle completely
-      for (let k = 0; k < 6; k++) {
+      // Allow 20 RAF frames after an instantaneous cold teleport so async worker octree streaming + 6-frame anti-pop fade settle completely
+      for (let k = 0; k < 20; k++) {
+        if (k === 19) v.setCamera(j.camera);
         await new Promise((r) => requestAnimationFrame(r));
       }
     }, job);

@@ -223,6 +223,9 @@ fn eval_dust_filament_3d_tex(
     let f_mid = (tap0.y - 0.5) * 6.25;
     f_comb = f_comb + (0.62 * w_mid) * f_mid;
     var_sum = var_sum + (0.62 * w_mid) * (0.62 * w_mid);
+    // Mean-preserving (`E == 1.0`) cellular superbubble-froth void factor at S2.5-S5 (breaks smooth taupe sheets into turbulent webs!)
+    let cell_void = clamp(0.24 + 1.52 * smoothstep(0.18, 0.82, tap0.z), 0.14, 1.86);
+    ridge_mult = ridge_mult * mix(1.0, cell_void, 0.52 * w_mid * clamp(detail, 0.0, 1.35));
   }
   if (w_hi > 1e-3) {
     let uvw1 = vec3<f32>(
@@ -290,10 +293,13 @@ fn eval_hii_shell_3d(u_loc: vec3<f32>, q_3d: f32, phase: vec3<f32>, detail: f32)
   return mix(1.0, shell * froth, clamp(detail, 0.0, 1.35));
 }
 
-// Fast 2-tap hardware-trilinear Multi-Phase Stromgren H II / Carina / Pillars / SNR evaluator:
+// Fast hardware-trilinear Tenorio-Tagle (1979) / PHANGS-JWST Champagne-Blister H II / Carina / Pillars / SNR evaluator:
+// Eliminates closed 360-deg pink "Cheerio/donut" rings by domain-warping 3D coordinates and forming one-sided
+// compressed ionization-front blister arcs (`90-190 deg`), off-center ionizing cores, asymmetric blowout cavities,
+// and filamentary wisps while preserving analytical Gaussian expectation `E_G[emit_mult] ~ 1.00` across S1-S5!
 // Returns vec3<f32>(emit_mult, pdr_tau, zone_t):
-//   - zone_t < 0: inner high-excitation [O III] 5007A wind-blown cavity
-//   - zone_t > 0: compressed Ha / [N II] / [S II] ionization-front wall & photoevaporative pillar caps!
+//   - zone_t < 0: inner high-excitation [O III] 5007A wind-blown blowout / core
+//   - zone_t > 0: compressed Ha / [N II] / [S II] blister ionization-front wall & photoevaporative pillar caps!
 fn eval_hii_shell_3d_tex(
   t_turb: texture_3d<f32>,
   s_turb: sampler,
@@ -306,61 +312,107 @@ fn eval_hii_shell_3d_tex(
   if (detail <= 1e-4) {
     return vec3<f32>(1.0, 0.32, 0.0);
   }
-  let r_u = sqrt(max(q_3d, 1e-6));
-  let u_hat = u_loc / max(r_u, 1e-3);
   let ph_uv = phase * 0.318309886;
+  let res_shell = smoothstep(3.8, 6.0, log2_diam_px);
 
-  let ang_tap = textureSampleLevel(t_turb, s_turb, u_hat * 0.42 + ph_uv, 0.0);
-  let vol_tap = textureSampleLevel(t_turb, s_turb, u_loc * 0.46 + ph_uv * 1.37, 0.0);
+  // 1. Multi-scale 3D turbulent coordinate domain-warp (destroys circular symmetry before any evaluation!)
+  let tap0 = textureSampleLevel(t_turb, s_turb, u_loc * 0.44 + ph_uv, 0.0);
+  let tap1 = textureSampleLevel(
+    t_turb,
+    s_turb,
+    u_loc * 1.12 + vec3<f32>(0.37, 0.61, 0.19) - ph_uv * 1.71,
+    0.0,
+  );
+  let warp = vec3<f32>(tap0.x - 0.5, tap0.y - 0.5, tap1.x - 0.5) * 1.45
+           + vec3<f32>(tap1.y - 0.5, tap0.w - 0.5, tap1.w - 0.5) * 0.68;
+  let u_w = u_loc + warp * (0.44 + 0.38 * res_shell);
+
+  let az_b = phase.x;
+  let el_b = phase.y * 0.30;
+  let n_blist = vec3<f32>(cos(el_b) * cos(az_b), cos(el_b) * sin(az_b), sin(el_b));
 
   if (detail > 1.6) {
-    let r_sh = 0.88 + 0.16 * (ang_tap.w - 0.5);
-    let xi_snr = r_u / max(r_sh, 0.35);
-    let limb = 2.45 * exp(-((xi_snr - 0.96) * (xi_snr - 0.96)) / (2.0 * 0.095 * 0.095)) + 0.16;
-    let shock_web = clamp(0.45 + 1.85 * pow(vol_tap.z, 1.55), 0.18, 2.8);
-    let snr_zone = clamp((xi_snr - 0.86) * 3.5, -0.85, 0.85);
+    // Domain-warped bilateral barrel-broken SNR shock arcs (Cygnus Loop / Veil filaments, zero closed circle!)
+    let r_w = max(length(u_w), 1e-3);
+    let u_wh = u_w / r_w;
+    let barrel_arc = 0.24 + 1.32 * abs(dot(u_wh, vec3<f32>(-n_blist.y, n_blist.x, 0.25)));
+    let xi_snr = r_w / max(0.86 + 0.28 * (tap0.w - 0.5), 0.38);
+    let limb = barrel_arc * (2.35 * exp(-((xi_snr - 0.94) * (xi_snr - 0.94)) / (2.0 * 0.11 * 0.11)) + 0.14);
+    let shock_web = clamp(0.42 + 1.85 * pow(tap0.z, 1.55), 0.16, 2.85);
+    let snr_zone = clamp((xi_snr - 0.84) * 3.4, -0.85, 0.85);
     return vec3<f32>(limb * shock_web, 0.08 * shock_web, snr_zone);
   }
 
-  let r_if = 0.84 + 0.24 * (ang_tap.w - 0.5);
-  let xi = r_u / max(r_if, 0.38);
+  // 2. One-sided compressed blister ionization-front bar/arc (`s_wall > 0`) + open champagne blowout (`s_wall < 0`)
+  let s_wall = dot(u_w, n_blist);
+  let wall_arc = smoothstep(-0.20, 0.52, s_wall + 0.42 * (tap0.w - 0.5));
+  let if_ridge = wall_arc * exp(-((s_wall - 0.50) * (s_wall - 0.50)) / (2.0 * 0.21 * 0.21));
 
-  var froth = clamp(0.48 + 1.38 * vol_tap.z, 0.28, 2.35);
+  // Off-center bright ionizing core knot + 2 asymmetric wind-carved blowout sub-cavities (30 Dor / Orion / NGC 604)
+  let c_core = 0.18 * n_blist + vec3<f32>(tap0.w - 0.5, tap1.w - 0.5, 0.0) * 0.30;
+  let d_core = u_w - c_core;
+  let core_knot = exp(-dot(d_core, d_core) / 0.21);
+
+  let n_perp = vec3<f32>(-n_blist.y, n_blist.x, 0.14);
+  let c_cav1 = -0.46 * n_blist + n_perp * (0.28 * sin(phase.z));
+  let c_cav2 = n_perp * (0.44 * cos(phase.y)) - 0.15 * n_blist;
+  let d_cav1 = u_w - c_cav1;
+  let d_cav2 = u_w - c_cav2;
+  let multi_cav = 0.56 * exp(-dot(d_cav1, d_cav1) / 0.24) + 0.44 * exp(-dot(d_cav2, d_cav2) / 0.19);
+
+  // Swept-back photoevaporative pillar cap pointing from the blister wall toward the ionizing core
+  let s_perp = dot(u_w, n_perp);
+  let pillar_mask = wall_arc * smoothstep(0.56, 0.84, tap1.z) * exp(-(s_perp * s_perp) / 0.18);
+  let pillar_cap = pillar_mask * exp(-((s_wall - 0.26) * (s_wall - 0.26)) / (2.0 * 0.12 * 0.12)) * res_shell;
+  let pillar_trunk = pillar_mask * smoothstep(0.24, 0.62, s_wall) * res_shell;
+
+  // 3. Mean-1 log-normal + ridge filamentary wisps across S2-S5 (`E[wisp_mult] == 1.00`)
+  let w_fine = smoothstep(4.0, 6.6, log2_diam_px);
+  let w_parsec_hii = smoothstep(5.4, 8.0, log2_diam_px);
+  let w_interior_hii = smoothstep(6.6, 9.0, log2_diam_px);
+
+  let z_turb = ((tap0.x - 0.5) * 0.65 + (tap1.y - 0.5) * 0.76) * 6.25;
+  let sig_h = (0.48 + 0.30 * w_fine) * clamp(detail, 0.0, 1.35);
+  var wisp_mult = clamp(exp(sig_h * z_turb - 0.5 * sig_h * sig_h), 0.14, 3.4);
   var trunk_globule = 0.0;
-  let w_fine = smoothstep(4.2, 6.8, log2_diam_px);
-  let w_parsec_hii = smoothstep(5.6, 8.2, log2_diam_px);
-  let w_interior_hii = smoothstep(6.8, 9.2, log2_diam_px);
+
   if (w_fine > 1e-3) {
-    let fine_tap = textureSampleLevel(t_turb, s_turb, u_loc * 1.28 + u_hat * 0.35 + ph_uv * 2.13, 0.0);
+    let fine_tap = textureSampleLevel(t_turb, s_turb, u_w * 0.92 + ph_uv * 2.13, 0.0);
     let fine_ridge = 1.0 - abs(2.0 * fine_tap.z - 1.0);
-    let fine_mod = mix(0.64 + 0.86 * fine_tap.z, clamp(pow(max(fine_ridge, 0.02), 1.65) * 1.96, 0.10, 3.25), 0.78 * w_parsec_hii);
-    froth = froth * mix(1.0, fine_mod, w_fine);
+    let fine_crease = clamp(pow(max(fine_ridge, 0.04), 1.35) * 1.72, 0.22, 2.75);
+    wisp_mult = wisp_mult * mix(1.0, fine_crease, 0.58 * w_fine);
     if (w_parsec_hii > 1e-3) {
-      let micro_tap = textureSampleLevel(t_turb, s_turb, u_loc * 2.85 - u_hat * 0.55 + ph_uv * 3.41 + fine_tap.w * 0.14, 0.0);
+      let micro_tap = textureSampleLevel(
+        t_turb,
+        s_turb,
+        u_w * 1.85 + ph_uv * 3.41 + fine_tap.w * 0.14,
+        0.0,
+      );
       let micro_ridge = 1.0 - abs(2.0 * micro_tap.y - 1.0);
-      let micro_crease = clamp(pow(max(micro_ridge, 0.02), 1.85) * 2.08, 0.08, 3.65);
-      froth = froth * mix(1.0, micro_crease, 0.92 * w_parsec_hii);
-      // Photoevaporative dark Bok globules & elephant-trunk dust pillars silhouetted inside close-up S4/S5 nebulae!
-      let glob_mask = smoothstep(0.60, 0.88, micro_tap.x) * (0.4 + 0.6 * fine_ridge);
+      let micro_crease = clamp(pow(max(micro_ridge, 0.05), 1.45) * 1.82, 0.24, 2.95);
+      // Transonic 10^4 K H II gas forms sweeping luminous silk curtains (`0.42` weight), while sharp sub-parsec
+      // contrast comes from cold Mach-15 dark Bok globules (`trunk_globule`) & bright photoevaporative rims!
+      wisp_mult = wisp_mult * mix(1.0, micro_crease, 0.42 * w_parsec_hii);
+      let glob_mask = smoothstep(0.56, 0.84, micro_tap.x) * (0.38 + 0.62 * fine_ridge);
       trunk_globule = glob_mask * w_interior_hii;
     }
   }
 
-  let res_shell = smoothstep(4.2, 6.2, log2_diam_px);
-  let filled_knot = 1.18 - 0.28 * min(xi * xi, 1.2);
-  let cavity_shell =
-    0.46 + 0.28 * min(xi * xi, 1.0) + 1.28 * exp(-((xi - 0.92) * (xi - 0.92)) / (2.0 * 0.18 * 0.18));
-
-  let pillar_dir = smoothstep(0.58, 0.84, ang_tap.z);
-  let pillar_cap = pillar_dir * exp(-((xi - 0.66) * (xi - 0.66)) / (2.0 * 0.11 * 0.11)) * res_shell;
-  let pillar_trunk = pillar_dir * smoothstep(0.64, 0.82, xi) * smoothstep(1.32, 0.96, xi) * res_shell;
-
-  // Bright photoionized rim around dark Bok globules (`1 + 0.65 * trunk_globule` rim + dark interior absorption `pdr_tau`, E[flux] conserved!)
-  let radial_prof = (mix(filled_knot, cavity_shell, res_shell) + 1.15 * pillar_cap) * (1.0 + 0.24 * trunk_globule);
-  let emit_mult = mix(1.0, radial_prof * froth, clamp(detail, 0.0, 1.35));
-  let pdr_tau = (smoothstep(0.76, 1.22, xi) * 0.95 + pillar_trunk * 2.15 + trunk_globule * 3.95) * froth * 0.72;
-  // Multi-phase ionization stratification: inner [O III] cavity (<0) -> outer Ha/[N II] IF wall & pillar caps (>0)!
-  let zone_raw = clamp((xi - 0.72) * 2.4 + 0.95 * pillar_cap, -0.92, 0.95);
+  let blister_struct = max(
+    0.80 + 1.02 * if_ridge + 0.58 * core_knot + 0.85 * pillar_cap - 0.58 * multi_cav,
+    0.12,
+  );
+  let struct_env = mix(1.0, blister_struct, res_shell) * (1.0 + 0.22 * trunk_globule);
+  let emit_mult = mix(1.0, struct_env * wisp_mult, clamp(detail, 0.0, 1.35));
+  let pdr_tau =
+    (wall_arc * smoothstep(0.32, 0.95, s_wall) * 1.05 + pillar_trunk * 2.25 + trunk_globule * 4.15) *
+    min(wisp_mult, 2.2) *
+    0.72;
+  let zone_raw = clamp(
+    0.92 * if_ridge + 0.85 * pillar_cap - 0.76 * (core_knot + 0.45 * multi_cav) + 0.38 * s_wall,
+    -0.92,
+    0.95,
+  );
   return vec3<f32>(emit_mult, pdr_tau, zone_raw * res_shell);
 }
 

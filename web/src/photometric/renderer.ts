@@ -19,6 +19,7 @@ import {
   cameraRefOrigin,
   cameraRotationMatrix,
   cameraScalePx,
+  toUnifiedPinholeCamera,
   type CameraState,
 } from '../rosse-core/camera';
 import { compileLensAndSkyUniforms } from './lensing';
@@ -1109,7 +1110,7 @@ export class PhotometricGalaxyRenderer {
     const focalPx = cameraFocalPx(camera);
     const refOrig = cameraRefOrigin(camera);
     const isFly = camera.mode === 'fly';
-    const nearClip = Math.max(camera.nearClip ?? 0.015, 0.01);
+    const nearClip = Math.max(camera.nearClip ?? 0.012, 1.5e-4);
     const autoPerspVal =
       !isFly && obs.presentMode === 1 && camera.persp === 0 && (camera.autoPersp ?? true) && camera.zoom > 10.0
         ? Math.min(0.14, 0.032 * Math.log2(camera.zoom / 10.0))
@@ -1452,10 +1453,15 @@ export class PhotometricGalaxyRenderer {
     const w = Math.max(64, Math.floor(camera.width));
     const h = Math.max(64, Math.floor(camera.height));
     const { tilesX, tilesY, numTiles, halfW, halfH } = this.ensureViewportBuffers(w, h);
+    // Unify Orbit & Fly into the exact same 3D pinhole camera for all interactive/Mode A display renders!
+    const effCam =
+      obs.presentMode === 1
+        ? toUnifiedPinholeCamera(camera, data.structureCtx.anchors)
+        : camera;
 
     const tCpu0 = performance.now();
     const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
-    const hierRes = this.hierarchy.update(camera, this.lodWeightsCpu, collectDebug);
+    const hierRes = this.hierarchy.update(effCam, this.lodWeightsCpu, collectDebug);
     const { tasks, stats } = hierRes;
     const tAfterHier = performance.now();
 
@@ -1463,16 +1469,16 @@ export class PhotometricGalaxyRenderer {
     if (this.currentBaseStarCount > 0 && !hierRes.weightsUnchanged) {
       this.lodWeightsCpu.fill(1.0, macroAndLodSlots, baseStarEnd);
     }
-    const vel = camera.flyVel;
+    const vel = effCam.flyVel;
     const hasLiveVelocity =
-      camera.mode === 'fly' &&
+      effCam.mode === 'fly' &&
       Boolean(vel) &&
       (vel![0] * vel![0] + vel![1] * vel![1] + vel![2] * vel![2] > 1e-8);
     // Strict 3.8 ms per-frame synchronous octree generation cap across ALL interactive Orbit & Fly frames
     // (0 = unlimited only for offline single-shot linear/benchmark warmup), eliminating 100% of >50 ms LongTasks!
     const syncGenBudgetMs = isInteractiveDisplay ? 3.8 : 0;
     const sfStats = this.starfield.updateDynamicOctree(
-      camera,
+      effCam,
       this.dynamicStarsCpu,
       this.lodWeightsCpu,
       baseStarEnd,
@@ -1511,26 +1517,31 @@ export class PhotometricGalaxyRenderer {
     ) {
       this.lastPrefetchTimeMs = tAfterSf;
       this.lodWorkerBusy = true;
-      const poses: CameraState[] = [{ ...camera, flyVel: undefined, goToFlight: null }];
-      if (hasLiveVelocity && camera.flyPos) {
-        const [px, py, pz] = camera.flyPos;
+      const poses: CameraState[] = [{ ...effCam, flyVel: undefined, goToFlight: null }];
+      if (hasLiveVelocity && effCam.flyPos) {
+        const [px, py, pz] = effCam.flyPos;
         const [vx, vy, vz] = vel!;
         poses.push(
           {
-            ...camera,
+            ...effCam,
             flyPos: [px + vx * 0.14, py + vy * 0.14, pz + vz * 0.14],
             flyVel: undefined,
             goToFlight: null,
           },
           {
-            ...camera,
+            ...effCam,
             flyPos: [px + vx * 0.34, py + vy * 0.34, pz + vz * 0.34],
             flyVel: undefined,
             goToFlight: null,
           },
         );
       } else if (camera.mode !== 'fly') {
-        poses.push({ ...camera, zoom: Math.min(camera.zoom * 1.45, 4096) });
+        poses.push(
+          toUnifiedPinholeCamera(
+            { ...camera, zoom: Math.min(camera.zoom * 1.45, 4096) },
+            data.structureCtx.anchors,
+          ),
+        );
       }
       const req: LodWorkerRequest = {
         type: 'prefetch',
@@ -1544,7 +1555,7 @@ export class PhotometricGalaxyRenderer {
 
     this.writeObsAndLutBuffers(
       params,
-      camera,
+      effCam,
       obs,
       activeTotalSlots,
       tilesX,

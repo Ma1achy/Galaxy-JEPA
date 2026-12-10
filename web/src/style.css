@@ -61,10 +61,11 @@ body,
   display: none !important;
 }
 
-/* 100% Zero-Chrome Cinema Mode (toggled by KeyH) hides all HUD, inspector, and timeline chrome */
+/* 100% Zero-Chrome Cinema Mode (toggled by KeyH) hides all HUD, inspector, reticle, and timeline chrome */
 #viewport-root.ui-cinema-hidden #imgui-hud,
 #viewport-root.ui-cinema-hidden #gui-dock,
-#viewport-root.ui-cinema-hidden #timeline-bar {
+#viewport-root.ui-cinema-hidden #timeline-bar,
+#viewport-root.ui-cinema-hidden #debug-overlay {
   display: none !important;
 }
 

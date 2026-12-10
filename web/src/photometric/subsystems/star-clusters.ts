@@ -9,6 +9,7 @@ import {
   evalDiscWarpZ,
   evalSpiralKinematics,
   quatFromTangentAndNormal,
+  sampleSfComplexHub,
   smoothstep01,
   spiralArmAngleAtR,
   type GalaxyStructureContext,
@@ -21,7 +22,7 @@ function wrapAnglePi(a: number): number {
 
 let obScratchCap = 0;
 let obF32 = new Float32Array(0);
-const OB_STRIDE = 8;
+const OB_STRIDE = 13;
 
 function ensureObScratch(n: number): Float32Array {
   if (n > obScratchCap) {
@@ -325,6 +326,7 @@ export function emitStarClustersSubsystem(
       let w = 1.0;
       let age = 6.50 + 1.15 * u2;
       let logZ = 0.0;
+      let obTang = 2.0 * Math.PI * u1;
 
       if (dynMerger) {
         const sc = dynMerger.scaleFactor;
@@ -483,10 +485,11 @@ export function emitStarClustersSubsystem(
             age = 6.65 + 0.95 * u0;
           }
         } else if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35) {
-          // Age-Coupled Roberts/Egusa Kinematic OB Drift + Jeans Clumping + Smooth Inner-Bar Continuity!
+          // Soneira-Peebles Hierarchical OB Associations + Grasha+17 Age-Coupled Downstream Dispersion!
           const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
+          const aPos = smoothstep01(0.0, 0.38, Math.max(p.armStrength, 0.0));
           const bTip = barTipRadius(ctx);
-          const rMin = 0.12;
+          const rMin = 0.11;
           const r = rMin + (2.98 - rMin) * Math.pow(u1, 0.82);
 
           if (ctx.wFlocc > 0.15 && u0 < 0.72 * ctx.wFlocc && ctx.flocWavelets.length > 0) {
@@ -499,27 +502,81 @@ export function emitStarClustersSubsystem(
             );
             x = rFl * Math.cos(phi);
             y = rFl * Math.sin(phi);
-            z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.024;
-            sz = (0.009 + 0.016 * Math.pow(u2, 2.2)) * (1 + 0.6 * vdi);
+            z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.023;
+            sz = (0.0065 + 0.013 * Math.pow(u2, 2.35)) * (1 + 0.5 * vdi);
             const outerFadeFl = 1.0 - smoothstep01(2.35, 3.05, rFl);
-            w = (0.45 + 2.2 * Math.pow(u2, 2.5)) * outerFadeFl * evalQuench(rFl) * Math.exp(-0.38 * rFl);
+            w = (0.32 + 2.5 * Math.pow(u2, 2.7)) * outerFadeFl * evalQuench(rFl) * Math.exp(-0.38 * rFl);
             age = 6.55 + 1.15 * u2;
+            obTang = phi + chi * (Math.PI * 0.5 - Math.atan(fw.tanPitchLocal)) + (u0 - 0.5) * 0.85;
             logZ = Math.min(Math.max(0.08 - 0.11 * rFl, -1.3), 0.22);
+          } else if (u0 < 0.78 * aBlend && ctx.sfComplexes.length > 0) {
+            const hub = sampleSfComplexHub(ctx, u1)!;
+            const kin = evalSpiralKinematics(ctx, hub.rShock);
+            age = 6.42 + 1.38 * u2;
+            const tMyr = Math.min(Math.pow(10.0, age - 6.0), 48.0);
+            const tDyn = 0.25 + tMyr * 0.034;
+            const phiHub = hub.phiShock + kin.driftPerUnitTime * tDyn;
+            const hx = hub.rShock * Math.cos(phiHub);
+            const hy = hub.rShock * Math.sin(phiHub);
+            const uEff = Math.max(randF32(seed, STREAM_PHOTO_KNOTS, id, 10), 0.12);
+            const rLoc = Math.min(
+              0.46 * hub.radius * Math.sqrt(Math.max(Math.pow(uEff, -1.15) - 1.0, 0.0)),
+              2.7 * hub.radius,
+            );
+            // Older OB associations dissolve outward across the spiral arm (Grasha+17 PHANGS-HST)!
+            const ageDisp = 0.0040 * Math.pow(tMyr, 0.88);
+            const thLoc = 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 11);
+            const ctH = Math.cos(hub.tangentAngle);
+            const stH = Math.sin(hub.tangentAngle);
+            const dPar = rLoc * Math.cos(thLoc) * 1.55 + g1 * (hub.radius * 0.26 + ageDisp);
+            const dPerp = rLoc * Math.sin(thLoc) * 0.74 + g3 * (hub.radius * 0.22 + ageDisp * 0.92);
+            const tx = hx + ctH * dPar - stH * dPerp;
+            const ty = hy + stH * dPar + ctH * dPerp;
+            const rCur = Math.max(Math.hypot(tx, ty), 0.08);
+            const phiHubPt = Math.atan2(ty, tx);
+            const phiDisc = 2.0 * Math.PI * u0;
+            const phiCur = phiDisc + aPos * wrapAnglePi(phiHubPt - phiDisc);
+            x = rCur * Math.cos(phiCur);
+            y = rCur * Math.sin(phiCur);
+            const hzOb = 0.020 + 0.014 * smoothstep01(6.65, 7.75, age);
+            z = evalDiscWarpZ(ctx, rCur, phiCur) + g2 * hzOb;
+            const uSz = randF32(seed, STREAM_PHOTO_KNOTS, id, 12);
+            sz = (0.0062 + 0.0135 * Math.pow(uSz, 2.35)) * (1 + 0.5 * vdi);
+            obTang = hub.tangentAngle + (uSz - 0.5) * 0.92;
+            const shockMod = 1.0 - aBlend + aBlend * (0.34 + 0.78 * kin.shockGate);
+            const barShearMod =
+              1.0 -
+              0.62 *
+                ctx.wBar *
+                smoothstep01(0.16, 0.34, rCur) *
+                (1.0 - smoothstep01(0.72 * bTip, 1.04 * bTip, rCur));
+            const outerFade = 1.0 - smoothstep01(2.35, 3.05, rCur);
+            w =
+              (0.28 + 2.85 * Math.pow(uSz, 2.8)) *
+              shockMod *
+              barShearMod *
+              outerFade *
+              evalQuench(rCur) *
+              Math.exp(-0.40 * rCur);
+            logZ = Math.min(Math.max(0.08 - 0.11 * rCur, -1.3), 0.22);
           } else {
             const armK = i % ctx.armsEff;
             const kin = evalSpiralKinematics(ctx, r);
             age = 6.45 + 1.35 * u2;
             const tMyr = Math.min(Math.pow(10.0, age - 6.0), 48.0);
-            const tDyn = 0.25 + tMyr * 0.032;
+            const tDyn = 0.25 + tMyr * 0.034;
             const phaseOb = kin.dustPhaseRad + kin.driftPerUnitTime * tDyn;
-            const dispSpread = ((0.038 + 0.0035 * tMyr + 0.095 * p.flocc) / Math.max(r, 0.45)) * (2.0 - aBlend);
+            const dispSpread = ((0.038 + 0.0038 * tMyr + 0.092 * p.flocc) / Math.max(r, 0.45)) * (2.0 - aBlend);
             const phiTarget = spiralArmAngleAtR(ctx, armK, r, phaseOb);
             const phiDisc = 2.0 * Math.PI * u0;
-            const phi = phiDisc + aBlend * wrapAnglePi(phiTarget + g1 * dispSpread - phiDisc);
+            const phi = phiDisc + aPos * wrapAnglePi(phiTarget + g1 * dispSpread - phiDisc);
             x = r * Math.cos(phi);
             y = r * Math.sin(phi);
-            z = evalDiscWarpZ(ctx, r, phi) + g2 * 0.024;
-            sz = (0.010 + 0.019 * Math.pow(u0, 2.2)) * (1 + 0.7 * vdi);
+            const hzOb = 0.020 + 0.014 * smoothstep01(6.65, 7.75, age);
+            z = evalDiscWarpZ(ctx, r, phi) + g2 * hzOb;
+            sz = (0.0065 + 0.014 * Math.pow(u0, 2.35)) * (1 + 0.5 * vdi);
+            const pitchLoc = Math.atan(ctx.tanPitch * (ctx.arms[armK]?.pitchMult ?? 1));
+            obTang = phi + chi * (Math.PI * 0.5 - pitchLoc) + (u2 - 0.5) * 0.85;
             const shockMod = 1.0 - aBlend + aBlend * (0.32 + 0.78 * kin.shockGate);
             const jeans1 = 0.5 + 0.5 * Math.sin(r * 4.7 + 2.0 * phi + (seed % 97) * 0.13);
             const jeans2 = 0.5 + 0.5 * Math.cos(r * 9.3 - 3.0 * phi + (seed % 53) * 0.29);
@@ -532,7 +589,7 @@ export function emitStarClustersSubsystem(
                 (1.0 - smoothstep01(0.72 * bTip, 1.04 * bTip, r));
             const outerFade = 1.0 - smoothstep01(2.35, 3.05, r);
             w =
-              (0.45 + 2.4 * Math.pow(u0, 2.6)) *
+              (0.32 + 2.6 * Math.pow(u0, 2.75)) *
               shockMod *
               clumpGapMod *
               barShearMod *
@@ -561,6 +618,8 @@ export function emitStarClustersSubsystem(
         const entrance = exact ? 1.0 : Math.min(Math.max(nObEff - i, 0.0), 1.0);
         wMaxSum += entrance * w;
         const o = i * OB_STRIDE;
+        const qOb = quatFromTangentAndNormal(Math.cos(obTang), Math.sin(obTang), 0);
+        const aspectOb = 1.06 + 0.36 * randF32(seed, STREAM_PHOTO_KNOTS, id, 13);
         scratch[o + 0] = x;
         scratch[o + 1] = y;
         scratch[o + 2] = z;
@@ -569,6 +628,11 @@ export function emitStarClustersSubsystem(
         scratch[o + 5] = age;
         scratch[o + 6] = logZ;
         scratch[o + 7] = id;
+        scratch[o + 8] = aspectOb;
+        scratch[o + 9] = qOb[0];
+        scratch[o + 10] = qOb[1];
+        scratch[o + 11] = qOb[2];
+        scratch[o + 12] = qOb[3];
       }
     }
 
@@ -582,9 +646,10 @@ export function emitStarClustersSubsystem(
       const rx = scratch[o + 0] ?? 0;
       const ry = scratch[o + 1] ?? 0;
       const rz = scratch[o + 2] ?? 0;
-      const rSz = scratch[o + 3] ?? 0.012;
+      const rSz = scratch[o + 3] ?? 0.004;
       const rAge = scratch[o + 5] ?? 6.8;
       const rLogZ = scratch[o + 6] ?? 0.0;
+      const aspectOb = scratch[o + 8] ?? 1.22;
 
       // Register Young OB / Super-Star Cluster anchor (`kind = 1`) for EFF fractal & binary trapezia resolution!
       if (ctx.anchors.length < 1600 && entrance > 0.35) {
@@ -592,7 +657,7 @@ export function emitStarClustersSubsystem(
           x: rx,
           y: ry,
           z: rz,
-          radius: rSz * 2.8,
+          radius: Math.max(rSz * 6.5, 0.022),
           lum1e6Lsun: lum,
           logAge: rAge,
           logZ: rLogZ,
@@ -604,18 +669,18 @@ export function emitStarClustersSubsystem(
         x: rx,
         y: ry,
         z: rz,
-        sx: rSz,
-        sy: rSz,
-        sz: rSz * 0.85,
-        qx: 0,
-        qy: 0,
-        qz: 0,
-        qw: 1,
+        sx: rSz * aspectOb,
+        sy: rSz / Math.sqrt(aspectOb),
+        sz: Math.min(rSz * 0.78, 0.025),
+        qx: scratch[o + 9] ?? 0,
+        qy: scratch[o + 10] ?? 0,
+        qz: scratch[o + 11] ?? 0,
+        qw: scratch[o + 12] ?? 1,
         lum1e6Lsun: lum,
         u0: rAge,
         u1: rLogZ,
         tauV0: 0,
-        microDetail: 0.85,
+        microDetail: 1.05,
         dustOrNeb: rAge < 6.75 ? 0.16 : 0.0,
         clsId: 1,
         component: SplatComponent.CLUMP,

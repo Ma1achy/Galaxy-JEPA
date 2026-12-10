@@ -3,6 +3,7 @@ import {
   cameraRefOrigin,
   cameraRotationMatrix,
   cameraScalePx,
+  estimateNearestStructureDistanceHr,
   type CameraState,
 } from '../../rosse-core/camera';
 import { pcg4d } from '../../rosse-core/rng';
@@ -23,6 +24,7 @@ import {
   evalSpiralResponse,
   evalTngStellarPopulation,
   quatFromTangentAndNormal,
+  sampleSfComplexHub,
   smoothstep01,
   spiralArmAngleAtR,
   tierBudgets,
@@ -532,62 +534,109 @@ export class CameraStarfieldRefiner {
       const r20 = rCam[6] ?? 0;
       const r21 = rCam[7] ?? 0;
       const r22 = rCam[8] ?? 1;
-      const refOrig = cameraRefOrigin(camera);
-      const origX = refOrig[0] ?? 0;
-      const origY = refOrig[1] ?? 0;
-      const origZ = refOrig[2] ?? 0;
       const scalePx = cameraScalePx(camera);
       const focalPx = cameraFocalPx(camera);
-      const nearClip = Math.max(camera.nearClip ?? 0.015, 0.002);
       const perspAbs = Math.abs(camera.persp);
-      const isFly = camera.mode === 'fly' && Boolean(camera.flyPos);
-      const eyeX = isFly ? camera.flyPos![0] : 0;
-      const eyeY = isFly ? camera.flyPos![1] : 0;
-      const eyeZ = isFly ? camera.flyPos![2] : 0;
+      const isPinhole = camera.mode === 'fly' && Boolean(camera.flyPos);
+      const isOrthoOnly = !isPinhole && perspAbs === 0 && camera.autoPersp === false;
       const baseFx = camera.panGal[0] ?? 0;
       const baseFy = camera.panGal[1] ?? 0;
       const baseFz = camera.panGal[2] ?? 0;
+      const dEyeOrbit = focalPx / Math.max(scalePx, 1e-4);
+      const eyeX = isPinhole ? camera.flyPos![0] : baseFx + dEyeOrbit * r20;
+      const eyeY = isPinhole ? camera.flyPos![1] : baseFy + dEyeOrbit * r21;
+      const eyeZ = isPinhole ? camera.flyPos![2] : baseFz + dEyeOrbit * r22;
+      const dNearStruct = Math.min(
+        estimateNearestStructureDistanceHr([eyeX, eyeY, eyeZ], this.ctx.anchors),
+        dEyeOrbit,
+      );
+      const nearClip = isOrthoOnly
+        ? Math.max(camera.nearClip ?? 0.012, 1.5e-4)
+        : Math.min(Math.max(camera.nearClip ?? 0.012, 1.5e-4), Math.max(2.0e-4, dNearStruct * 0.16));
+      const fwdX = -r20;
+      const fwdY = -r21;
+      const fwdZ = -r22;
+
+      const pCtx = this.ctx.params;
+      const rCylEye = Math.hypot(eyeX, eyeY);
+      const phiEye = Math.atan2(eyeY, eyeX);
+      const zMidEye = evalDiscWarpZ(this.ctx, Math.min(rCylEye, 4.5), phiEye);
+      const hzEnv = Math.max(pCtx.thick * 1.35, 0.085);
+      const dDisc = Math.hypot(Math.max(rCylEye - 3.4, 0.0), Math.max(Math.abs(eyeZ - zMidEye) - hzEnv, 0.0));
+      const rSphEnv = this.ctx.wEllip > 0.5 ? 2.4 : Math.max(pCtx.bulgeSize * 1.4, 0.22);
+      const dGalEye = Math.min(dDisc, Math.max(Math.hypot(rCylEye, eyeZ) - rSphEnv, 0.0));
+
+      const tOrigin = Math.max(-(eyeX * fwdX + eyeY * fwdY + eyeZ * fwdZ), 0.0);
+      const fz2 = fwdZ * fwdZ;
+      const tPlane = Math.max((-eyeZ * fwdZ) / (fz2 + 0.04), 0.0);
+      const wPlane = fz2 / (fz2 + 0.06);
+      const tRayTarget = Math.min(Math.max(wPlane * tPlane + (1.0 - wPlane) * tOrigin, 0.0), 40.0);
+
       const basePx256 = camera.baseScale256 * (Math.min(camera.width, camera.height) / 256);
-      const maxEffZoom = isFly
-        ? focalPx / Math.max(nearClip * 0.35 * basePx256, 1e-6)
-        : camera.zoom;
+      const maxEffZoom = isOrthoOnly
+        ? camera.zoom
+        : focalPx / Math.max(nearClip * 0.35 * basePx256, 1e-6);
 
       for (let lIdx = 0; lIdx < CLIPMAP_LEVELS.length && out.length < maxNewCells; lIdx++) {
         const lt = CLIPMAP_LEVELS[lIdx]!;
         if (maxEffZoom <= lt.zOn * 0.85) break;
         const cs = lt.cellSize;
-        // Centre Fly-mode octree clipmap shells on 3D camera eye (SO(3) rotation-invariant -> zero star blink on mouse-look!)
-        const fx = isFly ? eyeX : baseFx;
-        const fy = isFly ? eyeY : baseFy;
-        const fz = isFly ? eyeZ : baseFz;
-        const fZv = r20 * (fx - origX) + r21 * (fy - origY) + r22 * (fz - origZ);
-        const fScale = isFly
-          ? focalPx / Math.max(1.05 * cs, nearClip)
-          : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - fZv * perspAbs, 0.25));
+        let fx = baseFx;
+        let fy = baseFy;
+        let fz = baseFz;
+        if (!isOrthoOnly) {
+          const wRemote = smoothstep01(0.35 * cs, 1.25 * cs, dGalEye);
+          const tFocus = wRemote * tRayTarget;
+          fx = eyeX + tFocus * fwdX;
+          fy = eyeY + tFocus * fwdY;
+          fz = eyeZ + tFocus * fwdZ;
+        }
+        const dFocusEye = Math.hypot(fx - eyeX, fy - eyeY, fz - eyeZ);
+        const fScale = isOrthoOnly
+          ? scalePx
+          : focalPx / Math.max(Math.max(dFocusEye, 1.05 * cs), nearClip);
         const focusCellPx = fScale * cs;
-        if (!isFly && focusCellPx < 22.0) break;
-        if (!isFly && focusCellPx > 3100.0) continue;
-        if (isFly && 1.96 * cs <= nearClip * 0.35) break;
+        if (focusCellPx < 20.0) break;
+        if ((isOrthoOnly || dFocusEye > 2.2 * cs) && focusCellPx > 3200.0) continue;
+        if (!isOrthoOnly && 1.96 * cs <= nearClip * 0.35) break;
 
         const cix = Math.floor(fx / cs);
         const ciy = Math.floor(fy / cs);
         const ciz = Math.floor(fz / cs);
-        for (let oIdx = 0; oIdx < SORTED_CELL_OFFSETS_5X5X5.length && out.length < maxNewCells; oIdx++) {
-          const off = SORTED_CELL_OFFSETS_5X5X5[oIdx]!;
-          const ix = cix + off[0];
-          const iy = ciy + off[1];
-          const iz = ciz + off[2];
-          const bx = Math.max(ix * cs - fx, 0.0, fx - (ix + 1) * cs);
-          const by = Math.max(iy * cs - fy, 0.0, fy - (iy + 1) * cs);
-          const bz = Math.max(iz * cs - fz, 0.0, fz - (iz + 1) * cs);
-          if (bx * bx + by * by + bz * bz >= 3.8416 * cs * cs) continue;
-          const key53 = encodeCellKey53(lt.level, ix, iy, iz);
-          if (seen.has(key53)) continue;
-          seen.add(key53);
-          const { block } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
-          const copy = new Float32Array(new ArrayBuffer(block.byteLength));
-          copy.set(block);
-          out.push({ key53, buffer: copy.buffer });
+        let hasBulgeLobe = false;
+        if (!isOrthoOnly && lIdx <= 3 && dGalEye < 0.45 && tOrigin > 1.10 * cs && tOrigin < 3.6) {
+          const bOrigin = Math.hypot(eyeX + tOrigin * fwdX, eyeY + tOrigin * fwdY, eyeZ + tOrigin * fwdZ);
+          const bulgeCellPx = (focalPx / Math.max(tOrigin, nearClip)) * cs;
+          hasBulgeLobe = bOrigin < 1.35 && bulgeCellPx >= 26.0 && bulgeCellPx <= 2900.0;
+        }
+        const nLobes = hasBulgeLobe ? 2 : 1;
+        for (let lobe = 0; lobe < nLobes && out.length < maxNewCells; lobe++) {
+          const lFx = lobe === 0 ? fx : 0.0;
+          const lFy = lobe === 0 ? fy : 0.0;
+          const lFz = lobe === 0 ? fz : 0.0;
+          const lCix = lobe === 0 ? cix : 0;
+          const lCiy = lobe === 0 ? ciy : 0;
+          const lCiz = lobe === 0 ? ciz : 0;
+          for (let oIdx = 0; oIdx < SORTED_CELL_OFFSETS_5X5X5.length && out.length < maxNewCells; oIdx++) {
+            const off = SORTED_CELL_OFFSETS_5X5X5[oIdx]!;
+            const ix = lCix + off[0];
+            const iy = lCiy + off[1];
+            const iz = lCiz + off[2];
+            if (lobe === 1 && Math.abs(ix - cix) <= 2 && Math.abs(iy - ciy) <= 2 && Math.abs(iz - ciz) <= 2) {
+              continue;
+            }
+            const bx = Math.max(ix * cs - lFx, 0.0, lFx - (ix + 1) * cs);
+            const by = Math.max(iy * cs - lFy, 0.0, lFy - (iy + 1) * cs);
+            const bz = Math.max(iz * cs - lFz, 0.0, lFz - (iz + 1) * cs);
+            if (bx * bx + by * by + bz * bz >= 3.8416 * cs * cs) continue;
+            const key53 = encodeCellKey53(lt.level, ix, iy, iz);
+            if (seen.has(key53)) continue;
+            seen.add(key53);
+            const { block } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
+            const copy = new Float32Array(new ArrayBuffer(block.byteLength));
+            copy.set(block);
+            out.push({ key53, buffer: copy.buffer });
+          }
         }
       }
     }
@@ -736,7 +785,7 @@ export class CameraStarfieldRefiner {
     const ram = Math.min(Math.max(p.ramPressure ?? 0, 0), 1.0);
     const polar = Math.min(Math.max(p.polarRing ?? 0, 0), 1.0);
     const knotsCont = Math.min(Math.max(p.knots, 0.0), 1.0);
-    const bulgeShare = ctx.wEllip * (1.0 - 0.45 * polar) + (1.0 - ctx.wEllip) * p.bulge * 0.24;
+    const bulgeShare = ctx.wEllip * (1.0 - 0.45 * polar) + (1.0 - ctx.wEllip) * p.bulge * 0.30;
 
     for (let i = 0; i < nStars; i++) {
       const [h0, h1, h2, h3] = pcg4d(seed, STREAM_OCTREE_BASE, i, 0);
@@ -865,19 +914,53 @@ export class CameraStarfieldRefiner {
           let r = Math.min(-(Math.log(u1) + Math.log(u2)) * 0.56, 4.4);
           let phi = 2 * Math.PI * u3;
           const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
+          const aPos = smoothstep01(0.0, 0.38, Math.max(p.armStrength, 0.0));
           let inArm = false;
+          let usedHubPos = false;
 
-          if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35 && (i % 100) < 62) {
-            const rMin = 0.16 + ctx.wBar * (barTipRadius(ctx) - 0.16);
-            r = Math.max(rMin, Math.min(r * 1.04, 3.65));
-            const armK = i % ctx.armsEff;
-            const kin = evalSpiralKinematics(ctx, r);
-            const tMyr = 4.0 + 38.0 * u0;
-            const phaseTarget = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tMyr * 0.03);
-            const scatter = ((0.055 + 0.14 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) * (1.8 - 0.8 * aBlend);
-            const phiArm = spiralArmAngleAtR(ctx, armK, r, phaseTarget) + g1 * scatter;
-            phi = phi + aBlend * wrapAnglePi(phiArm - phi);
-            inArm = aBlend > 0.05;
+          if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35 && (i % 100) < 64) {
+            const rMin = 0.12 + ctx.wBar * (barTipRadius(ctx) - 0.12);
+            if ((i % 100) < 36 && ctx.sfComplexes.length > 0 && aPos > 0.05) {
+              // 56% of spiral-arm supergiant stars cluster inside shared Soneira-Peebles SF hubs (zero uniform bead ribbons!)
+              const hub = sampleSfComplexHub(ctx, u1)!;
+              const kin = evalSpiralKinematics(ctx, hub.rShock);
+              const tMyr = 3.0 + 36.0 * u0;
+              const phiHub = hub.phiShock + kin.driftPerUnitTime * (0.22 + tMyr * 0.032);
+              const hx = hub.rShock * Math.cos(phiHub);
+              const hy = hub.rShock * Math.sin(phiHub);
+              const uEff = Math.max(u2, 0.11);
+              const rLoc = Math.min(
+                0.46 * hub.radius * Math.sqrt(Math.max(Math.pow(uEff, -1.15) - 1.0, 0.0)),
+                2.8 * hub.radius,
+              );
+              const ageDisp = 0.0028 * Math.pow(tMyr, 0.85);
+              const ctH = Math.cos(hub.tangentAngle);
+              const stH = Math.sin(hub.tangentAngle);
+              const dPar = rLoc * Math.cos(2.0 * Math.PI * u3) * 1.55 + g1 * (hub.radius * 0.25 + ageDisp);
+              const dPerp = rLoc * Math.sin(2.0 * Math.PI * u3) * 0.70 + g2 * (hub.radius * 0.20 + ageDisp);
+              const tx = hx + ctH * dPar - stH * dPerp;
+              const ty = hy + stH * dPar + ctH * dPerp;
+              const rHubPt = Math.max(Math.hypot(tx, ty), 0.08);
+              const phiHubPt = Math.atan2(ty, tx);
+              phi = phi + aPos * wrapAnglePi(phiHubPt - phi);
+              r = rHubPt;
+              x = r * Math.cos(phi);
+              y = r * Math.sin(phi);
+              inArm = true;
+              usedHubPos = true;
+            } else {
+              // Shifted Freeman (1970) exponential disc Gamma(2, 0.52) starting smoothly at rMin:
+              // eliminates Math.max(rMin, r) boundary ring at r=0.16 while keeping true inner-disc concentration!
+              r = rMin + Math.min(-(Math.log(u1) + Math.log(u2)) * 0.52, 3.55 - Math.min(rMin, 2.5));
+              const armK = i % ctx.armsEff;
+              const kin = evalSpiralKinematics(ctx, r);
+              const tMyr = 4.0 + 38.0 * u0;
+              const phaseTarget = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tMyr * 0.03);
+              const scatter = ((0.048 + 0.125 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) * (1.7 - 0.7 * aBlend);
+              const phiArm = spiralArmAngleAtR(ctx, armK, r, phaseTarget) + g1 * scatter;
+              phi = phi + aPos * wrapAnglePi(phiArm - phi);
+              inArm = aPos > 0.05;
+            }
           } else if (p.bar > 1e-3 && uSub < collShare + sepShare + polarShare + 0.18 * p.bar) {
             const bLen = Math.max(p.barLen, 0.25);
             const lx = (2 * u1 - 1) * bLen;
@@ -891,9 +974,10 @@ export class CameraStarfieldRefiner {
 
           if ((p.lopsidedM1 ?? 0) > 1e-3 && comp === SplatComponent.DISC) {
             r *= 1.0 + (p.lopsidedM1 ?? 0) * 0.38 * Math.tanh(r) * Math.cos(phi - 0.6);
+            usedHubPos = false;
           }
 
-          if (comp !== SplatComponent.BAR) {
+          if (comp !== SplatComponent.BAR && !usedHubPos) {
             x = r * Math.cos(phi);
             y = r * Math.sin(phi);
           }
@@ -904,22 +988,25 @@ export class CameraStarfieldRefiner {
             ctx,
             r,
             Math.abs(g2) * zScale,
-            inArm ? 0.85 * aBlend : 0.12,
+            inArm ? 0.85 * aBlend : 0.04,
             u0,
           );
           logZ = baseZ;
           const uHr = u32ToF01(h0 ^ h5);
-          // Smoothly gate young OB supergiant fraction by `knotsCont * qGate` (knots = 0 -> ZERO young OB supergiants!)
+          // Short-lived (<25 Myr) sapphire OB supergiants stay strictly confined to spiral arms (<1% inter-arm runaways),
+          // while phase-mixed (150 Myr - 1.2 Gyr) warm-white/golden A/F & red-clump giants populate the whole thin disc!
           const youngGate = knotsCont * qGate;
-          const armObProb = (inArm ? 0.58 * aBlend : 0.18) * youngGate;
-          const bStarProb = armObProb + 0.24 * youngGate;
+          const interArmOb = 0.010 * Math.exp(-r * 1.05);
+          const armObProb = (inArm ? 0.60 * aBlend : interArmOb) * youngGate;
+          const bStarProb = armObProb + (inArm ? 0.25 * youngGate : 0.30 * qGate);
 
           if (comp === SplatComponent.BAR) {
             age = 9.45 + 0.55 * uHr;
           } else if (uHr < armObProb) {
             age = 6.38 + 0.95 * (uHr / Math.max(armObProb, 1e-4));
           } else if (uHr < bStarProb) {
-            age = 7.35 + 1.05 * ((uHr - armObProb) / Math.max(bStarProb - armObProb, 1e-4));
+            const uInterm = (uHr - armObProb) / Math.max(bStarProb - armObProb, 1e-4);
+            age = inArm ? 7.35 + 1.05 * uInterm : 7.58 + 1.02 * uInterm;
           } else if (uHr < 0.68) {
             age = Math.min(baseAge, 8.75 + 0.72 * uHr);
           } else {
@@ -1265,10 +1352,13 @@ export class CameraStarfieldRefiner {
 
       const uLum = u32ToF01(h5);
       const rCyl = Math.hypot(x, y);
-      const [baseAge, logZ] = evalTngStellarPopulation(ctx, rCyl, Math.abs(z), loc.sfFrac, uPop);
+      const [baseAge, logZ, qGateLoc] = evalTngStellarPopulation(ctx, rCyl, Math.abs(z), loc.sfFrac, uPop);
       let age = baseAge;
-      if (loc.sfFrac > 0.05 && uPop < loc.sfFrac * 0.62) {
-        age = 6.42 + 1.45 * (uPop / Math.max(loc.sfFrac * 0.62, 1e-3));
+      const sfCut = loc.sfFrac > 0.05 ? loc.sfFrac * 0.62 : 0.0;
+      if (sfCut > 0.0 && uPop < sfCut) {
+        age = 6.42 + 1.45 * (uPop / Math.max(sfCut, 1e-3));
+      } else if (ctx.wEllip < 0.5 && Math.abs(z) < hzDisc * 1.65 && uPop < sfCut + 0.24 * qGateLoc) {
+        age = Math.min(baseAge, 7.68 + 1.08 * ((uPop - sfCut) / Math.max(0.24 * qGateLoc, 1e-3)));
       } else if (uPop > 0.68) {
         age = 9.55 + 0.52 * (uPop - 0.68);
       }
@@ -1568,30 +1658,55 @@ export class CameraStarfieldRefiner {
     const origX = refOrig[0] ?? 0;
     const origY = refOrig[1] ?? 0;
     const origZ = refOrig[2] ?? 0;
-    const scalePx = cameraScalePx(camera);
+    const scalePx = Math.max(cameraScalePx(camera), 1e-4);
     const focalPx = cameraFocalPx(camera);
-    const nearClip = Math.max(camera.nearClip ?? 0.015, 0.01);
     const perspAbs = Math.abs(camera.persp);
     const scrCx = 0.5 * camera.width;
     const scrCy = 0.5 * camera.height;
     const scrW = camera.width;
     const scrH = camera.height;
 
-    const isFly = camera.mode === 'fly' && Boolean(camera.flyPos);
-    const eyeX = isFly ? camera.flyPos![0] : 0;
-    const eyeY = isFly ? camera.flyPos![1] : 0;
-    const eyeZ = isFly ? camera.flyPos![2] : 0;
-
+    const isPinhole = camera.mode === 'fly' && Boolean(camera.flyPos);
+    const isOrthoOnly = !isPinhole && perspAbs === 0 && camera.autoPersp === false;
     const baseFx = camera.panGal[0] ?? 0;
     const baseFy = camera.panGal[1] ?? 0;
     const baseFz = camera.panGal[2] ?? 0;
-    const basePx256 = camera.baseScale256 * (Math.min(scrW, scrH) / 256);
+    const dEyeOrbit = focalPx / scalePx;
+    const eyeX = isPinhole ? camera.flyPos![0] : baseFx + dEyeOrbit * r20;
+    const eyeY = isPinhole ? camera.flyPos![1] : baseFy + dEyeOrbit * r21;
+    const eyeZ = isPinhole ? camera.flyPos![2] : baseFz + dEyeOrbit * r22;
+    const dNearStruct = Math.min(
+      estimateNearestStructureDistanceHr([eyeX, eyeY, eyeZ], this.ctx.anchors),
+      dEyeOrbit,
+    );
+    const nearClip = isOrthoOnly
+      ? Math.max(camera.nearClip ?? 0.012, 1.5e-4)
+      : Math.min(Math.max(camera.nearClip ?? 0.012, 1.5e-4), Math.max(2.0e-4, dNearStruct * 0.16));
+    const fwdX = -r20;
+    const fwdY = -r21;
+    const fwdZ = -r22;
 
-    // In Fly mode, fine levels naturally reach sub-parsec depth `d_lvl ~ 1.15 * cellSize`, so effective zoom
-    // reaches up to `focalPx / (nearClip * basePx256)` smoothly without ANY discrete 18-sample rayPeakDist jump!
-    const maxEffZoom = isFly
-      ? focalPx / Math.max(nearClip * 0.35 * basePx256, 1e-6)
-      : camera.zoom;
+    // Unified mode-invariant smooth 3D galaxy-volume distance (`0.0000` inside the disc/bulge -> SO(3) eye-centred;
+    // smoothly tracks the damped central ray-galaxy intersection when outside the galaxy in BOTH Orbit and Fly!).
+    const pCtx = this.ctx.params;
+    const rCylEye = Math.hypot(eyeX, eyeY);
+    const phiEye = Math.atan2(eyeY, eyeX);
+    const zMidEye = evalDiscWarpZ(this.ctx, Math.min(rCylEye, 4.5), phiEye);
+    const hzEnv = Math.max(pCtx.thick * 1.35, 0.085);
+    const dDisc = Math.hypot(Math.max(rCylEye - 3.4, 0.0), Math.max(Math.abs(eyeZ - zMidEye) - hzEnv, 0.0));
+    const rSphEnv = this.ctx.wEllip > 0.5 ? 2.4 : Math.max(pCtx.bulgeSize * 1.4, 0.22);
+    const dGalEye = Math.min(dDisc, Math.max(Math.hypot(rCylEye, eyeZ) - rSphEnv, 0.0));
+
+    const tOrigin = Math.max(-(eyeX * fwdX + eyeY * fwdY + eyeZ * fwdZ), 0.0);
+    const fz2 = fwdZ * fwdZ;
+    const tPlane = Math.max((-eyeZ * fwdZ) / (fz2 + 0.04), 0.0);
+    const wPlane = fz2 / (fz2 + 0.06);
+    const tRayTarget = Math.min(Math.max(wPlane * tPlane + (1.0 - wPlane) * tOrigin, 0.0), 40.0);
+
+    const basePx256 = camera.baseScale256 * (Math.min(scrW, scrH) / 256);
+    const maxEffZoom = isOrthoOnly
+      ? camera.zoom
+      : focalPx / Math.max(nearClip * 0.35 * basePx256, 1e-6);
 
     let written = 0;
     let activeLvls = 0;
@@ -1599,168 +1714,222 @@ export class CameraStarfieldRefiner {
     let misses = 0;
     let copiedCellCount = 0;
 
-    for (let lIdx = 0; lIdx < CLIPMAP_LEVELS.length; lIdx++) {
-      const lt = CLIPMAP_LEVELS[lIdx]!;
-      if (maxEffZoom <= lt.zOn * 0.85 || written >= maxDynamicSlots) break;
-      const cs = lt.cellSize;
+    // Pass 0 (lobe = 0): Primary camera-focus clipmap L1..L15 gets >= 46,500 slots so near-field local stars NEVER starve!
+    // Pass 1 (lobe = 1): Secondary Galactic Bulge lobe (L2..L3 around (0,0,0)) uses remaining <= 7,500 headroom slots for S5 Baade's Window!
+    const primarySlotCap =
+      !isOrthoOnly && dGalEye < 0.45 && tOrigin > 0.35 && tOrigin < 3.6
+        ? Math.max(maxDynamicSlots - 7500, Math.floor(maxDynamicSlots * 0.85))
+        : maxDynamicSlots;
 
-      // SO(3) rotation-invariant 3D clipmap focus:
-      //   - Orbit: `panGal`
-      //   - Fly: camera 3D position `(eyeX, eyeY, eyeZ)` (NEVER offset along `fwd`, so looking around 360 deg NEVER pops stars!)
-      const fx = isFly ? eyeX : baseFx;
-      const fy = isFly ? eyeY : baseFy;
-      const fz = isFly ? eyeZ : baseFz;
+    for (let lobe = 0; lobe < 2; lobe++) {
+      const slotCap = lobe === 0 ? primarySlotCap : maxDynamicSlots;
+      const maxLIdx = lobe === 0 ? CLIPMAP_LEVELS.length - 1 : 2;
+      if (lobe === 1 && (isOrthoOnly || dGalEye >= 0.45 || tOrigin <= 0.25 || tOrigin >= 3.6)) {
+        break;
+      }
 
-      const dfx = fx - origX;
-      const dfy = fy - origY;
-      const dfz = fz - origZ;
-      const fZv = r20 * dfx + r21 * dfy + r22 * dfz;
-      const fScale = isFly
-        ? focalPx / Math.max(1.05 * cs, nearClip)
-        : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - fZv * perspAbs, 0.25));
-      const focusCellPx = fScale * cs;
-      if (!isFly && focusCellPx < 22.0) break;
-      if (!isFly && focusCellPx > 3100.0) continue;
-      if (isFly && 1.96 * cs <= nearClip * 0.35) break;
+      for (let lIdx = lobe === 0 ? 0 : 1; lIdx <= maxLIdx; lIdx++) {
+        const lt = CLIPMAP_LEVELS[lIdx]!;
+        // Guard level entry with 1,800-slot headroom so no active clipmap shell EVER truncates mid-frustum into a half-screen wall!
+        if (maxEffZoom <= lt.zOn * 0.85 || slotCap - written < 1800) break;
+        const cs = lt.cellSize;
 
-      activeLvls = lt.level;
-      const cix = Math.floor(fx / cs);
-      const ciy = Math.floor(fy / cs);
-      const ciz = Math.floor(fz / cs);
-      const cellBoundingRad = 0.867 * cs; // sqrt(3)/2 * cs
+        let fx = baseFx;
+        let fy = baseFy;
+        let fz = baseFz;
+        if (!isOrthoOnly) {
+          const wRemote = smoothstep01(0.35 * cs, 1.25 * cs, dGalEye);
+          const tFocus = wRemote * tRayTarget;
+          fx = eyeX + tFocus * fwdX;
+          fy = eyeY + tFocus * fwdY;
+          fz = eyeZ + tFocus * fwdZ;
+        }
 
-      for (let oIdx = 0; oIdx < SORTED_CELL_OFFSETS_5X5X5.length; oIdx++) {
-        if (written >= maxDynamicSlots) break;
-        const off = SORTED_CELL_OFFSETS_5X5X5[oIdx]!;
-        const ix = cix + off[0];
-        const iy = ciy + off[1];
-        const iz = ciz + off[2];
+        const dFocusEye = Math.hypot(fx - eyeX, fy - eyeY, fz - eyeZ);
+        const fScale = isOrthoOnly
+          ? scalePx
+          : focalPx / Math.max(Math.max(dFocusEye, 1.05 * cs), nearClip);
+        const focusCellPx = fScale * cs;
+        if (lobe === 0) {
+          if (focusCellPx < 20.0) break;
+          if ((isOrthoOnly || dFocusEye > 2.2 * cs) && focusCellPx > 3200.0) continue;
+          if (!isOrthoOnly && 1.96 * cs <= nearClip * 0.35) break;
+          activeLvls = lt.level;
+        }
 
-        const cellCx = (ix + 0.5) * cs;
-        const cellCy = (iy + 0.5) * cs;
-        const cellCz = (iz + 0.5) * cs;
+        const cix = Math.floor(fx / cs);
+        const ciy = Math.floor(fy / cs);
+        const ciz = Math.floor(fz / cs);
+        const cellBoundingRad = 0.867 * cs; // sqrt(3)/2 * cs
 
-        // 1. Exact point-to-cell-AABB distance bound: any primitive in [ix*cs, (ix+1)*cs] has dist >= dBox.
-        // Since per-prim wRadial === 0.0000 for dist >= 1.96*cs (1.96^2 = 3.8416), pruning dBox^2 >= 3.8416*cs^2
-        // skips 53% of outer 5x5x5 cells with ZERO mathematical change to any non-zero primitive weight!
-        const bx = Math.max(ix * cs - fx, 0.0, fx - (ix + 1) * cs);
-        const by = Math.max(iy * cs - fy, 0.0, fy - (iy + 1) * cs);
-        const bz = Math.max(iz * cs - fz, 0.0, fz - (iz + 1) * cs);
-        if (bx * bx + by * by + bz * bz >= 3.8416 * cs * cs) continue;
+        let wBulgeLobe = 0.0;
+        if (!isOrthoOnly && lIdx <= 2 && dGalEye < 0.45 && tOrigin > 1.10 * cs && tOrigin < 3.6) {
+          const bOrigin = Math.hypot(
+            eyeX + tOrigin * fwdX,
+            eyeY + tOrigin * fwdY,
+            eyeZ + tOrigin * fwdZ,
+          );
+          const bulgeCellPx = (focalPx / Math.max(tOrigin, nearClip)) * cs;
+          if (bOrigin < 1.35 && bulgeCellPx >= 26.0 && bulgeCellPx <= 2900.0) {
+            wBulgeLobe =
+              smoothstep01(1.10 * cs, 1.85 * cs, tOrigin) *
+              (1.0 - smoothstep01(0.65, 1.35, bOrigin)) *
+              (1.0 - smoothstep01(0.15, 0.45, dGalEye));
+          }
+        }
+        if (lobe === 1 && wBulgeLobe <= 1e-3) continue;
 
-        // 2. Fast 3D Bounding-Sphere Screen-Frustum Cull (frees >85% of dynamic slots at 128x..4096x zoom!)
-        const vdx = cellCx - origX;
-        const vdy = cellCy - origY;
-        const vdz = cellCz - origZ;
-        const zvC = r20 * vdx + r21 * vdy + r22 * vdz;
-        if (isFly && -zvC + cellBoundingRad <= nearClip) continue;
+        const lFx = lobe === 0 ? fx : 0.0;
+        const lFy = lobe === 0 ? fy : 0.0;
+        const lFz = lobe === 0 ? fz : 0.0;
+        const lCix = lobe === 0 ? cix : 0;
+        const lCiy = lobe === 0 ? ciy : 0;
+        const lCiz = lobe === 0 ? ciz : 0;
+        const lobeScale = lobe === 0 ? 1.0 : wBulgeLobe;
 
-        const xvC = r00 * vdx + r01 * vdy + r02 * vdz;
-        const yvC = r10 * vdx + r11 * vdy + r12 * vdz;
-        const depthClosest = isFly ? Math.max(-zvC - cellBoundingRad, nearClip) : 1.0;
-        const sCellMax = isFly
-          ? focalPx / depthClosest
-          : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - (zvC + cellBoundingRad) * perspAbs, 0.25));
-        const padPx = cellBoundingRad * sCellMax * 1.35 + 24.0;
-
-        if (!isFly || -zvC > cellBoundingRad + nearClip) {
-          const sCellC = isFly
-            ? focalPx / Math.max(-zvC, nearClip)
-            : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - zvC * perspAbs, 0.25));
-          const sxC = scrCx + xvC * sCellC;
-          const syC = scrCy + yvC * sCellC;
-          if (sxC + padPx < 0 || sxC - padPx > scrW || syC + padPx < 0 || syC - padPx > scrH) {
+        for (let oIdx = 0; oIdx < SORTED_CELL_OFFSETS_5X5X5.length; oIdx++) {
+          if (written >= slotCap) break;
+          const off = SORTED_CELL_OFFSETS_5X5X5[oIdx]!;
+          const ix = lCix + off[0];
+          const iy = lCiy + off[1];
+          const iz = lCiz + off[2];
+          // O(1) deduplication: skip any bulge-lobe cell already inside the primary eye-focus 5x5x5 shell!
+          if (
+            lobe === 1 &&
+            Math.abs(ix - cix) <= 2 &&
+            Math.abs(iy - ciy) <= 2 &&
+            Math.abs(iz - ciz) <= 2
+          ) {
             continue;
           }
-        }
 
-        const key53 = encodeCellKey53(lt.level, ix, iy, iz);
-        const wasCached = this.cellCache.has(key53);
-        if (maxSyncGenBudgetMs > 0 && !wasCached) {
-          if (budgetExhausted || performance.now() - genStartMs >= maxSyncGenBudgetMs) {
-            budgetExhausted = true;
-            this.cellDeferredKeys.add(key53);
-            continue;
+          const cellCx = (ix + 0.5) * cs;
+          const cellCy = (iy + 0.5) * cs;
+          const cellCz = (iz + 0.5) * cs;
+
+          // 1. Exact point-to-cell-AABB distance bound: any primitive in [ix*cs, (ix+1)*cs] has dist >= dBox.
+          const bx = Math.max(ix * cs - lFx, 0.0, lFx - (ix + 1) * cs);
+          const by = Math.max(iy * cs - lFy, 0.0, lFy - (iy + 1) * cs);
+          const bz = Math.max(iz * cs - lFz, 0.0, lFz - (iz + 1) * cs);
+          if (bx * bx + by * by + bz * bz >= 3.8416 * cs * cs) continue;
+
+          // 2. Fast 3D Bounding-Sphere Screen-Frustum Cull (frees >85% of dynamic slots at 128x..4096x zoom!)
+          const vdx = cellCx - origX;
+          const vdy = cellCy - origY;
+          const vdz = cellCz - origZ;
+          const zvC = r20 * vdx + r21 * vdy + r22 * vdz;
+          if (isPinhole && -zvC + cellBoundingRad <= nearClip) continue;
+
+          const xvC = r00 * vdx + r01 * vdy + r02 * vdz;
+          const yvC = r10 * vdx + r11 * vdy + r12 * vdz;
+          const depthClosest = isPinhole ? Math.max(-zvC - cellBoundingRad, nearClip) : 1.0;
+          const sCellMax = isPinhole
+            ? focalPx / depthClosest
+            : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - (zvC + cellBoundingRad) * perspAbs, 0.25));
+          const padPx = cellBoundingRad * sCellMax * 1.35 + 24.0;
+
+          if (!isPinhole || -zvC > cellBoundingRad + nearClip) {
+            const sCellC = isPinhole
+              ? focalPx / Math.max(-zvC, nearClip)
+              : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - zvC * perspAbs, 0.25));
+            const sxC = scrCx + xvC * sCellC;
+            const syC = scrCy + yvC * sCellC;
+            if (sxC + padPx < 0 || sxC - padPx > scrW || syC + padPx < 0 || syC - padPx > scrH) {
+              continue;
+            }
           }
-        }
-        const { block, hit } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
-        if (hit) hits++;
-        else {
-          misses++;
-          if (this.cellDeferredKeys.has(key53)) {
-            this.cellDeferredKeys.delete(key53);
-            this.cellBornTick.set(key53, curTick);
+
+          const key53 = encodeCellKey53(lt.level, ix, iy, iz);
+          const wasCached = this.cellCache.has(key53);
+          if (maxSyncGenBudgetMs > 0 && !wasCached) {
+            if (budgetExhausted || performance.now() - genStartMs >= maxSyncGenBudgetMs) {
+              budgetExhausted = true;
+              this.cellDeferredKeys.add(key53);
+              continue;
+            }
           }
-        }
-
-        let cellFade = 1.0;
-        const born = this.cellBornTick.get(key53);
-        if (born !== undefined) {
-          const age = curTick - born + 1;
-          if (age >= 6) {
-            this.cellBornTick.delete(key53);
-          } else {
-            cellFade = age / 6.0;
-            fadingIn = true;
+          const { block, hit } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
+          if (hit) hits++;
+          else {
+            misses++;
+            if (this.cellDeferredKeys.has(key53)) {
+              this.cellDeferredKeys.delete(key53);
+              this.cellBornTick.set(key53, curTick);
+            }
           }
-        }
 
-        const nPrims = block.length / RADIATIVE_SPLAT_3D_FLOATS;
-        if (nPrims <= 0) continue;
-
-        const countToCopy = Math.min(nPrims, maxDynamicSlots - written);
-        outSplats.set(
-          block.subarray(0, countToCopy * RADIATIVE_SPLAT_3D_FLOATS),
-          written * RADIATIVE_SPLAT_3D_FLOATS,
-        );
-
-        // Per-primitive continuous radial + projected-pixel-size cross-fade weight!
-        // Reaches exact 0.0000 inside 1.96 * cs (< 2.0 * cs 5x5x5 wall) => ZERO cell-boundary popping!
-        const invCs = 1.0 / cs;
-        let maxWInCell = 0.0;
-        for (let pIdx = 0; pIdx < countToCopy; pIdx++) {
-          const bo = pIdx * RADIATIVE_SPLAT_3D_FLOATS;
-          const px = block[bo] ?? 0;
-          const py = block[bo + 1] ?? 0;
-          const pz = block[bo + 2] ?? 0;
-          const distCs = Math.hypot(px - fx, py - fy, pz - fz) * invCs;
-          const wRad = 1.0 - smoothstep01(1.16, 1.96, distCs);
-          if (wRad <= 0.0) {
-            outWeights[weightStartIdx + written + pIdx] = 0.0;
-            continue;
+          let cellFade = 1.0;
+          const born = this.cellBornTick.get(key53);
+          if (born !== undefined) {
+            const age = curTick - born + 1;
+            if (age >= 6) {
+              this.cellBornTick.delete(key53);
+            } else {
+              cellFade = age / 6.0;
+              fadingIn = true;
+            }
           }
-          const pdz = r20 * (px - origX) + r21 * (py - origY) + r22 * (pz - origZ);
-          // Use rotation-invariant 3D Euclidean distance `distCs * cs` in Fly mode so mouse-look never alters `wProj`!
-          const sP = isFly
-            ? focalPx / Math.max(distCs * cs, nearClip)
-            : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - pdz * perspAbs, 0.25));
-          const cellPx = sP * cs;
-          const wProj = smoothstep01(24.0, 50.0, cellPx) * (1.0 - smoothstep01(1550.0, 2950.0, cellPx));
-          const wPrim = wRad * wProj * cellFade;
-          outWeights[weightStartIdx + written + pIdx] = wPrim;
-          if (wPrim > maxWInCell) maxWInCell = wPrim;
-        }
 
-        if (copiedCellCount >= this.curCopiedKeys.length) {
-          const next = new Float64Array(this.curCopiedKeys.length * 2);
-          next.set(this.curCopiedKeys);
-          this.curCopiedKeys = next;
-        }
-        this.curCopiedKeys[copiedCellCount++] = key53 * 64 + countToCopy;
-        written += countToCopy;
+          const nPrims = block.length / RADIATIVE_SPLAT_3D_FLOATS;
+          if (nPrims <= 0) continue;
 
-        if (collectDebug && maxWInCell > 1e-4) {
-          this.lastDebugBoxes.push({
-            level: lt.level,
-            minX: ix * cs,
-            minY: iy * cs,
-            minZ: iz * cs,
-            maxX: (ix + 1) * cs,
-            maxY: (iy + 1) * cs,
-            maxZ: (iz + 1) * cs,
-            primCount: countToCopy,
-            weight: maxWInCell,
-          });
+          const countToCopy = Math.min(nPrims, slotCap - written);
+          outSplats.set(
+            block.subarray(0, countToCopy * RADIATIVE_SPLAT_3D_FLOATS),
+            written * RADIATIVE_SPLAT_3D_FLOATS,
+          );
+
+          // Per-primitive continuous radial + projected-pixel-size cross-fade weight!
+          // Reaches exact 0.0000 inside 1.96 * cs (< 2.0 * cs 5x5x5 wall) => ZERO cell-boundary popping!
+          const invCs = 1.0 / cs;
+          let maxWInCell = 0.0;
+          for (let pIdx = 0; pIdx < countToCopy; pIdx++) {
+            const bo = pIdx * RADIATIVE_SPLAT_3D_FLOATS;
+            const px = block[bo] ?? 0;
+            const py = block[bo + 1] ?? 0;
+            const pz = block[bo + 2] ?? 0;
+            let wRad = (1.0 - smoothstep01(1.16, 1.96, Math.hypot(px - lFx, py - lFy, pz - lFz) * invCs)) * lobeScale;
+            if (wBulgeLobe > 1e-3 && lobe === 0) {
+              const wBulgePrim = wBulgeLobe * (1.0 - smoothstep01(1.16, 1.96, Math.hypot(px, py, pz) * invCs));
+              if (wBulgePrim > wRad) wRad = wBulgePrim;
+            }
+            if (wRad <= 0.0) {
+              outWeights[weightStartIdx + written + pIdx] = 0.0;
+              continue;
+            }
+            const dEyePrim = Math.hypot(px - eyeX, py - eyeY, pz - eyeZ);
+            // SO(3) rotation-invariant & Orbit/Fly-identical 3D Euclidean distance from camera eye!
+            const sP = isOrthoOnly
+              ? scalePx
+              : focalPx / Math.max(dEyePrim, nearClip);
+            const cellPx = sP * cs;
+            const wProj = smoothstep01(24.0, 50.0, cellPx) * (1.0 - smoothstep01(1550.0, 2950.0, cellPx));
+            const wPrim = wRad * wProj * cellFade;
+            outWeights[weightStartIdx + written + pIdx] = wPrim;
+            if (wPrim > maxWInCell) maxWInCell = wPrim;
+          }
+
+          if (copiedCellCount >= this.curCopiedKeys.length) {
+            const next = new Float64Array(this.curCopiedKeys.length * 2);
+            next.set(this.curCopiedKeys);
+            this.curCopiedKeys = next;
+          }
+          this.curCopiedKeys[copiedCellCount++] = key53 * 64 + countToCopy;
+          written += countToCopy;
+
+          if (collectDebug && maxWInCell > 1e-4) {
+            this.lastDebugBoxes.push({
+              level: lt.level,
+              minX: ix * cs,
+              minY: iy * cs,
+              minZ: iz * cs,
+              maxX: (ix + 1) * cs,
+              maxY: (iy + 1) * cs,
+              maxZ: (iz + 1) * cs,
+              primCount: countToCopy,
+              weight: maxWInCell,
+            });
+          }
         }
       }
     }

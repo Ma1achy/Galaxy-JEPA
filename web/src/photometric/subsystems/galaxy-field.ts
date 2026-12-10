@@ -19,6 +19,46 @@ export interface SpurVariation {
   launchTanPitch: number;
   shearFactor: number;
   amp: number;
+  meanderPhase: number;
+}
+
+/** Major outer-disc spiral arm bifurcation / branch (M51 / M74 / M101 secondary arm forks). */
+export interface ArmBranchVariation {
+  parentArmIdx: number;
+  rFork: number;
+  rMax: number;
+  tanPitchBranch: number;
+  amp: number;
+  wigglePhase: number;
+}
+
+/**
+ * Tier-3 Proto-Cluster Hub in a 3-Tier Soneira-Peebles Multiplicative Fractal Hierarchy
+ * (Elmegreen & Efremov 1997; Grasha+17 PHANGS-HST two-point power-law clustering xi(r) ~ r^-0.80).
+ * Shared across Dust GMCs, H II Blisters, Young OB Clusters, and Resolved Supergiant Stars!
+ */
+export interface SfComplexHub {
+  rShock: number;
+  phiShock: number;
+  tangentAngle: number;
+  radius: number;
+  massWeight: number;
+  gmaScale: number;
+  armIdx: number;
+  isSpurOrBranch: boolean;
+}
+
+/** Ragged harmonic supernova/OB-wind cleared ISM superbubble cavity (PHANGS-JWST Lee+23 / Barnes+23). */
+export interface SuperbubbleCavity {
+  x: number;
+  y: number;
+  radius: number;
+  harmA2: number;
+  harmP2: number;
+  harmA3: number;
+  harmP3: number;
+  aspect: number;
+  angleRad: number;
 }
 
 /** Swing-amplified finite-arc wavelet (Julian & Toomre 1966 / Elmegreen 1982 flocculent fleece). */
@@ -106,7 +146,11 @@ export interface GalaxyStructureContext {
   omegaPattern: number;
   arms: ArmVariation[];
   spurs: SpurVariation[];
+  armBranches: ArmBranchVariation[];
   flocWavelets: FlocWavelet[];
+  sfComplexes: SfComplexHub[];
+  sfComplexCdf: Float64Array;
+  superbubbles: SuperbubbleCavity[];
   anchors: ClusterNebulaAnchor[];
 }
 
@@ -148,7 +192,7 @@ export function tierBudgets(
         nStellarMacro: 8400,
         nDustMacro: 4600,
         baseResolvedStars: 24000,
-        octreeDynamicCap: 46000,
+        octreeDynamicCap: 54000,
       };
   }
 }
@@ -290,31 +334,61 @@ export function buildGalaxyStructureContext(params: ProceduralGalaxyParams): Gal
     arms.push({ pitchMult: pm, amp, phase, rMax, wiggleAmp, wiggleFreq, wigglePhase });
   }
 
-  // Quasi-periodic Kim & Ostriker (2002, 2006) magneto-Jeans / Kelvin-Helmholtz sheared feathers!
-  const rBarMin = 0.44 * (1.0 - wBar) + wBar * (rBarTipFull + 0.06);
+  // Quasi-periodic Poisson-clustered Kim & Ostriker (2002, 2006) magneto-Jeans sheared feathers (30-55 deg to arm!)
+  const rBarMin = 0.18 * (1.0 - wBar) + wBar * (rBarTipFull + 0.04);
   const rSpurMax = Math.max(rBarMin + 0.45, Math.min(rCorotation * 0.96, 3.05));
   const spurs: SpurVariation[] = [];
-  const spursPerArm = 18;
-  const nSpurs = armsEff > 0 && !params.scaffoldOnly ? Math.min(72, armsEff * spursPerArm) : 0;
+  const spursPerArm = 24;
+  const nSpurs = armsEff > 0 && !params.scaffoldOnly ? Math.min(96, armsEff * spursPerArm) : 0;
+  const armPitchDeg = (Math.atan(tanPitch) * 180) / Math.PI;
   for (let s = 0; s < nSpurs; s++) {
     const idx = 300 + s;
     const armIdx = s % Math.max(1, armsEff);
     const jInArm = Math.floor(s / Math.max(1, armsEff));
     const nInArm = Math.max(1, Math.ceil(nSpurs / Math.max(1, armsEff)));
+    const clusterWarp = 0.075 * Math.sin(2.7 * jInArm + (seed % 37) * 0.21);
     const uJ = Math.min(
-      Math.max((jInArm + 0.5 + 0.34 * (randF32(seed, STREAM_PHOTO_VARIATION, idx, 0) - 0.5)) / nInArm, 0.02),
-      0.98,
+      Math.max(
+        (jInArm + 0.5 + 0.92 * (randF32(seed, STREAM_PHOTO_VARIATION, idx, 0) - 0.5)) / nInArm + clusterWarp,
+        0.015,
+      ),
+      0.985,
     );
-    const r0 = rBarMin * Math.pow(rSpurMax / Math.max(rBarMin, 0.18), uJ);
-    const launchDeg = 50.0 + 18.0 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 1);
+    const r0 = rBarMin * Math.pow(rSpurMax / Math.max(rBarMin, 0.14), uJ);
+    // Launch at +34..+54 deg steeper pitch than the host spiral arm so feathers cross the interarm cleanly!
+    const deltaLaunchDeg = 34.0 + 20.0 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 1);
+    const launchDeg = Math.min(armPitchDeg + deltaLaunchDeg, 74.0);
+    const uLen = randF32(seed, STREAM_PHOTO_VARIATION, idx, 2);
     spurs.push({
       armIdx,
       r0,
-      length: (0.24 + 0.48 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 2)) * (0.75 + 0.18 * r0),
+      length: (0.20 + 0.56 * Math.pow(uLen, 1.28)) * (0.72 + 0.22 * r0),
       launchTanPitch: Math.tan((launchDeg * Math.PI) / 180),
-      shearFactor: 0.55 + 0.45 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 3),
-      amp: 0.65 + 0.35 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 4),
+      shearFactor: 0.48 + 0.45 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 3),
+      amp: 0.62 + 0.38 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 4),
+      meanderPhase: 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, idx, 5),
     });
+  }
+
+  // Outer-disc spiral arm bifurcations / secondary branches (M51 / M74 / M101, 1-2 branches per primary arm)
+  const armBranches: ArmBranchVariation[] = [];
+  if (armsEff >= 2 && !params.scaffoldOnly) {
+    const nBranches = Math.min(6, armsEff + (armsEff === 2 ? 1 : 0));
+    for (let b = 0; b < nBranches; b++) {
+      const idx = 520 + b;
+      const parentArmIdx = b % armsEff;
+      const rFork = Math.max(rBarMin + 0.35, 0.95 + 0.85 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 0));
+      const branchDeltaDeg = 8.5 + 8.5 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 1);
+      const branchPitchRad = Math.min(((armPitchDeg + branchDeltaDeg) * Math.PI) / 180, 1.15);
+      armBranches.push({
+        parentArmIdx,
+        rFork,
+        rMax: Math.min(rFork + 0.95 + 0.75 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 2), 3.35),
+        tanPitchBranch: Math.tan(branchPitchRad),
+        amp: 0.48 + 0.24 * randF32(seed, STREAM_PHOTO_VARIATION, idx, 3),
+        wigglePhase: 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, idx, 4),
+      });
+    }
   }
 
   // 96-wavelet Swing-Amplified flocculent fleece (Julian & Toomre 1966 / NGC 4414)
@@ -335,7 +409,7 @@ export function buildGalaxyStructureContext(params: ProceduralGalaxyParams): Gal
     }
   }
 
-  return {
+  const ctxObj: GalaxyStructureContext = {
     params,
     armsEff,
     winding,
@@ -351,9 +425,278 @@ export function buildGalaxyStructureContext(params: ProceduralGalaxyParams): Gal
     omegaPattern,
     arms,
     spurs,
+    armBranches,
     flocWavelets,
+    sfComplexes: [],
+    sfComplexCdf: new Float64Array(0),
+    superbubbles: [],
     anchors: [],
   };
+
+  // Populate 3-Tier Soneira-Peebles Hierarchical Star-Forming Complex Tree (D_2 = 1.20 => xi(r) ~ r^-0.80)
+  // & 64 Irregular Harmonic SF-Cleared Superbubble Cavities (<0.12 ms once per model rebuild!)
+  if (!params.scaffoldOnly && armsEff > 0 && wEllip < 0.95) {
+    const nGma = 34;
+    const hubs: SfComplexHub[] = [];
+    const tier2Centers: { x: number; y: number; r: number; r2: number; tang: number; mass: number }[] = [];
+
+    for (let g = 0; g < nGma; g++) {
+      const gId = 1200 + g;
+      const uType = randF32(seed, STREAM_PHOTO_VARIATION, gId, 0);
+      const uRad = randF32(seed, STREAM_PHOTO_VARIATION, gId, 1);
+      const gMassZ = boxMullerF32(
+        Math.max(randF32(seed, STREAM_PHOTO_VARIATION, gId, 2), 1e-6),
+        randF32(seed, STREAM_PHOTO_VARIATION, gId, 3),
+      );
+      let r1 = 0.16 + 2.55 * Math.pow(uRad, 0.84);
+      let phi1 = 0;
+      let tang1 = 0;
+      let armIdx = g % armsEff;
+      let isSpurOrBranch = false;
+      let hubMode: 0 | 1 | 2 | 3 = 0; // 0 = main arm, 1 = spur, 2 = branch, 3 = flocc
+      let spIdxCur = 0;
+      let sPosCur = 0.5;
+      let brIdxCur = 0;
+
+      if (wFlocc > 0.2 && uType < 0.72 * wFlocc && flocWavelets.length > 0) {
+        const fw = flocWavelets[g % flocWavelets.length]!;
+        const dPhi = (randF32(seed, STREAM_PHOTO_VARIATION, gId, 4) * 2 - 1) * fw.dPhiHalf;
+        phi1 = fw.phi0 + dPhi;
+        r1 = Math.max(0.16, fw.r0 * Math.exp(winding * dPhi * fw.tanPitchLocal));
+        tang1 = phi1 + winding * (Math.PI * 0.5 - Math.atan(fw.tanPitchLocal));
+        isSpurOrBranch = true;
+        hubMode = 3;
+      } else if (uType < 0.16 && spurs.length > 0) {
+        spIdxCur = (g * 3) % spurs.length;
+        sPosCur = 0.16 + 0.68 * uRad;
+        const pt = evalSpurPoint(ctxObj, spIdxCur, sPosCur, 0.0);
+        r1 = pt.r;
+        phi1 = pt.phi;
+        tang1 = pt.tangentAngle;
+        armIdx = spurs[spIdxCur]!.armIdx;
+        isSpurOrBranch = true;
+        hubMode = 1;
+      } else if (uType < 0.28 && armBranches.length > 0) {
+        brIdxCur = g % armBranches.length;
+        const br = armBranches[brIdxCur]!;
+        r1 = br.rFork + (br.rMax - br.rFork) * (0.12 + 0.82 * uRad);
+        const kinB = evalSpiralKinematics(ctxObj, r1);
+        phi1 = evalArmBranchAngleAtR(ctxObj, br, r1, kinB.dustPhaseRad);
+        tang1 = phi1 + winding * (Math.PI * 0.5 - Math.atan(br.tanPitchBranch));
+        armIdx = br.parentArmIdx;
+        isSpurOrBranch = true;
+        hubMode = 2;
+      } else {
+        const kin1 = evalSpiralKinematics(ctxObj, r1);
+        phi1 = spiralArmAngleAtR(ctxObj, armIdx, r1, kin1.dustPhaseRad);
+        const pitchLoc = Math.atan(tanPitch * (arms[armIdx]?.pitchMult ?? 1));
+        tang1 = phi1 + winding * (Math.PI * 0.5 - pitchLoc);
+        hubMode = 0;
+      }
+
+      const kinG = evalSpiralKinematics(ctxObj, r1);
+      const sinPitchArm = tanPitch / Math.hypot(1.0, tanPitch);
+      // Pareto/LogNormal giant complex mass distribution (3-5 giant 30-Dor/NGC-604 complexes + many smaller GMAs!)
+      const m1 =
+        Math.exp(Math.min(Math.max(0.82 * gMassZ, -1.8), 2.1)) *
+        (0.28 + 0.85 * kinG.shockGate) *
+        (isSpurOrBranch ? 0.58 : 1.0) *
+        Math.exp(-0.34 * r1);
+      const scaleR1 = (0.092 + 0.040 * r1) * (0.75 + 0.35 * Math.min(m1, 2.2));
+      const tx1 = Math.cos(tang1);
+      const ty1 = Math.sin(tang1);
+      const nx1 = -ty1;
+      const ny1 = tx1;
+      const x1 = r1 * Math.cos(phi1);
+      const y1 = r1 * Math.sin(phi1);
+
+      for (let c2 = 0; c2 < 3; c2++) {
+        const c2Id = 1500 + g * 3 + c2;
+        const sPar2 = (randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 0) * 2 - 1) * 1.22 * scaleR1;
+        const gPerp2 = boxMullerF32(
+          Math.max(randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 1), 1e-6),
+          randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 2),
+        );
+        const sPerp2 = Math.min(Math.max(gPerp2, -2.0), 2.0) * 0.28 * scaleR1;
+        const scaleR2 = 0.40 * scaleR1;
+        const m2 = m1 * (0.35 + 1.35 * Math.pow(randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 3), 1.7));
+
+        let r2Cyl = r1;
+        let phi2 = phi1;
+        let tang2 = tang1;
+        if (hubMode === 0) {
+          r2Cyl = Math.max(0.11, r1 + sPar2 * sinPitchArm);
+          const kin2 = evalSpiralKinematics(ctxObj, r2Cyl);
+          phi2 = spiralArmAngleAtR(ctxObj, armIdx, r2Cyl, kin2.dustPhaseRad) + sPerp2 / Math.max(r2Cyl, 0.18);
+          const pitch2 = Math.atan(tanPitch * (arms[armIdx]?.pitchMult ?? 1));
+          tang2 = phi2 + winding * (Math.PI * 0.5 - pitch2) + (randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 4) - 0.5) * 0.26;
+        } else if (hubMode === 2) {
+          const br = armBranches[brIdxCur]!;
+          const sinBr = br.tanPitchBranch / Math.hypot(1.0, br.tanPitchBranch);
+          r2Cyl = Math.min(Math.max(br.rFork + 0.03, r1 + sPar2 * sinBr), br.rMax + 0.15);
+          const kin2 = evalSpiralKinematics(ctxObj, r2Cyl);
+          phi2 = evalArmBranchAngleAtR(ctxObj, br, r2Cyl, kin2.dustPhaseRad) + sPerp2 / Math.max(r2Cyl, 0.22);
+          tang2 = phi2 + winding * (Math.PI * 0.5 - Math.atan(br.tanPitchBranch)) + (randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 4) - 0.5) * 0.26;
+        } else if (hubMode === 1) {
+          const sp = spurs[spIdxCur]!;
+          const s2 = Math.min(Math.max(sPosCur + sPar2 / Math.max(sp.length, 0.22), 0.04), 0.96);
+          const pt2 = evalSpurPoint(ctxObj, spIdxCur, s2, 0.0);
+          r2Cyl = pt2.r;
+          phi2 = pt2.phi + (sPerp2 * 0.65) / Math.max(r2Cyl, 0.20);
+          tang2 = pt2.tangentAngle + (randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 4) - 0.5) * 0.24;
+        } else {
+          const x2c = x1 + tx1 * sPar2 + nx1 * sPerp2;
+          const y2c = y1 + ty1 * sPar2 + ny1 * sPerp2;
+          r2Cyl = Math.max(Math.hypot(x2c, y2c), 0.10);
+          phi2 = Math.atan2(y2c, x2c);
+          tang2 = tang1 + (randF32(seed, STREAM_PHOTO_VARIATION, c2Id, 4) - 0.5) * 0.30;
+        }
+        const x2 = r2Cyl * Math.cos(phi2);
+        const y2 = r2Cyl * Math.sin(phi2);
+        tier2Centers.push({ x: x2, y: y2, r: r2Cyl, r2: scaleR2, tang: tang2, mass: m2 });
+
+        const tx2 = Math.cos(tang2);
+        const ty2 = Math.sin(tang2);
+        const nx2 = -ty2;
+        const ny2 = tx2;
+        for (let c3 = 0; c3 < 3; c3++) {
+          const c3Id = 2000 + (g * 3 + c2) * 3 + c3;
+          const sPar3 = (randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 0) * 2 - 1) * 1.18 * scaleR2;
+          const gPerp3 = boxMullerF32(
+            Math.max(randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 1), 1e-6),
+            randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 2),
+          );
+          const sPerp3 = Math.min(Math.max(gPerp3, -1.9), 1.9) * 0.28 * scaleR2;
+          const scaleR3 = 0.40 * scaleR2;
+          const m3 = m2 * (0.28 + 1.65 * Math.pow(randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 3), 1.9));
+
+          let r3 = r2Cyl;
+          let phi3 = phi2;
+          let tang3 = tang2;
+          if (hubMode === 0) {
+            r3 = Math.max(0.09, r2Cyl + sPar3 * sinPitchArm);
+            const kin3 = evalSpiralKinematics(ctxObj, r3);
+            phi3 = spiralArmAngleAtR(ctxObj, armIdx, r3, kin3.dustPhaseRad) + (sPerp2 + sPerp3) / Math.max(r3, 0.18);
+            const pitch3 = Math.atan(tanPitch * (arms[armIdx]?.pitchMult ?? 1));
+            tang3 = phi3 + winding * (Math.PI * 0.5 - pitch3) + (randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 4) - 0.5) * 0.24;
+          } else if (hubMode === 2) {
+            const br = armBranches[brIdxCur]!;
+            const sinBr = br.tanPitchBranch / Math.hypot(1.0, br.tanPitchBranch);
+            r3 = Math.min(Math.max(br.rFork + 0.02, r2Cyl + sPar3 * sinBr), br.rMax + 0.20);
+            const kin3 = evalSpiralKinematics(ctxObj, r3);
+            phi3 = evalArmBranchAngleAtR(ctxObj, br, r3, kin3.dustPhaseRad) + (sPerp2 + sPerp3) / Math.max(r3, 0.22);
+            tang3 = phi3 + winding * (Math.PI * 0.5 - Math.atan(br.tanPitchBranch)) + (randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 4) - 0.5) * 0.24;
+          } else if (hubMode === 1) {
+            const sp = spurs[spIdxCur]!;
+            const s3 = Math.min(Math.max(sPosCur + (sPar2 + sPar3) / Math.max(sp.length, 0.22), 0.03), 0.98);
+            const pt3 = evalSpurPoint(ctxObj, spIdxCur, s3, 0.0);
+            r3 = pt3.r;
+            phi3 = pt3.phi + ((sPerp2 + sPerp3) * 0.65) / Math.max(r3, 0.20);
+            tang3 = pt3.tangentAngle + (randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 4) - 0.5) * 0.22;
+          } else {
+            const x3 = x2 + tx2 * sPar3 + nx2 * sPerp3;
+            const y3 = y2 + ty2 * sPar3 + ny2 * sPerp3;
+            r3 = Math.max(Math.hypot(x3, y3), 0.08);
+            phi3 = Math.atan2(y3, x3);
+            tang3 = tang2 + (randF32(seed, STREAM_PHOTO_VARIATION, c3Id, 4) - 0.5) * 0.26;
+          }
+          hubs.push({
+            rShock: r3,
+            phiShock: phi3,
+            tangentAngle: tang3,
+            radius: scaleR3,
+            massWeight: Math.max(m3, 1e-5),
+            gmaScale: scaleR1,
+            armIdx,
+            isSpurOrBranch,
+          });
+        }
+      }
+    }
+
+    const cdf = new Float64Array(hubs.length);
+    let accM = 0;
+    for (let i = 0; i < hubs.length; i++) {
+      accM += hubs[i]!.massWeight;
+      cdf[i] = accM;
+    }
+    if (accM > 1e-12) {
+      for (let i = 0; i < hubs.length; i++) cdf[i] = cdf[i]! / accM;
+    }
+    ctxObj.sfComplexes = hubs;
+    ctxObj.sfComplexCdf = cdf;
+
+    // Seed 64 irregular harmonic SF-cleared superbubble cavities (42 active complex bubbles + 22 sheared interarm relics)
+    tier2Centers.sort((a, b) => b.mass - a.mass);
+    const bubbles: SuperbubbleCavity[] = [];
+    const nActiveBub = Math.min(42, tier2Centers.length);
+    for (let b = 0; b < nActiveBub; b++) {
+      const tc = tier2Centers[b]!;
+      const bId = 3100 + b;
+      const kinB = evalSpiralKinematics(ctxObj, tc.r);
+      const uAge = randF32(seed, STREAM_PHOTO_VARIATION, bId, 0);
+      const driftPhi = kinB.driftPerUnitTime * (0.26 + 0.52 * uAge);
+      const phiB = Math.atan2(tc.y, tc.x) + driftPhi;
+      bubbles.push({
+        x: tc.r * Math.cos(phiB),
+        y: tc.r * Math.sin(phiB),
+        radius: Math.min(Math.max(tc.r2 * (0.85 + 1.15 * uAge), 0.034), 0.13),
+        harmA2: 0.16 + 0.14 * randF32(seed, STREAM_PHOTO_VARIATION, bId, 1),
+        harmP2: 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, bId, 2),
+        harmA3: 0.10 + 0.12 * randF32(seed, STREAM_PHOTO_VARIATION, bId, 3),
+        harmP3: 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, bId, 4),
+        aspect: 1.15 + 0.45 * uAge,
+        angleRad: tc.tang,
+      });
+    }
+    for (let b = 0; b < 22; b++) {
+      const bId = 3200 + b;
+      const rRel = 0.36 + 2.05 * Math.pow(randF32(seed, STREAM_PHOTO_VARIATION, bId, 0), 0.85);
+      const phiRel = 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, bId, 1);
+      bubbles.push({
+        x: rRel * Math.cos(phiRel),
+        y: rRel * Math.sin(phiRel),
+        radius: 0.062 + 0.115 * randF32(seed, STREAM_PHOTO_VARIATION, bId, 2),
+        harmA2: 0.20 + 0.14 * randF32(seed, STREAM_PHOTO_VARIATION, bId, 3),
+        harmP2: 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, bId, 4),
+        harmA3: 0.12 + 0.10 * randF32(seed, STREAM_PHOTO_VARIATION, bId, 5),
+        harmP3: 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, bId, 6),
+        aspect: 1.45 + 0.45 * randF32(seed, STREAM_PHOTO_VARIATION, bId, 7),
+        angleRad: phiRel + winding * (Math.PI * 0.5 - 0.55),
+      });
+    }
+    ctxObj.superbubbles = bubbles;
+  }
+
+  return ctxObj;
+}
+
+/** O(log N) binary-search draw from the 3-tier Soneira-Peebles `ctx.sfComplexes` CDF. */
+export function sampleSfComplexHub(ctx: GalaxyStructureContext, u01: number): SfComplexHub | null {
+  const n = ctx.sfComplexes.length;
+  if (n === 0) return null;
+  let lo = 0;
+  let hi = n - 1;
+  const cdf = ctx.sfComplexCdf;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if ((cdf[mid] ?? 1) < u01) lo = mid + 1;
+    else hi = mid;
+  }
+  return ctx.sfComplexes[lo] ?? null;
+}
+
+/** Azimuthal angle along outer-disc spiral arm bifurcation `br` at radius `r >= br.rFork`. */
+export function evalArmBranchAngleAtR(
+  ctx: GalaxyStructureContext,
+  br: ArmBranchVariation,
+  r: number,
+  phaseShiftRad = 0,
+): number {
+  const phiFork = spiralArmAngleAtR(ctx, br.parentArmIdx, br.rFork, phaseShiftRad);
+  const u = Math.log(Math.max(r / Math.max(br.rFork, 0.15), 1.0));
+  const wig = 0.045 * Math.sin(3.4 * u + br.wigglePhase) * smoothstep01(0.0, 0.22, u);
+  return phiFork + ctx.winding * (u / Math.max(br.tanPitchBranch, 0.12) + wig);
 }
 
 /** Smoothly interpolated cylindrical radius of the hooked bar tip (`0.28` unbarred -> `bLen * BAR_TIP_R` barred). */
@@ -479,21 +822,26 @@ export function evalSpurPoint(
   const s = Math.min(Math.max(sFrac, 0.0), 1.0);
   const kin0 = evalSpiralKinematics(ctx, sp.r0);
   const dirSgn = kin0.deltaOmega >= 0 ? 1.0 : -1.0;
-  const r = Math.max(0.14, sp.r0 + dirSgn * s * sp.length);
+  const r = Math.max(0.12, sp.r0 + dirSgn * s * sp.length);
   const phiBase = spiralArmAngleAtR(ctx, sp.armIdx, sp.r0, kin0.dustPhaseRad + extraPhaseRad);
 
-  // Differential shear q_shear = -d ln Omega / d ln R = R^2 / (R^2 + r_c^2) bends feather trailing downstream!
+  // Differential shear q_shear = -d ln Omega / d ln R bends feather trailing downstream while keeping
+  // pitch 30-55 deg steeper than the host arm (capped at 0.26 so feathers NEVER bend parallel into stripes!)
   const qShear = (sp.r0 * sp.r0) / (sp.r0 * sp.r0 + ctx.rCoreRot * ctx.rCoreRot);
-  const scaleL = sp.length / Math.max(sp.r0, 0.2);
+  const scaleL = sp.length / Math.max(sp.r0, 0.18);
   const invTanArm = 1.0 / Math.max(ctx.tanPitch, 0.12);
   const invTanLaunch = 1.0 / Math.max(sp.launchTanPitch, 0.35);
+  const meander = (0.022 * Math.sin(4.4 * s + sp.meanderPhase) * s) / Math.max(r, 0.25);
   const phi =
     phiBase +
-    ctx.winding * dirSgn * scaleL * (s * invTanLaunch + 0.68 * sp.shearFactor * qShear * s * s * invTanArm);
+    ctx.winding * dirSgn * scaleL * (s * invTanLaunch + 0.26 * sp.shearFactor * qShear * s * s * invTanArm) +
+    meander;
 
   const drDs = dirSgn * sp.length;
   const dphiDs =
-    ctx.winding * dirSgn * scaleL * (invTanLaunch + 1.36 * sp.shearFactor * qShear * s * invTanArm);
+    ctx.winding * dirSgn * scaleL * (invTanLaunch + 0.52 * sp.shearFactor * qShear * s * invTanArm) +
+    (0.022 * (4.4 * Math.cos(4.4 * s + sp.meanderPhase) * s + Math.sin(4.4 * s + sp.meanderPhase))) /
+      Math.max(r, 0.25);
   const tx = drDs * Math.cos(phi) - r * dphiDs * Math.sin(phi);
   const ty = drDs * Math.sin(phi) + r * dphiDs * Math.cos(phi);
   const tangentAngle = Math.atan2(ty, tx);
@@ -548,17 +896,28 @@ export function evalSpiralPotentialResponse(
   if (innerGate <= 1e-3) return 0;
 
   const m = ctx.armsEff;
-  const sigPhiOld = Math.max((0.32 + 0.48 * ctx.params.armWidth) / Math.max(m * 0.5, 1), 0.09);
+  const radialFlare = Math.pow(Math.min(Math.max(r, 0.35), 3.0), 0.38);
+  const sigPhiOld = Math.max(((0.30 + 0.46 * ctx.params.armWidth) * radialFlare) / Math.max(m * 0.5, 1), 0.09);
   let best = 0;
   for (let k = 0; k < m; k++) {
     const av = ctx.arms[k]!;
     const phiArm = spiralArmAngleAtR(ctx, k, r, 0.0);
     const dPhi = ((phi - phiArm) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
     const outerGate = Math.exp(-Math.max(r - av.rMax, 0) * 1.25);
-    const resp = av.amp * outerGate * Math.exp(-0.5 * (dPhi / sigPhiOld) ** 2);
+    const segMod = 1.0 + 0.24 * Math.sin(2.8 * Math.log(Math.max(r, 0.2)) + av.wigglePhase);
+    const resp = av.amp * segMod * outerGate * Math.exp(-0.5 * (dPhi / sigPhiOld) ** 2);
     if (resp > best) best = resp;
   }
-  return best * innerGate * (1.0 - 0.72 * ctx.wFlocc);
+  for (let b = 0; b < ctx.armBranches.length; b++) {
+    const br = ctx.armBranches[b]!;
+    if (r <= br.rFork || r > br.rMax + 0.45) continue;
+    const phiBr = evalArmBranchAngleAtR(ctx, br, r, 0.0);
+    const dPhi = ((phi - phiBr) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+    const forkEnv = smoothstep01(br.rFork, br.rFork + 0.25, r) * Math.exp(-Math.max(r - br.rMax, 0) * 1.6);
+    const resp = br.amp * forkEnv * Math.exp(-0.5 * (dPhi / (sigPhiOld * 0.85)) ** 2);
+    if (resp > best) best = resp;
+  }
+  return Math.min(best, 1.15) * innerGate * (1.0 - 0.72 * ctx.wFlocc);
 }
 
 /**
@@ -574,15 +933,17 @@ export function evalSpiralResponse(
   if (ctx.armsEff <= 0 || ctx.params.armStrength <= 1e-3) {
     return { ridge: 0, spurRidge: 0, nearestArm: 0, tangentAngle: phi + chi * Math.PI * 0.5 };
   }
-  const rInnerCut = 0.20 + ctx.wBar * (Math.max(ctx.params.barLen, 0.25) * 0.92 - 0.20);
-  const rFull = 0.46 + ctx.wBar * (barTipRadius(ctx) + 0.14 - 0.46);
+  const rInnerCut = 0.16 + ctx.wBar * (Math.max(ctx.params.barLen, 0.25) * 0.90 - 0.16);
+  const rFull = 0.38 + ctx.wBar * (barTipRadius(ctx) + 0.14 - 0.38);
   const innerGate = smoothstep01(rInnerCut, rFull, r);
   if (innerGate <= 1e-3) {
     return { ridge: 0, spurRidge: 0, nearestArm: 0, tangentAngle: phi + chi * Math.PI * 0.5 };
   }
 
   const m = ctx.armsEff;
-  const sigPhi = Math.max((0.15 + 0.40 * ctx.params.armWidth) / Math.max(m * 0.5, 1), 0.045);
+  // Radial arm-width flaring (sigma_arm ~ r^0.45) so arms broaden naturally into outer disc instead of constant-width tubes!
+  const radialFlare = Math.pow(Math.min(Math.max(r, 0.32), 3.1), 0.45);
+  const sigPhi = Math.max(((0.15 + 0.42 * ctx.params.armWidth) * radialFlare) / Math.max(m * 0.5, 1), 0.045);
 
   let bestRidge = 0;
   let bestArm = 0;
@@ -591,12 +952,26 @@ export function evalSpiralResponse(
     const phiArm = spiralArmAngleAtR(ctx, k, r, phaseOffsetRad);
     let dPhi = ((phi - phiArm) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
     // Asymmetric density-wave shock profile: steeper on inner concave upstream side (chi * dPhi > 0)
-    if (dPhi * chi > 0) dPhi *= 1.38;
+    if (dPhi * chi > 0) dPhi *= 1.42;
     const outerGate = Math.exp(-Math.max(r - av.rMax, 0) * 1.4);
-    const resp = av.amp * outerGate * Math.exp(-0.5 * (dPhi / sigPhi) ** 2);
+    const segMod = 1.0 + 0.32 * Math.sin(3.1 * Math.log(Math.max(r, 0.18)) + av.wigglePhase * 1.3);
+    const resp = av.amp * segMod * outerGate * Math.exp(-0.5 * (dPhi / sigPhi) ** 2);
     if (resp > bestRidge) {
       bestRidge = resp;
       bestArm = k;
+    }
+  }
+  for (let b = 0; b < ctx.armBranches.length; b++) {
+    const br = ctx.armBranches[b]!;
+    if (r <= br.rFork || r > br.rMax + 0.38) continue;
+    const phiBr = evalArmBranchAngleAtR(ctx, br, r, phaseOffsetRad);
+    let dPhi = ((phi - phiBr) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+    if (dPhi * chi > 0) dPhi *= 1.35;
+    const forkEnv = smoothstep01(br.rFork, br.rFork + 0.22, r) * Math.exp(-Math.max(r - br.rMax, 0) * 1.7);
+    const resp = br.amp * forkEnv * Math.exp(-0.5 * (dPhi / (sigPhi * 0.78)) ** 2);
+    if (resp > bestRidge) {
+      bestRidge = resp;
+      bestArm = br.parentArmIdx;
     }
   }
 

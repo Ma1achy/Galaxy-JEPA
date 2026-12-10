@@ -819,7 +819,7 @@ export class FourArySplatHierarchy {
     const panZ = refOrig[2] ?? 0;
     const scalePx = cameraScalePx(cam);
     const focalPx = cameraFocalPx(cam);
-    const nearClip = Math.max(cam.nearClip ?? 0.035, 0.02);
+    const nearClip = Math.max(cam.nearClip ?? 0.012, 1.5e-4);
     const perspAbs = Math.abs(cam.persp);
     const cx = 0.5 * cam.width;
     const cy = 0.5 * cam.height;
