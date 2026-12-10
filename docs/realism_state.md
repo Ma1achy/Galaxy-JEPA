@@ -1,0 +1,58 @@
+# Realism loop state
+Last updated: 2026-12-10 | Iteration: 0 | Last milestone: none
+
+## Setup checklist (do these before any tuning, in order)
+- [ ] Research notes (one file per topic under docs/realism_research/)
+- [ ] Reference library + manifest (DEV / HOLDOUT splits per category)
+- [ ] Mode B forward model (per-survey PSF, pixel scale, noise, sky,
+      stretch, format)
+- [ ] Scale checkpoint camera paths S1–S6 (frozen once written)
+- [ ] Quantitative metric suite
+- [ ] Automated physics test suite
+- [ ] Performance suite + baseline at S1–S6
+- [ ] Blind judge harness (frozen prompt, metadata stripping, 2AFC)
+- [ ] Approximations register (docs/realism_approximations.md)
+
+## Baselines
+_Pending setup completion (will record S1–S6 performance per pass, initial DEV/milestone quantitative metric distributions, and initial automated physics test results before any tuning)._
+
+## Scorecard
+| Feature / Category | Survey | Mode | Visual Severity (1–5) | Physics Verdict | Key Metrics Status | Fool Rate | 2AFC Acc | Real-vs-Fake CNN Acc | Current Threshold / Tier | Trend |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Spiral arms | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Bars, ansae, rings | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Bulges and ellipticals | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Dust lanes & volumetric dust (edge-on / inclined / face-on) | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Gas and nebulae (HII, DIG, HI) | HST / JWST / GALEX | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Star-forming regions | HST / JWST / GALEX / SDSS | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Foreground stars (PSF, halos, spikes, bleed) | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Other artefacts & background field | SDSS / DECaLS / HST / JWST | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Multi-band appearance (UV / Opt / NIR / MIR) | GALEX / SDSS / DECaLS / HST / JWST / Euclid | A & B | — | — | — | — | — | — | Tier 1 (≥33% / ≤75% / ≤85%) | — |
+| Mergers / interactions | SDSS / DECaLS / HST | A & B | — | — | — | — | — | — | Reported separately (start Tier 1) | — |
+| Shells and streams | DECaLS LSB / SDSS / Euclid | A & B | — | — | — | — | — | — | Reported separately (start Tier 1) | — |
+| Strong lensing | SLACS / DECaLS / HST / Euclid | A & B | — | — | — | — | — | — | Reported separately (start Tier 1) | — |
+| Interior views (S5) | Milky Way panoramas / 2MASS / Planck / HST nebulae | A | — | — | — | — | — | — | Visual + Physics review | — |
+
+## Performance
+Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/WebGPU across all scale checkpoints `S1–S6` (hard floor: never `< 30 FPS` / `> 33.33 ms`).
+
+| Checkpoint | Resolution | p50 Frame (ms) | p95 Frame (ms) | p99 Frame (ms) | CPU (ms) | GPU Splats/Cull/Sort (ms) | GPU Raster (ms) | GPU Volumetrics/Dust (ms) | GPU Compose (ms) | Budget Met (y/n) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 Distant | 1920×1080 | — | — | — | — | — | — | — | — | — |
+| S2 Galaxy-filling | 1920×1080 | — | — | — | — | — | — | — | — | — |
+| S3 Arm-scale | 1920×1080 | — | — | — | — | — | — | — | — | — |
+| S4 Complex-scale | 1920×1080 | — | — | — | — | — | — | — | — | — |
+| S5 Interior | 1920×1080 | — | — | — | — | — | — | — | — | — |
+| S6 Fly-through (S1↔S5) | 1920×1080 | — | — | — | — | — | — | — | — | — |
+
+## Top open issues
+_None logged yet (Iteration 0; awaiting Setup checklist completion and baseline critique round)._
+
+## Next target
+Complete Setup checklist item 1: **Research notes** (one file per topic under `docs/realism_research/` covering splat LOD/hierarchy, compression/pruning, rasterisation/StopThePop/Speedy-Splat, WebGPU viewers, astrophysical RT codes, real-time volumetrics, space/interior renderers, ISM physics, and SPS/dust libraries) before any engine tuning begins.
+
+## Iteration log
+- **Iteration 0 (2026-12-10):** Initialised frozen goal specification (`docs/realism_goal.md`), working-memory state file (`docs/realism_state.md`), empty research directory (`docs/realism_research/`), and approximations register header (`docs/realism_approximations.md`). No engine code modified.
+
+## Milestone log
+_No milestones evaluated yet._
