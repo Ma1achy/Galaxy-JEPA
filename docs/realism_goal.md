@@ -303,6 +303,26 @@ Metrics: fool rate (renders judged real, p > 0.5); real-image pass rate
 identification accuracy. If the judge rejects many real images, compare fool
 rate against the real-image pass rate rather than fixed numbers.
 
+## Judge feedback (fast iteration)
+- Feedback judge (every iteration, DEV only): a fresh context-free agent is
+  shown a mix of DEV real images and new renders (same processing as blind
+  tests) and asked: "Some of these images may be computer-generated. For
+  each image, say whether you think it is real or generated, and list every
+  specific visual or physical tell you notice, ranked by how strongly it
+  suggests generation." Feed its tells into the critique alongside the
+  visual and physics critics.
+- Scoring judge (milestones only, HOLDOUT): uses the frozen prompt and,
+  where possible, a different model from the feedback judge. Its
+  explanations are logged, but never given to the tuner per image. After
+  each milestone, only tells that recur across many images may be added to
+  "Top open issues", in aggregated form.
+- Treat judge explanations as hypotheses: prioritise tells that recur across
+  images and judges, or that a quantitative metric confirms. Log tells that
+  turn out to be wrong.
+- Track tells over time in realism_state.md ("Judge tells": tell, first
+  seen, frequency, status, fixed in iteration). A tell that reappears after
+  being fixed counts as a regression.
+
 ## Success criteria
 Per category and survey (Mode A and Mode B reported separately):
 - Tier 1: fool rate ≥ 33%, two-choice accuracy ≤ 75%, real-vs-fake CNN

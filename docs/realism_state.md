@@ -52,6 +52,11 @@ _Preliminary theoretical/codebase candidates surfaced during Phase 1 research (t
 3. **Multi-phase DIG + extended H I & tidal-tail covariance stretching (`08_ism_physics_and_galaxy_dynamics.md`):** Spiral arms need thicker diffuse ionised gas (DIG, 25–45% of H$\alpha$, Zurita+00 / PHANGS-MUSE) + noise-driven Jeans clumping/gaps, and KDK merger tracers need strain-aligned anisotropic covariance to form smooth tidal ribbons rather than beads.
 4. **Per-tile $t^*_{\text{tile}}$ depth key & off-CPU `lodWeight` evaluation (`03_splat_rasterisation_and_culling.md`, `04_webgpu_splat_viewers.md`):** Candidate optimisations if 1080p `S1–S6` profiling shows sort-order popping or CPU traversal $>2\,\text{ms}$.
 
+## Judge tells
+| Tell | First Seen | Frequency | Status | Fixed in Iteration |
+| --- | --- | --- | --- | --- |
+| _None yet (feedback judge begins after setup completion)_ | — | — | — | — |
+
 ## Next target
 Complete Setup checklist item 2: **Reference library + manifest (DEV / HOLDOUT splits per category)** — build the reproducible, provenance-tracked calibrated survey cutout builder (`SDSS DR17`, `DESI Legacy Surveys DR10`, `HSC DR3`, `GALEX`, `HST`, `JWST`, `Euclid`, `2MASS/Planck` `S5` Milky Way & close-up nebulae) with $\ge 50$ frozen `HOLDOUT` cutouts per category where data allows and zero sky-coordinate overlap ($>120''$) between `DEV` and `HOLDOUT`.
 
