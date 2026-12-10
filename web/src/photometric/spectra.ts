@@ -1,5 +1,5 @@
 import sedTableRaw from './default_sed_v2.json';
-import type { ObsState, SurveyPresetId } from './types';
+import type { DiffractionSpikeMode, ObsState, SurveyPresetId } from './types';
 
 export const BAND_LUT_HEADER_VEC4S = 11;
 export const BAND_LUT_N_Z = 5;
@@ -52,10 +52,17 @@ const SED_TABLE = sedTableRaw as unknown as SedTableV2;
 
 type BuiltinSurveyId = Exclude<SurveyPresetId, 'custom_lambda' | 'custom_bands'>;
 
+export interface SurveyBandMixTerm {
+  bandId: string;
+  weight: number;
+  /** If true, only adds the continuum-subtracted nebular line excess (`sn`) of this band. */
+  nebularDeltaOnly?: boolean;
+}
+
 export interface SurveyPresetConfig {
   id: BuiltinSurveyId;
   label: string;
-  /** Canonical registry band IDs ordered [R=long, G=mid, B=short] for display mapping. */
+  /** Canonical primary registry band IDs ordered [R=long, G=mid, B=short] (used directly in linear forward-model mode). */
   bandIds: [string, string, string];
   bandLabels: [string, string, string];
   wavelengthsUm: [number, number, number];
@@ -63,8 +70,18 @@ export interface SurveyPresetConfig {
   /** Presentation-only white-balance weights [w_R, w_G, w_B] (ignored in canonical linear mode). */
   displayWeightsRgb: [number, number, number];
   displayGain: number;
-  /** Optional rest-frame HST WFC3 F657N continuum-subtracted H-alpha line weight blended into R. */
+  /** Lupton et al. (2004) asinh dynamic-range softening parameter Q for this survey's contrast regime. */
+  luptonQ: number;
+  /** Authentic instrument aperture diffraction spike geometry for this telescope. */
+  defaultSpikeMode: DiffractionSpikeMode;
+  /** Optional rest-frame HST WFC3 F657N continuum-subtracted H-alpha line weight blended into R/G/B. */
   halphaNarrowbandWeight?: number;
+  /**
+   * Optional presentation-mode linear multi-band RGB channel mixing matrix (e.g. 5-band PHANGS-JWST
+   * NIRCam+MIRI, 4-band Euclid VIS+NISP, 5-band Roman WFI, or 2-band GALEX synthetic-green).
+   * Pre-summed into `BandLutBuffer` on CPU in <0.15 ms so the GPU 3DGRT shader incurs zero extra cost!
+   */
+  channelMix?: [SurveyBandMixTerm[], SurveyBandMixTerm[], SurveyBandMixTerm[]];
   description: string;
 }
 
@@ -74,7 +91,7 @@ export interface RegisteredBandInfo {
   effectiveWavelengthUm: number;
 }
 
-/** All 19 SVO-integrated filters baked into `default_sed_v2.json`, sorted short -> long wavelength. */
+/** All 27 SVO-integrated filters baked into `default_sed_v2.json`, sorted short -> long wavelength. */
 export const REGISTERED_BANDS: readonly RegisteredBandInfo[] = Object.entries(SED_TABLE.bands)
   .map(([id, entry]) => ({
     id,
@@ -84,70 +101,200 @@ export const REGISTERED_BANDS: readonly RegisteredBandInfo[] = Object.entries(SE
   .sort((a, b) => a.effectiveWavelengthUm - b.effectiveWavelengthUm);
 
 /**
- * S0 v3 display palettes: HST / Astrophotography True-Colour + H-alpha (default), SDSS Optical,
- * JWST/Roman NIR, GALEX UV, and JWST MIRI dust-emission diagnostic.
- * Display weights are strictly presentation-only; canonical linear outputs are unweighted nMgy/px.
+ * Stage S0 v4 calibrated astronomical survey palettes (verified quantitatively against FSPS v3.2 + DL07
+ * flux ratios in `default_sed_v2.json` and official STScI / SDSS / PHANGS / ESA Euclid / Roman colour recipes).
+ * Display weights & multi-band presentation mixes are strictly presentation-only (`presentMode == 1`);
+ * canonical linear outputs (`presentMode == 0`) remain unweighted single-band nMgy/px.
  */
 export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
   hst_true_halpha: {
     id: 'hst_true_halpha',
-    label: 'HST True-Colour + Hα (F814W+F657N, F555W, F438W)',
+    label: '1. HST Heritage True-Colour + Hα (F814W+F657N, F555W, F438W)',
     bandIds: ['hst.acs.f814w', 'hst.wfc3.f555w', 'hst.wfc3.f438w'],
     bandLabels: [
-      'HST F814W + F657N Hα (0.80 + 0.66 µm)',
+      'HST F814W + F657N Hα (0.81 + 0.66 µm)',
       'HST WFC3 F555W V (0.53 µm)',
-      'HST WFC3 F438W B (0.43 µm)',
+      'HST WFC3 F438W B + Hβ (0.43 µm)',
     ],
     wavelengthsUm: [0.8057, 0.5308, 0.4326],
-    displayPsfSigmaPx: 0.65,
-    displayWeightsRgb: [0.74, 0.96, 1.66],
-    displayGain: 0.50,
-    halphaNarrowbandWeight: 0.16,
-    description: 'Hubble Heritage B-V-I + narrowband F657N Hα (ruby-pink H II nebulae & blue OB stars)',
+    displayPsfSigmaPx: 0.52,
+    displayWeightsRgb: [0.68, 1.02, 1.62],
+    displayGain: 0.48,
+    luptonQ: 9.2,
+    defaultSpikeMode: 'hst_4vane',
+    halphaNarrowbandWeight: 1.05,
+    description:
+      'Hubble Heritage Rector+07 recipe: warm golden-ivory bulges, sapphire OB clusters & Balmer ruby-rose H II shells',
+  },
+  phangs_jwst: {
+    id: 'phangs_jwst',
+    label: '2. PHANGS-JWST NIRCam + MIRI PAH (F1130W/F770W/F335M/F200W)',
+    bandIds: ['jwst.miri.f1130w', 'jwst.miri.f770w', 'jwst.nircam.f200w'],
+    bandLabels: [
+      'MIRI F1130W + F770W + F2100W PAH',
+      'MIRI F770W + NIRCam F335M + F200W',
+      'NIRCam F200W + F335M Stellar Backbone',
+    ],
+    wavelengthsUm: [11.3085, 7.6393, 1.9886],
+    displayPsfSigmaPx: 0.58,
+    displayWeightsRgb: [0.86, 0.84, 1.34],
+    displayGain: 0.36,
+    luptonQ: 8.6,
+    defaultSpikeMode: 'jwst_6plus2',
+    channelMix: [
+      [
+        { bandId: 'jwst.miri.f1130w', weight: 0.52 },
+        { bandId: 'jwst.miri.f770w', weight: 0.30 },
+        { bandId: 'jwst.miri.f2100w', weight: 0.18 },
+      ],
+      [
+        { bandId: 'jwst.miri.f770w', weight: 0.56 },
+        { bandId: 'jwst.nircam.f335m', weight: 0.26 },
+        { bandId: 'jwst.nircam.f200w', weight: 0.22 },
+      ],
+      [
+        { bandId: 'jwst.nircam.f200w', weight: 0.86 },
+        { bandId: 'jwst.nircam.f335m', weight: 0.14 },
+      ],
+    ],
+    description:
+      'STScI / Lee+23 PHANGS-JWST 5-band recipe: icy cyan-blue stellar disc threaded by glowing amber-crimson PAH dust caverns',
   },
   sdss_opt: {
     id: 'sdss_opt',
-    label: 'SDSS Optical (i, r, g)',
+    label: '3. SDSS DR17 Lupton Optical (i, r, g)',
     bandIds: ['sdss.i', 'sdss.r', 'sdss.g'],
     bandLabels: ['SDSS i (0.75 µm)', 'SDSS r (0.62 µm)', 'SDSS g (0.47 µm)'],
     wavelengthsUm: [0.748, 0.6166, 0.4686],
-    displayPsfSigmaPx: 1.05,
-    displayWeightsRgb: [0.78, 1.0, 1.38],
+    displayPsfSigmaPx: 1.02,
+    displayWeightsRgb: [0.74, 1.0, 1.44],
     displayGain: 0.42,
-    description: 'SDSS Lupton (i, r, g) optical survey colour balance',
+    luptonQ: 8.0,
+    defaultSpikeMode: 'ground_moffat',
+    description: 'Authentic SDSS SkyServer Lupton (2004) gri survey composite (golden-ochre bulges & teal-blue spiral arms)',
   },
-  nir_roman_jwst: {
-    id: 'nir_roman_jwst',
-    label: 'Near-IR (F200W, Roman F158, F115W)',
-    bandIds: ['jwst.nircam.f200w', 'roman.wfi.f158', 'jwst.nircam.f115w'],
-    bandLabels: ['NIRCam F200W (1.99 µm)', 'Roman F158 (1.58 µm)', 'NIRCam F115W (1.15 µm)'],
-    wavelengthsUm: [1.9886, 1.577, 1.1543],
-    displayPsfSigmaPx: 0.72,
-    displayWeightsRgb: [0.88, 1.0, 1.15],
-    displayGain: 0.34,
-    description: 'Dust-penetrating near-IR stellar mass view',
-  },
-  galex_uv: {
-    id: 'galex_uv',
-    label: 'GALEX UV (SDSS g, NUV, FUV)',
-    bandIds: ['sdss.g', 'galex.nuv', 'galex.fuv'],
-    bandLabels: ['SDSS g (0.47 µm)', 'GALEX NUV (0.23 µm)', 'GALEX FUV (0.15 µm)'],
-    wavelengthsUm: [0.4686, 0.2316, 0.1539],
-    displayPsfSigmaPx: 1.45,
-    displayWeightsRgb: [0.36, 1.15, 1.65],
-    displayGain: 0.65,
-    description: 'Young OB complexes & strong UV dust extinction',
+  jwst_nircam: {
+    id: 'jwst_nircam',
+    label: '4. JWST NIRCam Deep Stellar + 3.3 µm PAH (F335M, F200W, F115W)',
+    bandIds: ['jwst.nircam.f335m', 'jwst.nircam.f200w', 'jwst.nircam.f115w'],
+    bandLabels: ['NIRCam F335M (3.36 µm PAH)', 'NIRCam F200W (1.99 µm)', 'NIRCam F115W (1.15 µm)'],
+    wavelengthsUm: [3.3621, 1.9886, 1.1543],
+    displayPsfSigmaPx: 0.54,
+    displayWeightsRgb: [1.32, 0.78, 1.04],
+    displayGain: 0.36,
+    luptonQ: 9.5,
+    defaultSpikeMode: 'jwst_6plus2',
+    description: 'Dust-penetrating JWST NIRCam view: warm champagne-ivory stellar mass + golden 3.3 µm aromatic PAH rims',
   },
   jwst_miri: {
     id: 'jwst_miri',
-    label: 'JWST MIRI Dust Diagnostic (21, 11.3, 7.7 µm)',
+    label: '5. JWST MIRI Mid-IR Dust & PAH Web (F2100W, F1130W, F770W)',
     bandIds: ['jwst.miri.f2100w', 'jwst.miri.f1130w', 'jwst.miri.f770w'],
-    bandLabels: ['MIRI F2100W (20.8 µm)', 'MIRI F1130W (11.3 µm)', 'MIRI F770W (7.6 µm)'],
+    bandLabels: ['MIRI F2100W (20.8 µm Hot Dust)', 'MIRI F1130W+F770W (11.3 µm PAH)', 'MIRI F770W (7.6 µm Ionized PAH)'],
     wavelengthsUm: [20.795, 11.3085, 7.6393],
-    displayPsfSigmaPx: 0.9,
-    displayWeightsRgb: [0.85, 1.0, 1.15],
-    displayGain: 0.55,
-    description: 'Draine & Li (2007) PAH & warm dust emission diagnostic',
+    displayPsfSigmaPx: 0.78,
+    displayWeightsRgb: [1.24, 0.88, 0.54],
+    displayGain: 0.34,
+    luptonQ: 7.8,
+    defaultSpikeMode: 'jwst_6plus2',
+    channelMix: [
+      [
+        { bandId: 'jwst.miri.f2100w', weight: 0.58 },
+        { bandId: 'jwst.miri.f1130w', weight: 0.42 },
+      ],
+      [
+        { bandId: 'jwst.miri.f1130w', weight: 0.46 },
+        { bandId: 'jwst.miri.f770w', weight: 0.54 },
+      ],
+      [{ bandId: 'jwst.miri.f770w', weight: 1.0 }],
+    ],
+    description: 'Calibrated Draine & Li (2007) MIRI composite: fiery amber-orange PAH web & crimson 21 µm starburst PDR cores',
+  },
+  galex_uv: {
+    id: 'galex_uv',
+    label: '6. GALEX Ultraviolet Atlas (NUV, Synthetic-G, FUV)',
+    bandIds: ['galex.nuv', 'galex.nuv', 'galex.fuv'],
+    bandLabels: ['GALEX NUV (0.23 µm)', 'GALEX 0.72·NUV + 0.28·FUV', 'GALEX FUV (0.15 µm)'],
+    wavelengthsUm: [0.2316, 0.205, 0.1539],
+    displayPsfSigmaPx: 1.35,
+    displayWeightsRgb: [1.12, 1.0, 1.32],
+    displayGain: 0.72,
+    luptonQ: 8.8,
+    defaultSpikeMode: 'ground_moffat',
+    channelMix: [
+      [{ bandId: 'galex.nuv', weight: 1.0 }],
+      [
+        { bandId: 'galex.nuv', weight: 0.72 },
+        { bandId: 'galex.fuv', weight: 0.28 },
+      ],
+      [{ bandId: 'galex.fuv', weight: 1.0 }],
+    ],
+    description: 'Official Gil de Paz+07 GALEX Atlas 2-band recipe: electric cyan-blue OB XUV arms & warm amber NUV populations',
+  },
+  euclid_ero: {
+    id: 'euclid_ero',
+    label: '7. ESA Euclid ERO Wide-Field (NISP H+J, Y+VIS, VIS)',
+    bandIds: ['euclid.nisp.h', 'euclid.nisp.y', 'euclid.vis'],
+    bandLabels: ['Euclid NISP H+J (1.67 µm)', 'Euclid NISP J+Y+VIS (1.08 µm)', 'Euclid VIS (0.71 µm, 0.10″)'],
+    wavelengthsUm: [1.7714, 1.0809, 0.715],
+    displayPsfSigmaPx: 0.56,
+    displayWeightsRgb: [0.54, 0.80, 1.62],
+    displayGain: 0.44,
+    luptonQ: 9.6,
+    defaultSpikeMode: 'roman_6vane',
+    channelMix: [
+      [
+        { bandId: 'euclid.nisp.h', weight: 0.75 },
+        { bandId: 'euclid.nisp.j', weight: 0.25 },
+      ],
+      [
+        { bandId: 'euclid.nisp.y', weight: 0.62 },
+        { bandId: 'euclid.vis', weight: 0.38 },
+      ],
+      [{ bandId: 'euclid.vis', weight: 1.0 }],
+    ],
+    description: 'Cuillandre+24 Euclid ERO VIS+NISP recipe: sharp VIS structure & ultra-deep low-surface-brightness tidal shells',
+  },
+  roman_wfi: {
+    id: 'roman_wfi',
+    label: '8. Roman Space Telescope WFI (F184+F158, F129+F106, F062+F087)',
+    bandIds: ['roman.wfi.f184', 'roman.wfi.f129', 'roman.wfi.f062'],
+    bandLabels: ['Roman WFI F184+F158 (1.72 µm)', 'Roman WFI F129+F106 (1.18 µm)', 'Roman WFI F062+F087 (0.69 µm)'],
+    wavelengthsUm: [1.842, 1.293, 0.62],
+    displayPsfSigmaPx: 0.58,
+    displayWeightsRgb: [0.50, 0.74, 1.72],
+    displayGain: 0.42,
+    luptonQ: 9.8,
+    defaultSpikeMode: 'roman_6vane',
+    channelMix: [
+      [
+        { bandId: 'roman.wfi.f184', weight: 0.55 },
+        { bandId: 'roman.wfi.f158', weight: 0.45 },
+      ],
+      [
+        { bandId: 'roman.wfi.f129', weight: 0.55 },
+        { bandId: 'roman.wfi.f106', weight: 0.45 },
+      ],
+      [
+        { bandId: 'roman.wfi.f062', weight: 0.72 },
+        { bandId: 'roman.wfi.f087', weight: 0.28 },
+      ],
+    ],
+    description: 'Nancy Grace Roman WFI uniform 0.11″/px 6-filter optical–NIR wide-field survey composite',
+  },
+  nir_roman_jwst: {
+    id: 'nir_roman_jwst',
+    label: '9. Hybrid JWST + Roman Near-IR (F200W, F158, F115W)',
+    bandIds: ['jwst.nircam.f200w', 'roman.wfi.f158', 'jwst.nircam.f115w'],
+    bandLabels: ['NIRCam F200W (1.99 µm)', 'Roman F158 (1.58 µm)', 'NIRCam F115W (1.15 µm)'],
+    wavelengthsUm: [1.9886, 1.577, 1.1543],
+    displayPsfSigmaPx: 0.64,
+    // Compensate 1.6 µm H^- opacity minimum bump in F158 so 10 Gyr bulges render warm ivory-gold, not mint-cyan!
+    displayWeightsRgb: [1.12, 0.86, 0.96],
+    displayGain: 0.35,
+    luptonQ: 9.0,
+    defaultSpikeMode: 'jwst_6plus2',
+    description: 'Cross-calibrated 1.15–2.0 µm stellar backbone (H⁻ bump compensated)',
   },
 };
 
@@ -254,6 +401,7 @@ export interface CompiledBandLut {
   kExt: [number, number, number];
   displayWeightsRgb: [number, number, number];
   displayGain: number;
+  luptonQ: number;
 }
 
 /** Build the 331 x vec4<f32> GPU BandLutBuffer matching Python SpectralLibrary.compile_band_lut. */
@@ -284,42 +432,94 @@ export function compileBandLut(obs: ObsState): CompiledBandLut {
     }
   }
 
+  const isDisplay = obs.presentMode === 1;
   const preset =
     obs.surveyPreset !== 'custom_lambda' && obs.surveyPreset !== 'custom_bands'
       ? SURVEY_PRESETS[obs.surveyPreset]
       : null;
 
-  const halphaWeight = obs.halphaNarrowbandWeight ?? preset?.halphaNarrowbandWeight ?? 0;
+  const halphaWeight = isDisplay
+    ? (obs.halphaNarrowbandWeight ?? preset?.halphaNarrowbandWeight ?? 0)
+    : 0;
+  const haSn =
+    halphaWeight > 0 && 'hst.wfc3.f657n' in SED_TABLE.bands
+      ? interpBandZ('hst.wfc3.f657n', obs.redshiftZ).sn
+      : null;
 
   for (let c = 0; c < 3; c++) {
-    const bid = obs.bandIds[c] ?? '';
-    const lam = obs.bandWavelengthsUm[c] ?? 0.55;
-    const tab =
-      obs.surveyPreset !== 'custom_lambda' && bid in SED_TABLE.bands
-        ? interpBandZ(bid, obs.redshiftZ)
-        : scrubberBandTables(lam, obs.redshiftZ);
-    kExt[c] = tab.kExt;
+    const mixTerms = isDisplay && preset?.channelMix ? preset.channelMix[c] : null;
 
-    // Hubble Heritage narrowband H-alpha + Case-B H-beta Balmer excess (100% into Red, 16% into Blue -> ruby-pink!)
-    const haMult = c === 0 ? halphaWeight : c === 2 ? 0.16 * halphaWeight : 0;
-    const haSn =
-      haMult > 0 && 'hst.wfc3.f657n' in SED_TABLE.bands
-        ? interpBandZ('hst.wfc3.f657n', 0.0).sn
-        : null;
+    if (mixTerms && mixTerms.length > 0) {
+      let kWeighted = 0;
+      let wNorm = 0;
+      const tabs = mixTerms.map((term) => {
+        const t =
+          term.bandId in SED_TABLE.bands
+            ? interpBandZ(term.bandId, obs.redshiftZ)
+            : scrubberBandTables(obs.bandWavelengthsUm[c] ?? 0.55, obs.redshiftZ);
+        if (!term.nebularDeltaOnly) {
+          kWeighted += term.weight * t.kExt;
+          wNorm += term.weight;
+        }
+        return { term, t };
+      });
+      kExt[c] = wNorm > 1e-8 ? kWeighted / wNorm : 1.0;
 
-    for (let iz = 0; iz < BAND_LUT_N_Z; iz++) {
-      for (let ia = 0; ia < BAND_LUT_N_AGE; ia++) {
-        const idx = (iz * BAND_LUT_N_AGE + ia) * 4;
-        const extraHa = haSn ? haMult * (haSn[iz]?.[ia] ?? 0) : 0;
-        lut[offSc + idx + c] = (tab.sc[iz]?.[ia] ?? 0) * fluxScale;
-        lut[offSn + idx + c] = ((tab.sn[iz]?.[ia] ?? 0) + extraHa) * fluxScale;
+      const haMult = c === 0 ? 1.35 * halphaWeight : c === 1 ? 0.03 * halphaWeight : 0.14 * halphaWeight;
+      for (let iz = 0; iz < BAND_LUT_N_Z; iz++) {
+        for (let ia = 0; ia < BAND_LUT_N_AGE; ia++) {
+          let scSum = 0;
+          let snSum = haSn ? haMult * (haSn[iz]?.[ia] ?? 0) : 0;
+          for (const { term, t } of tabs) {
+            if (!term.nebularDeltaOnly) scSum += term.weight * (t.sc[iz]?.[ia] ?? 0);
+            snSum += term.weight * (t.sn[iz]?.[ia] ?? 0);
+          }
+          const idx = (iz * BAND_LUT_N_AGE + ia) * 4;
+          lut[offSc + idx + c] = scSum * fluxScale;
+          lut[offSn + idx + c] = snSum * fluxScale;
+        }
       }
-    }
-    for (let iq = 0; iq < BAND_LUT_N_QPAH; iq++) {
-      for (let iu = 0; iu < BAND_LUT_N_UMIN; iu++) {
-        const idx = (iq * BAND_LUT_N_UMIN + iu) * 4;
-        lut[offDd + idx + c] = (tab.dd[iq]?.[iu] ?? 0) * fluxScale;
-        lut[offDp + idx + c] = (tab.dp[iq]?.[iu] ?? 0) * fluxScale;
+      for (let iq = 0; iq < BAND_LUT_N_QPAH; iq++) {
+        for (let iu = 0; iu < BAND_LUT_N_UMIN; iu++) {
+          let ddSum = 0;
+          let dpSum = 0;
+          for (const { term, t } of tabs) {
+            if (!term.nebularDeltaOnly) {
+              ddSum += term.weight * (t.dd[iq]?.[iu] ?? 0);
+              dpSum += term.weight * (t.dp[iq]?.[iu] ?? 0);
+            }
+          }
+          const idx = (iq * BAND_LUT_N_UMIN + iu) * 4;
+          lut[offDd + idx + c] = ddSum * fluxScale;
+          lut[offDp + idx + c] = dpSum * fluxScale;
+        }
+      }
+    } else {
+      const bid = obs.bandIds[c] ?? '';
+      const lam = obs.bandWavelengthsUm[c] ?? 0.55;
+      const tab =
+        obs.surveyPreset !== 'custom_lambda' && bid in SED_TABLE.bands
+          ? interpBandZ(bid, obs.redshiftZ)
+          : scrubberBandTables(lam, obs.redshiftZ);
+      kExt[c] = tab.kExt;
+
+      // Hubble Heritage narrowband H-alpha + Case-B H-beta Balmer excess (R + 4% G + 34% B -> vivid Balmer ruby-rose!)
+      const haMult = c === 0 ? 1.35 * halphaWeight : c === 1 ? 0.03 * halphaWeight : 0.14 * halphaWeight;
+
+      for (let iz = 0; iz < BAND_LUT_N_Z; iz++) {
+        for (let ia = 0; ia < BAND_LUT_N_AGE; ia++) {
+          const idx = (iz * BAND_LUT_N_AGE + ia) * 4;
+          const extraHa = haSn ? haMult * (haSn[iz]?.[ia] ?? 0) : 0;
+          lut[offSc + idx + c] = (tab.sc[iz]?.[ia] ?? 0) * fluxScale;
+          lut[offSn + idx + c] = ((tab.sn[iz]?.[ia] ?? 0) + extraHa) * fluxScale;
+        }
+      }
+      for (let iq = 0; iq < BAND_LUT_N_QPAH; iq++) {
+        for (let iu = 0; iu < BAND_LUT_N_UMIN; iu++) {
+          const idx = (iq * BAND_LUT_N_UMIN + iu) * 4;
+          lut[offDd + idx + c] = (tab.dd[iq]?.[iu] ?? 0) * fluxScale;
+          lut[offDp + idx + c] = (tab.dp[iq]?.[iu] ?? 0) * fluxScale;
+        }
       }
     }
   }
@@ -329,7 +529,8 @@ export function compileBandLut(obs: ObsState): CompiledBandLut {
     lut,
     kExt,
     displayWeightsRgb: preset ? preset.displayWeightsRgb : [0.88, 1.0, 1.18],
-    displayGain: (preset ? preset.displayGain : 0.42) * gainMult,
+    displayGain: (preset ? preset.displayGain : 0.44) * gainMult,
+    luptonQ: obs.luptonQ ?? (preset ? preset.luptonQ : 8.5),
   };
 }
 

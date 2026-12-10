@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Galaxy-JEPA · Photometric 3DGRT & TNG50 Dev Viewer (S0 v3)</title>
+    <title>Galaxy-JEPA · Photometric 3DGRT, Rosse & TNG50 Engine (S0 v4)</title>
   </head>
   <body>
     <div id="viewport-root">
@@ -14,28 +14,37 @@
       <div id="imgui-hud" class="imgui-window">
         <div class="imgui-titlebar">
           <span class="imgui-dot"></span>
-          <span class="imgui-title">Galaxy-JEPA :: 3DGRT Radiative Dev Viewer (S0 v3)</span>
+          <span class="imgui-title">Galaxy-JEPA :: 3DGRT Radiative Engine (S0 v4)</span>
           <span id="stat-backend" class="imgui-badge">Init…</span>
         </div>
         <div class="imgui-body">
           <div class="mode-strip">
             <button id="btn-mode-orbit" type="button" class="mode-btn active">Orbit + Zoom</button>
             <button id="btn-mode-fly" type="button" class="mode-btn">6-DOF Fly (WASD+QE)</button>
-            <button id="btn-toggle-gui" type="button" class="mode-btn subtle" title="Toggle Inspector (H)">GUI [H]</button>
+            <button id="btn-surprise" type="button" class="mode-btn subtle" title="Rosse Surprise Me Randomiser (R)">Surprise</button>
+            <button id="btn-toggle-gui" type="button" class="mode-btn subtle" title="Hide All UI Chrome (H) / Inspector Only (Shift+H)">Hide UI [H]</button>
           </div>
           <div class="kv-grid">
             <span class="k">Frame / CPU</span><span id="stat-fps" class="v">—</span>
             <span class="k">Active Splats</span><span id="stat-splats" class="v">—</span>
-            <span class="k">4-Ary Pool</span><span id="stat-pool" class="v">—</span>
+            <span class="k">LOD / Octree</span><span id="stat-pool" class="v">—</span>
             <span class="k">Morton Bricks</span><span id="stat-bricks" class="v">—</span>
             <span class="k">Camera</span><span id="stat-camera" class="v">—</span>
             <span class="k">Spectrum / λ</span><span id="stat-band" class="v">—</span>
           </div>
           <div id="debug-legend" class="debug-legend hidden"></div>
           <div id="controls-hint" class="controls-hint">
-            L-Drag: Orbit · R-Drag / Shift+Drag: Pan · Wheel: Zoom · [F]: 6-DOF Fly Mode
+            L-Drag: Orbit · R-Drag / Shift+Drag: Pan · Wheel: Zoom (4096×) · [F]: Fly · [H]: Hide All UI
           </div>
         </div>
+      </div>
+
+      <!-- Dynamical Merger & Quasar Time-Delay Scrubber Bar -->
+      <div id="timeline-bar" class="timeline-bar hidden">
+        <button id="btn-time-play" type="button" class="mode-btn subtle">▶ Play</button>
+        <span id="timeline-label" class="timeline-label">Dynamical Epoch t = 0.0</span>
+        <input id="timeline-slider" type="range" min="0" max="24" step="0.05" value="0" />
+        <button id="btn-time-reset" type="button" class="mode-btn subtle">Reset</button>
       </div>
 
       <!-- Dock container for lil-gui immediate-mode-style collapsible dev inspector -->

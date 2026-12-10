@@ -27,7 +27,10 @@ export function decodeStateFromHash(hash: string): PersistentGalaxyState | null 
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const parsed = JSON.parse(new TextDecoder().decode(bytes)) as PersistentGalaxyState;
-    return parsed?.version === 'galaxy-jepa-s0-v2' || parsed?.version === 'galaxy-jepa-s0-v3'
+    return parsed?.version === 'galaxy-jepa-s0-v2' ||
+      parsed?.version === 'galaxy-jepa-s0-v3' ||
+      parsed?.version === 'galaxy-jepa-s0-v4' ||
+      parsed?.version === 'galaxy-jepa-s0-v5'
       ? parsed
       : null;
   } catch {

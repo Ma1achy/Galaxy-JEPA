@@ -61,6 +61,45 @@ body,
   display: none !important;
 }
 
+/* 100% Zero-Chrome Cinema Mode (toggled by KeyH) hides all HUD, inspector, and timeline chrome */
+#viewport-root.ui-cinema-hidden #imgui-hud,
+#viewport-root.ui-cinema-hidden #gui-dock,
+#viewport-root.ui-cinema-hidden #timeline-bar {
+  display: none !important;
+}
+
+/* Dynamical Merger & Quasar Flare Timeline Scrubber */
+.timeline-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  width: min(560px, calc(100vw - 390px));
+  background: var(--imgui-bg);
+  border: 1px solid var(--imgui-border);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  z-index: 22;
+}
+
+.timeline-label {
+  color: #93c5fd;
+  white-space: nowrap;
+  min-width: 145px;
+}
+
+#timeline-slider {
+  flex: 1;
+  accent-color: var(--imgui-accent-hi);
+  cursor: pointer;
+}
+
 /* Dear ImGui floating telemetry window */
 .imgui-window {
   position: absolute;

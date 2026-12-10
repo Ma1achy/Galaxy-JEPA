@@ -71,13 +71,13 @@
     "rel_flux_max": 0.045
   },
   "hierarchy": {
-    "max_level": 2,
+    "max_level": 4,
     "brick_size": 64,
-    "child_pool_capacity": 16384,
-    "hash_table_capacity": 8192,
-    "max_spawns_per_frame": 256,
-    "r_split_px": 52.0,
-    "r_fade_px": 96.0,
-    "eta_spread": 0.58
+    "child_pool_capacity": 32768,
+    "hash_table_capacity": 16384,
+    "max_spawns_per_frame": 1024,
+    "r_split_px": 26.0,
+    "r_fade_px": 52.0,
+    "eta_spread": 0.30
   }
 }

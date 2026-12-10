@@ -1,10 +1,13 @@
 import { randF32 } from '../rosse-core/rng';
 import { STREAM_PHOTO_FGSTARS } from '../rosse-core/streams';
+import { fromVotesPhotometricFull, type Gz2CatalogExtras } from './from-votes-photometric';
+import { isDynamicalMergerEnabled } from './sim/merger-sim';
 import { bolometricUvNirPerLr } from './spectra';
 import { emitDiffuseStellarSubsystem } from './subsystems/diffuse-stellar';
 import { emitFractalDustSubsystem } from './subsystems/fractal-dust';
 import {
   buildGalaxyStructureContext,
+  smoothstep01,
   tierBudgets,
   type GalaxyStructureContext,
 } from './subsystems/galaxy-field';
@@ -529,38 +532,9 @@ export function fromVotesPhotometric(
   row: Record<string, number>,
   seed = 7,
   intrinsicLum1e6LsunR = 18000,
+  extras: Gz2CatalogExtras = {},
 ): ProceduralGalaxyParams {
-  for (const k of Object.keys(row)) {
-    if (k.includes('_debiased') || k.includes('_flag')) {
-      throw new Error(`Disqualified GZ2 vote variant ${k}: raw '_fraction' columns only.`);
-    }
-  }
-  const frac = (q: string, a: string, def = 0): number => {
-    const v = row[`${q}_${a}_fraction`];
-    return v !== undefined && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : def;
-  };
-  const fSmooth = frac('t01_smooth_or_features', 'a01_smooth', 0.3);
-  if (fSmooth > 0.75) {
-    return defaultParams({
-      ...PRESETS.elliptical,
-      seed,
-      intrinsicLum1e6LsunR,
-    });
-  }
-  const fBar = frac('t03_bar', 'a06_bar', 0);
-  const fSpiral = frac('t04_spiral', 'a08_spiral', 0.5);
-  const fRing = frac('t08_odd_feature', 'a19_ring', 0);
-  const fMerger = frac('t08_odd_feature', 'a24_merger', 0);
-  return defaultParams({
-    seed,
-    bar: fBar,
-    barLen: fBar > 0.2 ? 0.65 + 0.75 * fBar : 0.0,
-    bpPseudobulge: fBar > 0.5 ? 0.55 * fBar : 0.0,
-    armStrength: Math.min(0.88, 0.82 * fSpiral),
-    ring: Math.min(0.85, fRing),
-    mergerSep: fMerger > 0.45 ? 1.8 : 0.0,
-    intrinsicLum1e6LsunR,
-  });
+  return fromVotesPhotometricFull(row, seed, intrinsicLum1e6LsunR, extras).params;
 }
 
 export interface GeneratedSplatBuffers {
@@ -576,95 +550,255 @@ export interface GeneratedSplatBuffers {
   ringREff: number;
 }
 
+function f16BitsToF32(h: number): number {
+  const s = (h & 0x8000) !== 0 ? -1 : 1;
+  const e = (h >>> 10) & 0x1f;
+  const m = h & 0x03ff;
+  if (e === 0) {
+    return m === 0 ? 0 : s * Math.pow(2, -14) * (m / 1024);
+  }
+  if (e === 31) return m === 0 ? s * Infinity : NaN;
+  return s * Math.pow(2, e - 15) * (1 + m / 1024);
+}
+
+const UNPACK_F32_BUF = new Float32Array(1);
+const UNPACK_U32_BUF = new Uint32Array(UNPACK_F32_BUF.buffer);
+
+function unpackHalf2x16FromF32(packedF32: number): [number, number] {
+  UNPACK_F32_BUF[0] = packedF32;
+  const bits = UNPACK_U32_BUF[0] ?? 0;
+  return [f16BitsToF32(bits & 0xffff), f16BitsToF32((bits >>> 16) & 0xffff)];
+}
+
 /**
  * Generate compositional macro 3D radiative primitives (`diffuse stellar` + `H II Stromgren shells`
  * + `OB & globular clusters` + `AGN outflow` + `3DGRT fractal dust` + optional `foreground stars`).
  */
 export function generateProceduralSplats(params: ProceduralGalaxyParams): GeneratedSplatBuffers {
   const ctx = buildGalaxyStructureContext(params);
-  const nDustActual = params.enableFractalDust === false || params.dust <= 1e-3 ? 0 : Math.max(0, Math.round(params.nDustEmit));
-  const nFgActual = Math.max(0, Math.round(params.nFgStars));
+  const subj = params.subjectMode ?? 'galaxy';
+  const seed = params.seed >>> 0;
+
+  // Special non-galaxy Rosse calibration / star subjects ('Lone bright star' & 'Artefacts only')
+  if (subj === 'star' || subj === 'artefact') {
+    const nStars = subj === 'star' ? 9 : 4;
+    const writer = new SplatBufferWriter(nStars);
+    const bright = Math.min(Math.max(params.starSubjectBright ?? 0.9, 0.1), 1.5);
+    const lumScale = (params.intrinsicLum1e6LsunR / 18000) * 1850 * bright;
+    if (subj === 'star') {
+      // Primary brilliant Milky Way foreground star at viewport centre (blooms telescope spikes + pupil rings!)
+      writer.emit({
+        x: 0,
+        y: 0,
+        z: 1.25,
+        sx: 0.001,
+        sy: 0.001,
+        sz: 0.001,
+        qx: 0,
+        qy: 0,
+        qz: 0,
+        qw: 1,
+        lum1e6Lsun: lumScale,
+        u0: 8.15,
+        u1: 0.0,
+        tauV0: 0,
+        microDetail: 0,
+        dustOrNeb: 0,
+        clsId: 4,
+        component: SplatComponent.FOREGROUND_STAR,
+        archetype: SplatArchetype.POINT_STAR,
+        isForegroundStar: true,
+        seedId: 310000,
+      });
+    }
+    const nCompStars = subj === 'star' ? 8 : 4;
+    for (let k = 0; k < nCompStars; k++) {
+      const x = (randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 0) - 0.5) * 4.8;
+      const y = (randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 1) - 0.5) * 4.8;
+      const z = 0.6 + randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 2) * 1.4;
+      const uL = randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 3);
+      const uA = randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 4);
+      writer.emit({
+        x,
+        y,
+        z,
+        sx: 0.001,
+        sy: 0.001,
+        sz: 0.001,
+        qx: 0,
+        qy: 0,
+        qz: 0,
+        qw: 1,
+        lum1e6Lsun: (params.intrinsicLum1e6LsunR / 18000) * (12 + 65 * Math.pow(uL, 2.6)),
+        u0: 8.6 + 1.45 * uA,
+        u1: -0.1,
+        tauV0: 0,
+        microDetail: 0,
+        dustOrNeb: 0,
+        clsId: 4,
+        component: SplatComponent.FOREGROUND_STAR,
+        archetype: SplatArchetype.POINT_STAR,
+        isForegroundStar: true,
+        seedId: 310100 + k,
+      });
+    }
+    const cnt = writer.count;
+    return {
+      splats: writer.buf.subarray(0, cnt * RADIATIVE_SPLAT_3D_FLOATS) as Float32Array<ArrayBuffer>,
+      residuals: new Float32Array(new ArrayBuffer(cnt * SPLAT_RESIDUAL_FLOATS * 4)),
+      count: cnt,
+      structureCtx: ctx,
+      resolvedStarLum1e6LsunR: 0,
+      absorbedBol1e6Lsun: 0,
+      emittedIr1e6Lsun: 0,
+      hRDust: 1.25,
+      hZDust: 0.04,
+      ringREff: 1.0,
+    };
+  }
+
+  const dynMergerOn = isDynamicalMergerEnabled(params);
+  const isDryEllipMerger =
+    dynMergerOn && params.mType1 === 'elliptical' && params.mType2 === 'elliptical';
   const nStarTotal = Math.max(0, Math.round(params.nStellar));
+  const exactBudgetMode = nStarTotal <= 1800;
 
-  // Partition stellar macro budget across Diffuse Stellar, H II Nebulae, and Star Clusters / AGN
-  const hasSf =
-    !params.scaffoldOnly &&
-    (params.knots > 0.14 ||
-      (params.collisionalRing ?? 0) > 0.1 ||
-      (params.ramPressure ?? 0) > 0.1 ||
-      (params.mergerSep ?? 0) > 0.1);
-  const hasClustersOrAgn =
-    !params.scaffoldOnly &&
-    (hasSf || (params.gcSwarm ?? 0) > 0.05 || (params.agnStrength ?? 0) > 0.02 || params.bulge > 0.65);
+  // Allow `dust` slider to work smoothly from 0.00 -> 1.60 even on presets initialized with nDustEmit: 0!
+  const tierRef = tierBudgets(params.qualityTier, !exactBudgetMode && nStarTotal <= 3500);
+  const nDustMaxPool =
+    params.enableFractalDust === false || params.dust <= 1e-4 || isDryEllipMerger
+      ? 0
+      : exactBudgetMode
+        ? Math.max(0, Math.round(params.nDustEmit))
+        : Math.max(Math.round(params.nDustEmit), tierRef.nDustMacro);
 
-  const sfActivity = Math.max(
-    params.knots,
-    (params.collisionalRing ?? 0) * 0.85,
-    (params.ramPressure ?? 0) * 0.8,
-    (params.mergerSep ?? 0) > 0.15 ? 0.85 : 0,
-  );
-  const rawNHii =
-    params.enableHiiNebulae === false || !hasSf
-      ? 0
-      : Math.round(nStarTotal * Math.min(0.025 + 0.065 * sfActivity, 0.1));
-  const rawNClust =
-    params.enableStarClusters === false || !hasClustersOrAgn
-      ? 0
-      : Math.round(
-          nStarTotal *
-            Math.min(
-              0.055 + 0.135 * Math.max(sfActivity, params.gcSwarm ?? 0.2, params.agnStrength ?? 0),
-              0.2,
-            ),
+  const nFgActual = Math.max(0, Math.round(params.nFgStars));
+  const ovVal = Math.max(params.ovStar ?? 0, 0.0);
+  const nOvStars = exactBudgetMode ? (ovVal > 0.02 ? 4 : 0) : ovVal > 1e-4 ? 4 : 0;
+
+  // Continuous C1 star-formation, globular-cluster, and AGN strengths from 0.000 (ZERO 0.14 / 0.04 / 0.55 cliffs!)
+  const mergerGasSf =
+    dynMergerOn && !isDryEllipMerger
+      ? params.mType1 === 'lenticular' && params.mType2 === 'lenticular'
+        ? 0.08
+        : Math.max(params.knots, 0.72)
+      : smoothstep01(0.0, 0.45, params.mergerSep ?? 0) * Math.max(params.knots, 0.65);
+
+  const sfActivity =
+    params.scaffoldOnly || isDryEllipMerger
+      ? 0.0
+      : Math.min(
+          1.0,
+          Math.max(
+            Math.max(params.knots, 0.0),
+            (params.collisionalRing ?? 0) * 0.85,
+            (params.ramPressure ?? 0) * 0.80,
+            mergerGasSf,
+          ),
         );
-  const rawNDiff =
-    params.enableDiffuseStellar === false
-      ? 0
-      : Math.max(0, nStarTotal - rawNHii - rawNClust);
+  const gcStrength = params.scaffoldOnly ? 0.0 : Math.max(params.gcSwarm ?? 0, 0.0);
+  const agnStrength = params.scaffoldOnly ? 0.0 : Math.max(params.agnStrength ?? 0, 0.0);
 
-  // Reserve 20% of intrinsic stellar r-band luminosity for SpaceEngine resolved stars when enabled
+  let nDiffPool = 0;
+  let nHiiMax = 0;
+  let nAgnMax = 0;
+  let nGcMax = 0;
+  let nObMax = 0;
+
+  if (exactBudgetMode) {
+    const rawNHii =
+      params.enableHiiNebulae === false || sfActivity <= 1e-4
+        ? 0
+        : Math.round(nStarTotal * Math.min(0.02 + 0.07 * sfActivity, 0.1));
+    const rawNAgn =
+      params.enableStarClusters === false || agnStrength <= 1e-4
+        ? 0
+        : Math.max(4, Math.round(nStarTotal * 0.015 * agnStrength));
+    const rawNGc =
+      params.enableStarClusters === false || gcStrength <= 1e-4
+        ? 0
+        : Math.round(nStarTotal * Math.min(0.04 * gcStrength, 0.08));
+    const rawNOb =
+      params.enableStarClusters === false || sfActivity <= 1e-4
+        ? 0
+        : Math.round(nStarTotal * Math.min(0.03 + 0.11 * sfActivity, 0.14));
+    nHiiMax = rawNHii;
+    nAgnMax = rawNAgn;
+    nGcMax = rawNGc;
+    nObMax = rawNOb;
+    nDiffPool =
+      params.enableDiffuseStellar === false
+        ? 0
+        : Math.max(0, nStarTotal - nHiiMax - nAgnMax - nGcMax - nObMax);
+  } else {
+    // Fixed decoupled pools: changing `knots`, `gcSwarm`, or `agnStrength` NEVER alters nDiffPool or reshuffles disc splats!
+    nDiffPool = params.enableDiffuseStellar === false ? 0 : nStarTotal;
+    nHiiMax = params.enableHiiNebulae === false ? 0 : Math.round(nStarTotal * 0.095);
+    nAgnMax = params.enableStarClusters === false ? 0 : Math.max(24, Math.round(nStarTotal * 0.008));
+    nGcMax = params.enableStarClusters === false ? 0 : Math.round(nStarTotal * 0.065);
+    nObMax = params.enableStarClusters === false ? 0 : Math.round(nStarTotal * 0.135);
+  }
+
+  // Smooth C1 age-consistent resolved-star luminosity share (zero bulge > 0.78 or 0.35*(1-bulge) deadzone!):
+  // Old quenched ellipticals top out at L_TRGB = 1.8e3 L_sun (~0.65%), star-forming spirals reach ~20.5%!
   const useResolvedStars =
     params.enableCameraStars !== false && !params.scaffoldOnly && nStarTotal >= 1000;
-  const resolvedFrac = useResolvedStars ? 0.21 : 0.0;
+  const discResolved = Math.min(0.21, 0.032 + 0.155 * Math.pow(sfActivity, 0.85) + 0.022 * (1.0 - params.bulge));
+  const resolvedFrac = !useResolvedStars
+    ? 0.0
+    : ctx.wEllip * (0.0065 + 0.035 * sfActivity) + (1.0 - ctx.wEllip) * discResolved;
   const resolvedStarLum = params.intrinsicLum1e6LsunR * resolvedFrac;
   const macroStellarLum = params.intrinsicLum1e6LsunR * (1.0 - resolvedFrac);
 
-  // Because young H II emission lines are ~8-10x brighter per L_r than continuum, ~3.5% continuum L_r
-  // produces crisp, vivid ruby-pink Stromgren rosettes without drowning the sapphire-blue stellar arms!
-  const hiiLumShare = rawNHii > 0 ? Math.min(0.012 + 0.032 * sfActivity, 0.048) : 0.0;
-  const clustLumShare =
-    rawNClust > 0
-      ? Math.min(0.05 + 0.13 * Math.max(sfActivity, (params.gcSwarm ?? 0) * 0.4, params.agnStrength ?? 0), 0.19)
-      : 0.0;
-  const diffLumShare = rawNDiff > 0 ? Math.max(1.0 - hiiLumShare - clustLumShare, 0.2) : 0.0;
-  const lumShareNorm = Math.max(diffLumShare + hiiLumShare + clustLumShare, 1e-6);
+  // Smooth C1 luminosity shares from 0.000 at slider = 0.00
+  const hiiLumShare = nHiiMax > 0 ? 0.046 * Math.pow(sfActivity, 1.08) : 0.0;
+  const gcLumShare = nGcMax > 0 ? 0.0068 * Math.min(gcStrength, 1.2) : 0.0;
+  const obLumShare = nObMax > 0 ? 0.145 * Math.pow(sfActivity, 1.08) : 0.0;
+  const agnLumShare = nAgnMax > 0 ? 0.052 * Math.pow(Math.min(agnStrength, 1.0), 1.05) : 0.0;
+  const clustTotShare = gcLumShare + obLumShare + agnLumShare;
+  const diffLumShare = nDiffPool > 0 ? Math.max(1.0 - hiiLumShare - clustTotShare, 0.22) : 0.0;
+  const lumShareNorm = Math.max(diffLumShare + hiiLumShare + clustTotShare, 1e-6);
 
-  const totalCap = Math.max(1, rawNDiff + rawNHii + rawNClust + nDustActual + nFgActual);
+  // Safe writer upper bound (interactive diffuse-stellar can emit up to ~1.45 * nDiffPool across all optional pools)
+  const diffCapBound = exactBudgetMode ? nDiffPool : Math.ceil(nDiffPool * 1.65) + 256;
+  const totalCap = Math.max(
+    1,
+    diffCapBound + nHiiMax + nAgnMax + nGcMax + nObMax + nDustMaxPool + nFgActual + nOvStars,
+  );
   const writer = new SplatBufferWriter(totalCap);
 
-  if (rawNDiff > 0) {
+  if (nDiffPool > 0) {
     emitDiffuseStellarSubsystem(
       writer,
       ctx,
-      rawNDiff,
+      nDiffPool,
       macroStellarLum * (diffLumShare / lumShareNorm),
+      exactBudgetMode,
     );
   }
-  if (rawNHii > 0) {
+  if (nHiiMax > 0 && sfActivity > 1e-4) {
     emitHiiNebulaeSubsystem(
       writer,
       ctx,
-      rawNHii,
+      nHiiMax,
       macroStellarLum * (hiiLumShare / lumShareNorm),
+      sfActivity,
+      exactBudgetMode,
     );
   }
-  if (rawNClust > 0) {
-    emitStarClustersSubsystem(
-      writer,
-      ctx,
-      rawNClust,
-      macroStellarLum * (clustLumShare / lumShareNorm),
-    );
+  if (nAgnMax + nGcMax + nObMax > 0) {
+    emitStarClustersSubsystem(writer, ctx, {
+      nAgnMax,
+      agnLum1e6LsunR: macroStellarLum * (agnLumShare / lumShareNorm),
+      agnStrength,
+      nGcMax,
+      gcLum1e6LsunR: macroStellarLum * (gcLumShare / lumShareNorm),
+      gcStrength,
+      nObMax,
+      obLum1e6LsunR: macroStellarLum * (obLumShare / lumShareNorm),
+      sfActivity,
+      exactBudgetMode,
+    });
   }
 
   // Compute global absorbed UV-NIR bolometric luminosity -> DL07 IR thermal dust re-emission
@@ -674,21 +808,85 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
     const logAmp = writer.buf[o + 12] ?? -20;
     if (logAmp < -16) continue;
     const lr = logAmp > 20 ? logAmp : Math.log1p(Math.exp(logAmp));
-    totalBolStellar += lr * bolometricUvNirPerLr(9.1, 0.0, writer.buf[o + 7] ?? 0);
+    const [u0Age, u1LogZ] = unpackHalf2x16FromF32(writer.buf[o + 13] ?? 0);
+    totalBolStellar += lr * bolometricUvNirPerLr(u0Age, u1LogZ, writer.buf[o + 7] ?? 0);
   }
-  totalBolStellar += resolvedStarLum * bolometricUvNirPerLr(8.2, 0.0, 0.0);
+  const effResAge = 9.9 * ctx.wEllip + (1.0 - ctx.wEllip) * (9.2 - 1.65 * sfActivity);
+  totalBolStellar += resolvedStarLum * bolometricUvNirPerLr(effResAge, 0.0, 0.0);
 
   const meanAbsFrac =
-    nDustActual > 0 ? 1.0 - Math.exp(-0.52 * Math.min(params.dust, 1.5)) : 0.0;
+    nDustMaxPool > 0 ? 1.0 - Math.exp(-0.52 * Math.min(Math.max(params.dust, 0), 1.6)) : 0.0;
   const absorbedBol = totalBolStellar * meanAbsFrac;
 
-  if (nDustActual > 0) {
-    emitFractalDustSubsystem(writer, ctx, nDustActual, absorbedBol);
+  if (nDustMaxPool > 0) {
+    emitFractalDustSubsystem(writer, ctx, nDustMaxPool, absorbedBol, exactBudgetMode);
+  }
+
+  // Optional placed 3D Milky Way foreground star overlay (`ovStar` [0..1]: smooth C1 ramp from 0.00!)
+  if (nOvStars > 0) {
+    const ovBright = Math.min(ovVal, 1.5);
+    const rOv = params.ovStarDist ?? 0.9;
+    const angOv = ((params.ovStarAngleDeg ?? 35) * Math.PI) / 180;
+    const primaryLum = (params.intrinsicLum1e6LsunR / 18000) * 1250 * Math.pow(ovBright, 1.25);
+    writer.emit({
+      x: rOv * Math.cos(angOv),
+      y: rOv * Math.sin(angOv),
+      z: 1.45,
+      sx: 0.001,
+      sy: 0.001,
+      sz: 0.001,
+      qx: 0,
+      qy: 0,
+      qz: 0,
+      qw: 1,
+      lum1e6Lsun: Math.max(primaryLum, 1e-8),
+      u0: 8.25,
+      u1: 0.0,
+      tauV0: 0,
+      microDetail: 0,
+      dustOrNeb: 0,
+      clsId: 4,
+      component: SplatComponent.FOREGROUND_STAR,
+      archetype: SplatArchetype.POINT_STAR,
+      isForegroundStar: true,
+      seedId: 305000,
+    });
+    for (let k = 0; k < 3; k++) {
+      const secGate = exactBudgetMode ? 1.0 : smoothstep01(0.03 + 0.06 * k, 0.18 + 0.10 * k, ovBright);
+      const fx = (randF32(seed, STREAM_PHOTO_FGSTARS, 80 + k, 0) - 0.5) * 4.4;
+      const fy = (randF32(seed, STREAM_PHOTO_FGSTARS, 80 + k, 1) - 0.5) * 4.4;
+      const fz = 0.85 + randF32(seed, STREAM_PHOTO_FGSTARS, 80 + k, 2) * 1.1;
+      writer.emit({
+        x: fx,
+        y: fy,
+        z: fz,
+        sx: 0.001,
+        sy: 0.001,
+        sz: 0.001,
+        qx: 0,
+        qy: 0,
+        qz: 0,
+        qw: 1,
+        lum1e6Lsun: Math.max(
+          (params.intrinsicLum1e6LsunR / 18000) * (18 + 36 * k) * ovBright * secGate,
+          1e-8,
+        ),
+        u0: 9.1 + 0.35 * k,
+        u1: -0.1,
+        tauV0: 0,
+        microDetail: 0,
+        dustOrNeb: 0,
+        clsId: 4,
+        component: SplatComponent.FOREGROUND_STAR,
+        archetype: SplatArchetype.POINT_STAR,
+        isForegroundStar: true,
+        seedId: 305010 + k,
+      });
+    }
   }
 
   // Optional explicit foreground Milky Way test stars (`nFgStars`, used by unit & PSF masking tests)
   if (nFgActual > 0) {
-    const seed = params.seed >>> 0;
     const fgLumBase = (params.intrinsicLum1e6LsunR / 18000) * 165;
     for (let k = 0; k < nFgActual; k++) {
       const x = (randF32(seed, STREAM_PHOTO_FGSTARS, k, 0) - 0.5) * 5.2;
@@ -723,7 +921,10 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
   }
 
   const finalCount = writer.count;
-  const splats = writer.buf.subarray(0, finalCount * RADIATIVE_SPLAT_3D_FLOATS) as Float32Array<ArrayBuffer>;
+  const splats = writer.buf.subarray(
+    0,
+    finalCount * RADIATIVE_SPLAT_3D_FLOATS,
+  ) as Float32Array<ArrayBuffer>;
   const residuals = new Float32Array(new ArrayBuffer(finalCount * SPLAT_RESIDUAL_FLOATS * 4));
 
   return {
@@ -733,7 +934,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
     structureCtx: ctx,
     resolvedStarLum1e6LsunR: resolvedStarLum,
     absorbedBol1e6Lsun: absorbedBol,
-    emittedIr1e6Lsun: nDustActual > 0 ? absorbedBol : 0,
+    emittedIr1e6Lsun: nDustMaxPool > 0 ? absorbedBol : 0,
     hRDust: 1.25,
     hZDust: Math.max(params.thick * 0.34, 0.022),
     ringREff: Math.max(params.ringR, 0.45),

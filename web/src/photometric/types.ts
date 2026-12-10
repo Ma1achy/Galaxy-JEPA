@@ -49,26 +49,52 @@ export function packSplatFlags(opts: {
   archetype?: number;
 }): number {
   let f = 0;
+  const lvl = opts.hierarchyLevel ?? 0;
   if (opts.isDustEmission) f |= SplatFlags.IS_DUST_EMISSION;
   if (opts.isForegroundStar) f |= SplatFlags.IS_FOREGROUND_STAR;
   if (opts.isDustExtinction) f |= SplatFlags.IS_DUST_EXTINCTION;
-  f |= ((opts.hierarchyLevel ?? 0) & 0x3) << 4;
+  f |= (lvl & 0x3) << 4;
   f |= ((opts.archetype ?? 0) & 0x7) << 6;
+  // Bit 9 extends hierarchyLevel to 0..7 while keeping bits 0..8 bit-identical for L0..L3!
+  f |= ((lvl >>> 2) & 0x1) << 9;
   return f >>> 0;
 }
 
 export type SurveyPresetId =
   | 'hst_true_halpha'
+  | 'phangs_jwst'
   | 'sdss_opt'
-  | 'nir_roman_jwst'
-  | 'galex_uv'
+  | 'jwst_nircam'
   | 'jwst_miri'
+  | 'galex_uv'
+  | 'euclid_ero'
+  | 'roman_wfi'
+  | 'nir_roman_jwst'
   | 'custom_bands'
   | 'custom_lambda';
 
 export type QualityTierId = 'laptop_32k' | 'desktop_96k' | 'ultra_180k';
 
-export type DiffractionSpikeMode = 'jwst_6plus2' | 'hst_4vane' | 'ground_moffat' | 'clean';
+export type DiffractionSpikeMode =
+  | 'jwst_6plus2'
+  | 'hst_4vane'
+  | 'roman_6vane'
+  | 'ground_moffat'
+  | 'clean';
+
+export type MergerGalaxyType = 'spiral' | 'lenticular' | 'elliptical';
+export type SubjectMode = 'galaxy' | 'star' | 'artefact';
+export type ArtefactOverlayMode = 'none' | 'trail' | 'ghost' | 'cosmic';
+export type StrongLensMode = 'single' | 'quasar_cross' | 'cluster' | 'double_ring';
+export type ViewSurveyModeId =
+  | 'mode_a'
+  | 'sdss'
+  | 'decals'
+  | 'hst'
+  | 'jwst'
+  | 'euclid'
+  | 'roman'
+  | 'galex';
 
 /**
  * GPU shader inspection modes:
@@ -78,8 +104,9 @@ export type DiffractionSpikeMode = 'jwst_6plus2' | 'hst_4vane' | 'ground_moffat'
  * 3 = Multi-Scale Hierarchy / Octree Cell Level False-Colour
  * 4 = Compositional Archetype & Component ID False-Colour
  * 5 = Tile Primitive Overdraw Heatmap (Turbo)
+ * 6 = Pure 3D Volumetric Dust/Gas In-Scattering & Crepuscular God-Ray Field
  */
-export type ShaderDebugMode = 0 | 1 | 2 | 3 | 4 | 5;
+export type ShaderDebugMode = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface DebugOverlayConfig {
   shaderDebugMode: ShaderDebugMode;
@@ -171,6 +198,77 @@ export interface ProceduralGalaxyParams {
   ramAngleDeg?: number;
   /** Intracluster light (ICL) cD envelope + globular cluster swarm strength in [0, 1]. */
   gcSwarm?: number;
+
+  // --- Stage S0 v4 Astrophysical & Full Ma1achy/Rosse Scenario Extensions ---
+  /** Spiral & bar chirality (+1 = CCW outward unwinding, -1 = CW outward unwinding). */
+  winding?: 1 | -1;
+  /** Azimuthal & per-arm structural variation amplitude in [0, 1]. */
+  vary?: number;
+  /** Prolate 3D spheroid flag for E6/E7 cigar ellipticals (two short axes = bulgeFlat, one long axis). */
+  prolate?: boolean;
+  /** Generalized-ellipse boxy (< 0) / discy (> 0) isophote parameter a4/a in [-0.06, +0.08]. */
+  boxyA4?: number;
+  /** Radial isophotal twist amplitude (deg) across 3D MGE elliptical shells. */
+  isophoteTwistDeg?: number;
+  /** Core-Sérsic break suppression in [0, 0.8] for core-scoured cD ellipticals. */
+  coreBreak?: number;
+  /** Tonry & Schneider (1988) Surface Brightness Fluctuation (SBF) stellar grain multiplier. */
+  sbfStrength?: number;
+  /** Collimated relativistic synchrotron radio/optical jet strength in [0, 1] (M87 / Her A). */
+  jetStrength?: number;
+  /** Jet polar tilt angle relative to minor axis (deg). */
+  jetTiltDeg?: number;
+  /** Phase-wrapped radial-infall shell age t_shell in [20, 140] (controls rung spacing & count). */
+  shellTime?: number;
+  /** Major-axis alignment of phase-wrapped shell cones (deg). */
+  shellAxisDeg?: number;
+  /** Number of independent Küpper tidal stellar streams (0, 1, or 2). */
+  streamCount?: number;
+  /** Outer asymmetric swept tidal tail strength in [0, 1]. */
+  outerTail?: number;
+  /** Pure noise-clump irregular galaxy mode in [0, 1]. */
+  irregularMode?: number;
+
+  // --- Dynamical Two-Galaxy KDK Merger Physics (ported from Rosse src/sim/merger.ts) ---
+  /** Enable full two-galaxy dynamical KDK merger simulation (overrides static companion when > 0). */
+  mergerActive?: boolean;
+  /** Dynamical merger stage in [-1.5, 6.0] (-1 = first approach, 0.9 = Mice, 2.6 = Long Tails, 4.5 = Coalescing). */
+  mStage?: number;
+  /** Interactive timeline playback scrub coordinate in [0, 30] (modulates orbital evolution / quasar delay). */
+  mTime?: number;
+  /** Pericentre separation in h_R [0.5, 3.0]. */
+  mPeri?: number;
+  /** Spin-orbit angle of primary disc (deg, 0..180: <90 prograde long tails, >90 retrograde). */
+  mSpin1?: number;
+  /** Spin-orbit angle of companion disc (deg, 0..180). */
+  mSpin2?: number;
+  /** Mutual inclination tilt between companion orbital/disc plane and primary (deg, 0..90). */
+  mTilt?: number;
+  /** Orbital eccentricity [0.75, 1.25] (1.0 = parabolic, >1 = hyperbolic polar collision). */
+  mEcc?: number;
+  /** Chandrasekhar dynamical friction strength [0.0, 1.0]. */
+  mFriction?: number;
+  /** Primary & secondary morphological progenitor types. */
+  mType1?: MergerGalaxyType;
+  mType2?: MergerGalaxyType;
+  mArms1?: number;
+  mArms2?: number;
+  mBar1?: number;
+  mBar2?: number;
+
+  // --- Nearby Dwarf Companions, Placed 3D Stars & Subject/Artefact Scenarios ---
+  /** Nearby 3D dwarf satellite companion density in [0, 1] (spawns 1..3 dwarf satellites at 4..9 h_R). */
+  companions?: number;
+  /** Placed bright 3D Milky Way star overlay brightness in [0, 1] (Rosse 'Layered: *' presets). */
+  ovStar?: number;
+  /** Polar radial offset of placed 3D foreground star in h_R. */
+  ovStarDist?: number;
+  /** Polar azimuth angle of placed 3D foreground star (deg). */
+  ovStarAngleDeg?: number;
+  /** Primary scene subject ('galaxy' default, 'star' lone star, 'artefact' calibration exposure). */
+  subjectMode?: SubjectMode;
+  /** Lone star subject brightness in [0, 1]. */
+  starSubjectBright?: number;
 }
 
 export interface ObsState {
@@ -185,8 +283,10 @@ export interface ObsState {
   displayPsfSigmaPx: number;
   exposureScale: number;
   enableDust: boolean;
-  /** 0 = canonical linear pre-tonemap output (nMgy/px); 1 = presentation Lupton tonemap. */
-  presentMode: 0 | 1;
+  /** 0 = canonical linear fg splat output; 1 = HDR display tonemap; 2 = linear full-scene Mode A readback. */
+  presentMode: 0 | 1 | 2;
+  /** Non-destructive post-process render mode ('mode_a' native clean default, or 'sdss'|'decals'|'hst'|'jwst'|'euclid'|'roman'|'galex' Mode B forward-model preview). */
+  viewSurveyMode?: ViewSurveyModeId;
   provenanceFilter: -1 | 0 | 1 | 2;
   /** Legacy compatibility field. */
   dustStepsPerSlab?: number;
@@ -223,10 +323,40 @@ export interface ObsState {
   sourceOffsetY?: number;
   sourceScale?: number;
   sourceRedshiftZ?: number;
+  /** Multi-configuration strong lensing topology (single galaxy, Einstein cross quasar, cluster, double ring). */
+  lensMode?: StrongLensMode;
+  /** Whether background source is locked to lens sky vector (true) or world sphere (false, slides across caustics on orbit!). */
+  lensLock?: boolean;
+  /** Foreground Milky Way Integrated Flux Nebula (IFN) galactic dust cirrus intensity in [0, 1.5] (default 0.15). */
+  cirrusStrength?: number;
+  /** Physical telescope/detector exposure artefact overlay ('none' | 'trail' | 'ghost' | 'cosmic'). */
+  artefactMode?: ArtefactOverlayMode;
+  /** Optical pupil glare rings around bright saturated stars in [0, 1]. */
+  starRings?: number;
+  /** Vertical CCD saturation bleed column intensity on extreme bright stars in [0, 1]. */
+  ccdBleed?: number;
+  /** Lupton (2004) asinh softening parameter Q override (defaults to active survey preset Q). */
+  luptonQ?: number;
+
+  // --- Stage S0 v5 3D Volumetric Dust/Gas In-Scattering & Crepuscular God-Rays ---
+  /** Tier-A 3D dust/PDR forward Mie + reflection-nebula in-scattering strength in [0, 2.5] (default 1.0). */
+  volumetricScattering?: number;
+  /** Tier-B half-res 3D volumetric crepuscular god-rays / ionization shadow shafts in [0, 2.5] (default 0.85). */
+  godRayStrength?: number;
+  /** Reference V-band Draine (2003) single-scattering dust albedo omega_V in [0, 0.92] (default 0.65). */
+  dustAlbedo?: number;
+  /** Reference optical Henyey-Greenstein forward-scattering asymmetry g in [-0.5, 0.90] (default 0.65). */
+  hgAnisotropyG?: number;
+  /** Wrenninge 3-octave multiple-scattering internal cloud glow multiplier in [0.2, 1.6] (default 1.0). */
+  multiScatterBoost?: number;
 }
 
 export interface PersistentGalaxyState {
-  version: 'galaxy-jepa-s0-v2' | 'galaxy-jepa-s0-v3';
+  version:
+    | 'galaxy-jepa-s0-v2'
+    | 'galaxy-jepa-s0-v3'
+    | 'galaxy-jepa-s0-v4'
+    | 'galaxy-jepa-s0-v5';
   params: ProceduralGalaxyParams;
   camera: CameraState;
   obs: ObsState;

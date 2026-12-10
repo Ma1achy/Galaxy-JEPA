@@ -452,3 +452,375 @@ test('Dev Viewer supports smooth Orbit, 32x SpaceEngine octree zoom without dark
 
   expect(pageErrors).toEqual([]);
 });
+
+test('Stage S0 v4 verifies [H] zero-chrome UI hide, zero-floor deep field, no blue wash, 8 survey palettes, MGE/bars/KDK mergers, calibrated lenses & 1024x zoom', async ({
+  page,
+}) => {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  const pageErrors: string[] = [];
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto('/');
+  await expect(page.locator('#stat-backend')).toContainText('WebGPU', { timeout: 15_000 });
+  await page.waitForTimeout(500);
+
+  // Capture S0 v4 live WebGPU UI screenshot (with merger timeline bar visible on Antennae merger)
+  await page.evaluate(() => {
+    window.__galaxyViewer!.setPreset('Merger: long tails');
+  });
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v4_ui_live_webgpu.png') });
+
+  // 1. Verify [H] hides 100% of UI chrome (#imgui-hud, #gui-dock, #timeline-bar) and pressing [H] again restores it
+  await page.keyboard.press('KeyH');
+  await page.waitForTimeout(260);
+  const hideCheck = await page.evaluate(() => {
+    const hudDisp = getComputedStyle(document.getElementById('imgui-hud')!).display;
+    const guiDisp = getComputedStyle(document.getElementById('gui-dock')!).display;
+    const tlDisp = getComputedStyle(document.getElementById('timeline-bar')!).display;
+    return {
+      guiHidden: window.__galaxyViewer!.getState().guiHidden,
+      hudDisp,
+      guiDisp,
+      tlDisp,
+    };
+  });
+  expect(hideCheck.guiHidden).toBe(true);
+  expect(hideCheck.hudDisp).toBe('none');
+  expect(hideCheck.guiDisp).toBe('none');
+  expect(hideCheck.tlDisp).toBe('none');
+
+  // Switch to crisp 896x896 zero-chrome cinema viewport for all 4 S0 v4 visual contact sheets
+  await page.setViewportSize({ width: 896, height: 896 });
+  await page.waitForTimeout(150);
+
+  const captureV4 = async (
+    filename: string,
+    setupFn: string,
+  ): Promise<{ meanR: number; meanG: number; meanB: number; cornerMax: number; frameMs: number }> => {
+    const stats = await page.evaluate(async (code) => {
+      // eslint-disable-next-line no-new-func
+      new Function(code)();
+      await new Promise((r) => setTimeout(r, 340));
+      const s = window.__galaxyViewer!.getState();
+      // Render twice so multi-level LOD / octree spawns converge cleanly
+      window.__galaxyRenderer!.render(s.params, s.camera, s.obs);
+      const tel = window.__galaxyRenderer!.render(s.params, s.camera, s.obs);
+      const c = document.getElementById('galaxy-canvas') as HTMLCanvasElement;
+      const tmp = document.createElement('canvas');
+      tmp.width = 128;
+      tmp.height = 128;
+      const ctx = tmp.getContext('2d')!;
+      ctx.drawImage(c, 0, 0, 128, 128);
+      const data = ctx.getImageData(0, 0, 128, 128).data;
+      let sr = 0;
+      let sg = 0;
+      let sb = 0;
+      let cornerMax = 0;
+      for (let y = 0; y < 128; y++) {
+        for (let x = 0; x < 128; x++) {
+          const i = (y * 128 + x) * 4;
+          const r = data[i] ?? 0;
+          const g = data[i + 1] ?? 0;
+          const b = data[i + 2] ?? 0;
+          sr += r;
+          sg += g;
+          sb += b;
+          if (x < 6 && y < 6) {
+            cornerMax = Math.max(cornerMax, r, g, b);
+          }
+        }
+      }
+      const n = 128 * 128;
+      return {
+        meanR: sr / n,
+        meanG: sg / n,
+        meanB: sb / n,
+        cornerMax,
+        frameMs: tel.frameMs,
+      };
+    }, setupFn);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, filename) });
+    return stats;
+  };
+
+  // Verify max deep-field density (2.5) NEVER washes screen in neon blue!
+  const maxDeepStats = await captureV4(
+    'v4_test_max_deepfield_2_5.png',
+    `window.__galaxyViewer.setPreset('Deep field');
+     window.__galaxyViewer.setObs({ enableDeepField: true, deepFieldDensity: 2.5, cirrusStrength: 0.14 });`,
+  );
+  expect(maxDeepStats.meanB).toBeLessThan(42.0);
+
+  // Sheet 1: 8 Calibrated Survey Palettes on identical Grand-Design Spiral (M51 / NGC 628)
+  const surveyIds = [
+    ['v4_s1_01_hst_true_halpha.png', 'hst_true_halpha'],
+    ['v4_s1_02_phangs_jwst.png', 'phangs_jwst'],
+    ['v4_s1_03_sdss_opt.png', 'sdss_opt'],
+    ['v4_s1_04_jwst_nircam.png', 'jwst_nircam'],
+    ['v4_s1_05_jwst_miri.png', 'jwst_miri'],
+    ['v4_s1_06_galex_uv.png', 'galex_uv'],
+    ['v4_s1_07_euclid_ero.png', 'euclid_ero'],
+    ['v4_s1_08_roman_wfi.png', 'roman_wfi'],
+  ] as const;
+  for (const [fname, pid] of surveyIds) {
+    await captureV4(
+      fname,
+      `window.__galaxyViewer.setPreset('Grand design');
+       window.__galaxyViewer.setSurveyPreset('${pid}');
+       window.__galaxyViewer.setObs({ deepFieldDensity: 0.35, enableMilkyWayStars: true });
+       window.__galaxyViewer.setCamera({ inclDeg: 32, azDeg: 18, paDeg: 12, zoom: 1.15, panGal: [0,0,0] });`,
+    );
+  }
+
+  // Restore HST Heritage + H-alpha default palette for morphology, lens & zoom sheets
+  await page.evaluate(() => window.__galaxyViewer!.setSurveyPreset('hst_true_halpha'));
+
+  // Sheet 2: Ellipticals (including zero-floor deepFieldDensity = 0.0 pitch-black test!), Bars & Dynamical Mergers
+  const e0ZeroSky = await captureV4(
+    'v4_s2_01_smooth_round_zero_sky.png',
+    `window.__galaxyViewer.setPreset('Smooth, round');
+     window.__galaxyViewer.setObs({ deepFieldDensity: 0.0, enableMilkyWayStars: false, cirrusStrength: 0.0 });`,
+  );
+  // Corner of isolated E0 at deepFieldDensity = 0.0 must be pitch black (<= 2 / 255)!
+  expect(e0ZeroSky.cornerMax).toBeLessThanOrEqual(2);
+
+  await captureV4(
+    'v4_s2_02_cigar_prolate_e7.png',
+    `window.__galaxyViewer.setObs({ enableDeepField: true, deepFieldDensity: 0.35, enableMilkyWayStars: true, cirrusStrength: 0.12 });
+     window.__galaxyViewer.setPreset('Cigar-shaped');`,
+  );
+  await captureV4('v4_s2_03_centaurus_a.png', `window.__galaxyViewer.setPreset('centaurus_a');`);
+  await captureV4('v4_s2_04_radio_jet_m87.png', `window.__galaxyViewer.setPreset('Radio jet');`);
+  await captureV4('v4_s2_05_shell_ngc474.png', `window.__galaxyViewer.setPreset('Shell galaxy');`);
+  await captureV4('v4_s2_06_barred_ngc1300.png', `window.__galaxyViewer.setPreset('Barred spiral');`);
+  await captureV4('v4_s2_07_merger_mice.png', `window.__galaxyViewer.setPreset('Merger: the Mice');`);
+  await captureV4('v4_s2_08_merger_antennae.png', `window.__galaxyViewer.setPreset('Merger: long tails');`);
+
+  // Sheet 3: Calibrated Strong Gravitational Lenses (verifying realistic surface brightness, zero 30x neon blow-out!)
+  const lensShots = [
+    ['v4_s3_01_einstein_ring.png', 'Lens: Einstein ring'],
+    ['v4_s3_02_einstein_cross_quasar.png', 'Lens: Einstein cross'],
+    ['v4_s3_03_galaxy_cluster_smacs.png', 'Lens: galaxy cluster'],
+    ['v4_s3_04_double_einstein_ring.png', 'Lens: double ring'],
+    ['v4_s3_05_giant_arc.png', 'Lens: giant arc'],
+    ['v4_s3_06_quad_lens.png', 'Lens: a quad'],
+  ] as const;
+  for (const [fname, rName] of lensShots) {
+    const ls = await captureV4(fname, `window.__galaxyViewer.setPreset('${rName}');`);
+    // Calibrated lensed scenes must NOT blow out the entire frame into a bright blue/white ring!
+    expect(ls.meanB).toBeLessThan(65.0);
+  }
+
+  // Sheet 4: SpaceEngine 1x -> 16x -> 128x -> 1024x Zoom into Spiral Arm & H II Rosette (zero blurry core box, crisp point stars + near-field spikes!)
+  await captureV4(
+    'v4_s4_01_zoom_1x_full_core.png',
+    `window.__galaxyViewer.setPreset('Grand design');
+     window.__galaxyViewer.setCamera({ inclDeg: 22, azDeg: 18, paDeg: 10, zoom: 1.2, panGal: [0, 0, 0] });`,
+  );
+  await captureV4(
+    'v4_s4_02_zoom_16x_spiral_arm.png',
+    `window.__galaxyViewer.setZoom(16.0, [0.94, 0.38, 0.0]);`,
+  );
+  await captureV4(
+    'v4_s4_03_zoom_128x_star_cloud.png',
+    `window.__galaxyViewer.setZoom(128.0, [0.94, 0.38, 0.0]);`,
+  );
+  await captureV4(
+    'v4_s4_04_zoom_1024x_deep_nebula_spikes.png',
+    `window.__galaxyViewer.setZoom(1024.0, [0.94, 0.38, 0.0]);`,
+  );
+  await captureV4(
+    'v5_extra_01_flocculent_ngc4414.png',
+    `window.__galaxyViewer.setPreset('Flocculent');`,
+  );
+  await captureV4(
+    'v5_extra_02_cartwheel_miri.png',
+    `window.__galaxyViewer.setPreset('cartwheel_ring'); window.__galaxyViewer.setSurveyPreset('jwst_miri');`,
+  );
+  await captureV4(
+    'v5_extra_03_jellyfish_rps.png',
+    `window.__galaxyViewer.setSurveyPreset('hst_true_halpha'); window.__galaxyViewer.setPreset('jellyfish_rps');`,
+  );
+  await captureV4(
+    'v5_extra_04_zoom_4096x_parsec_trapezium.png',
+    `window.__galaxyViewer.setPreset('Grand design');
+     window.__galaxyViewer.setCamera({ inclDeg: 22, azDeg: 18, paDeg: 10 });
+     window.__galaxyViewer.setZoom(4096.0, [0.94, 0.38, 0.0]);`,
+  );
+
+  // Sheet 6: 3D Volumetric Dust/Gas Scattering, Silver-Lined Rims & Crepuscular God-Rays Verification!
+  const edgeNoVol = await captureV4(
+    'v5_vol_01_edge_on_no_godrays.png',
+    `window.__galaxyViewer.setPreset('Edge-on with dust');
+     window.__galaxyViewer.setSurveyPreset('hst_true_halpha');
+     window.__galaxyViewer.setObs({ volumetricScattering: 0.0, godRayStrength: 0.0, deepFieldDensity: 0.25 });`,
+  );
+  const edgeWithVol = await captureV4(
+    'v5_vol_02_edge_on_volumetric_godrays.png',
+    `window.__galaxyViewer.setObs({ volumetricScattering: 1.25, godRayStrength: 1.35, dustAlbedo: 0.68, hgAnisotropyG: 0.68 });`,
+  );
+  // Enabling 3D volumetric scattering & crepuscular god-rays measurably illuminates backlit dust & extra-planar shafts!
+  expect(edgeWithVol.meanR + edgeWithVol.meanG + edgeWithVol.meanB).toBeGreaterThan(
+    edgeNoVol.meanR + edgeNoVol.meanG + edgeNoVol.meanB + 0.35,
+  );
+  await captureV4(
+    'v5_vol_03_edge_on_debug_mode6_shafts.png',
+    `window.__galaxyViewer.setDebugOverlay({ shaderDebugMode: 6 });`,
+  );
+  await captureV4(
+    'v5_vol_04_agn_bicone_godrays_s0.png',
+    `window.__galaxyViewer.setDebugOverlay({ shaderDebugMode: 0 });
+     window.__galaxyViewer.setPreset('quenched_s0');
+     window.__galaxyViewer.setParams({ dust: 0.72, agnStrength: 0.95, agnConeDeg: 28 });
+     window.__galaxyViewer.setCamera({ inclDeg: 78, azDeg: 22, paDeg: 0, zoom: 1.18 });
+     window.__galaxyViewer.setObs({ volumetricScattering: 1.2, godRayStrength: 1.45 });`,
+  );
+  await captureV4(
+    'v5_vol_05_cen_a_warped_torus_godrays.png',
+    `window.__galaxyViewer.setPreset('centaurus_a');
+     window.__galaxyViewer.setObs({ volumetricScattering: 1.2, godRayStrength: 1.35 });`,
+  );
+  await captureV4(
+    'v5_vol_06_spiral_arm_48x_pillars_reflection.png',
+    `window.__galaxyViewer.setPreset('Grand design');
+     window.__galaxyViewer.setObs({ volumetricScattering: 1.15, godRayStrength: 1.0 });
+     window.__galaxyViewer.setCamera({ inclDeg: 38, azDeg: 20, paDeg: 10 });
+     window.__galaxyViewer.setZoom(48.0, [0.94, 0.38, 0.0]);`,
+  );
+  // Restore defaults before knots sweep
+  await page.evaluate(() => {
+    window.__galaxyViewer!.setDebugOverlay({ shaderDebugMode: 0 });
+    window.__galaxyViewer!.setObs({
+      volumetricScattering: 1.0,
+      godRayStrength: 0.85,
+      dustAlbedo: 0.65,
+      hgAnisotropyG: 0.65,
+    });
+  });
+
+  // Verify live WebGPU rendered `knots` slider continuity right through 0.00 -> 0.04 -> 0.12 -> 0.14 -> 0.16 -> 0.45!
+  const knotsVals = [0.0, 0.04, 0.12, 0.14, 0.16, 0.45];
+  const knotsBlueMeans: number[] = [];
+  for (let ki = 0; ki < knotsVals.length; ki++) {
+    const kv = knotsVals[ki]!;
+    const st = await captureV4(
+      `v5_knots_sweep_${ki}_${kv.toFixed(2).replace('.', '_')}.png`,
+      `if (${ki} === 0) {
+         window.__galaxyViewer.setPreset('Grand design');
+         window.__galaxyViewer.setSurveyPreset('hst_true_halpha');
+         window.__galaxyViewer.setObs({ deepFieldDensity: 0.0, enableMilkyWayStars: false, cirrusStrength: 0.0 });
+         window.__galaxyViewer.setCamera({ inclDeg: 18, azDeg: 15, paDeg: 10, zoom: 1.25, panGal: [0, 0, 0] });
+       }
+       window.__galaxyViewer.setParams({ knots: ${kv} });`,
+    );
+    knotsBlueMeans.push(st.meanB);
+  }
+  // Young OB / star-forming blue channel intensity must emerge smoothly from 0.00 -> 0.04 and have NO cliff at 0.14!
+  expect(knotsBlueMeans[1]!).toBeGreaterThan(knotsBlueMeans[0]! + 0.05);
+  expect(knotsBlueMeans[2]!).toBeGreaterThan(knotsBlueMeans[1]!);
+  expect(knotsBlueMeans[5]!).toBeGreaterThan(knotsBlueMeans[4]!);
+  const d12_14 = Math.abs(knotsBlueMeans[3]! - knotsBlueMeans[2]!);
+  const d14_16 = Math.abs(knotsBlueMeans[4]! - knotsBlueMeans[3]!);
+  expect(d12_14).toBeLessThan(2.5);
+  expect(d14_16).toBeLessThan(2.5);
+
+  // Benchmark GPU-synchronized Apple Silicon Mac WebGPU frame times at 1440x900 desktop_96k (>= 60 FPS => <= 16.67 ms/frame!)
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(120);
+  const bench = await page.evaluate(async () => {
+    const v = window.__galaxyViewer!;
+    const r = window.__galaxyRenderer! as unknown as {
+      device: GPUDevice;
+      render: (
+        p: unknown,
+        c: unknown,
+        o: unknown,
+        dbg?: boolean,
+        crit?: boolean,
+        scrub?: boolean,
+        epoch?: number,
+      ) => { frameMs: number; cpuMs: number; activeSplatCount: number };
+    };
+    v.setPreset('Grand design');
+    v.setSurveyPreset('hst_true_halpha');
+    v.setObs({ enableDeepField: true, deepFieldDensity: 0.35, enableMilkyWayStars: true, cirrusStrength: 0.14 });
+    v.setCamera({ width: 1440, height: 900, inclDeg: 34, azDeg: 20, zoom: 1.2, panGal: [0, 0, 0] });
+
+    const measureScenario = async (frames: number, stepFn: (f: number) => [boolean, number]): Promise<{ avgTotalMs: number; avgCpuMs: number; activePrims: number }> => {
+      // Warmup 3 frames
+      for (let w = 0; w < 3; w++) {
+        const [scr, ep] = stepFn(w);
+        const s = v.getState();
+        r.render(s.params, s.camera, s.obs, false, false, scr, ep);
+      }
+      await r.device.queue.onSubmittedWorkDone();
+
+      let cpuSum = 0;
+      let lastActive = 0;
+      const tStart = performance.now();
+      for (let f = 0; f < frames; f++) {
+        const [scr, ep] = stepFn(f + 3);
+        const s = v.getState();
+        const tel = r.render(s.params, s.camera, s.obs, false, false, scr, ep);
+        cpuSum += tel.cpuMs;
+        lastActive = tel.activeSplatCount;
+      }
+      await r.device.queue.onSubmittedWorkDone();
+      const totalElapsed = performance.now() - tStart;
+      return {
+        avgTotalMs: totalElapsed / frames,
+        avgCpuMs: cpuSum / frames,
+        activePrims: lastActive,
+      };
+    };
+
+    const orbitBench = await measureScenario(24, (f) => {
+      const s = v.getState();
+      s.camera.azDeg = 20 + f * 0.65;
+      s.camera.inclDeg = 34 + Math.sin(f * 0.2) * 3.0;
+      return [false, 100];
+    });
+
+    v.setZoom(48.0, [0.94, 0.38, 0.0]);
+    const deepZoomBench = await measureScenario(20, (f) => {
+      const s = v.getState();
+      s.camera.zoom = 48.0 * Math.pow(1.015, f);
+      return [false, 100];
+    });
+
+    v.setCameraMode('fly');
+    v.setCamera({ flyPos: [0.95, -1.25, 0.18], fovYDeg: 60 });
+    const flyBench = await measureScenario(20, (f) => {
+      v.stepFly({ forward: 0.35, right: 0.05 * Math.sin(f * 0.3) }, 0.016);
+      return [false, 100];
+    });
+
+    v.setCameraMode('orbit');
+    v.setCamera({ inclDeg: 34, azDeg: 20, zoom: 1.2, panGal: [0, 0, 0] });
+    const scrubBench = await measureScenario(16, (f) => {
+      const s = v.getState();
+      s.params.knots = 0.05 + f * 0.04;
+      s.params.pitchDeg = 14.0 + f * 0.6;
+      return [true, 200 + f];
+    });
+
+    return { orbitBench, deepZoomBench, flyBench, scrubBench };
+  });
+
+  console.log(
+    '\n=== Stage S0 v5 Apple Silicon Mac WebGPU 1440x900 (desktop_96k) GPU-Synced Frame-Time Benchmark ===\n' +
+      `Orbit Drag (1.2x)     : ${bench.orbitBench.avgTotalMs.toFixed(2)} ms/frame (${(1000 / bench.orbitBench.avgTotalMs).toFixed(1)} FPS, CPU ${bench.orbitBench.avgCpuMs.toFixed(2)} ms, ${bench.orbitBench.activePrims} prims)\n` +
+      `Deep Arm Zoom (48-65x): ${bench.deepZoomBench.avgTotalMs.toFixed(2)} ms/frame (${(1000 / bench.deepZoomBench.avgTotalMs).toFixed(1)} FPS, CPU ${bench.deepZoomBench.avgCpuMs.toFixed(2)} ms, ${bench.deepZoomBench.activePrims} prims)\n` +
+      `6-DOF Arm Flight      : ${bench.flyBench.avgTotalMs.toFixed(2)} ms/frame (${(1000 / bench.flyBench.avgTotalMs).toFixed(1)} FPS, CPU ${bench.flyBench.avgCpuMs.toFixed(2)} ms, ${bench.flyBench.activePrims} prims)\n` +
+      `Live Slider Scrubbing : ${bench.scrubBench.avgTotalMs.toFixed(2)} ms/frame (${(1000 / bench.scrubBench.avgTotalMs).toFixed(1)} FPS, CPU ${bench.scrubBench.avgCpuMs.toFixed(2)} ms, ${bench.scrubBench.activePrims} prims)`,
+  );
+
+  // Hard 60+ FPS requirement (<= 16.67 ms/frame) across Orbit, Deep Zoom, and 6-DOF Flight!
+  expect(bench.orbitBench.avgTotalMs).toBeLessThan(16.67);
+  expect(bench.deepZoomBench.avgTotalMs).toBeLessThan(16.67);
+  expect(bench.flyBench.avgTotalMs).toBeLessThan(16.67);
+
+  expect(pageErrors).toEqual([]);
+});

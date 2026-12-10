@@ -9,7 +9,15 @@ const ARCHETYPE_POINT_STAR: u32 = 4u;
 const ARCHETYPE_AGN_OUTFLOW: u32 = 5u;
 
 const TILE_SIZE_PX: u32 = 16u;
-const MAX_PRIMS_PER_TILE: u32 = 4096u;
+// 2,048 sorted primitives per 16x16 tile = 16,384 B workgroup SRAM in Pass 4 -> 2x GPU core occupancy on Apple Silicon!
+const MAX_PRIMS_PER_TILE: u32 = 2048u;
+const SPIKE_MACRO_TILE_PX: u32 = 64u;
+
+// Dual-Cascade 3D Extinction Volume dimensions (Cascade 0: z in [1..30]; Cascade 1: z in [33..62])
+const EXT_VOL_NX: u32 = 96u;
+const EXT_VOL_NY: u32 = 96u;
+const EXT_VOL_NZ: u32 = 64u;
+const MAX_VOL_LIGHTS: u32 = 24u;
 
 // 64 bytes — Core 3D radiative Gaussian / 3DGRT volumetric primitive
 struct RadiativeSplat3D {
@@ -37,20 +45,45 @@ struct ProjectedSplat2D {
 
 // 80 bytes (5 x vec4<f32>) — 3DGRT view-space ellipsoid + physical radiative payload
 struct TileProjectedPrim {
-  mu_qmax: vec4<f32>,   // xyz = mu_view; w = q_max
+  mu_qmax: vec4<f32>,   // xyz = mu_view (or cx_px, cy_px, inv_var_px for 2D point star); w = q_max
   a_row0: vec4<f32>,    // xyz = A_i row 0 (1/sx' * q0_view); w = kappa_v_vol
   a_row1: vec4<f32>,    // xyz = A_i row 1 (1/sy' * q1_view); w = micro_detail
   a_row2: vec4<f32>,    // xyz = A_i row 2 (1/sz' * q2_view); w = bitcast<f32>(phase_seed_u32)
-  flux_arch: vec4<f32>, // xyz = F_obs_nmgy / (2*pi*base256^2*sx'*sy'*sz'); w = bitcast<f32>(arch | (flags << 8))
+  flux_arch: vec4<f32>, // xyz = F_obs_nmgy / (2*pi*base256^2*sx'*sy'*sz'); w = bitcast<f32>(arch | (flags << 8) | (log2_q8 << 24))
+}
+
+// 32 bytes — Precomputed bright-star diffraction spike descriptor for 64x64 tile-masked Pass 6
+struct PreppedSpike {
+  pos_rad: vec4<f32>, // x = cx_px, y = cy_px, z = r_dyn, w = y_reach
+  col_lum: vec4<f32>, // xyz = dust-attenuated col_s, w = lum_eff (0.0 if inactive)
+}
+
+// 32 bytes — 3D Luminous Source for Tier-A Dust/PDR In-Scattering & Tier-B 3D Crepuscular God-Rays
+struct VolumetricLightSource {
+  pos_rad: vec4<f32>,   // xyz = galaxy-frame 3D pos (h_R); w = r_soft^2 (h_R^2)
+  flux_cone: vec4<f32>, // xyz = F_obs_nmgy / (4 * pi * base256^2); w = cone_weight (>0: AGN bicone)
+}
+
+// 928 bytes (padded to 1024 B on host) — Draine (2003) 3D Volumetric Scattering & God-Ray Configuration
+struct VolumetricUniform {
+  cfg0: vec4<f32>,          // x = vol_scatter_str, y = god_ray_str, z = multi_scatter_boost, w = dust_param
+  albedo_g: vec4<f32>,      // xyz = Draine(2003) 3-band albedo omega(lam_R,G,B); w = mean_hg_g
+  hg_g_cnt: vec4<f32>,      // xyz = Draine(2003) 3-band g(lam_R,G,B); w = f32(num_lights)
+  casc0_center: vec4<f32>,  // xyz = Cascade-0 centre; w = 1.0 / E0_xy
+  casc1_center: vec4<f32>,  // xyz = Cascade-1 centre (camera focus); w = 1.0 / E1_xy
+  casc_z_cfg: vec4<f32>,    // x = 1.0 / E0_z, y = 1.0 / E1_z, z = E1_xy, w = voxel_size_c1
+  agn_cone: vec4<f32>,      // xyz = AGN bicone axis (galaxy frame); w = cos(cone_half_angle)
+  hii_oiii_tint: vec4<f32>, // xyz = inner [O III] 5007A zone multiplier; w = strat_strength
+  hii_if_tint: vec4<f32>,   // xyz = outer Ha/[N II]/[S II]/PAH IF multiplier; w = bound_xy
+  ambient_cfg: vec4<f32>,   // xyz = halo centre; w = agn_strength
+  lights: array<VolumetricLightSource, 24>,
 }
 
 // 256 bytes (16 x vec4) — Camera, tile grid, extinction, lensing, sky, and display configuration
 struct ObsUniform {
-  // Rows of R_cam = R_pa * rot_fwd (xyz = row, w = screen param)
   cam_r0: vec4<f32>,          // xyz = R[0,*]; w = cx (px)
   cam_r1: vec4<f32>,          // xyz = R[1,*]; w = cy (px)
   cam_r2: vec4<f32>,          // xyz = R[2,*]; w = scale_px
-  // Rows of R_cam^T mapping view coords back to galaxy coords
   inv_cam_r0: vec4<f32>,      // xyz = R^T[0,*]; w = pan_gal.x
   inv_cam_r1: vec4<f32>,      // xyz = R^T[1,*]; w = pan_gal.y
   inv_cam_r2: vec4<f32>,      // xyz = R^T[2,*]; w = pan_gal.z
@@ -112,7 +145,7 @@ fn hash3_u01(x: u32, y: u32, z: u32, salt: u32) -> f32 {
   return f32(h >> 8u) * (1.0 / 16777216.0);
 }
 
-// Aperiodic 3D trilinear smooth value noise in [0, 1) (zero periodic sine/corduroy moiré; shared with Python)
+// Aperiodic 3D trilinear smooth value noise in [0, 1) (zero periodic sine/corduroy moire; shared with Python)
 fn vnoise3_f32(p: vec3<f32>, salt: u32) -> f32 {
   let ps = max(p + vec3<f32>(128.0), vec3<f32>(0.0));
   let ip = floor(ps);
@@ -140,7 +173,7 @@ fn vnoise3_f32(p: vec3<f32>, salt: u32) -> f32 {
   return mix(cy0, cy1, w.z);
 }
 
-// 3DGRT galaxy-locked aperiodic domain-warped molecular dust turbulence (shared with Python renderer.py)
+// 3DGRT galaxy-locked aperiodic domain-warped molecular dust turbulence (shared with Python renderer.py for present_mode == 0)
 fn eval_dust_filament_3d(u_loc: vec3<f32>, phase: vec3<f32>, detail: f32) -> f32 {
   if (detail <= 1e-4) {
     return 1.0;
@@ -156,7 +189,49 @@ fn eval_dust_filament_3d(u_loc: vec3<f32>, phase: vec3<f32>, detail: f32) -> f32
   return mix(1.0, fil, clamp(detail, 0.0, 1.4));
 }
 
-// 3DGRT frothy wind-blown hollow Stromgren H II shell & ionization pillars (shared with Python renderer.py)
+// Fast 2-tap hardware-trilinear 3D texture log-normal MHD dust turbulence (Federrath+08; E[M] == 1 across zoom)
+fn eval_dust_filament_3d_tex(
+  t_turb: texture_3d<f32>,
+  s_turb: sampler,
+  u_loc: vec3<f32>,
+  phase: vec3<f32>,
+  detail: f32,
+  log2_diam_px: f32,
+) -> f32 {
+  if (detail <= 1e-4) {
+    return 1.0;
+  }
+  let uvw0 = vec3<f32>(u_loc.x * 0.24, u_loc.y * 0.44, u_loc.z * 0.52) + phase * 0.318309886;
+  let tap0 = textureSampleLevel(t_turb, s_turb, uvw0, 0.0);
+  let f_macro = (tap0.x - 0.5) * 6.25;
+  let w_mid = smoothstep(2.4, 5.0, log2_diam_px);
+  let w_hi = smoothstep(4.6, 7.6, log2_diam_px);
+
+  var f_comb = f_macro;
+  var var_sum = 1.0;
+  if (w_mid > 1e-3) {
+    let f_mid = (tap0.y - 0.5) * 6.25;
+    f_comb = f_comb + (0.62 * w_mid) * f_mid;
+    var_sum = var_sum + (0.62 * w_mid) * (0.62 * w_mid);
+  }
+  if (w_hi > 1e-3) {
+    let uvw1 = vec3<f32>(
+      uvw0.y * 2.63 - uvw0.z * 0.87,
+      uvw0.z * 2.57 + uvw0.x * 0.91,
+      uvw0.x * 2.71 - uvw0.y * 0.83,
+    ) + vec3<f32>(0.37, 0.61, 0.19) + tap0.w * 0.14;
+    let tap1 = textureSampleLevel(t_turb, s_turb, uvw1, 0.0);
+    let f_hi = ((tap1.x - 0.5) * 0.58 + (tap1.y - 0.5) * 0.42) * 6.25;
+    f_comb = f_comb + (0.44 * w_hi) * f_hi;
+    var_sum = var_sum + (0.44 * w_hi) * (0.44 * w_hi);
+  }
+
+  let f_norm = f_comb * inverseSqrt(var_sum);
+  let sig = 0.80 * clamp(detail, 0.0, 1.35);
+  return clamp(exp(sig * f_norm - 0.5 * sig * sig), 0.10, 4.2);
+}
+
+// 3DGRT frothy wind-blown hollow Stromgren H II shell & ionization pillars (shared with Python renderer.py for present_mode == 0)
 fn eval_hii_shell_3d(u_loc: vec3<f32>, q_3d: f32, phase: vec3<f32>, detail: f32) -> f32 {
   if (detail <= 1e-4) {
     return 1.0;
@@ -172,7 +247,219 @@ fn eval_hii_shell_3d(u_loc: vec3<f32>, q_3d: f32, phase: vec3<f32>, detail: f32)
   return mix(1.0, shell * froth, clamp(detail, 0.0, 1.35));
 }
 
-// Abramowitz & Stegun 7.1.26 odd-symmetric float32 erf approximation (shared with Python structs.py)
+// Fast 2-tap hardware-trilinear Multi-Phase Stromgren H II / Carina / Pillars / SNR evaluator:
+// Returns vec3<f32>(emit_mult, pdr_tau, zone_t):
+//   - zone_t < 0: inner high-excitation [O III] 5007A wind-blown cavity
+//   - zone_t > 0: compressed Ha / [N II] / [S II] ionization-front wall & photoevaporative pillar caps!
+fn eval_hii_shell_3d_tex(
+  t_turb: texture_3d<f32>,
+  s_turb: sampler,
+  u_loc: vec3<f32>,
+  q_3d: f32,
+  phase: vec3<f32>,
+  detail: f32,
+  log2_diam_px: f32,
+) -> vec3<f32> {
+  if (detail <= 1e-4) {
+    return vec3<f32>(1.0, 0.32, 0.0);
+  }
+  let r_u = sqrt(max(q_3d, 1e-6));
+  let u_hat = u_loc / max(r_u, 1e-3);
+  let ph_uv = phase * 0.318309886;
+
+  let ang_tap = textureSampleLevel(t_turb, s_turb, u_hat * 0.42 + ph_uv, 0.0);
+  let vol_tap = textureSampleLevel(t_turb, s_turb, u_loc * 0.46 + ph_uv * 1.37, 0.0);
+
+  if (detail > 1.6) {
+    let r_sh = 0.88 + 0.16 * (ang_tap.w - 0.5);
+    let xi_snr = r_u / max(r_sh, 0.35);
+    let limb = 2.45 * exp(-((xi_snr - 0.96) * (xi_snr - 0.96)) / (2.0 * 0.095 * 0.095)) + 0.16;
+    let shock_web = clamp(0.45 + 1.85 * pow(vol_tap.z, 1.55), 0.18, 2.8);
+    let snr_zone = clamp((xi_snr - 0.86) * 3.5, -0.85, 0.85);
+    return vec3<f32>(limb * shock_web, 0.08 * shock_web, snr_zone);
+  }
+
+  let r_if = 0.84 + 0.24 * (ang_tap.w - 0.5);
+  let xi = r_u / max(r_if, 0.38);
+
+  var froth = clamp(0.48 + 1.38 * vol_tap.z, 0.28, 2.35);
+  let w_fine = smoothstep(4.2, 6.8, log2_diam_px);
+  if (w_fine > 1e-3) {
+    let fine_tap = textureSampleLevel(t_turb, s_turb, u_loc * 1.28 + u_hat * 0.35 + ph_uv * 2.13, 0.0);
+    froth = froth * mix(1.0, 0.66 + 0.82 * fine_tap.z, w_fine);
+  }
+
+  let res_shell = smoothstep(4.2, 6.2, log2_diam_px);
+  let filled_knot = 1.18 - 0.28 * min(xi * xi, 1.2);
+  let cavity_shell =
+    0.46 + 0.28 * min(xi * xi, 1.0) + 1.28 * exp(-((xi - 0.92) * (xi - 0.92)) / (2.0 * 0.18 * 0.18));
+
+  let pillar_dir = smoothstep(0.58, 0.84, ang_tap.z);
+  let pillar_cap = pillar_dir * exp(-((xi - 0.66) * (xi - 0.66)) / (2.0 * 0.11 * 0.11)) * res_shell;
+  let pillar_trunk = pillar_dir * smoothstep(0.64, 0.82, xi) * smoothstep(1.32, 0.96, xi) * res_shell;
+
+  let radial_prof = mix(filled_knot, cavity_shell, res_shell) + 1.15 * pillar_cap;
+  let emit_mult = mix(1.0, radial_prof * froth, clamp(detail, 0.0, 1.35));
+  let pdr_tau = (smoothstep(0.76, 1.22, xi) * 0.95 + pillar_trunk * 2.15) * froth * 0.72;
+  // Multi-phase ionization stratification: inner [O III] cavity (<0) -> outer Ha/[N II] IF wall & pillar caps (>0)!
+  let zone_raw = clamp((xi - 0.72) * 2.4 + 0.95 * pillar_cap, -0.92, 0.95);
+  return vec3<f32>(emit_mult, pdr_tau, zone_raw * res_shell);
+}
+
+// Hardware-trilinear lookup into Dual-Cascade 96x96x64 rgba16float 3D Extinction Volume (zero large-struct copy!)
+fn sample_ext3d_dual(
+  t_ext: texture_3d<f32>,
+  s_ext: sampler,
+  p_gal: vec3<f32>,
+  casc0_center: vec4<f32>,
+  casc1_center: vec4<f32>,
+  casc_z_cfg: vec4<f32>,
+  cone_blur: f32,
+) -> f32 {
+  // Additive multi-scale partition of unity: Cascade 0 holds macro dust seamlessly across the entire galaxy
+  // (zero Cascade-1 box boundary!), while Cascade 1 additively layers fine camera-local parsec-scale globules & pillars!
+  var k_c1 = 0.0;
+  let d1 = (p_gal - casc1_center.xyz) * vec3<f32>(casc1_center.w, casc1_center.w, casc_z_cfg.y);
+  let m1 = max(abs(d1.x), max(abs(d1.y), abs(d1.z)));
+  let w_c1 = 1.0 - smoothstep(0.76, 0.96, m1);
+  if (w_c1 > 1e-3) {
+    let uv1 = vec3<f32>(
+      clamp(d1.x * 0.5 + 0.5, 0.0053, 0.9947),
+      clamp(d1.y * 0.5 + 0.5, 0.0053, 0.9947),
+      (clamp(d1.z * 0.5 + 0.5, 0.0, 1.0) * 29.0 + 33.5) * (1.0 / 64.0),
+    );
+    let t1 = textureSampleLevel(t_ext, s_ext, uv1, 0.0);
+    k_c1 = mix(t1.x, t1.y, cone_blur) * w_c1;
+  }
+
+  var k_c0 = 0.0;
+  let d0 = (p_gal - casc0_center.xyz) * vec3<f32>(casc0_center.w, casc0_center.w, casc_z_cfg.x);
+  let m0 = max(abs(d0.x), max(abs(d0.y), abs(d0.z)));
+  if (m0 < 1.0) {
+    let uv0 = vec3<f32>(
+      clamp(d0.x * 0.5 + 0.5, 0.0053, 0.9947),
+      clamp(d0.y * 0.5 + 0.5, 0.0053, 0.9947),
+      (clamp(d0.z * 0.5 + 0.5, 0.0, 1.0) * 29.0 + 1.5) * (1.0 / 64.0),
+    );
+    let t0 = textureSampleLevel(t_ext, s_ext, uv0, 0.0);
+    let w_c0 = 1.0 - smoothstep(0.88, 1.0, m0);
+    k_c0 = mix(t0.x, t0.y, cone_blur) * w_c0;
+  }
+  return k_c0 + k_c1;
+}
+
+// Bipolar AGN / Nuclear Starburst ionization cone directional factor (1.0 when cone_w <= 0)
+fn eval_agn_bicone_factor(l_dir_from_light: vec3<f32>, agn_cone: vec4<f32>, cone_w: f32) -> f32 {
+  if (cone_w <= 1e-3) {
+    return 1.0;
+  }
+  let c_ax = abs(dot(l_dir_from_light, agn_cone.xyz));
+  let bicone = 3.15 * smoothstep(agn_cone.w - 0.14, min(agn_cone.w + 0.10, 0.995), c_ax);
+  return mix(1.0, 0.18 + bicone, clamp(cone_w, 0.0, 1.0));
+}
+
+// Normalized 4*pi-free Dual-Lobe Draine (2003) / Henyey-Greenstein phase multiplier (mean over 4*pi == 1.0)
+fn phase_draine_hg(cos_theta: f32, g: f32) -> f32 {
+  let g2 = g * g;
+  let d_fwd = max(1.0 + g2 - 2.0 * g * cos_theta, 1e-3);
+  let p_fwd = (1.0 - g2) / (d_fwd * sqrt(d_fwd));
+  let gb = -0.25 * g;
+  let gb2 = gb * gb;
+  let d_bck = max(1.0 + gb2 - 2.0 * gb * cos_theta, 1e-3);
+  let p_bck = (1.0 - gb2) / (d_bck * sqrt(d_bck));
+  return 0.86 * p_fwd + 0.14 * p_bck;
+}
+
+// Wrenninge 3-octave multi-scattering + Draine (2003) 3-band albedo + Nubis2 forward powder-sugar rim
+fn eval_volumetric_inscatter_rgb(
+  dtau_v: f32,
+  tau_shadow_v: f32,
+  cos_theta: f32,
+  irradiance_rgb: vec3<f32>,
+  k_ext: vec3<f32>,
+  albedo_rgb: vec3<f32>,
+  g_mean: f32,
+  ms_boost: f32,
+) -> vec3<f32> {
+  let powder = 1.0 + 0.85 * (1.0 - exp(-2.2 * dtau_v)) * clamp(0.5 * (1.0 + cos_theta), 0.0, 1.0);
+  let b_ms = 0.58 * clamp(ms_boost, 0.2, 1.6);
+  var sum_ms = vec3<f32>(0.0);
+  var a_n = 1.0;
+  var c_n = 1.0;
+  var w_oct = albedo_rgb;
+  for (var n: u32 = 0u; n < 3u; n = n + 1u) {
+    let atten = exp(-min(tau_shadow_v * a_n * k_ext, vec3<f32>(24.0)));
+    let ph = phase_draine_hg(cos_theta, g_mean * c_n);
+    sum_ms = sum_ms + w_oct * atten * ph;
+    a_n = a_n * 0.52;
+    c_n = c_n * 0.55;
+    w_oct = w_oct * (albedo_rgb * b_ms);
+  }
+  return (dtau_v * k_ext) * (powder * sum_ms * irradiance_rgb);
+}
+
+// Unpack signed 16-bit tile coordinate biased by +32768
+fn unpack_tile_i16(word16: u32) -> i32 {
+  return i32(word16 & 0xffffu) - 32768;
+}
+
+// Exact analytical oriented-ellipse horizontal tile scanline span [c0, c1] on TRUE un-clamped ellipse bounds
+fn conic_row_tile_span_i32(
+  utx0: i32,
+  utx1: i32,
+  uty0: i32,
+  uty1: i32,
+  ty: i32,
+  tiles_x_i: i32,
+  b_word: u32,
+) -> vec2<i32> {
+  let lo_clamp = max(utx0, 0);
+  let hi_clamp = min(utx1, tiles_x_i - 1);
+  if (lo_clamp > hi_clamp) {
+    return vec2<i32>(1, 0);
+  }
+  let has_conic = (b_word & 4u) != 0u;
+  if (!has_conic || (uty1 - uty0) < 2 || (utx1 - utx0) < 2) {
+    return vec2<i32>(lo_clamp, hi_clamp);
+  }
+  let rho_q = (b_word >> 8u) & 0xfffu;
+  let rho = clamp((f32(rho_q) - 2048.0) / 2048.0, -0.992, 0.992);
+  let cy_t = 0.5 * f32(uty0 + uty1 + 1);
+  let ey_t = max(0.5 * f32(uty1 - uty0 + 1), 0.5);
+  let cx_t = 0.5 * f32(utx0 + utx1 + 1);
+  let ex_t = max(0.5 * f32(utx1 - utx0 + 1), 0.5);
+
+  let yh0 = clamp((f32(ty) - cy_t) / ey_t, -1.0, 1.0);
+  let yh1 = clamp((f32(ty + 1) - cy_t) / ey_t, -1.0, 1.0);
+  let om_r2 = max(1.0 - rho * rho, 0.0);
+
+  let yh_lo = clamp(-rho, yh0, yh1);
+  let yh_hi = clamp(rho, yh0, yh1);
+  let xh_lo = rho * yh_lo - sqrt(max(om_r2 * (1.0 - yh_lo * yh_lo), 0.0));
+  let xh_hi = rho * yh_hi + sqrt(max(om_r2 * (1.0 - yh_hi * yh_hi), 0.0));
+
+  let pad_t = 1.15 + 0.62 * abs(rho) * (ex_t / max(ey_t, 0.5));
+  let r0 = i32(floor(cx_t + xh_lo * ex_t - pad_t));
+  let r1 = i32(floor(cx_t + xh_hi * ex_t + pad_t));
+  let c0 = max(r0, lo_clamp);
+  let c1 = min(max(r1, r0), hi_clamp);
+  return vec2<i32>(c0, c1);
+}
+
+fn compute_tile_budgets(cap: u32, macro_cnt: u32, star_cnt: u32) -> vec2<u32> {
+  if (cap == 0u) {
+    return vec2<u32>(0u, 0u);
+  }
+  if (macro_cnt + star_cnt <= cap) {
+    return vec2<u32>(macro_cnt, star_cnt);
+  }
+  let eff_cap = max((cap * 30u) >> 5u, 16u);
+  let macro_floor = min(macro_cnt, (eff_cap * 3u) / 4u);
+  let star_keep = min(star_cnt, eff_cap - macro_floor);
+  let macro_keep = min(macro_cnt, eff_cap - star_keep);
+  return vec2<u32>(max(macro_keep, 1u), star_keep);
+}
+
 fn erf_approx_f32(x: f32) -> f32 {
   let ax = abs(x);
   let t = 1.0 / (1.0 + 0.3275911 * ax);

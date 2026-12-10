@@ -1,7 +1,21 @@
 // #import ./splat-types.wgsl
 
-// Pass 2 & Pass 3: Per-tile clearing, single-workgroup exclusive prefix sum over up to 65,536
-// 16x16 screen tiles, and lock-free atomic scatter into contiguous per-tile slices.
+// Pass 2, Pass 3 & Pass 5b:
+//   - clear_tiles: reset per-tile counts, caps, cursors & bright-star spike counter
+//   - prefix_sum_tiles: single-workgroup exclusive prefix sum over up to 65,536 16x16 screen tiles
+//   - scatter_tiles: lock-free atomic scatter using un-clamped oriented-conic bounds + monotonic quantile thinning
+//   - build_spike_tile_masks: 1-workgroup post-raster spike dust-attenuation & 64x64 screen-tile 256-bit mask builder
+
+struct SpikeSkyMini {
+  pad0: vec4<f32>,
+  pad1: vec4<f32>,
+  pad2: vec4<f32>,
+  pad3: vec4<f32>,
+  pad4: vec4<f32>,
+  pad5: vec4<f32>,
+  sky_fx_cfg: vec4<f32>, // w = ccd_bleed
+  pad7: vec4<f32>,
+}
 
 @group(0) @binding(0) var<uniform> obs: ObsUniform;
 @group(0) @binding(1) var<storage, read> tile_bounds: array<vec4<u32>>;
@@ -10,6 +24,11 @@
 @group(0) @binding(4) var<storage, read_write> tile_caps: array<u32>;
 @group(0) @binding(5) var<storage, read_write> tile_cursors: array<atomic<u32>>;
 @group(0) @binding(6) var<storage, read_write> tile_entries: array<vec2<u32>>;
+@group(0) @binding(7) var<storage, read_write> bright_spikes: array<u32>;
+@group(0) @binding(8) var<storage, read> fg_trans_ro: array<vec4<f32>>;
+@group(0) @binding(9) var<storage, read_write> prepped_spikes: array<PreppedSpike>;
+@group(0) @binding(10) var<storage, read_write> spike_tile_masks: array<atomic<u32>>;
+@group(0) @binding(11) var<uniform> u_sky_mini: SpikeSkyMini;
 
 var<workgroup> sh_part: array<u32, 256>;
 var<workgroup> sh_excl: array<u32, 256>;
@@ -17,11 +36,15 @@ var<workgroup> sh_excl: array<u32, 256>;
 @compute @workgroup_size(256)
 fn clear_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
   let t = gid.x;
+  if (t == 0u) {
+    bright_spikes[0] = 0u;
+  }
   let num_tiles = u32(obs.tile_cfg.z);
   if (t >= num_tiles) {
     return;
   }
-  tile_counts[t] = 0u;
+  tile_counts[2u * t] = 0u;
+  tile_counts[2u * t + 1u] = 0u;
   tile_caps[t] = 0u;
   atomicStore(&tile_cursors[t], 0u);
 }
@@ -36,8 +59,7 @@ fn prefix_sum_tiles(@builtin(local_invocation_index) tid: u32) {
 
   var local_sum: u32 = 0u;
   for (var t: u32 = start_t; t < end_t; t = t + 1u) {
-    let pk = tile_counts[t];
-    let tot = (pk & 0xffffu) + (pk >> 16u);
+    let tot = tile_counts[2u * t] + tile_counts[2u * t + 1u];
     local_sum = local_sum + min(tot, MAX_PRIMS_PER_TILE);
   }
   sh_part[tid] = local_sum;
@@ -54,8 +76,7 @@ fn prefix_sum_tiles(@builtin(local_invocation_index) tid: u32) {
 
   var running: u32 = sh_excl[tid];
   for (var t: u32 = start_t; t < end_t; t = t + 1u) {
-    let pk = tile_counts[t];
-    let tot = (pk & 0xffffu) + (pk >> 16u);
+    let tot = tile_counts[2u * t] + tile_counts[2u * t + 1u];
     var cap = min(tot, MAX_PRIMS_PER_TILE);
     if (running >= max_pairs) {
       cap = 0u;
@@ -76,50 +97,63 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
     return;
   }
   let b = tile_bounds[idx];
-  if (b.w == 0u) {
+  let b_word = b.w;
+  let prio_tag = b_word & 3u;
+  if (prio_tag == 0u) {
     return;
   }
 
-  let tx0 = b.x & 0xffffu;
-  let ty0 = (b.x >> 16u) & 0xffffu;
-  let tx1 = b.y & 0xffffu;
-  let ty1 = (b.y >> 16u) & 0xffffu;
+  let utx0 = unpack_tile_i16(b.x);
+  let uty0 = unpack_tile_i16(b.x >> 16u);
+  let utx1 = unpack_tile_i16(b.y);
+  let uty1 = unpack_tile_i16(b.y >> 16u);
   let depth_bits = b.z;
-  let prio_tag = b.w;
-  let tiles_x = u32(obs.tile_cfg.x);
-  // Tile-independent deterministic hash so any high-density star thinning has zero 16x16 tile seams!
+
+  let tiles_x_u = u32(obs.tile_cfg.x);
+  let tiles_x_i = i32(tiles_x_u);
+  let tiles_y_i = i32(u32(obs.tile_cfg.y));
+
+  // Size-prioritized splat quantile rank q16 in [0, 65535]:
+  // Wide multi-tile background splats (L0/L1/L2 diffuse discs & large clouds) shift q16 toward 0
+  // so they NEVER drop out mid-screen along a 16x16 diagonal macro_cnt contour at 32x..4096x zoom!
   var h_id = (idx * 747796405u + 2891336453u);
   h_id = ((h_id >> ((h_id >> 28u) + 4u)) ^ h_id) * 277803737u;
   h_id = h_id ^ (h_id >> 22u);
+  let span_tiles = u32(max((utx1 - utx0) + (uty1 - uty0), 0));
+  let size_prio_shift = min(span_tiles >> 1u, 13u);
+  let q16 = (h_id & 0xffffu) >> size_prio_shift;
 
-  for (var ty: u32 = ty0; ty <= ty1; ty = ty + 1u) {
-    let row_off = ty * tiles_x;
-    for (var tx: u32 = tx0; tx <= tx1; tx = tx + 1u) {
-      let t = row_off + tx;
+  let ty_lo = max(uty0, 0);
+  let ty_hi = min(uty1, tiles_y_i - 1);
+  for (var ty: i32 = ty_lo; ty <= ty_hi; ty = ty + 1) {
+    let span = conic_row_tile_span_i32(utx0, utx1, uty0, uty1, ty, tiles_x_i, b_word);
+    if (span.x > span.y) {
+      continue;
+    }
+    let row_off = u32(ty) * tiles_x_u;
+    for (var tx: i32 = span.x; tx <= span.y; tx = tx + 1) {
+      let t = row_off + u32(tx);
       let cap = tile_caps[t];
       if (cap == 0u) {
         continue;
       }
-      let pk = tile_counts[t];
-      let macro_cnt = pk & 0xffffu;
-      let star_cnt = pk >> 16u;
+      let macro_cnt = tile_counts[2u * t];
+      let star_cnt = tile_counts[2u * t + 1u];
+      let budgets = compute_tile_budgets(cap, macro_cnt, star_cnt);
 
       if (prio_tag == 1u) {
-        // Macro structural splats (bulge, arms, dust, H II, clusters) ALWAYS take priority over sub-pixel point stars!
-        if (macro_cnt > cap) {
-          if ((h_id % macro_cnt) >= cap) {
+        if (macro_cnt > budgets.x) {
+          let cnt_s = min(macro_cnt, 65535u);
+          let keep_s = min(budgets.x, cnt_s);
+          if (q16 * cnt_s >= keep_s * 65536u) {
             continue;
           }
         }
       } else {
-        if (cap <= macro_cnt) {
-          continue;
-        }
-        let avail = cap - macro_cnt;
-        if (star_cnt > avail) {
-          // Leave 12.5% binomial headroom ONLY when tile overflows MAX_PRIMS_PER_TILE!
-          let star_budget = (avail * 7u) >> 3u;
-          if (star_budget == 0u || (h_id % star_cnt) >= star_budget) {
+        if (star_cnt > budgets.y) {
+          let cnt_s = min(star_cnt, 65535u);
+          let keep_s = min(budgets.y, cnt_s);
+          if (keep_s == 0u || (q16 * cnt_s >= keep_s * 65536u)) {
             continue;
           }
         }
@@ -128,6 +162,72 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
       if (slot < cap) {
         tile_entries[tile_offsets[t] + slot] = vec2<u32>(depth_bits, idx);
       }
+    }
+  }
+}
+
+// Single-workgroup post-raster pass: precomputes dust-attenuated spike colours & scatters 256-bit masks into 64x64 screen tiles
+@compute @workgroup_size(256)
+fn build_spike_tile_masks(@builtin(local_invocation_index) tid: u32) {
+  let w_scr = obs.screen_cfg.x;
+  let h_scr = obs.screen_cfg.y;
+  let w_u = max(u32(w_scr), 1u);
+  let h_u = max(u32(h_scr), 1u);
+  let mtx_cnt = (w_u + SPIKE_MACRO_TILE_PX - 1u) / SPIKE_MACRO_TILE_PX;
+  let mty_cnt = (h_u + SPIKE_MACRO_TILE_PX - 1u) / SPIKE_MACRO_TILE_PX;
+  let mask_words = mtx_cnt * mty_cnt * 8u;
+
+  for (var i: u32 = tid; i < mask_words; i = i + 256u) {
+    atomicStore(&spike_tile_masks[i], 0u);
+  }
+  storageBarrier();
+
+  let n_dyn = min(bright_spikes[0], 256u);
+  if (tid >= n_dyn) {
+    prepped_spikes[tid] = PreppedSpike(vec4<f32>(0.0), vec4<f32>(0.0));
+    return;
+  }
+
+  let base_s = 1u + tid * 4u;
+  let cx_s = bitcast<f32>(bright_spikes[base_s + 0u]);
+  let cy_s = bitcast<f32>(bright_spikes[base_s + 1u]);
+  let cr_cg = unpack2x16float(bright_spikes[base_s + 2u]);
+  let cb_sf = unpack2x16float(bright_spikes[base_s + 3u]);
+  let signed_flux = cb_sf.y;
+  let app_flux = abs(signed_flux);
+  let r_dyn = clamp(14.0 * pow(max(app_flux, 0.1), 0.38), 18.0, 165.0);
+  let ccd_bleed = u_sky_mini.sky_fx_cfg.w;
+  let y_reach = select(r_dyn, max(r_dyn, 280.0), ccd_bleed > 0.01 && app_flux > 8.0);
+
+  var col_s = vec3<f32>(cr_cg.x, cr_cg.y, cb_sf.x);
+  if (signed_flux > 0.0) {
+    let sx_i = u32(clamp(i32(floor(cx_s)), 0, i32(w_u) - 1));
+    let sy_i = u32(clamp(i32(floor(cy_s)), 0, i32(h_u) - 1));
+    col_s = col_s * clamp(fg_trans_ro[sy_i * w_u + sx_i].xyz, vec3<f32>(0.0), vec3<f32>(1.0));
+  }
+  let lum_eff = min(app_flux * 0.24, 36.0);
+  prepped_spikes[tid] = PreppedSpike(
+    vec4<f32>(cx_s, cy_s, r_dyn, y_reach),
+    vec4<f32>(col_s, lum_eff),
+  );
+
+  let mtx_i = i32(mtx_cnt);
+  let mty_i = i32(mty_cnt);
+  let x0 = clamp(i32(floor((cx_s - r_dyn) / f32(SPIKE_MACRO_TILE_PX))), 0, mtx_i - 1);
+  let x1 = clamp(i32(floor((cx_s + r_dyn) / f32(SPIKE_MACRO_TILE_PX))), 0, mtx_i - 1);
+  let y0 = clamp(i32(floor((cy_s - y_reach) / f32(SPIKE_MACRO_TILE_PX))), 0, mty_i - 1);
+  let y1 = clamp(i32(floor((cy_s + y_reach) / f32(SPIKE_MACRO_TILE_PX))), 0, mty_i - 1);
+
+  if (cx_s + r_dyn < 0.0 || cx_s - r_dyn >= w_scr || cy_s + y_reach < 0.0 || cy_s - y_reach >= h_scr) {
+    return;
+  }
+
+  let word_idx = tid >> 5u;
+  let bit_mask = 1u << (tid & 31u);
+  for (var my: i32 = y0; my <= y1; my = my + 1) {
+    let row_m = u32(my) * mtx_cnt;
+    for (var mx: i32 = x0; mx <= x1; mx = mx + 1) {
+      atomicOr(&spike_tile_masks[(row_m + u32(mx)) * 8u + word_idx], bit_mask);
     }
   }
 }

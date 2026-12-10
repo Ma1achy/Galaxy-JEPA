@@ -1,54 +1,93 @@
 import { randF32 } from '../../rosse-core/rng';
 import { STREAM_PHOTO_KNOTS } from '../../rosse-core/streams';
+import { evaluateDynamicalMerger, isDynamicalMergerEnabled } from '../sim/merger-sim';
 import { SplatArchetype, SplatComponent } from '../types';
 import {
+  barHook,
+  barTipRadius,
   boxMullerF32,
   evalDiscWarpZ,
+  evalSpiralKinematics,
   quatFromTangentAndNormal,
+  smoothstep01,
   spiralArmAngleAtR,
   type GalaxyStructureContext,
 } from './galaxy-field';
 import type { SplatBufferWriter } from './writer';
 
+function wrapAnglePi(a: number): number {
+  return ((((a + Math.PI) % (2.0 * Math.PI)) + 2.0 * Math.PI) % (2.0 * Math.PI)) - Math.PI;
+}
+
+let obScratchCap = 0;
+let obF32 = new Float32Array(0);
+const OB_STRIDE = 8;
+
+function ensureObScratch(n: number): Float32Array {
+  if (n > obScratchCap) {
+    obScratchCap = Math.max(n, 4096);
+    obF32 = new Float32Array(obScratchCap * OB_STRIDE);
+  }
+  return obF32;
+}
+
+export interface StarClusterBudgets {
+  nAgnMax: number;
+  agnLum1e6LsunR: number;
+  agnStrength: number;
+  nGcMax: number;
+  gcLum1e6LsunR: number;
+  gcStrength: number;
+  nObMax: number;
+  obLum1e6LsunR: number;
+  sfActivity: number;
+  exactBudgetMode?: boolean;
+}
+
 /**
- * Subsystem 3: King/Plummer Young OB Associations, High-z VDI Super-Star Clusters,
- * Halo / cD Globular Cluster Swarms (`ARCHETYPE_STAR_CLUSTER`), and Optional AGN
- * Nuclear Source + Bipolar Ionization Outflow Cones (`ARCHETYPE_AGN_OUTFLOW`).
+ * Subsystem 3: Decoupled, Zero-Cliff, Rank-Gated Star Clusters & AGN:
+ * 1. AGN Nuclear Point Source + Bipolar Ionization Outflow Bicones (`ID_BASE = 20000`, active on mergers too!).
+ * 2. Calibrated Bimodal Globular Cluster Swarm (`ID_BASE = 30000`, smooth `gcSwarm` from `0.00` exact zero!).
+ * 3. Young Sapphire-Blue OB Associations & Super-Star Clusters (`ID_BASE = 40000`, smooth `sfActivity` from `0.00`,
+ *    age-coupled downstream Roberts/Egusa spiral drift, orthogonal x2 nuclear SSC ring + bar-tip ansae,
+ *    Polar-Ring OB wave, and Cen A warped minor-axis blue OB strings!).
+ * Registers GC (`kind = 0`) and OB (`kind = 1`) anchors in `ctx.anchors` for King/Plummer & EFF deep-zoom resolution!
  */
 export function emitStarClustersSubsystem(
   writer: SplatBufferWriter,
   ctx: GalaxyStructureContext,
-  nBudget: number,
-  totalClusterLum1e6LsunR: number,
+  budgets: StarClusterBudgets,
 ): void {
-  if (nBudget <= 0 || totalClusterLum1e6LsunR <= 0) return;
   const p = ctx.params;
+  if (p.subjectMode === 'star' || p.subjectMode === 'artefact') return;
   const seed = p.seed >>> 0;
+  const chi = ctx.winding;
+  const exact = Boolean(budgets.exactBudgetMode);
+  const dynMerger = isDynamicalMergerEnabled(p) ? evaluateDynamicalMerger(p) : null;
 
-  // Optional AGN nuclear point source + bipolar ionization bicone (TNG50 Seyfert / Quasar / Quenched S0)
-  const agnStr = p.agnStrength ?? 0;
-  let remLum = totalClusterLum1e6LsunR;
-  let remCount = nBudget;
+  // =========================================================================
+  // 1. Independent Rank-Gated AGN Nucleus + Bipolar Ionization Bicone (ID 20000+)
+  // =========================================================================
+  const agnStr = Math.min(Math.max(budgets.agnStrength, 0.0), 1.0);
+  if (budgets.nAgnMax > 0 && budgets.agnLum1e6LsunR > 1e-9 && (exact || agnStr > 1e-4)) {
+    const agnCenter = dynMerger ? dynMerger.core0 : [0, 0, 0];
+    const nConeMax = Math.max(0, budgets.nAgnMax - 1);
+    const gAgn = exact ? 1.0 : Math.pow(agnStr, 0.65);
+    const nConeEff = gAgn * nConeMax;
+    const nConeActive = exact ? nConeMax : Math.min(nConeMax, Math.ceil(nConeEff));
 
-  if (agnStr > 0.02 && remCount >= 16) {
-    const nAgn = Math.min(Math.max(20, Math.round(nBudget * 0.06)), Math.floor(remCount * 0.35));
-    const agnLum = totalClusterLum1e6LsunR * Math.min(0.32 * agnStr, 0.38);
-    remLum -= agnLum;
-    remCount -= nAgn;
-
-    // Brilliant ultra-compact blue-white AGN continuum nucleus
     writer.emit({
-      x: 0,
-      y: 0,
-      z: 0,
-      sx: 0.012,
-      sy: 0.012,
-      sz: 0.012,
+      x: agnCenter[0]!,
+      y: agnCenter[1]!,
+      z: agnCenter[2]!,
+      sx: 0.008,
+      sy: 0.008,
+      sz: 0.008,
       qx: 0,
       qy: 0,
       qz: 0,
       qw: 1,
-      lum1e6Lsun: agnLum * 0.58,
+      lum1e6Lsun: budgets.agnLum1e6LsunR * 0.56,
       u0: 6.3,
       u1: 0.15,
       tauV0: 0,
@@ -60,108 +99,205 @@ export function emitStarClustersSubsystem(
       seedId: 99000,
     });
 
-    // Bipolar [O III]/H-alpha ionization outflow cones along +/-Z axis
-    const halfConeRad = (Math.min(Math.max(p.agnConeDeg ?? 32, 12), 68) * Math.PI) / 180;
-    const nCone = nAgn - 1;
-    const coneEach = (agnLum * 0.42) / Math.max(nCone, 1);
-    for (let k = 0; k < nCone; k++) {
-      const id = 20000 + k;
-      const signZ = k % 2 === 0 ? 1 : -1;
-      const h = 0.08 + 1.35 * Math.pow(randF32(seed, STREAM_PHOTO_KNOTS, id, 0), 0.85);
-      const rCone = h * Math.tan(halfConeRad) * Math.sqrt(randF32(seed, STREAM_PHOTO_KNOTS, id, 1));
-      const phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 2);
-      const cx = rCone * Math.cos(phi);
-      const cy = rCone * Math.sin(phi);
-      const cz = signZ * h;
-      const q = quatFromTangentAndNormal(cx, cy, cz, 1, 0, 0);
+    if (nConeActive > 0 && nConeMax > 0) {
+      const halfConeRad = (Math.min(Math.max(p.agnConeDeg ?? 32, 12), 68) * Math.PI) / 180;
+      let wMaxCone = 0.0;
+      for (let k = 0; k < nConeMax; k++) {
+        const h = 0.08 + 1.35 * Math.pow(randF32(seed, STREAM_PHOTO_KNOTS, 20000 + k, 0), 0.85);
+        wMaxCone += Math.exp(-0.55 * h);
+      }
+      const coneTotLum = budgets.agnLum1e6LsunR * 0.44;
+      for (let k = 0; k < nConeActive; k++) {
+        const id = 20000 + k;
+        const entrance = exact ? 1.0 : Math.min(Math.max(nConeEff - k, 0.0), 1.0);
+        const signZ = k % 2 === 0 ? 1 : -1;
+        const h =
+          (0.08 + 1.35 * Math.pow(randF32(seed, STREAM_PHOTO_KNOTS, id, 0), 0.85)) *
+          (0.35 + 0.65 * Math.pow(agnStr, 0.5));
+        const rCone =
+          h * Math.tan(halfConeRad) * Math.sqrt(randF32(seed, STREAM_PHOTO_KNOTS, id, 1));
+        const phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 2);
+        const lx = rCone * Math.cos(phi);
+        const ly = rCone * Math.sin(phi);
+        const lz = signZ * h;
+        const q = quatFromTangentAndNormal(lx, ly, lz, 1, 0, 0);
+        const lumK =
+          entrance * ((coneTotLum * Math.exp(-0.55 * h)) / Math.max(wMaxCone, 1e-8));
+        if (lumK <= 1e-9) continue;
 
-      writer.emit({
-        x: cx,
-        y: cy,
-        z: cz,
-        sx: 0.14 + 0.08 * h,
-        sy: 0.055 + 0.04 * h,
-        sz: 0.055 + 0.04 * h,
-        qx: q[0],
-        qy: q[1],
-        qz: q[2],
-        qw: q[3],
-        lum1e6Lsun: coneEach * Math.exp(-0.55 * h),
-        u0: 6.38,
-        u1: 0.1,
-        tauV0: 0,
-        microDetail: 1.15,
-        dustOrNeb: 0.88,
-        clsId: 2,
-        component: SplatComponent.HALO,
-        archetype: SplatArchetype.AGN_OUTFLOW,
-        seedId: 99100 + k,
-      });
+        writer.emit({
+          x: agnCenter[0]! + lx,
+          y: agnCenter[1]! + ly,
+          z: agnCenter[2]! + lz,
+          sx: 0.12 + 0.07 * h,
+          sy: 0.048 + 0.036 * h,
+          sz: 0.048 + 0.036 * h,
+          qx: q[0],
+          qy: q[1],
+          qz: q[2],
+          qw: q[3],
+          lum1e6Lsun: lumK,
+          u0: 6.38,
+          u1: 0.1,
+          tauV0: 0,
+          microDetail: 1.15,
+          dustOrNeb: 0.88,
+          clsId: 2,
+          component: SplatComponent.HALO,
+          archetype: SplatArchetype.AGN_OUTFLOW,
+          seedId: 99100 + k,
+        });
+      }
     }
   }
 
-  if (remCount <= 0 || remLum <= 0) return;
+  // =========================================================================
+  // 2. Independent Rank-Gated Bimodal GCLF Globular Clusters (ID 30000+)
+  //    gcSwarm = 0.00 -> exact 0 GCs! Smooth C1 ramp through [0.00 .. 1.00]!
+  // =========================================================================
+  const gcStr = Math.min(Math.max(budgets.gcStrength, 0.0), 1.2);
+  if (budgets.nGcMax > 0 && budgets.gcLum1e6LsunR > 1e-9 && (exact || gcStr > 1e-4)) {
+    const gGc = exact ? 1.0 : Math.pow(Math.min(gcStr, 1.0), 0.72);
+    const nGcEff = gGc * budgets.nGcMax;
+    const nGcActive = exact ? budgets.nGcMax : Math.min(budgets.nGcMax, Math.ceil(nGcEff));
 
-  const gcStr = Math.max(p.gcSwarm ?? 0, p.bulge > 0.65 ? 0.55 : 0.12);
-  const hasYoungSf = p.knots > 0.04 || (p.collisionalRing ?? 0) > 0.1 || (p.ramPressure ?? 0) > 0.1 || (p.mergerSep ?? 0) > 0.1;
-  const fGc = hasYoungSf ? Math.min(0.12 + 0.45 * gcStr, 0.75) : 1.0;
-  const nGc = Math.round(remCount * fGc);
-  const nOb = Math.max(0, remCount - nGc);
+    if (nGcActive > 0) {
+      const qFlat = Math.min(Math.max(p.bulgeFlat, 0.22), 1.0);
+      const isProlate = Boolean(p.prolate);
+      const cB = Math.cos(ctx.barAngleRad);
+      const sB = Math.sin(ctx.barAngleRad);
+      const rScale =
+        Math.max(p.bulgeSize * (1.0 + 0.38 * ctx.wEllip), 0.08) * (1.0 + 0.35 * Math.min(gcStr, 1.0));
 
-  // 1. Ancient Metal-Poor 3D Halo Globular Cluster Swarm (M87 / cD BCG & Milky Way GCs!)
-  if (nGc > 0) {
-    const gcLumTot = remLum * (hasYoungSf ? Math.min(0.18 + 0.35 * gcStr, 0.55) : 1.0);
-    const gcEach = gcLumTot / nGc;
-    for (let i = 0; i < nGc; i++) {
-      const id = 30000 + i;
-      const uR = randF32(seed, STREAM_PHOTO_KNOTS, id, 0);
-      const uCos = 2 * randF32(seed, STREAM_PHOTO_KNOTS, id, 1) - 1;
-      const phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 2);
-      const uMass = randF32(seed, STREAM_PHOTO_KNOTS, id, 3);
-      const r3 = (0.35 + 3.6 * Math.pow(uR, 0.82)) * (1 + 0.35 * (p.gcSwarm ?? 0));
-      const sinTh = Math.sqrt(Math.max(1 - uCos * uCos, 0));
-      // Bimodal red (metal-rich bulge) and blue-gold (metal-poor halo) GC subpopulations!
-      const isRedGc = uMass > 0.62 && r3 < 1.8;
-      const sz = 0.011 + 0.014 * Math.pow(uMass, 2);
+      let gcWMaxSum = 0.0;
+      const gcRecs = new Float32Array(nGcActive * 6);
 
-      writer.emit({
-        x: r3 * sinTh * Math.cos(phi),
-        y: r3 * sinTh * Math.sin(phi) * 0.9,
-        z: r3 * uCos * 0.78,
-        sx: sz,
-        sy: sz,
-        sz,
-        qx: 0,
-        qy: 0,
-        qz: 0,
-        qw: 1,
-        lum1e6Lsun: gcEach * (0.55 + 1.15 * uMass),
-        u0: 10.05,
-        u1: isRedGc ? -0.35 : -1.32,
-        tauV0: 0,
-        microDetail: 0.75,
-        dustOrNeb: 0,
-        clsId: 0,
-        component: SplatComponent.HALO,
-        archetype: SplatArchetype.STAR_CLUSTER,
-        seedId: 70000 + i,
-      });
+      for (let i = 0; i < budgets.nGcMax; i++) {
+        const id = 30000 + i;
+        const gMag = boxMullerF32(
+          randF32(seed, STREAM_PHOTO_KNOTS, id, 3),
+          randF32(seed, STREAM_PHOTO_KNOTS, id, 4),
+        );
+        const wGclf = Math.pow(10.0, Math.min(Math.max(0.38 * gMag, -0.85), 0.95));
+        gcWMaxSum += wGclf;
+
+        if (i < nGcActive) {
+          const uR = randF32(seed, STREAM_PHOTO_KNOTS, id, 0);
+          const uCos = 2 * randF32(seed, STREAM_PHOTO_KNOTS, id, 1) - 1;
+          const phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_KNOTS, id, 2);
+          const uColor = randF32(seed, STREAM_PHOTO_KNOTS, id, 5);
+
+          const r3 = rScale * (0.16 + 3.4 * Math.pow(uR, 1.18));
+          const sinTh = Math.sqrt(Math.max(1 - uCos * uCos, 0));
+          const lx = r3 * sinTh * Math.cos(phi);
+          const ly = r3 * sinTh * Math.sin(phi) * (isProlate ? qFlat : 0.92);
+          const lz = r3 * uCos * (isProlate ? qFlat * 0.96 : 0.52 + 0.48 * qFlat);
+
+          let wx = cB * lx - sB * ly;
+          let wy = sB * lx + cB * ly;
+          let wz = lz;
+          if (dynMerger) {
+            const core = i % 3 === 0 ? dynMerger.core1 : dynMerger.core0;
+            wx = core[0] + wx * 0.65;
+            wy = core[1] + wy * 0.65;
+            wz = core[2] + wz * 0.65;
+          }
+
+          const isRedGc = uColor < 0.62 * Math.exp(-r3 / Math.max(1.8 * rScale, 0.15));
+          const sz = 0.0018 + 0.0022 * Math.min(Math.sqrt(wGclf) * 0.4, 1.0);
+          const o = i * 6;
+          gcRecs[o + 0] = wx;
+          gcRecs[o + 1] = wy;
+          gcRecs[o + 2] = wz;
+          gcRecs[o + 3] = sz;
+          gcRecs[o + 4] = isRedGc ? -0.32 : -1.35;
+          gcRecs[o + 5] = wGclf;
+        }
+      }
+
+      const denomGc = Math.max(gcWMaxSum, 1e-12);
+      for (let i = 0; i < nGcActive; i++) {
+        const o = i * 6;
+        const entrance = exact ? 1.0 : Math.min(Math.max(nGcEff - i, 0.0), 1.0);
+        const lum = entrance * ((budgets.gcLum1e6LsunR * (gcRecs[o + 5] ?? 1)) / denomGc);
+        if (lum <= 1e-9) continue;
+
+        const wx = gcRecs[o + 0] ?? 0;
+        const wy = gcRecs[o + 1] ?? 0;
+        const wz = gcRecs[o + 2] ?? 0;
+        const sz = gcRecs[o + 3] ?? 0.0025;
+        const logZ = gcRecs[o + 4] ?? -1.2;
+
+        // Register Globular Cluster anchor (`kind = 0`) for King/Plummer RGB + BHB + Blue Straggler resolution on zoom!
+        if (ctx.anchors.length < 1600 && entrance > 0.35) {
+          ctx.anchors.push({
+            x: wx,
+            y: wy,
+            z: wz,
+            radius: sz * 4.2,
+            lum1e6Lsun: lum,
+            logAge: 10.06,
+            logZ,
+            kind: 0,
+          });
+        }
+
+        writer.emit({
+          x: wx,
+          y: wy,
+          z: wz,
+          sx: sz,
+          sy: sz,
+          sz,
+          qx: 0,
+          qy: 0,
+          qz: 0,
+          qw: 1,
+          lum1e6Lsun: lum,
+          u0: 10.06,
+          u1: logZ,
+          tauV0: 0,
+          microDetail: 0.7,
+          dustOrNeb: 0,
+          clsId: 0,
+          component: SplatComponent.HALO,
+          archetype: SplatArchetype.STAR_CLUSTER,
+          seedId: 70000 + i,
+        });
+      }
     }
-    remLum = Math.max(remLum - gcLumTot, 0);
   }
 
-  // 2. Young Sapphire-Blue OB Associations & Super-Star Clusters
-  if (nOb > 0 && remLum > 0) {
+  // =========================================================================
+  // 3. Independent Rank-Gated Young Sapphire-Blue OB Associations & SSCs (ID 40000+)
+  //    sfActivity = 0.00 -> exact 0 OB clusters! Smooth C1 emergence with zero 0.04 / 0.14 cliff!
+  // =========================================================================
+  const sfStr = Math.min(Math.max(budgets.sfActivity, 0.0), 1.0);
+  if (budgets.nObMax > 0 && budgets.obLum1e6LsunR > 1e-9 && (exact || sfStr > 1e-4)) {
+    const gOb = exact ? 1.0 : Math.pow(sfStr, 0.72);
+    const nObEff = gOb * budgets.nObMax;
+    const nObActive = exact ? budgets.nObMax : Math.min(budgets.nObMax, Math.ceil(nObEff));
+    if (nObActive <= 0) return;
+
     const qRad = p.quenchRadius ?? 0;
+    const qAct = smoothstep01(0.0, 0.22, qRad);
+    const evalQuench = (rCur: number): number => {
+      const sig = 1.0 / (1.0 + Math.exp(-(rCur - qRad) / 0.16));
+      return 1.0 - qAct * (1.0 - sig);
+    };
+
     const vdi = p.clumpVdi ?? 0;
-    const coll = p.collisionalRing ?? 0;
-    const ram = p.ramPressure ?? 0;
+    const coll = Math.min(Math.max(p.collisionalRing ?? 0, 0), 1.0);
+    const ram = Math.min(Math.max(p.ramPressure ?? 0, 0), 1.0);
+    const polar = Math.min(Math.max(p.polarRing ?? 0, 0), 1.0);
     const sep = p.mergerSep ?? 0;
+    const sepStr = smoothstep01(0.0, 0.45, sep);
+    const wEllDusty = dynMerger ? 0.0 : ctx.wEllip * smoothstep01(0.25, 0.65, p.dust) * (1.0 - smoothstep01(0.0, 0.35, polar));
 
-    const recs: { x: number; y: number; z: number; sz: number; w: number; age: number; logZ: number; id: number }[] = [];
-    let wSum = 0;
+    const scratch = ensureObScratch(budgets.nObMax);
+    let wMaxSum = 0.0;
 
-    for (let i = 0; i < nOb; i++) {
+    for (let i = 0; i < budgets.nObMax; i++) {
       const id = 40000 + i;
       const u0 = randF32(seed, STREAM_PHOTO_KNOTS, id, 0);
       const u1 = randF32(seed, STREAM_PHOTO_KNOTS, id, 1);
@@ -174,106 +310,285 @@ export function emitStarClustersSubsystem(
         randF32(seed, STREAM_PHOTO_KNOTS, id, 5),
         randF32(seed, STREAM_PHOTO_KNOTS, id, 6),
       );
+      const g3 = boxMullerF32(
+        randF32(seed, STREAM_PHOTO_KNOTS, id, 7),
+        randF32(seed, STREAM_PHOTO_KNOTS, id, 8),
+      );
+      const uRole = randF32(seed, STREAM_PHOTO_KNOTS, id, 9);
 
       let x = 0;
       let y = 0;
       let z = 0;
-      let sz = 0.018;
+      let sz = 0.014;
       let w = 1.0;
-      let age = 6.65 + 0.95 * u0;
+      let age = 6.50 + 1.15 * u2;
       let logZ = 0.0;
 
-      if (coll > 0.2 && u0 < 0.65 * coll) {
-        const phi = 2 * Math.PI * u1;
-        const r = 2.36 + g1 * 0.07;
-        x = r * Math.cos(phi);
-        y = r * Math.sin(phi);
-        z = g2 * 0.022;
-        sz = 0.018 + 0.024 * u2;
-        w = 1.75;
-        age = 6.55 + 0.6 * u2;
-      } else if (ram > 0.15 && u0 < 0.45 * ram) {
-        const cRam = Math.cos(ctx.ramAngleRad);
-        const sRam = Math.sin(ctx.ramAngleRad);
-        const tentId = i % 6;
-        const latBase = ((tentId - 2.5) / 2.5) * 0.92;
-        const dist = 0.6 + 3.7 * Math.pow(u1, 0.9);
-        const lat = latBase * (1 + 0.14 * dist) + 0.11 * Math.sin(dist * 2.6 + tentId * 1.7) + g1 * 0.05;
-        x = cRam * dist - sRam * lat;
-        y = sRam * dist + cRam * lat;
-        z = -0.14 * dist + g2 * 0.035;
-        sz = 0.016 + 0.018 * u2;
-        w = 1.25;
-        age = 6.6 + 0.75 * (dist / 4.3);
-      } else if (sep > 0.15 && u0 < 0.44) {
-        const mAng = ((p.mergerAngleDeg ?? 38) * Math.PI) / 180;
-        const cx = sep * Math.cos(mAng);
-        const cy = sep * Math.sin(mAng);
-        const cz = sep * 0.16 * Math.sin(mAng * 1.5);
-        const t = u1 < 0.6 ? 0.25 + 0.5 * u2 : 0.85 + 0.3 * u2;
-        x = t * cx + g1 * 0.26;
-        y = t * cy + g2 * 0.26;
-        z = t * cz + g1 * 0.08;
-        sz = 0.02 + 0.028 * Math.pow(u2, 2);
-        w = 1.95;
-        age = 6.55 + 0.65 * u1;
-      } else if (ctx.armsEff > 0 && p.armStrength > 0.12) {
-        const rMin = Math.max(qRad * 0.9, p.bar > 0.35 ? p.barLen * 0.8 : 0.25);
-        const r = rMin + (3.25 - Math.min(rMin, 2.5)) * Math.pow(u1, 0.8);
-        const armK = i % ctx.armsEff;
-        // OB clusters trail slightly further downstream (+0.08..+0.19 rad) as they age (Egusa+09 drift inspiration)!
-        const drift = 0.08 + 0.12 * u2;
-        const phi = spiralArmAngleAtR(ctx, armK, r, drift) + g1 * (0.06 + 0.14 * p.flocc);
-        x = r * Math.cos(phi);
-        y = r * Math.sin(phi);
-        z = evalDiscWarpZ(ctx, r, phi) + g2 * 0.026;
-        const qGate = qRad > 0.02 ? 1.0 / (1.0 + Math.exp(-(r - qRad) / 0.16)) : 1.0;
-        sz = (0.015 + 0.026 * Math.pow(u0, 2.2)) * (1 + 0.7 * vdi);
-        w = (0.45 + 2.4 * Math.pow(u0, 2.6)) * qGate * Math.exp(-0.26 * r);
-        age = 6.55 + 1.15 * u2;
-        logZ = Math.min(Math.max(0.08 - 0.11 * r, -1.3), 0.22);
+      if (dynMerger) {
+        const sc = dynMerger.scaleFactor;
+        const ovShare = 0.40 * smoothstep01(0.0, 0.85, dynMerger.overlapStrength);
+        if (uRole < ovShare) {
+          const dx = dynMerger.core1[0] - dynMerger.core0[0];
+          const dy = dynMerger.core1[1] - dynMerger.core0[1];
+          const sepCur = Math.max(Math.hypot(dx, dy), 0.25);
+          const px = -dy / sepCur;
+          const py = dx / sepCur;
+          const sArc = (u1 * 2.0 - 1.0) * 0.68;
+          const bow = 0.16 * (1.0 - sArc * sArc);
+          x = dynMerger.overlapCentre[0] + px * sArc + (dx / sepCur) * (bow + g1 * 0.08);
+          y = dynMerger.overlapCentre[1] + py * sArc + (dy / sepCur) * (bow + g2 * 0.08);
+          z = dynMerger.overlapCentre[2] + g3 * 0.06 * sc;
+          sz = (0.011 + 0.018 * Math.pow(u2, 2)) * sc;
+          w = 2.55;
+          age = 6.38 + 0.55 * u2;
+        } else {
+          const pool = dynMerger.gasTracers.length > 0 ? dynMerger.gasTracers : dynMerger.tracers;
+          const tr = pool[(i * 17 + 3) % Math.max(pool.length, 1)]!;
+          x = tr.x + g1 * 0.025 * sc;
+          y = tr.y + g2 * 0.025 * sc;
+          z = tr.z + g3 * 0.018 * sc;
+          sz = (0.010 + 0.016 * Math.pow(u2, 2)) * sc;
+          w = tr.tidalStretch > 2.15 ? 2.15 : tr.tidalStretch > 1.45 ? 0.35 : 1.25;
+          age = tr.tidalStretch > 2.15 ? 6.45 + 0.45 * u1 : 6.55 + 0.90 * u1;
+          logZ = tr.gal === 0 ? 0.0 : -0.22;
+        }
+      } else if (wEllDusty > 1e-3 && uRole < wEllDusty) {
+        // Centaurus A (NGC 5128) Warped Minor-Axis Young Blue OB Cluster Strings!
+        const rEff = Math.max(p.bulgeSize * (1.0 + 0.42 * ctx.wEllip), 0.08);
+        const r = rEff * (0.36 + 1.18 * Math.pow(u1, 0.78));
+        const phi = 2.0 * Math.PI * u2;
+        const wAmp = 0.18 + 0.42 * (p.warpStrength ?? 0.35);
+        const warpTilt = wAmp * Math.pow(r / rEff, 1.38) * Math.sin(phi - 0.42);
+        const lx = r * Math.cos(phi);
+        const ly = r * Math.sin(phi);
+        const lz = warpTilt * rEff + g2 * 0.022 * rEff;
+        const laneTilt = p.prolate ? 1.34 : 1.24 + 0.18 * Math.min(p.warpStrength ?? 0.35, 1.0);
+        const ct = Math.cos(laneTilt);
+        const st = Math.sin(laneTilt);
+        x = lx;
+        y = ct * ly - st * lz;
+        z = st * ly + ct * lz;
+        sz = (0.008 + 0.014 * Math.pow(u0, 2)) * rEff;
+        w = (0.55 + 1.8 * Math.pow(u0, 2.5)) * evalQuench(r);
+        age = 6.55 + 0.95 * u0;
+        logZ = -0.12;
       } else {
-        const r = Math.max(qRad, 0.15) + 2.4 * Math.sqrt(u1);
-        const phi = 2 * Math.PI * u2;
-        x = r * Math.cos(phi);
-        y = r * Math.sin(phi);
-        z = evalDiscWarpZ(ctx, r, phi) + g2 * 0.035;
-        sz = (0.016 + 0.032 * Math.pow(u0, 2)) * (1 + 0.9 * vdi);
-        w = 0.5 + 2.2 * Math.pow(u0, 2.4);
-        age = 6.6 + 1.1 * u0;
-        logZ = p.bulge < 0.08 && p.arms === 0 ? -0.95 : -0.15;
+        const collShare = 0.65 * coll;
+        const ramShare = 0.45 * ram;
+        const sepShare = 0.44 * sepStr;
+        const polarMult = ctx.armsEff === 0 ? 0.88 : 0.48;
+        const polarShare = polarMult * polar;
+        const barShare = 0.22 * Math.min(Math.max(p.bar, 0), 1.0) * (1.0 - ctx.wEllip);
+
+        let cursor = collShare;
+        if (collShare > 1e-4 && uRole < cursor) {
+          // Cartwheel Expanding Shock Age Stratification: youngest OB right at outer rim r=2.37, older trailing inward!
+          const phi = 2 * Math.PI * u1;
+          const drBehind = 0.42 * Math.pow(u2, 1.5);
+          const r = 2.38 - drBehind + g1 * 0.032;
+          x = r * Math.cos(phi);
+          y = r * Math.sin(phi);
+          z = g2 * 0.020;
+          sz = 0.012 + 0.018 * u0;
+          w = (1.85 - 0.85 * (drBehind / 0.42)) * evalQuench(r);
+          age = 6.38 + 2.1 * drBehind;
+          logZ = -0.25;
+        } else if (ramShare > 1e-4 && uRole < (cursor += ramShare)) {
+          const cRam = Math.cos(ctx.ramAngleRad);
+          const sRam = Math.sin(ctx.ramAngleRad);
+          const tentId = i % 6;
+          const latBase = ((tentId - 2.5) / 2.5) * 0.92;
+          const dist = 0.55 + 3.75 * Math.pow(u1, 0.9);
+          const lat =
+            latBase * (1 + 0.14 * dist) + 0.11 * Math.sin(dist * 2.6 + tentId * 1.7) + g1 * 0.048;
+          x = cRam * dist - sRam * lat;
+          y = sRam * dist + cRam * lat;
+          z = -0.14 * dist + g2 * 0.035;
+          sz = 0.012 + 0.016 * u2;
+          w = 1.28 * Math.exp(-0.18 * dist);
+          age = 6.55 + 0.78 * (dist / 4.3);
+        } else if (sepShare > 1e-4 && uRole < (cursor += sepShare)) {
+          const sepSafe = Math.max(sep, 0.35);
+          const mAng = ((p.mergerAngleDeg ?? 38) * Math.PI) / 180;
+          const cx = sepSafe * Math.cos(mAng);
+          const cy = sepSafe * Math.sin(mAng);
+          const cz = sepSafe * 0.16 * Math.sin(mAng * 1.5);
+          const t = u1 < 0.6 ? 0.25 + 0.5 * u2 : 0.85 + 0.3 * u2;
+          const bow = 0.2 * sepSafe * Math.sin(Math.PI * Math.min(t, 1.0));
+          x = t * cx - Math.sin(mAng) * bow + g1 * 0.20;
+          y = t * cy + Math.cos(mAng) * bow + g2 * 0.20;
+          z = t * cz + g3 * 0.07;
+          sz = 0.013 + 0.020 * Math.pow(u2, 2);
+          w = 1.95;
+          age = 6.50 + 0.65 * u1;
+        } else if (polarShare > 1e-4 && uRole < (cursor += polarShare)) {
+          // Polar-Ring 2-Arm Sapphire OB Clusters (NGC 4650A — fixes missing polarRing OB branch!)
+          const tilt = ((p.polarTiltDeg ?? 84) * Math.PI) / 180;
+          const ct = Math.cos(tilt);
+          const st = Math.sin(tilt);
+          const r = 1.48 + 0.84 * u2 + g1 * 0.045;
+          const armP = (i % 2) * Math.PI + 3.2 * Math.log(Math.max(r / 1.5, 0.2));
+          const phi = u1 < 0.70 ? armP + g2 * 0.18 : 2 * Math.PI * u1;
+          const ly = r * Math.sin(phi);
+          const lz = 0.06 * (r - 1.5) * Math.sin(phi) + g3 * 0.024;
+          x = r * Math.cos(phi);
+          y = ct * ly - st * lz;
+          z = st * ly + ct * lz;
+          sz = 0.012 + 0.016 * u0;
+          w = 1.35;
+          age = 6.55 + 0.85 * u0;
+          logZ = -0.35;
+        } else if (barShare > 1e-4 && uRole < (cursor += barShare)) {
+          // Orthogonal x2 ILR Nuclear Super-Star-Cluster Ring (60%) + Hooked Bar-Tip Ansae SSCs (40%)!
+          const bLen = Math.max(p.barLen, 0.25);
+          const cB = Math.cos(ctx.barAngleRad);
+          const sB = Math.sin(ctx.barAngleRad);
+          const aX2 = 0.17 * bLen;
+          const bX2 = 0.76 * aX2;
+          if (u1 < 0.60) {
+            const th = 2.0 * Math.PI * u2;
+            const lx = (bX2 + g1 * 0.014 * bLen) * Math.cos(th);
+            const ly = (aX2 + g2 * 0.014 * bLen) * Math.sin(th);
+            x = cB * lx - sB * ly;
+            y = sB * lx + cB * ly;
+            z = g3 * 0.014;
+            const twinPeaks = 1.0 + 0.85 * Math.pow(Math.cos(th - (Math.PI * 0.5 - 0.35 * chi)), 2);
+            sz = 0.0055 + 0.0065 * u0;
+            w = 1.90 * twinPeaks * evalQuench(Math.hypot(x, y));
+            age = 6.45 + 0.80 * u0;
+            logZ = 0.12;
+          } else {
+            const tipSign = i % 2 === 0 ? 1 : -1;
+            const uTip = 0.88 + 0.12 * u2;
+            const lx = tipSign * bLen * uTip + g1 * 0.045;
+            const ly = chi * tipSign * barHook(uTip) * bLen + g2 * 0.045;
+            x = cB * lx - sB * ly;
+            y = sB * lx + cB * ly;
+            z = g3 * 0.016;
+            sz = 0.009 + 0.012 * u0;
+            w = 1.65 * evalQuench(Math.hypot(x, y));
+            age = 6.55 + 0.85 * u0;
+          }
+        } else if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35) {
+          // Age-Coupled Roberts/Egusa Kinematic OB Drift + Flocculent Wavelet OB Clusters!
+          const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
+          const rMin = 0.14 + ctx.wBar * (barTipRadius(ctx) - 0.14);
+          const r = rMin + (3.25 - Math.min(rMin, 2.5)) * Math.pow(u1, 0.80);
+
+          if (ctx.wFlocc > 0.15 && u0 < 0.72 * ctx.wFlocc && ctx.flocWavelets.length > 0) {
+            const fw = ctx.flocWavelets[i % ctx.flocWavelets.length]!;
+            const dPhi = (u1 * 2.0 - 1.0) * fw.dPhiHalf * 1.15;
+            const phi = fw.phi0 + dPhi;
+            const rFl = Math.max(
+              0.16,
+              fw.r0 * Math.exp(chi * dPhi * fw.tanPitchLocal) + 0.022 + g1 * fw.sigR * 0.52,
+            );
+            x = rFl * Math.cos(phi);
+            y = rFl * Math.sin(phi);
+            z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.024;
+            sz = (0.009 + 0.016 * Math.pow(u2, 2.2)) * (1 + 0.6 * vdi);
+            w = (0.45 + 2.2 * Math.pow(u2, 2.5)) * evalQuench(rFl) * Math.exp(-0.26 * rFl);
+            age = 6.55 + 1.15 * u2;
+            logZ = Math.min(Math.max(0.08 - 0.11 * rFl, -1.3), 0.22);
+          } else {
+            const armK = i % ctx.armsEff;
+            const kin = evalSpiralKinematics(ctx, r);
+            age = 6.45 + 1.25 * u2; // 2.8 Myr .. 50 Myr
+            const tMyr = Math.min(Math.pow(10.0, age - 6.0), 45.0);
+            const tDyn = 0.25 + tMyr * 0.032; // collapse + drift in 20 Myr dynamical units
+            const phaseOb = kin.dustPhaseRad + kin.driftPerUnitTime * tDyn;
+            const dispSpread = ((0.035 + 0.0032 * tMyr + 0.095 * p.flocc) / Math.max(r, 0.45)) * (2.0 - aBlend);
+            const phiTarget = spiralArmAngleAtR(ctx, armK, r, phaseOb);
+            const phiDisc = 2.0 * Math.PI * u0;
+            const phi = phiDisc + aBlend * wrapAnglePi(phiTarget + g1 * dispSpread - phiDisc);
+            x = r * Math.cos(phi);
+            y = r * Math.sin(phi);
+            z = evalDiscWarpZ(ctx, r, phi) + g2 * 0.024;
+            sz = (0.010 + 0.018 * Math.pow(u0, 2.2)) * (1 + 0.7 * vdi);
+            const shockMod = 1.0 - aBlend + aBlend * (0.32 + 0.78 * kin.shockGate);
+            w = (0.45 + 2.4 * Math.pow(u0, 2.6)) * shockMod * evalQuench(r) * Math.exp(-0.26 * r);
+            logZ = Math.min(Math.max(0.08 - 0.11 * r, -1.3), 0.22);
+          }
+        } else {
+          const r = 0.15 + 2.4 * Math.sqrt(u1);
+          const phi = 2 * Math.PI * u2;
+          x = r * Math.cos(phi) + 0.28 * (p.lopsidedM1 ?? 0);
+          y = r * Math.sin(phi);
+          z = evalDiscWarpZ(ctx, r, phi) + g2 * 0.035;
+          const irrBoost = Math.max(vdi, p.irregularMode ?? 0);
+          sz = (0.012 + 0.024 * Math.pow(u0, 2)) * (1 + 0.9 * irrBoost);
+          w = (0.5 + 2.2 * Math.pow(u0, 2.4)) * evalQuench(r);
+          age = 6.55 + 1.15 * u0;
+          logZ = -0.15 - 0.80 * (1.0 - smoothstep01(0.02, 0.18, p.bulge)) * (ctx.armsEff === 0 ? 1 : 0);
+        }
       }
 
-      w = Math.max(w, 1e-4);
-      recs.push({ x, y, z, sz, w, age, logZ, id });
-      wSum += w;
+      w = Math.max(w, 1e-5);
+      wMaxSum += w;
+
+      if (i < nObActive) {
+        const o = i * OB_STRIDE;
+        scratch[o + 0] = x;
+        scratch[o + 1] = y;
+        scratch[o + 2] = z;
+        scratch[o + 3] = sz;
+        scratch[o + 4] = w;
+        scratch[o + 5] = age;
+        scratch[o + 6] = logZ;
+        scratch[o + 7] = id;
+      }
     }
 
-    if (wSum > 1e-9) {
-      for (const r of recs) {
-        writer.emit({
-          x: r.x,
-          y: r.y,
-          z: r.z,
-          sx: r.sz,
-          sy: r.sz,
-          sz: r.sz * 0.85,
-          qx: 0,
-          qy: 0,
-          qz: 0,
-          qw: 1,
-          lum1e6Lsun: (remLum * r.w) / wSum,
-          u0: r.age,
-          u1: r.logZ,
-          tauV0: 0,
-          microDetail: 0.85,
-          dustOrNeb: r.age < 6.8 ? 0.18 : 0.0,
-          clsId: 1,
-          component: SplatComponent.CLUMP,
-          archetype: SplatArchetype.STAR_CLUSTER,
-          seedId: 80000 + r.id,
+    const denomOb = Math.max(wMaxSum, 1e-12);
+    for (let i = 0; i < nObActive; i++) {
+      const o = i * OB_STRIDE;
+      const entrance = exact ? 1.0 : Math.min(Math.max(nObEff - i, 0.0), 1.0);
+      const lum = entrance * ((budgets.obLum1e6LsunR * (scratch[o + 4] ?? 1)) / denomOb);
+      if (lum <= 1e-9) continue;
+
+      const rx = scratch[o + 0] ?? 0;
+      const ry = scratch[o + 1] ?? 0;
+      const rz = scratch[o + 2] ?? 0;
+      const rSz = scratch[o + 3] ?? 0.012;
+      const rAge = scratch[o + 5] ?? 6.8;
+      const rLogZ = scratch[o + 6] ?? 0.0;
+
+      // Register Young OB / Super-Star Cluster anchor (`kind = 1`) for EFF fractal & binary trapezia resolution!
+      if (ctx.anchors.length < 1600 && entrance > 0.35) {
+        ctx.anchors.push({
+          x: rx,
+          y: ry,
+          z: rz,
+          radius: rSz * 2.8,
+          lum1e6Lsun: lum,
+          logAge: rAge,
+          logZ: rLogZ,
+          kind: 1,
         });
       }
+
+      writer.emit({
+        x: rx,
+        y: ry,
+        z: rz,
+        sx: rSz,
+        sy: rSz,
+        sz: rSz * 0.85,
+        qx: 0,
+        qy: 0,
+        qz: 0,
+        qw: 1,
+        lum1e6Lsun: lum,
+        u0: rAge,
+        u1: rLogZ,
+        tauV0: 0,
+        microDetail: 0.85,
+        dustOrNeb: rAge < 6.75 ? 0.16 : 0.0,
+        clsId: 1,
+        component: SplatComponent.CLUMP,
+        archetype: SplatArchetype.STAR_CLUSTER,
+        seedId: 80000 + i,
+      });
     }
   }
 }

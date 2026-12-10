@@ -30,8 +30,14 @@ export interface CameraState {
   fovYDeg?: number;
   /** Fly translation speed in h_R / second (scroll wheel scales multiplicatively). */
   flySpeed?: number;
-  /** Pinhole near-plane clip distance in h_R (default 0.035). */
+  /** Pinhole near-plane clip distance in h_R (default 0.015). */
   nearClip?: number;
+  /** Explicit Q/E roll bank angle in radians for horizon-stabilized Fly Mode (0 = level horizon). */
+  flyBankRad?: number;
+  /** If true, uses unconstrained zero-G spacecraft local pitch/yaw instead of horizon-stabilized look. */
+  freeZeroGFly?: boolean;
+  /** If true (default), zooming past 12x in Orbit smoothly couples 3D weak perspective for interior feel. */
+  autoPersp?: boolean;
 }
 
 export interface FlyInputState {
@@ -59,8 +65,11 @@ export function defaultCamera(width = 512, height = 512): CameraState {
     flyPos: [0, -5.2, 4.2],
     flyQuat: [0, 0, 0, 1],
     fovYDeg: 55,
-    flySpeed: 2.2,
-    nearClip: 0.02,
+    flySpeed: 1.8,
+    nearClip: 0.015,
+    flyBankRad: 0,
+    freeZeroGFly: false,
+    autoPersp: true,
   };
 }
 
@@ -217,22 +226,45 @@ export function enterFlyFromOrbit(cam: CameraState): void {
     (cam.panGal[2] ?? 0) + dEye * backZ,
   ];
   cam.flyQuat = mat3ToQuat(rOrbit);
-  cam.nearClip = cam.nearClip ?? 0.035;
-  cam.flySpeed = cam.flySpeed ?? 2.2;
+  // Extract exact horizon bank angle around forward (-back) so Horizon-Stabilized Fly starts with 0.000 deg jump!
+  const fx = -backX;
+  const fy = -backY;
+  const fz = -backZ;
+  const horizLen = Math.hypot(fx, fy);
+  if (horizLen > 1e-4) {
+    // Right-handed SO(3) horizon frame: r0 = normalize(Z_world x f) = (-fy, fx, 0) / horizLen; d0 = r0 x f
+    const r0x = -fy / horizLen;
+    const r0y = fx / horizLen;
+    const d0x = r0y * fz;
+    const d0y = -r0x * fz;
+    const d0z = r0x * fy - r0y * fx;
+    const rx = rOrbit[0] ?? 1;
+    const ry = rOrbit[1] ?? 0;
+    const rz = rOrbit[2] ?? 0;
+    const cosB = rx * r0x + ry * r0y;
+    const sinB = rx * d0x + ry * d0y + rz * d0z;
+    cam.flyBankRad = Math.atan2(sinB, cosB);
+  } else {
+    cam.flyBankRad = (-cam.paDeg * Math.PI) / 180;
+  }
+  cam.nearClip = cam.nearClip ?? 0.015;
+  cam.flySpeed = cam.flySpeed ?? 1.8;
   cam.fovYDeg = cam.fovYDeg ?? 55;
   cam.mode = 'fly';
 }
 
-/** Transition 6-DOF Fly -> Orbit around the look-at point closest to galaxy origin. */
+/** Transition 6-DOF Fly -> Orbit around the nearest 3D look-ray point without snapping away when inside the galaxy. */
 export function enterOrbitFromFly(cam: CameraState): void {
   const r = cameraRotationMatrix(cam);
   const eye = cam.flyPos ?? [0, -5, 4];
   const fwdX = -(r[6] ?? 0);
   const fwdY = -(r[7] ?? 0);
   const fwdZ = -(r[8] ?? -1);
-  // Project galaxy origin onto camera look ray to pick natural orbit pivot distance
+  // Project galaxy origin onto camera look ray; if inside the galaxy, keep a local focal distance instead of snapping to 6.0!
   const tClosest = -(eye[0] * fwdX + eye[1] * fwdY + eye[2] * fwdZ);
-  const dEye = Math.min(Math.max(tClosest > 0.4 ? tClosest : 6.0, 0.5), 30.0);
+  const rEye = Math.hypot(eye[0], eye[1], eye[2]);
+  const fallbackD = Math.min(Math.max(rEye * 0.45, 0.08), 6.0);
+  const dEye = Math.min(Math.max(tClosest > 0.04 ? tClosest : fallbackD, 0.04), 35.0);
   cam.panGal = [eye[0] + dEye * fwdX, eye[1] + dEye * fwdY, eye[2] + dEye * fwdZ];
 
   const backX = r[6] ?? 0;
@@ -243,9 +275,10 @@ export function enterOrbitFromFly(cam: CameraState): void {
   if (Math.hypot(backX, backY) > 1e-4) {
     cam.azDeg = Number(((Math.atan2(backX, backY) * 180) / Math.PI).toFixed(3));
   }
+  cam.paDeg = Number((((-(cam.flyBankRad ?? 0) * 180) / Math.PI) % 360).toFixed(2));
   const focalPx = cameraFocalPx(cam);
   const basePx = cam.baseScale256 * (Math.min(cam.width, cam.height) / 256);
-  cam.zoom = Number(Math.min(Math.max(focalPx / Math.max(dEye * basePx, 1e-3), 0.18), 96.0).toFixed(4));
+  cam.zoom = Number(Math.min(Math.max(focalPx / Math.max(dEye * basePx, 1e-4), 0.08), 4096.0).toFixed(4));
   cam.mode = 'orbit';
 }
 
@@ -285,8 +318,8 @@ export function panOrbitScreenDelta(cam: CameraState, dxPx: number, dyPx: number
 }
 
 /**
- * Intersect a screen pixel `(px, py)` with the 3D galaxy disc midplane (`z_gal = 0`) when viewing
- * away from edge-on, or shift in the active camera view plane when near edge-on (`|R_z.z| <= 0.14`).
+ * Intersect a screen pixel `(px, py)` with the 3D galaxy density peak along the view ray
+ * (works cleanly at all inclinations including 82..98 deg razor edge-on, warps, and mergers!).
  */
 export function screenPointToGalaxyTarget3D(
   cam: CameraState,
@@ -300,17 +333,36 @@ export function screenPointToGalaxyTarget3D(
   const ox = (cam.panGal[0] ?? 0) + vx * (r[0] ?? 1) + vy * (r[3] ?? 0);
   const oy = (cam.panGal[1] ?? 0) + vx * (r[1] ?? 0) + vy * (r[4] ?? 1);
   const oz = (cam.panGal[2] ?? 0) + vx * (r[2] ?? 0) + vy * (r[5] ?? 0);
+  const bx = r[6] ?? 0;
+  const by = r[7] ?? 0;
   const bz = r[8] ?? 1;
-  if (Math.abs(bz) > 0.14) {
-    const t = Math.min(Math.max(-oz / bz, -12.0), 12.0);
-    return [ox + t * (r[6] ?? 0), oy + t * (r[7] ?? 0), oz + t * bz];
+
+  // Sample 25 points along the ray around closest approach to galaxy origin to find highest 3D disc+bulge weight
+  const t0 = -(ox * bx + oy * by + oz * bz);
+  let bestT = t0;
+  let bestScore = -1;
+  for (let k = -12; k <= 12; k++) {
+    const t = t0 + k * 0.22;
+    const gx = ox + t * bx;
+    const gy = oy + t * by;
+    const gz = oz + t * bz;
+    const rCyl = Math.hypot(gx, gy);
+    const r3 = Math.hypot(rCyl, gz);
+    const discW = Math.exp(-rCyl * 0.85) * Math.exp(-Math.abs(gz) / 0.085);
+    const bulgeW = 0.65 * Math.exp(-2.2 * Math.pow(Math.max(r3, 0.02), 0.5));
+    const score = discW + bulgeW;
+    if (score > bestScore) {
+      bestScore = score;
+      bestT = t;
+    }
   }
-  return [ox, oy, oz];
+  const tClamped = Math.min(Math.max(bestT, -14.0), 14.0);
+  return [ox + tClamped * bx, oy + tClamped * by, oz + tClamped * bz];
 }
 
 /**
- * Cursor-anchored Orbit wheel zoom up to 96x so zooming into a spiral arm, cluster, or nebula
- * keeps the feature under the mouse cursor stationary on screen.
+ * Cursor-anchored multi-decade Orbit wheel zoom (0.08x .. 4,096x) so zooming into a spiral arm,
+ * star cluster, or nebula keeps the feature under the mouse cursor stationary on screen.
  */
 export function zoomOrbitAtScreenPoint(
   cam: CameraState,
@@ -318,8 +370,8 @@ export function zoomOrbitAtScreenPoint(
   px: number,
   py: number,
 ): void {
-  const prevZoom = Math.max(cam.zoom, 0.18);
-  const nextZoom = Number(Math.min(Math.max(prevZoom * factor, 0.18), 96.0).toFixed(4));
+  const prevZoom = Math.max(cam.zoom, 0.08);
+  const nextZoom = Number(Math.min(Math.max(prevZoom * factor, 0.08), 4096.0).toFixed(4));
   if (Math.abs(nextZoom - prevZoom) < 1e-6) return;
 
   const r = cameraRotationMatrix(cam);
@@ -328,7 +380,6 @@ export function zoomOrbitAtScreenPoint(
   const dy = py - 0.5 * cam.height;
   cam.zoom = nextZoom;
   const sNext = Math.max(cameraScalePx(cam), 1e-4);
-  // Keep p_view under cursor fixed: delta_pan = dx * (1/sPrev - 1/sNext) * r0 + dy * (1/sPrev - 1/sNext) * r1
   const k = 1.0 / sPrev - 1.0 / sNext;
   cam.panGal = [
     (cam.panGal[0] ?? 0) + dx * k * (r[0] ?? 1) + dy * k * (r[3] ?? 0),
@@ -337,7 +388,11 @@ export function zoomOrbitAtScreenPoint(
   ];
 }
 
-/** Advance 6-DOF Fly camera by `dtSec` under WASD + Space/Shift + Q/E Roll + Mouse-Look. */
+/**
+ * Advance 6-DOF Fly camera by `dtSec` under WASD + Space/Shift + Q/E Roll + Mouse-Look.
+ * Fixes horizontal yaw sign (+dx -> look right) and defaults to Horizon-Stabilized look
+ * (zero uncommanded roll drift on circular mouse motion, with explicit Q/E roll banking).
+ */
 export function stepFlyCamera(cam: CameraState, input: FlyInputState, dtSec: number): boolean {
   if (cam.mode !== 'fly') return false;
   const dt = Math.min(Math.max(dtSec, 0), 0.1);
@@ -356,71 +411,160 @@ export function stepFlyCamera(cam: CameraState, input: FlyInputState, dtSec: num
   let bz = r[8] ?? 1;
 
   let moved = false;
-  const rollAngle = input.roll * 1.85 * dt; // Q / E roll rad
-  const yaw = input.yawDeltaRad;
-  const pitch = input.pitchDeltaRad;
+  const rollAngle = input.roll * 1.85 * dt; // Q (-1) = CCW, E (+1) = CW
+  const yaw = input.yawDeltaRad; // +dx = look RIGHT
+  const pitch = input.pitchDeltaRad; // +dy = look DOWN, -dy = look UP
 
   if (Math.abs(yaw) > 1e-7 || Math.abs(pitch) > 1e-7 || Math.abs(rollAngle) > 1e-7) {
     moved = true;
-    // 1. Yaw in camera local frame (rotate right & back around down axis)
-    if (Math.abs(yaw) > 1e-7) {
-      const cy = Math.cos(yaw);
-      const sy = Math.sin(yaw);
-      const nrx = cy * rx - sy * bx;
-      const nry = cy * ry - sy * by;
-      const nrz = cy * rz - sy * bz;
-      bx = sy * rx + cy * bx;
-      by = sy * ry + cy * by;
-      bz = sy * rz + cy * bz;
-      rx = nrx;
-      ry = nry;
-      rz = nrz;
-    }
-    // 2. Pitch in camera local frame (rotate down & back around right axis)
-    if (Math.abs(pitch) > 1e-7) {
-      const cp = Math.cos(pitch);
-      const sp = Math.sin(pitch);
-      const ndx = cp * dx + sp * bx;
-      const ndy = cp * dy + sp * by;
-      const ndz = cp * dz + sp * bz;
-      bx = -sp * dx + cp * bx;
-      by = -sp * dy + cp * by;
-      bz = -sp * dz + cp * bz;
-      dx = ndx;
-      dy = ndy;
-      dz = ndz;
-    }
-    // 3. Roll around forward (-back) axis (Q = counter-clockwise, E = clockwise)
-    if (Math.abs(rollAngle) > 1e-7) {
-      const cr = Math.cos(rollAngle);
-      const sr = Math.sin(rollAngle);
-      const nrx = cr * rx + sr * dx;
-      const nry = cr * ry + sr * dy;
-      const nrz = cr * rz + sr * dz;
-      dx = -sr * rx + cr * dx;
-      dy = -sr * ry + cr * dy;
-      dz = -sr * rz + cr * dz;
-      rx = nrx;
-      ry = nry;
-      rz = nrz;
-    }
 
-    // Re-orthonormalise rows via Gram-Schmidt so det(R_cam) === +1 forever
-    const rn = Math.max(Math.hypot(rx, ry, rz), 1e-9);
-    rx /= rn;
-    ry /= rn;
-    rz /= rn;
-    const dotRD = rx * dx + ry * dy + rz * dz;
-    dx -= dotRD * rx;
-    dy -= dotRD * ry;
-    dz -= dotRD * rz;
-    const dn = Math.max(Math.hypot(dx, dy, dz), 1e-9);
-    dx /= dn;
-    dy /= dn;
-    dz /= dn;
-    bx = ry * dz - rz * dy;
-    by = rz * dx - rx * dz;
-    bz = rx * dy - ry * dx;
+    if (!cam.freeZeroGFly) {
+      // --- Horizon-Stabilized FPS / SpaceEngine Mode (zero circular-mouse roll drift!) ---
+      let fx = -bx;
+      let fy = -by;
+      let fz = -bz;
+      let bank = (cam.flyBankRad ?? 0) + rollAngle;
+      if (bank > Math.PI) bank -= 2 * Math.PI;
+      if (bank < -Math.PI) bank += 2 * Math.PI;
+      cam.flyBankRad = bank;
+
+      // Apply mouse displacement in current banked screen axes (dx > 0 -> +right, dy > 0 -> +down),
+      // then reconstruct clean horizon-level frame + explicit bank angle!
+      if (Math.abs(yaw) > 1e-7) {
+        const cy = Math.cos(yaw);
+        const sy = Math.sin(yaw);
+        // Rotate around banked up axis (-d) or world Z when near level so horizontal drag moves strictly right on screen
+        const nfx = cy * fx + sy * rx;
+        const nfy = cy * fy + sy * ry;
+        const nfz = cy * fz + sy * rz;
+        const fn = Math.max(Math.hypot(nfx, nfy, nfz), 1e-9);
+        fx = nfx / fn;
+        fy = nfy / fn;
+        fz = nfz / fn;
+      }
+      if (Math.abs(pitch) > 1e-7) {
+        // Re-orthogonalize current right-handed horizon frame (r0 = Z_world x f, d0 = r0 x f) before pitching
+        let r0x = -fy;
+        let r0y = fx;
+        const r0z = 0;
+        let r0n = Math.hypot(r0x, r0y);
+        if (r0n < 1e-5) {
+          r0x = 1;
+          r0y = 0;
+          r0n = 1;
+        }
+        r0x /= r0n;
+        r0y /= r0n;
+        const d0x = r0y * fz;
+        const d0y = -r0x * fz;
+        const d0z = r0x * fy - r0y * fx;
+        const cb = Math.cos(bank);
+        const sb = Math.sin(bank);
+        const curDx = -sb * r0x + cb * d0x;
+        const curDy = -sb * r0y + cb * d0y;
+        const curDz = -sb * r0z + cb * d0z;
+
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+        let nfx = cp * fx + sp * curDx;
+        let nfy = cp * fy + sp * curDy;
+        let nfz = cp * fz + sp * curDz;
+        const fn = Math.max(Math.hypot(nfx, nfy, nfz), 1e-9);
+        nfx /= fn;
+        nfy /= fn;
+        nfz /= fn;
+        // Clamp zenith/nadir within 89.3 deg of world +/-Z so horizon never flips involuntarily
+        const maxZ = Math.sin((89.3 * Math.PI) / 180);
+        if (Math.abs(nfz) <= maxZ || Math.abs(nfz) < Math.abs(fz)) {
+          fx = nfx;
+          fy = nfy;
+          fz = nfz;
+        }
+      }
+
+      // Build exact zero-drift right-handed SO(3) horizon frame (r0 = normalize(Z_world x f), d0 = r0 x f) + explicit Q/E bank
+      let r0x = -fy;
+      let r0y = fx;
+      let r0n = Math.hypot(r0x, r0y);
+      if (r0n < 1e-5) {
+        r0x = 1;
+        r0y = 0;
+        r0n = 1;
+      }
+      r0x /= r0n;
+      r0y /= r0n;
+      const d0x = r0y * fz;
+      const d0y = -r0x * fz;
+      const d0z = r0x * fy - r0y * fx;
+      const cb = Math.cos(bank);
+      const sb = Math.sin(bank);
+      rx = cb * r0x + sb * d0x;
+      ry = cb * r0y + sb * d0y;
+      rz = sb * d0z;
+      dx = -sb * r0x + cb * d0x;
+      dy = -sb * r0y + cb * d0y;
+      dz = cb * d0z;
+      bx = -fx;
+      by = -fy;
+      bz = -fz;
+    } else {
+      // --- Unconstrained 6-DOF Zero-G Spacecraft Mode (fixed +yaw -> look right!) ---
+      if (Math.abs(yaw) > 1e-7) {
+        const cy = Math.cos(yaw);
+        const sy = Math.sin(yaw);
+        const nrx = cy * rx + sy * bx;
+        const nry = cy * ry + sy * by;
+        const nrz = cy * rz + sy * bz;
+        bx = -sy * rx + cy * bx;
+        by = -sy * ry + cy * by;
+        bz = -sy * rz + cy * bz;
+        rx = nrx;
+        ry = nry;
+        rz = nrz;
+      }
+      if (Math.abs(pitch) > 1e-7) {
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+        const ndx = cp * dx + sp * bx;
+        const ndy = cp * dy + sp * by;
+        const ndz = cp * dz + sp * bz;
+        bx = -sp * dx + cp * bx;
+        by = -sp * dy + cp * by;
+        bz = -sp * dz + cp * bz;
+        dx = ndx;
+        dy = ndy;
+        dz = ndz;
+      }
+      if (Math.abs(rollAngle) > 1e-7) {
+        const cr = Math.cos(rollAngle);
+        const sr = Math.sin(rollAngle);
+        const nrx = cr * rx + sr * dx;
+        const nry = cr * ry + sr * dy;
+        const nrz = cr * rz + sr * dz;
+        dx = -sr * rx + cr * dx;
+        dy = -sr * ry + cr * dy;
+        dz = -sr * rz + cr * dz;
+        rx = nrx;
+        ry = nry;
+        rz = nrz;
+      }
+
+      const rn = Math.max(Math.hypot(rx, ry, rz), 1e-9);
+      rx /= rn;
+      ry /= rn;
+      rz /= rn;
+      const dotRD = rx * dx + ry * dy + rz * dz;
+      dx -= dotRD * rx;
+      dy -= dotRD * ry;
+      dz -= dotRD * rz;
+      const dn = Math.max(Math.hypot(dx, dy, dz), 1e-9);
+      dx /= dn;
+      dy /= dn;
+      dz /= dn;
+      bx = ry * dz - rz * dy;
+      by = rz * dx - rx * dz;
+      bz = rx * dy - ry * dx;
+    }
 
     cam.flyQuat = mat3ToQuat(new Float32Array([rx, ry, rz, dx, dy, dz, bx, by, bz]));
   }
@@ -440,8 +584,11 @@ export function stepFlyCamera(cam: CameraState, input: FlyInputState, dtSec: num
       vy /= vn;
       vz /= vn;
     }
-    const step = (cam.flySpeed ?? 2.2) * dt;
     const pos = cam.flyPos ?? [0, -5, 4];
+    // Proximity-adaptive speed damping inside thin disc / dense core so deep cluster exploration stays silky smooth!
+    const distDisc = Math.hypot(Math.max(Math.hypot(pos[0], pos[1]) - 2.6, 0), pos[2] * 3.2);
+    const proxFactor = Math.min(Math.max(0.18 + 0.42 * distDisc, 0.18), 1.35);
+    const step = (cam.flySpeed ?? 1.8) * proxFactor * dt;
     cam.flyPos = [pos[0] + vx * step, pos[1] + vy * step, pos[2] + vz * step];
   }
   return moved;

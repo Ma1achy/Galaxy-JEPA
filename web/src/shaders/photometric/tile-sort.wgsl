@@ -10,8 +10,8 @@
 @group(0) @binding(3) var<storage, read_write> tile_caps: array<u32>;
 @group(0) @binding(4) var<storage, read_write> tile_entries: array<vec2<u32>>;
 
-var<workgroup> sh_keys: array<u32, 4096>;
-var<workgroup> sh_vals: array<u32, 4096>;
+var<workgroup> sh_keys: array<u32, 2048>;
+var<workgroup> sh_vals: array<u32, 2048>;
 
 @compute @workgroup_size(256)
 fn main(

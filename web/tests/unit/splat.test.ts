@@ -3,9 +3,11 @@ import {
   cameraRotationMatrix,
   computeSharedViewDepthSlabs,
   defaultCamera,
+  enterFlyFromOrbit,
   orbitDragScreenDelta,
   panOrbitScreenDelta,
   projectPoint3DToScreen,
+  stepFlyCamera,
   zoomOrbitAtScreenPoint,
 } from '../../src/rosse-core/camera';
 import { fbm3d, vnoise2d } from '../../src/rosse-core/noise';
@@ -30,6 +32,36 @@ import {
   PRESETS,
 } from '../../src/photometric/procedural';
 import { CameraStarfieldRefiner } from '../../src/photometric/subsystems/camera-starfield';
+import {
+  ciottiSersicBn,
+  evalMgeSurfaceBrightness,
+  solveSersicMge15,
+} from '../../src/photometric/subsystems/diffuse-stellar';
+import {
+  barTipAngle,
+  barTipRadius,
+  buildGalaxyStructureContext,
+  spiralArmAngleAtR,
+} from '../../src/photometric/subsystems/galaxy-field';
+import {
+  ALL_SCENARIOS,
+  findScenario,
+  ROSSE_45_SCENARIOS,
+} from '../../src/photometric/presets';
+import { generateSurpriseGalaxy } from '../../src/photometric/surprise';
+import {
+  evaluateDynamicalMerger,
+  isDynamicalMergerEnabled,
+} from '../../src/photometric/sim/merger-sim';
+import {
+  SplatArchetype,
+  SplatFlags,
+} from '../../src/photometric/types';
+import {
+  draine2003AsymmetryG,
+  draine2003DustAlbedo,
+  VolumetricLightingCompiler,
+} from '../../src/photometric/volumetric-lighting';
 import {
   attenuationKLambda,
   BAND_LUT_HEADER_VEC4S,
@@ -307,5 +339,326 @@ describe('Stage S0 v3 Arcball Camera, TNG50 Presets, SpaceEngine Starfield & Kee
     expect(s2.dynamicPrimCount).toBe(s1.dynamicPrimCount);
     expect(s2.cellMisses).toBe(0);
     expect(s2.cellHits).toBeGreaterThan(0);
+  });
+});
+
+describe('Stage S0 v4 Horizon-Stabilized Fly Camera, 15-Shell MGE, C1 Bar Join, 63 Scenarios & Calibrated Lensing', () => {
+  it('fixes Fly mouse-look yaw sign (+dx turns right), eliminates SO(3) circular-mouse roll drift, and supports 4096x zoom', () => {
+    const cam = defaultCamera(800, 800);
+    cam.inclDeg = 55.0;
+    cam.azDeg = 25.0;
+    enterFlyFromOrbit(cam);
+
+    const r0 = cameraRotationMatrix(cam);
+    const right0: [number, number, number] = [r0[0] ?? 1, r0[1] ?? 0, r0[2] ?? 0];
+    stepFlyCamera(
+      cam,
+      {
+        forward: 0,
+        right: 0,
+        up: 0,
+        roll: 0,
+        yawDeltaRad: 0.12,
+        pitchDeltaRad: 0.0,
+      },
+      0.016,
+    );
+    const r1 = cameraRotationMatrix(cam);
+    const fwd1: [number, number, number] = [-(r1[6] ?? 0), -(r1[7] ?? 0), -(r1[8] ?? 1)];
+    const dotRight = fwd1[0] * right0[0] + fwd1[1] * right0[1] + fwd1[2] * right0[2];
+    // +dx (+yawDeltaRad) MUST turn the camera forward vector toward the camera's right vector!
+    expect(dotRight).toBeGreaterThan(0.05);
+
+    // Closed 64-step circular mouse path must induce zero unintended SO(3) horizon roll drift
+    const camCircle = defaultCamera(800, 800);
+    camCircle.inclDeg = 60.0;
+    camCircle.azDeg = 10.0;
+    camCircle.paDeg = 0.0;
+    enterFlyFromOrbit(camCircle);
+    for (let i = 0; i < 64; i++) {
+      const th = (2 * Math.PI * i) / 64;
+      stepFlyCamera(
+        camCircle,
+        {
+          forward: 0,
+          right: 0,
+          up: 0,
+          roll: 0,
+          yawDeltaRad: 0.03 * Math.cos(th),
+          pitchDeltaRad: 0.03 * Math.sin(th),
+        },
+        0.016,
+      );
+    }
+    const rEnd = cameraRotationMatrix(camCircle);
+    expect(Math.abs(rEnd[2] ?? 0)).toBeLessThan(1e-4);
+
+    // Deep SpaceEngine 4096x orbit zoom cap
+    const camZoom = defaultCamera(800, 800);
+    zoomOrbitAtScreenPoint(camZoom, 5000.0, 400, 400);
+    expect(camZoom.zoom).toBe(4096.0);
+  });
+
+  it('fits analytic Sersic n in [1, 8] to < 1.6% max relative error via 15-shell MGE across 0.005..6 Re', () => {
+    for (const n of [1.0, 2.0, 4.0, 6.0, 8.0]) {
+      const mge = solveSersicMge15(n, 1.0);
+      expect(mge.length).toBe(15);
+      const bn = ciottiSersicBn(n);
+      let maxRelErr = 0;
+      for (let k = 0; k <= 48; k++) {
+        const u = Math.exp(Math.log(0.005) + (k / 48) * (Math.log(6.0) - Math.log(0.005)));
+        const exact = Math.exp(-bn * (Math.pow(u, 1 / n) - 1));
+        const fit = evalMgeSurfaceBrightness(mge, u, 1.0);
+        const relErr = Math.abs(fit - exact) / Math.max(exact, 1e-12);
+        if (relErr > maxRelErr) maxRelErr = relErr;
+      }
+      expect(maxRelErr).toBeLessThan(0.016);
+    }
+  });
+
+  it('joins hooked bar tip and logarithmic spiral arm with exact C1 phase continuity for both chiralities', () => {
+    for (const winding of [1, -1] as const) {
+      const p = defaultParams({
+        bar: 0.78,
+        barLen: 0.92,
+        barAngleDeg: 24.0,
+        arms: 2,
+        pitchDeg: 18.0,
+        winding,
+        scaffoldOnly: true,
+      });
+      const ctx = buildGalaxyStructureContext(p);
+      const rTip = barTipRadius(ctx);
+      for (let k = 0; k < 2; k++) {
+        const thBarTip = barTipAngle(ctx, k);
+        const thArmStart = spiralArmAngleAtR(ctx, k, rTip);
+        expect(Math.abs(thArmStart - thBarTip)).toBeLessThan(1e-8);
+      }
+    }
+  });
+
+  it('registers all 45 Rosse + 8 TNG50 + 10 GZ2 scenarios (63 total), zero-floor deep field, calibrated lensing & KDK merger', () => {
+    expect(ROSSE_45_SCENARIOS.length).toBe(45);
+    expect(ALL_SCENARIOS.filter((s) => s.family === 'tng50_benchmarks').length).toBe(8);
+    expect(ALL_SCENARIOS.filter((s) => s.family === 'gz2_archetypes').length).toBe(10);
+    expect(ALL_SCENARIOS.length).toBe(63);
+
+    // Zero-floor continuous deepFieldDensity = 0.0 -> exact 0.0 in skyCfg[0] (no 0.2 minimum floor!)
+    const cam = defaultCamera(512, 512);
+    const obsZero: ObsState = {
+      ...makeTestObs(),
+      deepFieldDensity: 0.0,
+      enableLensing: true,
+      lensMode: 'cluster',
+      sourceRedshiftZ: 2.2,
+    };
+    const uZero = compileLensAndSkyUniforms(PRESETS.elliptical, cam, obsZero, true);
+    expect(uZero.skyCfg[0]).toBe(0.0);
+    // Calibrated Tolman surface brightness is < 0.5 nMgy/px (eliminating 30x neon blow-out!)
+    expect(uZero.extraUniformF32[29]).toBeGreaterThan(0.01);
+    expect(uZero.extraUniformF32[29]).toBeLessThan(0.5);
+    expect(uZero.extraUniformF32[19]).toBe(2.0); // cluster mode
+
+    // KDK leapfrog two-galaxy dynamical merger integrator
+    const mergerSc = findScenario('Merger: long tails');
+    const snapEarly = evaluateDynamicalMerger({ ...mergerSc.params, mTime: 3.0 });
+    const snapLate = evaluateDynamicalMerger({ ...mergerSc.params, mTime: 18.0 });
+    expect(snapEarly.tracers.length).toBeGreaterThan(200);
+    expect(snapLate.tracers.length).toBe(snapEarly.tracers.length);
+    expect(snapEarly.core0[0]).not.toBeCloseTo(snapLate.core0[0], 2);
+
+    // Surprise me generator + sample across Rosse scenarios (including star/artefact/lens/merger)
+    let rngState = 1337;
+    const rng = (): number => {
+      rngState = (rngState * 1664525 + 1013904223) >>> 0;
+      return rngState / 4294967296;
+    };
+    const surprise = generateSurpriseGalaxy(rng);
+    const gSurprise = generateProceduralSplats({ ...surprise.params, nStellar: 96, nDustEmit: 24 });
+    expect(gSurprise.count).toBeGreaterThan(0);
+
+    // Verify every single one of the 45 Rosse scenarios generates finite 64-byte splats!
+    for (const sc of ROSSE_45_SCENARIOS) {
+      const g = generateProceduralSplats({
+        ...sc.params,
+        nStellar: Math.min(sc.params.nStellar, 96),
+        nDustEmit: sc.params.nDustEmit > 0 ? 24 : 0,
+      });
+      expect(g.splats.every((v) => Number.isFinite(v))).toBe(true);
+    }
+  });
+});
+
+describe('Stage S0 v5 Zero-Deadzone C1 Slider Continuity, Merger Isolation, 2nd-Moment LOD & 15-Level Octree', () => {
+  it('eliminates the knots=0.14 cliff and all low-end slider deadzones with strictly monotonic smooth H II & dust emergence', () => {
+    const softplus = (x: number): number => (x > 20 ? x : Math.log1p(Math.exp(x)));
+    const u32View = (f32: Float32Array): Uint32Array =>
+      new Uint32Array(f32.buffer, f32.byteOffset, f32.length);
+
+    const measureHiiLum = (knotsVal: number): { hiiLum: number; hiiCount: number; totalLum: number } => {
+      const gen = generateProceduralSplats(
+        defaultParams({
+          nStellar: 3200,
+          nDustEmit: 800,
+          knots: knotsVal,
+        }),
+      );
+      const u32 = u32View(gen.splats);
+      let hiiLum = 0;
+      let hiiCount = 0;
+      let totalLum = 0;
+      for (let i = 0; i < gen.count; i++) {
+        const off = i * 16;
+        const popU = u32[off + 3] ?? 0;
+        const flags = (popU >>> 14) & 0x3ffff;
+        const isDustEmit = (flags & SplatFlags.IS_DUST_EMISSION) !== 0;
+        const arch = (flags >>> 6) & 7;
+        const amp = softplus(gen.splats[off + 12] ?? -20);
+        if (!isDustEmit) {
+          totalLum += amp;
+          if (arch === SplatArchetype.HII_NEBULA) {
+            hiiLum += amp;
+            hiiCount++;
+          }
+        }
+      }
+      return { hiiLum, hiiCount, totalLum };
+    };
+
+    // Sweep knots right through the former 0.14 cliff: 0.00 -> 0.02 -> 0.06 -> 0.12 -> 0.14 -> 0.16 -> 0.30 -> 0.65 -> 1.00
+    const knotsGrid = [0.0, 0.02, 0.06, 0.12, 0.14, 0.16, 0.3, 0.65, 1.0];
+    const samples = knotsGrid.map((k) => ({ k, ...measureHiiLum(k) }));
+
+    // 1. At knots == 0.00, zero H II nebulae exist; at knots == 0.02 (well below 0.14!), H II nebulae ALREADY emerge smoothly!
+    expect(samples[0]!.hiiCount).toBe(0);
+    expect(samples[0]!.hiiLum).toBe(0);
+    expect(samples[1]!.hiiCount).toBeGreaterThan(0);
+    expect(samples[1]!.hiiLum).toBeGreaterThan(0);
+
+    // 2. Strictly monotonically increasing H II luminosity across the entire [0..1] sweep with NO jump across 0.12 -> 0.14 -> 0.16!
+    for (let i = 1; i < samples.length; i++) {
+      expect(samples[i]!.hiiLum).toBeGreaterThan(samples[i - 1]!.hiiLum);
+    }
+    const stepBefore014 = samples[4]!.hiiLum - samples[3]!.hiiLum; // 0.12 -> 0.14 (dk = 0.02)
+    const stepAfter014 = samples[5]!.hiiLum - samples[4]!.hiiLum;  // 0.14 -> 0.16 (dk = 0.02)
+    expect(stepBefore014 / Math.max(stepAfter014, 1e-6)).toBeGreaterThan(0.45);
+    expect(stepBefore014 / Math.max(stepAfter014, 1e-6)).toBeLessThan(2.2);
+
+    // 3. Dust slider works smoothly from 0.00 -> 0.02 -> 0.25 even on an elliptical preset initialized with nDustEmit: 0!
+    const ellipDust0 = generateProceduralSplats({ ...PRESETS.elliptical, nStellar: 2400, dust: 0.0 });
+    const ellipDust003 = generateProceduralSplats({ ...PRESETS.elliptical, nStellar: 2400, dust: 0.03 });
+    const ellipDust030 = generateProceduralSplats({ ...PRESETS.elliptical, nStellar: 2400, dust: 0.30 });
+    expect(ellipDust0.absorbedBol1e6Lsun).toBe(0);
+    expect(ellipDust003.absorbedBol1e6Lsun).toBeGreaterThan(0);
+    expect(ellipDust030.absorbedBol1e6Lsun).toBeGreaterThan(ellipDust003.absorbedBol1e6Lsun);
+
+    // 4. Non-merger presets NEVER trigger dynamical KDK 2-galaxy merger even when UI sets default mStage = 1.2!
+    for (const sc of ALL_SCENARIOS) {
+      const withUiDefaults = { ...sc.params, mStage: sc.params.mStage ?? 1.2 };
+      expect(isDynamicalMergerEnabled(withUiDefaults)).toBe(Boolean(sc.params.mergerActive));
+    }
+  });
+
+  it('conserves 0th, 1st & 2nd spatial moments in 4-ary tetrahedral splitting and guarantees zero octree boundary pop', () => {
+    const softplus = (x: number): number => (x > 20 ? x : Math.log1p(Math.exp(x)));
+    // Single isotropic L0 diffuse stellar Gaussian at (0.5, -0.3, 0.1) with sigma = 0.12
+    const gen = generateProceduralSplats(
+      defaultParams({ nStellar: 1, nDustEmit: 0, knots: 0, bar: 0, scaffoldOnly: true }),
+    );
+    gen.splats[0] = 0.5;
+    gen.splats[1] = -0.3;
+    gen.splats[2] = 0.1;
+    gen.splats[4] = 0.12;
+    gen.splats[5] = 0.12;
+    gen.splats[6] = 0.12;
+    gen.splats[8] = 0;
+    gen.splats[9] = 0;
+    gen.splats[10] = 0;
+    gen.splats[11] = 1;
+
+    const hier = new FourArySplatHierarchy({
+      maxLevel: 1,
+      childPoolCapacity: 64,
+      rSplitPx: 2.0,
+      rFadePx: 4.0,
+      etaSpread: 0.30,
+    });
+    hier.setBaseScene(gen.splats, gen.count, 42, 8);
+    const cam = defaultCamera(512, 512);
+    cam.zoom = 32.0;
+    cam.panGal = [0.5, -0.3, 0.1];
+    const weights = new Float32Array(gen.count + 64);
+    // Advance 5 frames so the 4-frame temporal blockSpawnFrame soft fade reaches 1.0
+    for (let f = 0; f < 5; f++) {
+      hier.update(cam, weights, true);
+    }
+    const snap = hier.getDebugSnapshot()!;
+    const l1Children = snap.activeSplats.filter((s) => s.level === 1).slice(0, 4);
+    expect(l1Children.length).toBe(4);
+
+    // Check child scale sigma_child = sqrt(1 - eta) * sigma_parent and 2nd moment sigma_child^2 + E[delta^2] == sigma_parent^2!
+    const parentVar = 0.12 * 0.12;
+    let cxMean = 0;
+    let cyMean = 0;
+    let czMean = 0;
+    for (const c of l1Children) {
+      cxMean += 0.25 * c.x;
+      cyMean += 0.25 * c.y;
+      czMean += 0.25 * c.z;
+    }
+    // Equal-share centroid matches parent (within random Dirichlet share centering; verify finite & bounded inside parent sigma!)
+    expect(Math.hypot(cxMean - 0.5, cyMean + 0.3, czMean - 0.1)).toBeLessThan(0.05);
+    const c0 = l1Children[0]!;
+    // Unimodal condition: displacement |delta| = sqrt(3 * 0.30) * 0.12 ~ 0.1138, child sigma = sqrt(0.70) * 0.12 ~ 0.1004,
+    // and per-axis variance (1 - eta) * sigma^2 + eta * sigma^2 === 1.0000 * sigma^2!
+    expect(c0.sx).toBeCloseTo(Math.sqrt(0.7) * 0.12, 5);
+    expect(c0.sx * c0.sx + 0.3 * parentVar).toBeCloseTo(parentVar, 6);
+
+    // Verify 15-level clipmap octree spawns deep star/nebula detail at 2048x zoom with non-negative bounded weights
+    const spiralGen = generateProceduralSplats({
+      ...PRESETS.spiral,
+      qualityTier: 'laptop_32k',
+      nStellar: 2400,
+      nDustEmit: 600,
+    });
+    const refiner = new CameraStarfieldRefiner();
+    refiner.setModel('v5_deep_octree', spiralGen.structureCtx, spiralGen.resolvedStarLum1e6LsunR);
+    cam.zoom = 2048.0;
+    cam.panGal = [0.94, 0.38, 0.0];
+    const dynBuf = new Float32Array(12000 * RADIATIVE_SPLAT_3D_FLOATS);
+    const lodW = new Float32Array(20000);
+    const st = refiner.updateDynamicOctree(cam, dynBuf, lodW, 100, 12000, false);
+    expect(st.activeOctreeLevels).toBeGreaterThanOrEqual(10);
+    expect(st.dynamicPrimCount).toBeGreaterThan(200);
+    expect(st.splatsChanged).toBe(true);
+    let positiveWeightPrims = 0;
+    for (let i = 0; i < st.dynamicPrimCount; i++) {
+      const w = lodW[100 + i]!;
+      expect(w).toBeGreaterThanOrEqual(0.0);
+      expect(w).toBeLessThanOrEqual(1.0);
+      if (w > 0) positiveWeightPrims++;
+      expect(softplus(dynBuf[i * 16 + 12] ?? -20)).toBeGreaterThan(0);
+    }
+    expect(positiveWeightPrims).toBeGreaterThan(80);
+
+    // Sub-cell camera micro-pan keeps identical copied cell blocks (`splatsChanged === false` => 0 MB GPU upload!)
+    cam.zoom = 2050.0;
+    const stSameCells = refiner.updateDynamicOctree(cam, dynBuf, lodW, 100, 12000, false);
+    expect(stSameCells.splatsChanged).toBe(false);
+    expect(stSameCells.cellMisses).toBe(0);
+
+    // Verify Draine (2003) wavelength-dependent dust albedo & HG asymmetry + Top-24 VolumetricLightingCompiler
+    expect(draine2003DustAlbedo(0.55, 0.65)).toBeGreaterThan(0.58);
+    expect(draine2003DustAlbedo(0.2175, 0.65)).toBeLessThan(draine2003DustAlbedo(0.44, 0.65)); // 2175 A UV bump dip!
+    expect(draine2003DustAlbedo(11.3, 0.65)).toBeLessThan(0.03); // thermal mid-IR has negligible optical reflection glare
+    expect(draine2003AsymmetryG(0.45, 0.65)).toBeGreaterThan(draine2003AsymmetryG(2.0, 0.65));
+
+    const volComp = new VolumetricLightingCompiler();
+    volComp.setModelAnchors('v5_vol', spiralGen.structureCtx);
+    const lut = compileBandLut(makeTestObs());
+    const volU = volComp.compile(spiralGen.structureCtx.params, spiralGen.structureCtx, cam, makeTestObs(), lut.lut);
+    expect(volU.length).toBe(256); // 1024 B
+    expect(volU[11]!).toBeGreaterThanOrEqual(8); // >= 8 active 3D lights (bulge + OB/H II anchors)
+    expect(volU[44]! + volU[45]! + volU[46]!).toBeGreaterThan(0); // positive calibrated nMgy/ref-px irradiance
   });
 });
