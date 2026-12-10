@@ -24,7 +24,11 @@ import {
 } from './photometric/export';
 import { ALL_SCENARIOS, findScenario } from './photometric/presets';
 import { type CorePresetId } from './photometric/procedural';
-import { PhotometricGalaxyRenderer, type FrameTelemetry } from './photometric/renderer';
+import {
+  PhotometricGalaxyRenderer,
+  type BenchmarkSequenceResult,
+  type FrameTelemetry,
+} from './photometric/renderer';
 import {
   isDynamicalMergerEnabled,
   MERGER_DEFAULT_MTIME,
@@ -70,6 +74,10 @@ export interface GalaxyViewerApi {
   stepFly: (input: Partial<FlyInputState>, dtSec: number) => void;
   renderSceneLinear: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<number[]>;
   renderSceneLinearB64: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<{ shape: [number, number, number]; b64: string }>;
+  benchmarkCameraSequence: (
+    cameras: CameraState[],
+    opts?: { warmupFrames?: number; measureContinuity?: boolean },
+  ) => Promise<BenchmarkSequenceResult>;
 }
 
 declare global {
@@ -1696,6 +1704,11 @@ async function boot(): Promise<void> {
       }
       markDirty();
       return { shape: [3, h, w], b64: btoa(bin) };
+    },
+    benchmarkCameraSequence: async (cameras, opts) => {
+      const res = await renderer.benchmarkCameraSequence(params, cameras, obs, opts);
+      markDirty();
+      return res;
     },
   };
 

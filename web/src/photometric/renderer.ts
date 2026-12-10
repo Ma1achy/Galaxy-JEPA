@@ -63,6 +63,166 @@ const EXT_VOL_NZ = 64;
 const MAX_TILE_PAIRS = 14680064;
 const MAX_LOD_PASSES = 5;
 const MAX_BRIGHT_SPIKES = 256;
+const TIMESTAMP_QUERY_COUNT = 34; // 17 pass slots * (begin, end)
+const TIMESTAMP_FRAME_BYTES = TIMESTAMP_QUERY_COUNT * 8; // 272 B
+const TIMESTAMP_STRIDE_BYTES = 512; // 256-byte aligned multi-frame resolve stride
+const TIMESTAMP_RING_SIZE = 3;
+
+export interface CpuStageTimingsMs {
+  hierarchyMs: number;
+  starfieldMs: number;
+  uniformUploadMs: number;
+  lodSpawnCpuMs: number;
+  totalMs: number;
+}
+
+export interface GpuSubpassTimingsMs {
+  lodSpawnMs: number;
+  clearMs: number;
+  cullCountMs: number;
+  extSplatMs: number;
+  extResolveMs: number;
+  prefixMs: number;
+  scatterMs: number;
+  sortMs: number;
+  rasterTilesMs: number;
+  spikeMaskMs: number;
+  godRayMarchMs: number;
+  godRayBilateralMs: number;
+  composeSkyMs: number;
+}
+
+export interface GpuPassTimingsMs {
+  splatsCullSortMs: number;
+  rasterMs: number;
+  volumetricsMs: number;
+  composeMs: number;
+  totalPassesMs: number;
+  gpuSpanMs: number;
+  subpasses: GpuSubpassTimingsMs;
+}
+
+export interface BenchmarkFrameSample {
+  frameIndex: number;
+  pacedFrameMs: number;
+  pipelinedHwFrameMs: number;
+  activeSplatCount: number;
+  spawnsThisFrame: number;
+  dynamicPrimCount: number;
+  cpu: CpuStageTimingsMs;
+  gpu: GpuPassTimingsMs | null;
+}
+
+export interface ContinuityMetrics {
+  numFrames: number;
+  maxSecondDiffFluxRatio: number;
+  p95SecondDiffFluxRatio: number;
+  maxPopSpikeRatio: number;
+  p95PopSpikeRatio: number;
+  maxActiveSplatStepRatio: number;
+  meanFluxSeries: number[];
+  frameRmseSeries: number[];
+}
+
+export interface BenchmarkSequenceResult {
+  hasTimestampQuery: boolean;
+  hasFloat32Blendable: boolean;
+  width: number;
+  height: number;
+  warmupFrames: number;
+  numFrames: number;
+  frames: BenchmarkFrameSample[];
+  continuity: ContinuityMetrics | null;
+}
+
+function decodeGpuTimestamps(
+  u64: BigUint64Array,
+  baseWordOffset: number,
+  activeMask: number,
+): GpuPassTimingsMs {
+  const durMs = (slot: number): number => {
+    if ((activeMask & (1 << slot)) === 0) return 0;
+    const b = u64[baseWordOffset + slot * 2] ?? 0n;
+    const e = u64[baseWordOffset + slot * 2 + 1] ?? 0n;
+    if (b === 0n || e <= b) return 0;
+    const ns = Number(e - b);
+    return ns > 0 && ns < 5e9 ? ns * 1e-6 : 0;
+  };
+
+  let minBegin = 0n;
+  let maxEnd = 0n;
+  let maxComputeEnd = 0n;
+  for (let s = 0; s < 17; s++) {
+    if ((activeMask & (1 << s)) === 0) continue;
+    const b = u64[baseWordOffset + s * 2] ?? 0n;
+    const e = u64[baseWordOffset + s * 2 + 1] ?? 0n;
+    if (b > 0n && e >= b) {
+      if (minBegin === 0n || b < minBegin) minBegin = b;
+      if (e > maxEnd) maxEnd = e;
+      if (s < 16 && e > maxComputeEnd) maxComputeEnd = e;
+    }
+  }
+  const spanNs = maxEnd > minBegin && minBegin > 0n ? Number(maxEnd - minBegin) : 0;
+  const gpuSpanMs = spanNs > 0 && spanNs < 5e9 ? spanNs * 1e-6 : 0;
+
+  let lodSpawnMs = 0;
+  for (let s = 0; s < MAX_LOD_PASSES; s++) {
+    lodSpawnMs += durMs(s);
+  }
+  const clearMs = durMs(5);
+  const cullCountMs = durMs(6);
+  const extSplatMs = durMs(7);
+  const extResolveMs = durMs(8);
+  const prefixMs = durMs(9);
+  const scatterMs = durMs(10);
+  const sortMs = durMs(11);
+  const rasterTilesMs = durMs(12);
+  const spikeMaskMs = durMs(13);
+  const godRayMarchMs = durMs(14);
+  const godRayBilateralMs = durMs(15);
+  // On Apple Silicon Metal TBDR, render-pass beginningOfPassWriteIndex fires at the 3-vertex tiler
+  // stage (overlapping earlier compute passes), while fs_main starts after maxComputeEnd.
+  let composeSkyMs = 0;
+  if ((activeMask & (1 << 16)) !== 0) {
+    const b16 = u64[baseWordOffset + 32] ?? 0n;
+    const e16 = u64[baseWordOffset + 33] ?? 0n;
+    const effBegin16 = maxComputeEnd > b16 ? maxComputeEnd : b16;
+    if (effBegin16 > 0n && e16 > effBegin16) {
+      const ns16 = Number(e16 - effBegin16);
+      composeSkyMs = ns16 > 0 && ns16 < 5e9 ? ns16 * 1e-6 : 0;
+    }
+  }
+
+  const splatsCullSortMs = lodSpawnMs + clearMs + cullCountMs + prefixMs + scatterMs + sortMs;
+  const rasterMs = rasterTilesMs + spikeMaskMs;
+  const volumetricsMs = extSplatMs + extResolveMs + godRayMarchMs + godRayBilateralMs;
+  const composeMs = composeSkyMs;
+  const totalPassesMs = splatsCullSortMs + rasterMs + volumetricsMs + composeMs;
+
+  return {
+    splatsCullSortMs,
+    rasterMs,
+    volumetricsMs,
+    composeMs,
+    totalPassesMs,
+    gpuSpanMs: gpuSpanMs > 0 ? gpuSpanMs : totalPassesMs,
+    subpasses: {
+      lodSpawnMs,
+      clearMs,
+      cullCountMs,
+      extSplatMs,
+      extResolveMs,
+      prefixMs,
+      scatterMs,
+      sortMs,
+      rasterTilesMs,
+      spikeMaskMs,
+      godRayMarchMs,
+      godRayBilateralMs,
+      composeSkyMs,
+    },
+  };
+}
 
 export interface FrameTelemetry {
   backend: 'webgpu' | 'canvas2d-fallback';
@@ -74,6 +234,9 @@ export interface FrameTelemetry {
   cpuMs: number;
   frameMs: number;
   hasFloat32Blendable: boolean;
+  hasTimestampQuery?: boolean;
+  cpuStages?: CpuStageTimingsMs;
+  gpuPasses?: GpuPassTimingsMs | null;
 }
 
 export interface ParityFixtureInput {
@@ -96,6 +259,13 @@ export class PhotometricGalaxyRenderer {
   private context: GPUCanvasContext | null = null;
   private format: GPUTextureFormat = 'bgra8unorm';
   private hasFloat32Blendable = false;
+  private hasTimestampQuery = false;
+  private tsQuerySet: GPUQuerySet | null = null;
+  private tsResolveBuf: GPUBuffer | null = null;
+  private tsRingReadBufs: GPUBuffer[] = [];
+  private tsRingBusy: boolean[] = [];
+  private tsRingIndex = 0;
+  private lastGpuPassTimings: GpuPassTimingsMs | null = null;
 
   // Compute & presentation pipelines
   private lodPipe: GPUComputePipeline | null = null;
@@ -258,10 +428,18 @@ export class PhotometricGalaxyRenderer {
     if (this.hasFloat32Blendable) {
       requiredFeatures.push('float32-blendable');
     }
+    this.hasTimestampQuery = adapter.features.has('timestamp-query');
+    if (this.hasTimestampQuery) {
+      requiredFeatures.push('timestamp-query');
+    }
 
     const device = await adapter.requestDevice({ requiredFeatures });
     this.device = device;
-    device.lost.then(() => {
+    device.addEventListener('uncapturederror', (ev) => {
+      console.error('[WebGPU uncapturederror]', ev.error?.message ?? String(ev.error));
+    });
+    device.lost.then((info) => {
+      console.error('[WebGPU device.lost]', info.reason, info.message);
       this.device = null;
     });
 
@@ -460,6 +638,29 @@ export class PhotometricGalaxyRenderer {
       size: MAX_BRIGHT_SPIKES * 32,
       usage: GPUBufferUsage.STORAGE,
     });
+
+    if (this.hasTimestampQuery) {
+      this.tsQuerySet = device.createQuerySet({
+        type: 'timestamp',
+        count: TIMESTAMP_QUERY_COUNT,
+      });
+      this.tsResolveBuf = device.createBuffer({
+        size: TIMESTAMP_STRIDE_BYTES,
+        usage: GPUBufferUsage.QUERY_RESOLVE | GPUBufferUsage.COPY_SRC,
+      });
+      this.tsRingReadBufs = [];
+      this.tsRingBusy = [];
+      for (let r = 0; r < TIMESTAMP_RING_SIZE; r++) {
+        this.tsRingReadBufs.push(
+          device.createBuffer({
+            size: TIMESTAMP_STRIDE_BYTES,
+            usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
+          }),
+        );
+        this.tsRingBusy.push(false);
+      }
+      this.tsRingIndex = 0;
+    }
 
     this.invalidateBindGroups();
     return 'webgpu';
@@ -970,6 +1171,30 @@ export class PhotometricGalaxyRenderer {
     return this.starfield.getDebugOctreeBoxes();
   }
 
+  private tsWritesForSlot(
+    slot: number,
+    enabled: boolean,
+  ): GPUComputePassTimestampWrites | undefined {
+    if (!enabled || !this.hasTimestampQuery || !this.tsQuerySet) return undefined;
+    return {
+      querySet: this.tsQuerySet,
+      beginningOfPassWriteIndex: slot * 2,
+      endOfPassWriteIndex: slot * 2 + 1,
+    };
+  }
+
+  private renderTsWritesForSlot(
+    slot: number,
+    enabled: boolean,
+  ): GPURenderPassTimestampWrites | undefined {
+    if (!enabled || !this.hasTimestampQuery || !this.tsQuerySet) return undefined;
+    return {
+      querySet: this.tsQuerySet,
+      beginningOfPassWriteIndex: slot * 2,
+      endOfPassWriteIndex: slot * 2 + 1,
+    };
+  }
+
   private encodeTileRadiativePasses(
     enc: GPUCommandEncoder,
     activeSlots: number,
@@ -981,91 +1206,307 @@ export class PhotometricGalaxyRenderer {
     enableVolumetrics: boolean,
     enableGodRays: boolean,
     buildSpikeMasks: boolean,
-  ): void {
+    recordTimestamps = false,
+  ): number {
     this.ensureBindGroups();
+    let tsMask = 0;
+    const tsOn = recordTimestamps && this.hasTimestampQuery && this.tsQuerySet !== null;
 
-    // Pass 1a: Clear tile counts, cursors & bright-star spike queue counter
-    const clearPass = enc.beginComputePass();
+    // Pass 1a (slot 5): Clear tile counts, cursors & bright-star spike queue counter
+    const clearPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(5, tsOn) });
     clearPass.setPipeline(this.clearTilesPipe!);
     clearPass.setBindGroup(0, this.clearBg!);
     clearPass.dispatchWorkgroups(Math.max(1, Math.ceil(numTiles / 256)));
     clearPass.end();
+    if (tsOn) tsMask |= 1 << 5;
 
-    // Pass 1b: 3DGRT ellipsoid setup, BandLutBuffer eval, exact projective quadric bounds & tile counting
-    const cullPass = enc.beginComputePass();
+    // Pass 1b (slot 6): 3DGRT ellipsoid setup, BandLutBuffer eval, exact projective quadric bounds & tile counting
+    const cullPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(6, tsOn) });
     cullPass.setPipeline(this.cullCountPipe!);
     cullPass.setBindGroup(0, this.cullBg!);
     cullPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
     cullPass.end();
+    if (tsOn) tsMask |= 1 << 6;
 
-    // Pass 1c & 1d: Race-free Dual-Cascade 96x96x64 3D Extinction Volume splatting + cone-smoothed resolve
+    // Pass 1c & 1d (slots 7, 8): Race-free Dual-Cascade 96x96x64 3D Extinction Volume splatting + cone-smoothed resolve
     if (enableVolumetrics) {
-      const extSplatPass = enc.beginComputePass();
+      const extSplatPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(7, tsOn) });
       extSplatPass.setPipeline(this.splatExtVolPipe!);
       extSplatPass.setBindGroup(0, this.splatExtVolBg!);
       extSplatPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
       extSplatPass.end();
 
-      const extResPass = enc.beginComputePass();
+      const extResPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(8, tsOn) });
       extResPass.setPipeline(this.resolveExtVolPipe!);
       extResPass.setBindGroup(0, this.resolveExtVolBg!);
       extResPass.dispatchWorkgroups(EXT_VOL_NX / 4, EXT_VOL_NY / 4, EXT_VOL_NZ / 4);
       extResPass.end();
+      if (tsOn) tsMask |= (1 << 7) | (1 << 8);
     }
 
-    // Pass 2: Single-workgroup exclusive prefix sum across tiles
-    const prefPass = enc.beginComputePass();
+    // Pass 2 (slot 9): Single-workgroup exclusive prefix sum across tiles
+    const prefPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(9, tsOn) });
     prefPass.setPipeline(this.prefixTilesPipe!);
     prefPass.setBindGroup(0, this.prefixBg!);
     prefPass.dispatchWorkgroups(1);
     prefPass.end();
+    if (tsOn) tsMask |= 1 << 9;
 
-    // Pass 3: Atomic scatter into contiguous per-tile slices
-    const scatPass = enc.beginComputePass();
+    // Pass 3 (slot 10): Atomic scatter into contiguous per-tile slices
+    const scatPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(10, tsOn) });
     scatPass.setPipeline(this.scatterTilesPipe!);
     scatPass.setBindGroup(0, this.scatterBg!);
     scatPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
     scatPass.end();
+    if (tsOn) tsMask |= 1 << 10;
 
-    // Pass 4: Deterministic workgroup-local Bitonic Sort per 16x16 tile (16 KiB SRAM -> 2x occupancy)
-    const sortPass = enc.beginComputePass();
+    // Pass 4 (slot 11): Deterministic workgroup-local Bitonic Sort per 16x16 tile (16 KiB SRAM -> 2x occupancy)
+    const sortPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(11, tsOn) });
     sortPass.setPipeline(this.sortTilesPipe!);
     sortPass.setBindGroup(0, this.sortBg!);
     sortPass.dispatchWorkgroups(numTiles);
     sortPass.end();
+    if (tsOn) tsMask |= 1 << 11;
 
-    // Pass 5: 16x16 shared-memory front-to-back f32 3DGRT volumetric radiative integrator
-    const rastPass = enc.beginComputePass();
+    // Pass 5 (slot 12): 16x16 shared-memory front-to-back f32 3DGRT volumetric radiative integrator
+    const rastPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(12, tsOn) });
     rastPass.setPipeline(this.rasterTilesPipe!);
     rastPass.setBindGroup(0, this.rasterBg!);
     rastPass.dispatchWorkgroups(tilesX, tilesY, 1);
     rastPass.end();
+    if (tsOn) tsMask |= 1 << 12;
 
-    // Pass 5b: Single-workgroup post-raster spike dust attenuation & 64x64 screen-tile 256-bit mask builder
+    // Pass 5b (slot 13): Single-workgroup post-raster spike dust attenuation & 64x64 screen-tile 256-bit mask builder
     if (buildSpikeMasks) {
-      const spPass = enc.beginComputePass();
+      const spPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(13, tsOn) });
       spPass.setPipeline(this.spikeMaskPipe!);
       spPass.setBindGroup(0, this.spikeMaskBg!);
       spPass.dispatchWorkgroups(1);
       spPass.end();
+      if (tsOn) tsMask |= 1 << 13;
     }
 
-    // Pass 5c & 5d: Half-Res True 3D Crepuscular God-Ray March + 3x3 Optical-Depth Bilateral Denoiser
+    // Pass 5c & 5d (slots 14, 15): Half-Res True 3D Crepuscular God-Ray March + 3x3 Optical-Depth Bilateral Denoiser
     if (enableGodRays) {
       const grWgX = Math.ceil(halfW / 8);
       const grWgY = Math.ceil(halfH / 8);
-      const grPass = enc.beginComputePass();
+      const grPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(14, tsOn) });
       grPass.setPipeline(this.godRayPipe!);
       grPass.setBindGroup(0, this.godRayBg!);
       grPass.dispatchWorkgroups(grWgX, grWgY, 1);
       grPass.end();
 
-      const blPass = enc.beginComputePass();
+      const blPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(15, tsOn) });
       blPass.setPipeline(this.godRayBilateralPipe!);
       blPass.setBindGroup(0, this.godRayBilateralBg!);
       blPass.dispatchWorkgroups(grWgX, grWgY, 1);
       blPass.end();
+      if (tsOn) tsMask |= (1 << 14) | (1 << 15);
     }
+
+    return tsMask;
+  }
+
+  private encodeSingleDisplayFrame(
+    params: ProceduralGalaxyParams,
+    camera: CameraState,
+    obs: ObsState,
+    targetView: GPUTextureView,
+    collectDebug: boolean,
+    showCritCaustics: boolean,
+    recordTimestamps: boolean,
+  ): {
+    enc: GPUCommandEncoder;
+    stats: HierarchyStats;
+    sfStats: CameraStarfieldStats;
+    cpuStages: CpuStageTimingsMs;
+    tsMask: number;
+    activeSplatCount: number;
+  } {
+    const dev = this.device!;
+    const data = this.currentData!;
+    const w = Math.max(64, Math.floor(camera.width));
+    const h = Math.max(64, Math.floor(camera.height));
+    const { tilesX, tilesY, numTiles, halfW, halfH } = this.ensureViewportBuffers(w, h);
+
+    const tCpu0 = performance.now();
+    const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
+    const { tasks, stats } = this.hierarchy.update(camera, this.lodWeightsCpu, collectDebug);
+    const tAfterHier = performance.now();
+
+    const baseStarEnd = macroAndLodSlots + this.currentBaseStarCount;
+    if (this.currentBaseStarCount > 0) {
+      this.lodWeightsCpu.fill(1.0, macroAndLodSlots, baseStarEnd);
+    }
+    const sfStats = this.starfield.updateDynamicOctree(
+      camera,
+      this.dynamicStarsCpu,
+      this.lodWeightsCpu,
+      baseStarEnd,
+      this.currentDynamicCap,
+      collectDebug,
+    );
+    if (sfStats.dynamicPrimCount > 0 && sfStats.splatsChanged !== false) {
+      dev.queue.writeBuffer(
+        this.splatsBuf!,
+        baseStarEnd * RADIATIVE_SPLAT_3D_FLOATS * 4,
+        this.dynamicStarsCpu.buffer,
+        0,
+        sfStats.dynamicPrimCount * RADIATIVE_SPLAT_3D_FLOATS * 4,
+      );
+    }
+    const tAfterSf = performance.now();
+
+    const activeTotalSlots = baseStarEnd + sfStats.dynamicPrimCount;
+    dev.queue.writeBuffer(
+      this.lodWeightsBuf!,
+      0,
+      this.lodWeightsCpu.buffer,
+      0,
+      activeTotalSlots * 4,
+    );
+
+    this.writeObsAndLutBuffers(
+      params,
+      camera,
+      obs,
+      activeTotalSlots,
+      tilesX,
+      tilesY,
+      numTiles,
+      showCritCaustics,
+    );
+    const tAfterUni = performance.now();
+
+    this.ensureBindGroups();
+    const enc = dev.createCommandEncoder();
+    const tsOn = recordTimestamps && this.hasTimestampQuery && this.tsQuerySet !== null;
+    let tsMask = 0;
+
+    if (tasks.length > 0) {
+      this.sortedTasksScratch.length = tasks.length;
+      for (let i = 0; i < tasks.length; i++) {
+        this.sortedTasksScratch[i] = tasks[i]!;
+      }
+      this.sortedTasksScratch.sort((a, b) => a.childLevel - b.childLevel);
+
+      if (this.spawnTasksWords.length < this.sortedTasksScratch.length * 4) {
+        this.spawnTasksWords = new Uint32Array(this.sortedTasksScratch.length * 4);
+      }
+      for (let i = 0; i < this.sortedTasksScratch.length; i++) {
+        const t = this.sortedTasksScratch[i]!;
+        const o = i * 4;
+        this.spawnTasksWords[o + 0] = t.parentGlobalIndex >>> 0;
+        this.spawnTasksWords[o + 1] = t.childSlotBase >>> 0;
+        this.spawnTasksWords[o + 2] = t.key32 >>> 0;
+        this.spawnTasksWords[o + 3] = t.childLevel >>> 0;
+      }
+      dev.queue.writeBuffer(
+        this.spawnQueueBuf!,
+        0,
+        this.spawnTasksWords.buffer,
+        0,
+        this.sortedTasksScratch.length * 16,
+      );
+
+      let startIdx = 0;
+      let passSlot = 0;
+      while (startIdx < this.sortedTasksScratch.length && passSlot < MAX_LOD_PASSES) {
+        const lvl = this.sortedTasksScratch[startIdx]!.childLevel;
+        let endIdx = startIdx + 1;
+        while (
+          endIdx < this.sortedTasksScratch.length &&
+          this.sortedTasksScratch[endIdx]!.childLevel === lvl
+        ) {
+          endIdx++;
+        }
+        const lvlCount = endIdx - startIdx;
+        const uniOffset = passSlot * 256;
+
+        this.lodUniU32[0] = params.seed >>> 0;
+        this.lodUniU32[1] = lvlCount >>> 0;
+        this.lodUniU32[2] = data.count >>> 0;
+        this.lodUniU32[3] = this.hierarchy.childPoolCapacity >>> 0;
+        this.lodUniF32[0] = this.hierarchy.etaSpread;
+        this.lodUniF32[1] = startIdx;
+        this.lodUniF32[2] = 0;
+        this.lodUniF32[3] = 0;
+        dev.queue.writeBuffer(this.lodUniformBuf!, uniOffset, this.lodUniBytes);
+
+        const lPass = enc.beginComputePass({
+          timestampWrites: this.tsWritesForSlot(passSlot, tsOn),
+        });
+        lPass.setPipeline(this.lodPipe!);
+        lPass.setBindGroup(0, this.lodPassBgs[passSlot]!);
+        lPass.dispatchWorkgroups(Math.ceil(lvlCount / 64));
+        lPass.end();
+        if (tsOn) tsMask |= 1 << passSlot;
+
+        startIdx = endIdx;
+        passSlot++;
+      }
+    }
+    const tAfterLodCpu = performance.now();
+
+    const isDisplay =
+      obs.presentMode === 1 &&
+      params.subjectMode !== 'star' &&
+      params.subjectMode !== 'artefact';
+    const dbg = obs.shaderDebugMode ?? 0;
+    const volWanted =
+      isDisplay &&
+      (dbg === 0 || dbg === 6) &&
+      ((obs.volumetricScattering ?? 1.0) > 1e-3 || (obs.godRayStrength ?? 0.85) > 1e-3);
+    const godRaysWanted =
+      isDisplay && (dbg === 0 || dbg === 6) && (obs.godRayStrength ?? 0.85) > 1e-3;
+
+    tsMask |= this.encodeTileRadiativePasses(
+      enc,
+      activeTotalSlots,
+      tilesX,
+      tilesY,
+      numTiles,
+      halfW,
+      halfH,
+      volWanted,
+      godRaysWanted,
+      obs.presentMode === 1,
+      tsOn,
+    );
+
+    const cPass = enc.beginRenderPass({
+      colorAttachments: [
+        {
+          view: targetView,
+          loadOp: 'clear',
+          storeOp: 'store',
+          clearValue: { r: 0, g: 0, b: 0, a: 1 },
+        },
+      ],
+      timestampWrites: this.renderTsWritesForSlot(16, tsOn),
+    });
+    cPass.setPipeline(this.skyDisplayPipe!);
+    cPass.setBindGroup(0, this.skyDisplayBg!);
+    cPass.draw(3);
+    cPass.end();
+    if (tsOn) tsMask |= 1 << 16;
+
+    const cpuStages: CpuStageTimingsMs = {
+      hierarchyMs: tAfterHier - tCpu0,
+      starfieldMs: tAfterSf - tAfterHier,
+      uniformUploadMs: tAfterUni - tAfterSf,
+      lodSpawnCpuMs: tAfterLodCpu - tAfterUni,
+      totalMs: tAfterLodCpu - tCpu0,
+    };
+    const macroActive = stats.activeL0 + stats.activeL1 + stats.activeL2 + (stats.activeL3 ?? 0);
+    return {
+      enc,
+      stats,
+      sfStats,
+      cpuStages,
+      tsMask,
+      activeSplatCount: macroActive + this.currentBaseStarCount + sfStats.dynamicPrimCount,
+    };
   }
 
   render(
@@ -1126,176 +1567,319 @@ export class PhotometricGalaxyRenderer {
         cpuMs: dt,
         frameMs: dt,
         hasFloat32Blendable: false,
+        hasTimestampQuery: false,
       };
     }
 
-    const { tilesX, tilesY, numTiles, halfW, halfH } = this.ensureViewportBuffers(w, h);
-
-    const tCpu0 = performance.now();
-    const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
-    const { tasks, stats } = this.hierarchy.update(camera, this.lodWeightsCpu, collectDebug);
-
-    const baseStarEnd = macroAndLodSlots + this.currentBaseStarCount;
-    if (this.currentBaseStarCount > 0) {
-      this.lodWeightsCpu.fill(1.0, macroAndLodSlots, baseStarEnd);
-    }
-    const sfStats = this.starfield.updateDynamicOctree(
-      camera,
-      this.dynamicStarsCpu,
-      this.lodWeightsCpu,
-      baseStarEnd,
-      this.currentDynamicCap,
-      collectDebug,
-    );
-    if (sfStats.dynamicPrimCount > 0 && sfStats.splatsChanged !== false) {
-      this.device.queue.writeBuffer(
-        this.splatsBuf!,
-        baseStarEnd * RADIATIVE_SPLAT_3D_FLOATS * 4,
-        this.dynamicStarsCpu.buffer,
-        0,
-        sfStats.dynamicPrimCount * RADIATIVE_SPLAT_3D_FLOATS * 4,
-      );
+    let ringSlot = -1;
+    if (this.hasTimestampQuery && this.tsQuerySet && this.tsResolveBuf && this.tsRingReadBufs.length > 0) {
+      const candidate = this.tsRingIndex % this.tsRingReadBufs.length;
+      this.tsRingIndex = (candidate + 1) % this.tsRingReadBufs.length;
+      if (!this.tsRingBusy[candidate]) {
+        ringSlot = candidate;
+      }
     }
 
-    const activeTotalSlots = baseStarEnd + sfStats.dynamicPrimCount;
-    this.device.queue.writeBuffer(
-      this.lodWeightsBuf!,
-      0,
-      this.lodWeightsCpu.buffer,
-      0,
-      activeTotalSlots * 4,
-    );
-
-    this.writeObsAndLutBuffers(
-      params,
-      camera,
-      obs,
-      activeTotalSlots,
-      tilesX,
-      tilesY,
-      numTiles,
-      showCritCaustics,
-    );
-
-    this.ensureBindGroups();
-    const enc = this.device.createCommandEncoder();
-
-    if (tasks.length > 0) {
-      this.sortedTasksScratch.length = tasks.length;
-      for (let i = 0; i < tasks.length; i++) {
-        this.sortedTasksScratch[i] = tasks[i]!;
-      }
-      this.sortedTasksScratch.sort((a, b) => a.childLevel - b.childLevel);
-
-      if (this.spawnTasksWords.length < this.sortedTasksScratch.length * 4) {
-        this.spawnTasksWords = new Uint32Array(this.sortedTasksScratch.length * 4);
-      }
-      for (let i = 0; i < this.sortedTasksScratch.length; i++) {
-        const t = this.sortedTasksScratch[i]!;
-        const o = i * 4;
-        this.spawnTasksWords[o + 0] = t.parentGlobalIndex >>> 0;
-        this.spawnTasksWords[o + 1] = t.childSlotBase >>> 0;
-        this.spawnTasksWords[o + 2] = t.key32 >>> 0;
-        this.spawnTasksWords[o + 3] = t.childLevel >>> 0;
-      }
-      this.device.queue.writeBuffer(
-        this.spawnQueueBuf!,
-        0,
-        this.spawnTasksWords.buffer,
-        0,
-        this.sortedTasksScratch.length * 16,
+    const { enc, stats, sfStats, cpuStages, tsMask, activeSplatCount } =
+      this.encodeSingleDisplayFrame(
+        params,
+        camera,
+        obs,
+        this.context.getCurrentTexture().createView(),
+        collectDebug,
+        showCritCaustics,
+        ringSlot >= 0,
       );
 
-      let startIdx = 0;
-      let passSlot = 0;
-      while (startIdx < this.sortedTasksScratch.length && passSlot < MAX_LOD_PASSES) {
-        const lvl = this.sortedTasksScratch[startIdx]!.childLevel;
-        let endIdx = startIdx + 1;
-        while (
-          endIdx < this.sortedTasksScratch.length &&
-          this.sortedTasksScratch[endIdx]!.childLevel === lvl
-        ) {
-          endIdx++;
-        }
-        const lvlCount = endIdx - startIdx;
-        const uniOffset = passSlot * 256;
-
-        this.lodUniU32[0] = params.seed >>> 0;
-        this.lodUniU32[1] = lvlCount >>> 0;
-        this.lodUniU32[2] = data.count >>> 0;
-        this.lodUniU32[3] = this.hierarchy.childPoolCapacity >>> 0;
-        this.lodUniF32[0] = this.hierarchy.etaSpread;
-        this.lodUniF32[1] = startIdx;
-        this.lodUniF32[2] = 0;
-        this.lodUniF32[3] = 0;
-        this.device.queue.writeBuffer(this.lodUniformBuf!, uniOffset, this.lodUniBytes);
-
-        const lPass = enc.beginComputePass();
-        lPass.setPipeline(this.lodPipe);
-        lPass.setBindGroup(0, this.lodPassBgs[passSlot]!);
-        lPass.dispatchWorkgroups(Math.ceil(lvlCount / 64));
-        lPass.end();
-
-        startIdx = endIdx;
-        passSlot++;
-      }
+    if (ringSlot >= 0 && tsMask !== 0 && this.tsQuerySet && this.tsResolveBuf) {
+      const dstBuf = this.tsRingReadBufs[ringSlot]!;
+      enc.resolveQuerySet(this.tsQuerySet, 0, TIMESTAMP_QUERY_COUNT, this.tsResolveBuf, 0);
+      enc.copyBufferToBuffer(this.tsResolveBuf, 0, dstBuf, 0, TIMESTAMP_FRAME_BYTES);
     }
-
-    const cpuMs = performance.now() - tCpu0;
-
-    const isDisplay =
-      obs.presentMode === 1 &&
-      params.subjectMode !== 'star' &&
-      params.subjectMode !== 'artefact';
-    const dbg = obs.shaderDebugMode ?? 0;
-    const volWanted =
-      isDisplay &&
-      (dbg === 0 || dbg === 6) &&
-      ((obs.volumetricScattering ?? 1.0) > 1e-3 || (obs.godRayStrength ?? 0.85) > 1e-3);
-    const godRaysWanted =
-      isDisplay && (dbg === 0 || dbg === 6) && (obs.godRayStrength ?? 0.85) > 1e-3;
-
-    this.encodeTileRadiativePasses(
-      enc,
-      activeTotalSlots,
-      tilesX,
-      tilesY,
-      numTiles,
-      halfW,
-      halfH,
-      volWanted,
-      godRaysWanted,
-      obs.presentMode === 1,
-    );
-
-    const cPass = enc.beginRenderPass({
-      colorAttachments: [
-        {
-          view: this.context.getCurrentTexture().createView(),
-          loadOp: 'clear',
-          storeOp: 'store',
-          clearValue: { r: 0, g: 0, b: 0, a: 1 },
-        },
-      ],
-    });
-    cPass.setPipeline(this.skyDisplayPipe);
-    cPass.setBindGroup(0, this.skyDisplayBg!);
-    cPass.draw(3);
-    cPass.end();
 
     this.device.queue.submit([enc.finish()]);
 
-    const macroActive = stats.activeL0 + stats.activeL1 + stats.activeL2 + (stats.activeL3 ?? 0);
+    if (ringSlot >= 0 && tsMask !== 0) {
+      const dstBuf = this.tsRingReadBufs[ringSlot]!;
+      const capturedMask = tsMask;
+      this.tsRingBusy[ringSlot] = true;
+      void dstBuf
+        .mapAsync(GPUMapMode.READ, 0, TIMESTAMP_FRAME_BYTES)
+        .then(() => {
+          const u64 = new BigUint64Array(dstBuf.getMappedRange(0, TIMESTAMP_FRAME_BYTES));
+          this.lastGpuPassTimings = decodeGpuTimestamps(u64, 0, capturedMask);
+          dstBuf.unmap();
+          this.tsRingBusy[ringSlot] = false;
+        })
+        .catch(() => {
+          this.tsRingBusy[ringSlot] = false;
+        });
+    }
+
     return {
       backend: 'webgpu',
       baseSplatCount: data.count + this.currentBaseStarCount,
-      activeSplatCount: macroActive + this.currentBaseStarCount + sfStats.dynamicPrimCount,
+      activeSplatCount,
       hierarchy: stats,
       starfield: sfStats,
       modelRebuilds: this.modelRebuilds,
-      cpuMs,
+      cpuMs: cpuStages.totalMs,
       frameMs: performance.now() - t0,
       hasFloat32Blendable: this.hasFloat32Blendable,
+      hasTimestampQuery: this.hasTimestampQuery,
+      cpuStages,
+      gpuPasses: this.lastGpuPassTimings,
+    };
+  }
+
+  /**
+   * Deterministic scripted 1080p S1-S6 performance & continuity profiler.
+   * Uses an offscreen swapchain-format target (`this.format`) with double-buffered
+   * `onSubmittedWorkDone()` frame pacing (at most 2 frames in flight) so macOS headless
+   * 60 Hz RAF timers never clamp frame rate, while hardware Metal `timestamp-query`
+   * captures exact nanosecond GPU timings per pass on every frame.
+   */
+  async benchmarkCameraSequence(
+    params: ProceduralGalaxyParams,
+    cameras: CameraState[],
+    obs: ObsState,
+    opts?: { warmupFrames?: number; measureContinuity?: boolean },
+  ): Promise<BenchmarkSequenceResult> {
+    if (
+      !this.device ||
+      !this.lodPipe ||
+      !this.cullCountPipe ||
+      !this.rasterTilesPipe ||
+      !this.skyDisplayPipe
+    ) {
+      throw new Error('WebGPU device not initialised for benchmarkCameraSequence');
+    }
+    if (cameras.length === 0) {
+      throw new Error('benchmarkCameraSequence requires at least 1 CameraState');
+    }
+
+    const dev = this.device;
+    const firstCam = cameras[0]!;
+    const w = Math.max(64, Math.floor(firstCam.width));
+    const h = Math.max(64, Math.floor(firstCam.height));
+    const warmupFrames = Math.max(2, opts?.warmupFrames ?? 8);
+
+    this.rebuildModelIfNeeded(params, false);
+    this.ensureViewportBuffers(w, h);
+
+    const benchTargetTex = dev.createTexture({
+      size: [w, h, 1],
+      format: this.format,
+      usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
+    });
+    const benchTargetView = benchTargetTex.createView();
+
+    // Warm up pipelines, bind groups, and initial LOD hierarchy residency at cameras[0]
+    for (let k = 0; k < warmupFrames; k++) {
+      if (!this.device) {
+        throw new Error(`WebGPU device lost during warmup frame ${k}`);
+      }
+      const warmCam: CameraState = { ...firstCam, width: w, height: h };
+      const { enc } = this.encodeSingleDisplayFrame(
+        params,
+        warmCam,
+        obs,
+        benchTargetView,
+        false,
+        false,
+        false,
+      );
+      dev.queue.submit([enc.finish()]);
+      await dev.queue.onSubmittedWorkDone();
+    }
+
+    const numFrames = cameras.length;
+    const useTs = this.hasTimestampQuery && this.tsQuerySet !== null && this.tsResolveBuf !== null;
+    const benchTsBuf = useTs
+      ? dev.createBuffer({
+          size: numFrames * TIMESTAMP_STRIDE_BYTES,
+          usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
+        })
+      : null;
+
+    const rawSamples: {
+      cpu: CpuStageTimingsMs;
+      tsMask: number;
+      activeSplatCount: number;
+      spawnsThisFrame: number;
+      dynamicPrimCount: number;
+    }[] = [];
+    const completionTimesMs = new Float64Array(numFrames);
+    let prevWorkDone: Promise<undefined> | null = null;
+    const tBenchStart = performance.now();
+
+    for (let f = 0; f < numFrames; f++) {
+      const camF: CameraState = { ...cameras[f]!, width: w, height: h };
+      const { enc, stats, sfStats, cpuStages, tsMask, activeSplatCount } =
+        this.encodeSingleDisplayFrame(params, camF, obs, benchTargetView, false, false, useTs);
+
+      if (useTs && benchTsBuf && this.tsQuerySet && this.tsResolveBuf && tsMask !== 0) {
+        enc.resolveQuerySet(this.tsQuerySet, 0, TIMESTAMP_QUERY_COUNT, this.tsResolveBuf, 0);
+        enc.copyBufferToBuffer(
+          this.tsResolveBuf,
+          0,
+          benchTsBuf,
+          f * TIMESTAMP_STRIDE_BYTES,
+          TIMESTAMP_FRAME_BYTES,
+        );
+      }
+
+      dev.queue.submit([enc.finish()]);
+      const currWorkDone = dev.queue.onSubmittedWorkDone();
+      if (prevWorkDone) {
+        await prevWorkDone;
+        completionTimesMs[f - 1] = performance.now();
+      }
+      prevWorkDone = currWorkDone;
+
+      rawSamples.push({
+        cpu: cpuStages,
+        tsMask,
+        activeSplatCount,
+        spawnsThisFrame: stats.spawnsThisFrame,
+        dynamicPrimCount: sfStats.dynamicPrimCount,
+      });
+    }
+    if (prevWorkDone) {
+      await prevWorkDone;
+      completionTimesMs[numFrames - 1] = performance.now();
+    }
+
+    let tsWords: BigUint64Array | null = null;
+    if (benchTsBuf) {
+      await benchTsBuf.mapAsync(GPUMapMode.READ);
+      tsWords = new BigUint64Array(benchTsBuf.getMappedRange().slice(0));
+      benchTsBuf.unmap();
+      benchTsBuf.destroy();
+    }
+    benchTargetTex.destroy();
+
+    const wordsPerStride = TIMESTAMP_STRIDE_BYTES / 8;
+    const frames: BenchmarkFrameSample[] = [];
+    for (let f = 0; f < numFrames; f++) {
+      const s = rawSamples[f]!;
+      const pacedFrameMs =
+        f === 0
+          ? (completionTimesMs[0] ?? tBenchStart) - tBenchStart
+          : (completionTimesMs[f] ?? 0) - (completionTimesMs[f - 1] ?? 0);
+      const gpu =
+        tsWords && s.tsMask !== 0
+          ? decodeGpuTimestamps(tsWords, f * wordsPerStride, s.tsMask)
+          : null;
+      const pipelinedHwFrameMs = gpu
+        ? Math.max(s.cpu.totalMs, gpu.gpuSpanMs)
+        : pacedFrameMs;
+      frames.push({
+        frameIndex: f,
+        pacedFrameMs,
+        pipelinedHwFrameMs,
+        activeSplatCount: s.activeSplatCount,
+        spawnsThisFrame: s.spawnsThisFrame,
+        dynamicPrimCount: s.dynamicPrimCount,
+        cpu: s.cpu,
+        gpu,
+      });
+    }
+
+    let continuity: ContinuityMetrics | null = null;
+    if (opts?.measureContinuity && numFrames >= 5) {
+      const cw = 256;
+      const ch = 144;
+      const scaleRatio = Math.min(cw, ch) / Math.max(1, Math.min(w, h));
+      const meanFluxSeries: number[] = [];
+      const frameRmseSeries: number[] = [];
+      let prevFrame: Float32Array | null = null;
+
+      for (let f = 0; f < numFrames; f++) {
+        const baseCam = cameras[f]!;
+        const cCam: CameraState = {
+          ...baseCam,
+          width: cw,
+          height: ch,
+          baseScale256: baseCam.baseScale256 * scaleRatio,
+        };
+        const lin = await this.renderSceneLinearReadback(params, cCam, obs);
+        let sum = 0;
+        for (let i = 0; i < lin.length; i++) {
+          sum += lin[i] ?? 0;
+        }
+        const meanFlux = sum / Math.max(1, lin.length);
+        meanFluxSeries.push(meanFlux);
+
+        if (prevFrame) {
+          let sqSum = 0;
+          for (let i = 0; i < lin.length; i++) {
+            const l0 = Math.log1p(Math.max(0, prevFrame[i] ?? 0));
+            const l1 = Math.log1p(Math.max(0, lin[i] ?? 0));
+            const d = l1 - l0;
+            sqSum += d * d;
+          }
+          frameRmseSeries.push(Math.sqrt(sqSum / Math.max(1, lin.length)));
+        }
+        prevFrame = lin;
+      }
+
+      const secondDiffRatios: number[] = [];
+      for (let f = 1; f + 1 < meanFluxSeries.length; f++) {
+        const fm1 = meanFluxSeries[f - 1] ?? 0;
+        const f0 = meanFluxSeries[f] ?? 0;
+        const fp1 = meanFluxSeries[f + 1] ?? 0;
+        const denom = Math.max(f0, 0.5 * (fm1 + fp1), 1e-6);
+        secondDiffRatios.push(Math.abs(fp1 - 2 * f0 + fm1) / denom);
+      }
+
+      const popSpikeRatios: number[] = [];
+      for (let i = 0; i < frameRmseSeries.length; i++) {
+        const win: number[] = [];
+        for (let j = Math.max(0, i - 3); j <= Math.min(frameRmseSeries.length - 1, i + 3); j++) {
+          win.push(frameRmseSeries[j] ?? 0);
+        }
+        win.sort((a, b) => a - b);
+        const med = Math.max(win[Math.floor(win.length / 2)] ?? 0, 1e-4);
+        popSpikeRatios.push((frameRmseSeries[i] ?? 0) / med);
+      }
+
+      let maxActiveSplatStepRatio = 0;
+      for (let f = 1; f < frames.length; f++) {
+        const a0 = Math.max(frames[f - 1]!.activeSplatCount, 1);
+        const a1 = frames[f]!.activeSplatCount;
+        const r = Math.abs(a1 - a0) / a0;
+        if (r > maxActiveSplatStepRatio) maxActiveSplatStepRatio = r;
+      }
+
+      const pct = (arr: number[], q: number): number => {
+        if (arr.length === 0) return 0;
+        const s = [...arr].sort((a, b) => a - b);
+        const idx = Math.min(s.length - 1, Math.max(0, Math.floor(q * (s.length - 1))));
+        return s[idx] ?? 0;
+      };
+
+      continuity = {
+        numFrames,
+        maxSecondDiffFluxRatio: secondDiffRatios.length ? Math.max(...secondDiffRatios) : 0,
+        p95SecondDiffFluxRatio: pct(secondDiffRatios, 0.95),
+        maxPopSpikeRatio: popSpikeRatios.length ? Math.max(...popSpikeRatios) : 1.0,
+        p95PopSpikeRatio: pct(popSpikeRatios, 0.95),
+        maxActiveSplatStepRatio,
+        meanFluxSeries,
+        frameRmseSeries,
+      };
+    }
+
+    return {
+      hasTimestampQuery: useTs,
+      hasFloat32Blendable: this.hasFloat32Blendable,
+      width: w,
+      height: h,
+      warmupFrames,
+      numFrames,
+      frames,
+      continuity,
     };
   }
 
