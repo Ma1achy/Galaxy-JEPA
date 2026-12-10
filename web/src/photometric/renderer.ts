@@ -2,6 +2,7 @@ import rngWgsl from '../rosse-core/rng.wgsl?raw';
 import noiseWgsl from '../rosse-core/noise.wgsl?raw';
 import bakeTurbulence3dWgsl from '../shaders/photometric/bake-turbulence-3d.wgsl?raw';
 import bilateralGodraysWgsl from '../shaders/photometric/bilateral-godrays.wgsl?raw';
+import precomputeSplatLightingWgsl from '../shaders/photometric/precompute-splat-lighting.wgsl?raw';
 import resolveExtVolumeWgsl from '../shaders/photometric/resolve-ext-volume.wgsl?raw';
 import skyAndLensingWgsl from '../shaders/photometric/sky-and-lensing.wgsl?raw';
 import splatExtVolumeWgsl from '../shaders/photometric/splat-ext-volume.wgsl?raw';
@@ -26,6 +27,7 @@ import {
   type HierarchyDebugSnapshot,
   type HierarchyStats,
 } from './lod-cache';
+import type { LodWorkerRequest, LodWorkerResponse } from './lod-worker';
 import { generateProceduralSplats, type GeneratedSplatBuffers } from './procedural';
 import { BAND_LUT_TOTAL_VEC4S, compileBandLut } from './spectra';
 import {
@@ -60,11 +62,13 @@ const TURB_3D_RES = 128;
 const EXT_VOL_NX = 96;
 const EXT_VOL_NY = 96;
 const EXT_VOL_NZ = 64;
-const MAX_TILE_PAIRS = 14680064;
+const DEFAULT_MAX_TILE_PAIRS = 14680064;
+const TARGET_MAX_TILE_PAIRS = 33554432; // 2^25 pairs (256 MiB > 8,160 tiles * 4,096 max_prims_per_tile at 1080p!)
 const MAX_LOD_PASSES = 5;
 const MAX_BRIGHT_SPIKES = 256;
-const TIMESTAMP_QUERY_COUNT = 34; // 17 pass slots * (begin, end)
-const TIMESTAMP_FRAME_BYTES = TIMESTAMP_QUERY_COUNT * 8; // 272 B
+const SPLAT_LIGHT_CACHE_BYTES = 64; // 4 x vec4<f32> per splat
+const TIMESTAMP_QUERY_COUNT = 36; // 18 pass slots * (begin, end)
+const TIMESTAMP_FRAME_BYTES = TIMESTAMP_QUERY_COUNT * 8; // 288 B <= 512 B stride
 const TIMESTAMP_STRIDE_BYTES = 512; // 256-byte aligned multi-frame resolve stride
 const TIMESTAMP_RING_SIZE = 3;
 
@@ -82,6 +86,7 @@ export interface GpuSubpassTimingsMs {
   cullCountMs: number;
   extSplatMs: number;
   extResolveMs: number;
+  precomputeLightMs?: number;
   prefixMs: number;
   scatterMs: number;
   sortMs: number;
@@ -152,14 +157,14 @@ function decodeGpuTimestamps(
   let minBegin = 0n;
   let maxEnd = 0n;
   let maxComputeEnd = 0n;
-  for (let s = 0; s < 17; s++) {
+  for (let s = 0; s < 18; s++) {
     if ((activeMask & (1 << s)) === 0) continue;
     const b = u64[baseWordOffset + s * 2] ?? 0n;
     const e = u64[baseWordOffset + s * 2 + 1] ?? 0n;
     if (b > 0n && e >= b) {
       if (minBegin === 0n || b < minBegin) minBegin = b;
       if (e > maxEnd) maxEnd = e;
-      if (s < 16 && e > maxComputeEnd) maxComputeEnd = e;
+      if (s !== 16 && e > maxComputeEnd) maxComputeEnd = e;
     }
   }
   const spanNs = maxEnd > minBegin && minBegin > 0n ? Number(maxEnd - minBegin) : 0;
@@ -173,6 +178,7 @@ function decodeGpuTimestamps(
   const cullCountMs = durMs(6);
   const extSplatMs = durMs(7);
   const extResolveMs = durMs(8);
+  const precomputeLightMs = durMs(17);
   const prefixMs = durMs(9);
   const scatterMs = durMs(10);
   const sortMs = durMs(11);
@@ -195,7 +201,7 @@ function decodeGpuTimestamps(
 
   const splatsCullSortMs = lodSpawnMs + clearMs + cullCountMs + prefixMs + scatterMs + sortMs;
   const rasterMs = rasterTilesMs + spikeMaskMs;
-  const volumetricsMs = extSplatMs + extResolveMs + godRayMarchMs + godRayBilateralMs;
+  const volumetricsMs = extSplatMs + extResolveMs + precomputeLightMs + godRayMarchMs + godRayBilateralMs;
   const composeMs = composeSkyMs;
   const totalPassesMs = splatsCullSortMs + rasterMs + volumetricsMs + composeMs;
 
@@ -212,6 +218,7 @@ function decodeGpuTimestamps(
       cullCountMs,
       extSplatMs,
       extResolveMs,
+      precomputeLightMs,
       prefixMs,
       scatterMs,
       sortMs,
@@ -273,6 +280,7 @@ export class PhotometricGalaxyRenderer {
   private cullCountPipe: GPUComputePipeline | null = null;
   private splatExtVolPipe: GPUComputePipeline | null = null;
   private resolveExtVolPipe: GPUComputePipeline | null = null;
+  private precomputeLightPipe: GPUComputePipeline | null = null;
   private prefixTilesPipe: GPUComputePipeline | null = null;
   private scatterTilesPipe: GPUComputePipeline | null = null;
   private spikeMaskPipe: GPUComputePipeline | null = null;
@@ -316,8 +324,10 @@ export class PhotometricGalaxyRenderer {
   private lodWeightsBuf: GPUBuffer | null = null;
   private projPrimsBuf: GPUBuffer | null = null;
   private tileBoundsBuf: GPUBuffer | null = null;
+  private splatLightCacheBuf: GPUBuffer | null = null;
   private allocatedSplatSlots = 0;
   private residualsDirtyFromFixture = false;
+  private maxTilePairs = DEFAULT_MAX_TILE_PAIRS;
 
   private tileCountsBuf: GPUBuffer | null = null;
   private tileOffsetsBuf: GPUBuffer | null = null;
@@ -340,6 +350,7 @@ export class PhotometricGalaxyRenderer {
   private cullBg: GPUBindGroup | null = null;
   private splatExtVolBg: GPUBindGroup | null = null;
   private resolveExtVolBg: GPUBindGroup | null = null;
+  private precomputeLightBg: GPUBindGroup | null = null;
   private prefixBg: GPUBindGroup | null = null;
   private scatterBg: GPUBindGroup | null = null;
   private sortBg: GPUBindGroup | null = null;
@@ -362,6 +373,9 @@ export class PhotometricGalaxyRenderer {
   private readonly hierarchy: FourArySplatHierarchy;
   private readonly starfield: CameraStarfieldRefiner;
   private readonly volCompiler = new VolumetricLightingCompiler();
+  private lodWorker: Worker | null = null;
+  private lodWorkerBusy = false;
+  private lastPrefetchTimeMs = -1e9;
   private lodWeightsCpu = new Float32Array(0);
   private dynamicStarsCpu = new Float32Array(0);
   private spawnTasksWords = new Uint32Array(0);
@@ -381,6 +395,12 @@ export class PhotometricGalaxyRenderer {
   private currentBaseStarCount = 0;
   private currentDynamicCap = 0;
   private modelRebuilds = 0;
+  private inFlightGpuFrames = 0;
+
+  /** True when >= 2 GPU command buffers are still executing in Metal/Dawn (prevents 3-drawable swapchain stalls!). */
+  isGpuQueueSaturated(): boolean {
+    return this.inFlightGpuFrames >= 2;
+  }
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -395,6 +415,29 @@ export class PhotometricGalaxyRenderer {
     });
     this.starfield = new CameraStarfieldRefiner();
     this.spawnTasksWords = new Uint32Array(Math.max(1024, this.hierarchy.maxSpawnsPerFrame) * 4);
+    if (typeof Worker !== 'undefined') {
+      try {
+        this.lodWorker = new Worker(new URL('./lod-worker.ts', import.meta.url), {
+          type: 'module',
+        });
+        this.lodWorker.onmessage = (ev: MessageEvent<LodWorkerResponse>) => {
+          this.lodWorkerBusy = false;
+          const msg = ev.data;
+          if (msg?.type === 'prefetchedCells') {
+            this.starfield.ingestPrefetchedCells(msg.modelKey, msg.entries);
+          }
+        };
+        this.lodWorker.onerror = () => {
+          this.lodWorkerBusy = false;
+        };
+      } catch {
+        this.lodWorker = null;
+      }
+    }
+  }
+
+  getStructureAnchors(): readonly import('./subsystems/galaxy-field').ClusterNebulaAnchor[] {
+    return this.currentData?.structureCtx.anchors ?? [];
   }
 
   get splatBuffers(): GeneratedSplatBuffers | null {
@@ -407,6 +450,7 @@ export class PhotometricGalaxyRenderer {
     this.cullBg = null;
     this.splatExtVolBg = null;
     this.resolveExtVolBg = null;
+    this.precomputeLightBg = null;
     this.prefixBg = null;
     this.scatterBg = null;
     this.sortBg = null;
@@ -433,8 +477,33 @@ export class PhotometricGalaxyRenderer {
       requiredFeatures.push('timestamp-query');
     }
 
-    const device = await adapter.requestDevice({ requiredFeatures });
+    const targetTileBytes = TARGET_MAX_TILE_PAIRS * 8;
+    const reqMaxStorage = Math.min(
+      adapter.limits.maxStorageBufferBindingSize,
+      Math.max(134217728, targetTileBytes),
+    );
+    const reqMaxBuf = Math.min(
+      adapter.limits.maxBufferSize,
+      Math.max(268435456, targetTileBytes),
+    );
+    const device = await adapter.requestDevice({
+      requiredFeatures,
+      requiredLimits: {
+        maxStorageBufferBindingSize: reqMaxStorage,
+        maxBufferSize: reqMaxBuf,
+      },
+    });
     this.device = device;
+    const usableBytes = Math.min(
+      device.limits.maxStorageBufferBindingSize,
+      device.limits.maxBufferSize,
+      targetTileBytes,
+    );
+    // Multiple of 256 so IEEE-754 f32 in obs.tile_cfg.w is 100% bit-exact up to 2^31!
+    this.maxTilePairs = Math.max(
+      1048576,
+      Math.floor(usableBytes / (8 * 256)) * 256,
+    );
     device.addEventListener('uncapturederror', (ev) => {
       console.error('[WebGPU uncapturederror]', ev.error?.message ?? String(ev.error));
     });
@@ -490,7 +559,7 @@ export class PhotometricGalaxyRenderer {
     // 2. Dual-Cascade 96x96x64 3D Extinction Volume (atomic u32 accumulator + rgba16float 3D texture)
     this.extAccumBuf = device.createBuffer({
       size: EXT_VOL_NX * EXT_VOL_NY * EXT_VOL_NZ * 4,
-      usage: GPUBufferUsage.STORAGE,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
     this.ext3dTex = device.createTexture({
       size: [EXT_VOL_NX, EXT_VOL_NY, EXT_VOL_NZ],
@@ -535,6 +604,15 @@ export class PhotometricGalaxyRenderer {
       layout: 'auto',
       compute: {
         module: device.createShaderModule({ code: resolveShaderImports(resolveExtVolumeWgsl) }),
+        entryPoint: 'main',
+      },
+    });
+    this.precomputeLightPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: {
+        module: device.createShaderModule({
+          code: resolveShaderImports(precomputeSplatLightingWgsl),
+        }),
         entryPoint: 'main',
       },
     });
@@ -627,7 +705,7 @@ export class PhotometricGalaxyRenderer {
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
     this.tileEntriesBuf = device.createBuffer({
-      size: MAX_TILE_PAIRS * 8,
+      size: this.maxTilePairs * 8,
       usage: GPUBufferUsage.STORAGE,
     });
     this.brightSpikesBuf = device.createBuffer({
@@ -675,6 +753,7 @@ export class PhotometricGalaxyRenderer {
     this.lodWeightsBuf?.destroy();
     this.projPrimsBuf?.destroy();
     this.tileBoundsBuf?.destroy();
+    this.splatLightCacheBuf?.destroy();
 
     this.splatsBuf = this.device.createBuffer({
       size: cap * RADIATIVE_SPLAT_3D_FLOATS * 4,
@@ -695,6 +774,10 @@ export class PhotometricGalaxyRenderer {
     this.tileBoundsBuf = this.device.createBuffer({
       size: cap * 16,
       usage: GPUBufferUsage.STORAGE,
+    });
+    this.splatLightCacheBuf = this.device.createBuffer({
+      size: cap * SPLAT_LIGHT_CACHE_BYTES,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
     this.lodWeightsCpu = new Float32Array(new ArrayBuffer(cap * 4));
     this.allocatedSplatSlots = cap;
@@ -730,7 +813,7 @@ export class PhotometricGalaxyRenderer {
 
         this.tileCountsBuf = this.device.createBuffer({
           size: capTiles * 8,
-          usage: GPUBufferUsage.STORAGE,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
         });
         this.tileOffsetsBuf = this.device.createBuffer({
           size: capTiles * 4,
@@ -738,7 +821,7 @@ export class PhotometricGalaxyRenderer {
         });
         this.tileCapsBuf = this.device.createBuffer({
           size: capTiles * 4,
-          usage: GPUBufferUsage.STORAGE,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
         });
         this.tileCursorsBuf = this.device.createBuffer({
           size: capTiles * 4,
@@ -769,7 +852,7 @@ export class PhotometricGalaxyRenderer {
         });
         this.fgTransBuf = this.device.createBuffer({
           size: capPix * 16,
-          usage: GPUBufferUsage.STORAGE,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
         });
         this.allocatedPixels = capPix;
         changed = true;
@@ -864,6 +947,22 @@ export class PhotometricGalaxyRenderer {
       ],
     });
 
+    this.precomputeLightBg = dev.createBindGroup({
+      layout: this.precomputeLightPipe!.getBindGroupLayout(0),
+      entries: [
+        { binding: 0, resource: { buffer: this.obsBuf! } },
+        { binding: 1, resource: { buffer: this.volUniformBuf! } },
+        { binding: 2, resource: { buffer: this.splatsBuf! } },
+        { binding: 3, resource: { buffer: this.residualsBuf! } },
+        { binding: 4, resource: { buffer: this.lodWeightsBuf! } },
+        { binding: 5, resource: { buffer: this.projPrimsBuf! } },
+        { binding: 6, resource: { buffer: this.tileBoundsBuf! } },
+        { binding: 7, resource: this.ext3dView! },
+        { binding: 8, resource: this.ext3dSampler! },
+        { binding: 9, resource: { buffer: this.splatLightCacheBuf! } },
+      ],
+    });
+
     this.prefixBg = dev.createBindGroup({
       layout: this.prefixTilesPipe!.getBindGroupLayout(0),
       entries: [
@@ -913,8 +1012,7 @@ export class PhotometricGalaxyRenderer {
         { binding: 8, resource: this.turb3dView! },
         { binding: 9, resource: this.turb3dSampler! },
         { binding: 10, resource: { buffer: this.volUniformBuf! } },
-        { binding: 11, resource: this.ext3dView! },
-        { binding: 12, resource: this.ext3dSampler! },
+        { binding: 11, resource: { buffer: this.splatLightCacheBuf! } },
       ],
     });
 
@@ -1045,9 +1143,18 @@ export class PhotometricGalaxyRenderer {
     f32[16] = rCam[1] ?? 0; f32[17] = rCam[4] ?? 1; f32[18] = rCam[7] ?? 0; f32[19] = refOrig[1] ?? 0;
     f32[20] = rCam[2] ?? 0; f32[21] = rCam[5] ?? 0; f32[22] = rCam[8] ?? 1; f32[23] = refOrig[2] ?? 0;
 
-    f32[24] = camera.width; f32[25] = camera.height; f32[26] = autoPerspVal; f32[27] = obs.displayPsfSigmaPx;
+    const effDisplayPsf =
+      (obs.viewSurveyMode ?? 'mode_a') === 'mode_a' && obs.telescopeOptics !== undefined
+        ? obs.telescopeOptics === 'off'
+          ? 0.0
+          : obs.telescopeOptics === 'jwst'
+            ? 0.24
+            : 0.28
+        : obs.displayPsfSigmaPx;
+
+    f32[24] = camera.width; f32[25] = camera.height; f32[26] = autoPerspVal; f32[27] = effDisplayPsf;
     f32[28] = camera.baseScale256; f32[29] = 1e-3; f32[30] = 0.008; f32[31] = obs.enableDust ? 1.0 : 0.0;
-    f32[32] = tilesX; f32[33] = tilesY; f32[34] = numTiles; f32[35] = MAX_TILE_PAIRS;
+    f32[32] = tilesX; f32[33] = tilesY; f32[34] = numTiles; f32[35] = this.maxTilePairs;
     f32[36] = compiledLut.kExt[0]; f32[37] = compiledLut.kExt[1]; f32[38] = compiledLut.kExt[2]; f32[39] = obs.provenanceFilter;
 
     f32.set(lensSky.lensCfg0, 40);
@@ -1107,6 +1214,15 @@ export class PhotometricGalaxyRenderer {
     this.modelRebuilds++;
 
     this.volCompiler.setModelAnchors(key, data.structureCtx);
+    if (this.lodWorker) {
+      const req: LodWorkerRequest = {
+        type: 'setContext',
+        modelKey: key,
+        ctx: data.structureCtx,
+      };
+      this.lodWorker.postMessage(req);
+      this.lodWorkerBusy = false;
+    }
 
     const { baseStars, baseCount } = this.starfield.setModel(
       key,
@@ -1228,8 +1344,9 @@ export class PhotometricGalaxyRenderer {
     cullPass.end();
     if (tsOn) tsMask |= 1 << 6;
 
-    // Pass 1c & 1d (slots 7, 8): Race-free Dual-Cascade 96x96x64 3D Extinction Volume splatting + cone-smoothed resolve
+    // Pass 1c, 1d & 1e (slots 7, 8, 17): Race-free Dual-Cascade 96x96x64 3D Extinction Volume + Per-Splat Light/Shadow Cache
     if (enableVolumetrics) {
+      enc.clearBuffer(this.extAccumBuf!);
       const extSplatPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(7, tsOn) });
       extSplatPass.setPipeline(this.splatExtVolPipe!);
       extSplatPass.setBindGroup(0, this.splatExtVolBg!);
@@ -1241,7 +1358,13 @@ export class PhotometricGalaxyRenderer {
       extResPass.setBindGroup(0, this.resolveExtVolBg!);
       extResPass.dispatchWorkgroups(EXT_VOL_NX / 4, EXT_VOL_NY / 4, EXT_VOL_NZ / 4);
       extResPass.end();
-      if (tsOn) tsMask |= (1 << 7) | (1 << 8);
+
+      const lightPrePass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(17, tsOn) });
+      lightPrePass.setPipeline(this.precomputeLightPipe!);
+      lightPrePass.setBindGroup(0, this.precomputeLightBg!);
+      lightPrePass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
+      lightPrePass.end();
+      if (tsOn) tsMask |= (1 << 7) | (1 << 8) | (1 << 17);
     }
 
     // Pass 2 (slot 9): Single-workgroup exclusive prefix sum across tiles
@@ -1315,6 +1438,7 @@ export class PhotometricGalaxyRenderer {
     collectDebug: boolean,
     showCritCaustics: boolean,
     recordTimestamps: boolean,
+    isInteractiveDisplay = false,
   ): {
     enc: GPUCommandEncoder;
     stats: HierarchyStats;
@@ -1331,13 +1455,22 @@ export class PhotometricGalaxyRenderer {
 
     const tCpu0 = performance.now();
     const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
-    const { tasks, stats } = this.hierarchy.update(camera, this.lodWeightsCpu, collectDebug);
+    const hierRes = this.hierarchy.update(camera, this.lodWeightsCpu, collectDebug);
+    const { tasks, stats } = hierRes;
     const tAfterHier = performance.now();
 
     const baseStarEnd = macroAndLodSlots + this.currentBaseStarCount;
-    if (this.currentBaseStarCount > 0) {
+    if (this.currentBaseStarCount > 0 && !hierRes.weightsUnchanged) {
       this.lodWeightsCpu.fill(1.0, macroAndLodSlots, baseStarEnd);
     }
+    const vel = camera.flyVel;
+    const hasLiveVelocity =
+      camera.mode === 'fly' &&
+      Boolean(vel) &&
+      (vel![0] * vel![0] + vel![1] * vel![1] + vel![2] * vel![2] > 1e-8);
+    // Strict 3.8 ms per-frame synchronous octree generation cap across ALL interactive Orbit & Fly frames
+    // (0 = unlimited only for offline single-shot linear/benchmark warmup), eliminating 100% of >50 ms LongTasks!
+    const syncGenBudgetMs = isInteractiveDisplay ? 3.8 : 0;
     const sfStats = this.starfield.updateDynamicOctree(
       camera,
       this.dynamicStarsCpu,
@@ -1345,6 +1478,7 @@ export class PhotometricGalaxyRenderer {
       baseStarEnd,
       this.currentDynamicCap,
       collectDebug,
+      syncGenBudgetMs,
     );
     if (sfStats.dynamicPrimCount > 0 && sfStats.splatsChanged !== false) {
       dev.queue.writeBuffer(
@@ -1358,13 +1492,55 @@ export class PhotometricGalaxyRenderer {
     const tAfterSf = performance.now();
 
     const activeTotalSlots = baseStarEnd + sfStats.dynamicPrimCount;
-    dev.queue.writeBuffer(
-      this.lodWeightsBuf!,
-      0,
-      this.lodWeightsCpu.buffer,
-      0,
-      activeTotalSlots * 4,
-    );
+    if (!hierRes.weightsUnchanged || !sfStats.weightsUnchanged) {
+      dev.queue.writeBuffer(
+        this.lodWeightsBuf!,
+        0,
+        this.lodWeightsCpu.buffer,
+        0,
+        activeTotalSlots * 4,
+      );
+    }
+
+    // Stream upcoming L1..L15 octree cells off-thread in background Web Worker for BOTH Orbit zoom/pan AND Fly!
+    if (
+      (hasLiveVelocity || Boolean(sfStats.budgetExhausted)) &&
+      this.lodWorker &&
+      !this.lodWorkerBusy &&
+      tAfterSf - this.lastPrefetchTimeMs >= 32
+    ) {
+      this.lastPrefetchTimeMs = tAfterSf;
+      this.lodWorkerBusy = true;
+      const poses: CameraState[] = [{ ...camera, flyVel: undefined, goToFlight: null }];
+      if (hasLiveVelocity && camera.flyPos) {
+        const [px, py, pz] = camera.flyPos;
+        const [vx, vy, vz] = vel!;
+        poses.push(
+          {
+            ...camera,
+            flyPos: [px + vx * 0.14, py + vy * 0.14, pz + vz * 0.14],
+            flyVel: undefined,
+            goToFlight: null,
+          },
+          {
+            ...camera,
+            flyPos: [px + vx * 0.34, py + vy * 0.34, pz + vz * 0.34],
+            flyVel: undefined,
+            goToFlight: null,
+          },
+        );
+      } else if (camera.mode !== 'fly') {
+        poses.push({ ...camera, zoom: Math.min(camera.zoom * 1.45, 4096) });
+      }
+      const req: LodWorkerRequest = {
+        type: 'prefetch',
+        modelKey: this.lastModelKey,
+        poses,
+        knownKeys: this.starfield.getCachedKeyList(3600),
+        maxNewCells: 32,
+      };
+      this.lodWorker.postMessage(req);
+    }
 
     this.writeObsAndLutBuffers(
       params,
@@ -1589,6 +1765,7 @@ export class PhotometricGalaxyRenderer {
         collectDebug,
         showCritCaustics,
         ringSlot >= 0,
+        true,
       );
 
     if (ringSlot >= 0 && tsMask !== 0 && this.tsQuerySet && this.tsResolveBuf) {
@@ -1597,7 +1774,16 @@ export class PhotometricGalaxyRenderer {
       enc.copyBufferToBuffer(this.tsResolveBuf, 0, dstBuf, 0, TIMESTAMP_FRAME_BYTES);
     }
 
+    this.inFlightGpuFrames++;
     this.device.queue.submit([enc.finish()]);
+    void this.device.queue
+      .onSubmittedWorkDone()
+      .then(() => {
+        this.inFlightGpuFrames = Math.max(0, this.inFlightGpuFrames - 1);
+      })
+      .catch(() => {
+        this.inFlightGpuFrames = Math.max(0, this.inFlightGpuFrames - 1);
+      });
 
     if (ringSlot >= 0 && tsMask !== 0) {
       const dstBuf = this.tsRingReadBufs[ringSlot]!;

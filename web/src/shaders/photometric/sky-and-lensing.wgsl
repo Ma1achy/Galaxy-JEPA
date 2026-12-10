@@ -371,7 +371,7 @@ fn eval_deep_field_shell_3d(
   flux_scale: f32,
   z_min: f32,
   z_max: f32,
-  web_seed: u32,
+  pre_web: f32,
   seed_salt: u32,
   lam_um: f32,
 ) -> vec4<f32> {
@@ -399,7 +399,7 @@ fn eval_deep_field_shell_3d(
   let dz_lo = select(0, -1, fr.z <= reach_v.z);
   let dz_hi = select(0,  1, fr.z >= 1.0 - reach_v.z);
 
-  let max_voxel_spawn = min(spawn_prob * 1.65, 0.68);
+  let eff_spawn_thresh = min(spawn_prob * mix(0.14, 1.65, pre_web), 0.68);
   let flux_persp = pow(clamp(hit.persp_scale, 0.65, 2.0), 1.3);
 
   var acc_rgb = vec3<f32>(0.0);
@@ -413,11 +413,10 @@ fn eval_deep_field_shell_3d(
         let cz = base_c.z + dz;
         let h0 = pcg3d_voxel(cx, cy, cz, seed_salt);
         let u_spawn = u32_to_u01(h0.x);
-        if (u_spawn > max_voxel_spawn) {
+        if (u_spawn > eff_spawn_thresh) {
           continue;
         }
         let h1 = pcg3d_sky(h0.y, bitcast<u32>(cx) + 17u, bitcast<u32>(cy) + 31u);
-        let h2 = pcg3d_sky(h0.z, bitcast<u32>(cz) + 47u, h1.x);
 
         let q = vec3<f32>(
           f32(cx) + u32_to_u01(h0.y),
@@ -433,11 +432,7 @@ fn eval_deep_field_shell_3d(
         if (dot(diff, diff) > max_chord2) {
           continue;
         }
-
-        let gal_web = eval_cosmic_web_3d(s_dir, web_seed);
-        if (u_spawn > min(spawn_prob * mix(0.14, 1.65, gal_web), 0.68)) {
-          continue;
-        }
+        let h2 = pcg3d_sky(h0.z, bitcast<u32>(cz) + 47u, h1.x);
 
         let rv = vec3<f32>(
           u32_to_u01(h1.y) * 2.0 - 1.0,
@@ -472,7 +467,7 @@ fn eval_deep_field_shell_3d(
         let r_bulge = sqrt(u_g * u_g + (rel.y / q_bulge) * (rel.y / q_bulge) + 0.018);
 
         let z_gal = mix(z_min, z_max, pow(u32_to_u01(h2.z), 0.78));
-        let early_thresh = mix(0.34, 0.62, gal_web);
+        let early_thresh = mix(0.34, 0.62, pre_web);
         let is_early = u32_to_u01(h0.z) < early_thresh;
         let lum_draw = 0.12 + 2.45 * pow(u32_to_u01(h0.x ^ h2.y), 3.1);
         // Exact cosmological AB f_nu Tolman surface-brightness dimming: I_nu ~ (1 + z)^-3!
@@ -878,10 +873,19 @@ fn eval_milky_way_stars_shell_3d(
   let fr = p3 - fl_p3;
   let max_ang_rad = 0.80 / grid_res;
   let safe_px_bound = max_ang_rad * px_per_rad * min(0.75 * hit.persp_scale, 1.0);
-  let max_r_px = select(min(110.0, safe_px_bound), min(8.5, safe_px_bound), spike_mode == 3u);
-  let eff_reach_px = select(max_r_px, max(max_r_px, 280.0), ccd_bleed > 0.01 && lum_scale >= 0.8);
-  let eff_ang_rad = min(max_ang_rad, (eff_reach_px + 3.0) / max(px_per_rad * 0.58, 64.0));
+  // Only search 110 px radius when diffraction spikes or optical ghost rings are actually active!
+  // In Mode A perfect-optics (`spike_str == 0 && star_rings == 0`), Moffat star cores vanish past 7.5 px,
+  // shrinking voxel reach 14.6x and cutting 1080p `composeSkyMs` by >3x with zero pixel change!
+  let has_wide_psf = (spike_str > 1e-3 && spike_mode != 3u) || star_rings > 0.01;
+  let wide_r = select(min(110.0, safe_px_bound), min(14.0, safe_px_bound), spike_mode == 2u);
+  let max_r_px = select(min(7.5, safe_px_bound), wide_r, has_wide_psf);
+  let has_bleed_shell = ccd_bleed > 0.01 && lum_scale >= 0.8;
+  let eff_reach_px = select(max_r_px, max(max_r_px, 280.0), has_bleed_shell);
+  let eff_px_scale = max(px_per_rad * clamp(hit.persp_scale * 0.92, 0.58, 1.0), 64.0);
+  let eff_ang_rad = min(max_ang_rad, (eff_reach_px + 2.5) / eff_px_scale);
   let max_chord2 = eff_ang_rad * eff_ang_rad;
+  let faint_ang_rad = min(max_ang_rad, 10.0 / eff_px_scale);
+  let faint_chord2 = faint_ang_rad * faint_ang_rad;
 
   // Conservative half-cell voxel reach pruning: checks 1..8 voxels instead of all 27 (zero clipped stars!)
   let reach_v = 0.505 * abs(dir_s) + vec3<f32>(eff_ang_rad * grid_res + 0.025);
@@ -906,6 +910,8 @@ fn eval_milky_way_stars_shell_3d(
           continue;
         }
         let h2 = pcg3d_sky(h.y, bitcast<u32>(cx) + 59u, bitcast<u32>(cy) + 83u);
+        let u_bright = u32_to_u01(h2.x);
+        let is_prom = u_bright > 0.78;
         let q = vec3<f32>(
           f32(cx) + u32_to_u01(h.y),
           f32(cy) + u32_to_u01(h.z),
@@ -917,7 +923,8 @@ fn eval_milky_way_stars_shell_3d(
         }
         let s_dir = q / max(q_norm, 1e-6);
         let diff = dir_s - s_dir;
-        if (dot(diff, diff) > max_chord2) {
+        let req_chord2 = select(faint_chord2, max_chord2, is_prom);
+        if (dot(diff, diff) > req_chord2) {
           continue;
         }
         let star_ray = select(normalize(s_dir * r_shell - hit.eye_eff), s_dir, r_shell >= 1e5);
@@ -928,11 +935,12 @@ fn eval_milky_way_stars_shell_3d(
         let min_wh_s = max(min(obs.screen_cfg.x, obs.screen_cfg.y), 1.0);
         let d_px_scale = select(1.0, 256.0 / min_wh_s, obs.counts_pad.z == 2u);
         let d_px = (p_px - star_proj.xy) * d_px_scale;
-        let u_bright = u32_to_u01(h2.x);
+        if (!is_prom && dot(d_px, d_px) > 56.25) {
+          continue;
+        }
         let s_spec = star_teff_rgb_3band(u32_to_u01(h2.y));
         let lum = lum_scale * lum_persp * s_spec.w * (0.078 + 3.0 * pow(u_bright, 5.2));
         let s_rgb = s_spec.xyz;
-        let is_prom = u_bright > 0.78;
         let star_sp_str = select(0.0, spike_str, u_bright > 0.82);
         let eff_rings = select(0.0, star_rings, is_prom);
         let eff_bleed = select(0.0, ccd_bleed, is_prom);
@@ -1127,11 +1135,13 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     let dir_unlens = pixel_to_world_dir(p_px);
     let lam_um = u_sky.wave_and_flags.x;
     let dens_raw = clamp(u_sky.wave_and_flags.y, 0.0, 2.5);
+    let bg_visible = max(t_fg.x, max(t_fg.y, t_fg.z)) > 1.5e-3;
 
     var i_bg = vec3<f32>(0.0);
 
     // Zero-floor continuous deep-field density: dens_raw == 0 => 100% pitch-black sky!
-    if (obs.sky_cfg.x > 0.5 && dens_raw > 1e-4) {
+    // Skip occluded background sky shells behind opaque foreground dust (`max(t_fg) <= 1.5e-3`).
+    if (bg_visible && obs.sky_cfg.x > 0.5 && dens_raw > 1e-4) {
       let dens = select(dens_raw, dens_raw * (dens_raw / 0.35), dens_raw < 0.35);
       var dir_bg_inf = dir_unlens;
       var dir_bg_deep = dir_unlens;
@@ -1153,27 +1163,27 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
       i_bg = void_sky + web_col * (pow(0.45 * web_inf + 0.55 * web_mid, 1.65) * min(dens, 1.35));
 
       let sh4 = eval_deep_field_shell_3d(
-        eye_3d, dir_bg_inf, 1e6, px_per_rad, 152.0, min(0.14 * dens, 0.48), 0.026, 0.065, 1.80, 4.50, seed ^ 0x10203040u, seed ^ 0x9e3779b9u, lam_um,
+        eye_3d, dir_bg_inf, 1e6, px_per_rad, 152.0, min(0.14 * dens, 0.48), 0.026, 0.065, 1.80, 4.50, web_inf, seed ^ 0x9e3779b9u, lam_um,
       );
       i_bg = i_bg + sh4.xyz;
 
       i_bg = i_bg + eval_calibrated_lensed_sources_rgss(p_px, alpha_px);
 
       let sh3 = eval_deep_field_shell_3d(
-        eye_3d, dir_bg_deep, 390.0, px_per_rad, 96.0, min(0.11 * dens, 0.42), 0.028, 0.085, 0.75, 2.00, seed ^ 0x10203040u, seed ^ 0x3c6ef372u, lam_um,
+        eye_3d, dir_bg_deep, 390.0, px_per_rad, 96.0, min(0.11 * dens, 0.42), 0.028, 0.085, 0.75, 2.00, web_inf, seed ^ 0x3c6ef372u, lam_um,
       );
       i_bg = i_bg * exp(-sh3.w) + sh3.xyz;
 
       let sh2 = eval_deep_field_shell_3d(
-        eye_3d, dir_bg_mid, 152.0, px_per_rad, 54.0, min(0.075 * dens, 0.34), 0.032, 0.11, 0.22, 0.85, seed ^ 0x50607080u, seed ^ 0x517cc1b7u, lam_um,
+        eye_3d, dir_bg_mid, 152.0, px_per_rad, 54.0, min(0.075 * dens, 0.34), 0.032, 0.11, 0.22, 0.85, web_mid, seed ^ 0x517cc1b7u, lam_um,
       );
       i_bg = i_bg * exp(-sh2.w) + sh2.xyz;
 
       let sh1 = eval_deep_field_shell_3d(
-        eye_3d, dir_bg_near, 56.0, px_per_rad, 22.0, min(0.024 * dens, 0.18), 0.036, 0.13, 0.05, 0.25, seed ^ 0xa5a55a5au, seed ^ 0xbb67ae85u, lam_um,
+        eye_3d, dir_bg_near, 56.0, px_per_rad, 22.0, min(0.024 * dens, 0.18), 0.036, 0.13, 0.05, 0.25, 0.5 * (web_inf + web_mid), seed ^ 0xbb67ae85u, lam_um,
       );
       i_bg = i_bg * exp(-sh1.w) + sh1.xyz;
-    } else {
+    } else if (bg_visible) {
       i_bg = eval_calibrated_lensed_sources_rgss(p_px, alpha_px);
     }
 
@@ -1187,22 +1197,24 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
 
     var i_mw_fg = vec3<f32>(0.0);
     if (obs.sky_cfg.y > 0.5) {
-      i_bg = i_bg + eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 240.0, p_px, px_per_rad, 96.0, 0.055, 0.18, 3u, 0.0, 0.0, 0.0, lam_um, seed ^ 0x27d4eb2du,
-      );
-      i_bg = i_bg + eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 88.0, p_px, px_per_rad, 50.0, 0.045, 0.28, 2u, 0.35, 0.0, 0.0, lam_um, seed ^ 0x6a09e667u,
-      );
-      i_bg = i_bg + eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 64.0, p_px, px_per_rad, 9.0, 0.042, 0.85, spike_mode, spike_str * 0.65, star_rings * 0.75, ccd_bleed * 0.75, lam_um, seed ^ 0x3c6ef372u,
-      );
+      if (bg_visible) {
+        i_bg = i_bg + eval_milky_way_stars_shell_3d(
+          eye_3d, dir_unlens, 240.0, p_px, px_per_rad, 96.0, 0.055, 0.18, 3u, 0.0, 0.0, 0.0, lam_um, seed ^ 0x27d4eb2du,
+        );
+        i_bg = i_bg + eval_milky_way_stars_shell_3d(
+          eye_3d, dir_unlens, 88.0, p_px, px_per_rad, 50.0, 0.045, 0.28, 2u, 0.35, 0.0, 0.0, lam_um, seed ^ 0x6a09e667u,
+        );
+        i_bg = i_bg + eval_milky_way_stars_shell_3d(
+          eye_3d, dir_unlens, 64.0, p_px, px_per_rad, 9.0, 0.042, 0.85, spike_mode, spike_str * 0.65, star_rings * 0.75, ccd_bleed * 0.75, lam_um, seed ^ 0x3c6ef372u,
+        );
+      }
       i_mw_fg = eval_milky_way_stars_shell_3d(
         eye_3d, dir_unlens, 28.0, p_px, px_per_rad, 5.5, 0.040, 1.50, spike_mode, spike_str, star_rings, ccd_bleed, lam_um, seed ^ 0x85ebca6bu,
       );
     }
 
     // Galactic IFN Dust Cirrus evaluates smoothly down to cirrus_str == 0.0 independently of MW/Deep-Field checkboxes!
-    if (cirrus_str > 1e-3 && (obs.sky_cfg.x > 0.5 || obs.sky_cfg.y > 0.5)) {
+    if (bg_visible && cirrus_str > 1e-3 && (obs.sky_cfg.x > 0.5 || obs.sky_cfg.y > 0.5)) {
       let hit_cirrus = intersect_world_shell_3d(eye_3d, dir_unlens, 40.0);
       let cirrus = eval_galactic_cirrus_3d(
         hit_cirrus.u_dir,

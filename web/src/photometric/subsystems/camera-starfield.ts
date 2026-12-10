@@ -54,6 +54,12 @@ export interface CameraStarfieldStats {
   cellMisses: number;
   /** True only when `outSplats` content changed and needs GPU `writeBuffer` upload! */
   splatsChanged?: boolean;
+  /** True when per-primitive `outWeights` are unchanged from the previous frame. */
+  weightsUnchanged?: boolean;
+  /** True when synchronous generation stopped at `maxSyncGenBudgetMs` and more cells remain to stream next frame. */
+  budgetExhausted?: boolean;
+  /** True when newly streamed cells are mid-ramp in their 6-frame anti-pop entrance fade. */
+  fadingIn?: boolean;
 }
 
 function u32ToF01(u: number): number {
@@ -453,11 +459,153 @@ export class CameraStarfieldRefiner {
   private baseStarCount = 0;
 
   private readonly cellCache = new Map<number, CachedCellEntry>();
-  private readonly maxCachedCells = 2800;
+  private readonly maxCachedCells = 4096;
   private cacheStamp = 1;
+  private refineTick = 0;
+  private readonly cellDeferredKeys = new Set<number>();
+  private readonly cellBornTick = new Map<number, number>();
   private prevCopiedKeys = new Float64Array(0);
   private prevCopiedCount = -1;
   private lastDebugBoxes: OctreeCellDebugBox[] = [];
+  private lastPoseKey = '';
+  private lastMemoStats: CameraStarfieldStats | null = null;
+  private lastMemoSplatsRef: Float32Array | null = null;
+  private lastMemoWeightsRef: Float32Array | null = null;
+
+  /** Lightweight worker-side model setup (zero 24,000 baseStars synthesis!). */
+  setWorkerContext(modelKey: string, ctx: GalaxyStructureContext): void {
+    if (modelKey === this.modelKey && this.ctx) return;
+    this.modelKey = modelKey;
+    this.ctx = ctx;
+    this.cellCache.clear();
+    this.cellDeferredKeys.clear();
+    this.cellBornTick.clear();
+    this.prevCopiedCount = -1;
+    this.lastPoseKey = '';
+    this.lastMemoStats = null;
+    this.buildAnchorSpatialGrid(ctx.anchors);
+    const p = ctx.params;
+    const dynMerger = isDynamicalMergerEnabled(p) ? evaluateDynamicalMerger(p) : null;
+    this.mergerVol = dynMerger ? buildMergerDensityVolume(ctx, dynMerger) : null;
+  }
+
+  /** Ingest zero-copy prefetched octree cell blocks computed off-thread by `lod-worker.ts`. */
+  ingestPrefetchedCells(
+    modelKey: string,
+    entries: ReadonlyArray<{ key53: number; buffer: ArrayBuffer }>,
+  ): number {
+    if (modelKey !== this.modelKey || entries.length === 0) return 0;
+    let added = 0;
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i]!;
+      if (!this.cellCache.has(e.key53)) {
+        this.insertCache(e.key53, new Float32Array(e.buffer));
+        if (this.cellDeferredKeys.has(e.key53)) {
+          this.cellDeferredKeys.delete(e.key53);
+          this.cellBornTick.set(e.key53, this.refineTick + 1);
+        }
+        added++;
+      }
+    }
+    if (added > 0) {
+      this.lastPoseKey = '';
+    }
+    return added;
+  }
+
+  /**
+   * Off-thread Web Worker helper: generate up to `maxNewCells` octree cells along `camera` + velocity lookahead
+   * that are not yet in `knownKeys`, returning raw transferable `ArrayBuffer`s.
+   */
+  generatePrefetchCellsForPoses(
+    poses: readonly CameraState[],
+    knownKeys: ReadonlySet<number>,
+    maxNewCells = 36,
+  ): Array<{ key53: number; buffer: ArrayBuffer }> {
+    const out: Array<{ key53: number; buffer: ArrayBuffer }> = [];
+    if (!this.ctx || poses.length === 0) return out;
+    const seen = new Set<number>(knownKeys);
+
+    for (let pIdx = 0; pIdx < poses.length && out.length < maxNewCells; pIdx++) {
+      const camera = poses[pIdx]!;
+      const rCam = cameraRotationMatrix(camera);
+      const r20 = rCam[6] ?? 0;
+      const r21 = rCam[7] ?? 0;
+      const r22 = rCam[8] ?? 1;
+      const refOrig = cameraRefOrigin(camera);
+      const origX = refOrig[0] ?? 0;
+      const origY = refOrig[1] ?? 0;
+      const origZ = refOrig[2] ?? 0;
+      const scalePx = cameraScalePx(camera);
+      const focalPx = cameraFocalPx(camera);
+      const nearClip = Math.max(camera.nearClip ?? 0.015, 0.002);
+      const perspAbs = Math.abs(camera.persp);
+      const isFly = camera.mode === 'fly' && Boolean(camera.flyPos);
+      const eyeX = isFly ? camera.flyPos![0] : 0;
+      const eyeY = isFly ? camera.flyPos![1] : 0;
+      const eyeZ = isFly ? camera.flyPos![2] : 0;
+      const baseFx = camera.panGal[0] ?? 0;
+      const baseFy = camera.panGal[1] ?? 0;
+      const baseFz = camera.panGal[2] ?? 0;
+      const basePx256 = camera.baseScale256 * (Math.min(camera.width, camera.height) / 256);
+      const maxEffZoom = isFly
+        ? focalPx / Math.max(nearClip * 0.35 * basePx256, 1e-6)
+        : camera.zoom;
+
+      for (let lIdx = 0; lIdx < CLIPMAP_LEVELS.length && out.length < maxNewCells; lIdx++) {
+        const lt = CLIPMAP_LEVELS[lIdx]!;
+        if (maxEffZoom <= lt.zOn * 0.85) break;
+        const cs = lt.cellSize;
+        // Centre Fly-mode octree clipmap shells on 3D camera eye (SO(3) rotation-invariant -> zero star blink on mouse-look!)
+        const fx = isFly ? eyeX : baseFx;
+        const fy = isFly ? eyeY : baseFy;
+        const fz = isFly ? eyeZ : baseFz;
+        const fZv = r20 * (fx - origX) + r21 * (fy - origY) + r22 * (fz - origZ);
+        const fScale = isFly
+          ? focalPx / Math.max(1.05 * cs, nearClip)
+          : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - fZv * perspAbs, 0.25));
+        const focusCellPx = fScale * cs;
+        if (!isFly && focusCellPx < 22.0) break;
+        if (!isFly && focusCellPx > 3100.0) continue;
+        if (isFly && 1.96 * cs <= nearClip * 0.35) break;
+
+        const cix = Math.floor(fx / cs);
+        const ciy = Math.floor(fy / cs);
+        const ciz = Math.floor(fz / cs);
+        for (let oIdx = 0; oIdx < SORTED_CELL_OFFSETS_5X5X5.length && out.length < maxNewCells; oIdx++) {
+          const off = SORTED_CELL_OFFSETS_5X5X5[oIdx]!;
+          const ix = cix + off[0];
+          const iy = ciy + off[1];
+          const iz = ciz + off[2];
+          const bx = Math.max(ix * cs - fx, 0.0, fx - (ix + 1) * cs);
+          const by = Math.max(iy * cs - fy, 0.0, fy - (iy + 1) * cs);
+          const bz = Math.max(iz * cs - fz, 0.0, fz - (iz + 1) * cs);
+          if (bx * bx + by * by + bz * bz >= 3.8416 * cs * cs) continue;
+          const key53 = encodeCellKey53(lt.level, ix, iy, iz);
+          if (seen.has(key53)) continue;
+          seen.add(key53);
+          const { block } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
+          const copy = new Float32Array(new ArrayBuffer(block.byteLength));
+          copy.set(block);
+          out.push({ key53, buffer: copy.buffer });
+        }
+      }
+    }
+    return out;
+  }
+
+  getCachedKeyList(maxKeys = 3000): number[] {
+    const out: number[] = [];
+    for (const k of this.cellCache.keys()) {
+      out.push(k);
+      if (out.length >= maxKeys) break;
+    }
+    return out;
+  }
+
+  getModelKey(): string {
+    return this.modelKey;
+  }
 
   private buildAnchorSpatialGrid(anchors: readonly ClusterNebulaAnchor[]): void {
     this.anchorBuckets.clear();
@@ -525,7 +673,11 @@ export class CameraStarfieldRefiner {
     this.modelKey = modelKey;
     this.ctx = ctx;
     this.cellCache.clear();
+    this.cellDeferredKeys.clear();
+    this.cellBornTick.clear();
     this.prevCopiedCount = -1;
+    this.lastPoseKey = '';
+    this.lastMemoStats = null;
     this.buildAnchorSpatialGrid(ctx.anchors);
 
     const p = ctx.params;
@@ -1349,6 +1501,7 @@ export class CameraStarfieldRefiner {
     weightStartIdx: number,
     maxDynamicSlots: number,
     collectDebug = false,
+    maxSyncGenBudgetMs = 0,
   ): CameraStarfieldStats {
     this.lastDebugBoxes = [];
     if (
@@ -1369,8 +1522,36 @@ export class CameraStarfieldRefiner {
         cellHits: 0,
         cellMisses: 0,
         splatsChanged: changed,
+        weightsUnchanged: !changed,
       };
     }
+
+    const poseKey = !collectDebug
+      ? `${camera.mode ?? 'orbit'}:${camera.inclDeg}:${camera.azDeg}:${camera.paDeg}:${camera.winding}:${camera.zoom}:${camera.width}x${camera.height}:${camera.persp}:${camera.panGal[0]},${camera.panGal[1]},${camera.panGal[2]}:${camera.flyPos?.[0] ?? 0},${camera.flyPos?.[1] ?? 0},${camera.flyPos?.[2] ?? 0}:${camera.flyQuat?.[0] ?? 0},${camera.flyQuat?.[1] ?? 0},${camera.flyQuat?.[2] ?? 0},${camera.flyQuat?.[3] ?? 1}:${camera.fovYDeg ?? 55}:${camera.nearClip ?? 0.015}:${weightStartIdx}:${maxDynamicSlots}`
+      : '';
+    if (
+      poseKey !== '' &&
+      poseKey === this.lastPoseKey &&
+      this.lastMemoStats !== null &&
+      this.lastMemoSplatsRef === outSplats &&
+      this.lastMemoWeightsRef === outWeights
+    ) {
+      return {
+        ...this.lastMemoStats,
+        cachedCells: this.cellCache.size,
+        cellMisses: 0,
+        splatsChanged: false,
+        weightsUnchanged: true,
+      };
+    }
+    const genStartMs = maxSyncGenBudgetMs > 0 ? performance.now() : 0;
+    if (maxSyncGenBudgetMs <= 0) {
+      this.cellDeferredKeys.clear();
+      this.cellBornTick.clear();
+    }
+    let budgetExhausted = false;
+    let fadingIn = false;
+    const curTick = ++this.refineTick;
 
     const rCam = cameraRotationMatrix(camera);
     const r00 = rCam[0] ?? 1;
@@ -1400,9 +1581,6 @@ export class CameraStarfieldRefiner {
     const eyeX = isFly ? camera.flyPos![0] : 0;
     const eyeY = isFly ? camera.flyPos![1] : 0;
     const eyeZ = isFly ? camera.flyPos![2] : 0;
-    const fwdX = -r20;
-    const fwdY = -r21;
-    const fwdZ = -r22;
 
     const baseFx = camera.panGal[0] ?? 0;
     const baseFy = camera.panGal[1] ?? 0;
@@ -1426,22 +1604,24 @@ export class CameraStarfieldRefiner {
       if (maxEffZoom <= lt.zOn * 0.85 || written >= maxDynamicSlots) break;
       const cs = lt.cellSize;
 
-      // Smooth continuous focus per level (Orbit: panGal; Fly: 1.15 * cs ahead of cockpit eye — ZERO discrete ray jumps!)
-      const fx = isFly ? eyeX + 1.15 * cs * fwdX : baseFx;
-      const fy = isFly ? eyeY + 1.15 * cs * fwdY : baseFy;
-      const fz = isFly ? eyeZ + 1.15 * cs * fwdZ : baseFz;
+      // SO(3) rotation-invariant 3D clipmap focus:
+      //   - Orbit: `panGal`
+      //   - Fly: camera 3D position `(eyeX, eyeY, eyeZ)` (NEVER offset along `fwd`, so looking around 360 deg NEVER pops stars!)
+      const fx = isFly ? eyeX : baseFx;
+      const fy = isFly ? eyeY : baseFy;
+      const fz = isFly ? eyeZ : baseFz;
 
-      // Check projected cell size at level focus; skip ultra-coarse levels once cell spans > 3200 px!
       const dfx = fx - origX;
       const dfy = fy - origY;
       const dfz = fz - origZ;
       const fZv = r20 * dfx + r21 * dfy + r22 * dfz;
       const fScale = isFly
-        ? focalPx / Math.max(-fZv, nearClip)
+        ? focalPx / Math.max(1.05 * cs, nearClip)
         : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - fZv * perspAbs, 0.25));
       const focusCellPx = fScale * cs;
-      if (focusCellPx < 22.0) break;
-      if (focusCellPx > 3100.0) continue;
+      if (!isFly && focusCellPx < 22.0) break;
+      if (!isFly && focusCellPx > 3100.0) continue;
+      if (isFly && 1.96 * cs <= nearClip * 0.35) break;
 
       activeLvls = lt.level;
       const cix = Math.floor(fx / cs);
@@ -1460,12 +1640,13 @@ export class CameraStarfieldRefiner {
         const cellCy = (iy + 0.5) * cs;
         const cellCz = (iz + 0.5) * cs;
 
-        // 1. Radial sphere bound: furthest corner of cell to focus is >= distCenter - 0.867*cs.
-        // Since per-prim wRadial === 0 for dist >= 1.96*cs, any cell with distCenter > 2.83*cs is 100% zero!
-        const rdx = cellCx - fx;
-        const rdy = cellCy - fy;
-        const rdz = cellCz - fz;
-        if (rdx * rdx + rdy * rdy + rdz * rdz > 7.95 * cs * cs) continue;
+        // 1. Exact point-to-cell-AABB distance bound: any primitive in [ix*cs, (ix+1)*cs] has dist >= dBox.
+        // Since per-prim wRadial === 0.0000 for dist >= 1.96*cs (1.96^2 = 3.8416), pruning dBox^2 >= 3.8416*cs^2
+        // skips 53% of outer 5x5x5 cells with ZERO mathematical change to any non-zero primitive weight!
+        const bx = Math.max(ix * cs - fx, 0.0, fx - (ix + 1) * cs);
+        const by = Math.max(iy * cs - fy, 0.0, fy - (iy + 1) * cs);
+        const bz = Math.max(iz * cs - fz, 0.0, fz - (iz + 1) * cs);
+        if (bx * bx + by * by + bz * bz >= 3.8416 * cs * cs) continue;
 
         // 2. Fast 3D Bounding-Sphere Screen-Frustum Cull (frees >85% of dynamic slots at 128x..4096x zoom!)
         const vdx = cellCx - origX;
@@ -1494,9 +1675,35 @@ export class CameraStarfieldRefiner {
         }
 
         const key53 = encodeCellKey53(lt.level, ix, iy, iz);
+        const wasCached = this.cellCache.has(key53);
+        if (maxSyncGenBudgetMs > 0 && !wasCached) {
+          if (budgetExhausted || performance.now() - genStartMs >= maxSyncGenBudgetMs) {
+            budgetExhausted = true;
+            this.cellDeferredKeys.add(key53);
+            continue;
+          }
+        }
         const { block, hit } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
         if (hit) hits++;
-        else misses++;
+        else {
+          misses++;
+          if (this.cellDeferredKeys.has(key53)) {
+            this.cellDeferredKeys.delete(key53);
+            this.cellBornTick.set(key53, curTick);
+          }
+        }
+
+        let cellFade = 1.0;
+        const born = this.cellBornTick.get(key53);
+        if (born !== undefined) {
+          const age = curTick - born + 1;
+          if (age >= 6) {
+            this.cellBornTick.delete(key53);
+          } else {
+            cellFade = age / 6.0;
+            fadingIn = true;
+          }
+        }
 
         const nPrims = block.length / RADIATIVE_SPLAT_3D_FLOATS;
         if (nPrims <= 0) continue;
@@ -1523,12 +1730,13 @@ export class CameraStarfieldRefiner {
             continue;
           }
           const pdz = r20 * (px - origX) + r21 * (py - origY) + r22 * (pz - origZ);
+          // Use rotation-invariant 3D Euclidean distance `distCs * cs` in Fly mode so mouse-look never alters `wProj`!
           const sP = isFly
-            ? focalPx / Math.max(-pdz, nearClip)
+            ? focalPx / Math.max(distCs * cs, nearClip)
             : scalePx * (perspAbs === 0 ? 1.0 : 1.0 / Math.max(1.0 - pdz * perspAbs, 0.25));
           const cellPx = sP * cs;
           const wProj = smoothstep01(24.0, 50.0, cellPx) * (1.0 - smoothstep01(1550.0, 2950.0, cellPx));
-          const wPrim = wRad * wProj;
+          const wPrim = wRad * wProj * cellFade;
           outWeights[weightStartIdx + written + pIdx] = wPrim;
           if (wPrim > maxWInCell) maxWInCell = wPrim;
         }
@@ -1575,7 +1783,7 @@ export class CameraStarfieldRefiner {
       this.prevCopiedCount = copiedCellCount;
     }
 
-    return {
+    const resultStats: CameraStarfieldStats = {
       baseStarCount: this.baseStarCount,
       dynamicPrimCount: written,
       activeOctreeLevels: activeLvls,
@@ -1583,6 +1791,25 @@ export class CameraStarfieldRefiner {
       cellHits: hits,
       cellMisses: misses,
       splatsChanged,
+      weightsUnchanged: false,
+      budgetExhausted,
+      fadingIn,
     };
+
+    if (poseKey !== '' && !budgetExhausted && !fadingIn) {
+      this.lastPoseKey = poseKey;
+      this.lastMemoStats = {
+        ...resultStats,
+        cellHits: hits + misses,
+        cellMisses: 0,
+      };
+      this.lastMemoSplatsRef = outSplats;
+      this.lastMemoWeightsRef = outWeights;
+    } else {
+      this.lastPoseKey = '';
+      this.lastMemoStats = null;
+    }
+
+    return resultStats;
   }
 }

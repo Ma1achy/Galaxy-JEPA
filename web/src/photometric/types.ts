@@ -97,6 +97,14 @@ export type ViewSurveyModeId =
   | 'galex';
 
 /**
+ * Optional Mode A idealised space-telescope optics:
+ * - 'off'  = perfect 0-PSF diffraction-free optics
+ * - 'hst'  = tight screen-pixel diffraction-limited core + HST 4-vane spider spikes on bright stars
+ * - 'jwst' = tight screen-pixel diffraction-limited core + JWST 6+2 hexagonal spikes on bright stars
+ */
+export type ModeATelescopeOpticsId = 'off' | 'hst' | 'jwst';
+
+/**
  * GPU shader inspection modes:
  * 0 = Photometric Radiative Composite (+ Lensing & Deep Field)
  * 1 = 3D Dust Optical Depth tau_V Heatmap (Inferno)
@@ -287,6 +295,8 @@ export interface ObsState {
   presentMode: 0 | 1 | 2;
   /** Non-destructive post-process render mode ('mode_a' native clean default, or 'sdss'|'decals'|'hst'|'jwst'|'euclid'|'roman'|'galex' Mode B forward-model preview). */
   viewSurveyMode?: ViewSurveyModeId;
+  /** Optional Mode A idealised space-telescope screen-pixel PSF + spider spikes ('off' = perfect 0-PSF optics). */
+  telescopeOptics?: ModeATelescopeOpticsId;
   provenanceFilter: -1 | 0 | 1 | 2;
   /** Legacy compatibility field. */
   dustStepsPerSlab?: number;

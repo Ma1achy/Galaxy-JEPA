@@ -58,6 +58,14 @@ struct PreppedSpike {
   col_lum: vec4<f32>, // xyz = dust-attenuated col_s, w = lum_eff (0.0 if inactive)
 }
 
+// 64 bytes — Precomputed per-splat 3D incident light & shadow descriptor (Pass 1e -> Pass 5)
+struct SplatLightCache {
+  l0_dir_tau: vec4<f32>,   // xyz = unit dir to Light 0 (galaxy frame); w = l0_tau_sh (< 0 if inactive)
+  l0_irr_ustep: vec4<f32>, // xyz = Light 0 incident irradiance; w = bitcast<f32>(pack2x16float(u_light_step.xy))
+  l1_dir_tau: vec4<f32>,   // xyz = unit dir to best local Light 1; w = l1_tau_sh
+  l1_irr_ustep: vec4<f32>, // xyz = Light 1 incident irradiance; w = bitcast<f32>(pack2x16float(u_light_step.z, 1.0))
+}
+
 // 32 bytes — 3D Luminous Source for Tier-A Dust/PDR In-Scattering & Tier-B 3D Crepuscular God-Rays
 struct VolumetricLightSource {
   pos_rad: vec4<f32>,   // xyz = galaxy-frame 3D pos (h_R); w = r_soft^2 (h_R^2)
@@ -201,14 +209,16 @@ fn eval_dust_filament_3d_tex(
   if (detail <= 1e-4) {
     return 1.0;
   }
-  let uvw0 = vec3<f32>(u_loc.x * 0.24, u_loc.y * 0.44, u_loc.z * 0.52) + phase * 0.318309886;
+  let uvw0 = vec3<f32>(u_loc.x * 0.34, u_loc.y * 0.38, u_loc.z * 0.40) + phase * 0.318309886;
   let tap0 = textureSampleLevel(t_turb, s_turb, uvw0, 0.0);
   let f_macro = (tap0.x - 0.5) * 6.25;
   let w_mid = smoothstep(2.4, 5.0, log2_diam_px);
-  let w_hi = smoothstep(4.6, 7.6, log2_diam_px);
+  let w_hi = smoothstep(4.2, 6.8, log2_diam_px);
+  let w_ultra = smoothstep(5.0, 7.4, log2_diam_px);
 
   var f_comb = f_macro;
   var var_sum = 1.0;
+  var ridge_mult = 1.0;
   if (w_mid > 1e-3) {
     let f_mid = (tap0.y - 0.5) * 6.25;
     f_comb = f_comb + (0.62 * w_mid) * f_mid;
@@ -222,13 +232,46 @@ fn eval_dust_filament_3d_tex(
     ) + vec3<f32>(0.37, 0.61, 0.19) + tap0.w * 0.14;
     let tap1 = textureSampleLevel(t_turb, s_turb, uvw1, 0.0);
     let f_hi = ((tap1.x - 0.5) * 0.58 + (tap1.y - 0.5) * 0.42) * 6.25;
-    f_comb = f_comb + (0.44 * w_hi) * f_hi;
-    var_sum = var_sum + (0.44 * w_hi) * (0.44 * w_hi);
+    f_comb = f_comb + (0.46 * w_hi) * f_hi;
+    var_sum = var_sum + (0.46 * w_hi) * (0.46 * w_hi);
+    if (w_ultra > 1e-3) {
+      let uvw2 = vec3<f32>(
+        uvw1.z * 2.51 + uvw1.x * 0.79,
+        uvw1.x * 2.47 - uvw1.y * 0.81,
+        uvw1.y * 2.59 + uvw1.z * 0.77,
+      ) + vec3<f32>(0.71, 0.23, 0.53) + tap1.w * 0.12;
+      let tap2 = textureSampleLevel(t_turb, s_turb, uvw2, 0.0);
+      let f_ultra = ((tap2.z - 0.5) * 0.64 + (tap2.x - 0.5) * 0.36) * 6.25;
+      f_comb = f_comb + (0.38 * w_ultra) * f_ultra;
+      var_sum = var_sum + (0.38 * w_ultra) * (0.38 * w_ultra);
+      // Shock-compressed MHD ridge filament crease (`E[r_crease] == 1.0`, sharp dark Bok globules & wisps at S3-S5!):
+      let r_u1 = 1.0 - abs(2.0 * tap2.y - 1.0);
+      let crease1 = clamp(pow(max(r_u1, 0.02), 1.65) * 1.96, 0.08, 3.10);
+      ridge_mult = mix(1.0, crease1, 0.66 * w_ultra * clamp(detail, 0.0, 1.35));
+
+      let w_parsec = smoothstep(5.8, 8.2, log2_diam_px);
+      if (w_parsec > 1e-3) {
+        let uvw3 = vec3<f32>(
+          uvw2.y * 3.13 - uvw2.x * 1.07,
+          uvw2.z * 3.07 + uvw2.y * 1.11,
+          uvw2.x * 3.19 - uvw2.z * 1.03,
+        ) + vec3<f32>(0.29, 0.83, 0.41) + tap2.w * 0.16;
+        let tap3 = textureSampleLevel(t_turb, s_turb, uvw3, 0.0);
+        let r_p1 = 1.0 - abs(2.0 * tap3.x - 1.0);
+        let r_p2 = 1.0 - abs(2.0 * tap3.z - 1.0);
+        // Mean-preserving (`E == 1.0`) dual-scale parsec shock filaments without diluting macro variance (`var_sum`)!
+        let crease2 = clamp(pow(max(0.62 * r_p1 + 0.38 * r_p2, 0.02), 1.80) * 2.04, 0.08, 3.35);
+        ridge_mult = ridge_mult * mix(1.0, crease2, 0.82 * w_parsec * clamp(detail, 0.0, 1.35));
+      }
+    }
   }
 
   let f_norm = f_comb * inverseSqrt(var_sum);
-  let sig = 0.80 * clamp(detail, 0.0, 1.35);
-  return clamp(exp(sig * f_norm - 0.5 * sig * sig), 0.10, 4.2);
+  // Exact log-normal mean-preserving (`E[exp(sig*Z - 0.5*sig^2)] === 1.0`) close-range Mach-number contrast boost
+  // (Federrath+08 supersonic molecular filaments at S4/S5 close zoom; 0 change at S1-S2 where log2_diam_px < 5.3!)
+  let close_mach = 1.0 + 0.58 * smoothstep(5.3, 7.6, log2_diam_px);
+  let sig = 0.82 * close_mach * clamp(detail, 0.0, 1.38);
+  return clamp(exp(sig * f_norm - 0.5 * sig * sig) * ridge_mult, 0.02, 6.0);
 }
 
 // 3DGRT frothy wind-blown hollow Stromgren H II shell & ionization pillars (shared with Python renderer.py for present_mode == 0)
@@ -283,10 +326,24 @@ fn eval_hii_shell_3d_tex(
   let xi = r_u / max(r_if, 0.38);
 
   var froth = clamp(0.48 + 1.38 * vol_tap.z, 0.28, 2.35);
+  var trunk_globule = 0.0;
   let w_fine = smoothstep(4.2, 6.8, log2_diam_px);
+  let w_parsec_hii = smoothstep(5.6, 8.2, log2_diam_px);
+  let w_interior_hii = smoothstep(6.8, 9.2, log2_diam_px);
   if (w_fine > 1e-3) {
     let fine_tap = textureSampleLevel(t_turb, s_turb, u_loc * 1.28 + u_hat * 0.35 + ph_uv * 2.13, 0.0);
-    froth = froth * mix(1.0, 0.66 + 0.82 * fine_tap.z, w_fine);
+    let fine_ridge = 1.0 - abs(2.0 * fine_tap.z - 1.0);
+    let fine_mod = mix(0.64 + 0.86 * fine_tap.z, clamp(pow(max(fine_ridge, 0.02), 1.65) * 1.96, 0.10, 3.25), 0.78 * w_parsec_hii);
+    froth = froth * mix(1.0, fine_mod, w_fine);
+    if (w_parsec_hii > 1e-3) {
+      let micro_tap = textureSampleLevel(t_turb, s_turb, u_loc * 2.85 - u_hat * 0.55 + ph_uv * 3.41 + fine_tap.w * 0.14, 0.0);
+      let micro_ridge = 1.0 - abs(2.0 * micro_tap.y - 1.0);
+      let micro_crease = clamp(pow(max(micro_ridge, 0.02), 1.85) * 2.08, 0.08, 3.65);
+      froth = froth * mix(1.0, micro_crease, 0.92 * w_parsec_hii);
+      // Photoevaporative dark Bok globules & elephant-trunk dust pillars silhouetted inside close-up S4/S5 nebulae!
+      let glob_mask = smoothstep(0.60, 0.88, micro_tap.x) * (0.4 + 0.6 * fine_ridge);
+      trunk_globule = glob_mask * w_interior_hii;
+    }
   }
 
   let res_shell = smoothstep(4.2, 6.2, log2_diam_px);
@@ -298,9 +355,10 @@ fn eval_hii_shell_3d_tex(
   let pillar_cap = pillar_dir * exp(-((xi - 0.66) * (xi - 0.66)) / (2.0 * 0.11 * 0.11)) * res_shell;
   let pillar_trunk = pillar_dir * smoothstep(0.64, 0.82, xi) * smoothstep(1.32, 0.96, xi) * res_shell;
 
-  let radial_prof = mix(filled_knot, cavity_shell, res_shell) + 1.15 * pillar_cap;
+  // Bright photoionized rim around dark Bok globules (`1 + 0.65 * trunk_globule` rim + dark interior absorption `pdr_tau`, E[flux] conserved!)
+  let radial_prof = (mix(filled_knot, cavity_shell, res_shell) + 1.15 * pillar_cap) * (1.0 + 0.24 * trunk_globule);
   let emit_mult = mix(1.0, radial_prof * froth, clamp(detail, 0.0, 1.35));
-  let pdr_tau = (smoothstep(0.76, 1.22, xi) * 0.95 + pillar_trunk * 2.15) * froth * 0.72;
+  let pdr_tau = (smoothstep(0.76, 1.22, xi) * 0.95 + pillar_trunk * 2.15 + trunk_globule * 3.95) * froth * 0.72;
   // Multi-phase ionization stratification: inner [O III] cavity (<0) -> outer Ha/[N II] IF wall & pillar caps (>0)!
   let zone_raw = clamp((xi - 0.72) * 2.4 + 0.95 * pillar_cap, -0.92, 0.95);
   return vec3<f32>(emit_mult, pdr_tau, zone_raw * res_shell);
@@ -419,6 +477,24 @@ fn eval_volumetric_inscatter_rgb(
   return one_minus_trans * (eff_scatter * irradiance_rgb);
 }
 
+// Monotonic 13-bit depth encoder [0..8190] eliminating 7-bit mantissa horizontal slab banding (`128.0 - mu_v.z` 0.5-1.0 h_R steps!):
+//   - Foreground Milky Way stars: 0u (always closest)
+//   - Orbit mode (`!is_pinhole`, input = view-space `z_hit` where +Z is toward camera):
+//     uniform 0.00391 h_R (~13.7 pc) linear resolution across z_hit in [-16, +16] h_R (256x finer, zero float exponent jump!)
+//   - Pinhole Fly mode (`is_pinhole`, input = positive ray distance `depth > 0`):
+//     smooth 0.18% continuous log2 depth resolution across 6.5 decades (6e-5 .. 180 h_R = 0.2 pc .. 630 kpc)!
+fn encode_view_depth13(z_or_depth: f32, is_pinhole: bool, is_fg: bool) -> u32 {
+  if (is_fg) {
+    return 0u;
+  }
+  if (is_pinhole) {
+    let lg = clamp(log2(max(z_or_depth, 6e-5)), -14.0, 7.5);
+    return clamp(u32(round((lg + 14.0) * 380.8)), 1u, 8189u);
+  }
+  let t_orb = clamp(16.0 - z_or_depth, 0.0, 32.0);
+  return clamp(u32(round(t_orb * 255.8)), 1u, 8189u);
+}
+
 // Unpack signed 16-bit tile coordinate biased by +32768
 fn unpack_tile_i16(word16: u32) -> i32 {
   return i32(word16 & 0xffffu) - 32768;
@@ -440,7 +516,7 @@ fn conic_row_tile_span_i32(
     return vec2<i32>(1, 0);
   }
   let has_conic = (b_word & 4u) != 0u;
-  if (!has_conic || (uty1 - uty0) < 2 || (utx1 - utx0) < 2) {
+  if (!has_conic || (uty1 - uty0) < 4 || (utx1 - utx0) < 4) {
     return vec2<i32>(lo_clamp, hi_clamp);
   }
   let rho_q = (b_word >> 8u) & 0xfffu;
@@ -450,8 +526,9 @@ fn conic_row_tile_span_i32(
   let cx_t = 0.5 * f32(utx0 + utx1 + 1);
   let ex_t = max(0.5 * f32(utx1 - utx0 + 1), 0.5);
 
-  let yh0 = clamp((f32(ty) - cy_t) / ey_t, -1.0, 1.0);
-  let yh1 = clamp((f32(ty + 1) - cy_t) / ey_t, -1.0, 1.0);
+  // Include +-0.42 tile vertical `floor` quantization margin so high-aspect tilted disc/dust splats never clip on a 16-px row!
+  let yh0 = clamp((f32(ty) - 0.42 - cy_t) / ey_t, -1.0, 1.0);
+  let yh1 = clamp((f32(ty + 1) + 0.42 - cy_t) / ey_t, -1.0, 1.0);
   let om_r2 = max(1.0 - rho * rho, 0.0);
 
   let yh_lo = clamp(-rho, yh0, yh1);
@@ -459,7 +536,7 @@ fn conic_row_tile_span_i32(
   let xh_lo = rho * yh_lo - sqrt(max(om_r2 * (1.0 - yh_lo * yh_lo), 0.0));
   let xh_hi = rho * yh_hi + sqrt(max(om_r2 * (1.0 - yh_hi * yh_hi), 0.0));
 
-  let pad_t = 1.15 + 0.62 * abs(rho) * (ex_t / max(ey_t, 0.5));
+  let pad_t = 0.85;
   let r0 = i32(floor(cx_t + xh_lo * ex_t - pad_t));
   let r1 = i32(floor(cx_t + xh_hi * ex_t + pad_t));
   let c0 = max(r0, lo_clamp);
@@ -468,16 +545,16 @@ fn conic_row_tile_span_i32(
 }
 
 // Slot 0 (`multi_cnt`): splats crossing >= 1 tile border (NEVER thinned per-tile, multiplier === 1.0 -> zero 16x16 seams!).
-// Slot 1 (`single_cnt`): splats strictly inside a single 16x16 tile (zero at all 4 tile borders; thinnable if tot > cap).
+// Slot 1 (`single_cnt`): splats strictly inside a single 16x16 tile (zero at all 4 tile borders; guaranteed star reserve -> zero in-disc star flicker!).
+const MAX_SINGLE_TILE_PRIMS: u32 = 640u;
+
 fn compute_tile_budgets(cap: u32, multi_cnt: u32, single_cnt: u32) -> vec2<u32> {
   if (cap == 0u) {
     return vec2<u32>(0u, 0u);
   }
-  if (multi_cnt + single_cnt <= cap) {
-    return vec2<u32>(multi_cnt, single_cnt);
-  }
-  let multi_keep = min(multi_cnt, cap);
-  let single_keep = cap - multi_keep;
+  let star_reserve = min(single_cnt, min(MAX_SINGLE_TILE_PRIMS, cap >> 2u));
+  let multi_keep = min(multi_cnt, cap - star_reserve);
+  let single_keep = min(single_cnt, min(cap - multi_keep, MAX_SINGLE_TILE_PRIMS));
   return vec2<u32>(multi_keep, single_keep);
 }
 

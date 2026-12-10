@@ -74,8 +74,8 @@
     "max_level": 4,
     "brick_size": 64,
     "child_pool_capacity": 32768,
-    "hash_table_capacity": 16384,
-    "max_spawns_per_frame": 1024,
+    "hash_table_capacity": 32768,
+    "max_spawns_per_frame": 384,
     "r_split_px": 26.0,
     "r_fade_px": 52.0,
     "eta_spread": 0.30

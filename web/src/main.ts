@@ -8,6 +8,7 @@ import {
   orbitDragScreenDelta,
   panOrbitScreenDelta,
   screenPointToGalaxyTarget3D,
+  startGoToPoint3D,
   stepFlyCamera,
   zoomOrbitAtScreenPoint,
   type CameraControlMode,
@@ -97,6 +98,7 @@ export interface GalaxyViewerApi {
   setSurveyPreset: (preset: SurveyPresetId) => void;
   setDebugOverlay: (patch: Partial<DebugOverlayConfig>) => void;
   stepFly: (input: Partial<FlyInputState>, dtSec: number) => void;
+  flyToTarget3D: (targetPos: [number, number, number], opts?: { standoffHr?: number; durationSec?: number }) => void;
   renderSceneLinear: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<number[]>;
   renderSceneLinearB64: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<{ shape: [number, number, number]; b64: string }>;
   benchmarkCameraSequence: (
@@ -1537,13 +1539,26 @@ async function boot(): Promise<void> {
     markDirty();
   });
 
+  let lastPointerPx = 0.5 * canvas.clientWidth;
+  let lastPointerPy = 0.5 * canvas.clientHeight;
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    lastPointerPx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * camera.width;
+    lastPointerPy = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * camera.height;
+  });
+
   canvas.addEventListener('dblclick', (e) => {
-    if (camera.mode === 'fly') return;
     const rect = canvas.getBoundingClientRect();
     const px = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * camera.width;
     const py = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * camera.height;
-    camera.panGal = screenPointToGalaxyTarget3D(camera, px, py);
-    camera.zoom = Number(Math.min(Math.max(camera.zoom * 1.65, 0.1), 4096.0).toFixed(4));
+    const target3D = screenPointToGalaxyTarget3D(camera, px, py, renderer.getStructureAnchors());
+    if (camera.mode === 'fly' || e.shiftKey) {
+      startGoToPoint3D(camera, target3D);
+      syncModeUi();
+    } else {
+      camera.panGal = target3D;
+      camera.zoom = Number(Math.min(Math.max(camera.zoom * 1.65, 0.1), 4096.0).toFixed(4));
+    }
     gui.controllersRecursive().forEach((c) => c.updateDisplay());
     markDirty();
   });
@@ -1554,7 +1569,7 @@ async function boot(): Promise<void> {
       e.preventDefault();
       if (camera.mode === 'fly') {
         const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-        const nextSpeed = Math.min(Math.max((camera.flySpeed ?? 2.2) * factor, 0.005), 45.0);
+        const nextSpeed = Math.min(Math.max((camera.flySpeed ?? 1.8) * factor, 0.001), 50.0);
         camera.flySpeed = Number(nextSpeed.toFixed(4));
         uiBridge.flySpeed = camera.flySpeed;
         markDirty();
@@ -1596,6 +1611,19 @@ async function boot(): Promise<void> {
     }
     if (code === 'KeyL' && camera.mode === 'fly') {
       togglePointerLock();
+      return;
+    }
+    if (code === 'KeyG' && !e.metaKey && !e.ctrlKey) {
+      const target3D = screenPointToGalaxyTarget3D(
+        camera,
+        lastPointerPx,
+        lastPointerPy,
+        renderer.getStructureAnchors(),
+      );
+      startGoToPoint3D(camera, target3D);
+      syncModeUi();
+      gui.controllersRecursive().forEach((c) => c.updateDisplay());
+      markDirty();
       return;
     }
     if (code === 'KeyR' && !e.metaKey && !e.ctrlKey) {
@@ -1815,48 +1843,67 @@ async function boot(): Promise<void> {
           pitchDeltaRad: inp.pitchDeltaRad ?? 0,
         },
         dtSec,
+        renderer.getStructureAnchors(),
       );
       markDirty();
     },
-    renderSceneLinear: async (opts) => {
-      const w = opts?.width ?? camera.width;
-      const h = opts?.height ?? camera.height;
-      const camSnap: CameraState = {
-        ...camera,
-        width: w,
-        height: h,
-      };
-      const obsSnap: ObsState = {
-        ...obs,
-        ...(opts?.bandIds ? { bandIds: opts.bandIds, surveyPreset: 'custom_bands' } : {}),
-        ...(opts?.bandWavelengthsUm ? { bandWavelengthsUm: opts.bandWavelengthsUm } : {}),
-      };
-      const f32 = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap);
+    flyToTarget3D: (targetPos, opts) => {
+      startGoToPoint3D(camera, targetPos, opts);
+      syncModeUi();
+      gui.controllersRecursive().forEach((c) => c.updateDisplay());
       markDirty();
-      return Array.from(f32);
+    },
+    renderSceneLinear: async (opts) => {
+      const prevScripted = scriptedRafActive;
+      scriptedRafActive = true;
+      try {
+        const w = opts?.width ?? camera.width;
+        const h = opts?.height ?? camera.height;
+        const camSnap: CameraState = {
+          ...camera,
+          width: w,
+          height: h,
+        };
+        const obsSnap: ObsState = {
+          ...obs,
+          ...(opts?.bandIds ? { bandIds: opts.bandIds, surveyPreset: 'custom_bands' } : {}),
+          ...(opts?.bandWavelengthsUm ? { bandWavelengthsUm: opts.bandWavelengthsUm } : {}),
+        };
+        const f32 = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap);
+        return Array.from(f32);
+      } finally {
+        scriptedRafActive = prevScripted;
+        markDirty();
+      }
     },
     renderSceneLinearB64: async (opts) => {
-      const w = Math.max(32, Math.floor(opts?.width ?? camera.width));
-      const h = Math.max(32, Math.floor(opts?.height ?? camera.height));
-      const camSnap: CameraState = {
-        ...camera,
-        width: w,
-        height: h,
-      };
-      const obsSnap: ObsState = {
-        ...obs,
-        ...(opts?.bandIds ? { bandIds: opts.bandIds, surveyPreset: 'custom_bands' as const } : {}),
-        ...(opts?.bandWavelengthsUm ? { bandWavelengthsUm: opts.bandWavelengthsUm } : {}),
-      };
-      const f32 = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap);
-      const u8 = new Uint8Array(f32.buffer, f32.byteOffset, f32.byteLength);
-      let bin = '';
-      const chunk = 0x8000;
-      for (let i = 0; i < u8.length; i += chunk) {
-        bin += String.fromCharCode(...u8.subarray(i, i + chunk));
+      const prevScripted = scriptedRafActive;
+      scriptedRafActive = true;
+      try {
+        const w = Math.max(32, Math.floor(opts?.width ?? camera.width));
+        const h = Math.max(32, Math.floor(opts?.height ?? camera.height));
+        const camSnap: CameraState = {
+          ...camera,
+          width: w,
+          height: h,
+        };
+        const obsSnap: ObsState = {
+          ...obs,
+          ...(opts?.bandIds ? { bandIds: opts.bandIds, surveyPreset: 'custom_bands' as const } : {}),
+          ...(opts?.bandWavelengthsUm ? { bandWavelengthsUm: opts.bandWavelengthsUm } : {}),
+        };
+        const f32 = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap);
+        const u8 = new Uint8Array(f32.buffer, f32.byteOffset, f32.byteLength);
+        let bin = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < u8.length; i += chunk) {
+          bin += String.fromCharCode(...u8.subarray(i, i + chunk));
+        }
+        return { shape: [3, h, w], b64: btoa(bin) };
+      } finally {
+        scriptedRafActive = prevScripted;
+        markDirty();
       }
-      markDirty();
-      return { shape: [3, h, w], b64: btoa(bin) };
     },
     benchmarkCameraSequence: async (cameras, opts) => {
       const res = await renderer.benchmarkCameraSequence(params, cameras, obs, opts);
@@ -1908,6 +1955,7 @@ async function boot(): Promise<void> {
           pitchDeltaRad: accumPitchRad,
         },
         dtSec,
+        renderer.getStructureAnchors(),
       );
       accumYawRad = 0;
       accumPitchRad = 0;
@@ -1915,6 +1963,12 @@ async function boot(): Promise<void> {
     }
 
     if (dirty || continuousRender) {
+      // Backpressure guard: if >= 2 GPU command buffers are already in flight in Dawn/Metal,
+      // coalesce input onto the next rAF instead of blocking on CAMetalLayer 3-drawable swapchain exhaustion!
+      if (renderer.isGpuQueueSaturated()) {
+        requestAnimationFrame(tick);
+        return;
+      }
       const wantOverlay = anyVectorOverlayActive(debugCfg, camera);
       const tel = renderer.render(
         params,
@@ -1945,7 +1999,10 @@ async function boot(): Promise<void> {
         renderer.getDebugOctreeBoxes(),
       );
 
-      dirty = tel.hierarchy.spawnsThisFrame > 0;
+      dirty =
+        tel.hierarchy.spawnsThisFrame > 0 ||
+        Boolean(tel.starfield.budgetExhausted) ||
+        Boolean(tel.starfield.fadingIn);
 
       // Throttle HUD DOM text & sparkline updates to ~7 Hz (140 ms) so UI layout never steals frame budget
       if (now - lastHudUpdateMs >= 140 || lastHudUpdateMs < 0) {

@@ -310,14 +310,30 @@ export function compileLensAndSkyUniforms(
     28,
   );
 
+  const isModeA = (obs.viewSurveyMode ?? 'mode_a') === 'mode_a';
+  let effSpikeIdx = spikeModeToIndex(obs.spikeMode);
+  let effSpikeStr = obs.spikeStrength ?? 0.85;
+  if (isModeA && obs.telescopeOptics !== undefined) {
+    if (obs.telescopeOptics === 'off') {
+      effSpikeIdx = 3; // clean (0 diffraction spikes, perfect optics)
+      effSpikeStr = 0.0;
+    } else if (obs.telescopeOptics === 'hst') {
+      effSpikeIdx = 1; // HST 4-vane spider spikes
+      effSpikeStr = obs.spikeStrength ?? 0.85;
+    } else if (obs.telescopeOptics === 'jwst') {
+      effSpikeIdx = 0; // JWST 6+2 hexagonal spikes
+      effSpikeStr = obs.spikeStrength ?? 0.85;
+    }
+  }
+
   return {
     lensCfg0: [enableLensing ? 1.0 : 0.0, thetaEPx, lensQ, corePx],
     lensCfg1: [cosPa, sinPa, g1, g2],
     skyCfg: [
       obs.enableDeepField !== false && (obs.deepFieldDensity ?? 0.35) > 1e-4 ? 1.0 : 0.0,
       obs.enableMilkyWayStars !== false ? 1.0 : 0.0,
-      spikeModeToIndex(obs.spikeMode),
-      obs.spikeStrength ?? 0.85,
+      effSpikeIdx,
+      effSpikeStr,
     ],
     extraUniformF32: extra,
   };

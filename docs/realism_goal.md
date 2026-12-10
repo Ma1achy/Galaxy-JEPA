@@ -574,6 +574,37 @@ split, cached locally at full native resolution, never downsampled):
   render Mode A at the reference's native pixel count (or crop full-res
   native tiles rather than shrinking/downsampling references to fit).
 
+## Roman first images (released 7 Dec 2026): priority references
+Source page: https://science.nasa.gov/mission/roman-space-telescope/first-images/
+(including the Milky Way Core image: #Milky-Way-Core)
+
+- Fetch the page and collect ALL of Roman's first images, at the highest
+  resolution available (full-size downloads, not page previews). Record
+  for each: title, target, filters/bands, pixel scale/field if stated,
+  credit and licence.
+- Also check MAST for the underlying calibrated Roman commissioning /
+  first-look data products behind these images, and add those to the
+  calibrated reference set when available.
+- Uses:
+  - Mode A look: these are the target "ideal space telescope" appearance
+    for Roman's near-infrared bands (colour composites, sharpness, depth,
+    dynamic range, how stars and diffraction spikes look in Roman images).
+  - Milky Way Core image: primary reference for S5 interior views looking
+    towards the Galactic centre: stellar density, dust lanes and clouds
+    against the bulge, colours, and bright-star appearance in the NIR.
+  - Galaxy / field images: references for NIR galaxy appearance, faint
+    background galaxies and star fields at Roman resolution.
+  - Roman band presets: check that the Roman survey preset's colour
+    mapping, PSF and spikes match these images.
+- Processed release images are for visual reference and the Mode A judge
+  mix. Flux/colour calibration uses the calibrated MAST products only.
+- Split into DEV / HOLDOUT like other references (keep at least the
+  Milky Way Core image and one galaxy image in HOLDOUT for judge tests if
+  enough images exist; otherwise use crops of different regions as
+  separate DEV and HOLDOUT tiles).
+- Keep checking the page and MAST for new Roman releases (more first-light
+  and early science images are expected) and add them as they appear.
+
 ### Mode A judges and critics
 - Feedback and scoring judges for Mode A use **only** the high-resolution
   reference set, at full native resolution (crop native-resolution tiles
@@ -667,3 +698,82 @@ with no lag, hitching or popping, at every point along the way.
    full resolution) + colour and structure matching per survey.
 4. Single-panel GUI redesign + UI visual critic.
 Then continue the normal loop under all rules.
+
+## Scientific workflow extensions (user-authorised)
+
+### 1. Ablation studies (every 3 milestones)
+- For each toggleable module/mechanism, render with it switched off and
+  re-run the metric suite and feedback judge on the same DEV sample.
+- Record in docs/realism_ablations.md: mechanism, metrics with/without,
+  change in judge detection rate, physics test changes.
+- Note: this shows a mechanism's importance within our model, not that it
+  uniquely explains real galaxies. Word conclusions accordingly.
+
+### 2. Mechanism discovery log
+- Maintain docs/realism_mechanisms.md: one entry per new physical or
+  morphological mechanism introduced (e.g. "dust lanes tied to density-wave
+  shocks", "Hα set by ionising photons"): iteration introduced, what it
+  replaced, why (which critique/metric), measured effect, ablation result.
+
+### 3. Branching on stalled features
+- If a feature hasn't improved for 3 iterations, try 2–3 genuinely
+  different approaches on separate git branches (different mechanism, not
+  just different parameters), evaluate each with the full suite, merge the
+  best, and log the alternatives and their scores. Keep losing branches
+  for reference.
+
+### 4. Population-level realism
+- Sample a population of galaxies (≥200) from the generator's parameter
+  prior and compare distributions, not just individual galaxies, against
+  real populations: Galaxy Zoo vote fractions (arm count, bar, bulge
+  prominence, edge-on, merger), colour–magnitude distribution, size–
+  luminosity, inclination distribution.
+- Flag missing diversity (types or features the real population has that
+  the generator rarely or never produces).
+
+### 5. Viewing-angle (3D) consistency
+- Render the same galaxies at many inclinations/orientations and check
+  that inclination-dependent statistics (attenuation, colours, apparent
+  axis ratios, dust lane visibility) match observed trends and stay
+  physically consistent between views.
+
+### 6. TNG50-SKIRT Atlas benchmark
+- Add the TNG50-SKIRT Atlas (multi-wavelength mock images of TNG50
+  galaxies from several viewing angles, with dust-free versions and
+  physical property maps) to the reference set as simulation references.
+- Use it to test geometry and light transport separately: compare our
+  dust-free renders with its dust-free images, and our attenuation (ratio
+  of with-dust to dust-free) with its attenuation, per band and inclination.
+- Simulation references keep their lower priority versus real
+  observations.
+
+### 7. Galaxy-JEPA encoder as a diagnostic (only after JEPA runs finish)
+- Do NOT start this until no Galaxy-JEPA training run is active. CPU
+  inference only.
+- Use a frozen checkpoint. Compare embedding distributions of real (SDSS-
+  like) galaxies vs Mode B SDSS-matched renders, and use its known
+  latent directions/probes to produce diagnostics like "bars too
+  prominent", "multi-arm spirals under-represented".
+- Diagnostic only: it may feed "Top open issues", but it must never be an
+  optimisation target or part of pass/fail criteria, and it's only valid
+  for SDSS-like Mode B renders. Keep it out of the judge suites.
+
+### 8. Related work (add to research notes; verify each citation exists and is described correctly before relying on it)
+- AlphaEvolve (LLM-driven evolution of programs against evaluators)
+- "Procedura" (2026; agents writing procedural 3D as code with a visual
+  critic): verify
+- Neural anomaly detection for rating galaxy simulations against
+  observations (2024): find the exact paper
+- ERGO-ML (comparing simulated and observed galaxies in learned
+  representation spaces)
+- "SE3D" (2026; radiative transfer emulation with parametric 3D models):
+  verify
+- Smith et al. 2022, realistic galaxy image simulation with score-based
+  generative models (includes real-vs-synthetic comparisons)
+Note anything closely overlapping our approach, for an eventual write-up.
+
+### Unchanged
+- Physics, performance and Mode A detail remain hard constraints, not
+  terms in a weighted sum.
+- The loop never modifies the evaluation framework, judges, HOLDOUT or
+  thresholds.

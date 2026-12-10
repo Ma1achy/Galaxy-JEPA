@@ -12,11 +12,10 @@
 
 var<workgroup> sh_packed: array<u32, 4096>;
 
-fn pack_depth_and_idx(depth_bits: u32, prim_idx: u32) -> u32 {
-  // Positive IEEE-754 f32 depth in [2^-31 .. 2^+32]: 6-bit biased exponent + top 7-bit mantissa = 13 monotonic depth bits
-  let exp_u = clamp((depth_bits >> 23u) & 0xffu, 96u, 159u) - 96u;
-  let mant7 = (depth_bits >> 16u) & 0x7fu;
-  let depth13 = min((exp_u << 7u) | mant7, 8190u);
+fn pack_depth_and_idx(depth13_in: u32, prim_idx: u32) -> u32 {
+  // `tile_entries[off + i].x` carries monotonic 13-bit per-tile ray-intersection depth [0..8190]
+  // (`encode_view_depth13`: 0.0039 h_R linear in Orbit, 0.18% continuous log2 in Fly; 0u for foreground stars).
+  let depth13 = min(depth13_in, 8190u);
   return (depth13 << 19u) | (prim_idx & 0x7ffffu);
 }
 

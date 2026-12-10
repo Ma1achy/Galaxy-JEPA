@@ -28,7 +28,6 @@ import {
 } from './types';
 
 const EMPTY_KEY = 0xffffffff;
-const TOMBSTONE_KEY = 0xfffffffe;
 // Unit-per-axis-variance tetrahedral offsets (+-1, +-1, +-1): E[u_axis^2] = 1.0 => exact 2nd-moment conservation!
 const UNIT_TET: readonly [number, number, number][] = [
   [1.0, 1.0, 1.0],
@@ -220,8 +219,16 @@ export class FourArySplatHierarchy {
   private seed = 7;
   private usedBlocks = 0;
   private highWaterBlock = 0;
+  private evictClockHand = 0;
   private frameCounter = 1;
   private lastDebugSnapshot: HierarchyDebugSnapshot | null = null;
+  private lastPoseKey = '';
+  private lastMemoStats: HierarchyStats | null = null;
+  private lastMemoActiveSlots = 0;
+  private lastMemoWeightsRef: Float32Array | null = null;
+  private readonly subdivBrickIndices = new Int32Array(2048);
+  private readonly subdivBrickDist2 = new Float32Array(2048);
+  private readonly subdivOrderScratch = new Int32Array(2048);
 
   constructor(opts?: {
     maxLevel?: number;
@@ -236,10 +243,10 @@ export class FourArySplatHierarchy {
     this.childPoolCapacity = Math.max(64, ((opts?.childPoolCapacity ?? 32768) >> 2) << 2);
     this.maxBlocks = this.childPoolCapacity >> 2;
     let hc = 16;
-    const minHc = Math.max(opts?.hashCapacity ?? 16384, this.maxBlocks * 2);
+    const minHc = Math.max(opts?.hashCapacity ?? 32768, this.maxBlocks * 4);
     while (hc < minHc) hc <<= 1;
     this.hashCapacity = hc;
-    this.maxSpawnsPerFrame = opts?.maxSpawnsPerFrame ?? 1024;
+    this.maxSpawnsPerFrame = opts?.maxSpawnsPerFrame ?? 2048;
     this.rSplitPx = opts?.rSplitPx ?? 6.0;
     this.rFadePx = opts?.rFadePx ?? 14.0;
     this.etaSpread = Math.min(Math.max(opts?.etaSpread ?? 0.30, 0.14), 0.75);
@@ -263,6 +270,7 @@ export class FourArySplatHierarchy {
     etaSpread?: number;
     maxSpawnsPerFrame?: number;
   }): void {
+    this.lastPoseKey = '';
     if (cfg.maxLevel !== undefined) {
       this.maxLevel = Math.min(Math.max(Math.round(cfg.maxLevel), 0), 4);
     }
@@ -301,7 +309,11 @@ export class FourArySplatHierarchy {
     this.blockSpawnFrame.fill(0);
     this.usedBlocks = 0;
     this.highWaterBlock = 0;
+    this.evictClockHand = 0;
     this.lastDebugSnapshot = null;
+    this.lastPoseKey = '';
+    this.lastMemoStats = null;
+    this.lastMemoWeightsRef = null;
   }
 
   /** Build Morton-ordered 64-splat AABB bricks via 3-pass 10-bit Uint32Array radix sort (<0.15ms, 0 boxed objects!). */
@@ -411,17 +423,10 @@ export class FourArySplatHierarchy {
   private insertHash(key32: number, blockIdx: number): void {
     const mask = this.hashCapacity - 1;
     let slot = hashU32(key32, mask);
-    let firstTomb = -1;
     for (let probe = 0; probe < this.hashCapacity; probe++) {
       const k = this.hashKeys[slot] ?? EMPTY_KEY;
-      if (k === EMPTY_KEY) {
-        const target = firstTomb >= 0 ? firstTomb : slot;
-        this.hashKeys[target] = key32;
-        this.hashBlocks[target] = blockIdx;
-        return;
-      }
-      if (k === TOMBSTONE_KEY && firstTomb < 0) firstTomb = slot;
-      if (k === key32) {
+      if (k === EMPTY_KEY || k === key32) {
+        this.hashKeys[slot] = key32;
         this.hashBlocks[slot] = blockIdx;
         return;
       }
@@ -429,17 +434,33 @@ export class FourArySplatHierarchy {
     }
   }
 
+  /**
+   * Knuth Algorithm R backward-shift deletion: zero tombstones ever enter `hashKeys`,
+   * keeping probe chains O(1) (~1.15 probes/lookup) after arbitrarily many evictions!
+   */
   private removeHash(key32: number): void {
     const mask = this.hashCapacity - 1;
-    let slot = hashU32(key32, mask);
+    let i = hashU32(key32, mask);
     for (let probe = 0; probe < this.hashCapacity; probe++) {
-      const k = this.hashKeys[slot] ?? EMPTY_KEY;
+      const k = this.hashKeys[i] ?? EMPTY_KEY;
       if (k === EMPTY_KEY) return;
       if (k === key32) {
-        this.hashKeys[slot] = TOMBSTONE_KEY;
+        let j = i;
+        for (let step = 0; step < this.hashCapacity; step++) {
+          j = (j + 1) & mask;
+          const kj = this.hashKeys[j] ?? EMPTY_KEY;
+          if (kj === EMPTY_KEY) break;
+          const nat = hashU32(kj, mask);
+          if (((j - nat) & mask) >= ((j - i) & mask)) {
+            this.hashKeys[i] = kj;
+            this.hashBlocks[i] = this.hashBlocks[j] ?? 0;
+            i = j;
+          }
+        }
+        this.hashKeys[i] = EMPTY_KEY;
         return;
       }
-      slot = (slot + 1) & mask;
+      i = (i + 1) & mask;
     }
   }
 
@@ -454,25 +475,29 @@ export class FourArySplatHierarchy {
       return b;
     }
 
-    let bestBlock = -1;
-    let oldestFrame = 0xffffffff;
-    for (let b = 0; b < this.maxBlocks; b++) {
+    // O(1) clock-hand eviction: ONLY evict blocks unused in the previous frame (`age >= 2`).
+    // Never evict `age === 1` blocks (`blockLastFrame === frameId - 1`), which were active last frame
+    // and simply haven't been visited yet in the current frame's DFS — preventing intra-frame cannibalisation!
+    const nBlocks = this.maxBlocks;
+    let hand = this.evictClockHand % nBlocks;
+    for (let step = 0; step < nBlocks; step++) {
+      const b = hand;
+      hand++;
+      if (hand >= nBlocks) hand = 0;
       if (this.blockPinFrame[b] === frameId) continue;
-      const lf = this.blockLastFrame[b] ?? 0;
-      if (lf < oldestFrame) {
-        oldestFrame = lf;
-        bestBlock = b;
+      const age = frameId - (this.blockLastFrame[b] ?? 0);
+      if (age >= 2) {
+        this.evictClockHand = hand;
+        const oldKey = this.blockKeys[b] ?? EMPTY_KEY;
+        if (oldKey !== EMPTY_KEY) this.removeHash(oldKey);
+        this.blockKeys[b] = key32;
+        this.blockLastFrame[b] = frameId;
+        this.blockPinFrame[b] = frameId;
+        this.insertHash(key32, b);
+        return b;
       }
     }
-    if (bestBlock < 0) return -1;
-
-    const oldKey = this.blockKeys[bestBlock] ?? EMPTY_KEY;
-    if (oldKey !== EMPTY_KEY) this.removeHash(oldKey);
-    this.blockKeys[bestBlock] = key32;
-    this.blockLastFrame[bestBlock] = frameId;
-    this.blockPinFrame[bestBlock] = frameId;
-    this.insertHash(key32, bestBlock);
-    return bestBlock;
+    return -1;
   }
 
   /** CPU mirror of WGSL `synthesize_child_splat` so L1 -> L2/L3 needs zero GPU->CPU readback. */
@@ -650,15 +675,33 @@ export class FourArySplatHierarchy {
     cam: CameraState,
     lodWeightsOut: Float32Array,
     collectDebug = false,
-  ): { tasks: SpawnTaskGpu[]; activeTotalSlots: number; stats: HierarchyStats } {
-    const frameId = ++this.frameCounter;
+  ): { tasks: SpawnTaskGpu[]; activeTotalSlots: number; stats: HierarchyStats; weightsUnchanged?: boolean } {
     const nBase = this.baseCount;
+    const poseKey = !collectDebug && nBase > 0
+      ? `${cam.mode ?? 'orbit'}:${cam.inclDeg}:${cam.azDeg}:${cam.paDeg}:${cam.winding}:${cam.zoom}:${cam.width}x${cam.height}:${cam.persp}:${cam.panGal[0]},${cam.panGal[1]},${cam.panGal[2]}:${cam.flyPos?.[0] ?? 0},${cam.flyPos?.[1] ?? 0},${cam.flyPos?.[2] ?? 0}:${cam.flyQuat?.[0] ?? 0},${cam.flyQuat?.[1] ?? 0},${cam.flyQuat?.[2] ?? 0},${cam.flyQuat?.[3] ?? 1}:${cam.fovYDeg ?? 55}:${cam.nearClip ?? 0.015}:${this.maxLevel}:${this.rSplitPx}:${this.rFadePx}`
+      : '';
+    if (
+      poseKey !== '' &&
+      poseKey === this.lastPoseKey &&
+      this.lastMemoStats !== null &&
+      this.lastMemoWeightsRef === lodWeightsOut
+    ) {
+      return {
+        tasks: [],
+        activeTotalSlots: this.lastMemoActiveSlots,
+        stats: this.lastMemoStats,
+        weightsUnchanged: true,
+      };
+    }
+
+    const frameId = ++this.frameCounter;
     const totalCap = nBase + this.childPoolCapacity;
     lodWeightsOut.fill(0, 0, Math.min(lodWeightsOut.length, totalCap));
 
     const tasks: SpawnTaskGpu[] = [];
     let hits = 0;
     let misses = 0;
+    let pinnedThisFrame = 0;
     let activeL0 = 0;
     let activeL1 = 0;
     let activeL2 = 0;
@@ -864,15 +907,15 @@ export class FourArySplatHierarchy {
       const flags = (popU >>> 14) & 0x3ffff;
       const isFg = (flags & SplatFlags.IS_FOREGROUND_STAR) !== 0;
       const arch = (flags >>> 6) & 0x7;
-      // Skip splitting concentric MGE Bulge/Halo smooth envelopes AND H II / Star Clusters
-      // (H II & Clusters refine via zoom-adaptive internal micro-kernels + 15-level octree anchors,
-      // never splitting into 4 tetrahedral Cheerio rings!)
-      const isNonSplittingMacro =
-        nBase >= 1000 &&
-        ((arch === 0 && (comp === SplatComponent.BULGE || comp === SplatComponent.HALO)) ||
-          arch === 2 ||
-          arch === 3);
+      // In full macro scenes (nBase >= 1000):
+      //   - Star-forming stellar clumps (arch === 0 && comp === CLUMP) subdivide L0 -> L4 (rSplitPx = 26 px).
+      //   - Volumetric molecular dust (arch === 1) and H II nebulae (arch === 2) refine continuously down to parsec scales
+      //     via 5-octave 128^3 3D turbulence keyed on L0 `log2_diam_px` (splitting shrinks child `log2_diam_px` and turns off
+      //     parsec octaves while multiplying overdraw 15x!), while resolved stars stream via the 15-level 3D octree.
+      const isClumpSplit = arch === 0 && comp === SplatComponent.CLUMP;
+      const isNonSplittingMacro = nBase >= 1000 && !isClumpSplit;
       const rPx = isNonSplittingMacro ? 0 : projMajorRadiusPx(buf, off);
+      const effSplitPx = this.rSplitPx;
 
       if (
         isFg ||
@@ -880,7 +923,7 @@ export class FourArySplatHierarchy {
         isNonSplittingMacro ||
         rootIdx >= 524280 ||
         level >= this.maxLevel ||
-        rPx <= this.rSplitPx
+        rPx <= effSplitPx
       ) {
         lodWeightsOut[globalIdx] = wIn;
         if (wIn > 1e-6) {
@@ -895,12 +938,16 @@ export class FourArySplatHierarchy {
       if (blockIdx >= 0) {
         hits++;
         this.blockLastFrame[blockIdx] = frameId;
-        this.blockPinFrame[blockIdx] = frameId;
+        if (this.blockPinFrame[blockIdx] !== frameId) {
+          this.blockPinFrame[blockIdx] = frameId;
+          pinnedThisFrame++;
+        }
       } else {
         misses++;
-        if (tasks.length < this.maxSpawnsPerFrame) {
+        if (tasks.length < this.maxSpawnsPerFrame && pinnedThisFrame < this.maxBlocks) {
           blockIdx = this.allocateBlock(key32, frameId);
           if (blockIdx >= 0) {
+            pinnedThisFrame++;
             this.blockSpawnFrame[blockIdx] = frameId;
             const childSlotBase = blockIdx * 4;
             this.synthesizeCpuMirror(buf, off, globalIdx, childSlotBase, key32, level + 1);
@@ -923,10 +970,8 @@ export class FourArySplatHierarchy {
         return;
       }
 
-      const alphaRaw = smoothstep(this.rSplitPx, this.rFadePx, rPx);
-      const spawnAge = frameId - (this.blockSpawnFrame[blockIdx] ?? 0);
-      // Soft 4-frame temporal ramp if a block spawned late during a sudden zoom jump (> rFadePx)
-      const alpha = spawnAge < 3 ? Math.min(alphaRaw, (spawnAge + 1) * 0.25) : alphaRaw;
+      // Exact C1 smoothstep partition of unity (0th, 1st & 2nd moments conserved -> zero 4-frame spawnAge staircase pop!)
+      const alpha = smoothstep(effSplitPx, this.rFadePx, rPx);
       const wSelf = wIn * (1 - alpha);
       const wChild = wIn * alpha;
       lodWeightsOut[globalIdx] = wSelf;
@@ -969,9 +1014,10 @@ export class FourArySplatHierarchy {
       }
     };
 
-    const subdivBricks: Array<{ br: MortonBrick; dist2: number }> = [];
+    let subdivCount = 0;
 
-    for (const br of this.bricks) {
+    for (let brickIdx = 0; brickIdx < this.bricks.length; brickIdx++) {
+      const br = this.bricks[brickIdx]!;
       let sMinX = Infinity;
       let sMinY = Infinity;
       let sMaxX = -Infinity;
@@ -1092,13 +1138,21 @@ export class FourArySplatHierarchy {
       const bcx = 0.5 * (br.minX + br.maxX) - panX;
       const bcy = 0.5 * (br.minY + br.maxY) - panY;
       const bcz = 0.5 * (br.minZ + br.maxZ) - panZ;
-      subdivBricks.push({ br, dist2: bcx * bcx + bcy * bcy + bcz * bcz });
+      if (subdivCount < this.subdivBrickIndices.length) {
+        this.subdivBrickIndices[subdivCount] = brickIdx;
+        this.subdivBrickDist2[subdivCount] = bcx * bcx + bcy * bcy + bcz * bcz;
+        this.subdivOrderScratch[subdivCount] = subdivCount;
+        subdivCount++;
+      }
     }
 
-    // Prioritise subdividing bricks closest to the camera focus / eye (never corner-first Morton order!)
-    subdivBricks.sort((a, b) => a.dist2 - b.dist2);
-    for (let bIdx = 0; bIdx < subdivBricks.length; bIdx++) {
-      const br = subdivBricks[bIdx]!.br;
+    // Prioritise subdividing bricks closest to the camera focus / eye (zero per-frame JS object allocation!)
+    const order = this.subdivOrderScratch.subarray(0, subdivCount);
+    const d2Arr = this.subdivBrickDist2;
+    order.sort((ia, ib) => (d2Arr[ia] ?? 0) - (d2Arr[ib] ?? 0));
+    for (let o = 0; o < subdivCount; o++) {
+      const slot = order[o]!;
+      const br = this.bricks[this.subdivBrickIndices[slot]!]!;
       for (let k = 0; k < br.indices.length; k++) {
         const idx = br.indices[k]!;
         visitNode(idx, 0, 0, idx, this.baseSplats, this.baseSplatsU32, idx * 16, 1.0);
@@ -1109,22 +1163,37 @@ export class FourArySplatHierarchy {
       ? { bricks: dbgBricks, links: dbgLinks, activeSplats: dbgSplats }
       : null;
 
+    const activeTotalSlots = nBase + this.highWaterBlock * 4;
+    const stats: HierarchyStats = {
+      activeL0,
+      activeL1,
+      activeL2,
+      activeL3,
+      residentBlocks: this.usedBlocks,
+      maxBlocks: this.maxBlocks,
+      cacheHits: hits,
+      cacheMisses: misses,
+      spawnsThisFrame: tasks.length,
+      visibleBricks,
+      culledBricks,
+    };
+
+    if (poseKey !== '' && tasks.length === 0 && (misses === 0 || pinnedThisFrame >= this.maxBlocks)) {
+      this.lastPoseKey = poseKey;
+      this.lastMemoStats = stats;
+      this.lastMemoActiveSlots = activeTotalSlots;
+      this.lastMemoWeightsRef = lodWeightsOut;
+    } else {
+      this.lastPoseKey = '';
+      this.lastMemoStats = null;
+      this.lastMemoWeightsRef = null;
+    }
+
     return {
       tasks,
-      activeTotalSlots: nBase + this.highWaterBlock * 4,
-      stats: {
-        activeL0,
-        activeL1,
-        activeL2,
-        activeL3,
-        residentBlocks: this.usedBlocks,
-        maxBlocks: this.maxBlocks,
-        cacheHits: hits,
-        cacheMisses: misses,
-        spawnsThisFrame: tasks.length,
-        visibleBricks,
-        culledBricks,
-      },
+      activeTotalSlots,
+      stats,
+      weightsUnchanged: false,
     };
   }
 }

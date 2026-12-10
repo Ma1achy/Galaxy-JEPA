@@ -1,11 +1,12 @@
 // #import ./splat-types.wgsl
 
-// Pass 1d: Resolves fixed-point atomic `ext_accum` (96x96x64) into `ext3d_out` (`rgba16float` 3D texture),
-// computes a 7-tap 3D cross cone-smoothed kappa_V in `.g` for soft bulge area-light penumbrae
-// (respecting Cascade 0 [1..30] and Cascade 1 [33..62] guard planes z in {0, 31, 32, 63}),
-// and clears `ext_accum` back to 0u in-place for the next frame!
+// Pass 1d: Resolves fixed-point atomic `ext_accum` (96x96x64) into `ext3d_out` (`rgba16float` 3D texture)
+// and computes a 7-tap 3D cross cone-smoothed kappa_V in `.g` for soft bulge area-light penumbrae
+// (respecting Cascade 0 [1..30] and Cascade 1 [33..62] guard planes z in {0, 31, 32, 63}).
+// Note: `ext_accum` is cleared race-free via `enc.clearBuffer` prior to `splat-ext-volume`, preventing
+// any inter-workgroup 1-voxel halo read/clear data race!
 
-@group(0) @binding(0) var<storage, read_write> ext_accum: array<u32>;
+@group(0) @binding(0) var<storage, read> ext_accum: array<u32>;
 @group(0) @binding(1) var ext3d_out: texture_storage_3d<rgba16float, write>;
 
 var<workgroup> sh_vox: array<f32, 216>; // 6x6x6 shared tile with 1-voxel halo
@@ -74,6 +75,4 @@ fn main(
   }
 
   textureStore(ext3d_out, vec3<i32>(gx, gy, gz), vec4<f32>(k_fine, k_cone, 0.0, 0.0));
-  // Clear atomic accumulator in-place AFTER barrier so all 6x6x6 neighbor reads have completed!
-  ext_accum[vox_index(u32(gx), u32(gy), u32(gz))] = 0u;
 }

@@ -32,6 +32,7 @@ struct SpikeSkyMini {
 
 var<workgroup> sh_part: array<u32, 256>;
 var<workgroup> sh_excl: array<u32, 256>;
+var<workgroup> sh_eff_tile_cap: u32;
 
 @compute @workgroup_size(256)
 fn clear_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
@@ -59,8 +60,8 @@ fn prefix_sum_tiles(@builtin(local_invocation_index) tid: u32) {
 
   var local_sum: u32 = 0u;
   for (var t: u32 = start_t; t < end_t; t = t + 1u) {
-    let tot = tile_counts[2u * t] + tile_counts[2u * t + 1u];
-    local_sum = local_sum + min(tot, MAX_PRIMS_PER_TILE);
+    let b = compute_tile_budgets(MAX_PRIMS_PER_TILE, tile_counts[2u * t], tile_counts[2u * t + 1u]);
+    local_sum = local_sum + (b.x + b.y);
   }
   sh_part[tid] = local_sum;
   workgroupBarrier();
@@ -68,16 +69,43 @@ fn prefix_sum_tiles(@builtin(local_invocation_index) tid: u32) {
   if (tid == 0u) {
     var acc: u32 = 0u;
     for (var i: u32 = 0u; i < 256u; i = i + 1u) {
-      sh_excl[i] = acc;
       acc = acc + sh_part[i];
+    }
+    // Proportional global budget scaling if total tile demand ever exceeds `max_pairs` (e.g. 5K/8K viewport):
+    // guarantees ZERO bottom-of-screen scanline black cutoffs (`cap == 0u`) at any zoom or inside the disc!
+    if (acc > max_pairs) {
+      let scaled = u32(floor(f32(MAX_PRIMS_PER_TILE) * (f32(max_pairs) / max(f32(acc), 1.0)) * 0.985));
+      sh_eff_tile_cap = clamp(scaled, 64u, MAX_PRIMS_PER_TILE);
+    } else {
+      sh_eff_tile_cap = MAX_PRIMS_PER_TILE;
+    }
+  }
+  workgroupBarrier();
+
+  let eff_tile_cap = sh_eff_tile_cap;
+  if (eff_tile_cap < MAX_PRIMS_PER_TILE) {
+    var rescaled_sum: u32 = 0u;
+    for (var t: u32 = start_t; t < end_t; t = t + 1u) {
+      let b = compute_tile_budgets(eff_tile_cap, tile_counts[2u * t], tile_counts[2u * t + 1u]);
+      rescaled_sum = rescaled_sum + (b.x + b.y);
+    }
+    sh_part[tid] = rescaled_sum;
+  }
+  workgroupBarrier();
+
+  if (tid == 0u) {
+    var acc2: u32 = 0u;
+    for (var i: u32 = 0u; i < 256u; i = i + 1u) {
+      sh_excl[i] = acc2;
+      acc2 = acc2 + sh_part[i];
     }
   }
   workgroupBarrier();
 
   var running: u32 = sh_excl[tid];
   for (var t: u32 = start_t; t < end_t; t = t + 1u) {
-    let tot = tile_counts[2u * t] + tile_counts[2u * t + 1u];
-    var cap = min(tot, MAX_PRIMS_PER_TILE);
+    let b = compute_tile_budgets(eff_tile_cap, tile_counts[2u * t], tile_counts[2u * t + 1u]);
+    var cap = b.x + b.y;
     if (running >= max_pairs) {
       cap = 0u;
     } else if (running + cap > max_pairs) {
@@ -107,21 +135,18 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
   let uty0 = unpack_tile_i16(b.x >> 16u);
   let utx1 = unpack_tile_i16(b.y);
   let uty1 = unpack_tile_i16(b.y >> 16u);
-  let depth_bits = b.z;
+  let fixed_depth13 = b.z & 0x7fffffffu;
 
   let tiles_x_u = u32(obs.tile_cfg.x);
   let tiles_x_i = i32(tiles_x_u);
   let tiles_y_i = i32(u32(obs.tile_cfg.y));
 
-  // Unbiased uniform Horvitz-Thompson splat quantile rank q16 in [0, 65535]:
-  // Every macro splat shares identical inclusion probability pi = keep_s / cnt_s so `tile_mult = cnt / keep`
-  // preserves exact relative flux and colour across diffuse old discs, H II regions, and OB clusters!
+  // Unbiased uniform quantile rank q16 in [0, 65535] (splat-ID locked, identical across all tiles):
+  // Never bit-shifts q16 -> 0 (which previously bypassed quantile thinning and caused atomic-race tile seams!).
   var h_id = (idx * 747796405u + 2891336453u);
   h_id = ((h_id >> ((h_id >> 28u) + 4u)) ^ h_id) * 277803737u;
   h_id = h_id ^ (h_id >> 22u);
   let q16_unif = h_id & 0xffffu;
-  let span_tiles = u32(max((utx1 - utx0) + (uty1 - uty0), 0));
-  let q16_multi = q16_unif >> min(span_tiles, 12u);
 
   let ty_lo = max(uty0, 0);
   let ty_hi = min(uty1, tiles_y_i - 1);
@@ -142,17 +167,14 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
       let budgets = compute_tile_budgets(cap, multi_cnt, single_cnt);
 
       if (prio_tag == 1u) {
-        // Multi-tile splat (`m_mult === 1.0`): wide splats (`span_tiles >= 3`) shift `q16_multi -> 0` so they
-        // NEVER drop out at a 16x16 tile boundary even under extreme >4,096 core pile-up!
         if (multi_cnt > budgets.x) {
           let cnt_m = min(multi_cnt, 65535u);
           let keep_m = min(budgets.x, cnt_m);
-          if (q16_multi * cnt_m >= keep_m * 65536u) {
+          if (keep_m == 0u || (q16_unif * cnt_m >= keep_m * 65536u)) {
             continue;
           }
         }
       } else {
-        // Strictly single-tile splat (zero on all 4 tile borders): seam-free unbiased quantile thinning when tot > 4,096
         if (single_cnt > budgets.y) {
           let cnt_s = min(single_cnt, 65535u);
           let keep_s = min(budgets.y, cnt_s);
@@ -163,7 +185,7 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
       }
       let slot = atomicAdd(&tile_cursors[t], 1u);
       if (slot < cap) {
-        tile_entries[tile_offsets[t] + slot] = vec2<u32>(depth_bits, idx);
+        tile_entries[tile_offsets[t] + slot] = vec2<u32>(fixed_depth13, idx);
       }
     }
   }

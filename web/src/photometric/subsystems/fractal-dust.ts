@@ -502,21 +502,21 @@ export function emitFractalDustSubsystem(
         const knotsCont = Math.min(Math.max(p.knots, 0.0), 1.2);
         const isChimneySlot = i % 7 === 0 && r < 2.25;
 
-        if (isChimneySlot && knotsCont > 1e-3) {
-          // Smoothly extrude magnetized Parker-instability arches & vertical chimneys with `knots` (zero 0.20 cliff!)
+        if (isChimneySlot && knotsCont > 1e-3 && r > 0.34) {
+          // Smoothly extrude magnetized Parker-instability arches outside the central bulge (NGC 891 superbubble regime, zero vertical hair needles!)
           const signZ = g2 >= 0 ? 1 : -1;
-          const wChim = smoothstep01(0.0, 0.35, knotsCont);
-          const hPillar = wChim * (0.045 + 0.16 * Math.min(Math.abs(g2), 1.8) * 0.6) * (0.7 + 0.5 * knotsCont);
+          const wChim = smoothstep01(0.0, 0.35, knotsCont) * smoothstep01(0.34, 0.72, r);
+          const hPillar = wChim * (0.042 + 0.13 * Math.min(Math.abs(g2), 1.6) * 0.6) * (0.7 + 0.5 * knotsCont);
           z = baseZ + signZ * hPillar + (1.0 - wChim) * g2 * hzColdGmc * 0.8;
           const tang = phi + chi * Math.PI * 0.5;
-          const tx = (1.0 - wChim) * Math.cos(tang) + wChim * (0.28 * Math.cos(tang) + 0.16 * g1);
-          const ty = (1.0 - wChim) * Math.sin(tang) + wChim * (0.28 * Math.sin(tang) + 0.16 * g2);
-          const tz = wChim * signZ;
+          const tx = (1.0 - 0.55 * wChim) * Math.cos(tang) + 0.55 * wChim * (0.45 * Math.cos(tang) + 0.18 * g1);
+          const ty = (1.0 - 0.55 * wChim) * Math.sin(tang) + 0.55 * wChim * (0.45 * Math.sin(tang) + 0.18 * g2);
+          const tz = 0.62 * wChim * signZ;
           q = quatFromTangentAndNormal(tx, ty, tz, 1, 0, 0);
-          sx = (0.072 + 0.048 * u2) * densScale;
-          sy = (0.024 + 0.016 * (1.0 - wChim)) * densScale;
-          sz = (hzColdGmc + wChim * 0.014) * densScale;
-          tauV0 = (0.24 + 0.28 * u1) * dustStr * tauScale * Math.exp(-0.28 * r) * outerTaper * gap;
+          sx = (0.068 + 0.042 * u2) * densScale;
+          sy = (0.044 + 0.022 * (1.0 - 0.3 * wChim)) * densScale;
+          sz = (hzColdGmc * 1.15 + wChim * 0.024) * densScale;
+          tauV0 = (0.14 + 0.17 * u1) * dustStr * tauScale * Math.exp(-0.28 * r) * outerTaper * gap;
         } else {
           // Broad overlapping inter-arm cold PAH/dust sheets (zero isolated floating outer ovals in JWST MIRI!)
           z = baseZ + g2 * hzColdGmc * 0.82;

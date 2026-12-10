@@ -38,6 +38,30 @@ export interface CameraState {
   freeZeroGFly?: boolean;
   /** If true (default), zooming past 12x in Orbit smoothly couples 3D weak perspective for interior feel. */
   autoPersp?: boolean;
+  /** Runtime smoothed 3D velocity vector in h_R / s for exponential SpaceEngine accel/decel. */
+  flyVel?: [number, number, number];
+  /** If true (default), scales flight speed automatically across 100 kpc -> 1 pc by distance to nearest structure. */
+  autoDistanceSpeed?: boolean;
+  /** Active smooth C2 "Go To" autopilot trajectory (cancelled automatically on manual WASD / drag input). */
+  goToFlight?: GoToFlightState | null;
+}
+
+export interface StructureAnchor3D {
+  x: number;
+  y: number;
+  z: number;
+  radius: number;
+}
+
+export interface GoToFlightState {
+  startPos: [number, number, number];
+  endPos: [number, number, number];
+  targetPos: [number, number, number];
+  startQuat: [number, number, number, number];
+  endQuat: [number, number, number, number];
+  startBankRad: number;
+  elapsedSec: number;
+  durationSec: number;
 }
 
 export interface FlyInputState {
@@ -76,6 +100,90 @@ export function defaultCamera(width = 512, height = 512): CameraState {
 function quatNormalize(q: [number, number, number, number]): [number, number, number, number] {
   const n = Math.max(Math.hypot(q[0], q[1], q[2], q[3]), 1e-12);
   return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
+}
+
+function quatSlerp(
+  aIn: [number, number, number, number],
+  bIn: [number, number, number, number],
+  tIn: number,
+): [number, number, number, number] {
+  const t = Math.min(Math.max(tIn, 0), 1);
+  const a = quatNormalize(aIn);
+  let b = quatNormalize(bIn);
+  let dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  if (dot < 0) {
+    dot = -dot;
+    b = [-b[0], -b[1], -b[2], -b[3]];
+  }
+  if (dot > 0.9995) {
+    return quatNormalize([
+      a[0] + t * (b[0] - a[0]),
+      a[1] + t * (b[1] - a[1]),
+      a[2] + t * (b[2] - a[2]),
+      a[3] + t * (b[3] - a[3]),
+    ]);
+  }
+  const theta = Math.acos(Math.min(dot, 1));
+  const sinT = Math.sin(theta);
+  const wa = Math.sin((1 - t) * theta) / sinT;
+  const wb = Math.sin(t * theta) / sinT;
+  return quatNormalize([
+    wa * a[0] + wb * b[0],
+    wa * a[1] + wb * b[1],
+    wa * a[2] + wb * b[2],
+    wa * a[3] + wb * b[3],
+  ]);
+}
+
+/**
+ * Estimate 3D distance in h_R (`1 h_R ~ 3.5 kpc`; `2.86e-4 h_R ~ 1 pc`; `28.5 h_R ~ 100 kpc`)
+ * from `pos` to the nearest galaxy structure (nucleus, thin disc/arms, or local star cluster/H II anchor).
+ */
+export function estimateNearestStructureDistanceHr(
+  pos: readonly [number, number, number],
+  anchors?: readonly StructureAnchor3D[],
+): number {
+  const [x, y, z] = pos;
+  const rCyl = Math.hypot(x, y);
+  const rCore = Math.max(Math.hypot(rCyl, z) - 0.015, 2.8e-4);
+  const dDiscEnv = Math.hypot(Math.max(rCyl - 3.1, 0), Math.max(Math.abs(z) - 0.018, 0));
+
+  // Inside the disc midplane, baseline distance to typical local arm/interarm cloud scale is ~0.045 h_R (~150 pc),
+  // dropping smoothly to < 2.8e-4 h_R (~1 pc) as the camera approaches the nucleus or any 3D cluster/nebula anchor!
+  let minDist = Math.min(rCore, Math.max(dDiscEnv, 0.045 + 0.025 * rCyl));
+  if (anchors && anchors.length > 0) {
+    for (let i = 0; i < anchors.length; i++) {
+      const a = anchors[i]!;
+      const da = Math.max(Math.hypot(x - a.x, y - a.y, z - a.z) - a.radius * 0.25, 2.8e-4);
+      if (da < minDist) minDist = da;
+    }
+  }
+  return Math.min(Math.max(minDist, 2.8e-4), 45.0);
+}
+
+/**
+ * SpaceEngine-style multi-decade logarithmic/power speed factor across 100 kpc (28.5 h_R) -> 1 pc (2.86e-4 h_R):
+ *   - At 28.5 h_R (~100 kpc): ~6.8x base speed (~12 h_R/s -> cross 100 kpc in ~8 s)
+ *   - At 1.5 h_R (~5 kpc):    ~0.85x base speed
+ *   - At 0.05 h_R (~175 pc):  ~0.085x base speed (smooth arm flight)
+ *   - At 2.86e-4 h_R (~1 pc): ~0.0018x base speed (sub-parsec cluster inspection without overshooting!)
+ */
+export function computeDistanceScaledSpeedMult(distHr: number): number {
+  const d = Math.min(Math.max(distHr, 2.8e-4), 45.0);
+  return Math.min(Math.max(0.64 * Math.pow(d, 0.74), 0.0016), 9.5);
+}
+
+/** Adaptive pinhole near-clip distance (down to 2.0e-4 h_R < 0.7 pc at close range -> zero splat clipping!). */
+export function computeAdaptiveNearClipHr(
+  cam: CameraState,
+  anchors?: readonly StructureAnchor3D[],
+): number {
+  if (cam.mode !== 'fly' || !cam.flyPos) {
+    return Math.max(cam.nearClip ?? 0.015, 0.002);
+  }
+  const d = estimateNearestStructureDistanceHr(cam.flyPos, anchors);
+  const baseNear = cam.nearClip ?? 0.012;
+  return Math.min(baseNear, Math.max(2.0e-4, d * 0.16));
 }
 
 /** Convert unit quaternion [x, y, z, w] directly to row-major 3x3 R_cam. */
@@ -318,34 +426,83 @@ export function panOrbitScreenDelta(cam: CameraState, dxPx: number, dyPx: number
 }
 
 /**
- * Intersect a screen pixel `(px, py)` with the 3D galaxy density peak along the view ray
- * (works cleanly at all inclinations including 82..98 deg razor edge-on, warps, and mergers!).
+ * Intersect a screen pixel `(px, py)` with the 3D galaxy density peak or nearest 3D star-cluster / H II anchor
+ * along the view ray (works seamlessly in BOTH Orbit Mode AND 6-DOF Pinhole Fly Mode!).
  */
 export function screenPointToGalaxyTarget3D(
   cam: CameraState,
   px: number,
   py: number,
+  anchors?: readonly StructureAnchor3D[],
 ): [number, number, number] {
   const r = cameraRotationMatrix(cam);
-  const s = Math.max(cameraScalePx(cam), 1e-4);
-  const vx = (px - 0.5 * cam.width) / s;
-  const vy = (py - 0.5 * cam.height) / s;
-  const ox = (cam.panGal[0] ?? 0) + vx * (r[0] ?? 1) + vy * (r[3] ?? 0);
-  const oy = (cam.panGal[1] ?? 0) + vx * (r[1] ?? 0) + vy * (r[4] ?? 1);
-  const oz = (cam.panGal[2] ?? 0) + vx * (r[2] ?? 0) + vy * (r[5] ?? 0);
-  const bx = r[6] ?? 0;
-  const by = r[7] ?? 0;
-  const bz = r[8] ?? 1;
+  let ox = 0;
+  let oy = 0;
+  let oz = 0;
+  let dirX = -(r[6] ?? 0);
+  let dirY = -(r[7] ?? 0);
+  let dirZ = -(r[8] ?? 1);
 
-  // Sample 25 points along the ray around closest approach to galaxy origin to find highest 3D disc+bulge weight
-  const t0 = -(ox * bx + oy * by + oz * bz);
-  let bestT = t0;
+  if (cam.mode === 'fly' && cam.flyPos) {
+    const f = Math.max(cameraFocalPx(cam), 16.0);
+    const vx = (px - 0.5 * cam.width) / f;
+    const vy = (py - 0.5 * cam.height) / f;
+    ox = cam.flyPos[0];
+    oy = cam.flyPos[1];
+    oz = cam.flyPos[2];
+    const rdx = vx * (r[0] ?? 1) + vy * (r[3] ?? 0) - (r[6] ?? 0);
+    const rdy = vx * (r[1] ?? 0) + vy * (r[4] ?? 1) - (r[7] ?? 0);
+    const rdz = vx * (r[2] ?? 0) + vy * (r[5] ?? 0) - (r[8] ?? 1);
+    const rdn = Math.max(Math.hypot(rdx, rdy, rdz), 1e-9);
+    dirX = rdx / rdn;
+    dirY = rdy / rdn;
+    dirZ = rdz / rdn;
+  } else {
+    const s = Math.max(cameraScalePx(cam), 1e-4);
+    const vx = (px - 0.5 * cam.width) / s;
+    const vy = (py - 0.5 * cam.height) / s;
+    ox = (cam.panGal[0] ?? 0) + vx * (r[0] ?? 1) + vy * (r[3] ?? 0);
+    oy = (cam.panGal[1] ?? 0) + vx * (r[1] ?? 0) + vy * (r[4] ?? 1);
+    oz = (cam.panGal[2] ?? 0) + vx * (r[2] ?? 0) + vy * (r[5] ?? 0);
+  }
+
+  // 1. Check direct ray hit against 3D star-cluster / H II anchors first (enables pinpoint click-to-fly to clusters!)
+  if (anchors && anchors.length > 0) {
+    let bestAnchorT = Infinity;
+    let bestAnchorPos: [number, number, number] | null = null;
+    const minT = cam.mode === 'fly' ? 0.003 : -14.0;
+    for (let i = 0; i < anchors.length; i++) {
+      const a = anchors[i]!;
+      const ax = a.x - ox;
+      const ay = a.y - oy;
+      const az = a.z - oz;
+      const tProj = ax * dirX + ay * dirY + az * dirZ;
+      if (tProj <= minT) continue;
+      const pxMiss = ax - tProj * dirX;
+      const pyMiss = ay - tProj * dirY;
+      const pzMiss = az - tProj * dirZ;
+      const hitRad = Math.max(a.radius * 1.65, 0.035);
+      if (pxMiss * pxMiss + pyMiss * pyMiss + pzMiss * pzMiss <= hitRad * hitRad && tProj < bestAnchorT) {
+        bestAnchorT = tProj;
+        bestAnchorPos = [a.x, a.y, a.z];
+      }
+    }
+    if (bestAnchorPos) {
+      return bestAnchorPos;
+    }
+  }
+
+  // 2. Sample 33 points along the ray around closest approach to galaxy origin to find highest 3D disc+bulge weight
+  const t0 = -(ox * dirX + oy * dirY + oz * dirZ);
+  const tCenter = cam.mode === 'fly' ? Math.max(t0, 0.25) : t0;
+  let bestT = tCenter;
   let bestScore = -1;
-  for (let k = -12; k <= 12; k++) {
-    const t = t0 + k * 0.22;
-    const gx = ox + t * bx;
-    const gy = oy + t * by;
-    const gz = oz + t * bz;
+  for (let k = -16; k <= 16; k++) {
+    const t = tCenter + k * 0.18;
+    if (cam.mode === 'fly' && t <= 0.004) continue;
+    const gx = ox + t * dirX;
+    const gy = oy + t * dirY;
+    const gz = oz + t * dirZ;
     const rCyl = Math.hypot(gx, gy);
     const r3 = Math.hypot(rCyl, gz);
     const discW = Math.exp(-rCyl * 0.85) * Math.exp(-Math.abs(gz) / 0.085);
@@ -356,8 +513,84 @@ export function screenPointToGalaxyTarget3D(
       bestT = t;
     }
   }
-  const tClamped = Math.min(Math.max(bestT, -14.0), 14.0);
-  return [ox + tClamped * bx, oy + tClamped * by, oz + tClamped * bz];
+  const tClamped = cam.mode === 'fly' ? Math.min(Math.max(bestT, 0.005), 36.0) : Math.min(Math.max(bestT, -14.0), 14.0);
+  return [ox + tClamped * dirX, oy + tClamped * dirY, oz + tClamped * dirZ];
+}
+
+function buildLookAtHorizonQuat(
+  fromPos: readonly [number, number, number],
+  toPos: readonly [number, number, number],
+  bankRad = 0,
+): [number, number, number, number] {
+  let fx = toPos[0] - fromPos[0];
+  let fy = toPos[1] - fromPos[1];
+  let fz = toPos[2] - fromPos[2];
+  const fn = Math.max(Math.hypot(fx, fy, fz), 1e-8);
+  fx /= fn;
+  fy /= fn;
+  fz /= fn;
+  let r0x = -fy;
+  let r0y = fx;
+  let r0n = Math.hypot(r0x, r0y);
+  if (r0n < 1e-5) {
+    r0x = 1;
+    r0y = 0;
+    r0n = 1;
+  }
+  r0x /= r0n;
+  r0y /= r0n;
+  const d0x = r0y * fz;
+  const d0y = -r0x * fz;
+  const d0z = r0x * fy - r0y * fx;
+  const cb = Math.cos(bankRad);
+  const sb = Math.sin(bankRad);
+  const rx = cb * r0x + sb * d0x;
+  const ry = cb * r0y + sb * d0y;
+  const rz = sb * d0z;
+  const dx = -sb * r0x + cb * d0x;
+  const dy = -sb * r0y + cb * d0y;
+  const dz = cb * d0z;
+  return mat3ToQuat(new Float32Array([rx, ry, rz, dx, dy, dz, -fx, -fy, -fz]));
+}
+
+/**
+ * Start a smooth SpaceEngine-style C2 quintic "Go To" autopilot flight to `targetPos` (switching from Orbit to 6-DOF Fly if needed).
+ */
+export function startGoToPoint3D(
+  cam: CameraState,
+  targetPos: [number, number, number],
+  opts?: { standoffHr?: number; durationSec?: number },
+): void {
+  if (cam.mode !== 'fly' || !cam.flyPos || !cam.flyQuat) {
+    enterFlyFromOrbit(cam);
+  }
+  const startPos: [number, number, number] = [...(cam.flyPos ?? [0, -5, 4])];
+  const startQuat: [number, number, number, number] = [...(cam.flyQuat ?? [0, 0, 0, 1])];
+  const dx = targetPos[0] - startPos[0];
+  const dy = targetPos[1] - startPos[1];
+  const dz = targetPos[2] - startPos[2];
+  const dist = Math.max(Math.hypot(dx, dy, dz), 1e-4);
+  const standoff = opts?.standoffHr ?? Math.min(Math.max(dist * 0.16, 0.018), 0.55);
+  const travel = Math.max(dist - standoff, 0.0);
+  const endPos: [number, number, number] = [
+    startPos[0] + (dx / dist) * travel,
+    startPos[1] + (dy / dist) * travel,
+    startPos[2] + (dz / dist) * travel,
+  ];
+  const bank = cam.flyBankRad ?? 0;
+  const endQuat = buildLookAtHorizonQuat(startPos, targetPos, 0);
+  const durationSec = opts?.durationSec ?? Math.min(Math.max(0.85 + 0.32 * Math.log1p(dist), 0.75), 2.2);
+  cam.flyVel = [0, 0, 0];
+  cam.goToFlight = {
+    startPos,
+    endPos,
+    targetPos: [...targetPos],
+    startQuat,
+    endQuat,
+    startBankRad: bank,
+    elapsedSec: 0,
+    durationSec,
+  };
 }
 
 /**
@@ -393,9 +626,56 @@ export function zoomOrbitAtScreenPoint(
  * Fixes horizontal yaw sign (+dx -> look right) and defaults to Horizon-Stabilized look
  * (zero uncommanded roll drift on circular mouse motion, with explicit Q/E roll banking).
  */
-export function stepFlyCamera(cam: CameraState, input: FlyInputState, dtSec: number): boolean {
+export function stepFlyCamera(
+  cam: CameraState,
+  input: FlyInputState,
+  dtSec: number,
+  anchors?: readonly StructureAnchor3D[],
+): boolean {
   if (cam.mode !== 'fly') return false;
   const dt = Math.min(Math.max(dtSec, 0), 0.1);
+  const hasManualInput =
+    Math.abs(input.forward) > 1e-5 ||
+    Math.abs(input.right) > 1e-5 ||
+    Math.abs(input.up) > 1e-5 ||
+    Math.abs(input.roll) > 1e-7 ||
+    Math.abs(input.yawDeltaRad) > 1e-7 ||
+    Math.abs(input.pitchDeltaRad) > 1e-7;
+
+  // Cancel active "Go To" autopilot immediately if the user grabs manual flight controls
+  if (hasManualInput && cam.goToFlight) {
+    cam.goToFlight = null;
+  }
+
+  // Advance smooth C2 quintic "Go To" autopilot trajectory when active
+  if (cam.goToFlight) {
+    const g = cam.goToFlight;
+    g.elapsedSec = Math.min(g.elapsedSec + dt, g.durationSec);
+    const u = Math.min(Math.max(g.elapsedSec / Math.max(g.durationSec, 1e-3), 0), 1);
+    const sQuintic = u * u * u * (10 - 15 * u + 6 * u * u);
+    const dsDu = 30 * u * u * (1 - 2 * u + u * u);
+    const invDur = 1.0 / Math.max(g.durationSec, 1e-3);
+    const dx = g.endPos[0] - g.startPos[0];
+    const dy = g.endPos[1] - g.startPos[1];
+    const dz = g.endPos[2] - g.startPos[2];
+    cam.flyPos = [
+      g.startPos[0] + dx * sQuintic,
+      g.startPos[1] + dy * sQuintic,
+      g.startPos[2] + dz * sQuintic,
+    ];
+    cam.flyVel = [dx * dsDu * invDur, dy * dsDu * invDur, dz * dsDu * invDur];
+    const uRot = Math.min(1, u * 1.25);
+    const sRot = uRot * uRot * (3 - 2 * uRot);
+    cam.flyQuat = quatSlerp(g.startQuat, g.endQuat, sRot);
+    cam.flyBankRad = g.startBankRad * (1 - sRot);
+    cam.nearClip = computeAdaptiveNearClipHr(cam, anchors);
+    if (u >= 1.0 - 1e-5) {
+      cam.goToFlight = null;
+      cam.flyVel = [0, 0, 0];
+    }
+    return true;
+  }
+
   const r = cameraRotationMatrix(cam);
 
   // Local camera axes in galaxy space:
@@ -570,26 +850,59 @@ export function stepFlyCamera(cam: CameraState, input: FlyInputState, dtSec: num
   }
 
   // Translation: W/S along forward (-back), D/A along right, Space (+up = -down) / Shift (-up = +down)
+  // Smooth exponential acceleration & deceleration + automatic logarithmic distance-to-structure scaling (100 kpc -> 1 pc)!
   const fIn = input.forward;
   const rIn = input.right;
   const uIn = input.up;
-  if (Math.abs(fIn) > 1e-5 || Math.abs(rIn) > 1e-5 || Math.abs(uIn) > 1e-5) {
-    moved = true;
-    let vx = fIn * -bx + rIn * rx + uIn * -dx;
-    let vy = fIn * -by + rIn * ry + uIn * -dy;
-    let vz = fIn * -bz + rIn * rz + uIn * -dz;
-    const vn = Math.hypot(vx, vy, vz);
-    if (vn > 1.0) {
-      vx /= vn;
-      vy /= vn;
-      vz /= vn;
-    }
+  const hasThrust = Math.abs(fIn) > 1e-5 || Math.abs(rIn) > 1e-5 || Math.abs(uIn) > 1e-5;
+  const curVel = cam.flyVel ?? [0, 0, 0];
+  const curSpeed2 = curVel[0] * curVel[0] + curVel[1] * curVel[1] + curVel[2] * curVel[2];
+
+  if (hasThrust || curSpeed2 > 1e-12) {
     const pos = cam.flyPos ?? [0, -5, 4];
-    // Proximity-adaptive speed damping inside thin disc / dense core so deep cluster exploration stays silky smooth!
-    const distDisc = Math.hypot(Math.max(Math.hypot(pos[0], pos[1]) - 2.6, 0), pos[2] * 3.2);
-    const proxFactor = Math.min(Math.max(0.18 + 0.42 * distDisc, 0.18), 1.35);
-    const step = (cam.flySpeed ?? 1.8) * proxFactor * dt;
-    cam.flyPos = [pos[0] + vx * step, pos[1] + vy * step, pos[2] + vz * step];
+    let targetVx = 0;
+    let targetVy = 0;
+    let targetVz = 0;
+
+    if (hasThrust) {
+      let vx = fIn * -bx + rIn * rx + uIn * -dx;
+      let vy = fIn * -by + rIn * ry + uIn * -dy;
+      let vz = fIn * -bz + rIn * rz + uIn * -dz;
+      const vn = Math.hypot(vx, vy, vz);
+      if (vn > 1.0) {
+        vx /= vn;
+        vy /= vn;
+        vz /= vn;
+      }
+      const autoScale = cam.autoDistanceSpeed ?? true;
+      const distFactor = autoScale
+        ? computeDistanceScaledSpeedMult(estimateNearestStructureDistanceHr(pos, anchors))
+        : 1.0;
+      const effSpeed = (cam.flySpeed ?? 1.8) * distFactor;
+      targetVx = vx * effSpeed;
+      targetVy = vy * effSpeed;
+      targetVz = vz * effSpeed;
+    }
+
+    const tau = hasThrust ? 0.085 : 0.115;
+    const blend = dt > 0 ? 1.0 - Math.exp(-dt / tau) : 1.0;
+    let nvx = curVel[0] + (targetVx - curVel[0]) * blend;
+    let nvy = curVel[1] + (targetVy - curVel[1]) * blend;
+    let nvz = curVel[2] + (targetVz - curVel[2]) * blend;
+
+    if (!hasThrust && nvx * nvx + nvy * nvy + nvz * nvz < 1e-10) {
+      nvx = 0;
+      nvy = 0;
+      nvz = 0;
+    } else {
+      moved = true;
+    }
+
+    cam.flyVel = [nvx, nvy, nvz];
+    if (moved) {
+      cam.flyPos = [pos[0] + nvx * dt, pos[1] + nvy * dt, pos[2] + nvz * dt];
+      cam.nearClip = computeAdaptiveNearClipHr(cam, anchors);
+    }
   }
   return moved;
 }

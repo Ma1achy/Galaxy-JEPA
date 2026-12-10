@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   cameraRotationMatrix,
+  computeAdaptiveNearClipHr,
+  computeDistanceScaledSpeedMult,
   computeSharedViewDepthSlabs,
   defaultCamera,
   enterFlyFromOrbit,
+  estimateNearestStructureDistanceHr,
   orbitDragScreenDelta,
   panOrbitScreenDelta,
   projectPoint3DToScreen,
+  startGoToPoint3D,
   stepFlyCamera,
   zoomOrbitAtScreenPoint,
 } from '../../src/rosse-core/camera';
@@ -660,5 +664,66 @@ describe('Stage S0 v5 Zero-Deadzone C1 Slider Continuity, Merger Isolation, 2nd-
     expect(volU.length).toBe(256); // 1024 B
     expect(volU[11]!).toBeGreaterThanOrEqual(8); // >= 8 active 3D lights (bulge + OB/H II anchors)
     expect(volU[44]! + volU[45]! + volU[46]!).toBeGreaterThan(0); // positive calibrated nMgy/ref-px irradiance
+  });
+
+  it('scales SpaceEngine flight speed across 100 kpc -> 1 pc, glides smoothly, supports Go-To autopilot, and toggles Mode A Telescope Optics', () => {
+    const anchors = [{ x: 1.2, y: 0.4, z: 0.01, radius: 0.02 }];
+    const d100kpc = estimateNearestStructureDistanceHr([0, 28.5, 12.0], anchors);
+    const d1pc = estimateNearestStructureDistanceHr([1.2 + 0.0053, 0.4, 0.01], anchors);
+    const mult100kpc = computeDistanceScaledSpeedMult(d100kpc);
+    const mult1pc = computeDistanceScaledSpeedMult(d1pc);
+    expect(mult100kpc / mult1pc).toBeGreaterThan(1500);
+
+    // Smooth exponential accel/decel glide + sub-parsec adaptive nearClip
+    const cam = defaultCamera(1280, 720);
+    enterFlyFromOrbit(cam);
+    cam.flyPos = [1.2 + 0.006, 0.4, 0.01];
+    stepFlyCamera(
+      cam,
+      { forward: 1, right: 0, up: 0, roll: 0, yawDeltaRad: 0, pitchDeltaRad: 0 },
+      0.016,
+      anchors,
+    );
+    expect(cam.nearClip!).toBeLessThan(0.002);
+    expect(computeAdaptiveNearClipHr(cam, anchors)).toBeLessThan(0.002);
+    // Coasting after releasing W continues gliding smoothly instead of snapping abruptly to zero
+    const posBeforeCoast = [...cam.flyPos!] as [number, number, number];
+    const coastMoved = stepFlyCamera(
+      cam,
+      { forward: 0, right: 0, up: 0, roll: 0, yawDeltaRad: 0, pitchDeltaRad: 0 },
+      0.016,
+      anchors,
+    );
+    expect(coastMoved).toBe(true);
+    expect(Math.hypot(cam.flyPos![0] - posBeforeCoast[0], cam.flyPos![1] - posBeforeCoast[1], cam.flyPos![2] - posBeforeCoast[2])).toBeGreaterThan(0);
+
+    // Smooth C2 quintic "Go To" autopilot converges to standoff distance from target3D
+    const camGo = defaultCamera(1280, 720);
+    startGoToPoint3D(camGo, [1.2, 0.4, 0.01], { standoffHr: 0.05, durationSec: 0.5 });
+    expect(camGo.mode).toBe('fly');
+    for (let s = 0; s < 40; s++) {
+      stepFlyCamera(
+        camGo,
+        { forward: 0, right: 0, up: 0, roll: 0, yawDeltaRad: 0, pitchDeltaRad: 0 },
+        0.02,
+        anchors,
+      );
+    }
+    expect(camGo.goToFlight).toBeNull();
+    const finalDist = Math.hypot(
+      camGo.flyPos![0] - 1.2,
+      camGo.flyPos![1] - 0.4,
+      camGo.flyPos![2] - 0.01,
+    );
+    expect(finalDist).toBeCloseTo(0.05, 2);
+
+    // Mode A Telescope Optics toggle ('off' = 0 spikes, 'hst' = 4-vane, 'jwst' = 6+2)
+    const obsOff = compileLensAndSkyUniforms(PRESETS.spiral, cam, { ...makeTestObs(), viewSurveyMode: 'mode_a', telescopeOptics: 'off' }, false);
+    const obsHst = compileLensAndSkyUniforms(PRESETS.spiral, cam, { ...makeTestObs(), viewSurveyMode: 'mode_a', telescopeOptics: 'hst' }, false);
+    const obsJwst = compileLensAndSkyUniforms(PRESETS.spiral, cam, { ...makeTestObs(), viewSurveyMode: 'mode_a', telescopeOptics: 'jwst' }, false);
+    expect(obsOff.skyCfg[2]).toBe(3); // clean
+    expect(obsOff.skyCfg[3]).toBe(0);
+    expect(obsHst.skyCfg[2]).toBe(1); // HST 4-vane
+    expect(obsJwst.skyCfg[2]).toBe(0); // JWST 6+2
   });
 });

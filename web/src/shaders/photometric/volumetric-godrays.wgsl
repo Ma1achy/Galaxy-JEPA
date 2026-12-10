@@ -21,8 +21,8 @@ fn spatial_ign(px: u32, py: u32) -> f32 {
   return fract(magic.z * fract(f32(px) * magic.x + f32(py) * magic.y));
 }
 
-// 5-tap geometric-progression cone-traced 3D shadow optical depth from `p_gal` toward `light_pos`
-fn march_shadow_tau_5tap(p_gal: vec3<f32>, light_pos: vec3<f32>, r_soft2: f32) -> f32 {
+// 3-tap geometric-progression cone-traced 3D shadow optical depth from `p_gal` toward `light_pos`
+fn march_shadow_tau_3tap(p_gal: vec3<f32>, light_pos: vec3<f32>, r_soft2: f32) -> f32 {
   let to_l = light_pos - p_gal;
   let dist = length(to_l);
   if (dist <= 1e-3) {
@@ -30,11 +30,11 @@ fn march_shadow_tau_5tap(p_gal: vec3<f32>, light_pos: vec3<f32>, r_soft2: f32) -
   }
   let l_dir = to_l / dist;
   let r_soft = sqrt(max(r_soft2, 1e-4));
-  let step_fracs = array<f32, 5>(0.06, 0.18, 0.38, 0.65, 0.92);
-  let step_weights = array<f32, 5>(0.10, 0.15, 0.23, 0.27, 0.25);
+  let step_fracs = array<f32, 3>(0.10, 0.38, 0.78);
+  let step_weights = array<f32, 3>(0.22, 0.38, 0.40);
 
   var tau_acc = 0.0;
-  for (var s: u32 = 0u; s < 5u; s = s + 1u) {
+  for (var s: u32 = 0u; s < 3u; s = s + 1u) {
     let t_s = dist * step_fracs[s];
     let p_s = p_gal + l_dir * t_s;
     let cone_blur = clamp((t_s * r_soft) / max(dist * 0.16, 1e-3), 0.0, 1.0);
@@ -105,9 +105,10 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     dot(obs.inv_cam_r2.xyz, d_v),
   ));
 
-  // Analytical ray intersection with galaxy halo volumetric bounding ellipsoid (bound_xy, bound_xy, 2.25 h_R)
+  // Analytical ray intersection with galaxy halo volumetric bounding ellipsoid (bound_xy, bound_xy, b_z)
   let b_xy = max(u_vol.hii_if_tint.w, 4.8);
-  let inv_ell = vec3<f32>(1.0 / b_xy, 1.0 / b_xy, 1.0 / 2.25);
+  let b_z = select(1.15, 2.25, agn_str > 0.02);
+  let inv_ell = vec3<f32>(1.0 / b_xy, 1.0 / b_xy, 1.0 / b_z);
   let ro_e = (o_gal - u_vol.ambient_cfg.xyz) * inv_ell;
   let rd_e = d_gal * inv_ell;
   let qa = max(dot(rd_e, rd_e), 1e-8);
@@ -132,7 +133,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     t_exit = min(t_exit, t_enter + max_span);
   }
 
-  let n_steps: u32 = 16u;
+  let n_steps: u32 = 8u;
   let dt = (t_exit - t_enter) / f32(n_steps);
   let ign = spatial_ign(gid.x, gid.y);
 
@@ -140,6 +141,21 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let albedo_rgb = u_vol.albedo_g.xyz;
   let g_rgb = u_vol.hg_g_cnt.xyz;
   let halo_c = u_vol.ambient_cfg.xyz;
+
+  // Shortlist best secondary OB/H II hub ONCE per ray along the ray's closest point to disc plane
+  let p_mid = o_gal + d_gal * (0.5 * (t_enter + t_exit));
+  var best_sec_ray: u32 = 0u;
+  var best_sec_irr_ray = 0.0;
+  for (var li: u32 = 1u; li < n_lights; li = li + 1u) {
+    let lp = u_vol.lights[li];
+    let dl = lp.pos_rad.xyz - p_mid;
+    let d2 = dot(dl, dl) + lp.pos_rad.w;
+    let irr_est = (lp.flux_cone.x + lp.flux_cone.y + lp.flux_cone.z) / max(d2, 1e-4);
+    if (irr_est > best_sec_irr_ray) {
+      best_sec_irr_ray = irr_est;
+      best_sec_ray = li;
+    }
+  }
 
   var accum_shaft = vec3<f32>(0.0);
   var trans_view = vec3<f32>(1.0);
@@ -161,34 +177,24 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     let rel_h = p_m - halo_c;
     let r_cyl = length(rel_h.xy);
     let r_sph = max(length(rel_h), 1e-3);
-    let turb_wisp = 0.58 + 0.84 * textureSampleLevel(t_turb3d, s_turb3d, p_m * 0.34, 0.0).w;
-    var kv_amb = dust_param * 0.085 * exp(-r_cyl / 1.95) * exp(-abs(rel_h.z) / 0.78) * turb_wisp;
+    var kv_base = dust_param * 0.085 * exp(-r_cyl / 1.95) * exp(-abs(rel_h.z) / 0.78);
     if (agn_str > 0.02) {
       let c_cone = abs(dot(rel_h / r_sph, u_vol.agn_cone.xyz));
       let cone_env = smoothstep(u_vol.agn_cone.w - 0.12, min(u_vol.agn_cone.w + 0.08, 0.995), c_cone);
-      kv_amb = kv_amb + agn_str * 0.22 * cone_env * exp(-r_sph / 2.4) * turb_wisp;
+      kv_base = kv_base + agn_str * 0.22 * cone_env * exp(-r_sph / 2.4);
+    }
+    var kv_amb = 0.0;
+    if (kv_base * dt > 8e-5) {
+      let turb_wisp = 0.58 + 0.84 * textureSampleLevel(t_turb3d, s_turb3d, p_m * 0.34, 0.0).w;
+      kv_amb = kv_base * turb_wisp;
     }
 
-    // Scatter strictly from the tenuous halo/cavity medium `kv_amb` (splatted dust `kv_grid` scatters in Pass 5,
-    // preventing double-counted single scattering!) while attenuating along `dtau_tot = (kv_grid + kv_amb) * dt`.
     let dtau_grid = kv_grid * dt;
     let dtau_scat = kv_amb * dt;
     let dtau_tot = dtau_grid + dtau_scat;
 
-    if (dtau_scat > 1e-5) {
-      var best_sec: u32 = 0u;
-      var best_sec_irr = 0.0;
-      for (var li: u32 = 1u; li < n_lights; li = li + 1u) {
-        let lp = u_vol.lights[li];
-        let dl = lp.pos_rad.xyz - p_m;
-        let d2 = dot(dl, dl) + lp.pos_rad.w;
-        let irr_est = (lp.flux_cone.x + lp.flux_cone.y + lp.flux_cone.z) / max(d2, 1e-4);
-        if (irr_est > best_sec_irr) {
-          best_sec_irr = irr_est;
-          best_sec = li;
-        }
-      }
-
+    if (dtau_scat > 8e-5) {
+      let best_sec = best_sec_ray;
       let one_minus_tr = vec3<f32>(1.0) - exp(-min(dtau_tot * k_ext, vec3<f32>(24.0)));
       let amb_frac = dtau_scat / max(dtau_tot, 1e-6);
       var step_inscatter = vec3<f32>(0.0);
@@ -211,7 +217,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
           continue;
         }
 
-        let tau_sh = march_shadow_tau_5tap(p_m, l_pos_eff, lp.pos_rad.w);
+        let tau_sh = march_shadow_tau_3tap(p_m, l_pos_eff, lp.pos_rad.w);
         let cos_th = dot(l_hat, d_gal);
         let ph = vec3<f32>(
           phase_draine_hg(cos_th, g_rgb.x),
