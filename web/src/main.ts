@@ -23,6 +23,12 @@ import {
   exportSplatsToPly,
   serializeGalaxyState,
 } from './photometric/export';
+import {
+  PHYSICAL_CAMERA_PRESETS,
+  defaultSpikeModeForCameraPreset,
+  resolveCameraPresetForState,
+  type PhysicalCameraPresetId,
+} from './photometric/camera-optics';
 import { ALL_SCENARIOS, findScenario } from './photometric/presets';
 import {
   FramePerformanceMonitor,
@@ -101,6 +107,7 @@ export interface GalaxyViewerApi {
   flyToTarget3D: (targetPos: [number, number, number], opts?: { standoffHr?: number; durationSec?: number }) => void;
   renderSceneLinear: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<number[]>;
   renderSceneLinearB64: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<{ shape: [number, number, number]; b64: string }>;
+  readAutoExposureState: () => Promise<[number, number, number, number]>;
   benchmarkCameraSequence: (
     cameras: CameraState[],
     opts?: { warmupFrames?: number; measureContinuity?: boolean },
@@ -161,6 +168,14 @@ function makeDefaultObs(): ObsState {
     dustAlbedo: 0.65,
     hgAnisotropyG: 0.65,
     multiScatterBoost: 1.0,
+    tonemapMode: 'lupton_asinh',
+    autoExposure: false,
+    meteringMode: 'centre_weighted',
+    adaptationTimeSec: 0.85,
+    preferHdrDisplay: false,
+    motionBlurStrength: 0.0,
+    enableDetectorNoise: false,
+    enableSaturationBleed: false,
   };
 }
 
@@ -612,6 +627,32 @@ async function boot(): Promise<void> {
   };
   btnSurprise.addEventListener('click', () => runSurprise());
 
+  const camOptBridge = {
+    instrumentPreset: 'auto_survey',
+    activeCameraLabel: PHYSICAL_CAMERA_PRESETS.hst_acs.label,
+    apertureDiameterM: PHYSICAL_CAMERA_PRESETS.hst_acs.apertureDiameterM,
+    focalLengthM: PHYSICAL_CAMERA_PRESETS.hst_acs.focalLengthM,
+    exposureTimeSec: PHYSICAL_CAMERA_PRESETS.hst_acs.exposureTimeSec,
+    stackCount: PHYSICAL_CAMERA_PRESETS.hst_acs.stackCount,
+  };
+
+  const syncCameraBridgeFromObs = (): void => {
+    const resolvedId: PhysicalCameraPresetId = resolveCameraPresetForState(
+      obs.cameraPreset,
+      obs.viewSurveyMode,
+      obs.surveyPreset,
+      obs.spikeMode,
+      obs.telescopeOptics,
+    );
+    const cfg = PHYSICAL_CAMERA_PRESETS[resolvedId];
+    camOptBridge.instrumentPreset = obs.cameraPreset ?? 'auto_survey';
+    camOptBridge.activeCameraLabel = cfg.label;
+    camOptBridge.apertureDiameterM = obs.apertureDiameterM ?? cfg.apertureDiameterM;
+    camOptBridge.focalLengthM = obs.focalLengthM ?? cfg.focalLengthM;
+    camOptBridge.exposureTimeSec = obs.exposureTimeSec ?? cfg.exposureTimeSec;
+    camOptBridge.stackCount = obs.stackCount ?? cfg.stackCount;
+  };
+
   const applySurveyPreset = (pid: SurveyPresetId): void => {
     obs.surveyPreset = pid;
     if (pid !== 'custom_lambda' && pid !== 'custom_bands') {
@@ -622,6 +663,15 @@ async function boot(): Promise<void> {
       obs.displayPsfSigmaPx = s.displayPsfSigmaPx;
       obs.halphaNarrowbandWeight = s.halphaNarrowbandWeight ?? 0;
       obs.luptonQ = s.luptonQ ?? 6.2;
+      // Switching survey automatically adopts that survey's exact physical camera, pupil diffraction spikes & detector defaults!
+      obs.cameraPreset = undefined;
+      obs.apertureDiameterM = undefined;
+      obs.focalLengthM = undefined;
+      obs.exposureTimeSec = undefined;
+      obs.stackCount = undefined;
+      obs.fullWellElectrons = undefined;
+      obs.readNoiseElectrons = undefined;
+      obs.skyMagArcsec2 = undefined;
       if (s.defaultSpikeMode) {
         obs.spikeMode = s.defaultSpikeMode;
       }
@@ -649,6 +699,7 @@ async function boot(): Promise<void> {
         `${bb.id} (${bb.effectiveWavelengthUm.toFixed(2)} µm)`,
       ];
     }
+    syncCameraBridgeFromObs();
     gui.controllersRecursive().forEach((c) => c.updateDisplay());
     markDirty();
   };
@@ -879,15 +930,19 @@ async function boot(): Promise<void> {
   fLens.add(obs, 'enableMilkyWayStars').name('Subtle 3D Milky Way Stars').listen().onChange(markDirty);
   fLens
     .add(obs, 'spikeMode', {
-      'HST / Euclid 4-Vane Cross Spikes': 'hst_4vane',
+      'HST 4-Vane Cross Spikes': 'hst_4vane',
       'JWST Hexagonal 6+2 Spikes': 'jwst_6plus2',
-      'Roman WFI Symmetric 6-Vane Spikes': 'roman_6vane',
-      'Ground Moffat Seeing Halo': 'ground_moffat',
+      'Roman WFI 6-Strut 12-Ray Spikes': 'roman_6vane',
+      'Euclid VIS 3-Vane 6-Ray Spikes': 'euclid_6vane',
+      'Ground / UV Seeing + Spider Halo': 'ground_moffat',
       'Clean Pinpoint (No Spikes)': 'clean',
     })
     .name('Telescope Spikes')
     .listen()
-    .onChange((_m: DiffractionSpikeMode) => markDirty());
+    .onChange((_m: DiffractionSpikeMode) => {
+      syncCameraBridgeFromObs();
+      markDirty();
+    });
   fLens
     .add(obs, 'spikeStrength', 0.0, 2.5, 0.05)
     .name('Spike Intensity')
@@ -1104,6 +1159,114 @@ async function boot(): Promise<void> {
     .name('Orbit Weak Persp')
     .listen()
     .onChange(markDirty);
+
+  const fOptics = fCam.addFolder('Fourier Optics, Detector & Auto-Exposure');
+  fOptics.add(camOptBridge, 'activeCameraLabel').name('Active Telescope').listen().disable();
+  fOptics
+    .add(camOptBridge, 'instrumentPreset', {
+      'Auto (Follow Active Survey)': 'auto_survey',
+      'Ideal Space Telescope (0-PSF Clean)': 'ideal_space',
+      'Hubble ACS/WFC (2.4 m, 4-vane)': 'hst_acs',
+      'JWST NIRCam (6.5 m, 18-hex 6+2)': 'jwst_nircam',
+      'JWST MIRI (6.5 m, Mid-IR 7.7–21 µm)': 'jwst_miri',
+      'Roman WFI (2.36 m, 6-strut 12-ray)': 'roman_wfi',
+      'Euclid VIS (1.2 m, 3-vane 6-ray)': 'euclid_vis',
+      'GALEX UV (0.50 m, 3-vane FUV/NUV)': 'galex_uv',
+      'Legacy Surveys / DECam (4.0 m Ground)': 'decals_decam',
+      'SDSS 2.5 m Drift-Scan (Ground)': 'sdss_2p5m',
+      'Amateur 200 mm f/4 Newtonian + CMOS': 'amateur_cmos',
+      'Human Naked Eye (7 mm Scotopic)': 'human_eye',
+    })
+    .name('Camera Instrument')
+    .listen()
+    .onChange((val: string) => {
+      obs.cameraPreset =
+        val === 'auto_survey' ? undefined : (val as ObsState['cameraPreset']);
+      obs.apertureDiameterM = undefined;
+      obs.focalLengthM = undefined;
+      obs.exposureTimeSec = undefined;
+      obs.stackCount = undefined;
+      if (obs.cameraPreset) {
+        obs.spikeMode = defaultSpikeModeForCameraPreset(obs.cameraPreset);
+      } else if (obs.surveyPreset !== 'custom_bands' && obs.surveyPreset !== 'custom_lambda') {
+        obs.spikeMode = SURVEY_PRESETS[obs.surveyPreset].defaultSpikeMode;
+      }
+      syncCameraBridgeFromObs();
+      gui.controllersRecursive().forEach((c) => c.updateDisplay());
+      markDirty();
+    });
+  fOptics
+    .add(camOptBridge, 'apertureDiameterM', 0.007, 15.0, 0.01)
+    .name('Aperture D (m)')
+    .listen()
+    .onChange((d: number) => {
+      obs.apertureDiameterM = d;
+      markDirty();
+    });
+  fOptics
+    .add(camOptBridge, 'exposureTimeSec', 0.05, 3600.0, 1.0)
+    .name('Exposure t_exp (s)')
+    .listen()
+    .onChange((t: number) => {
+      obs.exposureTimeSec = t;
+      markDirty();
+    });
+  fOptics
+    .add(camOptBridge, 'stackCount', 1, 64, 1)
+    .name('Stacked Frames N')
+    .listen()
+    .onChange((n: number) => {
+      obs.stackCount = Math.max(1, Math.round(n));
+      markDirty();
+    });
+  fOptics
+    .add(obs, 'enableDetectorNoise')
+    .name('Simulate Sensor Noise')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'enableSaturationBleed')
+    .name('CCD Full-Well Bleed')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'tonemapMode', {
+      'Astronomical (Lupton 2004 Asinh)': 'lupton_asinh',
+      'Cinematic (Filmic / ACES HDR)': 'filmic_aces',
+    })
+    .name('HDR Tonemap')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'autoExposure')
+    .name('GPU Auto-Exposure')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'meteringMode', {
+      'Centre-Weighted': 'centre_weighted',
+      'Whole Frame': 'whole_frame',
+      'Spot on Target Galaxy': 'spot_galaxy',
+    })
+    .name('Exposure Metering')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'adaptationTimeSec', 0.1, 4.0, 0.05)
+    .name('Eye Adaptation τ (s)')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'preferHdrDisplay')
+    .name('HDR Display (float16)')
+    .listen()
+    .onChange(markDirty);
+  fOptics
+    .add(obs, 'motionBlurStrength', 0.0, 1.0, 0.05)
+    .name('Flight Motion Blur')
+    .listen()
+    .onChange(markDirty);
+  fOptics.close();
   fCam
     .add(
       {
@@ -1803,6 +1966,7 @@ async function boot(): Promise<void> {
     },
     setObs: (patch) => {
       Object.assign(obs, patch);
+      syncCameraBridgeFromObs();
       syncTimelineUi();
       gui.controllersRecursive().forEach((c) => c.updateDisplay());
       markDirty();
@@ -1905,6 +2069,7 @@ async function boot(): Promise<void> {
         markDirty();
       }
     },
+    readAutoExposureState: () => renderer.readAutoExposureState(),
     benchmarkCameraSequence: async (cameras, opts) => {
       const res = await renderer.benchmarkCameraSequence(params, cameras, obs, opts);
       markDirty();

@@ -270,7 +270,7 @@ export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
     displayWeightsRgb: [0.54, 0.80, 1.62],
     displayGain: 0.44,
     luptonQ: 9.6,
-    defaultSpikeMode: 'roman_6vane',
+    defaultSpikeMode: 'euclid_6vane',
     channelMix: [
       [
         { bandId: 'euclid.nisp.h', weight: 0.75 },

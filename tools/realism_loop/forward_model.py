@@ -319,6 +319,261 @@ def load_band_specs(registry_path: Path = BAND_REGISTRY_PATH) -> dict[str, dict[
     return dict(raw["bands"])
 
 
+_FOURIER_PSF_CACHE: dict[tuple[Any, ...], np.ndarray] = {}
+
+
+@dataclass(frozen=True)
+class PupilOpticsSpec:
+    """Physical telescope exit-pupil & detector specification for Fourier-optics PSF synthesis."""
+
+    aperture_shape: str  # "circular" | "hexagonal_18"
+    aperture_diameter_m: float
+    focal_length_m: float
+    pixel_size_um: float
+    central_obstruction_ratio: float
+    spider_vanes: tuple[tuple[float, float, float], ...]  # (angle_deg, width_frac, offset_frac)
+    wavefront_rms_nm: float = 0.0
+    seeing_fwhm_arcsec: float = 0.0
+    filter_frac_bandwidth: float = 0.22
+
+
+PUPIL_SPECS_BY_SPIDER: dict[str, PupilOpticsSpec] = {
+    "4vane_0deg": PupilOpticsSpec(
+        aperture_shape="circular",
+        aperture_diameter_m=2.50,
+        focal_length_m=12.50,
+        pixel_size_um=24.0,
+        central_obstruction_ratio=0.52,
+        spider_vanes=((0.0, 0.014, 0.0), (90.0, 0.014, 0.0)),
+        wavefront_rms_nm=50.0,
+        seeing_fwhm_arcsec=1.20,
+    ),
+    "4vane_45deg": PupilOpticsSpec(
+        aperture_shape="circular",
+        aperture_diameter_m=4.00,
+        focal_length_m=10.67,
+        pixel_size_um=15.0,
+        central_obstruction_ratio=0.38,
+        spider_vanes=((45.0, 0.010, 0.0), (135.0, 0.010, 0.0)),
+        wavefront_rms_nm=45.0,
+        seeing_fwhm_arcsec=1.10,
+    ),
+    "4vane_45deg_airy": PupilOpticsSpec(
+        aperture_shape="circular",
+        aperture_diameter_m=2.40,
+        focal_length_m=57.60,
+        pixel_size_um=15.0,
+        central_obstruction_ratio=0.33,
+        spider_vanes=((45.0, 0.011, 0.0), (135.0, 0.011, 0.0)),
+        wavefront_rms_nm=22.0,
+        seeing_fwhm_arcsec=0.0,
+    ),
+    "6vane_euclid": PupilOpticsSpec(
+        aperture_shape="circular",
+        aperture_diameter_m=2.36,
+        focal_length_m=18.60,
+        pixel_size_um=10.0,
+        central_obstruction_ratio=0.303,
+        spider_vanes=(
+            (-3.8, 0.0118, 0.13),
+            (3.8, 0.0118, -0.13),
+            (56.2, 0.0118, 0.13),
+            (63.8, 0.0118, -0.13),
+            (116.2, 0.0118, 0.13),
+            (123.8, 0.0118, -0.13),
+        ),
+        wavefront_rms_nm=32.0,
+        seeing_fwhm_arcsec=0.0,
+    ),
+    "jwst_6plus2": PupilOpticsSpec(
+        aperture_shape="hexagonal_18",
+        aperture_diameter_m=6.50,
+        focal_length_m=131.40,
+        pixel_size_um=18.0,
+        central_obstruction_ratio=0.18,
+        spider_vanes=((90.0, 0.015, 0.0), (30.0, 0.015, 0.0), (150.0, 0.015, 0.0)),
+        wavefront_rms_nm=72.0,
+        seeing_fwhm_arcsec=0.0,
+    ),
+    "uv_halo": PupilOpticsSpec(
+        aperture_shape="circular",
+        aperture_diameter_m=0.50,
+        focal_length_m=3.00,
+        pixel_size_um=22.0,
+        central_obstruction_ratio=0.36,
+        spider_vanes=(),
+        wavefront_rms_nm=90.0,
+        seeing_fwhm_arcsec=4.60,
+    ),
+}
+
+_JWST_18_HEX_CENTRES: tuple[tuple[float, float], ...] = tuple(
+    (q * 0.378 + s * 0.189, s * 0.86602540378 * 0.378)
+    for q in range(-2, 3)
+    for s in range(-2, 3)
+    if 1 <= max(abs(q), abs(s), abs(q + s)) <= 2
+)
+
+
+def compute_fourier_pupil_psf(
+    pupil_spec: PupilOpticsSpec,
+    wavelength_um: float,
+    angular_step_arcsec: float | None = None,
+    grid_size: int = 256,
+    num_sub_lambdas: int = 1,
+) -> tuple[np.ndarray, float, float]:
+    """Compute Fraunhofer Fourier-optics ``PSF(lambda) = |FFT(pupil(lambda))|^2`` (+ optional seeing OTF).
+
+    Returns ``(psf_2d_normed, fwhm_arcsec, collecting_area_m2)``.
+    """
+    n = int(grid_size)
+    d_m = max(float(pupil_spec.aperture_diameter_m), 1e-5)
+    lam_ref_m = max(float(wavelength_um), 0.08) * 1e-6
+    airy_arcsec = 1.028 * (lam_ref_m / d_m) * 206264.806247
+    dtheta_arcsec = float(angular_step_arcsec) if angular_step_arcsec is not None else airy_arcsec / 4.5
+    dtheta_rad = max(dtheta_arcsec, 1e-7) / 206264.806247
+
+    bw = min(max(float(pupil_spec.filter_frac_bandwidth), 0.0), 0.45)
+    if num_sub_lambdas <= 1 or bw <= 1e-5:
+        sub_lams = [float(wavelength_um)]
+        sub_weights = [1.0]
+    else:
+        us = np.linspace(-1.0, 1.0, int(num_sub_lambdas))
+        ws = np.exp(-0.5 * (us * 1.45) ** 4)
+        ws /= float(np.sum(ws))
+        sub_lams = [max(float(wavelength_um) * (1.0 + 0.5 * bw * float(u)), 0.08) for u in us]
+        sub_weights = [float(w) for w in ws]
+
+    idx = np.arange(n, dtype=np.float64) - (n // 2)
+    gy, gx = np.meshgrid(idx, idx, indexing="ij")
+    r_max = 0.5 * d_m
+
+    psf_acc = np.zeros((n, n), dtype=np.float64)
+    area_m2_ref = 0.0
+
+    for m_idx, (lam_um_m, w_m) in enumerate(zip(sub_lams, sub_weights)):
+        lam_m = lam_um_m * 1e-6
+        du_m = lam_m / (n * dtheta_rad)
+        # Guard against Nyquist pupil wrap if requested angular step is coarser than 0.46 * lambda / D
+        max_safe_du = (d_m / max(0.46 * n, 16.0))
+        oversamp = 1
+        if du_m < max_safe_du:
+            oversamp = int(math.ceil(max_safe_du / max(du_m, 1e-12)))
+        eff_dtheta_rad = dtheta_rad / oversamp
+        eff_du_m = lam_m / (n * eff_dtheta_rad)
+
+        ux = gx * eff_du_m
+        uy = gy * eff_du_m
+        nx = ux / r_max
+        ny = uy / r_max
+        r_norm = np.hypot(nx, ny)
+        aa = max(eff_du_m / r_max, 1e-4)
+
+        if pupil_spec.aperture_shape == "hexagonal_18":
+            apothem = 0.5 * 0.378 * 0.968
+            best_sd = np.full((n, n), 1e9, dtype=np.float64)
+            for cx_h, cy_h in _JWST_18_HEX_CENTRES:
+                ax_h = np.abs(nx - cx_h)
+                ay_h = np.abs(ny - cy_h)
+                sd_h = np.maximum(ay_h, 0.86602540378 * ax_h + 0.5 * ay_h) - apothem
+                best_sd = np.minimum(best_sd, sd_h)
+            t_cov = np.clip(0.5 - best_sd / aa, 0.0, 1.0)
+            amp = np.sqrt(t_cov * t_cov * (3.0 - 2.0 * t_cov))
+        else:
+            t_out = np.clip(0.5 - (r_norm - 1.0) / aa, 0.0, 1.0)
+            cov = t_out * t_out * (3.0 - 2.0 * t_out)
+            eps = min(max(float(pupil_spec.central_obstruction_ratio), 0.0), 0.92)
+            if eps > 1e-4:
+                t_in = np.clip(0.5 - (eps - r_norm) / aa, 0.0, 1.0)
+                cov *= t_in * t_in * (3.0 - 2.0 * t_in)
+            amp = np.sqrt(np.clip(cov, 0.0, 1.0))
+
+        for ang_deg, w_frac, off_frac in pupil_spec.spider_vanes:
+            th = math.radians(ang_deg)
+            ct, st = math.cos(th), math.sin(th)
+            along = nx * ct + ny * st
+            perp = -nx * st + ny * ct - off_frac
+            half_w = max(w_frac, 0.002)
+            # Exact sub-pixel box-overlap intensity transmission -> exact D^2 area conservation at any du_m!
+            overlap = np.maximum(
+                0.0,
+                np.minimum(perp + 0.5 * aa, half_w) - np.maximum(perp - 0.5 * aa, -half_w),
+            )
+            vane_pass = np.sqrt(np.clip(1.0 - overlap / max(aa, 1e-6), 0.0, 1.0))
+            if pupil_spec.aperture_shape == "hexagonal_18" and abs(ang_deg - 90.0) < 1.0:
+                vane_pass = np.where(along < -0.05, 1.0, vane_pass)
+            amp *= vane_pass
+
+        if m_idx == len(sub_lams) // 2:
+            area_m2_ref = float(np.sum(amp * amp) * (eff_du_m * eff_du_m))
+
+        if pupil_spec.wavefront_rms_nm > 0.1:
+            rms_um = pupil_spec.wavefront_rms_nm * 1e-3
+            r2 = np.minimum(r_norm * r_norm, 1.0)
+            phi = np.arctan2(ny, nx)
+            opd_um = rms_um * (
+                0.55 * math.sqrt(3.0) * (2.0 * r2 - 1.0)
+                + 0.58 * math.sqrt(5.0) * (6.0 * r2 * r2 - 6.0 * r2 + 1.0)
+                + 0.35 * math.sqrt(8.0) * r_norm * r2 * np.cos(3.0 * phi)
+            )
+            pupil_c = amp * np.exp((2j * math.pi / lam_um_m) * opd_um)
+        else:
+            pupil_c = amp.astype(np.complex128)
+
+        field = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(pupil_c)))
+        psf_m = np.abs(field) ** 2
+
+        if pupil_spec.seeing_fwhm_arcsec > 1e-4:
+            # Kolmogorov atmospheric OTF: FWHM_atm(lambda) ~ lambda^(-1/5)
+            fwhm_atm = pupil_spec.seeing_fwhm_arcsec * ((lam_um_m / 0.55) ** (-0.2))
+            fwhm_px_eff = fwhm_atm / (dtheta_arcsec / oversamp)
+            fx = np.fft.fftfreq(n) * n
+            ky, kx = np.meshgrid(fx, fx, indexing="ij")
+            kr = np.hypot(kx, ky)
+            sigma_freq = n / (math.pi * max(fwhm_px_eff, 0.25))
+            otf_atm = np.exp(-0.5 * (kr / max(sigma_freq, 1e-4)) ** (5.0 / 3.0))
+            psf_m = np.maximum(np.real(np.fft.ifft2(np.fft.fft2(psf_m) * otf_atm)), 0.0)
+
+        if oversamp > 1:
+            # Block-bin oversampled centre region back onto requested dtheta_arcsec grid
+            psf_m /= max(float(np.sum(psf_m)), 1e-18)
+            psf_resamp = nd_zoom(psf_m, 1.0 / oversamp, order=1, prefilter=False)
+            out_m = np.zeros((n, n), dtype=np.float64)
+            mh, mw = psf_resamp.shape
+            y0 = (n - mh) // 2
+            x0 = (n - mw) // 2
+            out_m[y0 : y0 + mh, x0 : x0 + mw] = np.maximum(psf_resamp, 0.0)
+            psf_m = out_m
+
+        s_m = float(np.sum(psf_m))
+        if s_m > 1e-18:
+            psf_acc += w_m * (psf_m / s_m)
+
+    tot = float(np.sum(psf_acc))
+    if tot > 1e-18:
+        psf_acc /= tot
+
+    # Measure sub-pixel radial FWHM in arcsec
+    c = n // 2
+    peak = float(psf_acc[c, c])
+    fwhm_arcsec = 0.0
+    if peak > 0:
+        half_max = 0.5 * peak
+        r_grid = np.hypot(gx, gy)
+        max_b = min(c - 1, 96)
+        prev_v = peak
+        for b in range(1, max_b):
+            mask = (r_grid >= b - 0.5) & (r_grid < b + 0.5)
+            v = float(np.mean(psf_acc[mask])) if np.any(mask) else 0.0
+            if v <= half_max:
+                t_f = (prev_v - half_max) / max(prev_v - v, 1e-12)
+                fwhm_arcsec = 2.0 * ((b - 1) + min(max(t_f, 0.0), 1.0)) * dtheta_arcsec
+                break
+            prev_v = v
+
+    return psf_acc.astype(np.float32), fwhm_arcsec, area_m2_ref
+
+
 def build_instrument_psf_kernel(
     band_spec: dict[str, Any],
     grid_pixel_scale_arcsec: float,
@@ -327,87 +582,72 @@ def build_instrument_psf_kernel(
     spike_energy_frac: float = 0.03,
     max_half_px: int = 48,
 ) -> np.ndarray:
-    """Build a flux-normalised 2D PSF kernel on ``grid_pixel_scale_arcsec`` including spider spikes.
+    """Build a flux-normalised 2D instrument PSF kernel via polychromatic Fraunhofer Fourier optics.
 
-    Includes:
-    - Isotropic Moffat core + extended seeing/scattering wings matched to ``typical_psf_fwhm_arcsec``.
-    - Telescope pupil spider-vane diffraction rays (angles, count, and wavelength-scaled Airy
-      modulation ``sinc^2`` along each vane) as part of the instrument PSF itself.
+    Synthesises ``PSF(lambda) = |FFT(pupil(lambda))|^2`` integrated across 5 sub-wavelengths over the
+    band's transmission profile (+ Kolmogorov seeing OTF matched to ``typical_psf_fwhm_arcsec`` and
+    Racine/Sandin wide-angle scattering aureole), cached per ``(band, scale, spider_type)``.
     """
     fwhm_arcsec = float(band_spec["typical_psf_fwhm_arcsec"])
     lam_um = float(band_spec["effective_wavelength_um"])
-    fwhm_px = max(fwhm_arcsec / max(grid_pixel_scale_arcsec, 1e-5), 0.85)
+    cache_key = (
+        round(fwhm_arcsec, 5),
+        round(lam_um, 5),
+        round(float(grid_pixel_scale_arcsec), 5),
+        spider_type,
+        round(float(moffat_beta), 3),
+        round(float(spike_energy_frac), 4),
+        int(max_half_px),
+    )
+    cached = _FOURIER_PSF_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
 
-    # Half-size covers both Moffat wings and diffraction spikes out to >= 14x FWHM
+    fwhm_px = max(fwhm_arcsec / max(grid_pixel_scale_arcsec, 1e-5), 0.85)
     half = int(min(max(round(fwhm_px * 12.0), 15), max_half_px))
+    base_pupil = PUPIL_SPECS_BY_SPIDER.get(spider_type, PUPIL_SPECS_BY_SPIDER["4vane_0deg"])
+
+    # Match survey effective seeing/drizzle broadening to band_spec["typical_psf_fwhm_arcsec"]
+    airy_only = 1.028 * ((lam_um * 1e-6) / base_pupil.aperture_diameter_m) * 206264.806247
+    seeing_eff = math.sqrt(max(fwhm_arcsec * fwhm_arcsec - airy_only * airy_only, 0.0))
+    eff_pupil = PupilOpticsSpec(
+        aperture_shape=base_pupil.aperture_shape,
+        aperture_diameter_m=base_pupil.aperture_diameter_m,
+        focal_length_m=base_pupil.focal_length_m,
+        pixel_size_um=base_pupil.pixel_size_um,
+        central_obstruction_ratio=base_pupil.central_obstruction_ratio,
+        spider_vanes=() if spike_energy_frac <= 1e-6 else base_pupil.spider_vanes,
+        wavefront_rms_nm=base_pupil.wavefront_rms_nm,
+        seeing_fwhm_arcsec=seeing_eff,
+        filter_frac_bandwidth=base_pupil.filter_frac_bandwidth,
+    )
+
+    fft_n = 256 if half <= 64 else 512
+    psf_full, _, _ = compute_fourier_pupil_psf(
+        pupil_spec=eff_pupil,
+        wavelength_um=lam_um,
+        angular_step_arcsec=max(float(grid_pixel_scale_arcsec), 1e-4),
+        grid_size=fft_n,
+        num_sub_lambdas=5,
+    )
+    c = fft_n // 2
+    crop = psf_full[c - half : c + half + 1, c - half : c + half + 1].astype(np.float64)
+
+    # Wide faint scattering aureole (Racine 1996 / Sandin 2014 mirror microroughness wings)
     coords = np.arange(-half, half + 1, dtype=np.float64)
     yy, xx = np.meshgrid(coords, coords, indexing="ij")
     r2 = xx * xx + yy * yy
-    r = np.sqrt(r2 + 1e-12)
-
-    # Moffat alpha so that 2 * alpha * sqrt(2^(1/beta) - 1) == fwhm_px
     denom = 2.0 * math.sqrt(max(2.0 ** (1.0 / moffat_beta) - 1.0, 1e-6))
-    alpha = max(fwhm_px / denom, 0.45)
-    core = (1.0 + r2 / (alpha * alpha)) ** (-moffat_beta)
-
-    # Wide faint scattering aureole (Racine 1996 / Sandin 2014 extended PSF wings)
-    alpha_wing = alpha * 2.8
+    alpha_wing = max(fwhm_px / denom, 0.45) * 2.8
     aureole = (1.0 + r2 / (alpha_wing * alpha_wing)) ** (-1.85)
-    psf_core = 0.92 * core / max(float(np.sum(core)), 1e-12) + 0.08 * aureole / max(float(np.sum(aureole)), 1e-12)
+    aureole /= max(float(np.sum(aureole)), 1e-12)
+    crop /= max(float(np.sum(crop)), 1e-12)
 
-    if spider_type == "uv_halo" or spike_energy_frac <= 1e-6:
-        psf = psf_core
-        return (psf / np.sum(psf)).astype(np.float32)
-
-    if spider_type == "4vane_0deg":
-        angles_deg = [0.0, 90.0]
-        weights = [1.0, 1.0]
-    elif spider_type in ("4vane_45deg", "4vane_45deg_airy"):
-        angles_deg = [45.0, 135.0]
-        weights = [1.0, 1.0]
-    elif spider_type == "6vane_euclid":
-        angles_deg = [0.0, 60.0, 120.0]
-        weights = [1.0, 1.0, 1.0]
-    elif spider_type == "jwst_6plus2":
-        # JWST 6 hexagonal primary spikes (30, 90, 150 deg lines) + weaker horizontal strut (0 deg)
-        angles_deg = [30.0, 90.0, 150.0, 0.0]
-        weights = [1.0, 1.0, 1.0, 0.32]
-    else:
-        angles_deg = [0.0, 90.0]
-        weights = [1.0, 1.0]
-
-    lam_scale = max(lam_um / 0.65, 0.45)
-    vane_width_px = max(0.48 * math.sqrt(lam_scale), 0.38)
-    spikes = np.zeros_like(r)
-    for ang_deg, w_ang in zip(angles_deg, weights):
-        th = math.radians(ang_deg)
-        c_t, s_t = math.cos(th), math.sin(th)
-        along = np.abs(xx * c_t + yy * s_t)
-        perp = np.abs(-xx * s_t + yy * c_t)
-        trans = np.exp(-0.5 * (perp / vane_width_px) ** 2)
-        radial_decay = 1.0 / (1.0 + (along / max(fwhm_px * 1.15 * lam_scale, 0.8)) ** 2.15)
-        # Mild physical Fraunhofer modulation along space-telescope diffraction spikes
-        if spider_type in ("jwst_6plus2", "4vane_45deg_airy", "6vane_euclid"):
-            mod = 0.78 + 0.22 * np.cos(along / max(1.35 * lam_scale, 0.6)) ** 2
-        else:
-            mod = 1.0
-        spikes += w_ang * trans * radial_decay * mod
-
-    if spider_type == "4vane_45deg_airy":
-        r_airy = max(fwhm_px * 1.45, 1.2)
-        airy_ring = np.exp(-0.5 * ((r - r_airy) / max(0.45 * fwhm_px, 0.5)) ** 2) * 0.15
-        spikes += airy_ring
-
-    spike_sum = float(np.sum(spikes))
-    if spike_sum > 1e-12:
-        spikes /= spike_sum
-        psf = (1.0 - spike_energy_frac) * psf_core + spike_energy_frac * spikes
-    else:
-        psf = psf_core
-
-    psf = np.maximum(psf, 0.0)
+    psf = np.maximum(0.94 * crop + 0.06 * aureole, 0.0)
     psf /= float(np.sum(psf))
-    return psf.astype(np.float32)
+    out = psf.astype(np.float32)
+    _FOURIER_PSF_CACHE[cache_key] = out
+    return out
 
 
 def _downsample_flux_conserving(img_hi: np.ndarray, out_px: int) -> np.ndarray:

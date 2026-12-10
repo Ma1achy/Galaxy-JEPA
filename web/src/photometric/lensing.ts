@@ -49,6 +49,8 @@ export function spikeModeToIndex(mode: DiffractionSpikeMode | undefined): number
       return 3;
     case 'roman_6vane':
       return 4;
+    case 'euclid_6vane':
+      return 5;
   }
 }
 

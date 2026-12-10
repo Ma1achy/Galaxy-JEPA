@@ -79,6 +79,7 @@ export type DiffractionSpikeMode =
   | 'jwst_6plus2'
   | 'hst_4vane'
   | 'roman_6vane'
+  | 'euclid_6vane'
   | 'ground_moffat'
   | 'clean';
 
@@ -98,11 +99,25 @@ export type ViewSurveyModeId =
 
 /**
  * Optional Mode A idealised space-telescope optics:
- * - 'off'  = perfect 0-PSF diffraction-free optics
- * - 'hst'  = tight screen-pixel diffraction-limited core + HST 4-vane spider spikes on bright stars
- * - 'jwst' = tight screen-pixel diffraction-limited core + JWST 6+2 hexagonal spikes on bright stars
+ * - 'off'   = perfect 0-PSF diffraction-free optics
+ * - 'hst'   = tight screen-pixel diffraction-limited core + HST 4-vane Fourier PSF spikes
+ * - 'jwst'  = tight screen-pixel diffraction-limited core + JWST 6+2 hexagonal Fourier PSF spikes
+ * - 'roman' = tight screen-pixel diffraction-limited core + Roman WFI 6-strut 12-ray Fourier PSF spikes
  */
-export type ModeATelescopeOpticsId = 'off' | 'hst' | 'jwst';
+export type ModeATelescopeOpticsId = 'off' | 'hst' | 'jwst' | 'roman';
+
+export type CameraPresetSelectionId =
+  | 'ideal_space'
+  | 'hst_acs'
+  | 'jwst_nircam'
+  | 'jwst_miri'
+  | 'roman_wfi'
+  | 'euclid_vis'
+  | 'galex_uv'
+  | 'decals_decam'
+  | 'sdss_2p5m'
+  | 'amateur_cmos'
+  | 'human_eye';
 
 /**
  * GPU shader inspection modes:
@@ -359,6 +374,40 @@ export interface ObsState {
   hgAnisotropyG?: number;
   /** Wrenninge 3-octave multiple-scattering internal cloud glow multiplier in [0.2, 1.6] (default 1.0). */
   multiScatterBoost?: number;
+
+  // --- Physically Based Camera, Fourier-Optics Pupil PSF, HDR & Auto-Exposure ---
+  /** Unified instrument camera preset ('ideal_space' Mode A default, or HST/JWST/Roman/Euclid/DECam/SDSS/Amateur/Human Eye). */
+  cameraPreset?: CameraPresetSelectionId;
+  /** Primary mirror / pupil diameter D in metres (overrides preset default when set). */
+  apertureDiameterM?: number;
+  /** Effective focal length f in metres (overrides preset default when set). */
+  focalLengthM?: number;
+  /** Single-frame exposure time t_exp in seconds (overrides preset default when set). */
+  exposureTimeSec?: number;
+  /** Number of stacked exposures N_exp (overrides preset default when set). */
+  stackCount?: number;
+  /** Full-well capacity in electrons per pixel per exposure (overrides preset default when set). */
+  fullWellElectrons?: number;
+  /** RMS readout noise in electrons per exposure (overrides preset default when set). */
+  readNoiseElectrons?: number;
+  /** Sky background surface brightness in AB mag / arcsec^2 (overrides preset default when set). */
+  skyMagArcsec2?: number;
+  /** Optional physical detector shot + sky + read noise toggle in Mode A (off by default). */
+  enableDetectorNoise?: boolean;
+  /** Optional full-well saturation & CCD vertical bleed toggle in Mode A (off by default). */
+  enableSaturationBleed?: boolean;
+  /** HDR display tonemap operator ('lupton_asinh' astronomical default | 'filmic_aces' cinematic). */
+  tonemapMode?: 'lupton_asinh' | 'filmic_aces';
+  /** Enable GPU log2-luminance histogram auto-exposure with temporal eye-adaptation. */
+  autoExposure?: boolean;
+  /** Auto-exposure scene metering mode ('whole_frame' | 'centre_weighted' | 'spot_galaxy'). */
+  meteringMode?: 'whole_frame' | 'centre_weighted' | 'spot_galaxy';
+  /** Temporal eye-adaptation speed tau_adapt in seconds (default 0.85 s). */
+  adaptationTimeSec?: number;
+  /** Request float16 extended-range HDR WebGPU swapchain where supported by browser/display. */
+  preferHdrDisplay?: boolean;
+  /** Optional camera-velocity flight motion blur strength in [0, 1] (off = 0 by default). */
+  motionBlurStrength?: number;
 }
 
 export interface PersistentGalaxyState {
@@ -372,12 +421,14 @@ export interface PersistentGalaxyState {
   obs: ObsState;
 }
 
-/** Float32 -> IEEE-754 float16 (uint16) matching WGSL pack2x16float. */
+const _CONV_BUF = new ArrayBuffer(4);
+const _CONV_F32 = new Float32Array(_CONV_BUF);
+const _CONV_U32 = new Uint32Array(_CONV_BUF);
+
+/** Float32 -> IEEE-754 float16 (uint16) matching WGSL pack2x16float (zero heap allocations!). */
 export function f32ToF16Bits(val: number): number {
-  const f32 = new Float32Array(1);
-  const u32 = new Uint32Array(f32.buffer);
-  f32[0] = val;
-  const x = u32[0] ?? 0;
+  _CONV_F32[0] = val;
+  const x = _CONV_U32[0] ?? 0;
   const sign = (x >>> 16) & 0x8000;
   const exp = ((x >>> 23) & 0xff) - 127 + 15;
   const mant = x & 0x7fffff;
@@ -390,19 +441,17 @@ export function f32ToF16Bits(val: number): number {
   return sign | (exp << 10) | ((mant + 0x1000) >>> 13);
 }
 
-/** Pack two floats into a float32 bit-pattern matching WGSL pack2x16float. */
+/** Pack two floats into a float32 bit-pattern matching WGSL pack2x16float (zero heap allocations!). */
 export function packHalf2x16AsF32(a: number, b: number): number {
-  const u = new Uint32Array(1);
-  const f = new Float32Array(u.buffer);
-  u[0] = (f32ToF16Bits(a) | (f32ToF16Bits(b) << 16)) >>> 0;
-  return f[0] ?? 0;
+  const ha = f32ToF16Bits(a);
+  const hb = f32ToF16Bits(b);
+  _CONV_U32[0] = (ha | (hb << 16)) >>> 0;
+  return _CONV_F32[0] ?? 0;
 }
 
 export function u32BitsAsF32(v: number): number {
-  const u = new Uint32Array(1);
-  const f = new Float32Array(u.buffer);
-  u[0] = v >>> 0;
-  return f[0] ?? 0;
+  _CONV_U32[0] = v >>> 0;
+  return _CONV_F32[0] ?? 0;
 }
 
 export function packPopulationWord(

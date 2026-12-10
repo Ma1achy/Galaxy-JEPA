@@ -25,6 +25,22 @@ import {
   exportSplatsToDotSplat,
   exportSplatsToPly,
 } from '../../src/photometric/export';
+import {
+  AUTO_EXPOSURE_HIST_BINS,
+  AutoExposureController,
+  PHYSICAL_CAMERA_PRESETS,
+  PSF_SPRITE_ATLAS_H,
+  PSF_SPRITE_ATLAS_W,
+  buildDualScaleFourierPsfSpriteRgba16,
+  computeEffectiveCollectingAreaM2,
+  computeExcessFocalPsfSigmaPx,
+  computeMonochromaticFourierPsf,
+  computeStarSaturationAndSpikeReach,
+  defaultSpikeModeForCameraPreset,
+  evaluateDetectorElectronsAndSnr,
+  makeDefaultAutoExposureConfig,
+  resolveCameraPresetForState,
+} from '../../src/photometric/camera-optics';
 import { compileLensAndSkyUniforms } from '../../src/photometric/lensing';
 import {
   encodeNodeKey32,
@@ -800,5 +816,212 @@ describe('Stage S0 v5 Zero-Deadzone C1 Slider Continuity, Merger Isolation, 2nd-
       expect(rAfter[k]!).toBeCloseTo(rBefore[k]!, 4);
     }
     expect(rtCam.zoom).toBeCloseTo(2.4, 3);
+  });
+});
+
+describe('Iteration 15 Physically Based Camera, Fourier-Optics Pupil PSF & 3D Star Extinction', () => {
+  it('Test 1: doubling aperture D halves monochromatic Fourier PSF FWHM and quadruples collected flux', () => {
+    const baseCam = {
+      ...PHYSICAL_CAMERA_PRESETS.hst_acs,
+      wavefrontRmsNm: 0.0,
+      seeingFwhmArcsec: 0.0,
+      apertureDiameterM: 2.0,
+      focalLengthM: 48.0,
+      pixelSizeUm: 12.0,
+    };
+    const doubleCam = {
+      ...baseCam,
+      apertureDiameterM: 4.0,
+    };
+
+    // Fixed well-sampled angular pixel step (0.004"/px -> >6 px across 4m Airy FWHM)
+    const commonStepArcsec = 0.004;
+    const psf1 = computeMonochromaticFourierPsf(baseCam, 0.55, 256, commonStepArcsec);
+    const psf2 = computeMonochromaticFourierPsf(doubleCam, 0.55, 256, commonStepArcsec);
+
+    const fwhmRatio = psf2.fwhmArcsec / psf1.fwhmArcsec;
+    expect(fwhmRatio).toBeGreaterThan(0.49);
+    expect(fwhmRatio).toBeLessThan(0.51);
+
+    const areaRatio =
+      computeEffectiveCollectingAreaM2(doubleCam) / computeEffectiveCollectingAreaM2(baseCam);
+    expect(areaRatio).toBeCloseTo(4.0, 5);
+
+    const rad1 = evaluateDetectorElectronsAndSnr(baseCam, 12.5, 1);
+    const rad2 = evaluateDetectorElectronsAndSnr(doubleCam, 12.5, 1);
+    expect(rad2.signalElectrons / rad1.signalElectrons).toBeCloseTo(4.0, 5);
+  });
+
+  it('Test 2: doubling exposure time doubles signal electrons and improves sky-limited SNR by sqrt(2)', () => {
+    // Faint source in sky-background-dominated ground-survey regime (sky_e >> source_e + read_noise^2)
+    const camT1 = {
+      ...PHYSICAL_CAMERA_PRESETS.decals_decam,
+      exposureTimeSec: 120.0,
+      stackCount: 1,
+      readNoiseElectrons: 0.5,
+      darkCurrentEPerSec: 0.0,
+      skyMagArcsec2: 19.5,
+    };
+    const camT2 = {
+      ...camT1,
+      exposureTimeSec: 240.0,
+    };
+
+    const r1 = evaluateDetectorElectronsAndSnr(camT1, 0.015, 1, 9.0);
+    const r2 = evaluateDetectorElectronsAndSnr(camT2, 0.015, 1, 9.0);
+
+    expect(r2.signalElectrons / r1.signalElectrons).toBeCloseTo(2.0, 6);
+    const snrRatio = r2.snr / r1.snr;
+    expect(snrRatio).toBeGreaterThan(Math.SQRT2 * 0.985);
+    expect(snrRatio).toBeLessThan(Math.SQRT2 * 1.015);
+  });
+
+  it('Test 3: full-well saturation, monotonic spike/saturation growth, CCD-only bleed & post-extinction spike disappearance', () => {
+    const hstCcd = { ...PHYSICAL_CAMERA_PRESETS.hst_acs, enableSaturationBleed: true };
+    const jwstH2rg = { ...PHYSICAL_CAMERA_PRESETS.jwst_nircam, enableSaturationBleed: true };
+
+    const fluxes = [0.2, 5.0, 50.0, 500.0, 5000.0];
+    const metrics = fluxes.map((f) => computeStarSaturationAndSpikeReach(hstCcd, f, 0.0, 1.0));
+
+    // Faintest star does not saturate; brightest stars saturate and clamp per-exposure signal at fullWellElectrons
+    expect(metrics[0]!.isSaturated).toBe(false);
+    expect(metrics[4]!.isSaturated).toBe(true);
+    const brightRad = evaluateDetectorElectronsAndSnr(hstCcd, 5000.0, 1, 1.0);
+    expect(brightRad.clampedSignalElectronsPerExp).toBeCloseTo(hstCcd.fullWellElectrons, 3);
+
+    // Saturation radius and visible spike reach grow monotonically with star flux
+    for (let i = 1; i < metrics.length; i++) {
+      expect(metrics[i]!.visibleSpikeLengthPx).toBeGreaterThanOrEqual(
+        metrics[i - 1]!.visibleSpikeLengthPx,
+      );
+      expect(metrics[i]!.saturationRadiusPx).toBeGreaterThanOrEqual(
+        metrics[i - 1]!.saturationRadiusPx,
+      );
+    }
+    expect(metrics[4]!.visibleSpikeLengthPx).toBeGreaterThan(40.0);
+    expect(metrics[4]!.bleedColumnLengthPx).toBeGreaterThan(10.0);
+
+    // H2RG CMOS-hybrid infrared detector (JWST / Roman) saturates at full-well WITHOUT CCD vertical bleed trails
+    const jwstBright = computeStarSaturationAndSpikeReach(jwstH2rg, 5000.0, 0.0, 1.0);
+    expect(jwstBright.isSaturated).toBe(true);
+    expect(jwstBright.bleedColumnLengthPx).toBe(0.0);
+
+    // Behind thick 3D dust (tau_V = 12), post-extinction flux drops by exp(-12) -> zero saturation, zero spikes, zero bleed!
+    const behindThickDust = computeStarSaturationAndSpikeReach(hstCcd, 500.0, 12.0, 1.05);
+    expect(behindThickDust.isSaturated).toBe(false);
+    expect(behindThickDust.saturationRadiusPx).toBe(0.0);
+    expect(behindThickDust.visibleSpikeLengthPx).toBe(0.0);
+    expect(behindThickDust.bleedColumnLengthPx).toBe(0.0);
+  });
+
+  it('Test 4: synthesises finite 512x256 rgba16float Fourier PSF sprites & adapts auto-exposure smoothly without star-entry flicker', () => {
+    for (const presetId of ['hst_acs', 'jwst_nircam', 'roman_wfi', 'decals_decam'] as const) {
+      const sprite = buildDualScaleFourierPsfSpriteRgba16(
+        PHYSICAL_CAMERA_PRESETS[presetId],
+        [0.81, 0.55, 0.44],
+      );
+      expect(sprite.length).toBe(PSF_SPRITE_ATLAS_W * PSF_SPRITE_ATLAS_H * 4);
+      // Non-zero finite IEEE-754 half-floats (no NaN/Inf exponent 0x7c00)
+      let nonZero = 0;
+      let hasNanOrInf = false;
+      for (let i = 0; i < sprite.length; i++) {
+        const bits = sprite[i]!;
+        if ((bits & 0x7c00) === 0x7c00) {
+          hasNanOrInf = true;
+          break;
+        }
+        if ((bits & 0x7fff) !== 0) nonZero++;
+      }
+      expect(hasNanOrInf).toBe(false);
+      expect(nonZero).toBeGreaterThan(10000);
+    }
+
+    // Auto-exposure temporal settling & bright-star edge-entry flicker immunity
+    const cfg = {
+      ...makeDefaultAutoExposureConfig(),
+      enabled: true,
+      adaptationTimeSec: 0.8,
+    };
+    const ctrl = new AutoExposureController();
+
+    const makeHist = (midBin: number, brightStarEdgeSpikes: number): Uint32Array => {
+      const h = new Uint32Array(AUTO_EXPOSURE_HIST_BINS);
+      h[0] = 4000; // dark space void (ignored by meter)
+      for (let b = -3; b <= 3; b++) {
+        const idx = Math.min(Math.max(midBin + b, 1), 62);
+        h[idx] = (h[idx] ?? 0) + (4 - Math.abs(b)) * 300;
+      }
+      h[63] = brightStarEdgeSpikes; // top-bin saturated foreground star entering/leaving frame!
+      return h;
+    };
+
+    // Initial dark outer-arm framing
+    const e0 = ctrl.updateFromHistogram(makeHist(24, 0), cfg, 0.48, 1 / 60);
+    // Toggle a bright foreground star in bin 63 (<1.5% of active weights, clipped by P_98.5) across 20 frames:
+    const starFlickerSeries: number[] = [];
+    for (let f = 0; f < 20; f++) {
+      const spikes = f % 2 === 0 ? 18 : 0;
+      starFlickerSeries.push(ctrl.updateFromHistogram(makeHist(24, spikes), cfg, 0.48, 1 / 60));
+    }
+    const maxFlickerRel =
+      Math.max(...starFlickerSeries.map((v) => Math.abs(v - e0))) / Math.max(e0, 1e-6);
+    expect(maxFlickerRel).toBeLessThan(0.015);
+
+    // Step into a 16x brighter galactic core (midBin 24 -> 36): verify monotonic smooth adaptation over tau = 0.8 s
+    const stepSeries: number[] = [ctrl.exposureMultiplier];
+    let t90Sec = -1;
+    // Measure steady-state target first
+    const probeCtrl = new AutoExposureController();
+    const eTarget = probeCtrl.updateFromHistogram(makeHist(36, 0), cfg, 0.48, 1.0);
+    const logStart = Math.log(e0);
+    const logEnd = Math.log(eTarget);
+
+    for (let step = 1; step <= 240; step++) {
+      const dt = 1 / 60;
+      const cur = ctrl.updateFromHistogram(makeHist(36, 0), cfg, 0.48, dt);
+      expect(cur).toBeLessThanOrEqual(stepSeries[stepSeries.length - 1]! + 1e-7);
+      stepSeries.push(cur);
+      const progress = (Math.log(cur) - logStart) / (logEnd - logStart);
+      if (t90Sec < 0 && progress >= 0.9) {
+        t90Sec = step * dt;
+      }
+    }
+    // Analytic 90% exponential settling time is tau * ln(10) = 0.8 * 2.3026 = 1.842 s
+    expect(t90Sec).toBeGreaterThan(0.8 * Math.LN10 * 0.88);
+    expect(t90Sec).toBeLessThan(0.8 * Math.LN10 * 1.12);
+  });
+
+  it('Test 5: maps every built-in survey preset 1-to-1 to its real telescope camera, diffraction spikes & global focal PSF', () => {
+    const expectedMap = [
+      ['hst_true_halpha', 'hst_acs', 'hst_4vane'],
+      ['phangs_jwst', 'jwst_nircam', 'jwst_6plus2'],
+      ['jwst_nircam', 'jwst_nircam', 'jwst_6plus2'],
+      ['jwst_miri', 'jwst_miri', 'jwst_6plus2'],
+      ['roman_wfi', 'roman_wfi', 'roman_6vane'],
+      ['euclid_ero', 'euclid_vis', 'euclid_6vane'],
+      ['sdss_opt', 'sdss_2p5m', 'ground_moffat'],
+      ['galex_uv', 'galex_uv', 'ground_moffat'],
+      ['nir_roman_jwst', 'jwst_nircam', 'jwst_6plus2'],
+    ] as const;
+
+    for (const [surveyId, expectedCam, expectedSpike] of expectedMap) {
+      const sCfg = SURVEY_PRESETS[surveyId];
+      expect(sCfg.defaultSpikeMode).toBe(expectedSpike);
+      const camId = resolveCameraPresetForState(undefined, 'mode_a', surveyId, sCfg.defaultSpikeMode, undefined);
+      expect(camId).toBe(expectedCam);
+      expect(defaultSpikeModeForCameraPreset(camId)).toBe(expectedSpike);
+    }
+
+    // Nominal Mode A space telescopes add 0.0 px excess blur; shrinking D or switching to MIRI/Human-Eye adds global diffraction PSF
+    expect(computeExcessFocalPsfSigmaPx(PHYSICAL_CAMERA_PRESETS.hst_acs, 0.55, 0.52, false)).toBe(0.0);
+    expect(
+      computeExcessFocalPsfSigmaPx(
+        { ...PHYSICAL_CAMERA_PRESETS.hst_acs, apertureDiameterM: 0.4 },
+        0.55,
+        0.52,
+        false,
+      ),
+    ).toBeGreaterThan(1.0);
+    expect(computeExcessFocalPsfSigmaPx(PHYSICAL_CAMERA_PRESETS.jwst_miri, 11.3, 0.52, false)).toBeGreaterThan(0.25);
   });
 });

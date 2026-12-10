@@ -1,5 +1,6 @@
 import rngWgsl from '../rosse-core/rng.wgsl?raw';
 import noiseWgsl from '../rosse-core/noise.wgsl?raw';
+import autoExposureHistWgsl from '../shaders/photometric/auto-exposure-hist.wgsl?raw';
 import bakeTurbulence3dWgsl from '../shaders/photometric/bake-turbulence-3d.wgsl?raw';
 import bilateralGodraysWgsl from '../shaders/photometric/bilateral-godrays.wgsl?raw';
 import precomputeSplatLightingWgsl from '../shaders/photometric/precompute-splat-lighting.wgsl?raw';
@@ -19,9 +20,24 @@ import {
   cameraRefOrigin,
   cameraRotationMatrix,
   cameraScalePx,
+  projectPoint3DToScreen,
   toUnifiedPinholeCamera,
   type CameraState,
 } from '../rosse-core/camera';
+import {
+  AUTO_EXPOSURE_HIST_BINS,
+  PHYSICAL_CAMERA_PRESETS,
+  PSF_INNER_HALF_SPAN_PX,
+  PSF_OUTER_HALF_SPAN_PX,
+  PSF_SPRITE_ATLAS_H,
+  PSF_SPRITE_ATLAS_W,
+  buildDualScaleFourierPsfSpriteRgba16,
+  computeEffectiveCollectingAreaM2,
+  computeExcessFocalPsfSigmaPx,
+  evaluateDetectorElectronsAndSnr,
+  resolveCameraPresetForState,
+  type PhysicalCameraConfig,
+} from './camera-optics';
 import { compileLensAndSkyUniforms } from './lensing';
 import {
   FourArySplatHierarchy,
@@ -30,7 +46,7 @@ import {
 } from './lod-cache';
 import type { LodWorkerRequest, LodWorkerResponse } from './lod-worker';
 import { generateProceduralSplats, type GeneratedSplatBuffers } from './procedural';
-import { BAND_LUT_TOTAL_VEC4S, compileBandLut } from './spectra';
+import { BAND_LUT_TOTAL_VEC4S, compileBandLut, resolveBandWavelengthsUm } from './spectra';
 import {
   CameraStarfieldRefiner,
   type CameraStarfieldStats,
@@ -68,8 +84,8 @@ const TARGET_MAX_TILE_PAIRS = 33554432; // 2^25 pairs (256 MiB > 8,160 tiles * 4
 const MAX_LOD_PASSES = 5;
 const MAX_BRIGHT_SPIKES = 256;
 const SPLAT_LIGHT_CACHE_BYTES = 64; // 4 x vec4<f32> per splat
-const TIMESTAMP_QUERY_COUNT = 36; // 18 pass slots * (begin, end)
-const TIMESTAMP_FRAME_BYTES = TIMESTAMP_QUERY_COUNT * 8; // 288 B <= 512 B stride
+const TIMESTAMP_QUERY_COUNT = 40; // 20 pass slots * (begin, end)
+const TIMESTAMP_FRAME_BYTES = TIMESTAMP_QUERY_COUNT * 8; // 320 B <= 512 B stride
 const TIMESTAMP_STRIDE_BYTES = 512; // 256-byte aligned multi-frame resolve stride
 const TIMESTAMP_RING_SIZE = 3;
 
@@ -95,6 +111,7 @@ export interface GpuSubpassTimingsMs {
   spikeMaskMs: number;
   godRayMarchMs: number;
   godRayBilateralMs: number;
+  autoExposureMs?: number;
   composeSkyMs: number;
 }
 
@@ -158,7 +175,7 @@ function decodeGpuTimestamps(
   let minBegin = 0n;
   let maxEnd = 0n;
   let maxComputeEnd = 0n;
-  for (let s = 0; s < 18; s++) {
+  for (let s = 0; s < 19; s++) {
     if ((activeMask & (1 << s)) === 0) continue;
     const b = u64[baseWordOffset + s * 2] ?? 0n;
     const e = u64[baseWordOffset + s * 2 + 1] ?? 0n;
@@ -187,6 +204,7 @@ function decodeGpuTimestamps(
   const spikeMaskMs = durMs(13);
   const godRayMarchMs = durMs(14);
   const godRayBilateralMs = durMs(15);
+  const autoExposureMs = durMs(18);
   // On Apple Silicon Metal TBDR, render-pass beginningOfPassWriteIndex fires at the 3-vertex tiler
   // stage (overlapping earlier compute passes), while fs_main starts after maxComputeEnd.
   let composeSkyMs = 0;
@@ -203,7 +221,7 @@ function decodeGpuTimestamps(
   const splatsCullSortMs = lodSpawnMs + clearMs + cullCountMs + prefixMs + scatterMs + sortMs;
   const rasterMs = rasterTilesMs + spikeMaskMs;
   const volumetricsMs = extSplatMs + extResolveMs + precomputeLightMs + godRayMarchMs + godRayBilateralMs;
-  const composeMs = composeSkyMs;
+  const composeMs = composeSkyMs + autoExposureMs;
   const totalPassesMs = splatsCullSortMs + rasterMs + volumetricsMs + composeMs;
 
   return {
@@ -227,6 +245,7 @@ function decodeGpuTimestamps(
       spikeMaskMs,
       godRayMarchMs,
       godRayBilateralMs,
+      autoExposureMs,
       composeSkyMs,
     },
   };
@@ -289,8 +308,13 @@ export class PhotometricGalaxyRenderer {
   private rasterTilesPipe: GPUComputePipeline | null = null;
   private godRayPipe: GPUComputePipeline | null = null;
   private godRayBilateralPipe: GPUComputePipeline | null = null;
+  private autoExpClearPipe: GPUComputePipeline | null = null;
+  private autoExpHistPipe: GPUComputePipeline | null = null;
+  private autoExpAdaptPipe: GPUComputePipeline | null = null;
   private skyDisplayPipe: GPURenderPipeline | null = null;
   private skyLinearPipe: GPURenderPipeline | null = null;
+  private skyShaderMod: GPUShaderModule | null = null;
+  private isHdrCanvasActive = false;
 
   // 1-shot baked 128^3 3D astrophysical turbulence texture & repeat trilinear sampler (2.0 MiB)
   private turb3dTex: GPUTexture | null = null;
@@ -302,6 +326,12 @@ export class PhotometricGalaxyRenderer {
   private ext3dTex: GPUTexture | null = null;
   private ext3dView: GPUTextureView | null = null;
   private ext3dSampler: GPUSampler | null = null;
+
+  // Dual-Scale 512x256 rgba16float Polychromatic Fourier-Optics PSF Sprite Atlas (`|FFT(pupil(lambda))|^2`)
+  private psfSpriteTex: GPUTexture | null = null;
+  private psfSpriteView: GPUTextureView | null = null;
+  private psfSpriteSampler: GPUSampler | null = null;
+  private lastPsfSpriteKey = '';
 
   // Half-resolution 3D Crepuscular God-Ray ping-pong textures
   private godRayHalfTexA: GPUTexture | null = null;
@@ -315,6 +345,10 @@ export class PhotometricGalaxyRenderer {
   private obsBuf: GPUBuffer | null = null;
   private skyExtraBuf: GPUBuffer | null = null;
   private volUniformBuf: GPUBuffer | null = null;
+  private camOpticsUniformBuf: GPUBuffer | null = null;
+  private autoExpUniformBuf: GPUBuffer | null = null;
+  private autoExpHistBuf: GPUBuffer | null = null;
+  private autoExpStateBuf: GPUBuffer | null = null;
   private bandLutBuf: GPUBuffer | null = null;
   private lodUniformBuf: GPUBuffer | null = null;
   private spawnQueueBuf: GPUBuffer | null = null;
@@ -359,6 +393,9 @@ export class PhotometricGalaxyRenderer {
   private spikeMaskBg: GPUBindGroup | null = null;
   private godRayBg: GPUBindGroup | null = null;
   private godRayBilateralBg: GPUBindGroup | null = null;
+  private autoExpClearBg: GPUBindGroup | null = null;
+  private autoExpHistBg: GPUBindGroup | null = null;
+  private autoExpAdaptBg: GPUBindGroup | null = null;
   private skyDisplayBg: GPUBindGroup | null = null;
   private skyLinearBg: GPUBindGroup | null = null;
 
@@ -366,6 +403,11 @@ export class PhotometricGalaxyRenderer {
   private readonly obsBytes = new ArrayBuffer(256);
   private readonly obsF32 = new Float32Array(this.obsBytes);
   private readonly obsU32 = new Uint32Array(this.obsBytes);
+  private readonly camOpticsF32 = new Float32Array(new ArrayBuffer(64));
+  private readonly autoExpUniF32 = new Float32Array(new ArrayBuffer(64));
+  private lastAutoExpEnabled = false;
+  private lastAutoExpTimeMs = -1;
+  private prevSpotPx: [number, number] | null = null;
   private readonly lodUniBytes = new ArrayBuffer(32);
   private readonly lodUniU32 = new Uint32Array(this.lodUniBytes, 0, 4);
   private readonly lodUniF32 = new Float32Array(this.lodUniBytes, 16, 4);
@@ -459,6 +501,9 @@ export class PhotometricGalaxyRenderer {
     this.spikeMaskBg = null;
     this.godRayBg = null;
     this.godRayBilateralBg = null;
+    this.autoExpClearBg = null;
+    this.autoExpHistBg = null;
+    this.autoExpAdaptBg = null;
     this.skyDisplayBg = null;
     this.skyLinearBg = null;
   }
@@ -669,7 +714,24 @@ export class PhotometricGalaxyRenderer {
       },
     });
 
+    const autoExpMod = device.createShaderModule({
+      code: resolveShaderImports(autoExposureHistWgsl),
+    });
+    this.autoExpClearPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: { module: autoExpMod, entryPoint: 'clear_lum_histogram' },
+    });
+    this.autoExpHistPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: { module: autoExpMod, entryPoint: 'build_lum_histogram' },
+    });
+    this.autoExpAdaptPipe = device.createComputePipeline({
+      layout: 'auto',
+      compute: { module: autoExpMod, entryPoint: 'adapt_auto_exposure' },
+    });
+
     const skyMod = device.createShaderModule({ code: resolveShaderImports(skyAndLensingWgsl) });
+    this.skyShaderMod = skyMod;
     this.skyDisplayPipe = device.createRenderPipeline({
       layout: 'auto',
       vertex: { module: skyMod, entryPoint: 'vs_main' },
@@ -680,6 +742,22 @@ export class PhotometricGalaxyRenderer {
       vertex: { module: skyMod, entryPoint: 'vs_main' },
       fragment: { module: skyMod, entryPoint: 'fs_main', targets: [{ format: 'rgba32float' }] },
     });
+
+    // Dual-Scale 512x256 rgba16float Polychromatic Fourier-Optics PSF Sprite Atlas (`|FFT(pupil(lambda))|^2`)
+    this.psfSpriteTex = device.createTexture({
+      size: [PSF_SPRITE_ATLAS_W, PSF_SPRITE_ATLAS_H, 1],
+      format: 'rgba16float',
+      usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
+    });
+    this.psfSpriteView = this.psfSpriteTex.createView();
+    this.psfSpriteSampler = device.createSampler({
+      magFilter: 'linear',
+      minFilter: 'linear',
+      mipmapFilter: 'nearest',
+      addressModeU: 'clamp-to-edge',
+      addressModeV: 'clamp-to-edge',
+    });
+    this.lastPsfSpriteKey = '';
 
     this.obsBuf = device.createBuffer({
       size: 256,
@@ -693,6 +771,23 @@ export class PhotometricGalaxyRenderer {
       size: VOLUMETRIC_UNIFORM_FLOATS * 4,
       usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
     });
+    this.camOpticsUniformBuf = device.createBuffer({
+      size: 64,
+      usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+    });
+    this.autoExpUniformBuf = device.createBuffer({
+      size: 64,
+      usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+    });
+    this.autoExpHistBuf = device.createBuffer({
+      size: AUTO_EXPOSURE_HIST_BINS * 4,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
+    });
+    this.autoExpStateBuf = device.createBuffer({
+      size: 16,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC,
+    });
+    device.queue.writeBuffer(this.autoExpStateBuf, 0, new Float32Array([1.0, 1.0, 0.24, 0.0]));
     this.bandLutBuf = device.createBuffer({
       size: BAND_LUT_TOTAL_VEC4S * 16,
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
@@ -925,6 +1020,9 @@ export class PhotometricGalaxyRenderer {
         { binding: 6, resource: { buffer: this.tileBoundsBuf! } },
         { binding: 7, resource: { buffer: this.tileCountsBuf! } },
         { binding: 8, resource: { buffer: this.brightSpikesBuf! } },
+        { binding: 9, resource: { buffer: this.volUniformBuf! } },
+        { binding: 10, resource: this.ext3dView! },
+        { binding: 11, resource: this.ext3dSampler! },
       ],
     });
 
@@ -1050,36 +1148,55 @@ export class PhotometricGalaxyRenderer {
       ],
     });
 
-    this.skyDisplayBg = dev.createBindGroup({
-      layout: this.skyDisplayPipe!.getBindGroupLayout(0),
+    this.autoExpClearBg = dev.createBindGroup({
+      layout: this.autoExpClearPipe!.getBindGroupLayout(0),
+      entries: [{ binding: 3, resource: { buffer: this.autoExpHistBuf! } }],
+    });
+    this.autoExpHistBg = dev.createBindGroup({
+      layout: this.autoExpHistPipe!.getBindGroupLayout(0),
       entries: [
         { binding: 0, resource: { buffer: this.obsBuf! } },
-        { binding: 1, resource: { buffer: this.skyExtraBuf! } },
+        { binding: 1, resource: { buffer: this.autoExpUniformBuf! } },
         { binding: 2, resource: { buffer: this.fgEmissionBuf! } },
-        { binding: 3, resource: { buffer: this.fgTransBuf! } },
-        { binding: 4, resource: { buffer: this.preppedSpikesBuf! } },
-        { binding: 5, resource: { buffer: this.spikeTileMasksBuf! } },
-        { binding: 6, resource: this.turb3dView! },
-        { binding: 7, resource: this.turb3dSampler! },
-        { binding: 8, resource: { buffer: this.volUniformBuf! } },
-        { binding: 9, resource: this.godRayHalfViewB! },
+        { binding: 3, resource: { buffer: this.autoExpHistBuf! } },
       ],
+    });
+    this.autoExpAdaptBg = dev.createBindGroup({
+      layout: this.autoExpAdaptPipe!.getBindGroupLayout(0),
+      entries: [
+        { binding: 1, resource: { buffer: this.autoExpUniformBuf! } },
+        { binding: 3, resource: { buffer: this.autoExpHistBuf! } },
+        { binding: 4, resource: { buffer: this.autoExpStateBuf! } },
+      ],
+    });
+
+    const skyEntries: GPUBindGroupEntry[] = [
+      { binding: 0, resource: { buffer: this.obsBuf! } },
+      { binding: 1, resource: { buffer: this.skyExtraBuf! } },
+      { binding: 2, resource: { buffer: this.fgEmissionBuf! } },
+      { binding: 3, resource: { buffer: this.fgTransBuf! } },
+      { binding: 4, resource: { buffer: this.preppedSpikesBuf! } },
+      { binding: 5, resource: { buffer: this.spikeTileMasksBuf! } },
+      { binding: 6, resource: this.turb3dView! },
+      { binding: 7, resource: this.turb3dSampler! },
+      { binding: 8, resource: { buffer: this.volUniformBuf! } },
+      { binding: 9, resource: this.godRayHalfViewB! },
+      { binding: 10, resource: this.ext3dView! },
+      { binding: 11, resource: this.ext3dSampler! },
+      { binding: 12, resource: this.psfSpriteView! },
+      { binding: 13, resource: this.psfSpriteSampler! },
+      { binding: 14, resource: { buffer: this.autoExpStateBuf! } },
+      { binding: 15, resource: { buffer: this.camOpticsUniformBuf! } },
+    ];
+
+    this.skyDisplayBg = dev.createBindGroup({
+      layout: this.skyDisplayPipe!.getBindGroupLayout(0),
+      entries: skyEntries,
     });
 
     this.skyLinearBg = dev.createBindGroup({
       layout: this.skyLinearPipe!.getBindGroupLayout(0),
-      entries: [
-        { binding: 0, resource: { buffer: this.obsBuf! } },
-        { binding: 1, resource: { buffer: this.skyExtraBuf! } },
-        { binding: 2, resource: { buffer: this.fgEmissionBuf! } },
-        { binding: 3, resource: { buffer: this.fgTransBuf! } },
-        { binding: 4, resource: { buffer: this.preppedSpikesBuf! } },
-        { binding: 5, resource: { buffer: this.spikeTileMasksBuf! } },
-        { binding: 6, resource: this.turb3dView! },
-        { binding: 7, resource: this.turb3dSampler! },
-        { binding: 8, resource: { buffer: this.volUniformBuf! } },
-        { binding: 9, resource: this.godRayHalfViewB! },
-      ],
+      entries: skyEntries,
     });
   }
 
@@ -1174,6 +1291,217 @@ export class PhotometricGalaxyRenderer {
     u32[63] = dbgMode >>> 0;
 
     this.device.queue.writeBuffer(this.obsBuf, 0, this.obsBytes);
+    this.updateCameraOpticsAndAutoExposure(effCamera, obs, compiledLut.displayGain);
+  }
+
+  /**
+   * Reconfigure swapchain for HDR (`rgba16float` + extended toneMapping) when requested and supported,
+   * lazily synthesise & upload the 512x256 Dual-Scale Polychromatic Fourier-Optics PSF Sprite Atlas
+   * ONLY when camera pupil or band wavelengths change, and write CameraOpticsUniform + AutoExposureUniform.
+   */
+  private updateCameraOpticsAndAutoExposure(
+    camera: CameraState,
+    obs: ObsState,
+    baseDisplayGain: number,
+  ): void {
+    const dev = this.device;
+    if (!dev || !this.psfSpriteTex || !this.camOpticsUniformBuf || !this.autoExpUniformBuf) {
+      return;
+    }
+
+    const wantHdr = Boolean(obs.preferHdrDisplay) && obs.presentMode === 1;
+    if (wantHdr !== this.isHdrCanvasActive && this.context && this.skyShaderMod) {
+      let nextFmt: GPUTextureFormat = navigator.gpu.getPreferredCanvasFormat();
+      let hdrOk = false;
+      if (wantHdr) {
+        try {
+          this.context.configure({
+            device: dev,
+            format: 'rgba16float',
+            alphaMode: 'opaque',
+            toneMapping: { mode: 'extended' },
+          } as GPUCanvasConfiguration);
+          nextFmt = 'rgba16float';
+          hdrOk = true;
+        } catch {
+          this.context.configure({ device: dev, format: nextFmt, alphaMode: 'opaque' });
+          hdrOk = false;
+        }
+      } else {
+        this.context.configure({ device: dev, format: nextFmt, alphaMode: 'opaque' });
+      }
+      this.isHdrCanvasActive = hdrOk;
+      if (nextFmt !== this.format) {
+        this.format = nextFmt;
+        this.skyDisplayPipe = dev.createRenderPipeline({
+          layout: 'auto',
+          vertex: { module: this.skyShaderMod, entryPoint: 'vs_main' },
+          fragment: { module: this.skyShaderMod, entryPoint: 'fs_main', targets: [{ format: this.format }] },
+        });
+        this.invalidateBindGroups();
+      }
+    }
+
+    const presetId = resolveCameraPresetForState(
+      obs.cameraPreset,
+      obs.viewSurveyMode,
+      obs.surveyPreset,
+      obs.spikeMode,
+      obs.telescopeOptics,
+    );
+    const basePreset: PhysicalCameraConfig = PHYSICAL_CAMERA_PRESETS[presetId];
+    const effCamCfg: PhysicalCameraConfig = {
+      ...basePreset,
+      apertureDiameterM: obs.apertureDiameterM ?? basePreset.apertureDiameterM,
+      focalLengthM: obs.focalLengthM ?? basePreset.focalLengthM,
+      exposureTimeSec: obs.exposureTimeSec ?? basePreset.exposureTimeSec,
+      stackCount: obs.stackCount ?? basePreset.stackCount,
+      fullWellElectrons: obs.fullWellElectrons ?? basePreset.fullWellElectrons,
+      readNoiseElectrons: obs.readNoiseElectrons ?? basePreset.readNoiseElectrons,
+      skyMagArcsec2: obs.skyMagArcsec2 ?? basePreset.skyMagArcsec2,
+      enableDetectorNoise: obs.enableDetectorNoise ?? (obs.viewSurveyMode === 'mode_a' || !obs.viewSurveyMode ? false : basePreset.enableDetectorNoise),
+      enableSaturationBleed: obs.enableSaturationBleed ?? basePreset.enableSaturationBleed,
+      enableRealisticOptics:
+        obs.telescopeOptics === 'off' || obs.spikeMode === 'clean'
+          ? false
+          : obs.cameraPreset === 'ideal_space'
+            ? false
+            : true,
+    };
+
+    const effLams = resolveBandWavelengthsUm(obs);
+    const psfKey = `${effCamCfg.presetId}:${effCamCfg.apertureShape}:${effCamCfg.apertureDiameterM.toFixed(4)}:${effCamCfg.centralObstructionRatio.toFixed(4)}:${effCamCfg.seeingFwhmArcsec.toFixed(3)}:${effCamCfg.wavefrontRmsNm.toFixed(1)}:${effLams[0].toFixed(4)},${effLams[1].toFixed(4)},${effLams[2].toFixed(4)}`;
+    if (psfKey !== this.lastPsfSpriteKey) {
+      const rgba16 = buildDualScaleFourierPsfSpriteRgba16(effCamCfg, effLams);
+      dev.queue.writeTexture(
+        { texture: this.psfSpriteTex },
+        rgba16,
+        { bytesPerRow: PSF_SPRITE_ATLAS_W * 8, rowsPerImage: PSF_SPRITE_ATLAS_H },
+        { width: PSF_SPRITE_ATLAS_W, height: PSF_SPRITE_ATLAS_H, depthOrArrayLayers: 1 },
+      );
+      this.lastPsfSpriteKey = psfKey;
+    }
+
+    // Physical collecting-area * total-integration-time ratio relative to the preset's nominal calibration
+    const areaRef = Math.max(computeEffectiveCollectingAreaM2(basePreset), 1e-8);
+    const areaCur = Math.max(computeEffectiveCollectingAreaM2(effCamCfg), 1e-8);
+    const expRef = Math.max(basePreset.exposureTimeSec * Math.max(basePreset.stackCount, 1), 1e-5);
+    const expCur = Math.max(effCamCfg.exposureTimeSec * Math.max(effCamCfg.stackCount, 1), 1e-5);
+    const hasExplicitRadiometryOverride =
+      obs.apertureDiameterM !== undefined ||
+      obs.exposureTimeSec !== undefined ||
+      obs.stackCount !== undefined;
+    const camGainMult = hasExplicitRadiometryOverride ? (areaCur / areaRef) * (expCur / expRef) : 1.0;
+
+    // Physical detector noise & full-well mapping into scene nMgy units
+    const radUnit = evaluateDetectorElectronsAndSnr(effCamCfg, 1.0, 1, 1.0);
+    const ePerNmgy = Math.max(radUnit.signalElectrons, 1e-4);
+    const skyReadVarE2 =
+      radUnit.skyElectronsPerPx + radUnit.darkElectronsPerPx + radUnit.readVarianceElectrons2;
+    const skyNoiseNmgy = Math.sqrt(Math.max(skyReadVarE2, 0.0)) / ePerNmgy;
+    const invShotGainNmgy = 1.0 / ePerNmgy;
+    const fullWellNorm = Math.min(
+      Math.max((effCamCfg.fullWellElectrons / Math.max(ePerNmgy / Math.max(effCamCfg.stackCount, 1), 1.0)) * 0.015, 0.55),
+      18.0,
+    );
+
+    const spotProj = projectPoint3DToScreen(camera, 0, 0, 0);
+    const spotCx = spotProj ? spotProj[0] : camera.width * 0.5;
+    const spotCy = spotProj ? spotProj[1] : camera.height * 0.5;
+    let mbDx = 0.0;
+    let mbDy = 0.0;
+    const mbStr = Math.min(Math.max(obs.motionBlurStrength ?? 0.0, 0.0), 1.0);
+    if (mbStr > 1e-3 && spotProj && this.prevSpotPx) {
+      mbDx = Math.min(Math.max((spotCx - this.prevSpotPx[0]) * 0.5 * mbStr, -24.0), 24.0);
+      mbDy = Math.min(Math.max((spotCy - this.prevSpotPx[1]) * 0.5 * mbStr, -24.0), 24.0);
+    }
+    this.prevSpotPx = [spotCx, spotCy];
+
+    const isModeB = Boolean(obs.viewSurveyMode && obs.viewSurveyMode !== 'mode_a');
+    const excessFocalPsfSigmaPx = computeExcessFocalPsfSigmaPx(
+      effCamCfg,
+      effLams[1] ?? 0.62,
+      obs.displayPsfSigmaPx,
+      isModeB,
+    );
+
+    const co = this.camOpticsF32;
+    co[0] = effCamCfg.enableRealisticOptics ? 1.0 : 0.0;
+    co[1] = fullWellNorm;
+    co[2] = effCamCfg.enableSaturationBleed && effCamCfg.detectorType === 'ccd' ? 1.0 : 0.0;
+    co[3] = obs.tonemapMode === 'filmic_aces' ? 1.0 : 0.0;
+
+    co[4] = effCamCfg.enableDetectorNoise && (obs.viewSurveyMode ?? 'mode_a') === 'mode_a' ? 1.0 : 0.0;
+    co[5] = Math.min(skyNoiseNmgy, 0.25);
+    co[6] = Math.min(invShotGainNmgy, 0.05);
+    co[7] = camGainMult;
+
+    co[8] = mbDx;
+    co[9] = mbDy;
+    co[10] = excessFocalPsfSigmaPx;
+    co[11] = this.isHdrCanvasActive ? 1.0 : 0.0;
+
+    co[12] = effCamCfg.presetId === 'human_eye' ? 1.65 : 1.0;
+    co[13] = effCamCfg.detectorType === 'retina' ? 1.0 : 0.0;
+    co[14] = PSF_INNER_HALF_SPAN_PX;
+    co[15] = PSF_OUTER_HALF_SPAN_PX;
+    dev.queue.writeBuffer(this.camOpticsUniformBuf, 0, co);
+
+    const nowMs = performance.now();
+    const dtSec =
+      this.lastAutoExpTimeMs > 0
+        ? Math.min(Math.max((nowMs - this.lastAutoExpTimeMs) * 1e-3, 1.0 / 240.0), 0.25)
+        : 1.0 / 60.0;
+    this.lastAutoExpTimeMs = nowMs;
+
+    const aeOn = Boolean(obs.autoExposure) && obs.presentMode === 1;
+    const snapFlag = aeOn && !this.lastAutoExpEnabled ? 1.0 : 0.0;
+    this.lastAutoExpEnabled = aeOn;
+    const meterIdx =
+      obs.meteringMode === 'whole_frame' ? 0.0 : obs.meteringMode === 'spot_galaxy' ? 2.0 : 1.0;
+    const tauBase = Math.min(Math.max(obs.adaptationTimeSec ?? 0.85, 0.08), 6.0);
+
+    const ae = this.autoExpUniF32;
+    ae[0] = aeOn ? 1.0 : 0.0;
+    ae[1] = meterIdx;
+    ae[2] = 0.48; // lowPercentile (clips void sky)
+    ae[3] = 0.985; // highPercentile (clips individual bright foreground stars -> zero star-entry flicker!)
+
+    ae[4] = dtSec;
+    ae[5] = tauBase * 0.65; // tau_brighten -> stop down into bright cores smoothly
+    ae[6] = tauBase * 1.15; // tau_darken -> dark-adapt into outer arms smoothly
+    ae[7] = 0.24; // targetKeyLuminance
+
+    ae[8] = 0.20; // min_mult
+    ae[9] = 6.50; // max_mult
+    ae[10] = Math.max(obs.displayGainMult ?? 1.0, 0.05);
+    ae[11] = Math.max(baseDisplayGain, 1e-4);
+
+    ae[12] = spotCx;
+    ae[13] = spotCy;
+    ae[14] = Math.max(Math.min(camera.width, camera.height) * 0.22, 48.0);
+    ae[15] = snapFlag;
+    dev.queue.writeBuffer(this.autoExpUniformBuf, 0, ae);
+  }
+
+  /** Read live GPU auto-exposure state `[currentMult, targetMult, meteredLum, initialized]`. */
+  async readAutoExposureState(): Promise<[number, number, number, number]> {
+    if (!this.device || !this.autoExpStateBuf) {
+      return [1, 1, 0.24, 0];
+    }
+    const rb = this.device.createBuffer({
+      size: 16,
+      usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
+    });
+    const enc = this.device.createCommandEncoder();
+    enc.copyBufferToBuffer(this.autoExpStateBuf, 0, rb, 0, 16);
+    this.device.queue.submit([enc.finish()]);
+    await rb.mapAsync(GPUMapMode.READ);
+    const f = new Float32Array(rb.getMappedRange());
+    const out: [number, number, number, number] = [f[0] ?? 1, f[1] ?? 1, f[2] ?? 0, f[3] ?? 0];
+    rb.unmap();
+    rb.destroy();
+    return out;
   }
 
   private rebuildModelIfNeeded(
@@ -1320,9 +1648,13 @@ export class PhotometricGalaxyRenderer {
     numTiles: number,
     halfW: number,
     halfH: number,
+    width: number,
+    height: number,
+    buildExtVolume: boolean,
     enableVolumetrics: boolean,
     enableGodRays: boolean,
     buildSpikeMasks: boolean,
+    runAutoExposure = false,
     recordTimestamps = false,
   ): number {
     this.ensureBindGroups();
@@ -1337,16 +1669,10 @@ export class PhotometricGalaxyRenderer {
     clearPass.end();
     if (tsOn) tsMask |= 1 << 5;
 
-    // Pass 1b (slot 6): 3DGRT ellipsoid setup, BandLutBuffer eval, exact projective quadric bounds & tile counting
-    const cullPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(6, tsOn) });
-    cullPass.setPipeline(this.cullCountPipe!);
-    cullPass.setBindGroup(0, this.cullBg!);
-    cullPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
-    cullPass.end();
-    if (tsOn) tsMask |= 1 << 6;
-
-    // Pass 1c, 1d & 1e (slots 7, 8, 17): Race-free Dual-Cascade 96x96x64 3D Extinction Volume + Per-Splat Light/Shadow Cache
-    if (enableVolumetrics) {
+    // Pass 1b & 1c (slots 7, 8): Race-free Dual-Cascade 96x96x64 3D Extinction Volume
+    // Built BEFORE `cullCountPipe` whenever 3D dust is enabled (`buildExtVolume`) so Pass 1d (`cullCountPipe`)
+    // and Pass 6 (`sky-and-lensing.wgsl`) sample exact current-frame 3D line-of-sight star extinction!
+    if (buildExtVolume) {
       enc.clearBuffer(this.extAccumBuf!);
       const extSplatPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(7, tsOn) });
       extSplatPass.setPipeline(this.splatExtVolPipe!);
@@ -1359,13 +1685,25 @@ export class PhotometricGalaxyRenderer {
       extResPass.setBindGroup(0, this.resolveExtVolBg!);
       extResPass.dispatchWorkgroups(EXT_VOL_NX / 4, EXT_VOL_NY / 4, EXT_VOL_NZ / 4);
       extResPass.end();
+      if (tsOn) tsMask |= (1 << 7) | (1 << 8);
+    }
 
+    // Pass 1d (slot 6): 3DGRT ellipsoid setup, 3D camera-to-star dust extinction, BandLutBuffer eval & tile counting
+    const cullPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(6, tsOn) });
+    cullPass.setPipeline(this.cullCountPipe!);
+    cullPass.setBindGroup(0, this.cullBg!);
+    cullPass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
+    cullPass.end();
+    if (tsOn) tsMask |= 1 << 6;
+
+    // Pass 1e (slot 17): Per-Splat Light/Shadow Cache (uses both `proj_prims` from Pass 1d and `ext3dView` from Pass 1c)
+    if (enableVolumetrics && buildExtVolume) {
       const lightPrePass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(17, tsOn) });
       lightPrePass.setPipeline(this.precomputeLightPipe!);
       lightPrePass.setBindGroup(0, this.precomputeLightBg!);
       lightPrePass.dispatchWorkgroups(Math.ceil(Math.max(activeSlots, 1) / 64));
       lightPrePass.end();
-      if (tsOn) tsMask |= (1 << 7) | (1 << 8) | (1 << 17);
+      if (tsOn) tsMask |= 1 << 17;
     }
 
     // Pass 2 (slot 9): Single-workgroup exclusive prefix sum across tiles
@@ -1400,7 +1738,7 @@ export class PhotometricGalaxyRenderer {
     rastPass.end();
     if (tsOn) tsMask |= 1 << 12;
 
-    // Pass 5b (slot 13): Single-workgroup post-raster spike dust attenuation & 64x64 screen-tile 256-bit mask builder
+    // Pass 5b (slot 13): Single-workgroup post-extinction PSF sprite radius & 64x64 screen-tile 256-bit mask builder
     if (buildSpikeMasks) {
       const spPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(13, tsOn) });
       spPass.setPipeline(this.spikeMaskPipe!);
@@ -1411,7 +1749,7 @@ export class PhotometricGalaxyRenderer {
     }
 
     // Pass 5c & 5d (slots 14, 15): Half-Res True 3D Crepuscular God-Ray March + 3x3 Optical-Depth Bilateral Denoiser
-    if (enableGodRays) {
+    if (enableGodRays && buildExtVolume) {
       const grWgX = Math.ceil(halfW / 8);
       const grWgY = Math.ceil(halfH / 8);
       const grPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(14, tsOn) });
@@ -1426,6 +1764,24 @@ export class PhotometricGalaxyRenderer {
       blPass.dispatchWorkgroups(grWgX, grWgY, 1);
       blPass.end();
       if (tsOn) tsMask |= (1 << 14) | (1 << 15);
+    }
+
+    // Pass 5e (slot 18): GPU 4x4-strided Log2-Luminance Histogram + Temporal Eye-Adaptation (<0.05 ms, zero CPU readback!)
+    if (runAutoExposure) {
+      const aePass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(18, tsOn) });
+      aePass.setPipeline(this.autoExpClearPipe!);
+      aePass.setBindGroup(0, this.autoExpClearBg!);
+      aePass.dispatchWorkgroups(1);
+
+      aePass.setPipeline(this.autoExpHistPipe!);
+      aePass.setBindGroup(0, this.autoExpHistBg!);
+      aePass.dispatchWorkgroups(Math.max(1, Math.ceil(width / 64)), Math.max(1, Math.ceil(height / 64)), 1);
+
+      aePass.setPipeline(this.autoExpAdaptPipe!);
+      aePass.setBindGroup(0, this.autoExpAdaptBg!);
+      aePass.dispatchWorkgroups(1);
+      aePass.end();
+      if (tsOn) tsMask |= 1 << 18;
     }
 
     return tsMask;
@@ -1640,6 +1996,11 @@ export class PhotometricGalaxyRenderer {
       params.subjectMode !== 'star' &&
       params.subjectMode !== 'artefact';
     const dbg = obs.shaderDebugMode ?? 0;
+    const extVolWanted =
+      obs.enableDust &&
+      obs.presentMode >= 1 &&
+      params.subjectMode !== 'star' &&
+      params.subjectMode !== 'artefact';
     const volWanted =
       isDisplay &&
       (dbg === 0 || dbg === 6) &&
@@ -1655,8 +2016,12 @@ export class PhotometricGalaxyRenderer {
       numTiles,
       halfW,
       halfH,
+      w,
+      h,
+      extVolWanted,
       volWanted,
       godRaysWanted,
+      obs.presentMode === 1,
       obs.presentMode === 1,
       tsOn,
     );
@@ -2139,6 +2504,10 @@ export class PhotometricGalaxyRenderer {
       numTiles,
       halfW,
       halfH,
+      w,
+      h,
+      false,
+      false,
       false,
       false,
       false,
@@ -2323,6 +2692,10 @@ export class PhotometricGalaxyRenderer {
       usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
     });
 
+    const extVolWanted =
+      obs.enableDust &&
+      params.subjectMode !== 'star' &&
+      params.subjectMode !== 'artefact';
     const enc = this.device.createCommandEncoder();
     this.encodeTileRadiativePasses(
       enc,
@@ -2332,8 +2705,12 @@ export class PhotometricGalaxyRenderer {
       numTiles,
       halfW,
       halfH,
+      w,
+      h,
+      extVolWanted,
       volWanted,
       godRaysWanted,
+      false,
       false,
     );
 

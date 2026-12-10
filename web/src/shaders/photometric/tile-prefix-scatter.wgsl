@@ -216,24 +216,18 @@ fn build_spike_tile_masks(@builtin(local_invocation_index) tid: u32) {
   let base_s = 1u + tid * 4u;
   let cx_s = bitcast<f32>(bright_spikes[base_s + 0u]);
   let cy_s = bitcast<f32>(bright_spikes[base_s + 1u]);
-  let cr_cg = unpack2x16float(bright_spikes[base_s + 2u]);
-  let cb_sf = unpack2x16float(bright_spikes[base_s + 3u]);
-  let signed_flux = cb_sf.y;
-  let app_flux = abs(signed_flux);
-  let r_dyn = clamp(14.0 * pow(max(app_flux, 0.1), 0.38), 18.0, 165.0);
+  let col_s = unpack4x8unorm(bright_spikes[base_s + 2u]).xyz;
+  let signed_flux = bitcast<f32>(bright_spikes[base_s + 3u]);
+  // Unclamped f32 post-extinction integrated star flux (`f_tot_post`), boosted 24x for placed nearby Milky Way test stars (`signed_flux < 0`)
+  let f_tot_eff = clamp(select(abs(signed_flux), abs(signed_flux) * 28.0, signed_flux < 0.0), 0.0, 2.5e5);
+  // Physical 1/r^2 Fraunhofer diffraction spike detection reach: r_vis ~ sqrt(F_tot), smooth from 14 px mini-spikes to 188 px beacons!
+  let r_dyn = clamp(1.15 * sqrt(max(f_tot_eff, 1.0)), 14.0, 188.0);
   let ccd_bleed = u_sky_mini.sky_fx_cfg.w;
-  let y_reach = select(r_dyn, max(r_dyn, 280.0), ccd_bleed > 0.01 && app_flux > 8.0);
-
-  var col_s = vec3<f32>(cr_cg.x, cr_cg.y, cb_sf.x);
-  if (signed_flux > 0.0) {
-    let sx_i = u32(clamp(i32(floor(cx_s)), 0, i32(w_u) - 1));
-    let sy_i = u32(clamp(i32(floor(cy_s)), 0, i32(h_u) - 1));
-    col_s = col_s * clamp(fg_trans_ro[sy_i * w_u + sx_i].xyz, vec3<f32>(0.0), vec3<f32>(1.0));
-  }
-  let lum_eff = min(app_flux * 0.24, 36.0);
+  let y_reach = select(r_dyn, max(r_dyn, 280.0), ccd_bleed > 0.01 && f_tot_eff > 450.0);
+  let keep_layout_alive = fg_trans_ro[0].w * 0.0;
   prepped_spikes[tid] = PreppedSpike(
-    vec4<f32>(cx_s, cy_s, r_dyn, y_reach),
-    vec4<f32>(col_s, lum_eff),
+    vec4<f32>(cx_s, cy_s, r_dyn + keep_layout_alive, y_reach),
+    vec4<f32>(col_s, f_tot_eff),
   );
 
   let mtx_i = i32(mtx_cnt);
