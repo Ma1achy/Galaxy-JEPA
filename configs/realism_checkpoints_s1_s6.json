@@ -1,0 +1,4446 @@
+{
+  "checkpoints_sha256": "3df7b051fb5649b1b356936fc6136b1da1ec37cd87ebad756ac02f2e18bd6aa2",
+  "protocol_version": "realism_checkpoints_s1_s6_v1_frozen",
+  "benchmark_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "target_fps": 60,
+    "hard_floor_fps": 30
+  },
+  "default_reference_preset": "Grand-Design Sc (M51 / NGC 628)",
+  "checkpoints": {
+    "S1": {
+      "label": "S1 Distant (whole galaxy small in frame)",
+      "scale_regime": "extragalactic_distant",
+      "views": [
+        {
+          "id": "s1_distant_incl48",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 48.0,
+            "azDeg": 24.0,
+            "paDeg": 12.0,
+            "winding": 1,
+            "zoom": 0.24,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s1_distant_edge86",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 86.0,
+            "azDeg": -35.0,
+            "paDeg": -18.0,
+            "winding": 1,
+            "zoom": 0.22,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s1_distant_face18",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 18.0,
+            "azDeg": 60.0,
+            "paDeg": 5.0,
+            "winding": 1,
+            "zoom": 0.25,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        }
+      ]
+    },
+    "S2": {
+      "label": "S2 Galaxy-filling (survey-like framing)",
+      "scale_regime": "survey_whole_galaxy",
+      "views": [
+        {
+          "id": "s2_faceon_incl22",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 22.0,
+            "azDeg": 18.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.05,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s2_inclined_incl56",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 56.0,
+            "azDeg": 32.0,
+            "paDeg": 14.0,
+            "winding": 1,
+            "zoom": 1.05,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s2_grazing_incl78",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 78.0,
+            "azDeg": -22.0,
+            "paDeg": -8.0,
+            "winding": 1,
+            "zoom": 1.08,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s2_edgeon_incl88",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 88.5,
+            "azDeg": 15.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.12,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        }
+      ]
+    },
+    "S3": {
+      "label": "S3 Arm-scale (arm segment, bar end, ring)",
+      "scale_regime": "mesoscale_kpc",
+      "views": [
+        {
+          "id": "s3_spiral_arm_segment",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 38.0,
+            "azDeg": 25.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 4.6,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              1.15,
+              0.45,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s3_bar_end_ansa",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 42.0,
+            "azDeg": -18.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 5.2,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.92,
+              0.22,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s3_inner_resonance_ring",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 34.0,
+            "azDeg": 50.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 4.4,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              1.05,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        }
+      ]
+    },
+    "S4": {
+      "label": "S4 Complex-scale (star-forming complexes, dust filaments)",
+      "scale_regime": "sub_kpc_complex",
+      "views": [
+        {
+          "id": "s4_hii_starforming_complex",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 35.0,
+            "azDeg": 24.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 18.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.045,
+            "panGal": [
+              1.12,
+              0.44,
+              0.01
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s4_concave_dust_filament",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 52.0,
+            "azDeg": 18.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 24.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.055,
+            "panGal": [
+              0.96,
+              0.36,
+              -0.01
+            ],
+            "autoPersp": true
+          }
+        },
+        {
+          "id": "s4_nuclear_dust_spiral",
+          "camera": {
+            "mode": "orbit",
+            "inclDeg": 44.0,
+            "azDeg": -30.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 22.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.05,
+            "panGal": [
+              0.18,
+              -0.14,
+              0.0
+            ],
+            "autoPersp": true
+          }
+        }
+      ]
+    },
+    "S5": {
+      "label": "S5 Interior (inside disc: towards centre, along plane, out of plane, inside nebula)",
+      "scale_regime": "interior_milky_way",
+      "views": [
+        {
+          "id": "s5_towards_galactic_centre",
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.88,
+              -0.36,
+              0.018
+            ],
+            "flyQuat": [
+              -0.5424252,
+              -0.4484119,
+              -0.4526484,
+              0.54755
+            ],
+            "lookAtTarget": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fovYDeg": 68.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "id": "s5_along_spiral_arm_plane",
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.88,
+              -0.36,
+              0.018
+            ],
+            "flyQuat": [
+              -0.6894411,
+              -0.1505397,
+              -0.1511457,
+              0.6922166
+            ],
+            "lookAtTarget": [
+              1.05,
+              1.45,
+              0.01
+            ],
+            "fovYDeg": 65.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "id": "s5_out_of_galactic_plane_pole",
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.88,
+              -0.36,
+              0.018
+            ],
+            "flyQuat": [
+              0.0008399,
+              0.998949,
+              -0.0204599,
+              -0.041006
+            ],
+            "lookAtTarget": [
+              1.68,
+              -0.26,
+              2.45
+            ],
+            "fovYDeg": 65.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "id": "s5_inside_arm_nebula_pillars",
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.16,
+              0.45,
+              0.012
+            ],
+            "flyQuat": [
+              0.3611058,
+              0.5670071,
+              0.6244563,
+              -0.3976932
+            ],
+            "lookAtTarget": [
+              1.01,
+              0.38,
+              -0.004
+            ],
+            "fovYDeg": 60.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        }
+      ]
+    },
+    "S6": {
+      "label": "S6 Continuous Fly-Through (S1 <-> S5 90-frame smooth trajectory)",
+      "scale_regime": "continuous_multiscale_flythrough",
+      "frames": [
+        {
+          "frame_index": 0,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.0,
+          "distance_hr": 30.79367,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.912987,
+              -21.297953,
+              16.5
+            ],
+            "flyQuat": [
+              -0.4594578,
+              -0.1448665,
+              -0.2635103,
+              0.8357479
+            ],
+            "lookAtTarget": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fovYDeg": 52.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 1,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.000113,
+          "distance_hr": 30.78029,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.910146,
+              -21.290487,
+              16.48724
+            ],
+            "flyQuat": [
+              -0.4595425,
+              -0.1449117,
+              -0.2635254,
+              0.8356888
+            ],
+            "lookAtTarget": [
+              3.6e-05,
+              3.2e-05,
+              1e-06
+            ],
+            "fovYDeg": 52.002,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 2,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.000876,
+          "distance_hr": 30.69055,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.891046,
+              -21.240335,
+              16.401676
+            ],
+            "flyQuat": [
+              -0.4601111,
+              -0.1452159,
+              -0.2636266,
+              0.8352911
+            ],
+            "lookAtTarget": [
+              0.00028,
+              0.000245,
+              4e-06
+            ],
+            "fovYDeg": 52.012,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 3,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.002854,
+          "distance_hr": 30.45968,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.841582,
+              -21.110807,
+              16.181879
+            ],
+            "flyQuat": [
+              -0.4615799,
+              -0.1460042,
+              -0.2638881,
+              0.83426
+            ],
+            "lookAtTarget": [
+              0.000913,
+              0.000799,
+              1.4e-05
+            ],
+            "fovYDeg": 52.04,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 4,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.006526,
+          "distance_hr": 30.03793,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.749998,
+              -20.872323,
+              15.781668
+            ],
+            "flyQuat": [
+              -0.464285,
+              -0.1474663,
+              -0.2643702,
+              0.832347
+            ],
+            "lookAtTarget": [
+              0.002088,
+              0.001827,
+              3.3e-05
+            ],
+            "fovYDeg": 52.091,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 5,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.012287,
+          "distance_hr": 29.39356,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.606919,
+              -20.503199,
+              15.173599
+            ],
+            "flyQuat": [
+              -0.4684727,
+              -0.1497568,
+              -0.265118,
+              0.8293484
+            ],
+            "lookAtTarget": [
+              0.003932,
+              0.00344,
+              6.1e-05
+            ],
+            "fovYDeg": 52.172,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 6,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.020453,
+          "distance_hr": 28.51479,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.40539,
+              -19.990313,
+              14.351503
+            ],
+            "flyQuat": [
+              -0.4742889,
+              -0.152995,
+              -0.266161,
+              0.8251066
+            ],
+            "lookAtTarget": [
+              0.006545,
+              0.005727,
+              0.000102
+            ],
+            "fovYDeg": 52.286,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 7,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.031268,
+          "distance_hr": 27.40997,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.140907,
+              -19.329452,
+              13.330929
+            ],
+            "flyQuat": [
+              -0.4817701,
+              -0.1572644,
+              -0.267514,
+              0.8195131
+            ],
+            "lookAtTarget": [
+              0.010006,
+              0.008755,
+              0.000156
+            ],
+            "fovYDeg": 52.438,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 8,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.044905,
+          "distance_hr": 26.10526,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              13.811436,
+              -18.52515,
+              12.146908
+            ],
+            "flyQuat": [
+              -0.4908367,
+              -0.16261,
+              -0.2691792,
+              0.8125146
+            ],
+            "lookAtTarget": [
+              0.01437,
+              0.012573,
+              0.000225
+            ],
+            "fovYDeg": 52.629,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 9,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.06147,
+          "distance_hr": 24.64016,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              13.417388,
+              -17.589979,
+              10.849144
+            ],
+            "flyQuat": [
+              -0.5012926,
+              -0.1690365,
+              -0.2711505,
+              0.8041205
+            ],
+            "lookAtTarget": [
+              0.019671,
+              0.017212,
+              0.000307
+            ],
+            "fovYDeg": 52.861,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 10,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.081011,
+          "distance_hr": 23.06176,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              12.961539,
+              -16.543297,
+              9.495389
+            ],
+            "flyQuat": [
+              -0.5128348,
+              -0.1765063,
+              -0.2734185,
+              0.7944107
+            ],
+            "lookAtTarget": [
+              0.025923,
+              0.022683,
+              0.000405
+            ],
+            "fovYDeg": 53.134,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 11,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.103516,
+          "distance_hr": 21.41864,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              12.448889,
+              -15.409581,
+              8.144206
+            ],
+            "flyQuat": [
+              -0.5250736,
+              -0.1849406,
+              -0.2759764,
+              0.7835379
+            ],
+            "lookAtTarget": [
+              0.033125,
+              0.028984,
+              0.000518
+            ],
+            "fovYDeg": 53.449,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 12,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.128922,
+          "distance_hr": 19.75592,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              11.886419,
+              -14.216486,
+              6.848414
+            ],
+            "flyQuat": [
+              -0.5375659,
+              -0.1942226,
+              -0.278824,
+              0.7717239
+            ],
+            "lookAtTarget": [
+              0.041255,
+              0.036098,
+              0.000645
+            ],
+            "fovYDeg": 53.805,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 13,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.157119,
+          "distance_hr": 18.11186,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              11.282766,
+              -12.992838,
+              5.650218
+            ],
+            "flyQuat": [
+              -0.5498559,
+              -0.204206,
+              -0.2819689,
+              0.7592444
+            ],
+            "lookAtTarget": [
+              0.050278,
+              0.043993,
+              0.000786
+            ],
+            "fovYDeg": 54.2,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 14,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.187951,
+          "distance_hr": 16.51653,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              10.647806,
+              -11.766747,
+              4.578596
+            ],
+            "flyQuat": [
+              -0.5615194,
+              -0.2147245,
+              -0.285425,
+              0.746406
+            ],
+            "lookAtTarget": [
+              0.060144,
+              0.052626,
+              0.00094
+            ],
+            "fovYDeg": 54.631,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 15,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.221226,
+          "distance_hr": 14.99188,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              9.992179,
+              -10.564,
+              3.648933
+            ],
+            "flyQuat": [
+              -0.5722011,
+              -0.2256044,
+              -0.2892073,
+              0.7335173
+            ],
+            "lookAtTarget": [
+              0.070792,
+              0.061943,
+              0.001106
+            ],
+            "fovYDeg": 55.097,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 16,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.256714,
+          "distance_hr": 13.55295,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              9.32677,
+              -9.406837,
+              2.864466
+            ],
+            "flyQuat": [
+              -0.5816401,
+              -0.2366745,
+              -0.2933247,
+              0.720861
+            ],
+            "lookAtTarget": [
+              0.082148,
+              0.07188,
+              0.001284
+            ],
+            "fovYDeg": 55.594,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 17,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.294155,
+          "distance_hr": 12.20927,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              8.662211,
+              -8.313179,
+              2.218881
+            ],
+            "flyQuat": [
+              -0.58968,
+              -0.2477742,
+              -0.2977729,
+              0.7086725
+            ],
+            "lookAtTarget": [
+              0.09413,
+              0.082363,
+              0.001471
+            ],
+            "fovYDeg": 56.118,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 18,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.333265,
+          "distance_hr": 10.96624,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              8.00842,
+              -7.296289,
+              1.699352
+            ],
+            "flyQuat": [
+              -0.596265,
+              -0.2587584,
+              -0.3025296,
+              0.6971284
+            ],
+            "lookAtTarget": [
+              0.106645,
+              0.093314,
+              0.001666
+            ],
+            "fovYDeg": 56.666,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 19,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.373735,
+          "distance_hr": 9.82613,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              7.374223,
+              -6.364825,
+              1.289442
+            ],
+            "flyQuat": [
+              -0.6014254,
+              -0.2694989,
+              -0.3075515,
+              0.6863453
+            ],
+            "lookAtTarget": [
+              0.119595,
+              0.104646,
+              0.001869
+            ],
+            "fovYDeg": 57.232,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 20,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.415241,
+          "distance_hr": 8.7888,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              6.767084,
+              -5.523198,
+              0.97152
+            ],
+            "flyQuat": [
+              -0.6052588,
+              -0.2798836,
+              -0.3127746,
+              0.6763867
+            ],
+            "lookAtTarget": [
+              0.132877,
+              0.116268,
+              0.002076
+            ],
+            "fovYDeg": 57.813,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 21,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.457445,
+          "distance_hr": 7.85218,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              6.192944,
+              -4.772152,
+              0.728509
+            ],
+            "flyQuat": [
+              -0.6079094,
+              -0.2898153,
+              -0.318117,
+              0.6672742
+            ],
+            "lookAtTarget": [
+              0.146382,
+              0.128085,
+              0.002287
+            ],
+            "fovYDeg": 58.404,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 22,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.5,
+          "distance_hr": 7.01263,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              5.65618,
+              -4.109456,
+              0.544977
+            ],
+            "flyQuat": [
+              -0.6095493,
+              -0.2992093,
+              -0.3234835,
+              0.6590007
+            ],
+            "lookAtTarget": [
+              0.16,
+              0.14,
+              0.0025
+            ],
+            "fovYDeg": 59.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 23,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.542555,
+          "distance_hr": 6.26527,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              5.159654,
+              -3.530629,
+              0.407682
+            ],
+            "flyQuat": [
+              -0.6103635,
+              -0.3079925,
+              -0.3287712,
+              0.6515417
+            ],
+            "lookAtTarget": [
+              0.173618,
+              0.151915,
+              0.002713
+            ],
+            "fovYDeg": 59.596,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 24,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.584759,
+          "distance_hr": 5.60426,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              4.704844,
+              -3.029644,
+              0.305706
+            ],
+            "flyQuat": [
+              -0.6105373,
+              -0.3161022,
+              -0.3338752,
+              0.6448651
+            ],
+            "lookAtTarget": [
+              0.187123,
+              0.163732,
+              0.002924
+            ],
+            "fovYDeg": 60.187,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 25,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.626265,
+          "distance_hr": 5.02317,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              4.292031,
+              -2.599544,
+              0.230332
+            ],
+            "flyQuat": [
+              -0.6102478,
+              -0.3234866,
+              -0.3386944,
+              0.6389367
+            ],
+            "lookAtTarget": [
+              0.200405,
+              0.175354,
+              0.003131
+            ],
+            "fovYDeg": 60.768,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 26,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.666735,
+          "distance_hr": 4.5152,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.920508,
+              -2.23296,
+              0.174773
+            ],
+            "flyQuat": [
+              -0.609657,
+              -0.3301056,
+              -0.3431368,
+              0.6337238
+            ],
+            "lookAtTarget": [
+              0.213355,
+              0.186686,
+              0.003334
+            ],
+            "fovYDeg": 61.334,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 27,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.705845,
+          "distance_hr": 4.07351,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.588805,
+              -1.922518,
+              0.133851
+            ],
+            "flyQuat": [
+              -0.6089071,
+              -0.3359318,
+              -0.3471246,
+              0.6291951
+            ],
+            "lookAtTarget": [
+              0.22587,
+              0.197637,
+              0.003529
+            ],
+            "fovYDeg": 61.882,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 28,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.743286,
+          "distance_hr": 3.69141,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.294902,
+              -1.661137,
+              0.103684
+            ],
+            "flyQuat": [
+              -0.6081179,
+              -0.3409527,
+              -0.3505975,
+              0.6253201
+            ],
+            "lookAtTarget": [
+              0.237852,
+              0.20812,
+              0.003716
+            ],
+            "fovYDeg": 62.406,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 29,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.778774,
+          "distance_hr": 3.36251,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.036415,
+              -1.442224,
+              0.081394
+            ],
+            "flyQuat": [
+              -0.6073837,
+              -0.3451727,
+              -0.3535168,
+              0.6220665
+            ],
+            "lookAtTarget": [
+              0.249208,
+              0.218057,
+              0.003894
+            ],
+            "fovYDeg": 62.903,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 30,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.812049,
+          "distance_hr": 3.08086,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.810765,
+              -1.259798,
+              0.064867
+            ],
+            "flyQuat": [
+              -0.6067734,
+              -0.348614,
+              -0.3558669,
+              0.6193974
+            ],
+            "lookAtTarget": [
+              0.259856,
+              0.227374,
+              0.00406
+            ],
+            "fovYDeg": 63.369,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 31,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.842881,
+          "distance_hr": 2.84103,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.615304,
+              -1.108542,
+              0.052564
+            ],
+            "flyQuat": [
+              -0.6063294,
+              -0.3513181,
+              -0.357657,
+              0.6172696
+            ],
+            "lookAtTarget": [
+              0.269722,
+              0.236007,
+              0.004214
+            ],
+            "fovYDeg": 63.8,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 32,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.871078,
+          "distance_hr": 2.63811,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.447418,
+              -0.983808,
+              0.043368
+            ],
+            "flyQuat": [
+              -0.6060698,
+              -0.3533455,
+              -0.3589202,
+              0.6156319
+            ],
+            "lookAtTarget": [
+              0.278745,
+              0.243902,
+              0.004355
+            ],
+            "fovYDeg": 64.195,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 33,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.896484,
+          "distance_hr": 2.46773,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.304595,
+              -0.881588,
+              0.036468
+            ],
+            "flyQuat": [
+              -0.6059904,
+              -0.3547741,
+              -0.3597122,
+              0.614425
+            ],
+            "lookAtTarget": [
+              0.286875,
+              0.251016,
+              0.004482
+            ],
+            "fovYDeg": 64.551,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 34,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.918989,
+          "distance_hr": 2.32603,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.184466,
+              -0.798468,
+              0.031278
+            ],
+            "flyQuat": [
+              -0.6060684,
+              -0.3556962,
+              -0.3601066,
+              0.6135833
+            ],
+            "lookAtTarget": [
+              0.294077,
+              0.257317,
+              0.004595
+            ],
+            "fovYDeg": 64.866,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 35,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.93853,
+          "distance_hr": 2.20962,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.084824,
+              -0.731561,
+              0.027375
+            ],
+            "flyQuat": [
+              -0.606268,
+              -0.3562129,
+              -0.3601901,
+              0.6130372
+            ],
+            "lookAtTarget": [
+              0.300329,
+              0.262788,
+              0.004693
+            ],
+            "fovYDeg": 65.139,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 36,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.955095,
+          "distance_hr": 2.11551,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.003624,
+              -0.678438,
+              0.024451
+            ],
+            "flyQuat": [
+              -0.6065458,
+              -0.3564282,
+              -0.3600545,
+              0.6127168
+            ],
+            "lookAtTarget": [
+              0.30563,
+              0.267427,
+              0.004775
+            ],
+            "fovYDeg": 65.371,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 37,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.968732,
+          "distance_hr": 2.04106,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.938963,
+              -0.637056,
+              0.022279
+            ],
+            "flyQuat": [
+              -0.606857,
+              -0.3564417,
+              -0.3597894,
+              0.6125566
+            ],
+            "lookAtTarget": [
+              0.309994,
+              0.271245,
+              0.004844
+            ],
+            "fovYDeg": 65.562,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 38,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.979547,
+          "distance_hr": 1.98388,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.889046,
+              -0.605678,
+              0.020695
+            ],
+            "flyQuat": [
+              -0.607161,
+              -0.356341,
+              -0.3594739,
+              0.612499
+            ],
+            "lookAtTarget": [
+              0.313455,
+              0.274273,
+              0.004898
+            ],
+            "fovYDeg": 65.714,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 39,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.987713,
+          "distance_hr": 1.94176,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.852137,
+              -0.5828,
+              0.019573
+            ],
+            "flyQuat": [
+              -0.6074263,
+              -0.3561967,
+              -0.3591707,
+              0.6124979
+            ],
+            "lookAtTarget": [
+              0.316068,
+              0.27656,
+              0.004939
+            ],
+            "fovYDeg": 65.828,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 40,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.993474,
+          "distance_hr": 1.9126,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.826501,
+              -0.567073,
+              0.018819
+            ],
+            "flyQuat": [
+              -0.6076327,
+              -0.3560582,
+              -0.3589218,
+              0.6125195
+            ],
+            "lookAtTarget": [
+              0.317912,
+              0.278173,
+              0.004967
+            ],
+            "fovYDeg": 65.909,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 41,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.997146,
+          "distance_hr": 1.89424,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.810332,
+              -0.557223,
+              0.018354
+            ],
+            "flyQuat": [
+              -0.6077728,
+              -0.3559537,
+              -0.3587477,
+              0.6125433
+            ],
+            "lookAtTarget": [
+              0.319087,
+              0.279201,
+              0.004986
+            ],
+            "fovYDeg": 65.96,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 42,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.999124,
+          "distance_hr": 1.88442,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.801676,
+              -0.551973,
+              0.018108
+            ],
+            "flyQuat": [
+              -0.6078511,
+              -0.3558921,
+              -0.3586487,
+              0.6125593
+            ],
+            "lookAtTarget": [
+              0.31972,
+              0.279755,
+              0.004996
+            ],
+            "fovYDeg": 65.988,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 43,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 0.999887,
+          "distance_hr": 1.88065,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.798347,
+              -0.549958,
+              0.018014
+            ],
+            "flyQuat": [
+              -0.6078819,
+              -0.3558673,
+              -0.3586096,
+              0.6125661
+            ],
+            "lookAtTarget": [
+              0.319964,
+              0.279968,
+              0.004999
+            ],
+            "fovYDeg": 65.998,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 44,
+          "phase": "inbound_S1_to_S5",
+          "progress_u": 1.0,
+          "distance_hr": 1.88009,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.797853,
+              -0.549659,
+              0.018
+            ],
+            "flyQuat": [
+              -0.6078865,
+              -0.3558636,
+              -0.3586037,
+              0.6125671
+            ],
+            "lookAtTarget": [
+              0.32,
+              0.28,
+              0.005
+            ],
+            "fovYDeg": 66.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 45,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 1.0,
+          "distance_hr": 1.88009,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.797853,
+              -0.549659,
+              0.018
+            ],
+            "flyQuat": [
+              -0.6078865,
+              -0.3558636,
+              -0.3586037,
+              0.6125671
+            ],
+            "lookAtTarget": [
+              0.32,
+              0.28,
+              0.005
+            ],
+            "fovYDeg": 66.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 46,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.999887,
+          "distance_hr": 1.88065,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.798347,
+              -0.549958,
+              0.018014
+            ],
+            "flyQuat": [
+              -0.6078819,
+              -0.3558673,
+              -0.3586096,
+              0.6125661
+            ],
+            "lookAtTarget": [
+              0.319964,
+              0.279968,
+              0.004999
+            ],
+            "fovYDeg": 65.998,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 47,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.999124,
+          "distance_hr": 1.88442,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.801676,
+              -0.551973,
+              0.018108
+            ],
+            "flyQuat": [
+              -0.6078511,
+              -0.3558921,
+              -0.3586487,
+              0.6125593
+            ],
+            "lookAtTarget": [
+              0.31972,
+              0.279755,
+              0.004996
+            ],
+            "fovYDeg": 65.988,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 48,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.997146,
+          "distance_hr": 1.89424,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.810332,
+              -0.557223,
+              0.018354
+            ],
+            "flyQuat": [
+              -0.6077728,
+              -0.3559537,
+              -0.3587477,
+              0.6125433
+            ],
+            "lookAtTarget": [
+              0.319087,
+              0.279201,
+              0.004986
+            ],
+            "fovYDeg": 65.96,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 49,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.993474,
+          "distance_hr": 1.9126,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.826501,
+              -0.567073,
+              0.018819
+            ],
+            "flyQuat": [
+              -0.6076327,
+              -0.3560582,
+              -0.3589218,
+              0.6125195
+            ],
+            "lookAtTarget": [
+              0.317912,
+              0.278173,
+              0.004967
+            ],
+            "fovYDeg": 65.909,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 50,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.987713,
+          "distance_hr": 1.94176,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.852137,
+              -0.5828,
+              0.019573
+            ],
+            "flyQuat": [
+              -0.6074263,
+              -0.3561967,
+              -0.3591707,
+              0.6124979
+            ],
+            "lookAtTarget": [
+              0.316068,
+              0.27656,
+              0.004939
+            ],
+            "fovYDeg": 65.828,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 51,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.979547,
+          "distance_hr": 1.98388,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.889046,
+              -0.605678,
+              0.020695
+            ],
+            "flyQuat": [
+              -0.607161,
+              -0.356341,
+              -0.3594739,
+              0.612499
+            ],
+            "lookAtTarget": [
+              0.313455,
+              0.274273,
+              0.004898
+            ],
+            "fovYDeg": 65.714,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 52,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.968732,
+          "distance_hr": 2.04106,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              1.938963,
+              -0.637056,
+              0.022279
+            ],
+            "flyQuat": [
+              -0.606857,
+              -0.3564417,
+              -0.3597894,
+              0.6125566
+            ],
+            "lookAtTarget": [
+              0.309994,
+              0.271245,
+              0.004844
+            ],
+            "fovYDeg": 65.562,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 53,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.955095,
+          "distance_hr": 2.11551,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.003624,
+              -0.678438,
+              0.024451
+            ],
+            "flyQuat": [
+              -0.6065458,
+              -0.3564282,
+              -0.3600545,
+              0.6127168
+            ],
+            "lookAtTarget": [
+              0.30563,
+              0.267427,
+              0.004775
+            ],
+            "fovYDeg": 65.371,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 54,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.93853,
+          "distance_hr": 2.20962,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.084824,
+              -0.731561,
+              0.027375
+            ],
+            "flyQuat": [
+              -0.606268,
+              -0.3562129,
+              -0.3601901,
+              0.6130372
+            ],
+            "lookAtTarget": [
+              0.300329,
+              0.262788,
+              0.004693
+            ],
+            "fovYDeg": 65.139,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 55,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.918989,
+          "distance_hr": 2.32603,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.184466,
+              -0.798468,
+              0.031278
+            ],
+            "flyQuat": [
+              -0.6060684,
+              -0.3556962,
+              -0.3601066,
+              0.6135833
+            ],
+            "lookAtTarget": [
+              0.294077,
+              0.257317,
+              0.004595
+            ],
+            "fovYDeg": 64.866,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 56,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.896484,
+          "distance_hr": 2.46773,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.304595,
+              -0.881588,
+              0.036468
+            ],
+            "flyQuat": [
+              -0.6059904,
+              -0.3547741,
+              -0.3597122,
+              0.614425
+            ],
+            "lookAtTarget": [
+              0.286875,
+              0.251016,
+              0.004482
+            ],
+            "fovYDeg": 64.551,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 57,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.871078,
+          "distance_hr": 2.63811,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.447418,
+              -0.983808,
+              0.043368
+            ],
+            "flyQuat": [
+              -0.6060698,
+              -0.3533455,
+              -0.3589202,
+              0.6156319
+            ],
+            "lookAtTarget": [
+              0.278745,
+              0.243902,
+              0.004355
+            ],
+            "fovYDeg": 64.195,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 58,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.842881,
+          "distance_hr": 2.84103,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.615304,
+              -1.108542,
+              0.052564
+            ],
+            "flyQuat": [
+              -0.6063294,
+              -0.3513181,
+              -0.357657,
+              0.6172696
+            ],
+            "lookAtTarget": [
+              0.269722,
+              0.236007,
+              0.004214
+            ],
+            "fovYDeg": 63.8,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 59,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.812049,
+          "distance_hr": 3.08086,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              2.810765,
+              -1.259798,
+              0.064867
+            ],
+            "flyQuat": [
+              -0.6067734,
+              -0.348614,
+              -0.3558669,
+              0.6193974
+            ],
+            "lookAtTarget": [
+              0.259856,
+              0.227374,
+              0.00406
+            ],
+            "fovYDeg": 63.369,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 60,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.778774,
+          "distance_hr": 3.36251,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.036415,
+              -1.442224,
+              0.081394
+            ],
+            "flyQuat": [
+              -0.6073837,
+              -0.3451727,
+              -0.3535168,
+              0.6220665
+            ],
+            "lookAtTarget": [
+              0.249208,
+              0.218057,
+              0.003894
+            ],
+            "fovYDeg": 62.903,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 61,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.743286,
+          "distance_hr": 3.69141,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.294902,
+              -1.661137,
+              0.103684
+            ],
+            "flyQuat": [
+              -0.6081179,
+              -0.3409527,
+              -0.3505975,
+              0.6253201
+            ],
+            "lookAtTarget": [
+              0.237852,
+              0.20812,
+              0.003716
+            ],
+            "fovYDeg": 62.406,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 62,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.705845,
+          "distance_hr": 4.07351,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.588805,
+              -1.922518,
+              0.133851
+            ],
+            "flyQuat": [
+              -0.6089071,
+              -0.3359318,
+              -0.3471246,
+              0.6291951
+            ],
+            "lookAtTarget": [
+              0.22587,
+              0.197637,
+              0.003529
+            ],
+            "fovYDeg": 61.882,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 63,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.666735,
+          "distance_hr": 4.5152,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              3.920508,
+              -2.23296,
+              0.174773
+            ],
+            "flyQuat": [
+              -0.609657,
+              -0.3301056,
+              -0.3431368,
+              0.6337238
+            ],
+            "lookAtTarget": [
+              0.213355,
+              0.186686,
+              0.003334
+            ],
+            "fovYDeg": 61.334,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 64,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.626265,
+          "distance_hr": 5.02317,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              4.292031,
+              -2.599544,
+              0.230332
+            ],
+            "flyQuat": [
+              -0.6102478,
+              -0.3234866,
+              -0.3386944,
+              0.6389367
+            ],
+            "lookAtTarget": [
+              0.200405,
+              0.175354,
+              0.003131
+            ],
+            "fovYDeg": 60.768,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 65,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.584759,
+          "distance_hr": 5.60426,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              4.704844,
+              -3.029644,
+              0.305706
+            ],
+            "flyQuat": [
+              -0.6105373,
+              -0.3161022,
+              -0.3338752,
+              0.6448651
+            ],
+            "lookAtTarget": [
+              0.187123,
+              0.163732,
+              0.002924
+            ],
+            "fovYDeg": 60.187,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 66,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.542555,
+          "distance_hr": 6.26527,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              5.159654,
+              -3.530629,
+              0.407682
+            ],
+            "flyQuat": [
+              -0.6103635,
+              -0.3079925,
+              -0.3287712,
+              0.6515417
+            ],
+            "lookAtTarget": [
+              0.173618,
+              0.151915,
+              0.002713
+            ],
+            "fovYDeg": 59.596,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 67,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.5,
+          "distance_hr": 7.01263,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              5.65618,
+              -4.109456,
+              0.544977
+            ],
+            "flyQuat": [
+              -0.6095493,
+              -0.2992093,
+              -0.3234835,
+              0.6590007
+            ],
+            "lookAtTarget": [
+              0.16,
+              0.14,
+              0.0025
+            ],
+            "fovYDeg": 59.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 68,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.457445,
+          "distance_hr": 7.85218,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              6.192944,
+              -4.772152,
+              0.728509
+            ],
+            "flyQuat": [
+              -0.6079094,
+              -0.2898153,
+              -0.318117,
+              0.6672742
+            ],
+            "lookAtTarget": [
+              0.146382,
+              0.128085,
+              0.002287
+            ],
+            "fovYDeg": 58.404,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 69,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.415241,
+          "distance_hr": 8.7888,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              6.767084,
+              -5.523198,
+              0.97152
+            ],
+            "flyQuat": [
+              -0.6052588,
+              -0.2798836,
+              -0.3127746,
+              0.6763867
+            ],
+            "lookAtTarget": [
+              0.132877,
+              0.116268,
+              0.002076
+            ],
+            "fovYDeg": 57.813,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 70,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.373735,
+          "distance_hr": 9.82613,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              7.374223,
+              -6.364825,
+              1.289442
+            ],
+            "flyQuat": [
+              -0.6014254,
+              -0.2694989,
+              -0.3075515,
+              0.6863453
+            ],
+            "lookAtTarget": [
+              0.119595,
+              0.104646,
+              0.001869
+            ],
+            "fovYDeg": 57.232,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 71,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.333265,
+          "distance_hr": 10.96624,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              8.00842,
+              -7.296289,
+              1.699352
+            ],
+            "flyQuat": [
+              -0.596265,
+              -0.2587584,
+              -0.3025296,
+              0.6971284
+            ],
+            "lookAtTarget": [
+              0.106645,
+              0.093314,
+              0.001666
+            ],
+            "fovYDeg": 56.666,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 72,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.294155,
+          "distance_hr": 12.20927,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              8.662211,
+              -8.313179,
+              2.218881
+            ],
+            "flyQuat": [
+              -0.58968,
+              -0.2477742,
+              -0.2977729,
+              0.7086725
+            ],
+            "lookAtTarget": [
+              0.09413,
+              0.082363,
+              0.001471
+            ],
+            "fovYDeg": 56.118,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 73,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.256714,
+          "distance_hr": 13.55295,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              9.32677,
+              -9.406837,
+              2.864466
+            ],
+            "flyQuat": [
+              -0.5816401,
+              -0.2366745,
+              -0.2933247,
+              0.720861
+            ],
+            "lookAtTarget": [
+              0.082148,
+              0.07188,
+              0.001284
+            ],
+            "fovYDeg": 55.594,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 74,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.221226,
+          "distance_hr": 14.99188,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              9.992179,
+              -10.564,
+              3.648933
+            ],
+            "flyQuat": [
+              -0.5722011,
+              -0.2256044,
+              -0.2892073,
+              0.7335173
+            ],
+            "lookAtTarget": [
+              0.070792,
+              0.061943,
+              0.001106
+            ],
+            "fovYDeg": 55.097,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 75,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.187951,
+          "distance_hr": 16.51653,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              10.647806,
+              -11.766747,
+              4.578596
+            ],
+            "flyQuat": [
+              -0.5615194,
+              -0.2147245,
+              -0.285425,
+              0.746406
+            ],
+            "lookAtTarget": [
+              0.060144,
+              0.052626,
+              0.00094
+            ],
+            "fovYDeg": 54.631,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 76,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.157119,
+          "distance_hr": 18.11186,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              11.282766,
+              -12.992838,
+              5.650218
+            ],
+            "flyQuat": [
+              -0.5498559,
+              -0.204206,
+              -0.2819689,
+              0.7592444
+            ],
+            "lookAtTarget": [
+              0.050278,
+              0.043993,
+              0.000786
+            ],
+            "fovYDeg": 54.2,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 77,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.128922,
+          "distance_hr": 19.75592,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              11.886419,
+              -14.216486,
+              6.848414
+            ],
+            "flyQuat": [
+              -0.5375659,
+              -0.1942226,
+              -0.278824,
+              0.7717239
+            ],
+            "lookAtTarget": [
+              0.041255,
+              0.036098,
+              0.000645
+            ],
+            "fovYDeg": 53.805,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 78,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.103516,
+          "distance_hr": 21.41864,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              12.448889,
+              -15.409581,
+              8.144206
+            ],
+            "flyQuat": [
+              -0.5250736,
+              -0.1849406,
+              -0.2759764,
+              0.7835379
+            ],
+            "lookAtTarget": [
+              0.033125,
+              0.028984,
+              0.000518
+            ],
+            "fovYDeg": 53.449,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 79,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.081011,
+          "distance_hr": 23.06176,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              12.961539,
+              -16.543297,
+              9.495389
+            ],
+            "flyQuat": [
+              -0.5128348,
+              -0.1765063,
+              -0.2734185,
+              0.7944107
+            ],
+            "lookAtTarget": [
+              0.025923,
+              0.022683,
+              0.000405
+            ],
+            "fovYDeg": 53.134,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 80,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.06147,
+          "distance_hr": 24.64016,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              13.417388,
+              -17.589979,
+              10.849144
+            ],
+            "flyQuat": [
+              -0.5012926,
+              -0.1690365,
+              -0.2711505,
+              0.8041205
+            ],
+            "lookAtTarget": [
+              0.019671,
+              0.017212,
+              0.000307
+            ],
+            "fovYDeg": 52.861,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 81,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.044905,
+          "distance_hr": 26.10526,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              13.811436,
+              -18.52515,
+              12.146908
+            ],
+            "flyQuat": [
+              -0.4908367,
+              -0.16261,
+              -0.2691792,
+              0.8125146
+            ],
+            "lookAtTarget": [
+              0.01437,
+              0.012573,
+              0.000225
+            ],
+            "fovYDeg": 52.629,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 82,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.031268,
+          "distance_hr": 27.40997,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.140907,
+              -19.329452,
+              13.330929
+            ],
+            "flyQuat": [
+              -0.4817701,
+              -0.1572644,
+              -0.267514,
+              0.8195131
+            ],
+            "lookAtTarget": [
+              0.010006,
+              0.008755,
+              0.000156
+            ],
+            "fovYDeg": 52.438,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 83,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.020453,
+          "distance_hr": 28.51479,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.40539,
+              -19.990313,
+              14.351503
+            ],
+            "flyQuat": [
+              -0.4742889,
+              -0.152995,
+              -0.266161,
+              0.8251066
+            ],
+            "lookAtTarget": [
+              0.006545,
+              0.005727,
+              0.000102
+            ],
+            "fovYDeg": 52.286,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 84,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.012287,
+          "distance_hr": 29.39356,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.606919,
+              -20.503199,
+              15.173599
+            ],
+            "flyQuat": [
+              -0.4684727,
+              -0.1497568,
+              -0.265118,
+              0.8293484
+            ],
+            "lookAtTarget": [
+              0.003932,
+              0.00344,
+              6.1e-05
+            ],
+            "fovYDeg": 52.172,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 85,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.006526,
+          "distance_hr": 30.03793,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.749998,
+              -20.872323,
+              15.781668
+            ],
+            "flyQuat": [
+              -0.464285,
+              -0.1474663,
+              -0.2643702,
+              0.832347
+            ],
+            "lookAtTarget": [
+              0.002088,
+              0.001827,
+              3.3e-05
+            ],
+            "fovYDeg": 52.091,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 86,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.002854,
+          "distance_hr": 30.45968,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.841582,
+              -21.110807,
+              16.181879
+            ],
+            "flyQuat": [
+              -0.4615799,
+              -0.1460042,
+              -0.2638881,
+              0.83426
+            ],
+            "lookAtTarget": [
+              0.000913,
+              0.000799,
+              1.4e-05
+            ],
+            "fovYDeg": 52.04,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 87,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.000876,
+          "distance_hr": 30.69055,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.891046,
+              -21.240335,
+              16.401676
+            ],
+            "flyQuat": [
+              -0.4601111,
+              -0.1452159,
+              -0.2636266,
+              0.8352911
+            ],
+            "lookAtTarget": [
+              0.00028,
+              0.000245,
+              4e-06
+            ],
+            "fovYDeg": 52.012,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 88,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.000113,
+          "distance_hr": 30.78029,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.910146,
+              -21.290487,
+              16.48724
+            ],
+            "flyQuat": [
+              -0.4595425,
+              -0.1449117,
+              -0.2635254,
+              0.8356888
+            ],
+            "lookAtTarget": [
+              3.6e-05,
+              3.2e-05,
+              1e-06
+            ],
+            "fovYDeg": 52.002,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        },
+        {
+          "frame_index": 89,
+          "phase": "outbound_S5_to_S1",
+          "progress_u": 0.0,
+          "distance_hr": 30.79367,
+          "camera": {
+            "mode": "fly",
+            "inclDeg": 45.0,
+            "azDeg": 20.0,
+            "paDeg": 0.0,
+            "winding": 1,
+            "zoom": 1.0,
+            "width": 1920,
+            "height": 1080,
+            "baseScale256": 75.9375,
+            "persp": 0.0,
+            "panGal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "flyPos": [
+              14.912987,
+              -21.297953,
+              16.5
+            ],
+            "flyQuat": [
+              -0.4594578,
+              -0.1448665,
+              -0.2635103,
+              0.8357479
+            ],
+            "lookAtTarget": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fovYDeg": 52.0,
+            "flySpeed": 1.8,
+            "nearClip": 0.012,
+            "flyBankRad": 0.0,
+            "freeZeroGFly": false
+          }
+        }
+      ]
+    }
+  }
+}
