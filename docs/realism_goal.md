@@ -335,8 +335,9 @@ stars) at Tier 1; mergers, shells and lenses reported separately.
   A category only counts as passing if it passes for every judge.
 - Quantitative metrics, physics tests and performance budgets are hard
   constraints: a judge-score gain that breaks any of them is reverted.
-- Every 3 milestones, pause and write a summary for the user (galleries +
-  scorecards) before continuing.
+- Every 3 milestones, write a summary for the user to
+  docs/realism_reports/milestone_<n>.md (galleries + scorecards) and
+  CONTINUE. Never pause or wait for the user.
 
 ## Anti-overfitting rules
 - Critics and tuners see only DEV. HOLDOUT only for milestone metrics and
@@ -357,3 +358,28 @@ stars) at Tier 1; mergers, shells and lenses reported separately.
 - Change log since the last milestone; approximations register updates.
 Stop when success criteria are met, or when no category improves over two
 consecutive milestones; report what's still failing and why.
+
+## Unattended operation (overrides anything that implies stopping)
+- This loop runs unattended for a very long time. The user is not
+  available. Never ask questions or wait for approval: make the most
+  reasonable decision, log it under "Decisions" in realism_state.md, and
+  carry on.
+- "End the iteration" means finish this run cleanly so the next one can
+  start. It never means stop the loop.
+- Setup steps are ordinary iterations: complete one (or part of one),
+  record progress, end the iteration. The next iteration continues.
+- If blocked (download fails, dependency missing, test infrastructure
+  broken, rate limit), log the blocker in realism_state.md, then switch
+  to the next most useful unblocked target. Retry blocked items in later
+  iterations. Never stop because of a single blocker.
+- If an iteration breaks the build or tests, fix or revert it within the
+  same iteration so the repo is always in a working state.
+- Commit at the end of every iteration.
+- The ONLY conditions for ending the whole loop:
+  (a) final parity targets met for all core categories, every
+      checkpoint within performance budget, no outstanding physics
+      failures; or
+  (b) no measurable improvement in any feature, checkpoint or
+      performance metric across the last 10 milestones, AND all logged
+      blockers retried at least 3 times.
+  In either case write docs/realism_reports/final.md before ending.

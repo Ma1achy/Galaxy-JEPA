@@ -55,6 +55,15 @@ _Preliminary theoretical/codebase candidates surfaced during Phase 1 research (t
 ## Next target
 Complete Setup checklist item 2: **Reference library + manifest (DEV / HOLDOUT splits per category)** — build the reproducible, provenance-tracked calibrated survey cutout builder (`SDSS DR17`, `DESI Legacy Surveys DR10`, `HSC DR3`, `GALEX`, `HST`, `JWST`, `Euclid`, `2MASS/Planck` `S5` Milky Way & close-up nebulae) with $\ge 50$ frozen `HOLDOUT` cutouts per category where data allows and zero sky-coordinate overlap ($>120''$) between `DEV` and `HOLDOUT`.
 
+## Decisions
+_Decisions made autonomously during unattended operation (newest first):_
+- _None yet._
+
+## Blockers
+| Blocker | First Seen | Retry Count | Status |
+| --- | --- | --- | --- |
+| _None_ | — | 0 | — |
+
 ## Iteration log
 - **Iteration 1 (2026-12-10):** Completed Phase 1 Research notes (Setup checklist item 1), authoring 9 per-topic literature and open-source codebase surveys under `docs/realism_research/` (`01_splat_lod_and_hierarchy.md` through `09_stellar_populations_and_dust_templates.md`) with verified licences, reusable equations/techniques, adoption rationale, and concrete Phase 4 hypotheses. No engine code modified.
 - **Iteration 0 (2026-12-10):** Initialised frozen goal specification (`docs/realism_goal.md`), working-memory state file (`docs/realism_state.md`), empty research directory (`docs/realism_research/`), and approximations register header (`docs/realism_approximations.md`). No engine code modified.
