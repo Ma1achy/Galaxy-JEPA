@@ -1,0 +1,95 @@
+{
+  "protocol_version": "splat_realism_iter13_additive_v1",
+  "frozen_holdout_untouched": true,
+  "roman_first_images_count": 44,
+  "roman_titles": [
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_Cluster_Members)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_Dot_and_Dash_Galaxies)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_Jellyfish)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_Lensing)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_Lollipop_Galaxy)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_RingedBar_and_Spiral)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_Spiral_Galaxy_Pair)",
+    "Abell 3128 - NASA Science \u2014 1:1 Detail (A3128_WispyMerger_RoundRings)",
+    "Fornax A - NASA Science \u2014 1:1 Detail (Roman Fornax A Core Crop)",
+    "Fornax A - NASA Science \u2014 1:1 Detail (Roman Fornax A Dwarf Galaxy Close-Up)",
+    "Fornax A - NASA Science \u2014 1:1 Detail (Roman Fornax A Interacting Galaxies)",
+    "Fornax A - NASA Science \u2014 1:1 Detail (Roman Fornax A NGC 1317 close-up)",
+    "Galactic Center - NASA Science \u2014 1:1 Detail (GalaxyCenter)",
+    "Galactic Center - NASA Science \u2014 1:1 Detail (HerbigHaro)",
+    "Galactic Center - NASA Science \u2014 1:1 Detail (planetary_nebula1)",
+    "Galactic Center - NASA Science \u2014 1:1 Detail (planetary_nebula2)",
+    "Galactic Center - NASA Science \u2014 1:1 Detail (star-forming_region2)",
+    "Galactic Center - NASA Science \u2014 1:1 Detail (star-forming_region3)",
+    "Orion Nebula - NASA Science",
+    "Orion Nebula - NASA Science \u2014 1:1 Detail (Roman Orion Background Galaxy)",
+    "Orion Nebula - NASA Science \u2014 1:1 Detail (Roman Orion Main Chasm)",
+    "Orion Nebula - NASA Science \u2014 1:1 Detail (Roman Orion Protostar)",
+    "Orion Nebula - NASA Science \u2014 1:1 Detail (Roman Orion Smaller Chasm)",
+    "Orion Nebula - NASA Science \u2014 1:1 Detail (Roman Orion Star-Forming Region)",
+    "Portrait of a Galaxy in Flux - NASA Science",
+    "Searching for Dark Matter in Galaxy Cluster Abell 3128 - NASA Science",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science \u2014 1:1 Detail (GalaxyCenter)",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science \u2014 1:1 Detail (HerbigHaro)",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science \u2014 1:1 Detail (planetary_nebula1)",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science \u2014 1:1 Detail (planetary_nebula2)",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science \u2014 1:1 Detail (star-forming_region2)",
+    "NASA&#039;s Roman Reveals Milky Way Heart, Home of Monster Black Hole - NASA Science \u2014 1:1 Detail (star-forming_region3)",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science \u2014 1:1 Detail (Carina Little Jewel Box Close-Up)",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science \u2014 1:1 Detail (Roman Carina Background Galaxy)",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science \u2014 1:1 Detail (Roman Carina Cosmic Cliffs Close-Up)",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science \u2014 1:1 Detail (Roman Carina Embedded Stars)",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science \u2014 1:1 Detail (Roman Carina Planetary Nebula)",
+    "NASA&#039;s Roman Sees Stellar Melting Pot in Carina Nebula Complex - NASA Science \u2014 1:1 Detail (Roman Carina Star with Active Jet)",
+    "Roman First-Light Release (STScI-01M8YEM6DKGDVYNZAXYC0F3DBX)",
+    "Roman First-Light Release (STScI-01M90ZZTSTZEH4SZN6SVCJZVN4)",
+    "Roman First-Light Release (STScI-01M912197P56F57W76FA1F75HH)",
+    "Roman First-Light Release (Roman First 7)"
+  ],
+  "roman_roles": {
+    "galaxy_deep_field": 16,
+    "s5_milky_way_core": 13,
+    "nebula_starfield": 15
+  },
+  "roman_tiles_1024_count": 8,
+  "roman_archive_status": {
+    "mast_roman_obs_count": 685941,
+    "openuniverse2024_accessible": true,
+    "notes": [],
+    "openuniverse2024_sample_keys": [
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_LARGE_SNIa-normal.DUMP",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_LARGE_SNIa-normal.LIST",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_LARGE_SNIa-normal.README",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_NONIaMODEL0-0001_HEAD.FITS.gz",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_NONIaMODEL0-0001_PHOT.FITS.gz",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_NONIaMODEL0-0002_HEAD.FITS.gz",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_NONIaMODEL0-0002_PHOT.FITS.gz",
+      "openuniverse2024/roman/full/ROMAN+LSST_LARGE_SNIa-normal/ROMAN+LSST_NONIaMODEL0-0003_HEAD.FITS.gz"
+    ]
+  },
+  "extended_survey_counts": {
+    "wise_allwise": {
+      "DEV": 36,
+      "HOLDOUT": 36
+    },
+    "twomass_nir": {
+      "DEV": 36,
+      "HOLDOUT": 36
+    },
+    "spitzer_irac": {
+      "DEV": 17,
+      "HOLDOUT": 12
+    },
+    "herschel_fir": {
+      "DEV": 32,
+      "HOLDOUT": 23
+    },
+    "hst_wide": {
+      "DEV": 29,
+      "HOLDOUT": 22
+    }
+  },
+  "external_renderer_benchmark_count": 0
+}

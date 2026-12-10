@@ -777,3 +777,196 @@ Note anything closely overlapping our approach, for an eventual write-up.
   terms in a weighted sum.
 - The loop never modifies the evaluation framework, judges, HOLDOUT or
   thresholds.
+
+## New issues and priorities (user-authorised)
+
+### 1. Stars: realistic occlusion, extinction and brightness
+- Every star (foreground, disc stars, background stars) and every
+  background galaxy must have its brightness and colour set by the dust
+  along its actual line of sight to the camera, computed through the same
+  3D dust field as everything else:
+  - in front of the disc: full brightness, large PSF and spikes
+  - behind/inside the disc: dimmed and reddened by the line-of-sight
+    optical depth, with a smaller apparent PSF/spikes; invisible behind
+    thick dust
+  - background galaxies seen through the disc: visible through thin
+    regions, hidden behind dense lanes (as in real overlapping-galaxy
+    images)
+- PSF size, halo and diffraction spike length/brightness must follow the
+  star's observed (post-extinction) flux, using the same rules that
+  determine saturation and spike size in real instruments. Spikes never
+  appear on stars that are too faint after extinction.
+- Must update continuously as the camera moves (in fly and orbit modes),
+  including when flying into the disc: stars move from in front of dust to
+  behind it and dim smoothly.
+- Bug check: stars look different between orbit and fly camera modes.
+  Find out why and make both modes render the same stars identically.
+- Performance: per-star extinction via cheap lookups (e.g. precomputed or
+  cached optical depth along view rays, low-res τ maps, or GPU ray marches
+  amortised across frames). Measure the cost.
+- Look for other uses of the same system (e.g. dimming and reddening of
+  star clusters and HII regions behind lanes, background galaxies used as
+  a visual cue for dust depth).
+
+### 2. Light that feels like light
+- Physically based HDR pipeline: linear radiance, exposure, PSF-based
+  glare and bloom (from the optics/PSF model, not a generic blur), so
+  bright stars and cores glow like real images.
+- Reactive lighting: dust and gas respond to nearby light: reflection
+  nebulae (blue scattered light near young stars), illuminated cloud
+  edges, emission nebulae lit by their ionising stars, dust silhouettes
+  against bright backgrounds. Most visible at close range and inside the
+  disc.
+- Compare with HST/JWST nebula close-ups (Orion, Carina, Eagle, 30 Dor)
+  and Roman first images.
+
+### 3. Photorealistic artefacts (optional toggles, Mode A and B)
+- Diffraction spikes per instrument with correct structure (e.g. HST
+  4-spike, JWST 6+2-spike with hexagonal structure, ground-based telescopes
+  per their spider vanes), length and brightness scaling with flux,
+  chromatic structure where real.
+- Saturation and bleed trails (CCD column bleeding), halos and ghosts,
+  satellite trails (realistic width from the PSF, brightness variation and
+  glints, correct orientation and length), cosmic rays (in single exposures).
+- Match each against real examples from the reference library, per
+  instrument. Score them in the critique loop like any other feature.
+
+### 4. Micro-scale structure (top visual priority)
+The large-scale structure is broadly right; the small-scale structure is
+too repetitive, too round and artificial.
+- Replace round blobs for star-forming regions and nebulae with
+  hierarchical, irregular structure: clusters within complexes within
+  arm segments, following observed clustering (power-law two-point
+  correlation of young clusters); HII regions with irregular shapes,
+  shells, bubbles, ionisation fronts and filaments, not discs.
+- Use turbulence-like density fields (lognormal statistics, power-law power
+  spectra similar to measured ISM spectra) with anisotropy along arms; no
+  visible repetition or tiling at any scale.
+- Measure against high-res references (PHANGS-HST/JWST/MUSE, M51, M74,
+  M83, nebula close-ups): small-scale power spectra, structure functions,
+  clump size/shape/luminosity distributions, clustering statistics.
+  Add a "repetition" check (autocorrelation peaks, duplicate patterns).
+
+### 5. Dust: turbulent, not stripy
+- Research how dust structure is measured and simulated (ISM turbulence,
+  PHANGS-JWST dust/PAH maps showing filaments, feathers, bubbles and holes;
+  radiative transfer codes' dust models).
+- Dust should be multi-scale and turbulent: filaments, feathers/spurs at
+  angles to arms, clumps, holes and bubbles cleared by star formation,
+  irregular edges. Avoid regular parallel stripes.
+- Compare with references using power spectra, anisotropy (orientation
+  distribution of dust structures), filament width/contrast
+  distributions and covering fraction, per band.
+
+### 6. Mergers (major rework)
+- Research how mergers are properly simulated and rendered: classic
+  restricted three-body models (Toomre & Toomre 1972) for tails/bridges;
+  self-gravitating N-body (+ gas) simulations; public merger simulation
+  databases (e.g. GalMer) and merger snapshots from cosmological
+  simulations (TNG50, with SKIRT mocks where available).
+- Likely root cause: the current merger dynamics are too crude. Options to
+  evaluate:
+  - precomputed N-body merger snapshots (from a database or run offline,
+    e.g. GADGET-4/SWIFT or a custom N-body) used as the 3D scaffold, with
+    procedural detail added on top
+  - a GPU (WebGPU) N-body with softening, dark matter halo potentials and
+    dynamical friction, run once per merger configuration and cached
+  - in both cases: stars and gas evolve differently; star formation
+    triggered in compressed gas (bridges, nuclei, overlap regions); dust
+    follows the gas
+- References: Antennae, Mice (NGC 4676), Tadpole, Cartwheel, Arp atlas,
+  Galaxy Zoo mergers, HST interacting-galaxy images, sorted by stage and
+  mass ratio. Match tail lengths, widths, surface brightness, colours,
+  clumpy star formation along tails, and overall morphology per stage.
+- Mergers are scored as their own feature with their own physics checks
+  (tidal features consistent with the encounter geometry and stage).
+
+### 7. Performance (again)
+- Re-profile with the validated monitoring, focusing on: per-star
+  extinction, glare/bloom, close-range and interior views, mergers (N-body
+  cost), and turbulent dust at high zoom. Same targets as before: p50 ≤
+  16.7 ms, p99 ≤ 25 ms, no frame > 50 ms on the target Mac.
+
+### Priority order for the next iterations
+1. Orbit vs fly camera star inconsistency (bug).
+2. Micro-scale structure (star-forming regions, nebulae) and turbulent dust.
+3. Star extinction/occlusion + light/glare pipeline (followed by physically
+   based camera).
+4. Mergers rework.
+5. Photorealistic artefacts.
+6. Performance re-profiling (throughout; never trade away Mode A detail).
+
+## Physically based camera (user-authorised)
+One camera model used by both modes: Mode B sets it from each survey's
+real instrument; Mode A exposes it to the user.
+
+### Parameters
+- Aperture (telescope diameter): sets collecting area (brightness) AND
+  diffraction-limited resolution (PSF width ∝ λ / D). A larger aperture
+  should visibly sharpen the image.
+- Focal length / f-ratio: sets pixel scale and field of view.
+- Exposure time and number of stacked exposures: set signal and noise.
+- Detector: quantum efficiency per band, gain, full-well capacity
+  (saturation level), read noise, dark current, sky background.
+- Optics: obscuration and spider vanes (which set the diffraction spike
+  pattern), optional optical imperfections (halos, ghosts).
+- Presets: e.g. "Hubble ACS/WFC", "JWST NIRCam", "Roman WFI", "Euclid VIS",
+  "ground survey (Legacy Surveys/DECam)", "amateur telescope + camera",
+  "human eye (naked eye)". "Ideal space telescope" stays the Mode A default.
+
+### PSF from pupil geometry (Fourier optics)
+- Define each camera's pupil: aperture shape and diameter, central
+  obstruction, spider vanes (count, width, orientation), mirror segmentation
+  (e.g. JWST hexagonal segments), optional wavefront errors.
+- Compute PSF(λ) = |FFT(pupil(λ))|² and integrate over each band's
+  throughput to get a polychromatic PSF per band. Precompute into textures
+  (per camera preset and band), with high oversampling and enough extent
+  to capture long spikes and halos; recompute only when the camera
+  changes.
+- Diffraction spikes, Airy rings, halos and their colour fringing must come
+  from these PSFs, not hand-drawn shapes. Apparent spike length and halo
+  extent follow from each star's flux (after extinction) relative to the
+  noise/sky level and saturation.
+- Validate against published instrument PSFs (e.g. STPSF for HST/JWST/Roman,
+  TinyTim for HST) and real bright stars in the reference library.
+- For bright stars, render the PSF with a cheap sprite/texture lookup
+  (scaled by flux) so many spiky stars stay within the frame budget.
+
+### Consistency rules
+- Noise, saturation, bleed trails, diffraction spikes, halos and glare must
+  all follow from these parameters and each star's observed flux (after
+  dust extinction): a longer exposure means more stars saturate, longer
+  spikes and bleeds, lower relative noise. No independent "spike size" or
+  "noise" sliders that contradict the camera settings.
+- Mode B uses each survey's real camera configuration through the
+  forward model (unchanged rules: applied to a copy at comparison time).
+- In Mode A, "perfect optics/no noise" remains available and default for
+  the ideal-telescope look; realistic camera effects are optional toggles.
+
+### HDR and exposure
+- Render linear radiance in HDR (float buffers) throughout; tonemap only at
+  the end.
+- Tonemapping options: astronomical (Lupton asinh, survey conventions) and
+  cinematic (filmic/ACES-style). Keep colours consistent with calibration.
+- Auto exposure: metering modes (whole frame, centre-weighted, spot on the
+  target galaxy), based on a luminance histogram with percentile clipping,
+  and smooth temporal adaptation (eye-adaptation style, configurable speed)
+  so flying from dark space into a bright core adapts gradually without
+  flicker. Manual exposure override.
+- HDR display output where supported (e.g. WebGPU canvas extended
+  tone mapping with a float16 canvas format in browsers that support it),
+  with an SDR fallback.
+- Optional motion blur for fast flight (off by default).
+
+### Tests
+- Doubling aperture halves PSF width (at fixed wavelength) and increases
+  collected flux by 4×.
+- Doubling exposure doubles signal and improves SNR by √2 in the
+  sky-noise-limited regime.
+- Stars saturate at the full-well level, and the saturation radius and
+  spike length grow with flux as in real data (compare with reference
+  stars per instrument).
+- Auto exposure: no flicker on scripted fly-throughs; adaptation time
+  within the configured range.
+- Performance: the camera/HDR/auto-exposure pipeline stays within the
+  frame budget (histogram via GPU compute, reduced resolution).

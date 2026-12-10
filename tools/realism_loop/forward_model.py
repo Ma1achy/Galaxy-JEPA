@@ -75,7 +75,7 @@ SURVEY_PROFILES: dict[str, SurveyForwardProfile] = {
         sky_pedestal=(0.00068, 0.00107, 0.00183),
         sky_sigma=(0.01607, 0.02608, 0.04383),
         target_lag1_r=0.017,
-        shot_gain_e_per_unit=160.0,
+        shot_gain_e_per_unit=1150.0,
         spider_type="4vane_0deg",
         moffat_beta=3.0,
         spike_energy_frac=0.022,
@@ -551,9 +551,18 @@ def apply_mode_b_forward_model(
         signal = resampled_nmgy.astype(np.float64) * unit_scale
         sky_ped = prof.sky_pedestal[b_idx]
 
-        # 4. Source Poisson shot noise + spatially correlated coadd/drizzle sky noise
+        # 4. Source Poisson shot noise + spatially correlated coadd/drizzle sky noise:
+        # In real Lanczos-3 / Drizzle / IMCOM coadds (`target_lag1_r > 0.05`), detector shot noise enters on
+        # native exposures BEFORE resampling onto the coadd grid, so it shares the coadd correlation kernel
+        # (eliminating unphysical 1-px salt-and-pepper white shot speckle on coadded galaxies!).
         shot_var = np.maximum(signal, 0.0) / max(prof.shot_gain_e_per_unit, 1.0)
-        shot_noise = gen.standard_normal(signal.shape, dtype=np.float64) * np.sqrt(shot_var)
+        unit_corr_shot = generate_correlated_sky_noise(
+            rng=gen,
+            shape=(prof.cutout_px, prof.cutout_px),
+            sigma=1.0,
+            target_lag1_r=prof.target_lag1_r,
+        ).astype(np.float64)
+        shot_noise = unit_corr_shot * np.sqrt(shot_var)
         corr_sky_noise = generate_correlated_sky_noise(
             rng=gen,
             shape=(prof.cutout_px, prof.cutout_px),
