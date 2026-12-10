@@ -25,13 +25,16 @@
             <button id="btn-toggle-gui" type="button" class="mode-btn subtle" title="Hide All UI Chrome (H) / Inspector Only (Shift+H)">Hide UI [H]</button>
           </div>
           <div class="kv-grid">
-            <span class="k">Frame / CPU</span><span id="stat-fps" class="v">—</span>
-            <span class="k">Active Splats</span><span id="stat-splats" class="v">—</span>
-            <span class="k">LOD / Octree</span><span id="stat-pool" class="v">—</span>
+            <span class="k">Frame (rAF)</span><span id="stat-fps" class="v">—</span>
+            <span class="k">GPU Passes</span><span id="stat-gpu" class="v">—</span>
+            <span class="k">CPU / Drops</span><span id="stat-drops" class="v">—</span>
+            <span class="k">LOD Splats</span><span id="stat-splats" class="v">—</span>
+            <span class="k">Pool / Octree</span><span id="stat-pool" class="v">—</span>
             <span class="k">Morton Bricks</span><span id="stat-bricks" class="v">—</span>
             <span class="k">Camera</span><span id="stat-camera" class="v">—</span>
             <span class="k">Spectrum / λ</span><span id="stat-band" class="v">—</span>
           </div>
+          <canvas id="perf-sparkline" width="374" height="42" class="perf-sparkline" title="Rolling 240-frame rAF frame-time graph (green <=16.7ms 60FPS, amber <=25ms, red >50ms)"></canvas>
           <div id="debug-legend" class="debug-legend hidden"></div>
           <div id="controls-hint" class="controls-hint">
             L-Drag: Orbit · R-Drag / Shift+Drag: Pan · Wheel: Zoom (4096×) · [F]: Fly · [H]: Hide All UI

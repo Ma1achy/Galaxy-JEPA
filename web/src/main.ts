@@ -23,11 +23,17 @@ import {
   serializeGalaxyState,
 } from './photometric/export';
 import { ALL_SCENARIOS, findScenario } from './photometric/presets';
+import {
+  FramePerformanceMonitor,
+  type PerfMonitorSnapshot,
+} from './photometric/perf-monitor';
 import { type CorePresetId } from './photometric/procedural';
 import {
   PhotometricGalaxyRenderer,
   type BenchmarkSequenceResult,
+  type CpuStageTimingsMs,
   type FrameTelemetry,
+  type GpuPassTimingsMs,
 } from './photometric/renderer';
 import {
   isDynamicalMergerEnabled,
@@ -58,8 +64,27 @@ export interface GalaxyViewerApi {
     obs: ObsState;
     debug: DebugOverlayConfig;
     lastTelemetry: FrameTelemetry | null;
+    perfSnapshot: PerfMonitorSnapshot;
     guiHidden: boolean;
   };
+  getPerfSnapshot: () => PerfMonitorSnapshot;
+  resetPerfMonitor: () => void;
+  setContinuousRender: (enabled: boolean) => void;
+  recordScriptedRafSequence: (
+    cameras: CameraState[],
+    opts?: { warmupFrames?: number; measureContinuity?: boolean },
+  ) => Promise<{
+    snapshot: PerfMonitorSnapshot;
+    frames: Array<{
+      frameIndex: number;
+      rafTimestampMs: number;
+      rafDeltaMs: number;
+      cpu: CpuStageTimingsMs | undefined;
+      gpu: GpuPassTimingsMs | null | undefined;
+      activeSplats: number;
+    }>;
+    continuity: BenchmarkSequenceResult['continuity'];
+  }>;
   setPreset: (idOrRosseName: string | CorePresetId) => void;
   surpriseMe: () => void;
   setGuiVisible: (visible: boolean) => void;
@@ -238,11 +263,14 @@ async function boot(): Promise<void> {
 
   const statBackend = document.getElementById('stat-backend') as HTMLElement;
   const statFps = document.getElementById('stat-fps') as HTMLElement;
+  const statGpu = document.getElementById('stat-gpu') as HTMLElement | null;
+  const statDrops = document.getElementById('stat-drops') as HTMLElement | null;
   const statSplats = document.getElementById('stat-splats') as HTMLElement;
   const statPool = document.getElementById('stat-pool') as HTMLElement;
   const statBricks = document.getElementById('stat-bricks') as HTMLElement;
   const statCamera = document.getElementById('stat-camera') as HTMLElement;
   const statBand = document.getElementById('stat-band') as HTMLElement;
+  const perfSparkline = document.getElementById('perf-sparkline') as HTMLCanvasElement | null;
   const debugLegend = document.getElementById('debug-legend') as HTMLElement;
   const controlsHint = document.getElementById('controls-hint') as HTMLElement;
   const btnModeOrbit = document.getElementById('btn-mode-orbit') as HTMLButtonElement;
@@ -295,14 +323,16 @@ async function boot(): Promise<void> {
   };
 
   let dirty = true;
+  let continuousRender = false;
+  let scriptedRafActive = false;
   let paramsEpoch = 1;
   let interactiveScrub = false;
   let scrubSettleTimer: number | null = null;
   let savedCirrusBeforeIsolate = 0.14;
   let timelinePlaying = false;
   let lastTelemetry: FrameTelemetry | null = null;
-  let smoothedFps = 60.0;
   let lastHudUpdateMs = -1e9;
+  const perfMonitor = new FramePerformanceMonitor(240);
 
   const hierarchy = renderer.getHierarchy();
   const uiBridge = {
@@ -1605,8 +1635,135 @@ async function boot(): Promise<void> {
       obs,
       debug: debugCfg,
       lastTelemetry,
+      perfSnapshot: perfMonitor.getSnapshot(),
       guiHidden: viewportRoot.classList.contains('ui-cinema-hidden'),
     }),
+    getPerfSnapshot: () => perfMonitor.getSnapshot(),
+    resetPerfMonitor: () => perfMonitor.reset(),
+    setContinuousRender: (enabled) => {
+      continuousRender = Boolean(enabled);
+      if (continuousRender) markDirty();
+    },
+    recordScriptedRafSequence: async (cameras, opts) => {
+      if (cameras.length === 0) {
+        throw new Error('recordScriptedRafSequence requires at least 1 CameraState');
+      }
+      const warmup = Math.max(0, Math.floor(opts?.warmupFrames ?? 6));
+      scriptedRafActive = true;
+      try {
+        // Warm-up pass over real requestAnimationFrame callbacks so pipelines & LOD blocks settle
+        for (let w = 0; w < warmup; w++) {
+          await new Promise<void>((resolve) => {
+            requestAnimationFrame(() => {
+              Object.assign(camera, cameras[0]!);
+              renderer.render(
+                params,
+                camera,
+                obs,
+                false,
+                Boolean(debugCfg.showCriticalCaustics),
+                false,
+                paramsEpoch,
+              );
+              resolve();
+            });
+          });
+        }
+
+        perfMonitor.reset();
+        const frames: Array<{
+          frameIndex: number;
+          rafTimestampMs: number;
+          rafDeltaMs: number;
+          cpu: CpuStageTimingsMs | undefined;
+          gpu: GpuPassTimingsMs | null | undefined;
+          activeSplats: number;
+        }> = [];
+        let prevNow = -1;
+
+        // Prime t_0 rAF anchor so frameIndex=0..N-1 every have an exact consecutive rAF delta
+        await new Promise<void>((resolve) => {
+          requestAnimationFrame((now0) => {
+            performance.mark('galaxy_perf_seq_anchor');
+            prevNow = now0;
+            Object.assign(camera, cameras[0]!);
+            const tel0 = renderer.render(
+              params,
+              camera,
+              obs,
+              false,
+              Boolean(debugCfg.showCriticalCaustics),
+              false,
+              paramsEpoch,
+            );
+            lastTelemetry = tel0;
+            perfMonitor.recordRenderedRafFrame(
+              now0,
+              Boolean(tel0.hasTimestampQuery),
+              tel0.cpuStages,
+              tel0.gpuPasses,
+              tel0.hierarchy,
+              tel0.starfield,
+              tel0.activeSplatCount,
+            );
+            resolve();
+          });
+        });
+
+        for (let i = 0; i < cameras.length; i++) {
+          await new Promise<void>((resolve) => {
+            requestAnimationFrame((now) => {
+              performance.mark(`galaxy_perf_seq_frame_${i}`);
+              Object.assign(camera, cameras[i]!);
+              const tel = renderer.render(
+                params,
+                camera,
+                obs,
+                false,
+                Boolean(debugCfg.showCriticalCaustics),
+                false,
+                paramsEpoch,
+              );
+              lastTelemetry = tel;
+              perfMonitor.recordRenderedRafFrame(
+                now,
+                Boolean(tel.hasTimestampQuery),
+                tel.cpuStages,
+                tel.gpuPasses,
+                tel.hierarchy,
+                tel.starfield,
+                tel.activeSplatCount,
+              );
+              const dt = prevNow >= 0 ? now - prevNow : 0;
+              prevNow = now;
+              frames.push({
+                frameIndex: i,
+                rafTimestampMs: Number(now.toFixed(3)),
+                rafDeltaMs: Number(dt.toFixed(3)),
+                cpu: tel.cpuStages,
+                gpu: tel.gpuPasses,
+                activeSplats: tel.activeSplatCount,
+              });
+              resolve();
+            });
+          });
+        }
+
+        const snapshot = perfMonitor.getSnapshot();
+        let continuity: BenchmarkSequenceResult['continuity'] = null;
+        if (opts?.measureContinuity) {
+          const contRes = await renderer.benchmarkCameraSequence(params, cameras, obs, {
+            warmupFrames: 2,
+            measureContinuity: true,
+          });
+          continuity = contRes.continuity;
+        }
+        return { snapshot, frames, continuity };
+      } finally {
+        scriptedRafActive = false;
+        markDirty();
+      }
+    },
     setPreset: (id) => applyPreset(id),
     surpriseMe: () => runSurprise(),
     setGuiVisible: (visible) => setAllGuiVisible(visible),
@@ -1714,6 +1871,10 @@ async function boot(): Promise<void> {
   let lastFrameTime = performance.now();
 
   const tick = (now: number): void => {
+    if (scriptedRafActive) {
+      requestAnimationFrame(tick);
+      return;
+    }
     const dtSec = Math.min(Math.max((now - lastFrameTime) * 0.001, 0.001), 0.1);
     lastFrameTime = now;
 
@@ -1753,7 +1914,7 @@ async function boot(): Promise<void> {
       if (moved) dirty = true;
     }
 
-    if (dirty) {
+    if (dirty || continuousRender) {
       const wantOverlay = anyVectorOverlayActive(debugCfg, camera);
       const tel = renderer.render(
         params,
@@ -1765,6 +1926,15 @@ async function boot(): Promise<void> {
         paramsEpoch,
       );
       lastTelemetry = tel;
+      perfMonitor.recordRenderedRafFrame(
+        now,
+        Boolean(tel.hasTimestampQuery),
+        tel.cpuStages,
+        tel.gpuPasses,
+        tel.hierarchy,
+        tel.starfield,
+        tel.activeSplatCount,
+      );
       renderDebugOverlay(
         overlayCanvas,
         camera,
@@ -1777,18 +1947,37 @@ async function boot(): Promise<void> {
 
       dirty = tel.hierarchy.spawnsThisFrame > 0;
 
-      const instFps = 1000 / Math.max(tel.frameMs, 0.2);
-      smoothedFps = smoothedFps * 0.85 + instFps * 0.15;
-
-      // Throttle HUD DOM text reflows to ~8 Hz (125 ms) so UI layout never steals GPU/CPU frame budget!
-      if (now - lastHudUpdateMs >= 125 || lastHudUpdateMs < 0) {
+      // Throttle HUD DOM text & sparkline updates to ~7 Hz (140 ms) so UI layout never steals frame budget
+      if (now - lastHudUpdateMs >= 140 || lastHudUpdateMs < 0) {
         lastHudUpdateMs = now;
+        const snap = perfMonitor.getSnapshot();
         const h = tel.hierarchy;
         const sf = tel.starfield;
-        statFps.textContent = `${tel.frameMs.toFixed(1)} ms (CPU ${tel.cpuMs.toFixed(1)} ms · ~${Math.round(smoothedFps)} FPS)`;
-        statSplats.textContent = `${tel.activeSplatCount.toLocaleString()} (${(sf.baseStarCount + sf.dynamicPrimCount).toLocaleString()} stars/sub · oct L${sf.activeOctreeLevels})`;
+        const lod = snap.lodCounts;
+        if (snap.sampleCount > 0) {
+          statFps.textContent = `p50 ${snap.rafP50Ms.toFixed(1)} · p95 ${snap.rafP95Ms.toFixed(1)} · p99 ${snap.rafP99Ms.toFixed(1)} ms (${snap.fpsMean.toFixed(1)} FPS)`;
+        } else {
+          statFps.textContent = `CPU submit ${tel.cpuMs.toFixed(1)} ms (awaiting consecutive rAF)`;
+        }
+        if (statGpu) {
+          if (!snap.hasGpuTimestamps) {
+            statGpu.textContent = 'timestamps unsupported by browser';
+          } else if (snap.lastGpuPasses) {
+            const gp = snap.lastGpuPasses;
+            statGpu.textContent = `span ${snap.gpuSpanP50Ms.toFixed(1)}ms (sort ${gp.splatsCullSortMs.toFixed(1)} · rast ${gp.rasterMs.toFixed(1)} · vol ${gp.volumetricsMs.toFixed(1)} · sky ${gp.composeMs.toFixed(1)})`;
+          } else {
+            statGpu.textContent = 'sampling GPU queries…';
+          }
+        }
+        if (statDrops) {
+          statDrops.textContent = `CPU p50 ${snap.cpuP50Ms.toFixed(1)}ms · >16.7: ${snap.droppedOver16_7} · >25: ${snap.droppedOver25_0} · >50: ${snap.longFramesOver50_0} (LT ${snap.mainThreadLongTasksOver50_0})`;
+        }
+        statSplats.textContent = `L0:${lod.l0.toLocaleString()} L1:${lod.l1.toLocaleString()} L2:${lod.l2.toLocaleString()} L3+:${lod.l3Plus.toLocaleString()} ★:${(lod.baseStars + lod.octreeDynamic).toLocaleString()}`;
         statPool.textContent = `${h.residentBlocks * 4} LOD + ${sf.cachedCells} octree cells (hits ${h.cacheHits + sf.cellHits})`;
         statBricks.textContent = `${h.visibleBricks} vis / ${h.culledBricks} culled`;
+        if (perfSparkline) {
+          perfMonitor.renderGraphToCanvas(perfSparkline);
+        }
 
         if (camera.mode === 'fly') {
           const p = camera.flyPos ?? [0, 0, 0];
@@ -1801,6 +1990,8 @@ async function boot(): Promise<void> {
           obs.presentMode === 0 ? 'LINEAR nMgy' : obs.enableLensing ? 'LENSED HDR' : 'HDR';
         statBand.textContent = `${modeTag} · ${obs.bandLabels[0]}`;
       }
+    } else {
+      perfMonitor.notifyIdleTick();
     }
 
     requestAnimationFrame(tick);

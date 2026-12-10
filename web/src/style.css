@@ -288,3 +288,12 @@ body,
   --name-width: 46%;
   --width: 348px;
 }
+
+.perf-sparkline {
+  width: 100%;
+  height: 42px;
+  display: block;
+  border: 1px solid rgba(82, 108, 148, 0.32);
+  border-radius: 3px;
+  margin-top: 4px;
+}

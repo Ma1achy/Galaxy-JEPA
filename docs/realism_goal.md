@@ -40,6 +40,91 @@ procedural.
   Any change that improves Mode B scores by degrading Mode A (blurring,
   adding noise, removing detail) is not allowed.
 
+### Survey comparisons = sharp render, degraded only at comparison time
+- Always render Mode A (full-resolution, sharp) first. To compare with a
+  survey, make a COPY and pass it through that survey's full forward model
+  to produce Mode B, then compare Mode B with the survey cutouts.
+- The forward model is not a plain resize. It must:
+  1. convolve with the survey band's PSF (from the band registry, including
+     instrument diffraction spikes), sampled at the object's position
+  2. resample onto the survey's pixel grid (pixel scale, orientation,
+     sub-pixel offsets)
+  3. add the survey's sky background and noise (including correlated noise
+     for coadds), saturation/bleed for bright stars, and depth limits
+  4. apply the survey's exact stretch, format and compression
+  A plain downscale stays far sharper than real survey images and is not
+  allowed for comparisons.
+- Degradation happens ONLY at comparison time. The Mode A render, the
+  scene, splats, dust and all generator parameters are never blurred,
+  smoothed or simplified to improve a survey-match score.
+- If Mode B fails to match surveys, fix either the galaxy structure (in a
+  way that keeps or improves Mode A detail), or the forward model if the
+  forward model itself is wrong. Never fix it by reducing Mode A detail.
+- What survey comparisons can and can't tell you:
+  - Use them for large-scale properties: overall shape, colours,
+    brightness profiles, dust lanes, arm structure, merger morphology,
+    bright-star appearance.
+  - They cannot judge detail finer than the survey resolves. Fine
+    detail is judged only against the high-resolution reference set.
+- Consistency check (run at every milestone): Mode A degraded through each
+  survey's forward model must be statistically consistent with that
+  survey's real HOLDOUT images, while Mode A itself meets the
+  high-resolution detail metrics. Both must pass; neither may be traded
+  for the other.
+- Add a test: render Mode A, run the forward model, and assert Mode A's
+  pixels and detail metrics are unchanged afterwards (the forward model
+  must never modify its input).
+
+### Mode A target: an ideal space telescope at every scale
+Mode A should look like a deep, high-fidelity image from a space telescope
+(Hubble / JWST / Roman quality or better) at EVERY zoom level, as if a
+telescope with enough resolution were always available for the current
+view.
+- Effective resolution follows zoom: at any scale, structure should be
+  resolved down to ~1–2 screen pixels, like a diffraction-limited space
+  telescope whose pixel scale matches the current view. Detail must never
+  "run out" or turn soft as you zoom.
+- Look: deep, low-noise, high-dynamic-range space-telescope imagery: crisp
+  star-forming knots, fine dust filaments and lanes, resolved star clusters
+  and, at close range, resolved individual stars; sharp but not aliased.
+- Optional "telescope optics" toggle for Mode A: an idealised space
+  telescope PSF scaled to the screen pixel (very tight core, optional
+  instrument-style diffraction spikes on bright stars, e.g. HST or JWST
+  style). Off = perfect optics. Never a survey PSF; those belong to Mode B.
+- Colour: match HST/JWST/Euclid/Roman-style colour composites for the
+  selected bands (rich, deep colour with high dynamic range), consistent
+  with the calibrated colours checked elsewhere.
+
+### Raise the baseline, not just protect it
+- The Mode A detail metrics are now targets, not just a floor: at each
+  scale checkpoint, renders must reach the detail statistics of HST/JWST
+  (and Roman, when available) reference images at the same physical scale:
+  small-scale power spectrum, clump/cluster size and luminosity
+  distributions, filament width and contrast, arm and spur widths, number
+  of resolved features per area.
+- Add "Mode A fidelity" as a tracked feature in realism_state.md with its own
+  scorecard per checkpoint (S1–S5), and include it in the next-target
+  selection like any other feature.
+- High-resolution reference set: prioritise PHANGS-HST/JWST, PHAT (M31),
+  PHATTER (M33), HST/JWST imaging of nearby galaxies, ESA/Hubble and
+  ESA/Webb full-resolution releases, Euclid ERO, and Roman first-light /
+  prompt data as it becomes public. Compare at matched physical scale and
+  full resolution (crop tiles; never downsample references).
+- Beyond the resolution of any real data (deep zoom, interior close-ups),
+  procedural detail must continue the statistics measured at the finest
+  real scales (e.g. clump/cluster distributions, filament structure,
+  stellar density) in a physically consistent way, so there's no visible
+  change in "look" when crossing from data-supported to extrapolated
+  scales. Check this with a continuous zoom test, and judge the
+  extrapolated range for plausibility and consistency (labelled
+  unverifiable, as before).
+
+### Rules (unchanged, restated)
+- Mode B (survey-matched) is always made by degrading a COPY of Mode A
+  through the survey forward model at comparison time.
+- Nothing may reduce Mode A detail, resolution or fidelity to improve any
+  other score or performance.
+
 ## Scale checkpoints (fixed camera paths, used for visual, physics and perf)
 - S1 Distant: whole galaxy small in frame.
 - S2 Galaxy-filling: survey-like framing.
@@ -113,6 +198,47 @@ Rules:
   (never seen during tuning). Aim for ≥50 HOLDOUT images per category where
   data allows. Rotate in a fresh HOLDOUT slice after 3 uses.
 - Cache locally with a manifest.
+
+### Visual references from other renderers and simulations
+These are visual references only: never ground truth for physics,
+colours or calibration, and never part of HOLDOUT "real" sets.
+
+1. Space renderers (experience and visual benchmark):
+   - SpaceEngine, Gaia Sky (open source), OpenSpace (open source),
+     Celestia, Universe Sandbox, Elite Dangerous galaxy views.
+   - Use for: flight feel, distance-scaled speed, LOD transitions without
+     popping, interior/in-disc views, UI patterns, and (open-source ones)
+     reading their code for rendering and performance techniques.
+   - Do NOT tune Mode A to match their appearance; they're approximations
+     too. Match real observations instead.
+   - Copyright: screenshots and assets are for internal comparison only.
+     Never copy their assets or include their images in anything published.
+     Record source and licence in the manifest.
+
+2. Benchmark category in blind judge tests:
+   - Add renders from these tools (matched framing, same processing) as a
+     third category alongside real HOLDOUT images and our renders.
+   - Report their fool rate next to ours. Milestone: our Mode A fool rate
+     exceeds theirs for the same categories.
+
+3. Simulation-based mock images (references for views no telescope can
+   take: inside the disc, arbitrary angles, sub-resolution close-ups):
+   - TNG50 / Illustris / Auriga / FIRE galaxies post-processed with SKIRT
+     or similar radiative transfer codes (published mock image sets, or
+     generate a few ourselves).
+   - Use for 3D structure, edge-on/interior appearance and dust geometry,
+     and as a sanity check alongside the physics checklist. Note that
+     simulations have their own resolution limits and known biases.
+
+4. Data-informed illustrations (artistic guidance only):
+   - e.g. NASA/JPL-Caltech (R. Hurt) Milky Way illustration, ESA Gaia
+     Milky Way illustrations.
+   - Use for overall layout and look of the Milky Way-like interior views.
+     Lowest weight of all references.
+
+Priority when references disagree: real calibrated observations >
+full-resolution space-telescope releases > simulation mocks >
+illustrations > other renderers.
 
 ## Phase 3: Forward model (before tuning galaxy features)
 Implement Mode B fully (see Render modes). If renders differ from references
@@ -403,3 +529,141 @@ consecutive milestones; report what's still failing and why.
       performance metric across the last 10 milestones, AND all logged
       blockers retried at least 3 times.
   In either case write docs/realism_reports/final.md before ending.
+
+## Mode A sharpness, detail & high-resolution reference rules (user-authorised)
+Mode A is the product and must never be degraded (blurred, smoothed,
+downsampled, contrast-crushed, or contaminated by Mode B survey
+degradation).
+
+### Mode A sharpness/detail hard constraint
+- Maintain an automated sharpness/detail metric suite for Mode A across
+  `S2–S5`:
+  1. high-frequency power (radially averaged 2D power spectrum above a
+     fixed spatial frequency);
+  2. gradient energy;
+  3. Laplacian variance;
+  4. number of distinct resolved features (clumps, star clusters/stars,
+     filaments) per unit area.
+- Mode A detail metrics are a **hard constraint** like performance: any
+  change that lowers them at any checkpoint `S2–S5` (beyond noise) must be
+  reverted, even if Mode B or other scores improve.
+- Performance work must never reduce native render resolution, DPR/scale,
+  texture/volume resolution, LOD depth, or splat/dust detail. Find
+  algorithmic optimisations instead.
+
+### High-resolution references for Mode A (never downsampled)
+Mode A must be compared **ONLY** with high-resolution references, never
+with coarse survey cutouts (survey cutouts are used only for Mode B).
+Maintain a dedicated HIGH-RES Mode A reference set (`DEV` / `HOLDOUT`
+split, cached locally at full native resolution, never downsampled):
+- **Calibrated FITS for quantitative checks:** PHANGS-HST and PHANGS-JWST
+  mosaics; Hubble Legacy Archive / MAST HST imaging of nearby galaxies;
+  PHAT (M31) and PHATTER (M33) mosaics (resolved stars, for deep zoom);
+  JWST nearby-galaxy programmes; Euclid Early Release Observations.
+- **Full-resolution processed images for visual look and Mode A judge
+  tests:** ESA/Hubble and ESA/Webb image releases (large TIFFs/PNGs,
+  CC BY 4.0, credit recorded in manifest), NASA/STScI full-resolution
+  releases, Euclid ERO images. These are the right appearance target for
+  Mode A as a display product, and must never be used for flux/colour
+  calibration.
+- **Interior / Milky Way (`S5`):** high-resolution Galactic plane surveys
+  (e.g. DECaPS, VVV, Spitzer GLIMPSE) plus all-sky panoramas.
+- **Nebula close-ups at full resolution:** Orion, Carina, Eagle (M16), and
+  30 Doradus from HST/JWST.
+- Always compare at matched physical scale and matched output resolution:
+  render Mode A at the reference's native pixel count (or crop full-res
+  native tiles rather than shrinking/downsampling references to fit).
+
+### Mode A judges and critics
+- Feedback and scoring judges for Mode A use **only** the high-resolution
+  reference set, at full native resolution (crop native-resolution tiles
+  if needed rather than downsampling).
+- Visual critics for Mode A must be instructed explicitly:
+  `"Penalise blur, lack of fine structure and soft edges as strongly as any other flaw. The target is the sharpness and detail of HST/JWST images."`
+- Survey cutouts are used **only** for Mode B.
+
+## Additional priorities (user-authorised)
+
+### 1. Reference coverage: every telescope and survey, high quality
+- Build the reference set across ALL supported instruments, at full
+  resolution: GALEX, SDSS, Legacy Surveys/DESI, HSC, HST (ACS/WFC3), JWST
+  (NIRCam/MIRI), Euclid (VIS/NISP), Spitzer, WISE, Herschel, Roman (when
+  available), plus ESA/Hubble, ESA/Webb and Euclid ERO full-resolution
+  releases for the look of Mode A.
+- For each instrument/survey: at least 30 DEV + 30 HOLDOUT references
+  spanning galaxy types, inclinations and features, including dust lanes,
+  bright stars and busy backgrounds.
+- Colour matching per survey: compare colour–colour distributions,
+  colour gradients and component colours (bulge, arms, HII regions, dust
+  lanes, stars) between renders and references in calibrated units, and
+  check that each survey's composite colour mapping follows that survey's
+  published conventions. Colour mismatches are scored like structural ones.
+- Structure matching: every physical structure in the references (arms,
+  bars, rings, dust lanes, HII regions, bulge shapes, outer discs, tidal
+  features, background galaxies, bright saturated stars) must have a
+  counterpart that matches in shape, scale, contrast and colour, and is
+  astrophysically justified under the physics checklist.
+
+### 2. Seamless flight (SpaceEngine-like) and close-range performance
+Goal: free flight anywhere, from far outside the galaxy to inside the disc,
+with no lag, hitching or popping, at every point along the way.
+- Flight controls: free 6-DOF fly mode plus an orbit mode; smooth
+  acceleration/deceleration; speed that scales automatically with distance
+  to the nearest structure (logarithmic), so the same controls work from
+  100 kpc to 1 pc; "go to" (click a target to fly there smoothly); no
+  clipping into splats.
+- Streaming detail: prefetch LOD/detail ahead of the camera along its
+  velocity; generation and tree updates in workers; per-frame work budgets
+  so nothing blocks rendering.
+- Smoothness targets on the target Mac (Chrome/WebGPU), measured on
+  scripted fly-throughs S1–S6 including fast flights into and along the
+  disc: p50 ≤ 16.7 ms, p99 ≤ 25 ms, no frame > 50 ms, no main-thread long
+  tasks > 50 ms, no GC pauses visible as hitches.
+- Close range and interior are the priority: overdraw from large nearby
+  splats, near-plane handling, dust ray-march cost and LOD churn when
+  moving fast. Profile these first.
+- Never fix performance by reducing native resolution or detail (existing
+  rule).
+
+### 3. Fix performance monitoring (trustworthy telemetry)
+- Audit the FPS counter and frame-time measurement (CPU submit time vs
+  actual frame time; wrong averaging; vsync caps or throttled
+  background/headless tabs; non-rAF timers; missing/misread GPU timestamp
+  queries).
+- Replace it with: frame times from rAF timestamps (rolling p50/p95/p99 +
+  a small frame-time graph), GPU time per pass via timestamp queries (when
+  supported; report clearly when not), CPU time per frame, splat counts per
+  LOD level, and dropped/long frames.
+- Validate it: compare against Chrome DevTools Performance recordings on
+  the same camera path. Numbers must agree within ~5%. Document the check.
+- The automated perf suite must use the same validated measurements, run
+  in a real (non-throttled) browser window, and record results in
+  realism_state.md.
+
+### 4. GUI redesign
+- Replace the current mess of sliders and panels with ONE collapsible side
+  panel, organised into clearly labelled sections, for example:
+  Galaxy (type/preset, structure) · Stars & populations · Dust & gas ·
+  View (survey/band, Mode A/B, tonemap) · Camera & flight · Performance.
+- Sensible defaults; advanced settings hidden under "Advanced" in each
+  section; presets at the top; search/filter for settings.
+- Remove the camera-controls info panel. Replace it with a compact help
+  overlay (press ? or H) and tooltips.
+- Optional pop-out/floating windows (draggable, dockable back into the
+  panel) for performance telemetry, band/spectrum view and comparison with
+  reference images.
+- A clean "presentation" mode that hides all UI (toggle with a key).
+- Keyboard shortcuts for common actions, listed in the help overlay.
+- Visual style: minimal, dark, consistent spacing and typography, readable
+  over the render; no overlapping panels.
+- Add the GUI to the visual critique loop: a UI critic reviews screenshots
+  for clarity, organisation and consistency each time the UI changes.
+
+### 5. Priority order for the next iterations
+1. Complete Mode A sharpness/detail restoration & baseline, and fix
+   performance monitoring (so all later perf numbers are trustworthy).
+2. Close-range / interior performance and seamless SpaceEngine-like flight.
+3. Reference coverage across all instruments (`≥30 DEV + ≥30 HOLDOUT` each,
+   full resolution) + colour and structure matching per survey.
+4. Single-panel GUI redesign + UI visual critic.
+Then continue the normal loop under all rules.

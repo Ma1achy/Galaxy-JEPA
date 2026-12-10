@@ -479,12 +479,7 @@ fn main(
             env_emit = king * gran;
             env_tau = 0.0;
           } else if (arch == ARCHETYPE_POINT_STAR) {
-            let q_taper_pt = select(1.0, smoothstep(p.mu_qmax.w, p.mu_qmax.w * 0.72, q_3d), is_full_scene);
-            env_emit = select(
-              0.84 * 1.35 * exp(-0.675 * q_3d) + 0.16 * 0.32 * exp(-0.16 * q_3d),
-              exp(-0.5 * q_3d) * q_taper_pt,
-              is_full_scene,
-            );
+            env_emit = 0.84 * 1.35 * exp(-0.675 * q_3d) + 0.16 * 0.32 * exp(-0.16 * q_3d);
             env_tau = 0.0;
           } else {
             let phase = phase_from_seed_u32(bitcast<u32>(p.a_row2.w));

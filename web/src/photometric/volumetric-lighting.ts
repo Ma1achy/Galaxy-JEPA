@@ -404,8 +404,8 @@ export class VolumetricLightingCompiler {
       }
     }
 
-      // Add top OB Super-Star Clusters (blue reflection nebulae!) & Giant H II Rosettes along spiral arms / rings
-    const anchorBoost = 1.15;
+    // Add top OB Super-Star Clusters (blue reflection nebulae!) & Giant H II Rosettes along spiral arms / rings
+    const anchorBoost = 2.15;
     for (let i = 0; i < this.topObHiiAnchors.length && nCand < this.candidates.length; i++) {
       const a = this.topObHiiAnchors[i]!;
       const isOb = a.kind === 1;

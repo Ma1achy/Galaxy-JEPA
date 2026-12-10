@@ -478,11 +478,10 @@ fn eval_deep_field_shell_3d(
         // Exact cosmological AB f_nu Tolman surface-brightness dimming: I_nu ~ (1 + z)^-3!
         let tolman = 1.0 / pow(1.0 + z_gal, 3.0);
 
-        // Apparent angular resolution gate: galaxies spanning < 5.5 px radius render as smooth unresolved
-        // ellipses/streaks (ZERO miniature cartoon pinwheel spirals!), resolving arms smoothly only on deep zoom!
+        // Sub-pixel Nyquist anti-aliasing gate only below 2 px radius (keeps Mode A HST/JWST deep-field sharp!)
         let r_gal_px = gal_ang_rad * px_per_rad;
-        let res_arm_gate = smoothstep(5.5, 12.5, r_gal_px);
-        let res_knot_gate = smoothstep(9.0, 20.0, r_gal_px);
+        let res_arm_gate = smoothstep(2.0, 4.5, r_gal_px);
+        let res_knot_gate = smoothstep(4.0, 9.0, r_gal_px);
 
         var bulge_i = 1.45 * exp(-2.35 * pow(r_bulge, 0.66));
         var disc_i = exp(-1.32 * r_disc);
@@ -725,10 +724,10 @@ fn planck_fnu_norm_v(teff_k: f32, lam_um: f32) -> f32 {
   let b_lam = pow(0.55 / lam, 3.0) * (exp(xv) - 1.0) / max(exp(x) - 1.0, 1e-12);
   // Kurucz UV metal line blanketing below 0.36 um for cool/solar stars (T_eff < 8500 K)
   var uv_blanket = 1.0;
-  if (lam < 0.36 && teff_k < 9500.0) {
+  if (lam < 0.34 && teff_k < 9500.0) {
     let t_ratio = clamp(5800.0 / max(teff_k, 2800.0), 0.3, 2.5);
-    let dl = (0.36 - lam) / 0.14;
-    let tau_bl = 1.65 * dl * dl * pow(t_ratio, 3.4);
+    let dl = (0.34 - lam) / 0.14;
+    let tau_bl = 0.78 * dl * dl * pow(t_ratio, 3.2);
     uv_blanket = exp(-min(tau_bl, 18.0));
   }
   return b_lam * uv_blanket;
@@ -931,11 +930,10 @@ fn eval_milky_way_stars_shell_3d(
         let d_px = (p_px - star_proj.xy) * d_px_scale;
         let u_bright = u32_to_u01(h2.x);
         let s_spec = star_teff_rgb_3band(u32_to_u01(h2.y));
-        // Steep power-law magnitude distribution: rare bright stars + sparse faint field stars
-        let lum = lum_scale * lum_persp * s_spec.w * (0.018 + 4.8 * pow(u_bright, 7.2));
+        let lum = lum_scale * lum_persp * s_spec.w * (0.078 + 3.0 * pow(u_bright, 5.2));
         let s_rgb = s_spec.xyz;
-        let is_prom = u_bright > 0.84;
-        let star_sp_str = select(0.0, spike_str, u_bright > 0.86);
+        let is_prom = u_bright > 0.78;
+        let star_sp_str = select(0.0, spike_str, u_bright > 0.82);
         let eff_rings = select(0.0, star_rings, is_prom);
         let eff_bleed = select(0.0, ccd_bleed, is_prom);
         acc = acc + eval_diffraction_psf_ex(
@@ -1190,16 +1188,16 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     var i_mw_fg = vec3<f32>(0.0);
     if (obs.sky_cfg.y > 0.5) {
       i_bg = i_bg + eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 240.0, p_px, px_per_rad, 84.0, 0.018, 0.14, 3u, 0.0, 0.0, 0.0, lam_um, seed ^ 0x27d4eb2du,
+        eye_3d, dir_unlens, 240.0, p_px, px_per_rad, 96.0, 0.055, 0.18, 3u, 0.0, 0.0, 0.0, lam_um, seed ^ 0x27d4eb2du,
       );
       i_bg = i_bg + eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 88.0, p_px, px_per_rad, 44.0, 0.016, 0.24, 2u, 0.35, 0.0, 0.0, lam_um, seed ^ 0x6a09e667u,
+        eye_3d, dir_unlens, 88.0, p_px, px_per_rad, 50.0, 0.045, 0.28, 2u, 0.35, 0.0, 0.0, lam_um, seed ^ 0x6a09e667u,
       );
       i_bg = i_bg + eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 64.0, p_px, px_per_rad, 9.0, 0.018, 0.85, spike_mode, spike_str * 0.65, star_rings * 0.75, ccd_bleed * 0.75, lam_um, seed ^ 0x3c6ef372u,
+        eye_3d, dir_unlens, 64.0, p_px, px_per_rad, 9.0, 0.042, 0.85, spike_mode, spike_str * 0.65, star_rings * 0.75, ccd_bleed * 0.75, lam_um, seed ^ 0x3c6ef372u,
       );
       i_mw_fg = eval_milky_way_stars_shell_3d(
-        eye_3d, dir_unlens, 28.0, p_px, px_per_rad, 5.5, 0.018, 1.55, spike_mode, spike_str, star_rings, ccd_bleed, lam_um, seed ^ 0x85ebca6bu,
+        eye_3d, dir_unlens, 28.0, p_px, px_per_rad, 5.5, 0.040, 1.50, spike_mode, spike_str, star_rings, ccd_bleed, lam_um, seed ^ 0x85ebca6bu,
       );
     }
 

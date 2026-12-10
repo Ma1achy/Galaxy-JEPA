@@ -1211,7 +1211,8 @@ export function emitDiffuseStellarSubsystem(
         u1: dRec[o + 8] ?? 0.0,
         tauV0: 0,
         microDetail: 0,
-        dustOrNeb: 0,
+        // Leaky-HII Diffuse Ionised Gas (DIG) Balmer emission on young <20 Myr arm sheets (zero added splat width!)
+        dustOrNeb: (dRec[o + 7] ?? 9.5) < 7.3 ? 0.22 : 0,
         clsId: (dRec[o + 9] ?? 0) > 0.5 ? 1 : 0,
         component: SplatComponent.DISC,
         archetype: SplatArchetype.DIFFUSE_STELLAR,

@@ -151,7 +151,7 @@ export const SURVEY_PRESETS: Record<BuiltinSurveyId, SurveyPresetConfig> = {
     displayGain: 0.48,
     luptonQ: 9.2,
     defaultSpikeMode: 'hst_4vane',
-    halphaNarrowbandWeight: 1.05,
+    halphaNarrowbandWeight: 1.95,
     description:
       'Hubble Heritage Rector+07 recipe: warm golden-ivory bulges, sapphire OB clusters & Balmer ruby-rose H II shells',
   },

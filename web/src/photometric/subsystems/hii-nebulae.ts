@@ -309,29 +309,28 @@ export function emitHiiNebulaeSubsystem(
           q = quatFromTangentAndNormal(-sB * chi, cB * chi, 0);
         }
       } else if (ctx.armsEff > 0 && (p.irregularMode ?? 0) < 0.35) {
-        // Roberts (1969) / Egusa+09 Downstream H II Complexes + Diffuse Ionised Gas (DIG, ~33% of splats)
-        // + Multi-Scale Jeans Clumping / Gaps + Smooth Bar-Interior Continuity (ZERO circular UV black hole!)
+        // Roberts (1969) / Egusa+09 Downstream H II Complexes + Multi-Scale Jeans Clumping / Gaps
+        // (100% crisp compact Stromgren H II shells/pillars; smooth DIG lives on diffuse-stellar thin-disc splats!)
         const aBlend = Math.pow(Math.min(Math.max(p.armStrength, 0.0), 1.0), 0.72);
         const bTip = barTipRadius(ctx);
         const rMin = 0.12;
         const rDraw = rMin + (2.95 - rMin) * Math.pow(u1, 0.82);
-        const isDig = i % 3 === 0;
         let tang = 0;
         let shockMod = 1.0;
 
         if (ctx.wFlocc > 0.15 && u2 < 0.72 * ctx.wFlocc && ctx.flocWavelets.length > 0) {
           const fw = ctx.flocWavelets[i % ctx.flocWavelets.length]!;
-          const dPhi = (u1 * 2.0 - 1.0) * fw.dPhiHalf * (isDig ? 1.55 : 1.15);
+          const dPhi = (u1 * 2.0 - 1.0) * fw.dPhiHalf * 1.15;
           const phi = fw.phi0 + dPhi;
           const rFl = Math.max(
             0.14,
-            fw.r0 * Math.exp(chi * dPhi * fw.tanPitchLocal) + 0.016 + g1 * fw.sigR * (isDig ? 0.95 : 0.45),
+            fw.r0 * Math.exp(chi * dPhi * fw.tanPitchLocal) + 0.016 + g1 * fw.sigR * 0.45,
           );
           x = rFl * Math.cos(phi);
           y = rFl * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, rFl, phi) + g2 * (isDig ? 0.052 : 0.020);
+          z = evalDiscWarpZ(ctx, rFl, phi) + g2 * 0.020;
           tang = evalFlocculentResponse(ctx, rFl, phi, 0.016).tangentAngle;
-        } else if (!isDig && u2 < 0.24 * aBlend && ctx.spurs.length > 0) {
+        } else if (u2 < 0.24 * aBlend && ctx.spurs.length > 0) {
           const sIdx = i % ctx.spurs.length;
           const sBimodal = uPareto < 0.4 ? 0.06 + 0.22 * u1 : 0.56 + 0.40 * u1;
           const pt = evalSpurPoint(ctx, sIdx, sBimodal, -chi * 0.022);
@@ -344,18 +343,16 @@ export function emitHiiNebulaeSubsystem(
         } else {
           const armK = i % ctx.armsEff;
           const kin = evalSpiralKinematics(ctx, rDraw);
-          const phaseHii = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tHiiDyn + (isDig ? 0.22 : 0.0));
+          const phaseHii = kin.dustPhaseRad + kin.driftPerUnitTime * (0.24 + tHiiDyn);
           const phiTarget = spiralArmAngleAtR(ctx, armK, rDraw, phaseHii);
           const scatterPhi =
-            ((0.038 + 0.095 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) *
-            (2.2 - 1.15 * aBlend) *
-            (isDig ? 2.4 : 1.0);
+            ((0.036 + 0.090 * p.flocc) / Math.max(ctx.armsEff * 0.5, 1)) *
+            (2.2 - 1.15 * aBlend);
           const phiDisc = 2.0 * Math.PI * u2;
-          const armConfine = isDig ? aBlend * 0.68 : aBlend;
-          const phi = phiDisc + armConfine * wrapAnglePi(phiTarget + g1 * scatterPhi - phiDisc);
+          const phi = phiDisc + aBlend * wrapAnglePi(phiTarget + g1 * scatterPhi - phiDisc);
           x = rDraw * Math.cos(phi);
           y = rDraw * Math.sin(phi);
-          z = evalDiscWarpZ(ctx, rDraw, phi) + g2 * (isDig ? 0.056 : 0.022);
+          z = evalDiscWarpZ(ctx, rDraw, phi) + g2 * 0.022;
           const pitchLoc = Math.atan(ctx.tanPitch * (ctx.arms[armK]?.pitchMult ?? 1));
           tang = phi + chi * (Math.PI * 0.5 - pitchLoc);
           shockMod = 1.0 - aBlend + aBlend * (0.28 + 0.85 * kin.shockGate);
@@ -366,9 +363,7 @@ export function emitHiiNebulaeSubsystem(
         // Multi-scale Jeans fragmentation & gap modulation (breaks uniform stencil arm ribbons into clumpy complexes!)
         const jeans1 = 0.5 + 0.5 * Math.sin(rCur * 4.7 + 2.0 * phiCur + (seed % 97) * 0.13);
         const jeans2 = 0.5 + 0.5 * Math.cos(rCur * 9.3 - 3.0 * phiCur + (seed % 53) * 0.29);
-        const clumpGapMod = isDig
-          ? 0.72 + 0.55 * jeans1
-          : Math.max(0.08, Math.pow(0.58 * jeans1 + 0.42 * jeans2, 1.85) * 1.95);
+        const clumpGapMod = Math.max(0.08, Math.pow(0.58 * jeans1 + 0.42 * jeans2, 1.85) * 1.95);
         // Soft mid-bar shear suppression instead of a hard rMin circular void!
         const barShearMod =
           1.0 -
@@ -377,12 +372,8 @@ export function emitHiiNebulaeSubsystem(
             smoothstep01(0.16, 0.34, rCur) *
             (1.0 - smoothstep01(0.72 * bTip, 1.04 * bTip, rCur));
         const outerFade = 1.0 - smoothstep01(2.35, 3.05, rCur);
-        const massDraw = isDig
-          ? 0.88 + 0.65 * uPareto
-          : 0.24 + 3.6 * Math.pow(uPareto, 3.3) * (1.0 + 1.3 * vdi);
-        size = isDig
-          ? (0.048 + 0.052 * uPareto) * (1.0 + 0.35 * vdi)
-          : (0.012 + 0.028 * Math.pow(uPareto, 2.2)) * (1.0 + 0.55 * vdi);
+        const massDraw = 0.24 + 3.6 * Math.pow(uPareto, 3.3) * (1.0 + 1.3 * vdi);
+        size = (0.011 + 0.026 * Math.pow(uPareto, 2.2)) * (1.0 + 0.55 * vdi);
         weight =
           massDraw *
           shockMod *
@@ -419,7 +410,7 @@ export function emitHiiNebulaeSubsystem(
       scratch[o + 4] = weight;
       scratch[o + 5] = age;
       scratch[o + 6] = logZ;
-      scratch[o + 7] = i % 3 === 0 ? 1.0 : 0.0; // DIG flag (1 = Diffuse Ionised Gas, 0 = Stromgren H II shell)
+      scratch[o + 7] = 0.0;
       scratch[o + 8] = q[0];
       scratch[o + 9] = q[1];
       scratch[o + 10] = q[2];
@@ -442,10 +433,9 @@ export function emitHiiNebulaeSubsystem(
     const rSize = scratch[o + 3] ?? 0.025;
     const rAge = scratch[o + 5] ?? 6.25;
     const rLogZ = scratch[o + 6] ?? 0.0;
-    const isDigSplat = (scratch[o + 7] ?? 0) > 0.5;
 
     // Register bright Giant H II anchors (`kind = 2`) for deep-zoom ionizing OB trapezia & pillars!
-    if (!isDigSplat && ctx.anchors.length < 1600 && rSize >= 0.018 && entrance > 0.35) {
+    if (ctx.anchors.length < 1600 && rSize >= 0.016 && entrance > 0.35) {
       ctx.anchors.push({
         x: rx,
         y: ry,
@@ -462,20 +452,20 @@ export function emitHiiNebulaeSubsystem(
       x: rx,
       y: ry,
       z: rz,
-      sx: rSize * (isDigSplat ? 1.45 : 1.22),
-      sy: rSize * (isDigSplat ? 1.18 : 0.92),
-      sz: rSize * (isDigSplat ? 1.15 : 0.76),
+      sx: rSize * 1.22,
+      sy: rSize * 0.92,
+      sz: rSize * 0.76,
       qx: scratch[o + 8] ?? 0,
       qy: scratch[o + 9] ?? 0,
       qz: scratch[o + 10] ?? 0,
       qw: scratch[o + 11] ?? 1,
       lum1e6Lsun: lum,
-      u0: isDigSplat ? Math.min(rAge + 0.16, 6.62) : rAge,
+      u0: rAge,
       u1: rLogZ,
       // Keep dust extinction strictly in `ARCHETYPE_FRACTAL_DUST` so H II module toggling conserves 100.00% stellar luminosity!
       tauV0: 0,
-      microDetail: isDigSplat ? 0.35 : 1.2,
-      dustOrNeb: isDigSplat ? 0.88 : 0.96,
+      microDetail: 1.2,
+      dustOrNeb: 0.96,
       clsId: 2,
       component: SplatComponent.CLUMP,
       archetype: SplatArchetype.HII_NEBULA,

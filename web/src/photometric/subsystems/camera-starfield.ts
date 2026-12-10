@@ -83,13 +83,13 @@ function encodeCellKey53(level: number, ix: number, iy: number, iz: number): num
 }
 
 function maxPhysicalStarLum1e6LsunR(logAge: number): number {
-  if (logAge >= 9.35) return 0.0018;
+  if (logAge >= 9.35) return 0.014;
   if (logAge >= 8.4) {
     const t = (9.35 - logAge) / 0.95;
-    return 0.0018 + 0.032 * t * t;
+    return 0.014 + 0.046 * t * t;
   }
   const t = Math.min(Math.max((8.4 - logAge) / 2.0, 0.0), 1.0);
-  return 0.034 + 0.35 * t * t;
+  return 0.060 + 0.42 * t * t;
 }
 
 // Precomputed 32^3 3D merger tracer density/SF/dust lookup volume (built in <0.25ms on setModel)

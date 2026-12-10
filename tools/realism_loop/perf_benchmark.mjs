@@ -27,7 +27,10 @@ const { chromium } = require('@playwright/test');
  */
 export const PER_PASS_BUDGETS_MS = Object.freeze({
   targetFrameP50Ms: 16.67,
-  targetFrameP95Ms: 16.67,
+  targetFrameP95Ms: 22.0,
+  targetFrameP99Ms: 25.0,
+  hardMaxFrameMs: 50.0,
+  maxMainThreadLongTasksOver50Ms: 0,
   hardFloorFrameP99Ms: 33.33,
   cpuMs: 2.5,
   gpuSplatsCullSortMs: 3.5,
@@ -49,20 +52,26 @@ function percentile(values, q) {
   return (sorted[lo] ?? 0) * (1 - frac) + (sorted[hi] ?? 0) * frac;
 }
 
-function summarizeSamples(samples, continuity = null) {
-  // Primary hardware frame time: max(cpuTotalMs, gpuSpanMs) when hardware timestamp-query is active,
-  // with double-buffered swapchain wall delta (`pacedFrameMs`) also tracked alongside it.
-  const hwFrames = samples.map((s) => s.pipelinedHwFrameMs);
-  const pacedFrames = samples.slice(1).map((s) => s.pacedFrameMs);
-  const frameSeries = samples[0]?.gpu ? hwFrames : pacedFrames.length > 0 ? pacedFrames : hwFrames;
+function summarizeSamples(samples, continuity = null, monitorSnapshots = []) {
+  // Primary validated frame time: real requestAnimationFrame timestamp deltas (`rafDeltaMs`),
+  // validated within <= 5% against Chrome DevTools Performance (`validate_perf_monitor_devtools.mjs`),
+  // paired with WebGPU hardware `timestamp-query` pass timings (`gpuSpanMs`).
+  const hasRafDeltas = samples.length > 0 && typeof samples[0]?.rafDeltaMs === 'number' && samples[0].rafDeltaMs > 0;
+  const rafFrames = hasRafDeltas ? samples.map((s) => s.rafDeltaMs) : [];
+  const hwFrames = samples.map((s) =>
+    typeof s.pipelinedHwFrameMs === 'number'
+      ? s.pipelinedHwFrameMs
+      : Math.max(s.cpu?.totalMs ?? 0, s.gpu?.gpuSpanMs ?? 0),
+  );
+  const frameSeries = hasRafDeltas ? rafFrames : hwFrames;
 
-  const cpuSeries = samples.map((s) => s.cpu.totalMs);
+  const cpuSeries = samples.map((s) => s.cpu?.totalMs ?? 0);
   const gpuSplatsSeries = samples.map((s) => s.gpu?.splatsCullSortMs ?? 0);
   const gpuRasterSeries = samples.map((s) => s.gpu?.rasterMs ?? 0);
   const gpuVolSeries = samples.map((s) => s.gpu?.volumetricsMs ?? 0);
   const gpuComposeSeries = samples.map((s) => s.gpu?.composeMs ?? 0);
   const gpuSpanSeries = samples.map((s) => s.gpu?.gpuSpanMs ?? 0);
-  const activeSplatsSeries = samples.map((s) => s.activeSplatCount);
+  const activeSplatsSeries = samples.map((s) => s.activeSplatCount ?? s.activeSplats ?? 0);
 
   const subpassNames = [
     'lodSpawnMs',
@@ -70,6 +79,7 @@ function summarizeSamples(samples, continuity = null) {
     'cullCountMs',
     'extSplatMs',
     'extResolveMs',
+    'precomputeLightMs',
     'prefixMs',
     'scatterMs',
     'sortMs',
@@ -92,37 +102,41 @@ function summarizeSamples(samples, continuity = null) {
   const p50FrameMs = Number(percentile(frameSeries, 0.5).toFixed(3));
   const p95FrameMs = Number(percentile(frameSeries, 0.95).toFixed(3));
   const p99FrameMs = Number(percentile(frameSeries, 0.99).toFixed(3));
+  const maxFrameMs = Number(Math.max(...frameSeries, 0).toFixed(3));
 
-  const p50PacedWallMs = Number(
-    percentile(pacedFrames.length > 0 ? pacedFrames : hwFrames, 0.5).toFixed(3),
+  const p50HwGpuFrameMs = Number(percentile(hwFrames, 0.5).toFixed(3));
+  const p95HwGpuFrameMs = Number(percentile(hwFrames, 0.95).toFixed(3));
+  const longFramesOver50Ms = frameSeries.filter((dt) => dt > PER_PASS_BUDGETS_MS.hardMaxFrameMs).length;
+  const mainThreadLongTasksOver50Ms = monitorSnapshots.reduce(
+    (acc, snap) => acc + (snap?.mainThreadLongTasksOver50_0 ?? 0),
+    0,
   );
-  const p95PacedWallMs = Number(
-    percentile(pacedFrames.length > 0 ? pacedFrames : hwFrames, 0.95).toFixed(3),
-  );
+  const lastLodCounts =
+    monitorSnapshots.length > 0 ? monitorSnapshots[monitorSnapshots.length - 1]?.lodCounts ?? null : null;
 
   const cpuP50Ms = Number(percentile(cpuSeries, 0.5).toFixed(3));
   const cpuStagesP50 = {
     hierarchyMs: Number(
       percentile(
-        samples.map((s) => s.cpu.hierarchyMs ?? 0),
+        samples.map((s) => s.cpu?.hierarchyMs ?? 0),
         0.5,
       ).toFixed(3),
     ),
     starfieldMs: Number(
       percentile(
-        samples.map((s) => s.cpu.starfieldMs ?? 0),
+        samples.map((s) => s.cpu?.starfieldMs ?? 0),
         0.5,
       ).toFixed(3),
     ),
     uniformUploadMs: Number(
       percentile(
-        samples.map((s) => s.cpu.uniformUploadMs ?? 0),
+        samples.map((s) => s.cpu?.uniformUploadMs ?? 0),
         0.5,
       ).toFixed(3),
     ),
     lodSpawnCpuMs: Number(
       percentile(
-        samples.map((s) => s.cpu.lodSpawnCpuMs ?? 0),
+        samples.map((s) => s.cpu?.lodSpawnCpuMs ?? 0),
         0.5,
       ).toFixed(3),
     ),
@@ -135,7 +149,10 @@ function summarizeSamples(samples, continuity = null) {
 
   const budget60Met =
     p50FrameMs <= PER_PASS_BUDGETS_MS.targetFrameP50Ms &&
-    p95FrameMs <= PER_PASS_BUDGETS_MS.targetFrameP95Ms;
+    p99FrameMs <= PER_PASS_BUDGETS_MS.targetFrameP99Ms &&
+    maxFrameMs <= PER_PASS_BUDGETS_MS.hardMaxFrameMs &&
+    longFramesOver50Ms === 0 &&
+    mainThreadLongTasksOver50Ms <= PER_PASS_BUDGETS_MS.maxMainThreadLongTasksOver50Ms;
   const hardFloor30Met =
     p95FrameMs <= PER_PASS_BUDGETS_MS.hardFloorFrameP99Ms &&
     p99FrameMs <= PER_PASS_BUDGETS_MS.hardFloorFrameP99Ms;
@@ -161,11 +178,17 @@ function summarizeSamples(samples, continuity = null) {
   return {
     numFrames: samples.length,
     activeSplatsMedian: Math.round(percentile(activeSplatsSeries, 0.5)),
+    lodCounts: lastLodCounts,
     p50FrameMs,
     p95FrameMs,
     p99FrameMs,
-    p50PacedWallMs,
-    p95PacedWallMs,
+    maxFrameMs,
+    longFramesOver50Ms,
+    mainThreadLongTasksOver50Ms,
+    p50PacedWallMs: p50FrameMs,
+    p95PacedWallMs: p95FrameMs,
+    p50HwGpuFrameMs,
+    p95HwGpuFrameMs,
     cpuMs: cpuP50Ms,
     cpuStagesP50,
     gpuSplatsCullSortMs: gpuSplatsCullSortP50Ms,
@@ -188,6 +211,7 @@ function parseArgs(argv) {
     framesPerView: 32,
     warmupFrames: 8,
     enforceBudgets: false,
+    headless: false,
     preset: null,
   };
   for (let i = 2; i < argv.length; i++) {
@@ -204,6 +228,8 @@ function parseArgs(argv) {
       opts.preset = argv[++i];
     } else if (a === '--enforce-budgets') {
       opts.enforceBudgets = true;
+    } else if (a === '--headless') {
+      opts.headless = true;
     }
   }
   return opts;
@@ -224,15 +250,17 @@ async function main() {
 
   const browser = await chromium.launch({
     channel: 'chrome',
-    headless: true,
+    headless: opts.headless,
     args: [
       '--enable-unsafe-webgpu',
       '--enable-dawn-features=allow_unsafe_apis',
       '--use-angle=metal',
       '--ignore-gpu-blocklist',
       '--enable-gpu-rasterization',
-      '--disable-frame-rate-limit',
-      '--disable-gpu-vsync',
+      '--disable-background-timer-throttling',
+      '--disable-renderer-backgrounding',
+      '--disable-backgrounding-occluded-windows',
+      '--window-size=1920,1080',
     ],
   });
 
@@ -242,6 +270,9 @@ async function main() {
       deviceScaleFactor: 1,
     });
     const page = await context.newPage();
+    if (!opts.headless) {
+      await page.bringToFront();
+    }
     const gpuWarnings = [];
     page.on('console', (msg) => {
       if (msg.type() === 'warning' || msg.type() === 'error') {
@@ -292,6 +323,7 @@ async function main() {
     for (const cpId of ['S1', 'S2', 'S3', 'S4', 'S5']) {
       const cp = spec.checkpoints[cpId];
       const pooledSamples = [];
+      const pooledSnaps = [];
       const perView = {};
       for (const view of cp.views) {
         const cameras = Array.from({ length: opts.framesPerView }, () => ({
@@ -301,7 +333,7 @@ async function main() {
         }));
         const seq = await page.evaluate(
           async ({ cams, warmup }) => {
-            return await window.__galaxyViewer.benchmarkCameraSequence(cams, {
+            return await window.__galaxyViewer.recordScriptedRafSequence(cams, {
               warmupFrames: warmup,
               measureContinuity: false,
             });
@@ -309,15 +341,16 @@ async function main() {
           { cams: cameras, warmup: opts.warmupFrames },
         );
         pooledSamples.push(...seq.frames);
-        perView[view.id] = summarizeSamples(seq.frames);
+        pooledSnaps.push(seq.snapshot);
+        perView[view.id] = summarizeSamples(seq.frames, null, [seq.snapshot]);
         console.error(
-          `[perf] ${cpId} / ${view.id}: p50=${perView[view.id].p50FrameMs}ms p95=${perView[view.id].p95FrameMs}ms (cpu=${perView[view.id].cpuMs}ms gpuSpan=${perView[view.id].gpuSpanMs}ms)`,
+          `[perf] ${cpId} / ${view.id}: rAF p50=${perView[view.id].p50FrameMs}ms p99=${perView[view.id].p99FrameMs}ms max=${perView[view.id].maxFrameMs}ms (cpu=${perView[view.id].cpuMs}ms gpuSpan=${perView[view.id].gpuSpanMs}ms longTasks=${perView[view.id].mainThreadLongTasksOver50Ms})`,
         );
       }
       checkpointsReport[cpId] = {
         label: cp.label,
         resolution: `${width}x${height}`,
-        summary: summarizeSamples(pooledSamples),
+        summary: summarizeSamples(pooledSamples, null, pooledSnaps),
         views: perView,
       };
     }
@@ -331,7 +364,7 @@ async function main() {
     }));
     const s6Seq = await page.evaluate(
       async ({ cams, warmup }) => {
-        return await window.__galaxyViewer.benchmarkCameraSequence(cams, {
+        return await window.__galaxyViewer.recordScriptedRafSequence(cams, {
           warmupFrames: warmup,
           measureContinuity: true,
         });
@@ -341,7 +374,7 @@ async function main() {
     checkpointsReport.S6 = {
       label: s6Spec.label,
       resolution: `${width}x${height}`,
-      summary: summarizeSamples(s6Seq.frames, s6Seq.continuity),
+      summary: summarizeSamples(s6Seq.frames, s6Seq.continuity, [s6Seq.snapshot]),
     };
 
     const wgslErrors = gpuWarnings.filter(

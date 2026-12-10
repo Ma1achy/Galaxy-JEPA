@@ -219,46 +219,13 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let eps_cut = max(obs.flux_cfg.y, 1e-9);
   let base256 = max(obs.flux_cfg.x, 1.0);
   let inv_w_lod = 1.0 / max(w_lod, 1e-3);
-
-  // Physical distance & linear resolution (`pc_per_px`) gating for extragalactic resolved stars:
-  // At extragalactic survey distances (e.g. D_L = 100 Mpc, S1-S2 zoom = 1 where 1 px ~ 100-400 pc),
-  // individual OB/RGB stars cannot resolve as 1-px pinpoints; they merge smoothly into unresolved
-  // diffuse associations (`w_unres_assoc -> 1`) and sharpen into crisp 2D Moffat point stars as zoom/proximity
-  // reaches parsec resolution (`S3-S5`), conserving 100% of `flux_obs_nmgy` across all scales!
-  let lut_flux_sc = max(lut_header_f32(42u), 1e-12);
-  let lut_z_cos = max(lut_header_f32(43u), 0.0);
-  let d_mpc_est = sqrt(max(((1.0 + lut_z_cos) * 1380.384265) / lut_flux_sc, 1e-4));
-  var s_probe = max(obs.cam_r2.w, 1.0);
-  if (is_pinhole) {
-    s_probe = max(obs.reserved0.y, 16.0) / max(-mu_v.z, 0.02);
-  }
-  let eff_pc_per_px = (3500.0 / max(s_probe, 1.0)) * clamp(d_mpc_est / 22.0, 0.20, 4.5);
-  let w_unres_assoc = select(0.0, smoothstep(3.2, 16.0, eff_pc_per_px), is_gal_point_star && is_full_scene);
-
-  // Tile-free C1 global importance thinning for extragalactic unresolved stellar associations:
-  // Exact integral E_u[clamp((p + delta - u)/(2*delta), 0, 1) / p] === 1.000000 for every p in (0, 1],
-  // cutting 84% of redundant overlapping association splats globally with ZERO 16x16 tile boundaries and ZERO zoom pop!
-  var star_global_weight = 1.0;
-  if (w_unres_assoc > 1e-4) {
-    var hs = idx * 747796405u + 2891336453u;
-    hs = ((hs >> ((hs >> 28u) + 4u)) ^ hs) * 277803737u;
-    hs = hs ^ (hs >> 22u);
-    let u_sh = f32(hs >> 8u) * (1.0 / 16777216.0);
-    let p_keep = mix(1.0, 0.36, w_unres_assoc);
-    let delta_p = 0.08 * min(p_keep, max(1.0 - p_keep, 0.0));
-    let gate = select(1.0, clamp((p_keep + delta_p - u_sh) / max(2.0 * delta_p, 1e-6), 0.0, 1.0), delta_p > 1e-5);
-    if (gate <= 1e-5) {
-      tile_bounds[idx] = vec4<u32>(0u, 0u, 0u, 0u);
-      return;
-    }
-    star_global_weight = gate / max(p_keep, 0.05);
-  }
-  let flux_obs_eff = flux_obs_nmgy * star_global_weight;
+  let flux_obs_eff = flux_obs_nmgy;
 
   // =========================================================================
-  // Fast 2D Screen-Space Moffat Point-Star Bypass (`is_full_scene` when physically resolved)
+  // Fast 2D Screen-Space Moffat Point-Star Bypass (`is_full_scene` — always sharp in Mode A;
+  // survey PSF degradation happens strictly in the external Mode B forward model!)
   // =========================================================================
-  if (is_star_like && is_full_scene && w_unres_assoc <= 0.02) {
+  if (is_star_like && is_full_scene) {
     var s_eff_s = 1.0;
     var depth_sort_s = 1.0;
     var near_fade = 1.0;
@@ -293,7 +260,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     let cx_px_s = obs.cam_r0.w + mu_v.x * s_eff_s;
     let cy_px_s = obs.cam_r1.w + mu_v.y * s_eff_s;
     let disp_psf_s = select(0.0, obs.screen_cfg.w, present_mode == 1u);
-    let psf_var_px_s = 0.28 + disp_psf_s * disp_psf_s;
+    let psf_var_px_s = 0.22 + 0.14 * disp_psf_s * disp_psf_s;
     let inv_var_px_s = 1.0 / max(psf_var_px_s, 0.08);
 
     let norm_2d = (s_eff_s * s_eff_s * near_fade) / (6.28318530718 * base256 * base256 * psf_var_px_s);
@@ -386,16 +353,10 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   }
 
   // =========================================================================
-  // Full 3DGRT Volumetric Ellipsoid Setup (Macro Splats + Unresolved Stellar Associations + Linear Parity Mode)
+  // Full 3DGRT Volumetric Ellipsoid Setup (Macro Splats + Linear Parity Mode)
   // =========================================================================
-  let old_star_t = smoothstep(7.4, 9.2, u_vec.x);
-  let assoc_sig = vec3<f32>(
-    mix(0.054, 0.082, old_star_t),
-    mix(0.054, 0.082, old_star_t),
-    mix(0.012, 0.024, old_star_t),
-  ) * w_unres_assoc;
   let scale_raw = max(
-    sp.scale_dust.xyz * exp(clamp(res.dscale_dtau.xyz, vec3<f32>(-4.0), vec3<f32>(4.0))) + assoc_sig,
+    sp.scale_dust.xyz * exp(clamp(res.dscale_dtau.xyz, vec3<f32>(-4.0), vec3<f32>(4.0))),
     vec3<f32>(select(min_s3, 1e-4, is_star_like)),
   );
   let quat = sp.quat + res.dquat;
@@ -478,11 +439,11 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     return;
   }
 
-  let tau_weight = select(0.25, 2.6, is_full_scene);
-  let q_diff = select(8.0, 64.0, present_mode == 0u);
-  let q_other = select(select(9.4, 7.2, is_star_like), 22.0, present_mode == 0u);
+  let tau_weight = select(0.25, 3.8, is_full_scene);
+  let q_diff = select(9.6, 64.0, present_mode == 0u);
+  let q_other = select(select(15.5, 6.8, is_star_like), 22.0, present_mode == 0u);
   let q_hi = select(q_other, q_diff, archetype == ARCHETYPE_DIFFUSE_STELLAR);
-  let q_lo = select(select(5.2, 4.5, is_star_like), 9.0, present_mode == 0u);
+  let q_lo = select(select(8.0, 4.5, is_star_like), 9.0, present_mode == 0u);
   let q_adapt = 2.0 * log(max(max(peak_flux_unw, peak_tau_unw * tau_weight), 1e-12) / eps_cut);
   let q_max = clamp(q_adapt, q_lo, q_hi);
 
