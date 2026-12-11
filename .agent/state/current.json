@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0105",
+  "experiment": "EXP-0107",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1050,14 +1050,29 @@
     {
       "id": "audit-young-cluster-luminosity-footprints",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "attribute-residual-native-knots"
       ],
       "action": "Audit young-cluster source luminosities, age and footprint against independent resolved measurements. Separate individual clusters, aggregate stellar associations and H II emission. Propose a flux-conserving controlled candidate with matched recovery and optical transport checks.",
       "artifacts": [
         "docs/research/experiments/EXP-0103.md",
-        "docs/research/experiments/EXP-0099.md"
+        "docs/research/experiments/EXP-0099.md",
+        "docs/research/experiments/EXP-0105.md",
+        "docs/research/experiments/EXP-0106.md"
+      ]
+    },
+    {
+      "id": "calibrate-native-young-association-profiles",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "audit-young-cluster-luminosity-footprints"
+      ],
+      "action": "Measure direct native F814W raster flux and spatial profiles for calibrated young association roots against the analytical basis and exact disabled controls. Bound taper, resolution and line of sight effects before testing a compact and extended representation in production.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0103.md",
+        "docs/research/experiments/EXP-0106.md"
       ]
     }
   ]
