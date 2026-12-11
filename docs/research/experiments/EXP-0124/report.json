@@ -1,0 +1,2887 @@
+{
+  "archive_hashes": {
+    "EXP-0122 geometry": "54eed89779fa8aaf226f3d81d18d4bfee166c9b3786f9db1baaf93394ecccf2b",
+    "EXP-0122 exact macro centres": "836bb22a3c31c147924b64cbd72dce25a01dd2d9826b2ffe7b191d425e3f0e1e",
+    "EXP-0119 optical gate": "754a957eb5ec1ccdb4a44c692f677fb1411cea803e79c85f7c7f9dff43e5f407",
+    "raw_synthetic_trace": "2566722cf017ac72cc51081617f86f4ab20d2b0fdb440ede856f6845f604e581",
+    "EXP-0067 control sources": "7085fddc850e1bba47bc3c42c529139aef3e383244f64f87b7da6734a82d7131"
+  },
+  "intrinsic_arm_normal_method": "First-order r times wrapped phase approximation, de-scaled by sqrt(1+(dphi/dlnr)^2); excludes spur and branch.",
+  "physical_window_pc": [
+    3800,
+    5000
+  ],
+  "source_scale_pc": 3700,
+  "cases": {
+    "7": {
+      "trace": {
+        "intrinsic_faceon": {
+          "hub_count": 21,
+          "gma_count": 3,
+          "largest_two_count": 20,
+          "largest_two_fraction_of_hub_draws": 0.9523809523809523,
+          "group_effective_number_inverse_simpson": 1.6153846153846156,
+          "top_gmas": {
+            "13": {
+              "count": 16,
+              "radius_pc_16_50_84_90": [
+                4847.254995335216,
+                4904.448999744353,
+                4962.278571153663,
+                4965.620777978981
+              ],
+              "orientation_degrees_mod360": 100.009837408284,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 4,
+              "radius_pc_16_50_84_90": [
+                4225.964987003853,
+                4235.38352640014,
+                4239.745637028783,
+                4240.371886362833
+              ],
+              "orientation_degrees_mod360": 259.15232106131805,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 1,
+              "radius_pc_16_50_84_90": [
+                4985.410518599286,
+                4985.410518599286,
+                4985.410518599286,
+                4985.410518599286
+              ],
+              "orientation_degrees_mod360": 244.07045425057726,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 48,
+          "route_and_parent_mode_counts": {
+            "direct_arm_none": 18,
+            "hub_main": 20,
+            "spur_none": 9,
+            "hub_spur": 1
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            9,
+            4,
+            1,
+            2,
+            5,
+            9,
+            16
+          ],
+          "maximum_120pc_bin_share": 0.3333333333333333,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.1382218138284,
+            35.5244574015359,
+            71.62244972428162,
+            80.19860171396452
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            11.436258986209076,
+            26.83852455394209,
+            98.59487446821339,
+            114.57994402057514
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            2.8740083518575688,
+            14.524480579310193,
+            40.19927265126945,
+            43.05761052294838
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            33.56978214732863,
+            69.46346789308234,
+            291.8253256080119,
+            438.24976446206347
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 18,
+          "gma_count": 3,
+          "largest_two_count": 17,
+          "largest_two_fraction_of_hub_draws": 0.9444444444444444,
+          "group_effective_number_inverse_simpson": 1.408695652173913,
+          "top_gmas": {
+            "13": {
+              "count": 15,
+              "radius_pc_16_50_84_90": [
+                4845.3930887615,
+                4915.4675736278095,
+                4960.260653885627,
+                4963.333035439377
+              ],
+              "orientation_degrees_mod360": 99.89958369722659,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 2,
+              "radius_pc_16_50_84_90": [
+                4207.509723748041,
+                4230.596600434636,
+                4253.683477121229,
+                4257.757631830627
+              ],
+              "orientation_degrees_mod360": 258.1785050640523,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 1,
+              "radius_pc_16_50_84_90": [
+                4946.895846008757,
+                4946.895846008757,
+                4946.895846008757,
+                4946.895846008757
+              ],
+              "orientation_degrees_mod360": 244.07045425057726,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 37,
+          "route_and_parent_mode_counts": {
+            "hub_main": 17,
+            "direct_arm_none": 11,
+            "spur_none": 8,
+            "hub_spur": 1
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            6,
+            3,
+            1,
+            0,
+            3,
+            6,
+            16
+          ],
+          "maximum_120pc_bin_share": 0.43243243243243246,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            13.634356475933805,
+            36.66163936749656,
+            74.37360050669969,
+            85.86629040841859
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            12.824074315949101,
+            25.772551656741513,
+            97.54439270370112,
+            115.88911139803713
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            3.0245688675036226,
+            16.546535867517942,
+            41.13741590585838,
+            48.03503363514447
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            40.586453339708946,
+            69.96278321763218,
+            293.6579901829042,
+            514.1995627419923
+          ]
+        },
+        "sha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 530,
+          "direct_arm": 129,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 0,
+        "hii_with_different_gma_from_baseline": 0
+      },
+      "isotropic_offsets": {
+        "intrinsic_faceon": {
+          "hub_count": 21,
+          "gma_count": 3,
+          "largest_two_count": 20,
+          "largest_two_fraction_of_hub_draws": 0.9523809523809523,
+          "group_effective_number_inverse_simpson": 1.6153846153846156,
+          "top_gmas": {
+            "13": {
+              "count": 16,
+              "radius_pc_16_50_84_90": [
+                4843.764373379667,
+                4912.2413761178395,
+                4962.042025065848,
+                4966.256750811553
+              ],
+              "orientation_degrees_mod360": 100.12076802806396,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 4,
+              "radius_pc_16_50_84_90": [
+                4225.513856617785,
+                4231.720343591922,
+                4237.751456761791,
+                4239.7670691749945
+              ],
+              "orientation_degrees_mod360": 259.277796157587,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 1,
+              "radius_pc_16_50_84_90": [
+                4973.1734537317725,
+                4973.1734537317725,
+                4973.1734537317725,
+                4973.1734537317725
+              ],
+              "orientation_degrees_mod360": 244.07237031807324,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 48,
+          "route_and_parent_mode_counts": {
+            "direct_arm_none": 18,
+            "hub_main": 20,
+            "spur_none": 9,
+            "hub_spur": 1
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            9,
+            4,
+            1,
+            2,
+            6,
+            10,
+            14
+          ],
+          "maximum_120pc_bin_share": 0.2916666666666667,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            12.984520790709844,
+            34.34717052434216,
+            81.6248415911926,
+            96.34465365541513
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            6.879201769501065,
+            19.94713603735909,
+            67.48710294374713,
+            73.40156689090351
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.046740257673405,
+            15.964047802893205,
+            58.780193120193466,
+            60.536870477647795
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            38.84222163362381,
+            70.24978056796557,
+            291.8253256080119,
+            438.24976446206347
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 19,
+          "gma_count": 3,
+          "largest_two_count": 18,
+          "largest_two_fraction_of_hub_draws": 0.9473684210526315,
+          "group_effective_number_inverse_simpson": 1.3831417624521076,
+          "top_gmas": {
+            "13": {
+              "count": 16,
+              "radius_pc_16_50_84_90": [
+                4843.005835964238,
+                4927.142738835018,
+                4967.24182437325,
+                4976.737027947091
+              ],
+              "orientation_degrees_mod360": 100.25090517143542,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 2,
+              "radius_pc_16_50_84_90": [
+                4206.272792187115,
+                4226.008582713366,
+                4245.744373239618,
+                4249.227159803074
+              ],
+              "orientation_degrees_mod360": 258.0554803208494,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 1,
+              "radius_pc_16_50_84_90": [
+                4934.658237511869,
+                4934.658237511869,
+                4934.658237511869,
+                4934.658237511869
+              ],
+              "orientation_degrees_mod360": 244.07237031807324,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 38,
+          "route_and_parent_mode_counts": {
+            "hub_main": 18,
+            "direct_arm_none": 11,
+            "spur_none": 8,
+            "hub_spur": 1
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            6,
+            3,
+            1,
+            0,
+            3,
+            8,
+            15
+          ],
+          "maximum_120pc_bin_share": 0.39473684210526316,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            17.037657798808656,
+            42.60778184543264,
+            84.9425123854564,
+            103.84952280545225
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            8.023936314164883,
+            19.94713603735909,
+            66.02394155593512,
+            75.15148623416333
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.59772372568228,
+            19.874484158848556,
+            60.05058893829728,
+            67.13588381372301
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            38.491869865998304,
+            69.09776404791963,
+            293.6579901829042,
+            491.511686340308
+          ]
+        },
+        "sha256": "034f3c50a9e46d5f46d7251272cd618f6a79bb274b1ef021351bc871d6617fa4",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 530,
+          "direct_arm": 129,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 0,
+        "hii_with_different_gma_from_baseline": 0
+      },
+      "tempered_hub": {
+        "intrinsic_faceon": {
+          "hub_count": 20,
+          "gma_count": 3,
+          "largest_two_count": 19,
+          "largest_two_fraction_of_hub_draws": 0.95,
+          "group_effective_number_inverse_simpson": 1.6528925619834711,
+          "top_gmas": {
+            "13": {
+              "count": 15,
+              "radius_pc_16_50_84_90": [
+                4858.722746712168,
+                4950.562010018006,
+                4988.862892075679,
+                4993.916404428
+              ],
+              "orientation_degrees_mod360": 101.62739220130308,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 4,
+              "radius_pc_16_50_84_90": [
+                4225.964987003853,
+                4235.38352640014,
+                4239.745637028783,
+                4240.371886362833
+              ],
+              "orientation_degrees_mod360": 259.15232106131805,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 1,
+              "radius_pc_16_50_84_90": [
+                4985.410518599286,
+                4985.410518599286,
+                4985.410518599286,
+                4985.410518599286
+              ],
+              "orientation_degrees_mod360": 244.07045425057726,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 47,
+          "route_and_parent_mode_counts": {
+            "direct_arm_none": 18,
+            "hub_main": 19,
+            "spur_none": 9,
+            "hub_spur": 1
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            9,
+            4,
+            1,
+            2,
+            5,
+            7,
+            17
+          ],
+          "maximum_120pc_bin_share": 0.3617021276595745,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            9.277881873511514,
+            41.68697190601008,
+            74.65851319185074,
+            84.6315006467126
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            10.45053330922809,
+            25.772551656741513,
+            96.81060069321138,
+            100.55700972654999
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            2.8276820393510906,
+            16.546535867517942,
+            40.35239337406816,
+            44.7167515603471
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            36.21118561569813,
+            78.30173643795997,
+            291.8253256080119,
+            443.1836669043342
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 15,
+          "gma_count": 3,
+          "largest_two_count": 14,
+          "largest_two_fraction_of_hub_draws": 0.9333333333333333,
+          "group_effective_number_inverse_simpson": 1.5100671140939594,
+          "top_gmas": {
+            "13": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4855.664267484122,
+                4940.9828518165705,
+                4964.327128768288,
+                4976.66583912874
+              ],
+              "orientation_degrees_mod360": 101.10465054225449,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 2,
+              "radius_pc_16_50_84_90": [
+                4207.509723748041,
+                4230.596600434636,
+                4253.683477121229,
+                4257.757631830627
+              ],
+              "orientation_degrees_mod360": 258.1785050640523,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 1,
+              "radius_pc_16_50_84_90": [
+                4946.895846008757,
+                4946.895846008757,
+                4946.895846008757,
+                4946.895846008757
+              ],
+              "orientation_degrees_mod360": 244.07045425057726,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 34,
+          "route_and_parent_mode_counts": {
+            "hub_main": 14,
+            "direct_arm_none": 11,
+            "spur_none": 8,
+            "hub_spur": 1
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            6,
+            3,
+            1,
+            0,
+            3,
+            5,
+            14
+          ],
+          "maximum_120pc_bin_share": 0.4117647058823529,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            33.66757101586492,
+            47.2468094060556,
+            79.31729938470315,
+            96.4920259889996
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            6.754109078523561,
+            23.095578565322725,
+            91.69723430497929,
+            98.19084302032405
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            2.8855899299841883,
+            18.56859115572569,
+            42.41754565058505,
+            53.01245674734054
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            48.826896347424096,
+            78.88188415164382,
+            293.6579901829042,
+            582.2631919470491
+          ]
+        },
+        "sha256": "f4dbbd23284b751f234614e048c6989f747e77f0ae3b620ff4195b1acd7bd323",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 530,
+          "direct_arm": 129,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 182,
+        "hii_with_different_gma_from_baseline": 51
+      },
+      "uniform_hub": {
+        "intrinsic_faceon": {
+          "hub_count": 34,
+          "gma_count": 3,
+          "largest_two_count": 29,
+          "largest_two_fraction_of_hub_draws": 0.8529411764705882,
+          "group_effective_number_inverse_simpson": 2.5919282511210766,
+          "top_gmas": {
+            "13": {
+              "count": 15,
+              "radius_pc_16_50_84_90": [
+                4830.555938140021,
+                4905.7985336662105,
+                4959.384630007053,
+                4970.370423199339
+              ],
+              "orientation_degrees_mod360": 98.72726977675056,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 14,
+              "radius_pc_16_50_84_90": [
+                4222.165476384613,
+                4233.1745351270765,
+                4253.952095205367,
+                4275.542578498436
+              ],
+              "orientation_degrees_mod360": 258.9783017639537,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 5,
+              "radius_pc_16_50_84_90": [
+                4932.197041368702,
+                4945.946085563792,
+                4971.826847555202,
+                4980.296260866173
+              ],
+              "orientation_degrees_mod360": 243.1184064377946,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 61,
+          "route_and_parent_mode_counts": {
+            "direct_arm_none": 18,
+            "hub_main": 29,
+            "spur_none": 9,
+            "hub_spur": 5
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            17,
+            6,
+            1,
+            2,
+            5,
+            9,
+            19
+          ],
+          "maximum_120pc_bin_share": 0.3114754098360656,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            13.01024519608883,
+            36.14318928015385,
+            66.75023701729324,
+            85.3396862287815
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            14.024827492276577,
+            32.931623103210555,
+            80.34282209567964,
+            94.24698476501625
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.976838849416545,
+            14.385776568536786,
+            41.489876938598826,
+            46.28157866610889
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            25.880916555562965,
+            63.991365698702516,
+            265.73779810840244,
+            293.6579901829042
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 27,
+          "gma_count": 3,
+          "largest_two_count": 22,
+          "largest_two_fraction_of_hub_draws": 0.8148148148148148,
+          "group_effective_number_inverse_simpson": 2.4381270903010033,
+          "top_gmas": {
+            "13": {
+              "count": 15,
+              "radius_pc_16_50_84_90": [
+                4825.685413131387,
+                4888.634178558408,
+                4945.938834706555,
+                4964.66282119191
+              ],
+              "orientation_degrees_mod360": 98.72726977675056,
+              "parent_cylindrical_radius_kpc": 4.858063353587732,
+              "parent_shock_phase_degrees": 102.22275411909209,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4214.980518897441,
+                4224.998914820446,
+                4291.112994667268,
+                4293.903707196592
+              ],
+              "orientation_degrees_mod360": 257.7892310321118,
+              "parent_cylindrical_radius_kpc": 4.2719308533889455,
+              "parent_shock_phase_degrees": 268.51857200751533,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 5,
+              "radius_pc_16_50_84_90": [
+                4919.24105636729,
+                4939.357068205207,
+                4957.965063824036,
+                4963.806037298057
+              ],
+              "orientation_degrees_mod360": 243.1184064377946,
+              "parent_cylindrical_radius_kpc": 5.352339749258456,
+              "parent_shock_phase_degrees": 258.2243086350646,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 46,
+          "route_and_parent_mode_counts": {
+            "hub_main": 22,
+            "direct_arm_none": 11,
+            "spur_none": 8,
+            "hub_spur": 5
+          },
+          "radial_120_pc_bin_counts": [
+            0,
+            1,
+            1,
+            9,
+            5,
+            1,
+            0,
+            2,
+            8,
+            19
+          ],
+          "maximum_120pc_bin_share": 0.41304347826086957,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            13.345397484287156,
+            43.94574592201562,
+            80.68523018178908,
+            89.80033629069351
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            13.893308686991707,
+            36.19558457508869,
+            80.41353554299322,
+            92.875606555718
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            6.039323470710559,
+            15.118747950367725,
+            45.43587742202619,
+            49.074377683789024
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            38.16897743900238,
+            66.72318160583666,
+            291.8253256080119,
+            358.5530236590773
+          ]
+        },
+        "sha256": "c3fbf4d2f6056b35610d828bb9b36b4888c1edb90c751dae2d45a6d771af11b5",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 530,
+          "direct_arm": 129,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 525,
+        "hii_with_different_gma_from_baseline": 461
+      }
+    },
+    "628": {
+      "trace": {
+        "intrinsic_faceon": {
+          "hub_count": 88,
+          "gma_count": 7,
+          "largest_two_count": 48,
+          "largest_two_fraction_of_hub_draws": 0.5454545454545454,
+          "group_effective_number_inverse_simpson": 5.121693121693122,
+          "top_gmas": {
+            "25": {
+              "count": 27,
+              "radius_pc_16_50_84_90": [
+                3937.4031283101035,
+                4060.56129321113,
+                4155.646592014067,
+                4215.985097821833
+              ],
+              "orientation_degrees_mod360": 14.025555602340361,
+              "parent_cylindrical_radius_kpc": 3.716632523494928,
+              "parent_shock_phase_degrees": 16.46764221529702,
+              "parent_arm": 1,
+              "parent_mode": 1
+            },
+            "17": {
+              "count": 21,
+              "radius_pc_16_50_84_90": [
+                3803.956246420832,
+                3820.575751589745,
+                3975.3876598756824,
+                4010.270721806628
+              ],
+              "orientation_degrees_mod360": 53.1601312139589,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "3": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4511.139527025296,
+                4576.260377097543,
+                4736.220222240384,
+                4739.732089851691
+              ],
+              "orientation_degrees_mod360": 90.97610941885075,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 8,
+              "radius_pc_16_50_84_90": [
+                3839.0107025903294,
+                3886.4999980577904,
+                4024.7018297472864,
+                4046.2878567831985
+              ],
+              "orientation_degrees_mod360": 208.10640444274983,
+              "parent_cylindrical_radius_kpc": 3.9291387594160185,
+              "parent_shock_phase_degrees": 216.8907124118828,
+              "parent_arm": 0,
+              "parent_mode": 1
+            },
+            "6": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4314.171976509487,
+                4344.889423262681,
+                4428.984280625023,
+                4463.235431716373
+              ],
+              "orientation_degrees_mod360": 242.39162893931297,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 104,
+          "route_and_parent_mode_counts": {
+            "hub_main": 53,
+            "direct_arm_none": 10,
+            "hub_spur": 35,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            25,
+            18,
+            14,
+            2,
+            8,
+            8,
+            5,
+            9,
+            5,
+            10
+          ],
+          "maximum_120pc_bin_share": 0.2403846153846154,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            9.434090593524314,
+            23.412215492790615,
+            47.171760166986104,
+            65.20125832229154
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            12.833452368501694,
+            35.10128369253146,
+            94.7191700714906,
+            123.01749643090626
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            4.40076838699862,
+            16.941026040421132,
+            40.14344581366113,
+            48.96999128762644
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            19.252536904533507,
+            47.69955595179631,
+            124.86852224138562,
+            160.68296636381615
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 82,
+          "gma_count": 7,
+          "largest_two_count": 48,
+          "largest_two_fraction_of_hub_draws": 0.5853658536585366,
+          "group_effective_number_inverse_simpson": 4.650069156293222,
+          "top_gmas": {
+            "25": {
+              "count": 27,
+              "radius_pc_16_50_84_90": [
+                3937.5033677790652,
+                4067.151344863307,
+                4146.63535713847,
+                4226.802446404857
+              ],
+              "orientation_degrees_mod360": 14.025555602340361,
+              "parent_cylindrical_radius_kpc": 3.716632523494928,
+              "parent_shock_phase_degrees": 16.46764221529702,
+              "parent_arm": 1,
+              "parent_mode": 1
+            },
+            "17": {
+              "count": 21,
+              "radius_pc_16_50_84_90": [
+                3810.244278037628,
+                3837.6498247957506,
+                3987.218938694932,
+                3999.4120798355502
+              ],
+              "orientation_degrees_mod360": 53.401266448492336,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "3": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4498.188958945561,
+                4596.529309695294,
+                4712.60173967799,
+                4729.454131123177
+              ],
+              "orientation_degrees_mod360": 90.97610941885075,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4314.554254530987,
+                4365.657934985475,
+                4473.37986901899,
+                4501.781163978217
+              ],
+              "orientation_degrees_mod360": 242.39162893931297,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                3868.225770157465,
+                3921.670968383314,
+                4042.4021625089067,
+                4056.692025687722
+              ],
+              "orientation_degrees_mod360": 208.51615019392048,
+              "parent_cylindrical_radius_kpc": 3.9291387594160185,
+              "parent_shock_phase_degrees": 216.8907124118828,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 97,
+          "route_and_parent_mode_counts": {
+            "hub_main": 48,
+            "direct_arm_none": 10,
+            "hub_spur": 34,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            24,
+            18,
+            14,
+            2,
+            8,
+            9,
+            6,
+            7,
+            4,
+            5
+          ],
+          "maximum_120pc_bin_share": 0.24742268041237114,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            9.484251275376575,
+            25.40914571026508,
+            51.29810235471282,
+            66.31201468917698
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            11.690886302132183,
+            35.10128369253146,
+            79.57183503579034,
+            103.11723966271835
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            3.356270145996809,
+            16.13810250864731,
+            40.048984715563876,
+            49.600929042636004
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            19.763478324018653,
+            46.0772269728236,
+            133.84561142121282,
+            162.969080976925
+          ]
+        },
+        "sha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 534,
+          "direct_arm": 125,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 0,
+        "hii_with_different_gma_from_baseline": 0
+      },
+      "isotropic_offsets": {
+        "intrinsic_faceon": {
+          "hub_count": 87,
+          "gma_count": 7,
+          "largest_two_count": 49,
+          "largest_two_fraction_of_hub_draws": 0.5632183908045977,
+          "group_effective_number_inverse_simpson": 4.950294310006541,
+          "top_gmas": {
+            "25": {
+              "count": 27,
+              "radius_pc_16_50_84_90": [
+                3938.2404775556206,
+                4053.4863620912683,
+                4142.448210709525,
+                4211.018259146007
+              ],
+              "orientation_degrees_mod360": 13.989435302203972,
+              "parent_cylindrical_radius_kpc": 3.716632523494928,
+              "parent_shock_phase_degrees": 16.46764221529702,
+              "parent_arm": 1,
+              "parent_mode": 1
+            },
+            "17": {
+              "count": 22,
+              "radius_pc_16_50_84_90": [
+                3804.5132403399225,
+                3837.5775753417115,
+                3958.6383808460655,
+                4010.258041570349
+              ],
+              "orientation_degrees_mod360": 53.12393343311858,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "3": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4512.662489810236,
+                4576.515655955602,
+                4734.606138123905,
+                4737.204127043365
+              ],
+              "orientation_degrees_mod360": 91.02220858847407,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4315.887177714804,
+                4347.422334172463,
+                4426.525777664212,
+                4467.6953396706895
+              ],
+              "orientation_degrees_mod360": 242.40723411533622,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "24": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4648.117538733027,
+                4860.79574452824,
+                4888.494255797055,
+                4891.643117223243
+              ],
+              "orientation_degrees_mod360": 261.45936914989346,
+              "parent_cylindrical_radius_kpc": 4.891245164118283,
+              "parent_shock_phase_degrees": 269.33601737464187,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 103,
+          "route_and_parent_mode_counts": {
+            "hub_main": 53,
+            "direct_arm_none": 10,
+            "hub_spur": 34,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            26,
+            16,
+            16,
+            1,
+            8,
+            7,
+            7,
+            8,
+            4,
+            10
+          ],
+          "maximum_120pc_bin_share": 0.2524271844660194,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            11.501826860579008,
+            29.839606239517323,
+            58.35417673738711,
+            72.96535208809738
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            8.409515984920311,
+            25.510441300115957,
+            59.36067226582896,
+            77.03374996919231
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            7.921189224165307,
+            24.00641309576829,
+            58.44046329598553,
+            75.39428365067647
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            19.40783740496999,
+            38.747017024840005,
+            127.48877371761532,
+            188.18533830714625
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 83,
+          "gma_count": 7,
+          "largest_two_count": 50,
+          "largest_two_fraction_of_hub_draws": 0.6024096385542169,
+          "group_effective_number_inverse_simpson": 4.529257067718606,
+          "top_gmas": {
+            "25": {
+              "count": 27,
+              "radius_pc_16_50_84_90": [
+                3938.34245722519,
+                4052.4080923698016,
+                4135.378641191351,
+                4221.846265401121
+              ],
+              "orientation_degrees_mod360": 13.989435302203972,
+              "parent_cylindrical_radius_kpc": 3.716632523494928,
+              "parent_shock_phase_degrees": 16.46764221529702,
+              "parent_arm": 1,
+              "parent_mode": 1
+            },
+            "17": {
+              "count": 23,
+              "radius_pc_16_50_84_90": [
+                3806.6750781837486,
+                3842.183981498657,
+                3958.1826006708598,
+                3996.88796847799
+              ],
+              "orientation_degrees_mod360": 52.9483509671747,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "3": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4486.414569120664,
+                4596.783665340153,
+                4709.231457361954,
+                4725.179486816952
+              ],
+              "orientation_degrees_mod360": 91.02220858847407,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4313.490496303109,
+                4378.383749022053,
+                4470.850038234797,
+                4506.215639622221
+              ],
+              "orientation_degrees_mod360": 242.40723411533622,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 6,
+              "radius_pc_16_50_84_90": [
+                3858.2205077587737,
+                3926.386780809623,
+                4045.9658497634377,
+                4056.8707953730855
+              ],
+              "orientation_degrees_mod360": 208.16958208628824,
+              "parent_cylindrical_radius_kpc": 3.9291387594160185,
+              "parent_shock_phase_degrees": 216.8907124118828,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 98,
+          "route_and_parent_mode_counts": {
+            "hub_main": 50,
+            "direct_arm_none": 10,
+            "hub_spur": 33,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            26,
+            19,
+            12,
+            2,
+            8,
+            9,
+            5,
+            8,
+            3,
+            6
+          ],
+          "maximum_120pc_bin_share": 0.2653061224489796,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.786501814098159,
+            30.556082930724386,
+            58.38790014428145,
+            69.93931963860544
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            7.45790379353504,
+            25.675873251686436,
+            55.72263220164263,
+            66.43104735225064
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.667224996585287,
+            22.597163141252487,
+            57.76251779957761,
+            78.29748929257545
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            18.896044780401155,
+            42.43253152445915,
+            131.10912194897188,
+            193.17923564912945
+          ]
+        },
+        "sha256": "120aad2738ef144f9448beaa6ead86c5ca6695cf9ffc8fa0262f77631ea33452",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 534,
+          "direct_arm": 125,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 0,
+        "hii_with_different_gma_from_baseline": 0
+      },
+      "tempered_hub": {
+        "intrinsic_faceon": {
+          "hub_count": 94,
+          "gma_count": 7,
+          "largest_two_count": 44,
+          "largest_two_fraction_of_hub_draws": 0.46808510638297873,
+          "group_effective_number_inverse_simpson": 5.522499999999999,
+          "top_gmas": {
+            "25": {
+              "count": 27,
+              "radius_pc_16_50_84_90": [
+                3937.4031283101035,
+                4060.56129321113,
+                4155.646592014067,
+                4215.985097821833
+              ],
+              "orientation_degrees_mod360": 14.025555602340361,
+              "parent_cylindrical_radius_kpc": 3.716632523494928,
+              "parent_shock_phase_degrees": 16.46764221529702,
+              "parent_arm": 1,
+              "parent_mode": 1
+            },
+            "3": {
+              "count": 17,
+              "radius_pc_16_50_84_90": [
+                4430.860418613542,
+                4518.431950563562,
+                4728.693453553206,
+                4737.071584085549
+              ],
+              "orientation_degrees_mod360": 87.6577134165227,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "17": {
+              "count": 17,
+              "radius_pc_16_50_84_90": [
+                3810.785355633268,
+                3831.0893446800405,
+                3984.43803320166,
+                4016.528784492735
+              ],
+              "orientation_degrees_mod360": 53.90029030242699,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4352.663097772044,
+                4422.564982331269,
+                4509.378361244158,
+                4515.995498464725
+              ],
+              "orientation_degrees_mod360": 245.0005527109993,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 8,
+              "radius_pc_16_50_84_90": [
+                3839.0107025903294,
+                3886.4999980577904,
+                4024.7018297472864,
+                4046.2878567831985
+              ],
+              "orientation_degrees_mod360": 208.10640444274983,
+              "parent_cylindrical_radius_kpc": 3.9291387594160185,
+              "parent_shock_phase_degrees": 216.8907124118828,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 110,
+          "route_and_parent_mode_counts": {
+            "hub_main": 59,
+            "direct_arm_none": 10,
+            "hub_spur": 35,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            22,
+            18,
+            13,
+            2,
+            8,
+            18,
+            5,
+            9,
+            5,
+            10
+          ],
+          "maximum_120pc_bin_share": 0.2,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            9.829003998310094,
+            26.48298781565445,
+            54.158398742100246,
+            62.818316966878186
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            10.071282077606215,
+            32.49825121957148,
+            89.61792897596885,
+            115.36177440326365
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            3.408312063664125,
+            16.76810368596354,
+            39.21490676874981,
+            48.54860241018278
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            19.252536904533507,
+            46.58472560658235,
+            115.6471047532226,
+            131.31634496241853
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 89,
+          "gma_count": 7,
+          "largest_two_count": 44,
+          "largest_two_fraction_of_hub_draws": 0.4943820224719101,
+          "group_effective_number_inverse_simpson": 5.126860841423948,
+          "top_gmas": {
+            "25": {
+              "count": 27,
+              "radius_pc_16_50_84_90": [
+                3937.5033677790652,
+                4067.151344863307,
+                4146.63535713847,
+                4226.802446404857
+              ],
+              "orientation_degrees_mod360": 14.025555602340361,
+              "parent_cylindrical_radius_kpc": 3.716632523494928,
+              "parent_shock_phase_degrees": 16.46764221529702,
+              "parent_arm": 1,
+              "parent_mode": 1
+            },
+            "3": {
+              "count": 17,
+              "radius_pc_16_50_84_90": [
+                4450.658692095216,
+                4513.097259167403,
+                4704.793322432507,
+                4716.6871679071255
+              ],
+              "orientation_degrees_mod360": 87.6577134165227,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "17": {
+              "count": 17,
+              "radius_pc_16_50_84_90": [
+                3810.825251689471,
+                3848.7221759572676,
+                3981.0898984160503,
+                4003.710255333084
+              ],
+              "orientation_degrees_mod360": 53.79976259788869,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "6": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4344.471114384747,
+                4455.929361429524,
+                4542.362491764822,
+                4547.840652490123
+              ],
+              "orientation_degrees_mod360": 245.0005527109993,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                3868.225770157465,
+                3921.670968383314,
+                4042.4021625089067,
+                4056.692025687722
+              ],
+              "orientation_degrees_mod360": 208.51615019392048,
+              "parent_cylindrical_radius_kpc": 3.9291387594160185,
+              "parent_shock_phase_degrees": 216.8907124118828,
+              "parent_arm": 0,
+              "parent_mode": 1
+            }
+          },
+          "n": 104,
+          "route_and_parent_mode_counts": {
+            "hub_main": 55,
+            "direct_arm_none": 10,
+            "hub_spur": 34,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            21,
+            17,
+            14,
+            2,
+            8,
+            17,
+            8,
+            7,
+            4,
+            6
+          ],
+          "maximum_120pc_bin_share": 0.20192307692307693,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            9.974070040988229,
+            28.36459712766574,
+            57.231176536990745,
+            64.70209654243325
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            8.046193389700553,
+            33.69544794009301,
+            75.83729074671193,
+            98.98572895560596
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            2.900813206911596,
+            15.713602247633297,
+            39.03197470601522,
+            48.61768832860078
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            19.75213915686177,
+            48.35570860426163,
+            117.92975215435537,
+            146.41238206590924
+          ]
+        },
+        "sha256": "eeb1ac3f20bc12e9862841656644ab41f463cb9164311475fdcc9edb69f3031d",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 534,
+          "direct_arm": 125,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 138,
+        "hii_with_different_gma_from_baseline": 37
+      },
+      "uniform_hub": {
+        "intrinsic_faceon": {
+          "hub_count": 74,
+          "gma_count": 8,
+          "largest_two_count": 34,
+          "largest_two_fraction_of_hub_draws": 0.4594594594594595,
+          "group_effective_number_inverse_simpson": 5.926406926406926,
+          "top_gmas": {
+            "6": {
+              "count": 20,
+              "radius_pc_16_50_84_90": [
+                4312.794610598576,
+                4350.065465895671,
+                4533.5985198861845,
+                4548.05447411107
+              ],
+              "orientation_degrees_mod360": 243.1507006701815,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "3": {
+              "count": 14,
+              "radius_pc_16_50_84_90": [
+                4559.035128330451,
+                4661.892876449769,
+                4766.3740756200195,
+                4772.9646401182545
+              ],
+              "orientation_degrees_mod360": 92.07727776980543,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "17": {
+              "count": 11,
+              "radius_pc_16_50_84_90": [
+                3841.878067482851,
+                3970.486015350108,
+                4027.2608693722777,
+                4056.8222814978008
+              ],
+              "orientation_degrees_mod360": 57.96707971739295,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "24": {
+              "count": 11,
+              "radius_pc_16_50_84_90": [
+                4804.981333646486,
+                4864.308452872845,
+                4887.257647569615,
+                4888.219118862086
+              ],
+              "orientation_degrees_mod360": 262.64327279729554,
+              "parent_cylindrical_radius_kpc": 4.891245164118283,
+              "parent_shock_phase_degrees": 269.33601737464187,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 6,
+              "radius_pc_16_50_84_90": [
+                4918.833689789645,
+                4943.834907949635,
+                4951.22144891956,
+                4955.278344238429
+              ],
+              "orientation_degrees_mod360": 106.00625215723825,
+              "parent_cylindrical_radius_kpc": 5.08077544548626,
+              "parent_shock_phase_degrees": 114.52886979460567,
+              "parent_arm": 1,
+              "parent_mode": 0
+            }
+          },
+          "n": 90,
+          "route_and_parent_mode_counts": {
+            "hub_main": 62,
+            "direct_arm_none": 10,
+            "hub_spur": 12,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            9,
+            8,
+            6,
+            2,
+            13,
+            6,
+            14,
+            8,
+            12,
+            12
+          ],
+          "maximum_120pc_bin_share": 0.15555555555555556,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.30664714418623,
+            31.80329816847936,
+            59.452580058310616,
+            65.84432922435208
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            5.93947821561748,
+            36.827493396562105,
+            95.38020650528212,
+            119.46422998760683
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.169613134720443,
+            17.43826482486984,
+            37.01288022382288,
+            39.2743171287064
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            17.072633146626586,
+            45.568116978246174,
+            118.9892782670346,
+            167.68550952120435
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 67,
+          "gma_count": 8,
+          "largest_two_count": 34,
+          "largest_two_fraction_of_hub_draws": 0.5074626865671642,
+          "group_effective_number_inverse_simpson": 5.548825710754018,
+          "top_gmas": {
+            "6": {
+              "count": 20,
+              "radius_pc_16_50_84_90": [
+                4301.230578039357,
+                4357.37465552725,
+                4552.0372557785,
+                4559.400761398363
+              ],
+              "orientation_degrees_mod360": 243.1507006701815,
+              "parent_cylindrical_radius_kpc": 4.346589067724363,
+              "parent_shock_phase_degrees": 248.57949239091693,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "3": {
+              "count": 14,
+              "radius_pc_16_50_84_90": [
+                4515.873544349577,
+                4662.732195572813,
+                4752.290207031051,
+                4761.998967288784
+              ],
+              "orientation_degrees_mod360": 92.07727776980543,
+              "parent_cylindrical_radius_kpc": 4.6159762437900556,
+              "parent_shock_phase_degrees": 95.8457914299492,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "17": {
+              "count": 10,
+              "radius_pc_16_50_84_90": [
+                3874.2541046603706,
+                3972.0454536200823,
+                4032.4761578949224,
+                4042.0593030292043
+              ],
+              "orientation_degrees_mod360": 58.13214923226606,
+              "parent_cylindrical_radius_kpc": 3.828511777171908,
+              "parent_shock_phase_degrees": 58.67254442839226,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 6,
+              "radius_pc_16_50_84_90": [
+                4931.739309775111,
+                4958.513782467533,
+                4982.31053608361,
+                4984.425146033298
+              ],
+              "orientation_degrees_mod360": 106.00625215723825,
+              "parent_cylindrical_radius_kpc": 5.08077544548626,
+              "parent_shock_phase_degrees": 114.52886979460567,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "27": {
+              "count": 6,
+              "radius_pc_16_50_84_90": [
+                4588.889893208323,
+                4629.28439499502,
+                4818.790831178532,
+                4886.312444261181
+              ],
+              "orientation_degrees_mod360": 87.77165836528502,
+              "parent_cylindrical_radius_kpc": 5.0996205828061845,
+              "parent_shock_phase_degrees": 96.19453764762585,
+              "parent_arm": 1,
+              "parent_mode": 1
+            }
+          },
+          "n": 82,
+          "route_and_parent_mode_counts": {
+            "hub_main": 54,
+            "direct_arm_none": 10,
+            "hub_spur": 13,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            8,
+            10,
+            4,
+            2,
+            12,
+            8,
+            12,
+            10,
+            8,
+            8
+          ],
+          "maximum_120pc_bin_share": 0.14634146341463414,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            9.402209771360663,
+            29.40657584701013,
+            60.10529100731664,
+            65.64940264138642
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            5.817335101597483,
+            39.79678291236902,
+            95.50383948191237,
+            122.04799346078724
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.853291463181728,
+            16.81996900557911,
+            37.86991989429232,
+            39.45040308483758
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            17.43417771113063,
+            51.51045242977176,
+            129.90987272147916,
+            197.69945863311065
+          ]
+        },
+        "sha256": "ba19eb1194288cde12988a079cc631ff0286e542b9e90727582b8377e389d435",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "hub": 534,
+          "direct_arm": 125,
+          "spur": 45
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 515,
+        "hii_with_different_gma_from_baseline": 371
+      }
+    },
+    "941": {
+      "trace": {
+        "intrinsic_faceon": {
+          "hub_count": 139,
+          "gma_count": 5,
+          "largest_two_count": 115,
+          "largest_two_fraction_of_hub_draws": 0.8273381294964028,
+          "group_effective_number_inverse_simpson": 2.614125287511839,
+          "top_gmas": {
+            "17": {
+              "count": 74,
+              "radius_pc_16_50_84_90": [
+                4235.9622046471895,
+                4317.179286310004,
+                4819.513476110766,
+                4851.062293415723
+              ],
+              "orientation_degrees_mod360": 71.04393599356492,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 41,
+              "radius_pc_16_50_84_90": [
+                4238.049325228105,
+                4288.981507150851,
+                4340.827023440139,
+                4362.295604870975
+              ],
+              "orientation_degrees_mod360": 63.37082503981615,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 13,
+              "radius_pc_16_50_84_90": [
+                4001.563816818978,
+                4034.7650589490536,
+                4120.026070090077,
+                4268.195373637914
+              ],
+              "orientation_degrees_mod360": 233.4832076706001,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4456.528905547279,
+                4479.2709135331625,
+                4515.327432372243,
+                4520.283734185393
+              ],
+              "orientation_degrees_mod360": 70.1177695837177,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 4,
+              "radius_pc_16_50_84_90": [
+                3874.659616209777,
+                3978.807245426493,
+                4015.7645495316374,
+                4017.42238167207
+              ],
+              "orientation_degrees_mod360": 226.12908092613995,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 156,
+          "route_and_parent_mode_counts": {
+            "hub_main": 139,
+            "direct_arm_none": 11,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            1,
+            11,
+            10,
+            47,
+            41,
+            11,
+            1,
+            3,
+            22,
+            9
+          ],
+          "maximum_120pc_bin_share": 0.30128205128205127,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            12.911096851394491,
+            38.297052941914885,
+            79.27972085831108,
+            94.87426493203779
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            15.347047379387568,
+            46.33740769404368,
+            103.06025855846445,
+            130.06434711449637
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            6.664754063902963,
+            25.78723267003014,
+            50.0710385463044,
+            57.767073985421376
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            8.716142949167422,
+            25.706919537907844,
+            67.91591160289701,
+            80.95042992509218
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 138,
+          "gma_count": 6,
+          "largest_two_count": 113,
+          "largest_two_fraction_of_hub_draws": 0.8188405797101449,
+          "group_effective_number_inverse_simpson": 2.682253521126761,
+          "top_gmas": {
+            "17": {
+              "count": 72,
+              "radius_pc_16_50_84_90": [
+                4229.488868581869,
+                4320.965588262839,
+                4828.579220939609,
+                4857.615388397318
+              ],
+              "orientation_degrees_mod360": 70.61409769973712,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 41,
+              "radius_pc_16_50_84_90": [
+                4222.013648927414,
+                4302.7050733721235,
+                4353.441500200609,
+                4377.083796457305
+              ],
+              "orientation_degrees_mod360": 63.37082503981615,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 13,
+              "radius_pc_16_50_84_90": [
+                3988.5019033318026,
+                4048.038455231938,
+                4109.536291021096,
+                4243.941121694601
+              ],
+              "orientation_degrees_mod360": 233.4832076706001,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4441.406859100041,
+                4472.517863420132,
+                4504.82056131701,
+                4517.773938011688
+              ],
+              "orientation_degrees_mod360": 70.1177695837177,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 4,
+              "radius_pc_16_50_84_90": [
+                3883.494541684935,
+                3975.5451777475264,
+                3990.302835787227,
+                3993.3810072556307
+              ],
+              "orientation_degrees_mod360": 226.12908092613995,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 154,
+          "route_and_parent_mode_counts": {
+            "hub_main": 138,
+            "direct_arm_none": 11,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            2,
+            10,
+            11,
+            42,
+            46,
+            11,
+            1,
+            5,
+            18,
+            8
+          ],
+          "maximum_120pc_bin_share": 0.2987012987012987,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            12.9910138000148,
+            37.9901176950973,
+            75.19897102824442,
+            93.88222841977601
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            15.41527592955892,
+            46.35872756458215,
+            102.06324490593825,
+            129.83192525672058
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            6.64418269235579,
+            25.626201330602683,
+            49.68583623992457,
+            57.01810596437611
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            8.669428861925452,
+            24.791075989374633,
+            67.39143631621252,
+            80.07975027835248
+          ]
+        },
+        "sha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "direct_arm": 117,
+          "hub": 541,
+          "spur": 46
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 0,
+        "hii_with_different_gma_from_baseline": 0
+      },
+      "isotropic_offsets": {
+        "intrinsic_faceon": {
+          "hub_count": 140,
+          "gma_count": 6,
+          "largest_two_count": 115,
+          "largest_two_fraction_of_hub_draws": 0.8214285714285714,
+          "group_effective_number_inverse_simpson": 2.652950730914997,
+          "top_gmas": {
+            "17": {
+              "count": 74,
+              "radius_pc_16_50_84_90": [
+                4233.866461120991,
+                4334.357004962856,
+                4823.742813170248,
+                4850.938935396056
+              ],
+              "orientation_degrees_mod360": 71.02953367774418,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 41,
+              "radius_pc_16_50_84_90": [
+                4234.935235873632,
+                4280.420828388041,
+                4346.084459176293,
+                4391.2648138262575
+              ],
+              "orientation_degrees_mod360": 63.381418659142895,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 13,
+              "radius_pc_16_50_84_90": [
+                4004.088608923798,
+                4051.7224229960916,
+                4129.257400659567,
+                4270.318099338255
+              ],
+              "orientation_degrees_mod360": 233.4673112888291,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4440.670637582112,
+                4479.598756307009,
+                4510.457447573334,
+                4527.519811771794
+              ],
+              "orientation_degrees_mod360": 70.00720841080899,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 3,
+              "radius_pc_16_50_84_90": [
+                3956.4971166684877,
+                4004.313622937873,
+                4012.084691871109,
+                4013.456056976974
+              ],
+              "orientation_degrees_mod360": 228.16762770051596,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 157,
+          "route_and_parent_mode_counts": {
+            "hub_main": 140,
+            "direct_arm_none": 11,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            2,
+            9,
+            13,
+            46,
+            42,
+            10,
+            1,
+            6,
+            19,
+            9
+          ],
+          "maximum_120pc_bin_share": 0.2929936305732484,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.877377519448435,
+            44.93118062321031,
+            92.41388265744224,
+            105.28564323884981
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            12.85718434309941,
+            33.032469957977426,
+            72.5065801526447,
+            84.34558959215805
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            10.717149580830114,
+            35.35003133040162,
+            76.0670213394385,
+            89.19174878281711
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            9.23241567421025,
+            33.58809631902645,
+            67.5549093781157,
+            83.68811534129065
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 138,
+          "gma_count": 6,
+          "largest_two_count": 114,
+          "largest_two_fraction_of_hub_draws": 0.8260869565217391,
+          "group_effective_number_inverse_simpson": 2.6311135672837804,
+          "top_gmas": {
+            "17": {
+              "count": 73,
+              "radius_pc_16_50_84_90": [
+                4224.160318383534,
+                4341.915112060775,
+                4835.657495248828,
+                4867.081484907195
+              ],
+              "orientation_degrees_mod360": 70.82435459651552,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 41,
+              "radius_pc_16_50_84_90": [
+                4224.114734794197,
+                4299.829100182343,
+                4370.664865770844,
+                4381.995718128207
+              ],
+              "orientation_degrees_mod360": 63.381418659142895,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 13,
+              "radius_pc_16_50_84_90": [
+                3993.969021006267,
+                4049.708254056668,
+                4130.971645981,
+                4248.779779035676
+              ],
+              "orientation_degrees_mod360": 233.4673112888291,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 7,
+              "radius_pc_16_50_84_90": [
+                4425.580216023615,
+                4475.3328309265835,
+                4502.083776890968,
+                4526.337384672651
+              ],
+              "orientation_degrees_mod360": 70.00720841080899,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 3,
+              "radius_pc_16_50_84_90": [
+                3970.3294598747716,
+                3974.3970317047197,
+                3980.0817343791095,
+                3981.0849172040016
+              ],
+              "orientation_degrees_mod360": 228.16762770051596,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 154,
+          "route_and_parent_mode_counts": {
+            "hub_main": 138,
+            "direct_arm_none": 11,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            1,
+            8,
+            15,
+            41,
+            43,
+            13,
+            1,
+            6,
+            17,
+            9
+          ],
+          "maximum_120pc_bin_share": 0.2792207792207792,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.737658238070354,
+            44.68487772161808,
+            88.13621855700067,
+            103.84649785728205
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            13.097803928081365,
+            33.54912503437363,
+            74.2144115487938,
+            85.0805538690637
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            10.552205950063053,
+            34.98435434307898,
+            70.10238900099434,
+            88.25415009041885
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            9.23241567421025,
+            32.57448156309467,
+            67.14547895337365,
+            81.80144840865171
+          ]
+        },
+        "sha256": "46a976b10ea89c39c5cc226cd897627bb9ef230870755546da8af0bf516b3746",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "direct_arm": 117,
+          "hub": 541,
+          "spur": 46
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 0,
+        "hii_with_different_gma_from_baseline": 0
+      },
+      "tempered_hub": {
+        "intrinsic_faceon": {
+          "hub_count": 134,
+          "gma_count": 5,
+          "largest_two_count": 99,
+          "largest_two_fraction_of_hub_draws": 0.7388059701492538,
+          "group_effective_number_inverse_simpson": 3.2850347603366274,
+          "top_gmas": {
+            "17": {
+              "count": 58,
+              "radius_pc_16_50_84_90": [
+                4243.886208728987,
+                4319.732158901588,
+                4817.175274865413,
+                4849.943371298275
+              ],
+              "orientation_degrees_mod360": 70.16154430435597,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 41,
+              "radius_pc_16_50_84_90": [
+                4235.046134148941,
+                4289.894490983693,
+                4327.191286471923,
+                4358.5161139320835
+              ],
+              "orientation_degrees_mod360": 63.291501270267645,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 14,
+              "radius_pc_16_50_84_90": [
+                4458.762692198785,
+                4488.240421373909,
+                4521.6508930688315,
+                4526.641558152407
+              ],
+              "orientation_degrees_mod360": 69.66853099329592,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4010.4439467287793,
+                4056.596876995788,
+                4152.952581989596,
+                4288.774443575114
+              ],
+              "orientation_degrees_mod360": 233.52254817039415,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 9,
+              "radius_pc_16_50_84_90": [
+                3870.5588261221314,
+                3988.5083430381937,
+                4033.258319532053,
+                4039.381603658007
+              ],
+              "orientation_degrees_mod360": 225.26970119912522,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 151,
+          "route_and_parent_mode_counts": {
+            "hub_main": 134,
+            "direct_arm_none": 11,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            3,
+            11,
+            13,
+            42,
+            38,
+            15,
+            3,
+            2,
+            17,
+            7
+          ],
+          "maximum_120pc_bin_share": 0.2781456953642384,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.72665525523145,
+            36.95918753730493,
+            74.67235107980065,
+            93.80997715796791
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            17.144676736044136,
+            43.44940636736462,
+            92.38926270294239,
+            123.24374063223236
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            6.524325944335601,
+            24.418276306409588,
+            47.58959917167938,
+            56.15482029596458
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            8.745339253693654,
+            27.759608843868616,
+            70.33213028529146,
+            90.1146281077109
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 134,
+          "gma_count": 5,
+          "largest_two_count": 99,
+          "largest_two_fraction_of_hub_draws": 0.7388059701492538,
+          "group_effective_number_inverse_simpson": 3.2850347603366274,
+          "top_gmas": {
+            "17": {
+              "count": 58,
+              "radius_pc_16_50_84_90": [
+                4233.716717607261,
+                4305.877360652394,
+                4832.037338772512,
+                4866.029897119684
+              ],
+              "orientation_degrees_mod360": 70.16154430435597,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 41,
+              "radius_pc_16_50_84_90": [
+                4222.013648927414,
+                4293.678323531666,
+                4350.676286665752,
+                4364.303359119978
+              ],
+              "orientation_degrees_mod360": 63.291501270267645,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "7": {
+              "count": 14,
+              "radius_pc_16_50_84_90": [
+                4446.488868867106,
+                4487.591664836862,
+                4524.516483710095,
+                4526.341602750056
+              ],
+              "orientation_degrees_mod360": 69.66853099329592,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 12,
+              "radius_pc_16_50_84_90": [
+                4006.1234911351,
+                4052.347518903406,
+                4139.404031170764,
+                4262.608459288143
+              ],
+              "orientation_degrees_mod360": 233.52254817039415,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 9,
+              "radius_pc_16_50_84_90": [
+                3902.7086219803664,
+                3952.8294049616175,
+                3997.915592545354,
+                4006.496255200504
+              ],
+              "orientation_degrees_mod360": 225.26970119912522,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 150,
+          "route_and_parent_mode_counts": {
+            "hub_main": 134,
+            "direct_arm_none": 11,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            3,
+            12,
+            12,
+            38,
+            42,
+            15,
+            3,
+            3,
+            14,
+            8
+          ],
+          "maximum_120pc_bin_share": 0.28,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.761823112619258,
+            36.987302161590875,
+            74.64558252893161,
+            94.30500585347457
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            17.144676736044136,
+            43.44940636736462,
+            92.38926270294239,
+            123.24374063223236
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            6.524325944335601,
+            24.418276306409588,
+            47.58959917167938,
+            56.15482029596458
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            8.72198221007267,
+            27.759608843868616,
+            67.86194735126514,
+            83.34555008509699
+          ]
+        },
+        "sha256": "2452f8058158d879b5cc576a455e473b4c1e84c7d704260e50ffea9fc68ac88a",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "direct_arm": 117,
+          "hub": 541,
+          "spur": 46
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 185,
+        "hii_with_different_gma_from_baseline": 62
+      },
+      "uniform_hub": {
+        "intrinsic_faceon": {
+          "hub_count": 81,
+          "gma_count": 5,
+          "largest_two_count": 36,
+          "largest_two_fraction_of_hub_draws": 0.4444444444444444,
+          "group_effective_number_inverse_simpson": 4.951698113207548,
+          "top_gmas": {
+            "7": {
+              "count": 18,
+              "radius_pc_16_50_84_90": [
+                4420.731901490122,
+                4469.60013312449,
+                4551.1424403135225,
+                4559.102271532329
+              ],
+              "orientation_degrees_mod360": 69.45555598778421,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 18,
+              "radius_pc_16_50_84_90": [
+                4235.43921571735,
+                4289.018301762861,
+                4349.081301746229,
+                4378.012856985094
+              ],
+              "orientation_degrees_mod360": 64.01180938806546,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 16,
+              "radius_pc_16_50_84_90": [
+                3984.3603601792715,
+                4050.4661653890603,
+                4374.447475591928,
+                4409.143250799726
+              ],
+              "orientation_degrees_mod360": 234.95887967656995,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "17": {
+              "count": 15,
+              "radius_pc_16_50_84_90": [
+                4265.143668388587,
+                4355.79334594301,
+                4839.276745817951,
+                4874.910150572833
+              ],
+              "orientation_degrees_mod360": 72.02883491948793,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 14,
+              "radius_pc_16_50_84_90": [
+                3833.8278369074615,
+                3872.3666921793483,
+                4011.72511303233,
+                4048.0468086484066
+              ],
+              "orientation_degrees_mod360": 223.0986215377158,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 98,
+          "route_and_parent_mode_counts": {
+            "hub_main": 81,
+            "direct_arm_none": 11,
+            "spur_none": 6
+          },
+          "radial_120_pc_bin_counts": [
+            8,
+            13,
+            9,
+            16,
+            18,
+            19,
+            4,
+            2,
+            4,
+            5
+          ],
+          "maximum_120pc_bin_share": 0.19387755102040816,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.65019540052184,
+            37.74835814089375,
+            86.46790580350456,
+            97.12971735063903
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            8.55609111898635,
+            28.96157228456788,
+            78.48548718610027,
+            93.90910766270207
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.620090100993926,
+            19.62729626632007,
+            42.92446287770632,
+            51.368827191413416
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            15.469336161141346,
+            40.47451461869832,
+            84.03885902314477,
+            127.40359774112281
+          ]
+        },
+        "known_M61_optical_mask_fixed_phase": {
+          "hub_count": 80,
+          "gma_count": 5,
+          "largest_two_count": 36,
+          "largest_two_fraction_of_hub_draws": 0.45,
+          "group_effective_number_inverse_simpson": 4.9306625577812015,
+          "top_gmas": {
+            "7": {
+              "count": 18,
+              "radius_pc_16_50_84_90": [
+                4425.384216728283,
+                4456.587372704267,
+                4557.740965331323,
+                4571.680107303101
+              ],
+              "orientation_degrees_mod360": 69.45555598778421,
+              "parent_cylindrical_radius_kpc": 4.553420900464025,
+              "parent_shock_phase_degrees": 80.82942156014622,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "21": {
+              "count": 18,
+              "radius_pc_16_50_84_90": [
+                4219.403920505234,
+                4277.607627799036,
+                4342.019998641585,
+                4385.318686886384
+              ],
+              "orientation_degrees_mod360": 64.01180938806546,
+              "parent_cylindrical_radius_kpc": 4.469965491365005,
+              "parent_shock_phase_degrees": 77.60819438007746,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "26": {
+              "count": 16,
+              "radius_pc_16_50_84_90": [
+                3975.9500362610306,
+                4037.35507630721,
+                4372.606522690342,
+                4406.015649410982
+              ],
+              "orientation_degrees_mod360": 234.95887967656995,
+              "parent_cylindrical_radius_kpc": 4.16927181728506,
+              "parent_shock_phase_degrees": 244.08060801216854,
+              "parent_arm": 0,
+              "parent_mode": 0
+            },
+            "17": {
+              "count": 15,
+              "radius_pc_16_50_84_90": [
+                4229.400340113253,
+                4409.160046352238,
+                4878.3004506083635,
+                4913.905825065996
+              ],
+              "orientation_degrees_mod360": 72.02883491948793,
+              "parent_cylindrical_radius_kpc": 4.531947011153912,
+              "parent_shock_phase_degrees": 80.00695197842862,
+              "parent_arm": 1,
+              "parent_mode": 0
+            },
+            "8": {
+              "count": 13,
+              "radius_pc_16_50_84_90": [
+                3842.8312616976737,
+                3892.0406777890294,
+                4014.325797867283,
+                4065.491155740195
+              ],
+              "orientation_degrees_mod360": 223.33571643815586,
+              "parent_cylindrical_radius_kpc": 3.9490914604082126,
+              "parent_shock_phase_degrees": 233.7654768615894,
+              "parent_arm": 0,
+              "parent_mode": 0
+            }
+          },
+          "n": 96,
+          "route_and_parent_mode_counts": {
+            "hub_main": 80,
+            "direct_arm_none": 11,
+            "spur_none": 5
+          },
+          "radial_120_pc_bin_counts": [
+            7,
+            13,
+            10,
+            15,
+            18,
+            19,
+            4,
+            1,
+            3,
+            6
+          ],
+          "maximum_120pc_bin_share": 0.19791666666666666,
+          "absolute_linearized_normal_offset_to_inherited_main_arm_pc_16_50_84_90": [
+            10.620960475520214,
+            37.292869690612925,
+            86.66396519375363,
+            98.00522940482017
+          ],
+          "abs_tier3_tangent_displacement_pc_16_50_84_90": [
+            8.248517252247291,
+            29.286200806741494,
+            79.40152349113723,
+            94.80909119088506
+          ],
+          "abs_tier3_normal_displacement_pc_16_50_84_90": [
+            5.597107590379849,
+            18.948845229117133,
+            43.21761026561714,
+            51.42227622967671
+          ],
+          "intrinsic_disk_nearest_neighbour_pc_16_50_84_90": [
+            15.373794313930954,
+            40.47451461869832,
+            82.81923325547722,
+            115.06932591707317
+          ]
+        },
+        "sha256": "4e3d2dcea44ee126e6a883866e0af652a332f57ba7438f6674ad706441e5d7a8",
+        "allgalaxy_n": 704,
+        "allgalaxy_sampler_modes": {
+          "direct_arm": 117,
+          "hub": 541,
+          "spur": 46
+        },
+        "total_unique_gma_parents": 34,
+        "hii_with_different_tier3_hub_from_baseline": 521,
+        "hii_with_different_gma_from_baseline": 474
+      }
+    }
+  }
+}

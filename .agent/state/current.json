@@ -1242,14 +1242,15 @@
     {
       "id": "isolate-reasons-for-tight-hii-centre-arcs",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-nebular-centroids-at-resolved-scale"
       ],
       "action": "Trace the short H II macro-centre arcs and beam-scale associations to shared spiral geometry, radial arm widths and birth-cloud sampling. Use controlled covariance and seed tests, then seek a matched detection operator before scoring observational morphology.",
       "artifacts": [
         "docs/research/experiments/EXP-0122.md",
-        "docs/research/experiments/EXP-0119.md"
+        "docs/research/experiments/EXP-0119.md",
+        "docs/research/experiments/EXP-0124.md"
       ]
     },
     {
@@ -1264,6 +1265,19 @@
         "docs/research/experiments/EXP-0123.md",
         "docs/research/experiments/EXP-0073.md",
         "docs/research/experiments/EXP-0075.md"
+      ]
+    },
+    {
+      "id": "test-conditioned-birth-parent-occupancy",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "isolate-reasons-for-tight-hii-centre-arcs"
+      ],
+      "action": "Design a local birth-parent allocation conditioned on physical environment, preserving radial support, spectral budgets and persistent identity. Compare phase geometry, occupancy and synthetic detections independently.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0124.md",
+        "docs/research/experiments/EXP-0122.md"
       ]
     }
   ]
