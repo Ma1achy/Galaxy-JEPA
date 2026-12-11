@@ -1,0 +1,22 @@
+# EXP-0131 · Orbit sky and god-ray attribution
+
+This DEV diagnostic compares two existing feature ablations against the pinned `8142fd0` Rosse stock build from EXP-0130. The observation, HST Heritage plus H-alpha palette, seed 628, 1440×900 viewport, desktop_96k quality, three warmups and the exact 24 moving orbit poses are preserved. Independent browser replicas reversed the ablation order. Both were bracketed with stock before and after. The comparison uses the existing offscreen display benchmark and hardware timestamp span, with ambient application RAF held.
+
+The sky ablation sets deep field and Milky Way foreground shells off, with deep-field density and cirrus strength zero. It keeps galaxy foreground splats, dust transport and god rays. The god-ray ablation changes only `godRayStrength` to zero. The direct-volumetric scattering scale remains one. Actual CPU pass-selection readback verifies that the sky test keeps extinction, precomputed volumetric lighting, god-ray march and bilateral filtering active. The god-ray test omits the march and bilateral pass, and retains extinction and volumetric lighting. Display encoding still schedules spike and auto-exposure passes for all variants. The pinned auto-exposure setting is off. The feature switches are diagnostic, with no accepted quality change.
+
+| GPU median | Stock A | Sky off | God rays off | Stock restored |
+| --- | ---: | ---: | ---: | ---: |
+| Full span, replay A | 23.630 ms | 14.877 ms | 22.450 ms | 23.553 ms |
+| Full span, replay B | 23.565 ms | 14.923 ms | 22.482 ms | 23.452 ms |
+| Composition, replay A | 10.144 ms | 1.472 ms | 10.032 ms | 10.164 ms |
+| Composition, replay B | 10.171 ms | 1.471 ms | 10.085 ms | 10.189 ms |
+
+Sky ablation saved 8.59–8.71 ms against the per-replica average of the bracketing stock span medians. God-ray ablation saved 1.03–1.14 ms despite removing displayed march and bilateral durations that sum to much more. This supports the sky composition dependency as the primary actionable performance cost for this orbit. The composition pass includes overlapping GPU work. These figures do not establish a time budget for each individual sky feature. The offscreen sky ablation's span falls below 16.67 ms with visible features removed. It is not a pass of the original canvas throughput gate or evidence of a quality-preserving improvement.
+
+All fixed native raster hashes are identical across stock, both ablations and restoration. Full linear scene and actual offscreen display-pipeline outputs are exact across stock A/A and restored snapshots and across both independent orderings. Both ablations alter the latter two outputs as expected. Sky ablation changes 599,035 of 1,296,000 display pixels. The god-ray ablation changes 69,796. The sky deletion visibly removes the luminous foreground stars and diffuse background structure. God-ray-off visibly retains foreground sky and changes much less in this view. [Stock and ablated display renders](ablation-contact.jpg)
+
+The fixed display snapshot uses the normal display shader in a `bgra8unorm` texture and directly reads its texels. An initial attempt used a snapshot of the Chrome WebGPU canvas after an asynchronous queue wait, which returned a blank frame and failed its guard. Direct texture readback recovers the intended display output and has an explicit nonblank guard. These are one-scene exterior orbit results, and no other instruments, interior or deep zoom trajectories or HOLDOUT observations were used.
+
+The next bounded diagnostic can isolate the deep field alone, the foreground-star shells alone and cirrus alone under the same bracketing controls. Once their measured cost is known, evaluate optimisations that preserve each contribution, such as avoiding evaluation outside exact source support. Any candidate still requires the actual native/display observations, camera motion, device timing and frozen quality gates.
+
+Copy the checked [EXP-0130 timing record](../EXP-0130/orbit-audit.json) into the scratch replay directory as `exp0130-reference.json`. Run `bash run-ablation.sh 5326` after building the pinned stock page and installing the web dependencies. The archive contains full timing samples, moment-by-moment CPU pass selection, exact capture digests and a display contact sheet. Full linear and PNG snapshots remain in the scratch `snapshots/` directory. Run `python3 analyse.py > summary.json` and `python3 contact.py` to regenerate the summaries and figure after capture.

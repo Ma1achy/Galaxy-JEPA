@@ -126,6 +126,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0124 | Parent draws and short H II arcs. | Separates narrow shock support from repeated birth-cloud parent occupancy with exact archived starting geometry. [Report](experiments/EXP-0124.md) |
 | EXP-0125 | Intrinsic normalization of positive H II emission. | Full-ray reference reaches a fixed numerical band budget. The current midpoint retains viewing-angle errors. [Report](experiments/EXP-0125.md) |
 | EXP-0126 | Local H II parent reassignment. | Exact invariants and eligibility show that constrained parent redraws cannot materially relieve the tested concentration. Rejected. [Report](experiments/EXP-0126.md) |
+| EXP-0127 | Fixed-node H II ray integration. | Higher-order reference integration converges after restoring the transverse Gaussian factor. [Report](experiments/EXP-0127.md) |
+| EXP-0128 | Along-arm stretching of birth-cloud families. | A 25% stretch of existing tier-2 offsets keeps canonical arm geometry, family assignments and aggregate source luminosities. [Report](experiments/EXP-0128.md) |
+| EXP-0129 | Moment-matched H II projection. | The full positive synthetic field resolves peaks and ridges that the one- and two-Gaussian fits lose. [Report](experiments/EXP-0129.md) |
+| EXP-0130 | Orbit GPU timing attribution. | Two fixed 1440 × 900 orbit replays reproduce the performance failure. [Report](experiments/EXP-0130.md) |
+| EXP-0131 | Sky and god-ray GPU attribution. | Sky removal reduces the fixed orbit GPU span by 8.59–8.71 ms while visibly removing diffuse sky and bright stars. [Report](experiments/EXP-0131.md) |
+| EXP-0133 | Independent birth-site eligibility. | The approved M51 line-proxy and continuum tracks identify one local weak-line run across both grid offsets. [Report](experiments/EXP-0133.md) |
 
 ## Other negative or invalid results from the takeover
 

@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0127",
+  "experiment": "EXP-0135",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1285,27 +1285,90 @@
     {
       "id": "compare-low-node-hii-ray-integrals",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "derive-positive-hii-profile-normalization"
       ],
       "action": "Compare deterministic low-node integration against the positive intrinsic full-ray reference on unseen profile and direction anchors. Report accuracy, added texture evaluation cost and unchanged attenuation semantics before any native candidate.",
       "artifacts": [
         "docs/research/experiments/EXP-0125.md",
-        "docs/research/experiments/EXP-0123.md"
+        "docs/research/experiments/EXP-0123.md",
+        "docs/research/experiments/EXP-0127.md"
       ]
     },
     {
       "id": "measure-star-forming-parent-support-model",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-conditioned-birth-parent-occupancy"
       ],
       "action": "Investigate why available same-arm parents cluster within the same short loci. Compare phase, galactocentric radial support and star-formation models against independent observations before creating an alternative representation.",
       "artifacts": [
         "docs/research/experiments/EXP-0126.md",
-        "docs/research/experiments/EXP-0124.md"
+        "docs/research/experiments/EXP-0124.md",
+        "docs/research/experiments/EXP-0128.md"
+      ]
+    },
+    {
+      "id": "localise-sky-composition-critical-path",
+      "role": "gpu-performance",
+      "status": "done",
+      "after": [],
+      "action": "Use the fixed orbit A/A and exact snapshots to attribute sky composition and god-ray cost with restoration controls. Preserve full visual quality and timing gates.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0130.md",
+        "docs/research/experiments/EXP-0131.md"
+      ]
+    },
+    {
+      "id": "compare-baked-positive-hii-field",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "compare-low-node-hii-ray-integrals"
+      ],
+      "action": "Compare an intrinsic finite-volume shape representation against the positive high-order ray reference. Measure detailed projection fidelity and storage and sampling costs separately.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0127.md",
+        "docs/research/experiments/EXP-0129.md"
+      ]
+    },
+    {
+      "id": "design-shared-occupied-birth-sites",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "measure-star-forming-parent-support-model"
+      ],
+      "action": "Assess whether independent but physically coupled birth sites can populate otherwise empty support while preserving observed gaps, linked cavities and source budgets.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0128.md",
+        "docs/research/experiments/EXP-0133.md"
+      ]
+    },
+    {
+      "id": "isolate-orbit-sky-component-cost",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "localise-sky-composition-critical-path"
+      ],
+      "action": "Attribute deep field, stellar shells and cirrus using exact stock and restoration images. Select a feature-preserving sky shader optimisation only after measured critical-path evidence.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0131.md"
+      ]
+    },
+    {
+      "id": "check-independent-co-availability",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "design-shared-occupied-birth-sites"
+      ],
+      "action": "Check exact eligible footprints and response before opening CO science products around the fixed M51 trough. Record a specific coverage or sensitivity blocker if no source qualifies.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0133.md"
       ]
     }
   ]
