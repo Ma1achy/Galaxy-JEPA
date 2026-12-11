@@ -1,0 +1,82 @@
+{
+  "adversarial": {
+    "seed": 99422,
+    "finite_threshold_rectangles": 96000,
+    "boundary_q_le_64_cases": 47532,
+    "candidate_rejected_cases": 1103,
+    "false_rejections": 0,
+    "dot_order_disagreements": 0
+  },
+  "views": [
+    {
+      "id": "s5_towards_galactic_centre",
+      "q_brackets": [
+        {
+          "q_fraction": 0.0,
+          "potential_q_tests_all": 4352216,
+          "q_misses_all": 1031775,
+          "diffuse_tested": 16542,
+          "diffuse_rejected": 3051,
+          "additional_q_tests_elided": 689216,
+          "general_bound_elided_in_diffuse": 690752,
+          "predicate_association_differences": 0
+        },
+        {
+          "q_fraction": 0.5,
+          "potential_q_tests_all": 4339360,
+          "q_misses_all": 1007689,
+          "diffuse_tested": 16313,
+          "diffuse_rejected": 3009,
+          "additional_q_tests_elided": 681484,
+          "general_bound_elided_in_diffuse": 682892,
+          "predicate_association_differences": 0
+        },
+        {
+          "q_fraction": 1.0,
+          "potential_q_tests_all": 4336688,
+          "q_misses_all": 1017141,
+          "diffuse_tested": 16193,
+          "diffuse_rejected": 2974,
+          "additional_q_tests_elided": 681324,
+          "general_bound_elided_in_diffuse": 683676,
+          "predicate_association_differences": 0
+        }
+      ]
+    },
+    {
+      "id": "s5_inside_arm_nebula_pillars",
+      "q_brackets": [
+        {
+          "q_fraction": 0.0,
+          "potential_q_tests_all": 4313948,
+          "q_misses_all": 989343,
+          "diffuse_tested": 15351,
+          "diffuse_rejected": 3089,
+          "additional_q_tests_elided": 728360,
+          "general_bound_elided_in_diffuse": 730408,
+          "predicate_association_differences": 0
+        },
+        {
+          "q_fraction": 0.5,
+          "potential_q_tests_all": 4315880,
+          "q_misses_all": 965833,
+          "diffuse_tested": 15151,
+          "diffuse_rejected": 2921,
+          "additional_q_tests_elided": 694488,
+          "general_bound_elided_in_diffuse": 697304,
+          "predicate_association_differences": 0
+        },
+        {
+          "q_fraction": 1.0,
+          "potential_q_tests_all": 4329740,
+          "q_misses_all": 958416,
+          "diffuse_tested": 15004,
+          "diffuse_rejected": 2918,
+          "additional_q_tests_elided": 699680,
+          "general_bound_elided_in_diffuse": 700736,
+          "predicate_association_differences": 0
+        }
+      ]
+    }
+  ]
+}

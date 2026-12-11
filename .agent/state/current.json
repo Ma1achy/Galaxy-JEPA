@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0068",
+  "experiment": "EXP-0071",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -549,13 +549,14 @@
     {
       "id": "test-conservative-subtile-support",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-shared-peak-flux"
       ],
       "action": "Design a provable conservative Gaussian support bound and measure the potential gain by subtile granularity.",
       "artifacts": [
-        "docs/research/experiments/EXP-0062.md"
+        "docs/research/experiments/EXP-0062.md",
+        "docs/research/experiments/EXP-0064.md"
       ]
     },
     {
@@ -598,25 +599,51 @@
     {
       "id": "benchmark-diffuse-tile-support",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-conservative-subtile-support"
       ],
       "action": "Profile a finite-f32 conservative whole-tile support rejection on diffuse sources after exactness review.",
       "artifacts": [
-        "docs/research/experiments/EXP-0057.md"
+        "docs/research/experiments/EXP-0057.md",
+        "docs/research/experiments/EXP-0068.md"
       ]
     },
     {
       "id": "test-diffuse-ionization-response",
       "role": "gas-dynamics",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-synthetic-m51-arm-profiles"
       ],
       "action": "Use survey-based leakage ranges to test a conserving diffuse line morphology hypothesis before changing the scene generator.",
       "artifacts": [
-        "docs/research/experiments/EXP-0067.md"
+        "docs/research/experiments/EXP-0067.md",
+        "docs/research/experiments/EXP-0069.md"
+      ]
+    },
+    {
+      "id": "check-spiral-offset-window",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "compare-synthetic-m51-arm-profiles"
+      ],
+      "action": "Check whether enlarging the angular peak search radius changes median relative arm locations under fixed tracks.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0070.md"
+      ]
+    },
+    {
+      "id": "validate-diffuse-tile-support-in-motion",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "benchmark-diffuse-tile-support"
+      ],
+      "action": "Benchmark the same predicate on the frozen 90-frame motion path with explicit weak perspective controls and exact keyframe buffers.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0068.md"
       ]
     }
   ]

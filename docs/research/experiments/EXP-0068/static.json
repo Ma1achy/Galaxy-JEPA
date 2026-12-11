@@ -1,0 +1,24 @@
+{
+  "guarded_helper_sha256": "f099fb29a3cefd687d6db93a24046b5362a0180cecf322dbba8c1ad8d495aa54",
+  "criterion_constants": [
+    "1048576.0",
+    "8e-6",
+    "2e-12",
+    "3.0",
+    "1e-4",
+    "2.5e-5",
+    "1.00001"
+  ],
+  "candidate_source_reversible": true,
+  "candidate_introduces_no_storage_binding_or_shared_memory": true,
+  "audit_counts": [
+    "diffuse_stage_tests",
+    "certified_stage_rejects",
+    "would_skip_stock_q_evaluations",
+    "would_reject_stock_q_hits",
+    "tagged_stock_loop_visits_in_valid_lanes",
+    "stock_pair_visits",
+    "stock_diffuse_aabb_pass",
+    "stock_all_nonpoint_aabb_pass"
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "host": {
+    "cpu": "Apple M3 Pro",
+    "os": "27.0.0"
+  },
+  "browser": "158.0.8127.108",
+  "seed": 628,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "samplesPerBlock": 10,
+  "warmupPerBlock": 4,
+  "views": [
+    {
+      "id": "s4_hii_starforming_complex",
+      "order": [
+        "control",
+        "candidate",
+        "candidate",
+        "control"
+      ],
+      "native_pixel_parity": true,
+      "within_variant_pixel_parity": {
+        "control": true,
+        "candidate": true
+      },
+      "active_splat_counts": [
+        35391
+      ],
+      "raster": {
+        "control": {
+          "p50_ms": 28.5663365,
+          "p95_ms": 30.16999335,
+          "min_ms": 25.952811999999998,
+          "max_ms": 30.80878
+        },
+        "candidate": {
+          "p50_ms": 28.961878,
+          "p95_ms": 30.0266001,
+          "min_ms": 26.088185,
+          "max_ms": 30.579483
+        },
+        "candidate_delta_ms": 0.3955415000000002,
+        "candidate_delta_pct": 1.3846420243631878,
+        "adjacent_block_deltas_ms": [
+          0.8070180000000029,
+          -0.7808215000000018
+        ]
+      },
+      "gpu_span": {
+        "control": {
+          "p50_ms": 39.340037499999994,
+          "p95_ms": 41.42404045,
+          "min_ms": 37.954296,
+          "max_ms": 41.570615
+        },
+        "candidate": {
+          "p50_ms": 39.6377805,
+          "p95_ms": 40.647987799999996,
+          "min_ms": 38.089293999999995,
+          "max_ms": 41.756766999999996
+        },
+        "candidate_delta_ms": 0.2977430000000041,
+        "candidate_delta_pct": 0.7568447284779638,
+        "adjacent_block_deltas_ms": [
+          0.8877580000000052,
+          -0.735343499999999
+        ]
+      }
+    },
+    {
+      "id": "s4_concave_dust_filament",
+      "order": [
+        "candidate",
+        "control",
+        "control",
+        "candidate"
+      ],
+      "native_pixel_parity": true,
+      "within_variant_pixel_parity": {
+        "control": true,
+        "candidate": true
+      },
+      "active_splat_counts": [
+        40174
+      ],
+      "raster": {
+        "control": {
+          "p50_ms": 57.3693325,
+          "p95_ms": 61.07830344999999,
+          "min_ms": 54.290547,
+          "max_ms": 62.317758
+        },
+        "candidate": {
+          "p50_ms": 57.7686805,
+          "p95_ms": 60.35776685,
+          "min_ms": 54.925787,
+          "max_ms": 60.370037999999994
+        },
+        "candidate_delta_ms": 0.39934800000000337,
+        "candidate_delta_pct": 0.6961001332898608,
+        "adjacent_block_deltas_ms": [
+          0.03462400000000798,
+          0.4760764999999978
+        ]
+      },
+      "gpu_span": {
+        "control": {
+          "p50_ms": 69.469169,
+          "p95_ms": 72.75990465,
+          "min_ms": 67.250308,
+          "max_ms": 74.352991
+        },
+        "candidate": {
+          "p50_ms": 69.37152449999999,
+          "p95_ms": 71.97719914999999,
+          "min_ms": 67.78779999999999,
+          "max_ms": 72.096066
+        },
+        "candidate_delta_ms": -0.09764450000000124,
+        "candidate_delta_pct": -0.1405580366162164,
+        "adjacent_block_deltas_ms": [
+          -0.26220449999999573,
+          0.08743650000000969
+        ]
+      }
+    },
+    {
+      "id": "s5_towards_galactic_centre",
+      "order": [
+        "control",
+        "candidate",
+        "candidate",
+        "control"
+      ],
+      "native_pixel_parity": true,
+      "within_variant_pixel_parity": {
+        "control": true,
+        "candidate": true
+      },
+      "active_splat_counts": [
+        38939
+      ],
+      "raster": {
+        "control": {
+          "p50_ms": 68.71776449999999,
+          "p95_ms": 72.3038469,
+          "min_ms": 64.274811,
+          "max_ms": 72.421645
+        },
+        "candidate": {
+          "p50_ms": 69.10888299999999,
+          "p95_ms": 71.71047765,
+          "min_ms": 63.941815999999996,
+          "max_ms": 74.796109
+        },
+        "candidate_delta_ms": 0.3911185000000046,
+        "candidate_delta_pct": 0.5691665071555182,
+        "adjacent_block_deltas_ms": [
+          0.3034540000000021,
+          0.36436999999999387
+        ]
+      },
+      "gpu_span": {
+        "control": {
+          "p50_ms": 82.77544499999999,
+          "p95_ms": 85.74816469999999,
+          "min_ms": 79.465121,
+          "max_ms": 86.061146
+        },
+        "candidate": {
+          "p50_ms": 82.9890255,
+          "p95_ms": 85.16620735000001,
+          "min_ms": 79.382289,
+          "max_ms": 88.26406899999999
+        },
+        "candidate_delta_ms": 0.21358050000000617,
+        "candidate_delta_pct": 0.2580239828369466,
+        "adjacent_block_deltas_ms": [
+          0.397744000000003,
+          0.22920399999999574
+        ]
+      }
+    },
+    {
+      "id": "s5_along_spiral_arm_plane",
+      "order": [
+        "candidate",
+        "control",
+        "control",
+        "candidate"
+      ],
+      "native_pixel_parity": true,
+      "within_variant_pixel_parity": {
+        "control": true,
+        "candidate": true
+      },
+      "active_splat_counts": [
+        37514
+      ],
+      "raster": {
+        "control": {
+          "p50_ms": 64.426829,
+          "p95_ms": 68.14759325,
+          "min_ms": 61.673351,
+          "max_ms": 69.048654
+        },
+        "candidate": {
+          "p50_ms": 62.473713,
+          "p95_ms": 66.5294332,
+          "min_ms": 58.459315999999994,
+          "max_ms": 67.333555
+        },
+        "candidate_delta_ms": -1.9531160000000014,
+        "candidate_delta_pct": -3.0315258880737423,
+        "adjacent_block_deltas_ms": [
+          -1.2224190000000021,
+          -0.7173010000000062
+        ]
+      },
+      "gpu_span": {
+        "control": {
+          "p50_ms": 78.286076,
+          "p95_ms": 81.2531061,
+          "min_ms": 74.841441,
+          "max_ms": 83.437519
+        },
+        "candidate": {
+          "p50_ms": 76.62616399999999,
+          "p95_ms": 80.347399,
+          "min_ms": 71.72603,
+          "max_ms": 81.179428
+        },
+        "candidate_delta_ms": -1.6599120000000056,
+        "candidate_delta_pct": -2.1203157506578894,
+        "adjacent_block_deltas_ms": [
+          -1.015984000000003,
+          -1.2195645000000042
+        ]
+      }
+    },
+    {
+      "id": "s5_out_of_galactic_plane_pole",
+      "order": [
+        "control",
+        "candidate",
+        "candidate",
+        "control"
+      ],
+      "native_pixel_parity": true,
+      "within_variant_pixel_parity": {
+        "control": true,
+        "candidate": true
+      },
+      "active_splat_counts": [
+        35446
+      ],
+      "raster": {
+        "control": {
+          "p50_ms": 35.671685499999995,
+          "p95_ms": 36.4256832,
+          "min_ms": 32.325007,
+          "max_ms": 36.459526
+        },
+        "candidate": {
+          "p50_ms": 34.80849,
+          "p95_ms": 35.703218699999994,
+          "min_ms": 31.842848,
+          "max_ms": 36.255238999999996
+        },
+        "candidate_delta_ms": -0.8631954999999962,
+        "candidate_delta_pct": -2.4198337922664077,
+        "adjacent_block_deltas_ms": [
+          -0.9677355000000034,
+          -0.6468234999999964
+        ]
+      },
+      "gpu_span": {
+        "control": {
+          "p50_ms": 47.8993945,
+          "p95_ms": 48.683367499999996,
+          "min_ms": 46.026922,
+          "max_ms": 49.048044
+        },
+        "candidate": {
+          "p50_ms": 47.058053,
+          "p95_ms": 47.898704599999995,
+          "min_ms": 44.599319,
+          "max_ms": 48.477759999999996
+        },
+        "candidate_delta_ms": -0.8413414999999986,
+        "candidate_delta_pct": -1.7564762744547817,
+        "adjacent_block_deltas_ms": [
+          -1.0148604999999904,
+          -0.6627820000000071
+        ]
+      }
+    },
+    {
+      "id": "s5_inside_arm_nebula_pillars",
+      "order": [
+        "candidate",
+        "control",
+        "control",
+        "candidate"
+      ],
+      "native_pixel_parity": true,
+      "within_variant_pixel_parity": {
+        "control": true,
+        "candidate": true
+      },
+      "active_splat_counts": [
+        39295
+      ],
+      "raster": {
+        "control": {
+          "p50_ms": 107.908583,
+          "p95_ms": 111.23325034999999,
+          "min_ms": 103.75058399999999,
+          "max_ms": 113.627808
+        },
+        "candidate": {
+          "p50_ms": 107.548651,
+          "p95_ms": 109.6908094,
+          "min_ms": 104.900482,
+          "max_ms": 110.451273
+        },
+        "candidate_delta_ms": -0.3599319999999864,
+        "candidate_delta_pct": -0.3335527072948279,
+        "adjacent_block_deltas_ms": [
+          -0.2598499999999859,
+          -1.350208500000008
+        ]
+      },
+      "gpu_span": {
+        "control": {
+          "p50_ms": 122.60815,
+          "p95_ms": 125.87216794999999,
+          "min_ms": 120.30549699999999,
+          "max_ms": 128.364416
+        },
+        "candidate": {
+          "p50_ms": 122.30705,
+          "p95_ms": 125.1779361,
+          "min_ms": 120.472995,
+          "max_ms": 125.238339
+        },
+        "candidate_delta_ms": -0.30109999999999104,
+        "candidate_delta_pct": -0.24557910709850125,
+        "adjacent_block_deltas_ms": [
+          0.09322749999999758,
+          -0.9552565000000044
+        ]
+      }
+    }
+  ],
+  "orthographic_parity": true
+}

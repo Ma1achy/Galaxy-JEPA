@@ -63,9 +63,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0060 | RQ-03, RQ-05. Coextensive M51 line and continuum maps. | DEV-only SINGS DR4 acquisition with full WCS footprint screening, native common crop, and relative continuum registration. |
 | EXP-0061 | RQ-05. Opt-in native ACS F814W expectation. | Separates native pixel and charge response from mixed survey profiles. Float64 output agrees with 40 independent operator cases. |
 | EXP-0063 | RQ-06. Native versus literal projection. | CPU camera and admission fixture identifies depth-dependent source and tile changes, with a separate anchored Fly near-plane witness. |
+| EXP-0064 | RQ-07. Conservative diffuse support bound. | Macro-pair proxy and finite-f32 boundary tests support a whole-tile criterion, with production validation separate. |
 | EXP-0065 | RQ-03, RQ-05. M51 arm profiles. | I-only ridges show higher local line contrast across three radial strata. Width and angular-offset intervals include zero. |
 | EXP-0066 | RQ-06. Opt-in native geometry. | Linear projections can use native camera geometry with unchanged default output and retained Mode 2 photometry. |
 | EXP-0067 | RQ-03, RQ-05. Synthetic versus observed arm profiles. | Three Rosse controls consistently produce narrower, high-contrast nebular arms than their continua. The line blend in M51 has more low-level structure. |
+| EXP-0068 | RQ-07. Diffuse whole-tile support rejection. | Untimed audit finds zero hit rejections; exact native buffers and output. Localised static speed-ups with slower centre. |
+| EXP-0069 | RQ-03, RQ-04. Leakage-motivated diffuse profile sensitivity. | A positive conserving redistribution broadens line profiles and decreases contrast but remains a projected diagnostic. |
+| EXP-0070 | RQ-03. Arm peak window sensitivity. | Relative median arm locations are stable when the peak search widens from ±13° to ±20°. |
 
 ## Other negative or invalid results from the takeover
 
