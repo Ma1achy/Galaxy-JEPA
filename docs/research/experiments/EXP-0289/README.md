@@ -26,4 +26,4 @@ The exact eligibility distribution is an implementation-level control population
 
 ## Replay
 
-Run `sh run.sh` from this directory. It checks the pre-registered method hash, runs the three tests, authenticates archived manifest byte hashes and regenerates `results.json`. The shell uses the local project virtual environment unless `PYTHON_BIN` is supplied. Input paths are the archived development captures named in the script. Raw shared files are only read.
+Run `sh run.sh > replay-results.json` from this directory in a Python environment with NumPy. Set `PYTHON_BIN` to select another interpreter, or pass the absolute path to an alternate local Iteration 16 evidence directory as the sole script argument. The wrapper checks the preregistration hash, runs three tests and authenticates the named local archive bytes before emitting JSON to stdout. The checked-in result stays intact. This checkout-relative invocation reproduced `results.json` byte-for-byte. The original scratch wrapper and its packet are preserved in the ignored Iteration 16 `EXP-0289/` directory.

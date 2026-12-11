@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0291",
+  "experiment": "EXP-0294",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3079,13 +3079,13 @@
     {
       "id": "distinguish-annular-render-and-physical-causes",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-held-packed-choice-native-sensitivity"
       ],
       "action": "Compare radial covariance and winding on native optical recovery rasters and isolate the extent attributable to known tile pressure. Use exact scene witness and earlier evidence.",
       "artifacts": [
-        "docs/research/experiments/EXP-0284/README.md"
+        "docs/research/experiments/EXP-0291/README.md"
       ]
     },
     {
@@ -3098,6 +3098,31 @@
       "action": "Check archived shader failure and repair with opt-in Chrome module compiler, then verify current module inventory.",
       "artifacts": [
         "docs/research/experiments/EXP-0292/README.md"
+      ]
+    },
+    {
+      "id": "admit-resolved-antennae-co-structure",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "screen-merger-optical-peak-repeatability"
+      ],
+      "action": "Verify exact available public Antennae molecular line products, scope and matched spatial-transfer limits before staged science use.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0258/README.md",
+        "docs/research/experiments/EXP-0291/README.md"
+      ]
+    },
+    {
+      "id": "render-held-gas-sheet-opacity-controls",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "distinguish-annular-render-and-physical-causes"
+      ],
+      "action": "Port and independently gate the archived tapered source treatment on the pinned annular fixture with unchanged native camera, plus a scoped dust-only control if available.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0291/README.md"
       ]
     }
   ]

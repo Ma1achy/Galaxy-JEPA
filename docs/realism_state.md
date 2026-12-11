@@ -102,6 +102,8 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 
 ### Iteration 16 diagnostic checkpoint
 
+[EXP-0291](research/experiments/EXP-0291/README.md) locates six repeated native dark arcs at the exact initial gas radii in a pinned Antennae analogue. The pressure replay leaves the masked diagnostics exact. Gas-derived dust placement is a source-level candidate for controlled ablation. The isolated gas-sheet rerender remains pending.
+
 [EXP-0284](research/experiments/EXP-0284/README.md) recovers from a native WGSL compilation rejection and proves exact replay and restoration across all 33,554,432 arena words. Its held selection changes raster flux only on three pressure tiles. [EXP-0288](research/experiments/EXP-0288/README.md) documents two observed DEV merger cases where the ranked optical peak identities vary with band and smoothing, and a manufactured clump can imitate a second nucleus. These measurements do not promote a production policy or renderer.
 
 [EXP-0283](research/experiments/EXP-0283/README.md) shows that gas force support and source eligibility both affect local differential tail acceleration, with numerical conservation across the tested reciprocal variants. [EXP-0285](research/experiments/EXP-0285/README.md) verifies the exact Arp 256 South archive HEAD and its 34,934,495-byte total, before science eligibility. [EXP-0286](research/experiments/EXP-0286/README.md) preserves all 36 contact scheduling replays and misses its 5% speed-up gate in source-derived medium-density gas. The accepted renderer remains Iteration 15.

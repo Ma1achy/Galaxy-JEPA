@@ -1,0 +1,62 @@
+{
+  "screen_core": [
+    220.60099693519302,
+    404.55884540091495
+  ],
+  "radii_eq_px": [
+    8.06049179596988,
+    26.760504343487323,
+    48.39426295493167,
+    71.98971512521886,
+    97.12928297675688,
+    123.56744525578635,
+    151.13892173325155,
+    179.72332525842228,
+    209.2282762895627,
+    239.5802078419806
+  ],
+  "ring_width_by_group_eq_px": [
+    1.8839392250669107e-05,
+    2.4886278239932835e-05,
+    3.761681935543493e-05,
+    3.089103272202465e-05,
+    2.6251092634765882e-05,
+    4.087629453408681e-05,
+    4.270682180163021e-05,
+    2.9695152846898054e-05,
+    3.975846954062945e-05,
+    4.20281678543688e-05
+  ],
+  "component_ring_association": {
+    "stellar_disc": {
+      "selected_centres": 2302,
+      "within_3px_count_fraction": 0.2519548218940052,
+      "within_3px_flux_weight_fraction": 0.2502333103919029
+    },
+    "stellar_core": {
+      "selected_centres": 646,
+      "within_3px_count_fraction": 0.2585139318885449,
+      "within_3px_flux_weight_fraction": 0.2659780587752829
+    },
+    "hii_total": {
+      "selected_centres": 25,
+      "within_3px_count_fraction": 0.88,
+      "within_3px_flux_weight_fraction": 0.8665465539732368
+    },
+    "hii_nebular": {
+      "selected_centres": 25,
+      "within_3px_count_fraction": 0.88,
+      "within_3px_flux_weight_fraction": 0.865785128281403
+    },
+    "clusters": {
+      "selected_centres": 40,
+      "within_3px_count_fraction": 0.85,
+      "within_3px_flux_weight_fraction": 0.8512920351424755
+    },
+    "dust_tau_proxy": {
+      "selected_centres": 819,
+      "within_3px_count_fraction": 0.8778998778998779,
+      "within_3px_flux_weight_fraction": 0.8817740022966016
+    }
+  }
+}

@@ -1,0 +1,1294 @@
+{
+  "core": [
+    220.60099693519302,
+    404.55884540091495
+  ],
+  "angular_samples": 404,
+  "sector_support": {
+    "3": 53,
+    "4": 90,
+    "5": 90,
+    "6": 90,
+    "7": 81
+  },
+  "deprojected_radius": [
+    16.0,
+    224.0
+  ],
+  "ring_equivalent_pixels": [
+    26.760504343487323,
+    48.39426295493167,
+    71.98971512521886,
+    97.12928297675688,
+    123.56744525578635,
+    151.13892173325155,
+    179.72332525842228,
+    209.2282762895627
+  ],
+  "counts": {
+    "outside_affected_tiles_exact": true,
+    "changed_pixels_by_band": [
+      528,
+      525,
+      523
+    ],
+    "all_radial_profiles_exact_after_mask": true
+  },
+  "radial_correlations": {
+    "F814W": {
+      "stellar_disc": 0.5525204088638045,
+      "stellar_core": 0.36639616430171623,
+      "hii_total": 0.24391332072471764,
+      "hii_nebular": 0.24386361479507232,
+      "clusters": 0.2468871221204103,
+      "dust_tau_proxy": -0.600441108399195,
+      "F814W": 1.0,
+      "F657N": 0.9828074533066913,
+      "F555W": 0.9730132736471779
+    },
+    "F657N": {
+      "stellar_disc": 0.45994920564422676,
+      "stellar_core": 0.3411170311430615,
+      "hii_total": 0.26155498856609233,
+      "hii_nebular": 0.2615110303926559,
+      "clusters": 0.25154202256730634,
+      "dust_tau_proxy": -0.6156938366511648,
+      "F814W": 0.9828074533066912,
+      "F657N": 1.0,
+      "F555W": 0.9855161168779607
+    },
+    "F555W": {
+      "stellar_disc": 0.43704212269879905,
+      "stellar_core": 0.2655663558861403,
+      "hii_total": 0.2503467017130196,
+      "hii_nebular": 0.2503208672473025,
+      "clusters": 0.19334725597933447,
+      "dust_tau_proxy": -0.665407414897296,
+      "F814W": 0.973013273647178,
+      "F657N": 0.9855161168779607,
+      "F555W": 0.9999999999999998
+    }
+  },
+  "bands_and_projected_proxies": {
+    "ordinary-before_F814W": {
+      "ring_contrasts": [
+        -0.3889070074684732,
+        -0.3063227276626729,
+        -0.3108562379246176,
+        -0.21191689680603187,
+        -0.22720574394050752,
+        -0.1922797888594867,
+        -0.01024851386020842,
+        0.09153961102834973
+      ],
+      "off_ring_contrasts": [
+        0.20352437110659805,
+        0.10248457643436437,
+        0.0962415839713695,
+        0.016870664050781414,
+        0.11309140363020376,
+        0.07060560758351997,
+        0.16488276889429887
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 170,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.48880847179865394,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.8634962668951742,
+            "phase_coherence": 0.6277338812972207
+          },
+          {
+            "slope_rad_per_log_r": -1.754270094154699,
+            "phase_coherence": 0.6483039984794783
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "ordinary-before_F657N": {
+      "ring_contrasts": [
+        -0.4378291956892112,
+        -0.38210282491330594,
+        -0.3290461149476479,
+        -0.27592394838807044,
+        -0.2881695205110577,
+        -0.2048283708187011,
+        0.024900432214616686,
+        0.07402249337056155
+      ],
+      "off_ring_contrasts": [
+        0.23761672691540342,
+        0.1365493605132545,
+        0.09591256316574692,
+        0.033979158015720046,
+        0.11890064619548335,
+        0.06974383192361122,
+        0.14884665416684673
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.4583675495894647,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": 0.38577109475409,
+            "phase_coherence": 0.19819840133729236
+          },
+          {
+            "slope_rad_per_log_r": 0.47842537293890774,
+            "phase_coherence": 0.22862942621930293
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "ordinary-before_F555W": {
+      "ring_contrasts": [
+        -0.509372999268834,
+        -0.4940813971490546,
+        -0.3691663522582376,
+        -0.33161297493246167,
+        -0.3480729380588188,
+        -0.280935616945841,
+        -0.022187393267136812,
+        0.037317641040119476
+      ],
+      "off_ring_contrasts": [
+        0.2910047115019458,
+        0.1749883152240609,
+        0.12633088711598117,
+        0.05957032488874203,
+        0.12879397070413345,
+        0.08559881132593272,
+        0.18141300623208867
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.525027404761358,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.880775997244779,
+            "phase_coherence": 0.7140743638580869
+          },
+          {
+            "slope_rad_per_log_r": -1.7434128430938123,
+            "phase_coherence": 0.7009090467440118
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "selected_F814W": {
+      "ring_contrasts": [
+        -0.3889070074684732,
+        -0.3063227276626729,
+        -0.3108562379246176,
+        -0.21191689680603187,
+        -0.22720574394050752,
+        -0.1922797888594867,
+        -0.01024851386020842,
+        0.09153961102834973
+      ],
+      "off_ring_contrasts": [
+        0.20352437110659805,
+        0.10248457643436437,
+        0.0962415839713695,
+        0.016870664050781414,
+        0.11309140363020376,
+        0.07060560758351997,
+        0.16488276889429887
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 170,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.48880847179865394,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.8634962668951742,
+            "phase_coherence": 0.6277338812972207
+          },
+          {
+            "slope_rad_per_log_r": -1.754270094154699,
+            "phase_coherence": 0.6483039984794783
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "selected_F657N": {
+      "ring_contrasts": [
+        -0.4378291956892112,
+        -0.38210282491330594,
+        -0.3290461149476479,
+        -0.27592394838807044,
+        -0.2881695205110577,
+        -0.2048283708187011,
+        0.024900432214616686,
+        0.07402249337056155
+      ],
+      "off_ring_contrasts": [
+        0.23761672691540342,
+        0.1365493605132545,
+        0.09591256316574692,
+        0.033979158015720046,
+        0.11890064619548335,
+        0.06974383192361122,
+        0.14884665416684673
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.4583675495894647,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": 0.38577109475409,
+            "phase_coherence": 0.19819840133729236
+          },
+          {
+            "slope_rad_per_log_r": 0.47842537293890774,
+            "phase_coherence": 0.22862942621930293
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "selected_F555W": {
+      "ring_contrasts": [
+        -0.509372999268834,
+        -0.4940813971490546,
+        -0.3691663522582376,
+        -0.33161297493246167,
+        -0.3480729380588188,
+        -0.280935616945841,
+        -0.022187393267136812,
+        0.037317641040119476
+      ],
+      "off_ring_contrasts": [
+        0.2910047115019458,
+        0.1749883152240609,
+        0.12633088711598117,
+        0.05957032488874203,
+        0.12879397070413345,
+        0.08559881132593272,
+        0.18141300623208867
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.525027404761358,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.880775997244779,
+            "phase_coherence": 0.7140743638580869
+          },
+          {
+            "slope_rad_per_log_r": -1.7434128430938123,
+            "phase_coherence": 0.7009090467440118
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "selected-repeat_F814W": {
+      "ring_contrasts": [
+        -0.3889070074684732,
+        -0.3063227276626729,
+        -0.3108562379246176,
+        -0.21191689680603187,
+        -0.22720574394050752,
+        -0.1922797888594867,
+        -0.01024851386020842,
+        0.09153961102834973
+      ],
+      "off_ring_contrasts": [
+        0.20352437110659805,
+        0.10248457643436437,
+        0.0962415839713695,
+        0.016870664050781414,
+        0.11309140363020376,
+        0.07060560758351997,
+        0.16488276889429887
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 170,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.48880847179865394,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.8634962668951742,
+            "phase_coherence": 0.6277338812972207
+          },
+          {
+            "slope_rad_per_log_r": -1.754270094154699,
+            "phase_coherence": 0.6483039984794783
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "selected-repeat_F657N": {
+      "ring_contrasts": [
+        -0.4378291956892112,
+        -0.38210282491330594,
+        -0.3290461149476479,
+        -0.27592394838807044,
+        -0.2881695205110577,
+        -0.2048283708187011,
+        0.024900432214616686,
+        0.07402249337056155
+      ],
+      "off_ring_contrasts": [
+        0.23761672691540342,
+        0.1365493605132545,
+        0.09591256316574692,
+        0.033979158015720046,
+        0.11890064619548335,
+        0.06974383192361122,
+        0.14884665416684673
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.4583675495894647,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": 0.38577109475409,
+            "phase_coherence": 0.19819840133729236
+          },
+          {
+            "slope_rad_per_log_r": 0.47842537293890774,
+            "phase_coherence": 0.22862942621930293
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "selected-repeat_F555W": {
+      "ring_contrasts": [
+        -0.509372999268834,
+        -0.4940813971490546,
+        -0.3691663522582376,
+        -0.33161297493246167,
+        -0.3480729380588188,
+        -0.280935616945841,
+        -0.022187393267136812,
+        0.037317641040119476
+      ],
+      "off_ring_contrasts": [
+        0.2910047115019458,
+        0.1749883152240609,
+        0.12633088711598117,
+        0.05957032488874203,
+        0.12879397070413345,
+        0.08559881132593272,
+        0.18141300623208867
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.525027404761358,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.880775997244779,
+            "phase_coherence": 0.7140743638580869
+          },
+          {
+            "slope_rad_per_log_r": -1.7434128430938123,
+            "phase_coherence": 0.7009090467440118
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "observation-mismatch_F814W": {
+      "ring_contrasts": [
+        -0.3889070074684732,
+        -0.3063227276626729,
+        -0.3108562379246176,
+        -0.21191689680603187,
+        -0.22720574394050752,
+        -0.1922797888594867,
+        -0.01024851386020842,
+        0.09153961102834973
+      ],
+      "off_ring_contrasts": [
+        0.20352437110659805,
+        0.10248457643436437,
+        0.0962415839713695,
+        0.016870664050781414,
+        0.11309140363020376,
+        0.07060560758351997,
+        0.16488276889429887
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 170,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.48880847179865394,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.8634962668951742,
+            "phase_coherence": 0.6277338812972207
+          },
+          {
+            "slope_rad_per_log_r": -1.754270094154699,
+            "phase_coherence": 0.6483039984794783
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "observation-mismatch_F657N": {
+      "ring_contrasts": [
+        -0.4378291956892112,
+        -0.38210282491330594,
+        -0.3290461149476479,
+        -0.27592394838807044,
+        -0.2881695205110577,
+        -0.2048283708187011,
+        0.024900432214616686,
+        0.07402249337056155
+      ],
+      "off_ring_contrasts": [
+        0.23761672691540342,
+        0.1365493605132545,
+        0.09591256316574692,
+        0.033979158015720046,
+        0.11890064619548335,
+        0.06974383192361122,
+        0.14884665416684673
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.4583675495894647,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": 0.38577109475409,
+            "phase_coherence": 0.19819840133729236
+          },
+          {
+            "slope_rad_per_log_r": 0.47842537293890774,
+            "phase_coherence": 0.22862942621930293
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "observation-mismatch_F555W": {
+      "ring_contrasts": [
+        -0.509372999268834,
+        -0.4940813971490546,
+        -0.3691663522582376,
+        -0.33161297493246167,
+        -0.3480729380588188,
+        -0.280935616945841,
+        -0.022187393267136812,
+        0.037317641040119476
+      ],
+      "off_ring_contrasts": [
+        0.2910047115019458,
+        0.1749883152240609,
+        0.12633088711598117,
+        0.05957032488874203,
+        0.12879397070413345,
+        0.08559881132593272,
+        0.18141300623208867
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.525027404761358,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.880775997244779,
+            "phase_coherence": 0.7140743638580869
+          },
+          {
+            "slope_rad_per_log_r": -1.7434128430938123,
+            "phase_coherence": 0.7009090467440118
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "ordinary-after_F814W": {
+      "ring_contrasts": [
+        -0.3889070074684732,
+        -0.3063227276626729,
+        -0.3108562379246176,
+        -0.21191689680603187,
+        -0.22720574394050752,
+        -0.1922797888594867,
+        -0.01024851386020842,
+        0.09153961102834973
+      ],
+      "off_ring_contrasts": [
+        0.20352437110659805,
+        0.10248457643436437,
+        0.0962415839713695,
+        0.016870664050781414,
+        0.11309140363020376,
+        0.07060560758351997,
+        0.16488276889429887
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 170,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.48880847179865394,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.8634962668951742,
+            "phase_coherence": 0.6277338812972207
+          },
+          {
+            "slope_rad_per_log_r": -1.754270094154699,
+            "phase_coherence": 0.6483039984794783
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "ordinary-after_F657N": {
+      "ring_contrasts": [
+        -0.4378291956892112,
+        -0.38210282491330594,
+        -0.3290461149476479,
+        -0.27592394838807044,
+        -0.2881695205110577,
+        -0.2048283708187011,
+        0.024900432214616686,
+        0.07402249337056155
+      ],
+      "off_ring_contrasts": [
+        0.23761672691540342,
+        0.1365493605132545,
+        0.09591256316574692,
+        0.033979158015720046,
+        0.11890064619548335,
+        0.06974383192361122,
+        0.14884665416684673
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.4583675495894647,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": 0.38577109475409,
+            "phase_coherence": 0.19819840133729236
+          },
+          {
+            "slope_rad_per_log_r": 0.47842537293890774,
+            "phase_coherence": 0.22862942621930293
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "ordinary-after_F555W": {
+      "ring_contrasts": [
+        -0.509372999268834,
+        -0.4940813971490546,
+        -0.3691663522582376,
+        -0.33161297493246167,
+        -0.3480729380588188,
+        -0.280935616945841,
+        -0.022187393267136812,
+        0.037317641040119476
+      ],
+      "off_ring_contrasts": [
+        0.2910047115019458,
+        0.1749883152240609,
+        0.12633088711598117,
+        0.05957032488874203,
+        0.12879397070413345,
+        0.08559881132593272,
+        0.18141300623208867
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 174,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.525027404761358,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.880775997244779,
+            "phase_coherence": 0.7140743638580869
+          },
+          {
+            "slope_rad_per_log_r": -1.7434128430938123,
+            "phase_coherence": 0.7009090467440118
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "stellar_disc": {
+      "ring_contrasts": [
+        0.03531644337732065,
+        0.053058844762970625,
+        -0.005435881085770977,
+        -0.003474557782196408,
+        0.00938945432056526,
+        -0.04067781051671382,
+        -0.08822065102861121,
+        -0.023122606236257504
+      ],
+      "off_ring_contrasts": [
+        -0.00683289326181441,
+        -0.0034524282560167707,
+        0.033340529482262404,
+        -0.05096364931265751,
+        0.0879368696049867,
+        0.07026842418810153,
+        0.13555825525412057
+      ],
+      "same_negative_sectors": [
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2
+      ],
+      "same_positive_sectors": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "winding": {
+        "reliable_radius_count": 179,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.5366403053361876,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.8925076891416968,
+            "phase_coherence": 0.7433102249724287
+          },
+          {
+            "slope_rad_per_log_r": -1.9374080274409515,
+            "phase_coherence": 0.7504250462302201
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "stellar_core": {
+      "ring_contrasts": [
+        -0.03820335953430283,
+        -0.02094895701860633,
+        -0.006262454205570034,
+        -0.008775283148130253,
+        -0.003331065330830718,
+        -0.0034716571847210886,
+        -0.011365099414176072,
+        -0.0007725008301546765
+      ],
+      "off_ring_contrasts": [
+        -0.018575140647016708,
+        -0.010210082067237503,
+        -0.0052343203521254544,
+        -0.0036128570157680784,
+        -0.00238457035293127,
+        0.002882708157168956,
+        0.0009044918488942955
+      ],
+      "same_negative_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "same_positive_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "winding": {
+        "reliable_radius_count": 182,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.47010812861739887,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -0.8990923144669654,
+            "phase_coherence": 0.7022779712904086
+          },
+          {
+            "slope_rad_per_log_r": -0.8807483438669493,
+            "phase_coherence": 0.7007984060637347
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "hii_total": {
+      "ring_contrasts": [
+        -0.1960150171971553,
+        -3.0072797727261467,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "off_ring_contrasts": [
+        3.3013217441037135,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "same_negative_sectors": [
+        2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_positive_sectors": [
+        3,
+        1,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "winding": {
+        "reliable_radius_count": 136,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.09972973478523649,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -0.3690084935408828,
+            "phase_coherence": 0.08309226710811929
+          },
+          {
+            "slope_rad_per_log_r": -0.3999406205816002,
+            "phase_coherence": 0.07889946373977645
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "hii_nebular": {
+      "ring_contrasts": [
+        -0.1957187540230989,
+        -3.00796937716723,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "off_ring_contrasts": [
+        3.3022500271298467,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "same_negative_sectors": [
+        2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_positive_sectors": [
+        3,
+        1,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "winding": {
+        "reliable_radius_count": 136,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.0997579853636512,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -0.36909827611223145,
+            "phase_coherence": 0.08308667759728965
+          },
+          {
+            "slope_rad_per_log_r": -0.40005071425981553,
+            "phase_coherence": 0.07890011077457597
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "clusters": {
+      "ring_contrasts": [
+        -2.466761034185005,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "off_ring_contrasts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "same_negative_sectors": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_positive_sectors": [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "winding": {
+        "reliable_radius_count": 123,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.32413311206048007,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": 0.030256571887714065,
+            "phase_coherence": 0.15995814142083
+          },
+          {
+            "slope_rad_per_log_r": 0.11685877115103807,
+            "phase_coherence": 0.2222675491204255
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    },
+    "dust_tau_proxy": {
+      "ring_contrasts": [
+        2.557652666242178,
+        3.6692325799425154,
+        3.2417565612598436,
+        3.64838029452302,
+        2.9114510961140914,
+        3.4218517174812875,
+        2.9531918125333156,
+        2.7868510084836133
+      ],
+      "off_ring_contrasts": [
+        -5.550530135569624,
+        -6.320790756372547,
+        -5.583627876076202,
+        -4.862945220862924,
+        -4.112592863571909,
+        -4.683988313095234,
+        -4.791168143237511
+      ],
+      "same_negative_sectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_positive_sectors": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "winding": {
+        "reliable_radius_count": 179,
+        "condition_number": 13.024459646439901,
+        "fixed_inherited_winding_coherence": 0.23645094551375442,
+        "cross_validated_free_log_winding": [
+          {
+            "slope_rad_per_log_r": -1.3310959349871498,
+            "phase_coherence": 0.1553386420344677
+          },
+          {
+            "slope_rad_per_log_r": -1.3249177210742256,
+            "phase_coherence": 0.1612652248182922
+          }
+        ],
+        "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+      }
+    }
+  },
+  "manufactured_controls": {
+    "radial_comb": {
+      "reliable_radius_count": 0,
+      "condition_number": 13.024459646439901,
+      "phase_amplitude_when_present": null
+    },
+    "injected_inherited_winding": {
+      "reliable_radius_count": 182,
+      "condition_number": 13.024459646439901,
+      "fixed_inherited_winding_coherence": 1.0,
+      "cross_validated_free_log_winding": [
+        {
+          "slope_rad_per_log_r": -2.577360847195885,
+          "phase_coherence": 1.0
+        },
+        {
+          "slope_rad_per_log_r": -2.577360847195884,
+          "phase_coherence": 1.0
+        }
+      ],
+      "note": "coherence/fitted slope are partial-field angular diagnostics, not a recovered physical pitch"
+    }
+  }
+}
