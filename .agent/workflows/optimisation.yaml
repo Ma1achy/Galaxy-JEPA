@@ -1,0 +1,38 @@
+version: 1
+id: optimisation
+description: Advance the four Rosse research tracks through evidence and independent review.
+steps:
+  - id: recover-context
+    after: []
+    skills: [recover-session]
+    action: Reconcile the accepted baseline, current iteration, active work, and external limits.
+  - id: select-hypothesis
+    after: [recover-context]
+    skills: [research-literature, audit-physics]
+    action: >-
+      Review morphology, transport, performance, and reliability. Select a measured
+      discrepancy and a comparison that can distinguish the proposed mechanism from
+      its strongest alternative.
+  - id: establish-baseline
+    after: [select-hypothesis]
+    skills: [run-experiment]
+    action: Register the question, baseline, matched controls, DEV scope, and decision criteria.
+  - id: run-ablation
+    after: [establish-baseline]
+    skills: [run-experiment, profile-gpu]
+    action: Compare an isolated candidate with the baseline and measure its relevant scientific and engineering effects.
+  - id: review-evidence
+    after: [run-ablation]
+    skills: [critique-render, audit-physics, audit-architecture]
+    action: Review the source diff, measured outputs, limitations, and applicable performance and correctness checks independently.
+  - id: adjudicate
+    after: [review-evidence]
+    skills: [run-experiment]
+    action: Apply the frozen acceptance rules and record the evidence for the disposition.
+  - id: record-and-continue
+    after: [adjudicate]
+    skills: [run-experiment, recover-session, checkpoint-git]
+    action: >-
+      Persist the decision and replay evidence. Commit the validated scope, push
+      without force to the designated branch, and verify its exact remote ref
+      before recording the checkpoint and continuing.

@@ -1,0 +1,20 @@
+version: 1
+id: learned-evaluation
+description: Evaluate the frozen real-only LeJEPA model as a DEV diagnostic for Rosse.
+steps:
+  - id: verify-model-and-cohort
+    after: []
+    skills: [evaluate-lejepa, acquire-observations]
+    action: Verify the checkpoint, CPU-only operating scope, frozen preprocessing, DEV membership, and object overlap exclusions.
+  - id: run-matched-diagnostic
+    after: [verify-model-and-cohort]
+    skills: [evaluate-lejepa, run-experiment]
+    action: Encode matched SDSS-like Mode B products and quantify distributions with sample size and uncertainty.
+  - id: inspect-neighbourhoods
+    after: [run-matched-diagnostic]
+    skills: [critique-render, evaluate-lejepa]
+    action: Inspect real and synthetic examples behind distribution shifts and quantify plausible confounders.
+  - id: record-hypothesis
+    after: [inspect-neighbourhoods]
+    skills: [run-experiment, audit-physics]
+    action: Record what the diagnostic suggests and the independent physical or observational test needed before promotion.

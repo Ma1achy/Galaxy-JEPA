@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Galaxy Splat provider handoff",
+  "allOf": [{ "$ref": "common.schema.json#/$defs/record" }],
+  "required": ["worktree", "current_task", "next_action"],
+  "properties": {
+    "kind": { "const": "handoff" },
+    "worktree": { "$ref": "common.schema.json#/$defs/text" },
+    "branch": { "$ref": "common.schema.json#/$defs/text" },
+    "dirty_state": { "$ref": "common.schema.json#/$defs/text" },
+    "current_task": { "$ref": "common.schema.json#/$defs/text" },
+    "active_jobs": { "$ref": "common.schema.json#/$defs/text_list" },
+    "blockers": { "$ref": "common.schema.json#/$defs/text_list" },
+    "next_action": { "$ref": "common.schema.json#/$defs/text" }
+  },
+  "unevaluatedProperties": false
+}

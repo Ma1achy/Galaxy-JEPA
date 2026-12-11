@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "iteration": 16,
+  "workflow": "optimisation",
+  "step": "run-ablation",
+  "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
+  "experiment": "EXP-0008",
+  "tasks": [
+    {
+      "id": "render-merger-continuity",
+      "role": "implementation",
+      "status": "pending",
+      "after": [],
+      "action": "Replay EXP-0008 using the tapered gas-sheet candidate and a fixed wide camera. Preserve matched active-wet, dry and isolated controls, and request independent visual review.",
+      "artifacts": ["docs/research/EXPERIMENT_INDEX.md"]
+    },
+    {
+      "id": "score-matched-sdss-cohort",
+      "role": "lejepa-evaluation",
+      "status": "pending",
+      "after": [],
+      "action": "Encode the matched DEV GZ2 and synthetic SDSS FITS through the frozen CPU C4 preprocessing and measure EXP-0010. Keep results diagnostic.",
+      "artifacts": ["docs/research/EXPERIMENT_INDEX.md"]
+    },
+    {
+      "id": "review-merger-evidence",
+      "role": "adjudication",
+      "status": "pending",
+      "after": ["render-merger-continuity"],
+      "action": "Compare the refined candidate against frozen gates and independent evidence. Record disposition without promoting incomplete experiments.",
+      "artifacts": ["docs/realism_state.md"]
+    }
+  ]
+}

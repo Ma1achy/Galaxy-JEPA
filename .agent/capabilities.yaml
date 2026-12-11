@@ -1,0 +1,17 @@
+version: 1
+capabilities:
+  reason: Form hypotheses and assess evidence.
+  source-read: Read the relevant repository files and version history.
+  source-edit: Modify a controlled candidate or assigned repository files.
+  shell: Execute authorised local reproducible commands.
+  literature: Retrieve and verify primary research or official documentation.
+  image: Directly inspect actual image pixels or visualizations.
+  gpu: Execute locally available WebGPU tests or profiles.
+  independent: Run with an appropriately separate evaluation context and information barrier.
+  structured: Produce machine-readable results.
+  parallel: Execute independent jobs concurrently with isolation.
+profiles:
+  manual:
+    verified: true
+    provides: [reason, source-read, structured]
+    notes: Confirm optional capabilities in the runtime. The launcher does not infer approvals or access.

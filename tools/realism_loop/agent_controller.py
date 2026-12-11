@@ -1,0 +1,180 @@
+"""Inspect Rosse workflows and manage local task ownership without a provider API."""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import re
+import tempfile
+from graphlib import TopologicalSorter
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def load_yaml(path: Path) -> dict[str, Any]:
+    with path.open() as stream:
+        value = yaml.safe_load(stream)
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected a mapping in {path}")
+    return value
+
+
+def graph(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    by_id = {entry["id"]: entry for entry in entries}
+    if len(by_id) != len(entries):
+        raise ValueError("Duplicate task or step identifier")
+    edges = {key: entry.get("after", []) for key, entry in by_id.items()}
+    missing = set().union(*edges.values()) - by_id.keys()
+    if missing:
+        raise ValueError(f"Unknown dependencies: {sorted(missing)}")
+    tuple(TopologicalSorter(edges).static_order())
+    return by_id
+
+
+def load_registry(root: Path) -> tuple[dict, dict, set]:
+    agent = root / ".agent"
+    registry = load_yaml(agent / "registry.yaml")
+    capability_registry = load_yaml(agent / "capabilities.yaml")
+    if registry["version"] != 1 or capability_registry["version"] != 1:
+        raise ValueError("Unsupported registry version")
+    roles = registry["roles"]
+    capabilities = set(capability_registry["capabilities"])
+    skills = set()
+    for path in sorted((agent / "skills").glob("*/SKILL.md")):
+        separator, frontmatter, _ = path.read_text().split("---", 2)
+        meta = yaml.safe_load(frontmatter)
+        if separator or meta["name"] != path.parent.name or meta["metadata"]["version"] != 1:
+            raise ValueError(f"Invalid skill identity or version: {path}")
+        skills.add(meta["name"])
+    for role, entry in roles.items():
+        definition = (root / entry["definition"]).read_text()
+        if entry.get("section") and f"## {entry['section']}" not in definition.splitlines():
+            raise ValueError(f"Missing definition section for {role}")
+        if set(entry["requires"]) - capabilities or set(entry["skills"]) - skills:
+            raise ValueError(f"Unknown capability or skill for {role}")
+
+    workflows = {}
+    for path in sorted((agent / "workflows").glob("*.yaml")):
+        value = load_yaml(path)
+        if value["version"] != 1 or value["id"] != path.stem:
+            raise ValueError(f"Invalid workflow identity or version: {path}")
+        steps = graph(value["steps"])
+        for step in steps.values():
+            if set(step["skills"]) - skills or set(step.get("roles", [])) - roles.keys():
+                raise ValueError(f"Unknown skill or role in {path}:{step['id']}")
+        workflows[value["id"]] = steps
+    return roles, workflows, capabilities
+
+
+def load_state(path: Path, roles: dict, workflows: dict) -> dict:
+    state = json.loads(path.read_text())
+    if state["version"] != 1 or type(state["iteration"]) is not int or state["iteration"] < 0:
+        raise ValueError("Invalid checkpoint version or iteration")
+    if state["step"] not in workflows[state["workflow"]]:
+        raise ValueError("Unknown checkpoint workflow step")
+    if not re.fullmatch("[a-f0-9]{40}", state["baseline_commit"]):
+        raise ValueError("Expected a full baseline commit SHA")
+    if not re.fullmatch(r"EXP-[0-9]{4,}", state["experiment"]):
+        raise ValueError("Expected a stable experiment identifier")
+    for task in graph(state["tasks"]).values():
+        if task["role"] not in roles or task["status"] not in {"pending", "running", "blocked", "done"}:
+            raise ValueError(f"Invalid status or role for {task['id']}")
+        owner = task.get("owner")
+        if (task["status"] == "running") != bool(owner) or not task["action"].strip():
+            raise ValueError(f"Invalid owner or action for {task['id']}")
+    return state
+
+
+def ready_tasks(state: dict) -> list[dict]:
+    done = {task["id"] for task in state["tasks"] if task["status"] == "done"}
+    return [
+        task for task in state["tasks"]
+        if task["status"] == "pending" and set(task.get("after", [])) <= done
+    ]
+
+
+def transition(state: dict, task_id: str, owner: str, status: str) -> None:
+    tasks = {task["id"]: task for task in state["tasks"]}
+    task = tasks[task_id]
+    if not owner.strip():
+        raise ValueError("An explicit owner is required")
+    if status == "running":
+        if task not in ready_tasks(state):
+            raise ValueError(f"Task is not ready: {task_id}")
+        task["owner"] = owner
+    else:
+        if task["status"] != "running" or task.get("owner") != owner:
+            raise ValueError(f"Only the current owner can finish or release {task_id}")
+        del task["owner"]
+    task["status"] = status
+
+
+def write_state(path: Path, state: dict) -> None:
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", prefix=".checkpoint-", dir=path.parent, delete=False,
+        ) as stream:
+            temp_path = Path(stream.name)
+            json.dump(state, stream, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        temp_path.replace(path)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--state", type=Path, help="Override the per-worktree local state file")
+    command = parser.add_subparsers(dest="command", required=True)
+    command.add_parser("check")
+    command.add_parser("next").add_argument("--capability", action="append")
+    for name in ("claim", "finish"):
+        sub = command.add_parser(name)
+        sub.add_argument("task")
+        sub.add_argument("--owner", required=True)
+        if name == "finish":
+            sub.add_argument("--status", choices=["pending", "blocked", "done"], required=True)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    portable = root / ".agent/state/current.json"
+    path = args.state or portable.with_name("local.json")
+    try:
+        roles, workflows, capabilities = load_registry(root)
+        if path.resolve() == portable.resolve() and args.command in {"claim", "finish"}:
+            raise ValueError("Task ownership belongs in a local state file")
+        if args.command in {"claim", "finish"}:
+            with path.with_suffix(path.suffix + ".lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                state = load_state(path if path.exists() else portable, roles, workflows)
+                transition(state, args.task, args.owner, args.status if args.command == "finish" else "running")
+                write_state(path, state)
+        else:
+            load_state(portable, roles, workflows)
+            state = load_state(path if path.exists() else portable, roles, workflows)
+            if args.command == "next":
+                available = set(args.capability or [])
+                if available - capabilities:
+                    raise ValueError(f"Unknown capabilities: {sorted(available - capabilities)}")
+                eligible = [
+                    {**task, "missing_capabilities": sorted(set(roles[task["role"]]["requires"]) - available)}
+                    for task in ready_tasks(state)
+                ]
+                print(json.dumps(eligible, indent=2))
+            else:
+                print(f"Validated {len(roles)} roles and {len(workflows)} workflows")
+    except (KeyError, OSError, TypeError, ValueError, yaml.YAMLError) as error:
+        parser.exit(2, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()

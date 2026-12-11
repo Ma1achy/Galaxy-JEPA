@@ -1,0 +1,7 @@
+version: 1
+project: Rosse photometric renderer (Galaxy Splat)
+repository: https://github.com/Ma1achy/Galaxy-JEPA.git
+remote: origin
+working_branch: feat/s0-photometric-splats
+upstream_rosse: https://github.com/Ma1achy/Rosse.git
+boundary: docs/spec/rosse_3dgs_sr_bridge.md

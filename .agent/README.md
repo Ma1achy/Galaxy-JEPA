@@ -1,0 +1,17 @@
+# Rosse agent operations
+
+Read the [constitution](constitution.md), [research programme](../docs/research/MASTER_RESEARCH_PROGRAMME.md), [science state](../docs/realism_state.md) and [experiment index](../docs/research/EXPERIMENT_INDEX.md). The [role registry](registry.yaml), [capability vocabulary](capabilities.yaml), [workflow directory](workflows/) and [skill directory](skills/) are provider-independent. Prefer existing deterministic scripts for scientific measurements. The [adapter notes](adapters/README.md) give currently verified entry points.
+
+The tracked [state](state/current.json) is the portable resume checkpoint. Local task claims are in ignored `state/local.json`. The lead agent owns promotion from local to tracked state. Keep local paths or prior conversation identifiers in the ignored handoff, and durable research evidence in the tracked experiment registry. A task owner can complete or release a claim. On interruption, verify ownership explicitly before recovery. Never auto-steal a task.
+
+Run from the photometric working tree using the project Python environment. The controller makes no network or provider calls.
+
+```sh
+python -m tools.realism_loop.agent_controller check
+python -m tools.realism_loop.agent_controller next
+python -m tools.realism_loop.agent_controller next --capability reason --capability source-read --capability shell
+python -m tools.realism_loop.agent_controller claim render-merger-continuity --owner local-render-session
+python -m tools.realism_loop.agent_controller finish render-merger-continuity --owner local-render-session --status done
+```
+
+Inspect [repository configuration](repository.yaml) before using the [checkpoint skill](skills/checkpoint-git/SKILL.md). The configured target owns the photometric work. The upstream ink renderer is a distinct repository under the bridge contract.

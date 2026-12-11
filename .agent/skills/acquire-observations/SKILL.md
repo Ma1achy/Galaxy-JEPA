@@ -1,0 +1,14 @@
+---
+name: acquire-observations
+description: Find and quarantine calibrated Galaxy Splat DEV observations with reproducible archive provenance, object-level split checks and instrument-aware validation.
+metadata:
+  version: 1
+---
+
+# Acquire observations
+
+1. Start with the requested observable, angular and physical scales, filters and footprint. Prefer calibrated archive FITS or tables with instrument response and uncertainty information. Use the local read-only [GZ2 corpus](../../../docs/realism_research/gz2_corpus.md) for SDSS morphology when it covers the question. Verify the mount, release, catalogue joins, FITS conventions, raw vote fractions and reached-question counts before sampling. Read metadata first to avoid walking the stamp corpus.
+2. Resolve object IDs, aliases, coordinates and footprint before downloading images. Check the frozen benchmark manifest and applicable split metadata. Keep filters, visits, crops and aliases of the same galaxy in one partition. Document the object and sky isolation checks, snapshot and selection seed. The GZ2 workflow requires Galaxy-JEPA probe train and Splat DEV membership. Restrict image access to verified DEV targets. Use the [frozen policy](../../../docs/realism_goal.md#anti-overfitting-rules), [reference-library helpers](../../../tools/realism_loop/build_reference_library.py) and [manifest conventions](../../../docs/research/METHODOLOGY.md#split-and-access). The reference builder has write-capable entry points. Use suitable helpers in quarantine and leave frozen datasets and manifests alone.
+3. Acquire the smallest useful source product or section. Record archive, DOI and attribution, access date, exact query or URL, observation and product IDs, release and processing version, file hashes, units, WCS and measured or nominal pixel scale and PSF. Check bandpass, flux convention, calibration state, data-quality masks, coverage and uncertainty or weight semantics against the file and primary documentation. Distinguish a quoted distance from the assumed distance used to convert arcseconds to physical scale.
+4. For multiwavelength comparisons, preserve native values and uncertainty separately, then document the common footprint, WCS transform, resampling, masks and PSF. Report overlap and any measured residual or limit. Inspect the approved images or a calibrated preview for coverage, overflow, blank tiles, saturation or field artefacts. Record when an apparent registration check is only a WCS round trip. Retain a display recipe separately from linear calibration.
+5. Deliver a bounded DEV sample or manifest in local ignored or temporary storage, with enough information to replay the selection. State exact comparison metrics supported by the sample, its known selection and calibration limits, and which acquisitions failed or remain unverified. Follow the [experiment record template](../../../docs/research/METHODOLOGY.md#experiment-record-template).

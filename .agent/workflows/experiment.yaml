@@ -1,0 +1,24 @@
+version: 1
+id: experiment
+description: Run a controlled investigation and preserve its evidence.
+steps:
+  - id: design
+    after: []
+    skills: [run-experiment]
+    action: Trace the question to a recorded discrepancy and specify a falsifiable hypothesis, controls, metrics, and decision rules.
+  - id: capture-baseline
+    after: [design]
+    skills: [run-experiment]
+    action: Resolve the source revision, dataset scope, scene and camera inputs, and verify capture integrity.
+  - id: compare-candidate
+    after: [capture-baseline]
+    skills: [run-experiment]
+    action: Run the candidate with matched conditions and record failures, confounders, and unavailable measurements.
+  - id: review-results
+    after: [compare-candidate]
+    skills: [run-experiment]
+    action: Obtain independent review of attribution and determine whether another comparison is needed.
+  - id: record-decision
+    after: [review-results]
+    skills: [run-experiment]
+    action: Record measured results and their scope, disposition, artifact locations, reproduction commands, and next action.

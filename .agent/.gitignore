@@ -1,0 +1,6 @@
+/Handoff.private.md
+/HANDOFF.md
+/CURRENT_TASK.md
+/state/local.json
+/state/*.json.lock
+/state/.checkpoint-*

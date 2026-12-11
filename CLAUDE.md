@@ -1,5 +1,7 @@
 # CLAUDE.md — Galaxy-JEPA working conventions
 
+For Rosse and Galaxy Splat work, use [AGENTS.md](AGENTS.md) as the entry point to the canonical research documents.
+
 Guidance for working in this repo. The **science** design source of truth is
 `docs/galaxy-jepa-spec.pdf` (consolidated spec: D1–D14, the five grounded statistical
 decisions, and an open-questions register); the **engineering** contracts are
