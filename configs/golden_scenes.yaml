@@ -1,0 +1,192 @@
+# Golden render harness, migration step J0 (tools/realism_loop/golden.py, docs/RENDERER_ARCHITECTURE.md).
+#
+# Each scene is pinned by preset + seed + camera + obs and rendered headless at three taps:
+# LinearSceneStage 'raster' and 'scene' (planar float32 in the readback's nMgy/px, bands in
+# `bands` order, blue to red so colour_01 is the bluer-minus-redder colour), and the 8-bit
+# display canvas, which is the only tap that carries PSF, spikes, artefacts, tonemap and the
+# survey look today. Renderer refactors J1-J4 must pass `make golden` against the anchor.
+#
+# `camera` is either a frozen checkpoint reference ("S2/s2_faceon_incl22", "S6/frame/24") into
+# configs/realism_checkpoints_s1_s6.json, or an explicit patch. The checkpoint's 1920x1080 size is
+# dropped; every tap renders at `resolution`. `obs_defaults` pins exposure in every scene (auto
+# exposure off), applied after the preset's obs patch and before the scene's own `obs`.
+
+# Capture id under datasets/splat_realism_bench/golden/ that `make golden` diffs against
+# (commit a6241680742d7e86dc44eaed6652fe68e0847c79, web/ clean, web input sha256 27e08893...,
+# identical to eaff11f..bf83d8f; Chrome 158.0.8127.108, Apple metal-3). Provisional: the anchor
+# commit is the owner's call (RENDERER_ARCHITECTURE.md, risk 6). The capture is machine-local and
+# gitignored; on another machine recapture it and rerun `golden.py variance`.
+anchor: a6241680742d
+resolution: 512
+# Display frames rendered before each readback. The LOD hierarchy and camera starfield fill in
+# progressively over display frames (time-budgeted), so after the batch renderer's default 3
+# frames the resident set was still timing-dependent: lens_einstein_ring and sky_deep_field
+# settled into 2-3 different states across 7 reruns. At 60 frames both are bit-identical.
+settle_frames: 60
+obs_defaults:
+  autoExposure: false
+  exposureScale: 0.2
+  displayGainMult: 1.0
+  motionBlurStrength: 0.0
+
+scenes:
+  # ---- isolated galaxies
+  - id: spiral_faceon
+    preset: spiral
+    seed: 628
+    camera: S2/s2_faceon_incl22
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: spiral_edgeon
+    preset: edge_on
+    seed: 891
+    camera: S2/s2_edgeon_incl88
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: barred
+    preset: barred
+    seed: 1300
+    camera: S2/s2_inclined_incl56
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: elliptical
+    preset: elliptical
+    seed: 87
+    camera: S2/s2_inclined_incl56
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: dwarf_irregular
+    preset: dwarf_irr
+    seed: 1613
+    camera: S2/s2_faceon_incl22
+    bands: [sdss.g, sdss.r, sdss.i]
+
+  # ---- mergers, two stages each (mStage: -1 first approach .. 4.5 coalescing)
+  - id: antennae_early
+    preset: antennae_merger
+    seed: 4038
+    params: {mStage: 1.2}
+    camera: {inclDeg: 26, azDeg: 14, paDeg: 28, zoom: 0.88}
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: antennae_late
+    preset: antennae_merger
+    seed: 4038
+    params: {mStage: 3.55}
+    camera: {inclDeg: 26, azDeg: 14, paDeg: 28, zoom: 0.88}
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: mice_early
+    preset: rosse_merger_mice
+    seed: 4676
+    params: {mStage: 0.6}
+    camera: {inclDeg: 74, azDeg: 16, paDeg: 108, zoom: 0.94}
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: mice_late
+    preset: rosse_merger_mice
+    seed: 4676
+    params: {mStage: 2.35}
+    camera: {inclDeg: 74, azDeg: 16, paDeg: 108, zoom: 0.94}
+    bands: [sdss.g, sdss.r, sdss.i]
+
+  # ---- lone star (spikes, pupil rings, bleed)
+  - id: lone_star
+    preset: rosse_star_bright
+    seed: 101
+    camera: {inclDeg: 25, azDeg: 0, paDeg: 0, zoom: 1.0}
+    bands: [sdss.g, sdss.r, sdss.i]
+
+  # ---- one per survey look; the linear taps read the survey's own bands
+  - id: survey_sdss
+    preset: spiral
+    seed: 628
+    survey: sdss_opt
+    camera: S1/s1_distant_incl48
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: survey_hst
+    preset: spiral
+    seed: 628
+    survey: hst_true_halpha
+    camera: S2/s2_inclined_incl56
+    bands: [hst.wfc3.f438w, hst.wfc3.f555w, hst.acs.f814w]
+  - id: survey_jwst
+    preset: spiral
+    seed: 628
+    survey: jwst_nircam
+    camera: S2/s2_inclined_incl56
+    bands: [jwst.nircam.f115w, jwst.nircam.f200w, jwst.nircam.f335m]
+
+  # ---- survey observing modes (viewSurveyMode != mode_a): the display shader's Mode B branch
+  # (survey pixel blocks, correlated sky noise, survey PSF). Readbacks are always Mode A.
+  - id: modeb_sdss
+    preset: spiral
+    seed: 628
+    survey: sdss_opt
+    obs: {viewSurveyMode: sdss}
+    camera: S2/s2_inclined_incl56
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: modeb_jwst
+    preset: spiral
+    seed: 628
+    survey: phangs_jwst
+    obs: {viewSurveyMode: jwst}
+    camera: S2/s2_faceon_incl22
+    bands: [jwst.nircam.f200w, jwst.miri.f770w, jwst.miri.f1130w]
+
+  # ---- artefacts (one artefactMode each); detector noise and saturation bleed ride on cosmic
+  - id: artefact_trail
+    preset: rosse_artefact_trail
+    seed: 201
+    camera: {inclDeg: 25, azDeg: 0, paDeg: 0, zoom: 1.0}
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: artefact_ghost
+    preset: rosse_artefact_ghost
+    seed: 202
+    camera: {inclDeg: 25, azDeg: 0, paDeg: 0, zoom: 1.0}
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: artefact_cosmic_detector
+    preset: rosse_artefact_cosmic
+    seed: 203
+    obs: {enableDetectorNoise: true, enableSaturationBleed: true, ccdBleed: 0.6}
+    camera: {inclDeg: 25, azDeg: 0, paDeg: 0, zoom: 1.0}
+    bands: [sdss.g, sdss.r, sdss.i]
+
+  # ---- lensing and sky
+  - id: lens_einstein_ring
+    preset: einstein_lens
+    seed: 757
+    camera: {inclDeg: 35, azDeg: 10, paDeg: 0, zoom: 1.12}
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: sky_deep_field
+    preset: rosse_deep_field
+    seed: 10000
+    obs: {enableDeepField: true, enableMilkyWayStars: true, cirrusStrength: 0.6}
+    camera: {inclDeg: 35, azDeg: 18, paDeg: 0, zoom: 0.86}
+    bands: [sdss.g, sdss.r, sdss.i]
+
+  # ---- close range (frozen S3-S5 cameras) and S6 fly-through frames across LOD levels.
+  # Each S6 frame renders in a fresh session, so these pin LOD levels, not the transitions.
+  - id: s3_arm_segment
+    preset: spiral
+    seed: 628
+    camera: S3/s3_spiral_arm_segment
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: s4_hii_complex
+    preset: spiral
+    seed: 628
+    camera: S4/s4_hii_starforming_complex
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: s5_towards_centre
+    preset: spiral
+    seed: 628
+    camera: S5/s5_towards_galactic_centre
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: s6_frame12
+    preset: spiral
+    seed: 628
+    camera: S6/frame/12
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: s6_frame24
+    preset: spiral
+    seed: 628
+    camera: S6/frame/24
+    bands: [sdss.g, sdss.r, sdss.i]
+  - id: s6_frame36
+    preset: spiral
+    seed: 628
+    camera: S6/frame/36
+    bands: [sdss.g, sdss.r, sdss.i]

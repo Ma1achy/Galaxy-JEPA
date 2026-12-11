@@ -1,0 +1,4713 @@
+{
+ "schema": 1,
+ "derived_from": {
+  "capture_id": "71f1b85494ab",
+  "runs": [
+   "datasets/splat_realism_bench/golden/_variance/20261211T201010Z/run1",
+   "datasets/splat_realism_bench/golden/_variance/20261211T201010Z/run2",
+   "datasets/splat_realism_bench/golden/_variance/20261211T201010Z/run3",
+   "datasets/splat_realism_bench/golden/_variance/20261211T201010Z/run4",
+   "datasets/splat_realism_bench/golden/_variance/20261211T201010Z/run5",
+   "datasets/splat_realism_bench/golden/a6241680742d"
+  ],
+  "n_runs": 6,
+  "browser_version": "158.0.8127.108",
+  "gpu_adapter": {
+   "vendor": "apple",
+   "architecture": "metal-3",
+   "device": "",
+   "description": ""
+  },
+  "measured_utc": "2026-12-11T23:10:39.317028+00:00"
+ },
+ "factor": 3.0,
+ "floors": {
+  "linear": {
+   "flux_0": 1e-05,
+   "flux_1": 1e-05,
+   "flux_2": 1e-05,
+   "colour_01": 1e-05,
+   "cx": 0.001,
+   "cy": 0.001,
+   "mxx": 1e-05,
+   "myy": 1e-05,
+   "mxy": 1e-05,
+   "r50": 0.001,
+   "max_abs_diff_rel": 1e-05,
+   "psnr": 90.0,
+   "ssim": 0.99999
+  },
+  "display": {
+   "flux_0": 0.0001,
+   "flux_1": 0.0001,
+   "flux_2": 0.0001,
+   "colour_01": 0.0001,
+   "cx": 0.01,
+   "cy": 0.01,
+   "mxx": 0.0001,
+   "myy": 0.0001,
+   "mxy": 0.0001,
+   "r50": 0.01,
+   "max_abs_diff_rel": 0.0058823529411764705,
+   "psnr": 60.0,
+   "ssim": 0.9999
+  }
+ },
+ "rule": "tol = max(factor * worst pairwise rerun spread, floor), spreads pooled within metric groups (bands, centroid axes, second moments) and, for racy scenes, across the raster and scene taps; psnr/ssim minimums are min(floor, worst value widened by factor)",
+ "scenes": {
+  "spiral_faceon": {
+   "scene_hash": "6538b82a6eee5ac1c24a7b2e7b6a94c4dc843f6bd1a4d2dda72eb92a636299f6",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "spiral_edgeon": {
+   "scene_hash": "39269b1d560f9eb080a3f7adca8c18288591b56d38fb87fb4962b2b2b3fbd499",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "barred": {
+   "scene_hash": "483b20911311d6a431118e9fbb2090fc58f8ba6182f62cfcb5367dd611d77cfb",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "elliptical": {
+   "scene_hash": "d7a76dfc0b81aaca79e65de4cd6b076367f7b22bb5a8864a6d5ddaee9c00cfa0",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "dwarf_irregular": {
+   "scene_hash": "da83df605f28f2ec38e932defeee29c3dda21811d3a076cf6218bf661c2adbd1",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "antennae_early": {
+   "scene_hash": "ddff7d66d34633f840f2ace9488abb764942b5c654086d48e0bba75fd125ef6d",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0006394256368826746,
+      "tol": 0.002752152063502835
+     },
+     "flux_1": {
+      "spread": 0.0008711856901948775,
+      "tol": 0.002752152063502835
+     },
+     "flux_2": {
+      "spread": 0.0009173840211676115,
+      "tol": 0.002752152063502835
+     },
+     "colour_01": {
+      "spread": 0.0002525962349191335,
+      "tol": 0.0007577887047574006
+     },
+     "cx": {
+      "spread": 0.005359446511647548,
+      "tol": 0.03711027229471142
+     },
+     "cy": {
+      "spread": 0.012370090764903807,
+      "tol": 0.03711027229471142
+     },
+     "mxx": {
+      "spread": 0.0004582896194613012,
+      "tol": 0.0013748688583839037
+     },
+     "myy": {
+      "spread": 0.0003534887352040271,
+      "tol": 0.0013748688583839037
+     },
+     "mxy": {
+      "spread": 0.0002732571866012073,
+      "tol": 0.0013748688583839037
+     },
+     "r50": {
+      "spread": 0.0111540693609129,
+      "tol": 0.0334622080827387
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0628666964168036,
+      "tol": 0.25153975718889765
+     },
+     "psnr": {
+      "worst": 73.9010118958019,
+      "min": 64.35858680140865
+     },
+     "ssim": {
+      "worst": 0.9999973349766528,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.00013033527553878393,
+      "tol": 0.002752152063502835
+     },
+     "flux_1": {
+      "spread": 0.00026696260613011207,
+      "tol": 0.002752152063502835
+     },
+     "flux_2": {
+      "spread": 0.0003157938280253451,
+      "tol": 0.002752152063502835
+     },
+     "colour_01": {
+      "spread": 0.00015032980121265638,
+      "tol": 0.0007577887047574006
+     },
+     "cx": {
+      "spread": 0.002495661488467249,
+      "tol": 0.03711027229471142
+     },
+     "cy": {
+      "spread": 0.0035257284169745162,
+      "tol": 0.03711027229471142
+     },
+     "mxx": {
+      "spread": 0.0001381190968401638,
+      "tol": 0.0013748688583839037
+     },
+     "myy": {
+      "spread": 0.00011066154667953438,
+      "tol": 0.0013748688583839037
+     },
+     "mxy": {
+      "spread": 8.217526789359006e-05,
+      "tol": 0.0013748688583839037
+     },
+     "r50": {
+      "spread": 0.0032850243860309547,
+      "tol": 0.0334622080827387
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.08384658572963255,
+      "tol": 0.25153975718889765
+     },
+     "psnr": {
+      "worst": 77.01307372036393,
+      "min": 64.35858680140865
+     },
+     "ssim": {
+      "worst": 0.9999992011018443,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 7.418181905527995e-07,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 3.1907707616109884e-07,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 7.583481234730049e-07,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 4.7111814954758913e-07,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 1.2213109442882342e-05,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 2.2764435300359764e-05,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 3.488097798115068e-07,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 2.5411643542274794e-07,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 1.691635631410519e-07,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 3.4166535840540746e-05,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0039215686274510775,
+      "tol": 0.011764705882353232
+     },
+     "psnr": {
+      "worst": 94.78292616160957,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999999615428808,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "antennae_late": {
+   "scene_hash": "dd23806a01430e5fb1ebfd48f427a6dff220da18a55f5f23b0308fec97413e0a",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 7.415121978805807e-07,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 9.711426427966197e-07,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 1.1230674355446062e-06,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 3.3775000207736383e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 4.831195491306062e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 6.571680046363326e-06,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 3.8966087167506116e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 4.081543851826991e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 1.6967833116843182e-07,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 3.076625881703876e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 8.486757577598134e-06,
+      "tol": 2.54602727327944e-05
+     },
+     "psnr": {
+      "worst": 142.1551223343313,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999998876425,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 1.0043943784329264e-06,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 8.653863193032375e-07,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 8.340771217747003e-07,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 1.8714524518959053e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 4.415247570932479e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 1.3807560549139453e-05,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 3.494837363874988e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 3.432745248192102e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 1.2287725553971618e-07,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 1.4112660707610303e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 5.245470387749052e-06,
+      "tol": 2.54602727327944e-05
+     },
+     "psnr": {
+      "worst": 144.00666530917692,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999999193568,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 1.3847580782869785e-07,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 2.9704476101179666e-07,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 5.738321906551782e-07,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 1.7216401598796338e-07,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 2.6171767615323915e-05,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 1.529011160528171e-05,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 1.086533844918832e-07,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 1.1962083337643858e-07,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 5.814130916102307e-08,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 6.0073585387954154e-05,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.007843137254901933,
+      "tol": 0.0235294117647058
+     },
+     "psnr": {
+      "worst": 95.94798185232399,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999999835213761,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "mice_early": {
+   "scene_hash": "4c47094d5be5ad4a228a58a50aa86f53dde569a34ad2157b3e5177b37a2853c7",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 1.1580515804185987e-06,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 1.759999363935041e-06,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 2.091301603755256e-06,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 6.535555484021849e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 5.507269074200849e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.00012697136611450333,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 1.4861332760112203e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 8.276461823071983e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 1.9598146617848039e-07,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 9.724633922303383e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 1.4378853689844481e-05,
+      "tol": 4.7067071717917366e-05
+     },
+     "psnr": {
+      "worst": 136.6819700683084,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999995367482,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 1.143968007185448e-06,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 1.7400528005035394e-06,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 2.067853127501648e-06,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 6.471899078874799e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 5.35444706031285e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0001235881270815753,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 1.6776947896322812e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 8.454752560461385e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 2.087570887572804e-07,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 8.75373084028297e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 1.5689023905972455e-05,
+      "tol": 4.7067071717917366e-05
+     },
+     "psnr": {
+      "worst": 136.6819723658536,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999995373288,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 5.492218641786498e-06,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 4.7616208785543526e-06,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 5.056791514517929e-06,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 1.2226321018937725e-06,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.00023105173366388954,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0002761951892864545,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 1.0775774407216784e-06,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 3.032471127303285e-06,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 9.44410932839592e-08,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0005862268241969559,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0039215686274510775,
+      "tol": 0.011764705882353232
+     },
+     "psnr": {
+      "worst": 87.59351530894321,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999999174890903,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "mice_late": {
+   "scene_hash": "6b84c4bf3fe0b026ab02a496ce901b7a61d074926421b3a2e0eeb0ff5c20cb7e",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 5.932286425112894e-07,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 7.965449049259606e-07,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 8.859485548567947e-07,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 2.207476736959535e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 1.6629031676984596e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 4.7322263753812877e-05,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 1.1026229180438863e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 2.58003453257621e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 7.000044922013096e-08,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 4.002080486742443e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 6.691077182766865e-06,
+      "tol": 3.18050473418588e-05
+     },
+     "psnr": {
+      "worst": 141.63663497061194,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999999915533,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 7.607644214120953e-07,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 1.0524389382999033e-06,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 1.1941189309180367e-06,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 3.1668129585327165e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 2.258391401710469e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 6.121535369629783e-05,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 1.4953646860826852e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 3.8008416421343824e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 9.681761045397581e-08,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 3.970729607516432e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 1.0601682447286266e-05,
+      "tol": 3.18050473418588e-05
+     },
+     "psnr": {
+      "worst": 138.67868841938844,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999999789356,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 4.94575557225798e-07,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 2.6933970153852743e-07,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 2.6798626683768076e-07,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 2.4454662955752937e-07,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 1.0353655994777e-05,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 2.7969395603122393e-05,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 1.1465201766074721e-07,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 1.1962969206117252e-07,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 8.23519702410705e-09,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 3.227366940450338e-05,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.003921568627451022,
+      "tol": 0.011764705882353066
+     },
+     "psnr": {
+      "worst": 98.05651550547293,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999999916050389,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "lone_star": {
+   "scene_hash": "acd0019788d44a1a72335172c97ccd4b3bb617ba46d2074e25ad7984f92a07ed",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "survey_sdss": {
+   "scene_hash": "3bb58123107d0c1463ba36aa9509328fb5b6ad44028e7a1c414123c41f6fe0d6",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.00042030571889708964,
+      "tol": 0.002199849710342697
+     },
+     "flux_1": {
+      "spread": 0.0005720256534900724,
+      "tol": 0.002199849710342697
+     },
+     "flux_2": {
+      "spread": 0.000733283236780899,
+      "tol": 0.002199849710342697
+     },
+     "colour_01": {
+      "spread": 0.000281915861087112,
+      "tol": 0.000931190873529053
+     },
+     "cx": {
+      "spread": 0.007582096599008992,
+      "tol": 0.022746289797026975
+     },
+     "cy": {
+      "spread": 0.004420559289542325,
+      "tol": 0.022746289797026975
+     },
+     "mxx": {
+      "spread": 0.0003361760441879035,
+      "tol": 0.0010085281325637105
+     },
+     "myy": {
+      "spread": 0.00016881960445687294,
+      "tol": 0.0010085281325637105
+     },
+     "mxy": {
+      "spread": 3.7857073515115084e-05,
+      "tol": 0.0010085281325637105
+     },
+     "r50": {
+      "spread": 0.019789604474325984,
+      "tol": 0.05936881342297795
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.05937841826327185,
+      "tol": 0.17813525478981557
+     },
+     "psnr": {
+      "worst": 76.40645549030916,
+      "min": 66.8640303959159
+     },
+     "ssim": {
+      "worst": 0.9999968346015594,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.00015395031886736405,
+      "tol": 0.002199849710342697
+     },
+     "flux_1": {
+      "spread": 0.00029973427775292896,
+      "tol": 0.002199849710342697
+     },
+     "flux_2": {
+      "spread": 0.0004461520602484086,
+      "tol": 0.002199849710342697
+     },
+     "colour_01": {
+      "spread": 0.0003103969578430177,
+      "tol": 0.000931190873529053
+     },
+     "cx": {
+      "spread": 0.005512681099560268,
+      "tol": 0.022746289797026975
+     },
+     "cy": {
+      "spread": 0.0025082331084718135,
+      "tol": 0.022746289797026975
+     },
+     "mxx": {
+      "spread": 0.00015660077609041707,
+      "tol": 0.0010085281325637105
+     },
+     "myy": {
+      "spread": 0.00015203766791789156,
+      "tol": 0.0010085281325637105
+     },
+     "mxy": {
+      "spread": 1.744048407181709e-05,
+      "tol": 0.0010085281325637105
+     },
+     "r50": {
+      "spread": 0.011137425498290554,
+      "tol": 0.05936881342297795
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.031816495928193606,
+      "tol": 0.17813525478981557
+     },
+     "psnr": {
+      "worst": 81.4993580193228,
+      "min": 66.8640303959159
+     },
+     "ssim": {
+      "worst": 0.9999969420493544,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 9.719880760886081e-05,
+      "tol": 0.0002915964228265824
+     },
+     "flux_1": {
+      "spread": 9.315694800683582e-05,
+      "tol": 0.0002915964228265824
+     },
+     "flux_2": {
+      "spread": 5.653800148760475e-05,
+      "tol": 0.0002915964228265824
+     },
+     "colour_01": {
+      "spread": 1.0059763332813387e-05,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0015186477598092551,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.002259278060023462,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 4.0554997246336736e-05,
+      "tol": 0.0001216649917390102
+     },
+     "myy": {
+      "spread": 3.557799505733099e-05,
+      "tol": 0.0001216649917390102
+     },
+     "mxy": {
+      "spread": 1.567980993635604e-06,
+      "tol": 0.0001216649917390102
+     },
+     "r50": {
+      "spread": 0.0017749884493269974,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.039215686274509776,
+      "tol": 0.11764705882352933
+     },
+     "psnr": {
+      "worst": 75.92465949958691,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999972734607696,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "survey_hst": {
+   "scene_hash": "068a4163446c4866aff3fea6ffeba16a3bdda5cbb40789d4fde76fe976b5fb05",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "survey_jwst": {
+   "scene_hash": "001d89d27ea0e74009b4e4f22eb2f272f1453cf50d91ca45f849ac7b2cb7439e",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "modeb_sdss": {
+   "scene_hash": "ae9b6b80ac6165c2e80b9ef8127c3d2e5a8d0a9999f089d8504839036e23183d",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "modeb_jwst": {
+   "scene_hash": "7e01b42cf94b55c9dde9edb85cbc8a8653fa7f5aa38d1828c9c6111cde25f03e",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "artefact_trail": {
+   "scene_hash": "2400e4ae1c03416b757cc0c9b3120a2a95795dd740fab51dea6df6c10d7607d2",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "artefact_ghost": {
+   "scene_hash": "dee2a6a5f992362d4601357429638d9eee219d433de4591a78708a4262a88c76",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "artefact_cosmic_detector": {
+   "scene_hash": "a9e5e64eb8c65a82d401d3f1e7235c2ab8aca83b8edb4d07208a90ad9d3343b2",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "lens_einstein_ring": {
+   "scene_hash": "3ad6f2dde9091f2564e85d4799727d50c997fe1f1c2cd711c21adff4109b255f",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "sky_deep_field": {
+   "scene_hash": "e328eefb68080ef3328e8dd4521ffe3eea617d2e068f2a6ce9f8cd50d7bbb474",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "s3_arm_segment": {
+   "scene_hash": "4abfd89dfe6aedc01a1298bc80c242c0a172b123a550ba2e0e0685110b270970",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "s4_hii_complex": {
+   "scene_hash": "beb494fa6284f9935cffc77a60691b1d75dd523f265a5ebe0922f57118043ca1",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "s5_towards_centre": {
+   "scene_hash": "cfac8296dc5d299fb21d952f3413b223c80d5a69504f5f745f4deacc9b6a37a1",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "s6_frame12": {
+   "scene_hash": "a0e3913b26525be7797553277e4e103c6be6b3aaa40bfaffd4792c397bd712c7",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0009682206524511183,
+      "tol": 0.002904661957353355
+     },
+     "flux_1": {
+      "spread": 0.0008754860669954926,
+      "tol": 0.002904661957353355
+     },
+     "flux_2": {
+      "spread": 0.0008743075130278362,
+      "tol": 0.002904661957353355
+     },
+     "colour_01": {
+      "spread": 0.00036360448533190315,
+      "tol": 0.0010908134559957094
+     },
+     "cx": {
+      "spread": 0.014096119778088223,
+      "tol": 0.04228835933426467
+     },
+     "cy": {
+      "spread": 0.005373076674914046,
+      "tol": 0.04228835933426467
+     },
+     "mxx": {
+      "spread": 0.0005515107417825368,
+      "tol": 0.0016545322253476106
+     },
+     "myy": {
+      "spread": 8.780193678678673e-05,
+      "tol": 0.0016545322253476106
+     },
+     "mxy": {
+      "spread": 8.073730344939016e-05,
+      "tol": 0.0016545322253476106
+     },
+     "r50": {
+      "spread": 0.01747710692330884,
+      "tol": 0.052431320769926515
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.04799937184161149,
+      "tol": 0.14399811552483446
+     },
+     "psnr": {
+      "worst": 77.83408546239984,
+      "min": 68.29166036800659
+     },
+     "ssim": {
+      "worst": 0.999990223900836,
+      "min": 0.9999706717025081
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0006934194416782208,
+      "tol": 0.002904661957353355
+     },
+     "flux_1": {
+      "spread": 0.0007128415996420622,
+      "tol": 0.002904661957353355
+     },
+     "flux_2": {
+      "spread": 0.000754949665900364,
+      "tol": 0.002904661957353355
+     },
+     "colour_01": {
+      "spread": 0.0003487057241119973,
+      "tol": 0.0010908134559957094
+     },
+     "cx": {
+      "spread": 0.011262604213101213,
+      "tol": 0.04228835933426467
+     },
+     "cy": {
+      "spread": 0.007353607303542731,
+      "tol": 0.04228835933426467
+     },
+     "mxx": {
+      "spread": 0.0003178321016723266,
+      "tol": 0.0016545322253476106
+     },
+     "myy": {
+      "spread": 0.00036367862893233843,
+      "tol": 0.0016545322253476106
+     },
+     "mxy": {
+      "spread": 3.66073493978778e-05,
+      "tol": 0.0016545322253476106
+     },
+     "r50": {
+      "spread": 0.009295060216519602,
+      "tol": 0.052431320769926515
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.046735143344071126,
+      "tol": 0.14399811552483446
+     },
+     "psnr": {
+      "worst": 79.12497361844795,
+      "min": 68.29166036800659
+     },
+     "ssim": {
+      "worst": 0.9999928805445911,
+      "min": 0.9999706717025081
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.00012140151859249085,
+      "tol": 0.000365261548056007
+     },
+     "flux_1": {
+      "spread": 0.00012175384935200233,
+      "tol": 0.000365261548056007
+     },
+     "flux_2": {
+      "spread": 0.0001093974759440938,
+      "tol": 0.000365261548056007
+     },
+     "colour_01": {
+      "spread": 4.543430542780502e-05,
+      "tol": 0.00013630291628341507
+     },
+     "cx": {
+      "spread": 0.0010108281934435581,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0006470038045733872,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 5.225208012973128e-05,
+      "tol": 0.00015978406173895125
+     },
+     "myy": {
+      "spread": 5.326135391298375e-05,
+      "tol": 0.00015978406173895125
+     },
+     "mxy": {
+      "spread": 8.555126644966021e-07,
+      "tol": 0.00015978406173895125
+     },
+     "r50": {
+      "spread": 0.029596619593490914,
+      "tol": 0.08878985878047274
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.12941176470588234,
+      "tol": 0.388235294117647
+     },
+     "psnr": {
+      "worst": 69.80144294155804,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999910157722037,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "s6_frame24": {
+   "scene_hash": "e5199ef1376d4a4eeca41c7538d292aa094d084592d270844b98d99814d8a761",
+   "resolved_state_stable": true,
+   "racy": true,
+   "raster": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 2.1645757454823e-07,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 8.053867520943627e-07,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 1.4968439772675116e-06,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 6.394214033811352e-07,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 1.1094502383457439e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 1.0255085811650133e-05,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 8.786586835572883e-07,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 3.0907283286324097e-08,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 9.114390320932069e-09,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 4.9704365935099304e-05,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 1.6482184589812256e-05,
+      "tol": 4.944655376943677e-05
+     },
+     "psnr": {
+      "worst": 140.6254723608002,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.999999999937,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 4.5094938668182044e-07,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 1.50830964982175e-06,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 2.6455481854652317e-06,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 1.1480131946184358e-06,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 1.5015588928690704e-05,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 1.6949599938698157e-05,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 1.5112778642291563e-06,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 1.3028881969712618e-07,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 1.3714087475134978e-08,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.00021543721780403757,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 1.6482168624360168e-05,
+      "tol": 4.944655376943677e-05
+     },
+     "psnr": {
+      "worst": 138.2280377989547,
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 0.9999999999251938,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": false,
+    "metrics": {
+     "flux_0": {
+      "spread": 2.3948252616343235e-06,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 1.164484955581118e-06,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 1.3358226371301685e-06,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 2.317629076742378e-05,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 9.691509632148154e-06,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 8.24672542472424e-07,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 3.484127103719463e-07,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 1.726294100051922e-08,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 5.855093661466526e-06,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.003921568627451022,
+      "tol": 0.011764705882353066
+     },
+     "psnr": {
+      "worst": 95.94798185232399,
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 0.9999999750808225,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  },
+  "s6_frame36": {
+   "scene_hash": "6d6e0e5d38a0deba92cb7198110c4dcba19468c84ee7812be7a69cb057fc5f34",
+   "resolved_state_stable": true,
+   "racy": false,
+   "raster": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "scene": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.001
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 1e-05
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 90.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.99999
+     }
+    },
+    "measured": true
+   },
+   "display": {
+    "bit_identical": true,
+    "metrics": {
+     "flux_0": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_1": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "flux_2": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "colour_01": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "cx": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "cy": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "mxx": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "myy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "mxy": {
+      "spread": 0.0,
+      "tol": 0.0001
+     },
+     "r50": {
+      "spread": 0.0,
+      "tol": 0.01
+     },
+     "max_abs_diff_rel": {
+      "spread": 0.0,
+      "tol": 0.0058823529411764705
+     },
+     "psnr": {
+      "worst": "inf",
+      "min": 60.0
+     },
+     "ssim": {
+      "worst": 1.0,
+      "min": 0.9999
+     }
+    },
+    "measured": true
+   }
+  }
+ }
+}

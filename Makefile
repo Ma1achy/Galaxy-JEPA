@@ -2,7 +2,7 @@
 # (.github/workflows/ci.yml) so "green locally" means "green in CI".
 # See docs/spec/testing.md and docs/validation/validation_report.md for tiers.
 
-.PHONY: lint unit invariant fast integration e2e calibration mutation research-validate test
+.PHONY: lint unit invariant fast integration e2e calibration mutation research-validate test golden
 
 # Lint + format check + type-check (the cheapest stage; fails in seconds).
 lint:
@@ -44,3 +44,8 @@ research-validate:
 
 # Everything (what a full local check covers before pushing).
 test: lint fast integration e2e
+
+# Renderer golden harness (J0): capture the current tree headless (GPU, takes the shared
+# datasets/splat_realism_bench/.gpu.lock) and diff it against the anchor in configs/golden_scenes.yaml.
+golden:
+	uv run python tools/realism_loop/golden.py check

@@ -1,0 +1,45 @@
+# Test baseline beside the J0 golden anchor (configs/golden_scenes.yaml), recorded as found and
+# not fixed, so J1-J4 can tell a regression from a failure that was already there.
+# Recorded 2026-12-11 on the worktree at 71f1b85 (web/ identical eaff11f..bf83d8f; web input sha256
+# 27e088933ffb392c...), Node 22.14.0, Chrome 158.0.8127.108, Apple metal-3.
+
+tsc_noemit:                      # cd web && npx tsc --noEmit
+  status: pass
+  seconds: 3
+
+validate_wgsl:                   # cd web && npm run validate:wgsl
+  status: pass
+  detail: 15 WGSL files, 0 errors
+
+vitest_unit:                     # cd web && npm run test:unit (vitest 3.2.7)
+  status: flaky
+  detail: >-
+    First run 64/65 passed: splat.test.ts "Iteration 15 ... Test 4: synthesises finite 512x256
+    rgba16float Fourier PSF sprites & adapts auto-exposure smoothly without star-entry flicker"
+    timed out (8.6 s against vitest's 5 s default). Solo it takes 3.0 s and passes (twice); a
+    second full run passed 65/65. Load-dependent timeout, not a behaviour failure.
+
+pytest_splats:                   # uv run python -m pytest tests/test_splats_*.py
+  status: pass
+  detail: 26 passed in about 13 s
+
+playwright_webgpu_parity:        # cd web && npx vite build && npx playwright test tests/webgpu-parity.spec.ts
+  status: fail                   # first recorded run; held the shared GPU lock
+  detail: 2 passed, 1 failed in 58 s
+  tests:
+    - name: WebGPU 3DGRT f32 tile rasteriser matches PyTorch webgpu_twin across all 8 S0 v3 parity scenes
+      status: pass
+      psnr_db: {01_smooth_elliptical: 167.2, 02_grand_design_face_on: 71.1, 03_edge_on_dust_lane: 75.8,
+                04_hooked_barred_ringed: 67.2, 05_foreground_stars_and_spiral: 79.6,
+                06_galex_uv_young_arms: 66.2, 07_nir_roman_jwst: 78.8, 08_jwst_miri_pah_dust: 93.4}
+      max_band_delta_pct: {01: 0.0000, 02: 0.1039, 03: 0.1577, 04: 0.1078, 05: 0.1941, 06: 0.7402,
+                           07: 0.0637, 08: 0.0117}
+    - name: Dev Viewer supports smooth Orbit, 32x SpaceEngine octree zoom without darkening, 6-DOF Fly & TNG50/Lensing gallery
+      status: pass
+    - name: Stage S0 v4 verifies [H] zero-chrome UI hide, zero-floor deep field, ... & 1024x zoom
+      status: fail
+      detail: >-
+        Perf budget, not rendering: expect(orbitBench.avgTotalMs).toBeLessThan(16.67) received
+        18.85 (webgpu-parity.spec.ts:821). Measured at 1440x900 desktop_96k: orbit 18.85 ms,
+        deep arm zoom 44.30 ms, 6-DOF flight 40.01 ms, slider scrub 20.62 ms. The deep-zoom and
+        flight asserts after it never ran.

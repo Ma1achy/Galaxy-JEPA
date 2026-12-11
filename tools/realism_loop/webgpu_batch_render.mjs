@@ -20,12 +20,15 @@
  *         "linearStage": "raster",
  *         "geometryPolicy": "literal",
  *         "bandIds": ["sdss.g", "sdss.r", "sdss.i"],
- *         "pngOutPath": "/abs/path/to/mode_a_display.png"
+ *         "pngOutPath": "/abs/path/to/mode_a_display.png",
+ *         "echoState": false,
+ *         "settleFrames": 3
  *       }
  *     ]
  *   }
  * Writes raw little-endian float32 `(3, H, W)` files + optional Mode A viewport PNGs and outputs
- * per-job telemetry JSON with the selected state mode. Jobs start from independent
+ * per-job telemetry JSON with the selected state mode. `echoState` adds the resolved
+ * params/camera/obs and the GPU adapter info to that job's result. Jobs start from independent
  * viewer sessions by default. Use "sequential" for authored jobs that apply patches
  * to the same viewer across multiple steps.
  */
@@ -112,8 +115,8 @@ async function main() {
           if (j.cameraMode) v.setCameraMode(j.cameraMode);
           if (j.camera) v.setCamera(j.camera);
 
-          // Allow 3 RAF ticks for hierarchy spawns & render completion
-          for (let k = 0; k < 3; k++) {
+          // Allow 3 RAF ticks (or settleFrames) for hierarchy spawns & render completion
+          for (let k = 0; k < (j.settleFrames ?? 3); k++) {
             await new Promise((r) => requestAnimationFrame(r));
           }
 
@@ -135,9 +138,18 @@ async function main() {
             await new Promise((r) => requestAnimationFrame(r));
           }
           const st = v.getState();
+          let adapter = null;
+          if (j.echoState) {
+            const info = (await navigator.gpu?.requestAdapter())?.info;
+            adapter = info ? { vendor: info.vendor, architecture: info.architecture,
+              device: info.device, description: info.description } : null;
+          }
           return {
             telemetry: st.lastTelemetry,
             lin,
+            // Resolved inputs, so a golden diff can tell scene drift from renderer drift.
+            state: j.echoState ? JSON.parse(JSON.stringify({ params: st.params, camera: st.camera, obs: st.obs })) : undefined,
+            adapter,
           };
         }, job);
 
@@ -155,6 +167,7 @@ async function main() {
           elapsedMs: Date.now() - t0,
           linearShape: meta.lin ? meta.lin.shape : null,
           telemetry: meta.telemetry,
+          ...(job.echoState ? { state: meta.state, adapter: meta.adapter } : {}),
         });
       } finally {
         if (!shared) await context.close();
