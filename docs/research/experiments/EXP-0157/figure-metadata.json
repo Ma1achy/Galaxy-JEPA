@@ -1,0 +1,23 @@
+{
+  "center_xy": [
+    619,
+    645
+  ],
+  "crop_side": 81,
+  "bands": [
+    "F657N",
+    "F814W"
+  ],
+  "stretch": [
+    {
+      "max_stock_percentile": 114.19921466827373,
+      "soft": 11.419921466827372,
+      "delta_limit": 16.72281188964841
+    },
+    {
+      "max_stock_percentile": 6.6512522125243585,
+      "soft": 0.6651252212524359,
+      "delta_limit": 1.043919830322257
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0157",
+  "experiment": "EXP-0161",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1505,11 +1505,14 @@
     {
       "id": "screen-matched-sdss-psf-field",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Validate exact DEV object IDs and field footprint before retrieving matched public SDSS PSField coefficients. Test empirical sampled PSF parity under documented native conditions, with independent physical controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0086.md"
+        "docs/research/experiments/EXP-0086.md",
+        "docs/research/experiments/EXP-0151/README.md",
+        "docs/research/experiments/EXP-0158/README.md",
+        "docs/research/experiments/EXP-0159/README.md"
       ]
     },
     {
@@ -1553,25 +1556,52 @@
     {
       "id": "test-clock-assignment-with-fixed-marginals",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-young-stellar-drift-clock"
       ],
       "action": "Compare deterministic rank coupling of the stellar age and placement clock to fixed-arm, fixed-radius temporary clock histograms and shuffled controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0153/README.md"
+        "docs/research/experiments/EXP-0153/README.md",
+        "docs/research/experiments/EXP-0156/README.md"
       ]
     },
     {
       "id": "calibrate-single-native-hii-profile",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-positive-hii-cross-band-repair"
       ],
       "action": "Trace the exact signed H II payload and effective profile for one root. Compare source-only positivity and calibrated fixed-profile compatibility with untouched opacity, admission and exact disabled/restored controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0150/README.md"
+        "docs/research/experiments/EXP-0150/README.md",
+        "docs/research/experiments/EXP-0157/README.md"
+      ]
+    },
+    {
+      "id": "acquire-resolved-stellar-age-anchor",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "test-clock-assignment-with-fixed-marginals"
+      ],
+      "action": "Find resolved age-sensitive stars or clusters within verified DEV arm footprints. Check selection, completeness, independent geometry and uncertainties before adopting a phase\u2013age relation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0156/README.md",
+        "docs/research/experiments/EXP-0141/README.md"
+      ]
+    },
+    {
+      "id": "validate-native-hii-positivity-at-48x",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "calibrate-single-native-hii-profile"
+      ],
+      "action": "Trace the original high-zoom anchor for the same H II root if visible. Test positive emission and compatible intrinsic budget on held profiles with exact saved admission, signed readback and transfer invariants.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0157/README.md"
       ]
     }
   ]

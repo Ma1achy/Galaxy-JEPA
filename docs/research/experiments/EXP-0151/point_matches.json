@@ -1,0 +1,130 @@
+{
+  "cutout_origin_native_xy_px": [
+    1354,
+    1036
+  ],
+  "source_object_id": "1237667293192782023",
+  "point_matches": [
+    {
+      "xy_stamp_px_0_indexed": [
+        69,
+        241
+      ],
+      "WCS_fitted_r_source_icrs_deg": [
+        146.9141206198798,
+        22.438230680386834
+      ],
+      "provenance_query": {
+        "request_url": "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+TOP+5+objID%2Ctype%2Cclean%2Cmode%2CnChild%2Cra%2Cdec%2CpsfMag_r%2Crowc_r%2Ccolc_r+FROM+PhotoObjAll+WHERE%0A+run%3D5080+AND+rerun%3D301+AND+camcol%3D4+AND+field%3D224%0A+AND+colc_r+BETWEEN+1421.23396+AND+1426.23396+AND+rowc_r+BETWEEN+1275.28353+AND+1280.28353&format=json"
+      },
+      "matches": [
+        {
+          "objID": 1237667293192781914,
+          "type": 6,
+          "clean": 0,
+          "mode": 3,
+          "nChild": 2,
+          "ra": 146.914163022175,
+          "dec": 22.4381854439871,
+          "psfMag_r": 14.90963,
+          "rowc_r": 1278.006,
+          "colc_r": 1423.293,
+          "separation_arcsec": 0.2154699026035614
+        },
+        {
+          "objID": 1237667293192781915,
+          "type": 6,
+          "clean": 1,
+          "mode": 1,
+          "nChild": 0,
+          "ra": 146.914162903272,
+          "dec": 22.4381853515397,
+          "psfMag_r": 14.90963,
+          "rowc_r": 1278.006,
+          "colc_r": 1423.293,
+          "separation_arcsec": 0.21546298843821945
+        },
+        {
+          "objID": 1237667293192781912,
+          "type": 6,
+          "clean": 0,
+          "mode": 4,
+          "nChild": 0,
+          "ra": 146.914173911036,
+          "dec": 22.4381838114247,
+          "psfMag_r": 14.90962,
+          "rowc_r": 1278.111,
+          "colc_r": 1423.262,
+          "separation_arcsec": 0.24477113749793178
+        },
+        {
+          "objID": 1237667293192781911,
+          "type": 6,
+          "clean": 0,
+          "mode": 3,
+          "nChild": 3,
+          "ra": 146.914176016803,
+          "dec": 22.4381854486659,
+          "psfMag_r": 14.90962,
+          "rowc_r": 1278.111,
+          "colc_r": 1423.262,
+          "separation_arcsec": 0.24595265515280001
+        }
+      ]
+    },
+    {
+      "xy_stamp_px_0_indexed": [
+        235,
+        38
+      ],
+      "WCS_fitted_r_source_icrs_deg": [
+        146.8853396109941,
+        22.44928540883542
+      ],
+      "provenance_query": {
+        "request_url": "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+TOP+5+objID%2Ctype%2Cclean%2Cmode%2CnChild%2Cra%2Cdec%2CpsfMag_r%2Crowc_r%2Ccolc_r+FROM+PhotoObjAll+WHERE%0A+run%3D5080+AND+rerun%3D301+AND+camcol%3D4+AND+field%3D224%0A+AND+colc_r+BETWEEN+1586.44692+AND+1591.44692+AND+rowc_r+BETWEEN+1072.17280+AND+1077.17280&format=json"
+      },
+      "matches": [
+        {
+          "objID": 1237667293192782130,
+          "type": 3,
+          "clean": 0,
+          "mode": 3,
+          "nChild": 1,
+          "ra": 146.885401810987,
+          "dec": 22.4492429590927,
+          "psfMag_r": 19.55771,
+          "rowc_r": 1075.059,
+          "colc_r": 1588.476,
+          "separation_arcsec": 0.25725927761284806
+        },
+        {
+          "objID": 1237667293192782131,
+          "type": 3,
+          "clean": 0,
+          "mode": 3,
+          "nChild": 2,
+          "ra": 146.88538854539,
+          "dec": 22.4492422818439,
+          "psfMag_r": 19.55672,
+          "rowc_r": 1074.951,
+          "colc_r": 1588.502,
+          "separation_arcsec": 0.2249735927220091
+        },
+        {
+          "objID": 1237667293192782132,
+          "type": 3,
+          "clean": 0,
+          "mode": 1,
+          "nChild": 0,
+          "ra": 146.885388545532,
+          "dec": 22.4492422819542,
+          "psfMag_r": 19.55659,
+          "rowc_r": 1074.951,
+          "colc_r": 1588.502,
+          "separation_arcsec": 0.22497366067311234
+        }
+      ]
+    }
+  ]
+}

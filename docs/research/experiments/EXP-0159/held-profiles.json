@@ -1,0 +1,832 @@
+{
+  "outcomes": [
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "galaxy",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8935680646516642,
+      "errors": {
+        "registry": 0.30244582949949483,
+        "held_field_qa": 0.3206422178755314,
+        "other_field_scale": 0.21202155605277062,
+        "target_width_oracle": 0.12691013327939132
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "field_centre",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8935680646516642,
+      "errors": {
+        "registry": 0.2500877385557328,
+        "held_field_qa": 0.26770557483689195,
+        "other_field_scale": 0.1618553851255001,
+        "target_width_oracle": 0.10645577220894503
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_0",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8935680646516642,
+      "errors": {
+        "registry": 0.21224958062266033,
+        "held_field_qa": 0.23004526651968893,
+        "other_field_scale": 0.1256340561012706,
+        "target_width_oracle": 0.08897169382505926
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_1",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8935680646516642,
+      "errors": {
+        "registry": 0.3214902192690669,
+        "held_field_qa": 0.3397147791143337,
+        "other_field_scale": 0.2305974402099496,
+        "target_width_oracle": 0.1360729871301804
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_2",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8935680646516642,
+      "errors": {
+        "registry": 0.19852562025790785,
+        "held_field_qa": 0.21618279227639617,
+        "other_field_scale": 0.11529058403351677,
+        "target_width_oracle": 0.08832938967525551
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_3",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8935680646516642,
+      "errors": {
+        "registry": 0.3295178964864501,
+        "held_field_qa": 0.34776729554901864,
+        "other_field_scale": 0.2386633466660885,
+        "target_width_oracle": 0.1403307854475532
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "galaxy",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8892834940697437,
+      "errors": {
+        "registry": 0.3323058864476795,
+        "held_field_qa": 0.24301175358077046,
+        "other_field_scale": 0.14867066865392156,
+        "target_width_oracle": 0.10839358253801669
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "field_centre",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8892834940697437,
+      "errors": {
+        "registry": 0.3067249180887605,
+        "held_field_qa": 0.21694846431353076,
+        "other_field_scale": 0.12721958592929822,
+        "target_width_oracle": 0.09605010933659928
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_0",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8892834940697437,
+      "errors": {
+        "registry": 0.28748939701066095,
+        "held_field_qa": 0.1962712521406938,
+        "other_field_scale": 0.11041353347183827,
+        "target_width_oracle": 0.08507714085509058
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_1",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8892834940697437,
+      "errors": {
+        "registry": 0.3832640363958115,
+        "held_field_qa": 0.2856668232009959,
+        "other_field_scale": 0.1820131459760887,
+        "target_width_oracle": 0.10986475692600693
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_2",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8892834940697437,
+      "errors": {
+        "registry": 0.26595361900371023,
+        "held_field_qa": 0.18144625878658116,
+        "other_field_scale": 0.10169738213917888,
+        "target_width_oracle": 0.09235079210715914
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_3",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8892834940697437,
+      "errors": {
+        "registry": 0.3511547513406417,
+        "held_field_qa": 0.2605935978803808,
+        "other_field_scale": 0.16247087319703854,
+        "target_width_oracle": 0.11323987472593199
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "galaxy",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8771317485037813,
+      "errors": {
+        "registry": 0.29816281355314017,
+        "held_field_qa": 0.13832474265120237,
+        "other_field_scale": 0.09242822924699785,
+        "target_width_oracle": 0.09194008517570496
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "field_centre",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8771317485037813,
+      "errors": {
+        "registry": 0.3409261027167662,
+        "held_field_qa": 0.16991113837413988,
+        "other_field_scale": 0.0955073857697887,
+        "target_width_oracle": 0.09227936427068073
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_0",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8771317485037813,
+      "errors": {
+        "registry": 0.3996627867487835,
+        "held_field_qa": 0.21948646333859773,
+        "other_field_scale": 0.1269856504105732,
+        "target_width_oracle": 0.09319722055374349
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_1",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8771317485037813,
+      "errors": {
+        "registry": 0.26687425838695766,
+        "held_field_qa": 0.11836942649197901,
+        "other_field_scale": 0.110092701900006,
+        "target_width_oracle": 0.08870655888753216
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_2",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8771317485037813,
+      "errors": {
+        "registry": 0.37433157427908054,
+        "held_field_qa": 0.19460909205272,
+        "other_field_scale": 0.10995197478922879,
+        "target_width_oracle": 0.0940142136127883
+      }
+    },
+    {
+      "training_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "held_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "location": "inner_corner_3",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8771317485037813,
+      "errors": {
+        "registry": 0.2749047543741581,
+        "held_field_qa": 0.12417858994611558,
+        "other_field_scale": 0.10270952747833585,
+        "target_width_oracle": 0.09272436214010782
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "galaxy",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8282039549008238,
+      "errors": {
+        "registry": 0.34817014931320567,
+        "held_field_qa": 0.25855572099053237,
+        "other_field_scale": 0.11240738081415852,
+        "target_width_oracle": 0.1696002161555548
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "field_centre",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8282039549008238,
+      "errors": {
+        "registry": 0.3530161718986643,
+        "held_field_qa": 0.2608133059473159,
+        "other_field_scale": 0.10856792823843674,
+        "target_width_oracle": 0.16265304963413196
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_0",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8282039549008238,
+      "errors": {
+        "registry": 0.3219035936608368,
+        "held_field_qa": 0.2298215442940889,
+        "other_field_scale": 0.08932039802717331,
+        "target_width_oracle": 0.14803126393678245
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_1",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8282039549008238,
+      "errors": {
+        "registry": 0.36036334137255394,
+        "held_field_qa": 0.26544875415866886,
+        "other_field_scale": 0.1066785103578221,
+        "target_width_oracle": 0.15316179443407224
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_2",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8282039549008238,
+      "errors": {
+        "registry": 0.3459517894709979,
+        "held_field_qa": 0.25666820761401354,
+        "other_field_scale": 0.11141468980808467,
+        "target_width_oracle": 0.16904692963349208
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_3",
+      "band": "g",
+      "calibrated_seeing_ratio": 0.8282039549008238,
+      "errors": {
+        "registry": 0.33560199205326463,
+        "held_field_qa": 0.24079118448810385,
+        "other_field_scale": 0.0858557922617284,
+        "target_width_oracle": 0.14930962777810963
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "galaxy",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8454326784365886,
+      "errors": {
+        "registry": 0.25329322029584855,
+        "held_field_qa": 0.19500182919443335,
+        "other_field_scale": 0.08474779054496463,
+        "target_width_oracle": 0.08381102189430674
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "field_centre",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8454326784365886,
+      "errors": {
+        "registry": 0.21202527791272624,
+        "held_field_qa": 0.156524413211243,
+        "other_field_scale": 0.0741903323023506,
+        "target_width_oracle": 0.08370614475949051
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_0",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8454326784365886,
+      "errors": {
+        "registry": 0.22433430283059702,
+        "held_field_qa": 0.16824696595502578,
+        "other_field_scale": 0.07805766410010259,
+        "target_width_oracle": 0.08713486092241887
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_1",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8454326784365886,
+      "errors": {
+        "registry": 0.1878363878415734,
+        "held_field_qa": 0.13503534022290226,
+        "other_field_scale": 0.0924555554320266,
+        "target_width_oracle": 0.08744957767658368
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_2",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8454326784365886,
+      "errors": {
+        "registry": 0.25695275510680854,
+        "held_field_qa": 0.19842636111430562,
+        "other_field_scale": 0.08636784965840616,
+        "target_width_oracle": 0.08358346202986648
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_3",
+      "band": "r",
+      "calibrated_seeing_ratio": 0.8454326784365886,
+      "errors": {
+        "registry": 0.2147683016908588,
+        "held_field_qa": 0.15999719464202206,
+        "other_field_scale": 0.08287102945513143,
+        "target_width_oracle": 0.09119064996329383
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "galaxy",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8544577272280349,
+      "errors": {
+        "registry": 0.21517411920708351,
+        "held_field_qa": 0.1652620944022602,
+        "other_field_scale": 0.1056909814232681,
+        "target_width_oracle": 0.10611565797650432
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "field_centre",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8544577272280349,
+      "errors": {
+        "registry": 0.21104091640809947,
+        "held_field_qa": 0.16184159591558328,
+        "other_field_scale": 0.10404099789215854,
+        "target_width_oracle": 0.10545714051731163
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_0",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8544577272280349,
+      "errors": {
+        "registry": 0.20188833774143444,
+        "held_field_qa": 0.15834014906943672,
+        "other_field_scale": 0.11905537519228863,
+        "target_width_oracle": 0.1151604149331489
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_1",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8544577272280349,
+      "errors": {
+        "registry": 0.20765857523773473,
+        "held_field_qa": 0.16063983537759613,
+        "other_field_scale": 0.10955697077614884,
+        "target_width_oracle": 0.11133502726724183
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_2",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8544577272280349,
+      "errors": {
+        "registry": 0.21442228045805461,
+        "held_field_qa": 0.16465132543003214,
+        "other_field_scale": 0.10569751074349669,
+        "target_width_oracle": 0.10617113649496086
+      }
+    },
+    {
+      "training_field": {
+        "run": 5080,
+        "camcol": 4,
+        "rerun": 301,
+        "field": 224
+      },
+      "held_field": {
+        "run": 3818,
+        "camcol": 2,
+        "rerun": 301,
+        "field": 307
+      },
+      "location": "inner_corner_3",
+      "band": "i",
+      "calibrated_seeing_ratio": 0.8544577272280349,
+      "errors": {
+        "registry": 0.22202637438268832,
+        "held_field_qa": 0.1716266217890934,
+        "other_field_scale": 0.10528014553790073,
+        "target_width_oracle": 0.10550079542012579
+      }
+    }
+  ]
+}

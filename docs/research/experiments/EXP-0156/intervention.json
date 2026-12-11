@@ -1,0 +1,79 @@
+{
+  "priorInterventionSha256": "1cef3feb60ca53b5b01bb9734c0aa34d759ba82267c8e7a5d36bf30cd6a8f9f0",
+  "sidecarColumns": [
+    "ordinal",
+    "analyticArm",
+    "rHr",
+    "oldClockMyr",
+    "packedAgeMyr",
+    "driftRadPerClockUnit",
+    "stockXDbl",
+    "stockYDbl",
+    "signedDeltaRad",
+    "birthPhase",
+    "rankAssignedClockMyr",
+    "rankDeltaPhaseRad"
+  ],
+  "results": {
+    "7": {
+      "baselineHash": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff",
+      "offHash": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff",
+      "candidateFile": "7-rank-coupled.f32",
+      "candidateSha256": "c61929bf894b199df1ab725dc6ab27489cbc6e3eb4e5eb4ade47b4c832f78ea9",
+      "sidecarFile": "7-rank-sidecar.f64",
+      "sidecarSha256": "1e1ad7a55bb08cc102c48a45a4502c2bbc4f9e87415fd57fd183065f160df067",
+      "target": 1966,
+      "changed": 1847,
+      "groups": 118,
+      "phaseErrorRad": 4.338812908954992e-08,
+      "radiusErrorHr": 2.1295249474917455e-07,
+      "adjacentRanksAtDifferentAges": 1673,
+      "adjacentRanksAtSameAge": 175,
+      "deltaPhaseRadQ10Q50Q90": [
+        -0.3082051177204995,
+        0.0,
+        0.3300383062306287
+      ]
+    },
+    "628": {
+      "baselineHash": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+      "offHash": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+      "candidateFile": "628-rank-coupled.f32",
+      "candidateSha256": "4d3ec9ba98b441d2e406a1013dc1ffa0641294fd9a619c392dc25b601c6b1016",
+      "sidecarFile": "628-rank-sidecar.f64",
+      "sidecarSha256": "c1e64843219f3be51b065aeb3adc6d37d6f0776000e823658973e7fc3a71facd",
+      "target": 2004,
+      "changed": 1875,
+      "groups": 117,
+      "phaseErrorRad": 5.087622367838663e-08,
+      "radiusErrorHr": 2.3052298692149975e-07,
+      "adjacentRanksAtDifferentAges": 1716,
+      "adjacentRanksAtSameAge": 171,
+      "deltaPhaseRadQ10Q50Q90": [
+        -0.31399119915166657,
+        0.0,
+        0.30154077795302914
+      ]
+    },
+    "941": {
+      "baselineHash": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e",
+      "offHash": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e",
+      "candidateFile": "941-rank-coupled.f32",
+      "candidateSha256": "21e133e38f4e6dd5732694f97438c499b93e340882ee6e8021fb91cc8cb2db7f",
+      "sidecarFile": "941-rank-sidecar.f64",
+      "sidecarSha256": "217520818fc0fcacbffd6ad52fe398b8ac46e568d7e9812c45caa308580542c6",
+      "target": 2041,
+      "changed": 1912,
+      "groups": 118,
+      "phaseErrorRad": 4.750653348484235e-08,
+      "radiusErrorHr": 2.2061008264628867e-07,
+      "adjacentRanksAtDifferentAges": 1741,
+      "adjacentRanksAtSameAge": 182,
+      "deltaPhaseRadQ10Q50Q90": [
+        -0.33041910147695386,
+        0.0,
+        0.3359041919338994
+      ]
+    }
+  }
+}
