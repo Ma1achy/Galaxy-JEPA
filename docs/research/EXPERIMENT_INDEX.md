@@ -273,8 +273,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0272 | Bounded FITS header ranges and derivative identity. | Guarded blue header ranges were obtained. A repeat changes byte-zero identity and spectral edge bins differ from the planned set. Science access stays blocked. [Report](experiments/EXP-0272/README.md) |
 | EXP-0273 | Legacy tail force in stored synthetic merger phases. | Independent source replay confirms instantaneous internal force imbalance and grid orientation sensitivity. The exact reciprocal reference closes force and torque. [Report](experiments/EXP-0273/README.md) |
 | EXP-0274 | Adaptive weak-contact quadrature with clipped swept intervals. | Nine fresh controls and the retrospective work-edge diagnostic pass. Frozen drift work remains distinct from moving-reference energy. [Report](experiments/EXP-0274/README.md) |
+| EXP-0275 | Pressure ordering distribution and held write/restore prototype. | Exact eligible and common-cap sets can still change class and q16 distributions under deterministic choice. Native write/restore remains untested. [Report](experiments/EXP-0275/README.md) |
 | EXP-0276 | Direct four-node vs mapped adaptive moving-pair quadrature. | Both numerical methods pass ten fresh pairs and the retrospective work edge. The direct rule uses fewer force evaluations and no mapped power probes. [Report](experiments/EXP-0276/README.md) |
 | EXP-0277 | Quadratic reciprocal cell force and local tide. | Compact unequal-knot cases pass the preregistered force and work gates at 0.30. Other geometries save too little work. [Report](experiments/EXP-0277/README.md) |
+| EXP-0278 | Coupled moving-contact scope and operation caps. | The next-coarser tier passes numerical labels. The tightest tier exhausts its budget on two four-body workloads and finite slot-order sensitivity remains. [Report](experiments/EXP-0278/README.md) |
+| EXP-0279 | Arp 256 SODA single-response ZIP metadata. | One response can advertise a gapped band bundle below the size cap. Exact member WCS, authorized channel windows and detector support remain pending. [Report](experiments/EXP-0279/README.md) |
 
 ## Other negative or invalid results from the takeover
 

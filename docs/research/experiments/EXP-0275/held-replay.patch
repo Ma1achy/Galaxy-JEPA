@@ -1,0 +1,290 @@
+--- a/web/src/photometric/renderer.ts
++++ b/web/src/photometric/renderer.ts
+@@ -43,6 +43,7 @@
+   type PhysicalCameraConfig,
+ } from './camera-optics';
+ import { compileLensAndSkyUniforms } from './lensing';
++import { HeldOverflowReplay, type ReplayFixture } from './held-overflow-replay';
+ import {
+   FourArySplatHierarchy,
+   type HierarchyDebugSnapshot,
+@@ -440,6 +441,7 @@
+     childLevel: number;
+   }[] = [];
+
++  private heldOverflowReplay: HeldOverflowReplay | null = null;
+   private lastModelKey = '';
+   private lastParamsEpoch = -1;
+   private lastInteractiveScrub = false;
+@@ -1665,8 +1667,33 @@
+       beginningOfPassWriteIndex: slot * 2,
+       endOfPassWriteIndex: slot * 2 + 1,
+     };
++  }
++
++  /** Isolated EXP-0275 only. Call with private buffers collected from a held frame. */
++  async prepareHeldOverflowReplay(fixture: ReplayFixture): Promise<HeldOverflowReplay> {
++    const device = this.device;
++    const observation = this.obsBuf;
++    const bounds = this.tileBoundsBuf;
++    const counts = this.tileCountsBuf;
++    const caps = this.tileCapsBuf;
++    const cursors = this.tileCursorsBuf;
++    const offsets = this.tileOffsetsBuf;
++    const entries = this.tileEntriesBuf;
++    if (!device || !observation || !bounds || !counts || !caps || !cursors || !offsets || !entries) {
++      throw new Error('Held overflow replay needs an initialized native frame');
++    }
++    const replay = await HeldOverflowReplay.create(device, resolveShaderImports,
++      {observation,bounds,counts,caps,cursors,offsets,entries}, fixture);
++    this.heldOverflowReplay?.destroy();
++    this.heldOverflowReplay = replay;
++    return replay;
+   }
+
++  clearHeldOverflowReplay(): void {
++    this.heldOverflowReplay?.destroy();
++    this.heldOverflowReplay = null;
++  }
++
+   private encodeTileRadiativePasses(
+     enc: GPUCommandEncoder,
+     activeSlots: number,
+@@ -1757,12 +1784,21 @@
+     sortPass.end();
+     if (tsOn) tsMask |= 1 << 11;
+
++    const held = this.heldOverflowReplay;
++    const native = held?.native;
++    const replay = native && native.observation === this.obsBuf && native.bounds === this.tileBoundsBuf &&
++      native.counts === this.tileCountsBuf && native.caps === this.tileCapsBuf &&
++      native.cursors === this.tileCursorsBuf && native.offsets === this.tileOffsetsBuf &&
++      native.entries === this.tileEntriesBuf ? held : null;
++    replay?.encodeBeforeRaster(enc);
++
+     // Pass 5 (slot 12): 16x16 shared-memory front-to-back f32 3DGRT volumetric radiative integrator
+     const rastPass = enc.beginComputePass({ timestampWrites: this.tsWritesForSlot(12, tsOn) });
+     rastPass.setPipeline(this.rasterTilesPipe!);
+     rastPass.setBindGroup(0, this.rasterBg!);
+     rastPass.dispatchWorkgroups(tilesX, tilesY, 1);
+     rastPass.end();
++    replay?.encodeRestore(enc);
+     if (tsOn) tsMask |= 1 << 12;
+
+     // Pass 5b (slot 13): Single-workgroup post-extinction PSF sprite radius & 64x64 screen-tile 256-bit mask builder
+--- /dev/null
++++ b/web/src/photometric/held-overflow-replay.ts
+@@ -0,0 +1,105 @@
++import replaySource from '../shaders/photometric/inherited-overflow-replay.wgsl?raw';
++
++interface ReplayInputs {
++  observation: GPUBuffer;
++  bounds: GPUBuffer;
++  counts: GPUBuffer;
++  caps: GPUBuffer;
++  cursors: GPUBuffer;
++  offsets: GPUBuffer;
++  entries: GPUBuffer;
++}
++
++export interface ReplayFixture {
++  bounds: Uint32Array<ArrayBuffer>;
++  census: Uint32Array<ArrayBuffer>;
++  payload: Uint32Array<ArrayBuffer>;
++}
++
++export class HeldOverflowReplay {
++  private constructor(
++    private readonly pipelines: GPUComputePipeline[],
++    private readonly groups: GPUBindGroup[],
++    private readonly owned: GPUBuffer[],
++    readonly mismatch: GPUBuffer,
++    readonly savedEntries: GPUBuffer,
++    private readonly counts: number[],
++    readonly native: ReplayInputs,
++  ) {}
++
++  static async create(
++    device: GPUDevice,
++    resolve: (code: string) => string,
++    native: ReplayInputs,
++    fixture: ReplayFixture,
++  ): Promise<HeldOverflowReplay> {
++    const boundsCount = fixture.bounds.length / 4;
++    const tiles = fixture.census.length / 5;
++    const selected = fixture.payload.length / 3;
++    if (![boundsCount, tiles, selected].every(Number.isInteger) ||
++        boundsCount < 1 || boundsCount > 524288 || tiles < 1 || tiles > 65536 ||
++        selected < 1 || selected > (1 << 20)) {
++      throw new Error('Unsupported held overflow fixture');
++    }
++    const module = device.createShaderModule({code:resolve(replaySource)});
++    const stages = ['verify_bounds','verify_census','save_words','write_words','restore_words'];
++    const pipelines = await Promise.all(stages.map(entryPoint =>
++      device.createComputePipelineAsync({layout:'auto',compute:{module,entryPoint}})));
++    const b = GPUBufferUsage;
++    const owned: GPUBuffer[] = [];
++    const alloc = (size: number, usage: number): GPUBuffer => {
++      const buffer = device.createBuffer({size,usage});
++      owned.push(buffer);
++      return buffer;
++    };
++    const upload = (data: Uint32Array<ArrayBuffer>): GPUBuffer => {
++      const buffer = alloc(data.byteLength,b.STORAGE|b.COPY_DST);
++      device.queue.writeBuffer(buffer,0,data);
++      return buffer;
++    };
++    try {
++      const bounds = upload(fixture.bounds);
++      const census = upload(fixture.census);
++      const payload = upload(fixture.payload);
++      const mismatch = alloc(8,b.STORAGE|b.COPY_SRC|b.COPY_DST);
++      const saved = alloc(selected*4,b.STORAGE|b.COPY_SRC);
++      const {observation,counts,caps,cursors,offsets,entries} = native;
++      const group = (i: number, bindings: Array<[number,GPUBuffer]>): GPUBindGroup =>
++        device.createBindGroup({
++          layout:pipelines[i]!.getBindGroupLayout(0),
++          entries:bindings.map(([binding,buffer])=>({binding,resource:{buffer}})),
++        });
++      return new HeldOverflowReplay(pipelines,[
++        group(0,[[0,observation],[1,native.bounds],[2,bounds],[3,mismatch]]),
++        group(1,[[0,observation],[3,mismatch],[4,counts],[5,caps],[6,cursors],[7,offsets],[8,census]]),
++        group(2,[[1,native.bounds],[3,mismatch],[5,caps],[6,cursors],[7,offsets],[9,payload],[10,entries],[11,saved]]),
++        group(3,[[3,mismatch],[7,offsets],[9,payload],[10,entries]]),
++        group(4,[[3,mismatch],[7,offsets],[9,payload],[10,entries],[11,saved]]),
++      ],owned,mismatch,saved,[boundsCount,tiles,selected,selected,selected],native);
++    } catch (error) {
++      for (const buffer of owned) buffer.destroy();
++      throw error;
++    }
++  }
++
++  private pass(encoder: GPUCommandEncoder, stage: number): void {
++    const work = encoder.beginComputePass();
++    work.setPipeline(this.pipelines[stage]!);
++    work.setBindGroup(0,this.groups[stage]!);
++    work.dispatchWorkgroups(Math.ceil(this.counts[stage]!/64));
++    work.end();
++  }
++
++  encodeBeforeRaster(encoder: GPUCommandEncoder): void {
++    encoder.clearBuffer(this.mismatch);
++    for (let stage=0;stage<4;stage++) this.pass(encoder,stage);
++  }
++
++  encodeRestore(encoder: GPUCommandEncoder): void {
++    this.pass(encoder,4);
++  }
++
++  destroy(): void {
++    for (const buffer of this.owned) buffer.destroy();
++  }
++}
+--- /dev/null
++++ b/web/src/shaders/photometric/inherited-overflow-replay.wgsl
+@@ -0,0 +1,105 @@
++// #import ./splat-types.wgsl
++//
++// Isolated held-frame experiment. The expected bounds and census came from
++// a complete independent observer. No common cap or thinning policy changes.
++struct PatchWord {
++  tile: u32,
++  index: u32,
++  entry: u32,
++}
++
++@group(0) @binding(0) var<uniform> obs: ObsUniform;
++@group(0) @binding(1) var<storage, read> live_bounds: array<vec4<u32>>;
++@group(0) @binding(2) var<storage, read> expected_bounds: array<vec4<u32>>;
++struct GateState {
++  mismatch: atomic<u32>,
++  expected_writes: atomic<u32>,
++}
++@group(0) @binding(3) var<storage, read_write> gate: GateState;
++@group(0) @binding(4) var<storage, read> counts: array<u32>;
++@group(0) @binding(5) var<storage, read> caps: array<u32>;
++@group(0) @binding(6) var<storage, read> cursors: array<u32>;
++@group(0) @binding(7) var<storage, read> offsets: array<u32>;
++@group(0) @binding(8) var<storage, read> expected_census: array<u32>;
++@group(0) @binding(9) var<storage, read> patch: array<PatchWord>;
++@group(0) @binding(10) var<storage, read_write> entries: array<u32>;
++@group(0) @binding(11) var<storage, read_write> saved_entries: array<u32>;
++
++@compute @workgroup_size(64)
++fn verify_bounds(@builtin(global_invocation_id) gid: vec3<u32>) {
++  let n = arrayLength(&expected_bounds);
++  if (n != obs.counts_pad.x || n > arrayLength(&live_bounds)) {
++    atomicOr(&gate.mismatch, 1u);
++    return;
++  }
++  if (gid.x < n && any(live_bounds[gid.x] != expected_bounds[gid.x])) {
++    atomicOr(&gate.mismatch, 2u);
++  }
++}
++
++@compute @workgroup_size(64)
++fn verify_census(@builtin(global_invocation_id) gid: vec3<u32>) {
++  let n = u32(obs.tile_cfg.z);
++  if (arrayLength(&expected_census) != 5u * n || arrayLength(&counts) < 2u * n ||
++      min(min(arrayLength(&caps), arrayLength(&cursors)), arrayLength(&offsets)) < n) {
++    atomicOr(&gate.mismatch, 4u);
++    return;
++  }
++  let i = gid.x;
++  if (i >= n) { return; }
++  if (counts[2u*i] != expected_census[2u*i] || counts[2u*i+1u] != expected_census[2u*i+1u] ||
++      caps[i] != expected_census[2u*n+i] || cursors[i] != expected_census[3u*n+i] ||
++      offsets[i] != expected_census[4u*n+i]) {
++    atomicOr(&gate.mismatch, 8u);
++  }
++  let cap = caps[i] & 0x1fffu;
++  if (cursors[i] > cap) { atomicAdd(&gate.expected_writes, cap); }
++}
++
++@compute @workgroup_size(64)
++fn save_words(@builtin(global_invocation_id) gid: vec3<u32>) {
++  let i = gid.x;
++  if (i >= arrayLength(&patch)) { return; }
++  let e = patch[i];
++  let slot = e.entry & 0x7ffffu;
++  if (e.tile >= min(min(arrayLength(&caps),arrayLength(&cursors)),arrayLength(&offsets)) ||
++      i >= arrayLength(&saved_entries) || slot >= arrayLength(&live_bounds)) {
++    atomicOr(&gate.mismatch, 16u);
++    return;
++  }
++  let cap = caps[e.tile] & 0x1fffu;
++  let off = offsets[e.tile];
++  let previous = patch[max(i,1u)-1u];
++  let starts_tile = i == 0u || previous.tile != e.tile;
++  let next = patch[min(i+1u,arrayLength(&patch)-1u)];
++  let ends_tile = i+1u == arrayLength(&patch) || next.tile != e.tile;
++  let b = live_bounds[slot];
++  if (cursors[e.tile] <= cap || e.index >= cap ||
++      off >= arrayLength(&entries) || e.index >= arrayLength(&entries)-off ||
++      (starts_tile && e.index != 0u) ||
++      (ends_tile && e.index+1u != cap) ||
++      (!starts_tile && e.index != previous.index+1u) ||
++      (i > 0u && previous.tile > e.tile) ||
++      (!starts_tile && previous.entry >= e.entry) ||
++      (b.w & 3u) == 0u || e.entry != pack_tile_entry(b.z & 0x1fffu,slot)) {
++    atomicOr(&gate.mismatch, 16u);
++    return;
++  }
++  saved_entries[i] = entries[off+e.index];
++}
++
++@compute @workgroup_size(64)
++fn write_words(@builtin(global_invocation_id) gid: vec3<u32>) {
++  if (atomicLoad(&gate.mismatch) != 0u || atomicLoad(&gate.expected_writes) != arrayLength(&patch) ||
++      gid.x >= arrayLength(&patch)) { return; }
++  let e = patch[gid.x];
++  entries[offsets[e.tile]+e.index] = e.entry;
++}
++
++@compute @workgroup_size(64)
++fn restore_words(@builtin(global_invocation_id) gid: vec3<u32>) {
++  if (atomicLoad(&gate.mismatch) != 0u || atomicLoad(&gate.expected_writes) != arrayLength(&patch) ||
++      gid.x >= arrayLength(&patch)) { return; }
++  let e = patch[gid.x];
++  entries[offsets[e.tile]+e.index] = saved_entries[gid.x];
++}

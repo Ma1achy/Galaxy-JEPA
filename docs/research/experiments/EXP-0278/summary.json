@@ -1,0 +1,13 @@
+{
+  "coarser_tier_completed_cases": 84,
+  "coarser_tier_classification_passes": 84,
+  "tight_tier_incomplete_cases": 48,
+  "max_steps_budget": 4000,
+  "coarser_tier_max_position_error": 0.0007359,
+  "coarser_tier_max_velocity_error": 0.0008607,
+  "max_observed_velocity_order_spread": 0.001721,
+  "coarser_tier_live_contact_checks": 153720,
+  "coarser_tier_root_queries": 39060,
+  "coarser_tier_stale_false_discoveries": 42,
+  "coarser_tier_new_discoveries": 21
+}

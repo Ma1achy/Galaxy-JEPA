@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0275",
+  "experiment": "EXP-0280",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2877,13 +2877,13 @@
     {
       "id": "test-parity-of-pressure-only-packed-choice",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "collect-live-eligible-merger-tile-lists"
       ],
       "action": "Measure choice-rule distribution, exact eligibility and canonical fallback bytes before a live write intervention.",
       "artifacts": [
-        "docs/research/experiments/EXP-0269/README.md"
+        "docs/research/experiments/EXP-0275/README.md"
       ]
     },
     {
@@ -2901,25 +2901,25 @@
     {
       "id": "test-coupled-moving-pair-contacts",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-direct-four-node-contact-quadrature"
       ],
       "action": "Test direct clipped integration in fresh small systems with overlapping interactions and independent motion references.",
       "artifacts": [
-        "docs/research/experiments/EXP-0276/README.md"
+        "docs/research/experiments/EXP-0278/README.md"
       ]
     },
     {
       "id": "screen-single-snapshot-soda-retrieval-metadata",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-bounded-arp256-cube-cutout-metadata"
       ],
       "action": "Check documented support for a single bounded representation and exact identity without reopening the failed multirange trial or requesting science data.",
       "artifacts": [
-        "docs/research/experiments/EXP-0272/README.md"
+        "docs/research/experiments/EXP-0279/README.md"
       ]
     },
     {
@@ -2944,6 +2944,42 @@
       "action": "Measure the unchanged quadratic force approximation against the direct reference on exact synthetic stored gas states and independent regimes, preserving scoped force and work gates.",
       "artifacts": [
         "docs/research/experiments/EXP-0277/README.md"
+      ]
+    },
+    {
+      "id": "independently-review-packed-held-replay",
+      "role": "architecture-critic",
+      "status": "pending",
+      "after": [
+        "test-parity-of-pressure-only-packed-choice"
+      ],
+      "action": "Audit persisted held replay guard, distribution, write/restore and default overhead. No native trial before an independent review.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0275/README.md"
+      ]
+    },
+    {
+      "id": "bound-moving-contact-broadphase-work",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-coupled-moving-pair-contacts"
+      ],
+      "action": "Test exact moving encounter scheduling against the same computed trajectory and cutoff. Reject altered event order or computational costs beyond the locked budget.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0278/README.md"
+      ]
+    },
+    {
+      "id": "verify-soda-native-spectral-window-descriptor",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "screen-single-snapshot-soda-retrieval-metadata"
+      ],
+      "action": "Preflight exact authorized native channel edges in an official bounded ZIP descriptor. Metadata only, preserve the earlier identity rejection.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0279/README.md"
       ]
     }
   ]

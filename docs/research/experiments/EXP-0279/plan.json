@@ -1,0 +1,201 @@
+{
+  "source": "ADP.2017-06-13T09:14:28.967",
+  "source_public_header_receipts_sha256": {
+    "arp-geometry-report.json": "4e863ed9221ac74d4a09b553d90552f3d8b7b5dd4cf770781304183040e26fa2",
+    "arp256-south-combined-hdr.html": "35e0e31ad7e62fdb5573404624a9c8b010728c1ac32e302e15f356c537ece5d9",
+    "arp256-south-datalink.xml": "7cb8ffbec8ff7725e299e847a2fe28ea8b16976e4b4cfc737ddac97b90a8e2fa"
+  },
+  "archive_publisher_did": "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967",
+  "archive_soda_sync_url": "https://dataportal.eso.org/dataPortal/soda/sync",
+  "circle_icrs_deg": [
+    4.711308322721476,
+    -10.372470834230176,
+    0.005555555555555556
+  ],
+  "radius_arcsec": 20,
+  "guarded_south_xy_half_open": [
+    50,
+    50,
+    341,
+    339
+  ],
+  "future_circle_bbox_plus_2pix_xy_half_open": [
+    90,
+    131,
+    296,
+    337
+  ],
+  "predicted_upper_float32_DATA_STAT_sample_bytes": 36664704,
+  "frozen_upper_sample_bytes": 41943040,
+  "windows": {
+    "blue": {
+      "channel_half_open": [
+        1517,
+        1542
+      ],
+      "BAND_observed_air_m": [
+        6.64583642578125e-07,
+        6.677086425781251e-07
+      ],
+      "planned_float32_DATA_plus_STAT_sample_bytes_ceiling": 8487200
+    },
+    "line": {
+      "channel_half_open": [
+        1565,
+        1624
+      ],
+      "BAND_observed_air_m": [
+        6.70583642578125e-07,
+        6.77958642578125e-07
+      ],
+      "planned_float32_DATA_plus_STAT_sample_bytes_ceiling": 20029792
+    },
+    "red": {
+      "channel_half_open": [
+        1649,
+        1673
+      ],
+      "BAND_observed_air_m": [
+        6.810836425781251e-07,
+        6.84083642578125e-07
+      ],
+      "planned_float32_DATA_plus_STAT_sample_bytes_ceiling": 8147712
+    }
+  },
+  "conditions_metadata": {
+    "ESO QC EXPCOMB LAMBDA": 7050.211,
+    "ESO QC EXPCOMB NDET": 7,
+    "ESO QC EXPCOMB FWHM NVALID": 7,
+    "ESO QC EXPCOMB FWHM MEDIAN": 0.0,
+    "ESO QC EXPCOMB FWHM MAD": 0.0,
+    "SKY_RES": 0.647252518708507,
+    "SKY_RERR": 0.325,
+    "ESO TEL IA FWHM": 0.93,
+    "ESO OCS SGS FWHM AVG": 0.697
+  },
+  "QC_detected_sources": [
+    {
+      "id": 1,
+      "header_xy": [
+        176.0,
+        162.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        1.852,
+        1.415829
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        true,
+        true
+      ],
+      "star_identity_independently_verified": false
+    },
+    {
+      "id": 2,
+      "header_xy": [
+        170.0,
+        129.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        0.4706794,
+        0.5880877
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        false,
+        false
+      ],
+      "star_identity_independently_verified": false
+    },
+    {
+      "id": 3,
+      "header_xy": [
+        209.0,
+        139.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        0.751728,
+        0.8661315
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        true,
+        true
+      ],
+      "star_identity_independently_verified": false
+    },
+    {
+      "id": 4,
+      "header_xy": [
+        210.0,
+        200.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        1.343821,
+        0.2662875
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        true,
+        true
+      ],
+      "star_identity_independently_verified": false
+    },
+    {
+      "id": 5,
+      "header_xy": [
+        255.0,
+        316.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        2.267431,
+        1.10755
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        false,
+        false
+      ],
+      "star_identity_independently_verified": false
+    },
+    {
+      "id": 6,
+      "header_xy": [
+        180.0,
+        328.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        1.078323,
+        1.166522
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        true,
+        true
+      ],
+      "star_identity_independently_verified": false
+    },
+    {
+      "id": 7,
+      "header_xy": [
+        245.0,
+        340.0
+      ],
+      "header_FWHM_axes_arcsec": [
+        0.2795121,
+        1.850572
+      ],
+      "inside_future_circle_assuming_zero_then_one_based": [
+        false,
+        false
+      ],
+      "star_identity_independently_verified": false
+    }
+  ],
+  "progenitor_exposure_names": [
+    "MUSE.2016-08-24T06:32:34.531.fits",
+    "MUSE.2016-08-24T06:50:36.544.fits",
+    "MUSE.2016-08-24T07:08:36.659.fits",
+    "MUSE.2016-08-24T07:30:57.046.fits",
+    "MUSE.2016-08-24T07:48:56.127.fits",
+    "MUSE.2016-08-24T08:06:56.258.fits"
+  ],
+  "approved_science_data_access_granted": false,
+  "actual_valid_mask_known": false,
+  "line_continuum_local_epsf_known": false
+}

@@ -1,0 +1,1134 @@
+{
+  "stock_captures": [
+    "stock/endpoint-0",
+    "stock/endpoint-0-repeat-1",
+    "stock/endpoint-0-repeat-2",
+    "stock/endpoint-0-repeat-3",
+    "stock/restore-0",
+    "candidate/endpoint-0",
+    "candidate/endpoint-0-repeat-1",
+    "candidate/endpoint-0-repeat-2",
+    "candidate/endpoint-0-repeat-3",
+    "candidate/restore-0",
+    "EXP-0269/ordinary"
+  ],
+  "tiles": [
+    {
+      "tile": 41,
+      "eligible": 4098,
+      "retained": 4096,
+      "omitted": 2,
+      "hypergeometric": {
+        "native_single": {
+          "eligible_count": 1043,
+          "mean_count": 0.509028794533919,
+          "hypergeometric_pmf": [
+            0.5557024727231403,
+            0.3795662600198005,
+            0.06473126725705926
+          ]
+        },
+        "camera_star": {
+          "eligible_count": 1043,
+          "mean_count": 0.509028794533919,
+          "hypergeometric_pmf": [
+            0.5557024727231403,
+            0.3795662600198005,
+            0.06473126725705926
+          ]
+        },
+        "footprint_ge_16": {
+          "eligible_count": 776,
+          "mean_count": 0.37872132747681797,
+          "hypergeometric_pmf": [
+            0.6570986662740405,
+            0.3070813399751011,
+            0.035819993750858425
+          ]
+        }
+      },
+      "stock": {
+        "native_single": {
+          "mean_count": 1.2727272727272727,
+          "counts": [
+            3,
+            2,
+            6
+          ],
+          "stderr": 0.27272727272727276
+        },
+        "camera_star": {
+          "mean_count": 1.2727272727272727,
+          "counts": [
+            3,
+            2,
+            6
+          ],
+          "stderr": 0.27272727272727276
+        },
+        "footprint_ge_16": {
+          "mean_count": 0.7272727272727273,
+          "counts": [
+            6,
+            2,
+            3
+          ],
+          "stderr": 0.27272727272727276
+        },
+        "depth": {
+          "mean": 4842.5,
+          "eligible_mean": 4776.158613958029,
+          "stderr": 56.17456558071294
+        },
+        "q16": {
+          "mean": 23732.409090909092,
+          "eligible_mean": 28903.86530014641,
+          "stderr": 5130.414862198229
+        },
+        "bbox_area": {
+          "mean": 72.95454545454545,
+          "eligible_mean": 17.551732552464617,
+          "stderr": 28.373119044220726
+        },
+        "identity_counts": {
+          "ever_omitted": 16,
+          "max_omissions": 3,
+          "observations": 11,
+          "mean": 0.005368472425573451,
+          "histogram": [
+            4082,
+            11,
+            4,
+            1
+          ]
+        }
+      },
+      "uniform": {
+        "native_single": {
+          "mean_count": 0.5189208984375,
+          "counts": [
+            4501,
+            3131,
+            560
+          ],
+          "stderr": 0.0068679644268421994
+        },
+        "camera_star": {
+          "mean_count": 0.5189208984375,
+          "counts": [
+            4501,
+            3131,
+            560
+          ],
+          "stderr": 0.0068679644268421994
+        },
+        "footprint_ge_16": {
+          "mean_count": 0.37890625,
+          "counts": [
+            5366,
+            2548,
+            278
+          ],
+          "stderr": 0.006084171303823673
+        },
+        "depth": {
+          "mean": 4777.8521728515625,
+          "eligible_mean": 4776.158613958029,
+          "stderr": 1.5412265265229748
+        },
+        "q16": {
+          "mean": 28900.41522216797,
+          "eligible_mean": 28903.86530014641,
+          "stderr": 139.09802605436838
+        },
+        "bbox_area": {
+          "mean": 17.55987548828125,
+          "eligible_mean": 17.551732552464617,
+          "stderr": 0.312822593446189
+        },
+        "identity_counts": {
+          "ever_omitted": 4010,
+          "max_omissions": 12,
+          "observations": 8192,
+          "mean": 3.9980478282088825,
+          "histogram": [
+            88,
+            282,
+            579,
+            812,
+            780,
+            684,
+            440,
+            248,
+            117,
+            35,
+            23,
+            9,
+            1
+          ]
+        }
+      },
+      "candidate_salts": {
+        "native_single": {
+          "mean_count": 0.5111083984375,
+          "counts": [
+            4580,
+            3037,
+            575
+          ],
+          "stderr": 0.006902511604191337
+        },
+        "camera_star": {
+          "mean_count": 0.5111083984375,
+          "counts": [
+            4580,
+            3037,
+            575
+          ],
+          "stderr": 0.006902511604191337
+        },
+        "footprint_ge_16": {
+          "mean_count": 0.384033203125,
+          "counts": [
+            5348,
+            2542,
+            302
+          ],
+          "stderr": 0.0061547433478980245
+        },
+        "depth": {
+          "mean": 4773.945983886719,
+          "eligible_mean": 4776.158613958029,
+          "stderr": 1.4804408405255156
+        },
+        "q16": {
+          "mean": 28701.882202148438,
+          "eligible_mean": 28903.86530014641,
+          "stderr": 140.47215106619902
+        },
+        "bbox_area": {
+          "mean": 17.3807373046875,
+          "eligible_mean": 17.551732552464617,
+          "stderr": 0.3108582787930275
+        },
+        "identity_counts": {
+          "ever_omitted": 4022,
+          "max_omissions": 14,
+          "observations": 8192,
+          "mean": 3.9980478282088825,
+          "histogram": [
+            76,
+            311,
+            619,
+            781,
+            755,
+            674,
+            438,
+            232,
+            123,
+            49,
+            25,
+            8,
+            5,
+            1,
+            1
+          ]
+        }
+      },
+      "candidate4038": {
+        "native_single": {
+          "mean_count": 0.0,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "camera_star": {
+          "mean_count": 0.0,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "footprint_ge_16": {
+          "mean_count": 1.0,
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "stderr": null
+        },
+        "depth": {
+          "mean": 4734.0,
+          "eligible_mean": 4776.158613958029,
+          "stderr": null
+        },
+        "q16": {
+          "mean": 37546.0,
+          "eligible_mean": 28903.86530014641,
+          "stderr": null
+        },
+        "bbox_area": {
+          "mean": 13.0,
+          "eligible_mean": 17.551732552464617,
+          "stderr": null
+        },
+        "identity_counts": {
+          "ever_omitted": 2,
+          "max_omissions": 1,
+          "observations": 1,
+          "mean": 0.0004880429477794046,
+          "histogram": [
+            4096,
+            2
+          ]
+        }
+      },
+      "candidate4038_omitted": [
+        [
+          2488796529,
+          13974
+        ],
+        [
+          2475173212,
+          61118
+        ]
+      ]
+    },
+    {
+      "tile": 71,
+      "eligible": 3546,
+      "retained": 3544,
+      "omitted": 2,
+      "hypergeometric": {
+        "native_single": {
+          "eligible_count": 1026,
+          "mean_count": 0.5786802030456852,
+          "hypergeometric_pmf": [
+            0.5049794878036556,
+            0.41136082134700336,
+            0.08365969084934097
+          ]
+        },
+        "camera_star": {
+          "eligible_count": 1026,
+          "mean_count": 0.5786802030456852,
+          "hypergeometric_pmf": [
+            0.5049794878036556,
+            0.41136082134700336,
+            0.08365969084934097
+          ]
+        },
+        "footprint_ge_16": {
+          "eligible_count": 808,
+          "mean_count": 0.45572476029328823,
+          "hypergeometric_pmf": [
+            0.596146873212591,
+            0.3519814932815298,
+            0.05187163350587921
+          ]
+        }
+      },
+      "stock": {
+        "native_single": {
+          "mean_count": 0.0,
+          "counts": [
+            11,
+            0,
+            0
+          ],
+          "stderr": 0.0
+        },
+        "camera_star": {
+          "mean_count": 0.0,
+          "counts": [
+            11,
+            0,
+            0
+          ],
+          "stderr": 0.0
+        },
+        "footprint_ge_16": {
+          "mean_count": 2.0,
+          "counts": [
+            0,
+            0,
+            11
+          ],
+          "stderr": 0.0
+        },
+        "depth": {
+          "mean": 4794.363636363636,
+          "eligible_mean": 4754.586012408347,
+          "stderr": 66.62957611468904
+        },
+        "q16": {
+          "mean": 40725.77272727273,
+          "eligible_mean": 32662.833333333332,
+          "stderr": 3207.388382075216
+        },
+        "bbox_area": {
+          "mean": 221.4090909090909,
+          "eligible_mean": 20.10547095318669,
+          "stderr": 9.506413667963661
+        },
+        "identity_counts": {
+          "ever_omitted": 6,
+          "max_omissions": 6,
+          "observations": 11,
+          "mean": 0.006204173716864072,
+          "histogram": [
+            3540,
+            0,
+            2,
+            2,
+            0,
+            0,
+            2
+          ]
+        }
+      },
+      "uniform": {
+        "native_single": {
+          "mean_count": 0.5784912109375,
+          "counts": [
+            4125,
+            3395,
+            672
+          ],
+          "stderr": 0.0070568235325549206
+        },
+        "camera_star": {
+          "mean_count": 0.5784912109375,
+          "counts": [
+            4125,
+            3395,
+            672
+          ],
+          "stderr": 0.0070568235325549206
+        },
+        "footprint_ge_16": {
+          "mean_count": 0.4593505859375,
+          "counts": [
+            4852,
+            2917,
+            423
+          ],
+          "stderr": 0.006551907718498826
+        },
+        "depth": {
+          "mean": 4754.553894042969,
+          "eligible_mean": 4754.586012408347,
+          "stderr": 1.7270043742232604
+        },
+        "q16": {
+          "mean": 32692.788146972656,
+          "eligible_mean": 32662.833333333332,
+          "stderr": 147.17078157515238
+        },
+        "bbox_area": {
+          "mean": 20.2672119140625,
+          "eligible_mean": 20.10547095318669,
+          "stderr": 0.34840653877185834
+        },
+        "identity_counts": {
+          "ever_omitted": 3514,
+          "max_omissions": 14,
+          "observations": 8192,
+          "mean": 4.620417371686408,
+          "histogram": [
+            32,
+            176,
+            364,
+            566,
+            677,
+            589,
+            488,
+            315,
+            168,
+            100,
+            47,
+            14,
+            5,
+            2,
+            3
+          ]
+        }
+      },
+      "candidate_salts": {
+        "native_single": {
+          "mean_count": 0.5740966796875,
+          "counts": [
+            4183,
+            3315,
+            694
+          ],
+          "stderr": 0.007108892601794021
+        },
+        "camera_star": {
+          "mean_count": 0.5740966796875,
+          "counts": [
+            4183,
+            3315,
+            694
+          ],
+          "stderr": 0.007108892601794021
+        },
+        "footprint_ge_16": {
+          "mean_count": 0.4635009765625,
+          "counts": [
+            4838,
+            2911,
+            443
+          ],
+          "stderr": 0.006600204935009048
+        },
+        "depth": {
+          "mean": 4751.5107421875,
+          "eligible_mean": 4754.586012408347,
+          "stderr": 1.7388203183003008
+        },
+        "q16": {
+          "mean": 32647.95831298828,
+          "eligible_mean": 32662.833333333332,
+          "stderr": 148.2290740987889
+        },
+        "bbox_area": {
+          "mean": 20.1114501953125,
+          "eligible_mean": 20.10547095318669,
+          "stderr": 0.3476669316700799
+        },
+        "identity_counts": {
+          "ever_omitted": 3515,
+          "max_omissions": 13,
+          "observations": 8192,
+          "mean": 4.620417371686408,
+          "histogram": [
+            31,
+            177,
+            395,
+            538,
+            672,
+            600,
+            461,
+            327,
+            170,
+            105,
+            38,
+            14,
+            13,
+            5
+          ]
+        }
+      },
+      "candidate4038": {
+        "native_single": {
+          "mean_count": 0.0,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "camera_star": {
+          "mean_count": 0.0,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "footprint_ge_16": {
+          "mean_count": 1.0,
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "stderr": null
+        },
+        "depth": {
+          "mean": 4734.0,
+          "eligible_mean": 4754.586012408347,
+          "stderr": null
+        },
+        "q16": {
+          "mean": 37546.0,
+          "eligible_mean": 32662.833333333332,
+          "stderr": null
+        },
+        "bbox_area": {
+          "mean": 13.0,
+          "eligible_mean": 20.10547095318669,
+          "stderr": null
+        },
+        "identity_counts": {
+          "ever_omitted": 2,
+          "max_omissions": 1,
+          "observations": 1,
+          "mean": 0.0005640157924421884,
+          "histogram": [
+            3544,
+            2
+          ]
+        }
+      },
+      "candidate4038_omitted": [
+        [
+          2488796529,
+          13974
+        ],
+        [
+          2475173212,
+          61118
+        ]
+      ]
+    },
+    {
+      "tile": 713,
+      "eligible": 3761,
+      "retained": 3753,
+      "omitted": 8,
+      "hypergeometric": {
+        "native_single": {
+          "eligible_count": 1032,
+          "mean_count": 2.1951608614730125,
+          "hypergeometric_pmf": [
+            0.0766261481662424,
+            0.2324120056063546,
+            0.3079907169410689,
+            0.23291515304647648,
+            0.10994022591046985,
+            0.033167586863085255,
+            0.006245528366041173,
+            0.0006711261105528115,
+            3.150898970853022e-05
+          ]
+        },
+        "camera_star": {
+          "eligible_count": 1018,
+          "mean_count": 2.1653815474607816,
+          "hypergeometric_pmf": [
+            0.0798321737466182,
+            0.23762910197092788,
+            0.3090393819749791,
+            0.22935282110049582,
+            0.10624001159958162,
+            0.03145324722977395,
+            0.005812137804407334,
+            0.0006128877209607401,
+            2.82368522553458e-05
+          ]
+        },
+        "footprint_ge_16": {
+          "eligible_count": 796,
+          "mean_count": 1.6931667109811221,
+          "hypergeometric_pmf": [
+            0.14890236231623566,
+            0.3205578915584141,
+            0.3014370845763052,
+            0.16171692240107186,
+            0.05413775728809945,
+            0.011580581707542137,
+            0.00154577119990986,
+            0.0001177134420598409,
+            3.9155103619399015e-06
+          ]
+        }
+      },
+      "stock": {
+        "native_single": {
+          "mean_count": 0.0,
+          "counts": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stderr": 0.0
+        },
+        "camera_star": {
+          "mean_count": 0.0,
+          "counts": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stderr": 0.0
+        },
+        "footprint_ge_16": {
+          "mean_count": 8.0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11
+          ],
+          "stderr": 0.0
+        },
+        "depth": {
+          "mean": 3611.9772727272725,
+          "eligible_mean": 3466.830098378091,
+          "stderr": 10.49251381101689
+        },
+        "q16": {
+          "mean": 45022.079545454544,
+          "eligible_mean": 27951.29407072587,
+          "stderr": 630.5693329049602
+        },
+        "bbox_area": {
+          "mean": 338.52272727272725,
+          "eligible_mean": 20.053975006647168,
+          "stderr": 0.35428311972999765
+        },
+        "identity_counts": {
+          "ever_omitted": 11,
+          "max_omissions": 11,
+          "observations": 11,
+          "mean": 0.023398032438181334,
+          "histogram": [
+            3750,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        }
+      },
+      "uniform": {
+        "native_single": {
+          "mean_count": 2.2056884765625,
+          "counts": [
+            640,
+            1877,
+            2503,
+            1906,
+            916,
+            296,
+            54,
+            0,
+            0
+          ],
+          "stderr": 0.014019511014482743
+        },
+        "camera_star": {
+          "mean_count": 2.1761474609375,
+          "counts": [
+            666,
+            1924,
+            2514,
+            1862,
+            893,
+            281,
+            52,
+            0,
+            0
+          ],
+          "stderr": 0.013987799522773039
+        },
+        "footprint_ge_16": {
+          "mean_count": 1.6663818359375,
+          "counts": [
+            1289,
+            2564,
+            2533,
+            1303,
+            413,
+            82,
+            6,
+            2,
+            0
+          ],
+          "stderr": 0.012596639799736303
+        },
+        "depth": {
+          "mean": 3467.012710571289,
+          "eligible_mean": 3466.830098378091,
+          "stderr": 0.30940708579904436
+        },
+        "q16": {
+          "mean": 27929.1307220459,
+          "eligible_mean": 27951.29407072587,
+          "stderr": 73.82310268570963
+        },
+        "bbox_area": {
+          "mean": 19.94586181640625,
+          "eligible_mean": 20.053975006647168,
+          "stderr": 0.1730358394599502
+        },
+        "identity_counts": {
+          "ever_omitted": 3761,
+          "max_omissions": 32,
+          "observations": 8192,
+          "mean": 17.425152884871046,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            5,
+            12,
+            25,
+            26,
+            72,
+            120,
+            177,
+            219,
+            258,
+            332,
+            328,
+            390,
+            361,
+            331,
+            277,
+            224,
+            179,
+            125,
+            89,
+            80,
+            56,
+            37,
+            18,
+            11,
+            5,
+            2,
+            1
+          ]
+        }
+      },
+      "candidate_salts": {
+        "native_single": {
+          "mean_count": 2.1953125,
+          "counts": [
+            621,
+            1904,
+            2500,
+            1966,
+            889,
+            255,
+            48,
+            9,
+            0
+          ],
+          "stderr": 0.01385757388624677
+        },
+        "camera_star": {
+          "mean_count": 2.16357421875,
+          "counts": [
+            648,
+            1955,
+            2502,
+            1942,
+            847,
+            245,
+            45,
+            8,
+            0
+          ],
+          "stderr": 0.01380224529216291
+        },
+        "footprint_ge_16": {
+          "mean_count": 1.6668701171875,
+          "counts": [
+            1250,
+            2679,
+            2461,
+            1266,
+            435,
+            90,
+            11,
+            0,
+            0
+          ],
+          "stderr": 0.012664288933138262
+        },
+        "depth": {
+          "mean": 3466.635513305664,
+          "eligible_mean": 3466.830098378091,
+          "stderr": 0.3045728045829159
+        },
+        "q16": {
+          "mean": 27869.00473022461,
+          "eligible_mean": 27951.29407072587,
+          "stderr": 73.04534382550052
+        },
+        "bbox_area": {
+          "mean": 19.834732055664062,
+          "eligible_mean": 20.053975006647168,
+          "stderr": 0.1742421029309622
+        },
+        "identity_counts": {
+          "ever_omitted": 3761,
+          "max_omissions": 36,
+          "observations": 8192,
+          "mean": 17.425152884871046,
+          "histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6,
+            10,
+            22,
+            36,
+            84,
+            114,
+            178,
+            228,
+            270,
+            303,
+            345,
+            342,
+            338,
+            331,
+            299,
+            238,
+            184,
+            137,
+            109,
+            66,
+            41,
+            34,
+            17,
+            13,
+            7,
+            1,
+            2,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "candidate4038": {
+        "native_single": {
+          "mean_count": 1.0,
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "camera_star": {
+          "mean_count": 1.0,
+          "counts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "footprint_ge_16": {
+          "mean_count": 2.0,
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stderr": null
+        },
+        "depth": {
+          "mean": 3438.625,
+          "eligible_mean": 3466.830098378091,
+          "stderr": null
+        },
+        "q16": {
+          "mean": 19430.375,
+          "eligible_mean": 27951.29407072587,
+          "stderr": null
+        },
+        "bbox_area": {
+          "mean": 14.5,
+          "eligible_mean": 20.053975006647168,
+          "stderr": null
+        },
+        "identity_counts": {
+          "ever_omitted": 8,
+          "max_omissions": 1,
+          "observations": 1,
+          "mean": 0.002127093858016485,
+          "histogram": [
+            3753,
+            8
+          ]
+        }
+      },
+      "candidate4038_omitted": [
+        [
+          1821385371,
+          11540
+        ],
+        [
+          1731199649,
+          27294
+        ],
+        [
+          1815617817,
+          33411
+        ],
+        [
+          1810378730,
+          56436
+        ],
+        [
+          1818242959,
+          197
+        ],
+        [
+          1783104289,
+          8577
+        ],
+        [
+          1817762197,
+          72651
+        ],
+        [
+          1825056374,
+          10873
+        ]
+      ]
+    }
+  ],
+  "pair_sharing": [
+    {
+      "tiles": [
+        41,
+        71
+      ],
+      "common_eligible": 1222,
+      "candidate4038": {
+        "mean": 2.0,
+        "nonzero": 1,
+        "runs": 1
+      },
+      "candidate": {
+        "mean": 0.439208984375,
+        "nonzero": 3293,
+        "runs": 8192
+      },
+      "uniform": {
+        "mean": 0.000244140625,
+        "nonzero": 2,
+        "runs": 8192
+      },
+      "stock": {
+        "mean": 0.5454545454545454,
+        "nonzero": 4,
+        "runs": 11
+      }
+    },
+    {
+      "tiles": [
+        41,
+        713
+      ],
+      "common_eligible": 0,
+      "candidate4038": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 1
+      },
+      "candidate": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 8192
+      },
+      "uniform": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 8192
+      },
+      "stock": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 11
+      }
+    },
+    {
+      "tiles": [
+        71,
+        713
+      ],
+      "common_eligible": 0,
+      "candidate4038": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 1
+      },
+      "candidate": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 8192
+      },
+      "uniform": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 8192
+      },
+      "stock": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "runs": 11
+      }
+    }
+  ],
+  "config": {
+    "draws": 8192,
+    "salt_rng": 27501,
+    "uniform_rng": 27502
+  }
+}

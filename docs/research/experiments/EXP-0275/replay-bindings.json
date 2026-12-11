@@ -1,0 +1,40 @@
+{
+  "verify_bounds": [
+    "expected_bounds",
+    "gate",
+    "live_bounds",
+    "obs"
+  ],
+  "verify_census": [
+    "caps",
+    "counts",
+    "cursors",
+    "expected_census",
+    "gate",
+    "obs",
+    "offsets"
+  ],
+  "save_words": [
+    "caps",
+    "cursors",
+    "entries",
+    "gate",
+    "live_bounds",
+    "offsets",
+    "patch",
+    "saved_entries"
+  ],
+  "write_words": [
+    "entries",
+    "gate",
+    "offsets",
+    "patch"
+  ],
+  "restore_words": [
+    "entries",
+    "gate",
+    "offsets",
+    "patch",
+    "saved_entries"
+  ]
+}
