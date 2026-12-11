@@ -1,0 +1,13 @@
+{
+  "original_packet_sha256": "b42476f60a6b748b2a2966038c40e8034c36fe4e4da94c5d6251105eb94bd27f",
+  "paired_replays": 3612,
+  "fixed_group_count": 2,
+  "relative_speed_error_max_f64": 1.12e-15,
+  "relative_speed_error_max_f32": 4.34e-07,
+  "worst_velocity_vector_residual_at_64_substeps": [
+    0.00042,
+    0.000335
+  ],
+  "error_reduction_from_8_to_64_approximately": 8.04,
+  "stock_shock_proxy_growth_approximately": 48
+}

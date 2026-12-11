@@ -1,0 +1,10 @@
+{
+  "goal": "Exact public Antennae and Arp 256 South product metadata, no science access",
+  "Antennae_AIP_gauss": "https://s3.data.aip.de:9000/data.aip.de/musesc/antennae/antennae_diffuse_data/Antennae_Center_Halpha_gaussfit.fits",
+  "Antennae_AIP_filter": "https://s3.data.aip.de:9000/data.aip.de/musesc/antennae/antennae_diffuse_data/Antennae_Center_Halpha_filter.fits",
+  "Antennae_AIP_velocity": "https://s3.data.aip.de:9000/data.aip.de/musesc/antennae/antennae_diffuse_data/Antennae_Center_Halpha_velo_SN30.fits",
+  "Antennae_MUSE_center01": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.713",
+  "Antennae_MUSE_center02": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.697",
+  "Antennae_MUSE_center03": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.689",
+  "Antennae_MUSE_center04": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.681"
+}

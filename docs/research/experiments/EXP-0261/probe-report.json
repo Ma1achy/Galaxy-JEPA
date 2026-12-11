@@ -1,0 +1,162 @@
+{
+  "Antennae_AIP_gauss": {
+    "url": "https://s3.data.aip.de:9000/data.aip.de/musesc/antennae/antennae_diffuse_data/Antennae_Center_Halpha_gaussfit.fits",
+    "source_bytes": 7398720,
+    "etag": "\"754dede483a4886489148791ef6acd53\"",
+    "last_modified": "Wed, 15 Jul 2026 10:38:36 GMT",
+    "headers": [
+      {
+        "byte_start": 0,
+        "byte_end_inclusive": 2879,
+        "sha256": "0ab73c1bf075b4cafc3a88f926fa5910aa5948b8591a594590715e58caf2c719",
+        "values": {
+          "NAXIS": 2,
+          "NAXIS1": 950,
+          "NAXIS2": 973,
+          "BITPIX": -64,
+          "BUNIT": "10**(-20)*erg/s/cm**2",
+          "OBJECT": "Antennae Center (v4, Halpha using Gaussian fit)",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CRVAL1": 180.4639333418,
+          "CRVAL2": -18.8808681183,
+          "CRPIX1": 743.368759114847,
+          "CRPIX2": 487.157972265115,
+          "CD1_1": -5.55555555555556e-05,
+          "CD1_2": 0.0,
+          "CD2_1": 0.0,
+          "CD2_2": 5.55555555555556e-05,
+          "ORIGIN": "PMW (AIP)"
+        }
+      }
+    ],
+    "uncompressed_header_bytes": 2880,
+    "science_payload_bytes_read": 0
+  },
+  "Antennae_AIP_filter": {
+    "url": "https://s3.data.aip.de:9000/data.aip.de/musesc/antennae/antennae_diffuse_data/Antennae_Center_Halpha_filter.fits",
+    "source_bytes": 3703680,
+    "etag": "\"537c5602645e7ed2fdcb5ff9b1de26a9\"",
+    "last_modified": "Wed, 15 Jul 2026 10:38:36 GMT",
+    "headers": [
+      {
+        "byte_start": 0,
+        "byte_end_inclusive": 5759,
+        "sha256": "c2515c9d44ebcc00fe22b4799190b7914a5c2b99fda1a2ea855e1802b07aa8f1",
+        "values": {
+          "NAXIS": 2,
+          "NAXIS1": 950,
+          "NAXIS2": 973,
+          "BITPIX": -32,
+          "BUNIT": "10**(-20)*erg/s/cm**2",
+          "OBJECT": "Antennae Center (v4, Halpha using narrow-band)",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CRVAL1": 180.4639333418,
+          "CRVAL2": -18.8808681183,
+          "CRPIX1": 743.368759114847,
+          "CRPIX2": 487.157972265115,
+          "CD1_1": -5.55555555555556e-05,
+          "CD1_2": 0.0,
+          "CD2_1": 0.0,
+          "CD2_2": 5.55555555555556e-05,
+          "ORIGIN": "PMW (AIP)"
+        }
+      }
+    ],
+    "uncompressed_header_bytes": 5760,
+    "science_payload_bytes_read": 0
+  },
+  "Antennae_AIP_velocity": {
+    "url": "https://s3.data.aip.de:9000/data.aip.de/musesc/antennae/antennae_diffuse_data/Antennae_Center_Halpha_velo_SN30.fits",
+    "source_bytes": 3700800,
+    "etag": "\"aa326f38ee038fc94a90e57c5f96dee4\"",
+    "last_modified": "Wed, 15 Jul 2026 10:38:36 GMT",
+    "headers": [
+      {
+        "byte_start": 0,
+        "byte_end_inclusive": 2879,
+        "sha256": "aa192b5b21dfaa6f14db2666d8e9b3d2011822c4be266878fa1687907d134d37",
+        "values": {
+          "NAXIS": 2,
+          "NAXIS1": 950,
+          "NAXIS2": 973,
+          "BITPIX": -32,
+          "BUNIT": "km/s",
+          "OBJECT": "Antennae Center (v4, Halpha gas velocities, Gaussian fit, S/N~30)",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CRVAL1": 180.463933342,
+          "CRVAL2": -18.8808681183,
+          "CRPIX1": 743.368759115,
+          "CRPIX2": 487.157972265,
+          "CD1_1": -5.55555555556e-05,
+          "CD1_2": 0,
+          "CD2_1": 0,
+          "CD2_2": 5.55555555556e-05,
+          "ORIGIN": "PMW (AIP)"
+        }
+      }
+    ],
+    "uncompressed_header_bytes": 2880,
+    "science_payload_bytes_read": 0
+  },
+  "Antennae_MUSE_center01": {
+    "url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.713",
+    "blocked": {
+      "status": 416,
+      "range": "bytes=0-2879",
+      "content_range": "bytes */-1",
+      "length": null,
+      "location": null,
+      "bytes_read": 0,
+      "reason": "no exact 206; response body left unopened"
+    },
+    "science_payload_bytes_read": 0
+  },
+  "Antennae_MUSE_center02": {
+    "url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.697",
+    "blocked": {
+      "status": 416,
+      "range": "bytes=0-2879",
+      "content_range": "bytes */-1",
+      "length": null,
+      "location": null,
+      "bytes_read": 0,
+      "reason": "no exact 206; response body left unopened"
+    },
+    "science_payload_bytes_read": 0
+  },
+  "Antennae_MUSE_center03": {
+    "url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.689",
+    "blocked": {
+      "status": 416,
+      "range": "bytes=0-2879",
+      "content_range": "bytes */-1",
+      "length": null,
+      "location": null,
+      "bytes_read": 0,
+      "reason": "no exact 206; response body left unopened"
+    },
+    "science_payload_bytes_read": 0
+  },
+  "Antennae_MUSE_center04": {
+    "url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-03-28T13:08:20.681",
+    "blocked": {
+      "status": 416,
+      "range": "bytes=0-2879",
+      "content_range": "bytes */-1",
+      "length": null,
+      "location": null,
+      "bytes_read": 0,
+      "reason": "no exact 206; response body left unopened"
+    },
+    "science_payload_bytes_read": 0
+  }
+}

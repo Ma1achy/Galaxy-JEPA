@@ -2709,13 +2709,13 @@
     {
       "id": "verify-antennae-arp256-common-product-metadata",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "repair-legacy-acquisition-manifest-loader"
       ],
       "action": "Verify exact official spectral line and continuum product metadata, bounded FITS header range and calibrated overlap without pixel access.",
       "artifacts": [
-        "docs/research/experiments/EXP-0258/README.md"
+        "docs/research/experiments/EXP-0261/README.md"
       ]
     },
     {
@@ -2769,13 +2769,37 @@
     {
       "id": "test-substep-invariant-gas-pair-dissipation",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-merger-gas-pair-physics"
       ],
       "action": "Preregister an exact fixed-time, reciprocal pair dissipation alternative and compare substep convergence, order effects and kinetic energy separately.",
       "artifacts": [
-        "docs/research/experiments/EXP-0264/README.md"
+        "docs/research/experiments/EXP-0266/README.md"
+      ]
+    },
+    {
+      "id": "validate-bounded-arp256-cube-cutout-metadata",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "verify-antennae-arp256-common-product-metadata"
+      ],
+      "action": "Check exact public access metadata and bounded same-cube science window protocol, with no pixel request before independently verified guards.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0261/README.md"
+      ]
+    },
+    {
+      "id": "test-moving-contact-gas-dissipation",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-substep-invariant-gas-pair-dissipation"
+      ],
+      "action": "Preregister moving contact and threshold cadence controls. Separate reciprocal mechanical loss and the observability or SFR proxy.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0266/README.md"
       ]
     }
   ]

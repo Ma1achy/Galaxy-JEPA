@@ -1,0 +1,780 @@
+{
+  "AIP": {
+    "Antennae_AIP_gauss": {
+      "naxis": [
+        950,
+        973
+      ],
+      "BUNIT": "10**(-20)*erg/s/cm**2",
+      "pixel_arcsec": [
+        0.2,
+        0.2
+      ],
+      "object": "Antennae Center (v4, Halpha using Gaussian fit)",
+      "source_header_sha256": "0ab73c1bf075b4cafc3a88f926fa5910aa5948b8591a594590715e58caf2c719",
+      "corners_icrs": [
+        [
+          180.50755776063664,
+          -18.907899579042557
+        ],
+        [
+          180.45176971059865,
+          -18.907904274492374
+        ],
+        [
+          180.45177363471126,
+          -18.8538487241641
+        ],
+        [
+          180.50754368695513,
+          -18.853844043159874
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 178.19669661350946,
+          "min_nominal_margin_arcsec": 36306.40227342624,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 178.19669661350946,
+          "min_nominal_margin_arcsec": 42971.58629943075,
+          "above_120_arcsec": true
+        }
+      }
+    },
+    "Antennae_AIP_filter": {
+      "naxis": [
+        950,
+        973
+      ],
+      "BUNIT": "10**(-20)*erg/s/cm**2",
+      "pixel_arcsec": [
+        0.2,
+        0.2
+      ],
+      "object": "Antennae Center (v4, Halpha using narrow-band)",
+      "source_header_sha256": "c2515c9d44ebcc00fe22b4799190b7914a5c2b99fda1a2ea855e1802b07aa8f1",
+      "corners_icrs": [
+        [
+          180.50755776063664,
+          -18.907899579042557
+        ],
+        [
+          180.45176971059865,
+          -18.907904274492374
+        ],
+        [
+          180.45177363471126,
+          -18.8538487241641
+        ],
+        [
+          180.50754368695513,
+          -18.853844043159874
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 178.19669661350946,
+          "min_nominal_margin_arcsec": 36306.40227342624,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 178.19669661350946,
+          "min_nominal_margin_arcsec": 42971.58629943075,
+          "above_120_arcsec": true
+        }
+      }
+    },
+    "Antennae_AIP_velocity": {
+      "naxis": [
+        950,
+        973
+      ],
+      "BUNIT": "km/s",
+      "pixel_arcsec": [
+        0.2,
+        0.2
+      ],
+      "object": "Antennae Center (v4, Halpha gas velocities, Gaussian fit, S/N~30)",
+      "source_header_sha256": "aa192b5b21dfaa6f14db2666d8e9b3d2011822c4be266878fa1687907d134d37",
+      "corners_icrs": [
+        [
+          180.50755776083668,
+          -18.907899579042578
+        ],
+        [
+          180.45176971079863,
+          -18.907904274492402
+        ],
+        [
+          180.45177363491126,
+          -18.853848724164074
+        ],
+        [
+          180.5075436871552,
+          -18.853844043159835
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 178.19669711957283,
+          "min_nominal_margin_arcsec": 36306.402272920175,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 178.19669711957283,
+          "min_nominal_margin_arcsec": 42971.58629892469,
+          "above_120_arcsec": true
+        }
+      }
+    }
+  },
+  "continuum_candidate_cubes": {
+    "713": {
+      "ADP": "ADP.2017-03-28T13:08:20.713",
+      "header_only_url": "https://archive.eso.org/hdr?DpId=ADP.2017-03-28T13:08:20.713",
+      "header_html_sha256": "0777957ced5f307d712a2e86c2aa92808c293faae3b2071722eb24a28a738604",
+      "raw_progenitor_ids": [
+        "MUSE.2015-04-23T03:18:14.562.fits",
+        "MUSE.2015-04-23T03:47:34.421.fits",
+        "MUSE.2015-04-23T04:12:08.883.fits",
+        "MUSE.2015-04-23T04:41:29.016.fits"
+      ],
+      "OBS": "Antennae Center01",
+      "program_id": "095.B-0042(A)",
+      "exptime_s": 5400.0,
+      "header_delivered_seeing_keyword_arcsec": 0.79,
+      "BUNIT": "10**(-20)*erg/s/cm**2/Angstrom",
+      "cube_axes_x_y_wavelength": [
+        428,
+        422,
+        3801
+      ],
+      "pixel_arcsec": 0.20000000000000015,
+      "wavelength_air_A_min_max_step": [
+        4599.82470703125,
+        9349.82470703125,
+        1.25
+      ],
+      "continuum_windows": [
+        {
+          "rest_air_half_open_A": [
+            6470.0,
+            6500.0
+          ],
+          "spectral_index_half_open": [
+            1523,
+            1547
+          ],
+          "channels_before_sky_and_line_masks": 24
+        },
+        {
+          "rest_air_half_open_A": [
+            6630.0,
+            6660.0
+          ],
+          "spectral_index_half_open": [
+            1651,
+            1675
+          ],
+          "channels_before_sky_and_line_masks": 24
+        }
+      ],
+      "matched_data_stat_WCS_fields": true,
+      "cube_corners_icrs": [
+        [
+          180.49557558610525,
+          -18.88293941632773
+        ],
+        [
+          180.47044534389212,
+          -18.882939458025973
+        ],
+        [
+          180.47044705780792,
+          -18.859495014446203
+        ],
+        [
+          180.49557378534723,
+          -18.859494972803688
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 115.07605895461181,
+          "min_nominal_margin_arcsec": 36369.522911085136,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 115.07605895461181,
+          "min_nominal_margin_arcsec": 43034.70693708965,
+          "above_120_arcsec": true
+        }
+      },
+      "AIP_centres_in_continuum_WCS_rectangle": 180616,
+      "AIP_centres_in_both_10arcsec_guarded_rectangles": 105616,
+      "AIP_bbox_xy_half_open_of_guarded_WCS_centres": [
+        254,
+        499,
+        582,
+        821
+      ],
+      "guarded_intersection_bbox_is_fully_sampling_eligible": true,
+      "AIP_guarded_bridge_fixture_centres_covered": 4171,
+      "both_anchor_centres_pass_cube_10arcsec_border": false
+    },
+    "697": {
+      "ADP": "ADP.2017-03-28T13:08:20.697",
+      "header_only_url": "https://archive.eso.org/hdr?DpId=ADP.2017-03-28T13:08:20.697",
+      "header_html_sha256": "ffa040582b8fe87b2818bd0f8462de67d3c0555eb79301407d2ddbbb926e1f97",
+      "raw_progenitor_ids": [
+        "MUSE.2015-05-11T00:38:53.118.fits",
+        "MUSE.2015-05-11T01:08:17.044.fits",
+        "MUSE.2015-05-11T01:36:10.591.fits",
+        "MUSE.2015-05-11T02:05:59.361.fits"
+      ],
+      "OBS": "Antennae Center02",
+      "program_id": "095.B-0042(A)",
+      "exptime_s": 5400.0,
+      "header_delivered_seeing_keyword_arcsec": 0.73,
+      "BUNIT": "10**(-20)*erg/s/cm**2/Angstrom",
+      "cube_axes_x_y_wavelength": [
+        433,
+        416,
+        3801
+      ],
+      "pixel_arcsec": 0.20000000000000015,
+      "wavelength_air_A_min_max_step": [
+        4599.71240234375,
+        9349.71240234375,
+        1.25
+      ],
+      "continuum_windows": [
+        {
+          "rest_air_half_open_A": [
+            6470.0,
+            6500.0
+          ],
+          "spectral_index_half_open": [
+            1523,
+            1547
+          ],
+          "channels_before_sky_and_line_masks": 24
+        },
+        {
+          "rest_air_half_open_A": [
+            6630.0,
+            6660.0
+          ],
+          "spectral_index_half_open": [
+            1651,
+            1675
+          ],
+          "channels_before_sky_and_line_masks": 24
+        }
+      ],
+      "matched_data_stat_WCS_fields": true,
+      "cube_corners_icrs": [
+        [
+          180.48228511057908,
+          -18.876588006774522
+        ],
+        [
+          180.45686225458724,
+          -18.876587986763813
+        ],
+        [
+          180.45686402676827,
+          -18.853476876548115
+        ],
+        [
+          180.48228337900434,
+          -18.853476896532463
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 107.96255235958283,
+          "min_nominal_margin_arcsec": 36376.636417680165,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 107.96255235958283,
+          "min_nominal_margin_arcsec": 43041.82044368468,
+          "above_120_arcsec": true
+        }
+      },
+      "AIP_centres_in_continuum_WCS_rectangle": 177097,
+      "AIP_centres_in_both_10arcsec_guarded_rectangles": 102897,
+      "AIP_bbox_xy_half_open_of_guarded_WCS_centres": [
+        480,
+        614,
+        813,
+        923
+      ],
+      "guarded_intersection_bbox_is_fully_sampling_eligible": true,
+      "AIP_guarded_bridge_fixture_centres_covered": 12904,
+      "both_anchor_centres_pass_cube_10arcsec_border": false
+    },
+    "689": {
+      "ADP": "ADP.2017-03-28T13:08:20.689",
+      "header_only_url": "https://archive.eso.org/hdr?DpId=ADP.2017-03-28T13:08:20.689",
+      "header_html_sha256": "ab2b1545ab51656c32cb1f39c433343dc08e42ba0a56ff2761598670461a472e",
+      "raw_progenitor_ids": [
+        "MUSE.2015-05-11T23:17:23.255.fits",
+        "MUSE.2015-05-11T23:46:50.223.fits",
+        "MUSE.2015-05-13T23:27:08.053.fits",
+        "MUSE.2015-05-13T23:56:33.810.fits"
+      ],
+      "OBS": "Antennae Center03",
+      "program_id": "095.B-0042(A)",
+      "exptime_s": 5400.0,
+      "header_delivered_seeing_keyword_arcsec": 0.77,
+      "BUNIT": "10**(-20)*erg/s/cm**2/Angstrom",
+      "cube_axes_x_y_wavelength": [
+        436,
+        421,
+        3801
+      ],
+      "pixel_arcsec": 0.20000000000000015,
+      "wavelength_air_A_min_max_step": [
+        4599.6953125,
+        9349.6953125,
+        1.25
+      ],
+      "continuum_windows": [
+        {
+          "rest_air_half_open_A": [
+            6470.0,
+            6500.0
+          ],
+          "spectral_index_half_open": [
+            1523,
+            1547
+          ],
+          "channels_before_sky_and_line_masks": 24
+        },
+        {
+          "rest_air_half_open_A": [
+            6630.0,
+            6660.0
+          ],
+          "spectral_index_half_open": [
+            1651,
+            1675
+          ],
+          "channels_before_sky_and_line_masks": 24
+        }
+      ],
+      "matched_data_stat_WCS_fields": true,
+      "cube_corners_icrs": [
+        [
+          180.4927375121347,
+          -18.896870659938777
+        ],
+        [
+          180.46713541578345,
+          -18.8968707305144
+        ],
+        [
+          180.46713713131538,
+          -18.87348184248912
+        ],
+        [
+          180.49273565264627,
+          -18.873481772007512
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 114.21121596860937,
+          "min_nominal_margin_arcsec": 36370.38775407114,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 114.21121596860937,
+          "min_nominal_margin_arcsec": 43035.571780075654,
+          "above_120_arcsec": true
+        }
+      },
+      "AIP_centres_in_continuum_WCS_rectangle": 183556,
+      "AIP_centres_in_both_10arcsec_guarded_rectangles": 107856,
+      "AIP_bbox_xy_half_open_of_guarded_WCS_centres": [
+        302,
+        249,
+        638,
+        570
+      ],
+      "guarded_intersection_bbox_is_fully_sampling_eligible": true,
+      "AIP_guarded_bridge_fixture_centres_covered": 21905,
+      "both_anchor_centres_pass_cube_10arcsec_border": false
+    },
+    "681": {
+      "ADP": "ADP.2017-03-28T13:08:20.681",
+      "header_only_url": "https://archive.eso.org/hdr?DpId=ADP.2017-03-28T13:08:20.681",
+      "header_html_sha256": "42a7f12574da52b8301c3dd91bbf73019ddcb472419bce72012811a1cd70dbe0",
+      "raw_progenitor_ids": [
+        "MUSE.2015-05-13T00:39:41.940.fits",
+        "MUSE.2015-05-13T01:09:04.745.fits",
+        "MUSE.2015-05-21T00:37:17.452.fits",
+        "MUSE.2015-05-21T01:06:41.667.fits"
+      ],
+      "OBS": "Antennae Center04",
+      "program_id": "095.B-0042(A)",
+      "exptime_s": 5400.0,
+      "header_delivered_seeing_keyword_arcsec": 0.52,
+      "BUNIT": "10**(-20)*erg/s/cm**2/Angstrom",
+      "cube_axes_x_y_wavelength": [
+        325,
+        313,
+        3801
+      ],
+      "pixel_arcsec": 0.20000000000000015,
+      "wavelength_air_A_min_max_step": [
+        4599.662109375,
+        9349.662109375,
+        1.25
+      ],
+      "continuum_windows": [
+        {
+          "rest_air_half_open_A": [
+            6470.0,
+            6500.0
+          ],
+          "spectral_index_half_open": [
+            1523,
+            1547
+          ],
+          "channels_before_sky_and_line_masks": 24
+        },
+        {
+          "rest_air_half_open_A": [
+            6630.0,
+            6660.0
+          ],
+          "spectral_index_half_open": [
+            1651,
+            1675
+          ],
+          "channels_before_sky_and_line_masks": 24
+        }
+      ],
+      "matched_data_stat_WCS_fields": true,
+      "cube_corners_icrs": [
+        [
+          180.4705045832512,
+          -18.87811386955146
+        ],
+        [
+          180.45142258888004,
+          -18.878113866654324
+        ],
+        [
+          180.45142358145975,
+          -18.86072497814186
+        ],
+        [
+          180.47050359656592,
+          -18.860724981036114
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 99.55378813656216,
+          "min_nominal_margin_arcsec": 36385.04518190319,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 99.55378813656216,
+          "min_nominal_margin_arcsec": 43050.2292079077,
+          "above_120_arcsec": true
+        }
+      },
+      "AIP_centres_in_continuum_WCS_rectangle": 99847,
+      "AIP_centres_in_both_10arcsec_guarded_rectangles": 46647,
+      "AIP_bbox_xy_half_open_of_guarded_WCS_centres": [
+        681,
+        586,
+        900,
+        799
+      ],
+      "guarded_intersection_bbox_is_fully_sampling_eligible": true,
+      "AIP_guarded_bridge_fixture_centres_covered": 2,
+      "both_anchor_centres_pass_cube_10arcsec_border": false
+    },
+    "center05": {
+      "ADP": "ADP.2017-03-28T13:08:20.705",
+      "header_only_url": "https://archive.eso.org/hdr?DpId=ADP.2017-03-28T13:08:20.705",
+      "header_html_sha256": "1e02c45c02ca26c6e80aea9cc9c0a2076a4795087aa04f7dc913f8b385fb7a80",
+      "raw_progenitor_ids": [
+        "MUSE.2015-05-21T01:33:00.127.fits",
+        "MUSE.2015-05-21T02:02:25.090.fits",
+        "MUSE.2015-05-21T23:18:25.703.fits",
+        "MUSE.2015-05-21T23:47:51.368.fits"
+      ],
+      "OBS": "Antennae Center05",
+      "program_id": "095.B-0042(A)",
+      "exptime_s": 5400.0,
+      "header_delivered_seeing_keyword_arcsec": 0.93,
+      "BUNIT": "10**(-20)*erg/s/cm**2/Angstrom",
+      "cube_axes_x_y_wavelength": [
+        434,
+        435,
+        3801
+      ],
+      "pixel_arcsec": 0.20000000000000015,
+      "wavelength_air_A_min_max_step": [
+        4599.65673828125,
+        9349.65673828125,
+        1.25
+      ],
+      "continuum_windows": [
+        {
+          "rest_air_half_open_A": [
+            6470.0,
+            6500.0
+          ],
+          "spectral_index_half_open": [
+            1523,
+            1547
+          ],
+          "channels_before_sky_and_line_masks": 24
+        },
+        {
+          "rest_air_half_open_A": [
+            6630.0,
+            6660.0
+          ],
+          "spectral_index_half_open": [
+            1651,
+            1675
+          ],
+          "channels_before_sky_and_line_masks": 24
+        }
+      ],
+      "matched_data_stat_WCS_fields": true,
+      "cube_corners_icrs": [
+        [
+          180.4798743640542,
+          -18.907500362194362
+        ],
+        [
+          180.4543880895395,
+          -18.90750038799778
+        ],
+        [
+          180.4543899018845,
+          -18.883333722270486
+        ],
+        [
+          180.47987249707373,
+          -18.88333369650255
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 135.3184631155894,
+          "min_nominal_margin_arcsec": 36349.28050692416,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 135.3184631155894,
+          "min_nominal_margin_arcsec": 43014.46453292867,
+          "above_120_arcsec": true
+        }
+      },
+      "AIP_centres_in_continuum_WCS_rectangle": 188790,
+      "AIP_centres_in_both_10arcsec_guarded_rectangles": 111890,
+      "AIP_bbox_xy_half_open_of_guarded_WCS_centres": [
+        521,
+        57,
+        855,
+        392
+      ],
+      "guarded_intersection_bbox_is_fully_sampling_eligible": true,
+      "AIP_guarded_bridge_fixture_centres_covered": 5476,
+      "both_anchor_centres_pass_cube_10arcsec_border": false
+    },
+    "center08": {
+      "ADP": "ADP.2017-06-06T12:55:03.992",
+      "header_only_url": "https://archive.eso.org/hdr?DpId=ADP.2017-06-06T12:55:03.992",
+      "header_html_sha256": "7328dfae8bc2a7667013ed6f6311e41771051b3b6383ab2e39035b2419275c16",
+      "raw_progenitor_ids": [
+        "MUSE.2016-02-01T06:53:18.282.fits",
+        "MUSE.2016-02-01T07:22:54.000.fits",
+        "MUSE.2016-02-01T07:52:30.962.fits",
+        "MUSE.2016-02-03T07:24:03.358.fits",
+        "MUSE.2016-02-04T06:37:17.902.fits",
+        "MUSE.2016-02-04T07:13:34.043.fits",
+        "MUSE.2016-05-12T01:57:55.466.fits",
+        "MUSE.2016-05-12T02:28:02.119.fits"
+      ],
+      "OBS": "Antennae Center08",
+      "program_id": "MULTI",
+      "exptime_s": 10800.0,
+      "header_delivered_seeing_keyword_arcsec": 0.84,
+      "BUNIT": "10**(-20)*erg/s/cm**2/Angstrom",
+      "cube_axes_x_y_wavelength": [
+        322,
+        766,
+        3802
+      ],
+      "pixel_arcsec": 0.20000000000000015,
+      "wavelength_air_A_min_max_step": [
+        4599.7041015625,
+        9350.9541015625,
+        1.25
+      ],
+      "continuum_windows": [
+        {
+          "rest_air_half_open_A": [
+            6470.0,
+            6500.0
+          ],
+          "spectral_index_half_open": [
+            1523,
+            1547
+          ],
+          "channels_before_sky_and_line_masks": 24
+        },
+        {
+          "rest_air_half_open_A": [
+            6630.0,
+            6660.0
+          ],
+          "spectral_index_half_open": [
+            1651,
+            1675
+          ],
+          "channels_before_sky_and_line_masks": 24
+        }
+      ],
+      "matched_data_stat_WCS_fields": true,
+      "cube_corners_icrs": [
+        [
+          180.50778325497984,
+          -18.90271292635751
+        ],
+        [
+          180.48887462618214,
+          -18.9027129408156
+        ],
+        [
+          180.48887699057772,
+          -18.86015738813757
+        ],
+        [
+          180.50778081799174,
+          -18.860157373714504
+        ]
+      ],
+      "protected_clearances": {
+        "manifest.json": {
+          "DEV_alias_count": 1,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 2151,
+          "guarded_bounding_cap_arcsec": 166.930217653846,
+          "min_nominal_margin_arcsec": 36317.6687523859,
+          "above_120_arcsec": true
+        },
+        "manifest_iter13_extended.json": {
+          "DEV_alias_count": 4,
+          "HOLDOUT_alias_count": 0,
+          "protected_metadata_rows": 129,
+          "guarded_bounding_cap_arcsec": 166.930217653846,
+          "min_nominal_margin_arcsec": 42982.852778390414,
+          "above_120_arcsec": true
+        }
+      },
+      "AIP_centres_in_continuum_WCS_rectangle": 243588,
+      "AIP_centres_in_both_10arcsec_guarded_rectangles": 145188,
+      "AIP_bbox_xy_half_open_of_guarded_WCS_centres": [
+        50,
+        143,
+        268,
+        809
+      ],
+      "guarded_intersection_bbox_is_fully_sampling_eligible": true,
+      "AIP_guarded_bridge_fixture_centres_covered": 0,
+      "both_anchor_centres_pass_cube_10arcsec_border": false
+    }
+  },
+  "AIP_line_product_spatial_grid_checks": {
+    "Antennae_AIP_filter": {
+      "max_AIP_gauss_grid_offset_px": 5.674332269320967e-10,
+      "samples": 100
+    },
+    "Antennae_AIP_velocity": {
+      "max_AIP_gauss_grid_offset_px": 3.4075255257971187e-06,
+      "samples": 100
+    }
+  },
+  "guard_arcsec_each_product": 10.0,
+  "candidate_cube_union_AIP_centres": 533609,
+  "AIP_bridge_fixture_centres_total": 40797,
+  "AIP_bridge_fixture_covered_in_union_of_guarded_cube_rectangles": 35739,
+  "reference_nuclei_xy_pixel_in_AIP_gauss": [
+    [
+      624.8436609036874,
+      691.7818157165688
+    ],
+    [
+      582.278243320515,
+      386.7798505318432
+    ]
+  ],
+  "diagnostic_nuclei_separation_arcsec": 61.591561130355146,
+  "same_exposure_provenance_as_AIP_line": "unresolved_AIP_deep_v4_mosaic_vs_public_partial_center_2017_ADP",
+  "science_bytes_read": 0,
+  "exact_product_payload_verified": false,
+  "FITS_wcs_warnings": []
+}
