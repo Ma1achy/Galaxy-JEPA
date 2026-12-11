@@ -1,0 +1,241 @@
+{
+  "archivePath": "/tmp/rosse-exp0067/control/web",
+  "archivedSourceSha256": {
+    "web/src/env.d.ts": "00e11de584c8a87fddab06be7cd9cccae0a1dc54a54135e7bc255c710041191f",
+    "web/src/main.ts": "ee2135cbc9f1eea744aba9b75d80d935a8072cfded92b2faa344130b6a0291cd",
+    "web/src/photometric/camera-optics.ts": "87f86cb0635efe8db05dd19ad7b0bcfa8d7bf36efa723db90c65aa2fb6c107e7",
+    "web/src/photometric/debug-overlay.ts": "43b670bb9d2341a89f05816bccab26d920c899f8afcb9c1e07a5f177f5ce62c3",
+    "web/src/photometric/default_sed_v2.json": "c005ee1b0eb39f9650858ef25a69a2089bfee5932c2f1e9bb9e7ebba38d1f5a3",
+    "web/src/photometric/export.ts": "e10fb47622ccd166547cd52f3ef58487e005241cedb29fc14e65caefc3f9f7d6",
+    "web/src/photometric/from-votes-photometric.ts": "1ac0709735fb8960a16f02bfc4c9337902e547b681c115ae7009bc6a08c8db66",
+    "web/src/photometric/lensing.ts": "9fa400797b4046d8386d2d24f8c3bd970b2ed53f5d64d77e4fc5a0dc24f759be",
+    "web/src/photometric/lod-cache.ts": "a3b3ecf00b6de209f56b2086d1392e28df1c5ddf75466a86f9a70bf295dfd919",
+    "web/src/photometric/lod-worker.ts": "6305ddbeaa0e97cc90b47dbd1b436cb41b9f58c28f82e9a3fa07445d3a886c8b",
+    "web/src/photometric/perf-monitor.ts": "c978a0e7a26e667ff116bad77114827b897ce42f0911afca7c8652073de5519b",
+    "web/src/photometric/presets.ts": "31a850e1d4b37eb26178a5b42950445ba40aec815473209d645b871e687f76c5",
+    "web/src/photometric/procedural.ts": "ad2342ee06252099115d7619b7a234a16be2eaaa986fe97c743db08748f0df13",
+    "web/src/photometric/procedural_defaults.json": "16bff1458caa83ff5a535119ac4b8d0fba9af52d63f5eb95d64061b5e9aca85d",
+    "web/src/photometric/renderer.ts": "37d1344021ba1619f854e0ac2c77581a92f99e2bf1964f5fd151ee9ef194db09",
+    "web/src/photometric/scene-conditioning.ts": "4c7cb694aa46df1f970c665a7b8aa493d0dfcd869036f919c41327071bb194b1",
+    "web/src/photometric/sim/merger-sim.ts": "4e79b2b5943e0d6917cea36286a691149fa433ab44d50b39446b30acd033aef9",
+    "web/src/photometric/spectra.ts": "c635c0b2fecb7a97fb8be955fc33fe993a49ce6d1301458471248242fc074acb",
+    "web/src/photometric/subsystems/camera-starfield.ts": "aaf7ed4b84bdb24702fc4e18a0ff961ddf05453701dec299a9bc1586c179562e",
+    "web/src/photometric/subsystems/diffuse-stellar.ts": "470430c0261911d222654dd5b5f419f26747b815a58f373c724059da1f077f40",
+    "web/src/photometric/subsystems/fractal-dust.ts": "c5f680f7e45b85daad58696f576a03ad505611882d6166b90174163fcd4c97f1",
+    "web/src/photometric/subsystems/galaxy-field.ts": "475a3f5825518c198892b04394173cfe4fc182f61d392d3216debde15c74a776",
+    "web/src/photometric/subsystems/hii-nebulae.ts": "5910b20e0abf8adca077958d8c22cc1aadd1aeb4a07ac81e7048e1da7abcd757",
+    "web/src/photometric/subsystems/star-clusters.ts": "192f0aee3b628330051d6de32ad250aa302bc9ed6cb557cd2b41830bf1e7d955",
+    "web/src/photometric/subsystems/writer.ts": "196674a29a345724ba84c12ac3320bdce112dfa08ae0b23d502039ba2de2a3d4",
+    "web/src/photometric/surprise.ts": "69079ab1ad0c144da03b9e9d0ce2f38b85fd563e1c47e699d5dceb5a2dea8e90",
+    "web/src/photometric/types.ts": "c7801c449a0f32630108a75607875429f073914b52f9306f03cdb657335732e8",
+    "web/src/photometric/volumetric-lighting.ts": "e538d42f940764c3a48fda6afdbd15402b9de474b0fa0123572366dac2c7fb55",
+    "web/src/rosse-core/camera.ts": "f059386e848cdc0efaa2de1e53f07b6bb56149fdb9aa5298d20d713209e67999",
+    "web/src/rosse-core/noise.ts": "399fd2a8cf2248b13e2112da3922674e7b16c806b6dccf2d38a6c78bafa269d7",
+    "web/src/rosse-core/noise.wgsl": "61fb0e094e46bc0d0af10473b2d09179b2155fd3296bdb6272334391f47f90b1",
+    "web/src/rosse-core/rng.ts": "0351fe7db4c92989584e457d3881ca6857c6ba71a4d8f93ac9959a43e08f82ba",
+    "web/src/rosse-core/rng.wgsl": "97e0fc873ce7bcb40f2f4ae8cb14baa3468c7a9f621bedd004677b1a46844a0a",
+    "web/src/rosse-core/streams.ts": "9f56d25bb8e39d593186b5205649de68929cf8b2ff9971b2993bdedf6f928f9d",
+    "web/src/shaders/photometric/auto-exposure-hist.wgsl": "280601c2260904785f181f1d080ab59f9017cb6bf162aca37973c684114bbd0c",
+    "web/src/shaders/photometric/bake-turbulence-3d.wgsl": "23ff74b2168fa0ddcb7fdceef087e3ba80e6f7f7c2e57910dc7b3578f26ca488",
+    "web/src/shaders/photometric/bilateral-godrays.wgsl": "a00ee01c6be0047d46686e3f5d75f20d4750461553e71ff91968413b4fe2e7fb",
+    "web/src/shaders/photometric/precompute-splat-lighting.wgsl": "8048ed08c5ff717ba1d068b6772a0eefab074c893a22a7c628b33d0be16e0243",
+    "web/src/shaders/photometric/resolve-ext-volume.wgsl": "8db3a6cced3f33e59070f2d143dcee30493ac6531509a09f951bad0d9c58f4f3",
+    "web/src/shaders/photometric/sky-and-lensing.wgsl": "e907414978531a201d3e1d89111f9e73e3da78956bfef0b82b2d6c1813890603",
+    "web/src/shaders/photometric/specials/splats-to-samples.wgsl": "0f2a79efa7ab82efcb25d539dfca4662427a31a1f167b65b95a72bbe7104bed1",
+    "web/src/shaders/photometric/splat-ext-volume.wgsl": "278a3727ad0d077ad663e95cb7e17f47b97f3d27c2d1330c30be5039a76dae54",
+    "web/src/shaders/photometric/splat-lod.wgsl": "fa5f7a923afd68a56f853fc0fb1074d25ba2ec06fbe96a8cc53e41fb2cae882a",
+    "web/src/shaders/photometric/splat-types.wgsl": "e70a290985207f02cb26e76b3d16cf1891cae45eae6dba408182acc51e7d24c7",
+    "web/src/shaders/photometric/tile-cull-count.wgsl": "df2b489ba3d9a6d7d704f8b341b0bf04d40c8fb098467328fa58757f2c323d72",
+    "web/src/shaders/photometric/tile-prefix-scatter.wgsl": "0845409ba72f1536582a9c24beb26ff441ed674a1dd9e842e20b039152236b21",
+    "web/src/shaders/photometric/tile-radiative-raster.wgsl": "b2d4a21147137717f3df9416d964140032adc8959d32caa01838d65c8e6f99c8",
+    "web/src/shaders/photometric/tile-sort.wgsl": "fe89639133c6070b2af4391478462a3a3ecb2bbe29231c7d45aad7c89a3d7847",
+    "web/src/shaders/photometric/volumetric-godrays.wgsl": "87b13f6d7975edcc53159900647f076b10469004ba4d8b1af9d4a1f31738aa9a",
+    "web/src/style.css": "eae67855123b6d7f4b9b5230fdfe3a9a718621b25c3f97da39cf8bb4d0febf44",
+    "web/src/viewer-inspector.ts": "f5889cbf190e1f91db03a2187b27b1334339fbaedee504cb93c21186fd3dc5db"
+  },
+  "rasterManifestSha256": "49cced61b6b49ce70795190d56701ac616f06dacb8af5bec2318a747cf082876",
+  "pinnedPackedHashesSha256": "bccbb229c38f77746c287b0d3c5d3477d6532ef1d84036aa202990930cc52768",
+  "obs": {
+    "distanceMpc": 8.58,
+    "redshiftZ": 0,
+    "presentMode": 2,
+    "bandIds": [
+      "hst.wfc3.f657n",
+      "hst.wfc3.f657n",
+      "hst.acs.f814w"
+    ],
+    "bandWavelengthsUm": [
+      0.6567,
+      0.6567,
+      0.8057
+    ],
+    "surveyPreset": "custom_bands"
+  },
+  "camera": {
+    "mode": "orbit",
+    "inclDeg": 22,
+    "azDeg": 0,
+    "paDeg": 0,
+    "winding": 1,
+    "zoom": 1,
+    "width": 1280,
+    "height": 1280,
+    "baseScale256": 58.32701158731756,
+    "persp": 0,
+    "panGal": [
+      0,
+      0,
+      0
+    ],
+    "autoPersp": false
+  },
+  "scenePixelArcsec": 0.305,
+  "cameraMatrix": [
+    1,
+    0,
+    0,
+    0,
+    0.9271838665008545,
+    -0.37460657954216003,
+    0,
+    0.37460657954216003,
+    0.9271838665008545
+  ],
+  "cameraScalePx": 291.63505793658777,
+  "compiledLut": {
+    "file": "band-LUT.f32",
+    "sha256": "ddb5af71f0365bb2a4a4870558c5cb54a788ce4fdd0d9ffa9b4ff310d0da087a"
+  },
+  "stride": 16,
+  "archetypes": {
+    "DIFFUSE_STELLAR": 0,
+    "FRACTAL_DUST": 1,
+    "HII_NEBULA": 2,
+    "STAR_CLUSTER": 3,
+    "POINT_STAR": 4,
+    "AGN_OUTFLOW": 5
+  },
+  "components": {
+    "BULGE": 0,
+    "HALO": 1,
+    "BAR": 2,
+    "RING": 3,
+    "DISC": 4,
+    "STREAM": 5,
+    "CLUMP": 6,
+    "DUST_EMISSION": 7,
+    "SHELL": 8,
+    "TIDAL": 9,
+    "FOREGROUND_STAR": 10
+  },
+  "seeds": {
+    "7": {
+      "baseCount": 26000,
+      "macroCount": 8951,
+      "cap": 76000,
+      "stats": {
+        "baseStarCount": 26000,
+        "dynamicPrimCount": 0,
+        "activeOctreeLevels": 0,
+        "cachedCells": 0,
+        "cellHits": 0,
+        "cellMisses": 0,
+        "splatsChanged": true,
+        "weightsUnchanged": false,
+        "budgetExhausted": false,
+        "fadingIn": false
+      },
+      "paths": {
+        "roots": {
+          "file": "7-roots.f32",
+          "sha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+        },
+        "base": {
+          "file": "7-base.f32",
+          "sha256": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff"
+        },
+        "dynamic": {
+          "file": "7-dynamic.f32",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamicWeights": {
+          "file": "7-dynamicWeights.f32",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "resolvedStarLum1e6LsunR": 4398.00094708015
+    },
+    "628": {
+      "baseCount": 26000,
+      "macroCount": 8951,
+      "cap": 76000,
+      "stats": {
+        "baseStarCount": 26000,
+        "dynamicPrimCount": 0,
+        "activeOctreeLevels": 0,
+        "cachedCells": 0,
+        "cellHits": 0,
+        "cellMisses": 0,
+        "splatsChanged": true,
+        "weightsUnchanged": false,
+        "budgetExhausted": false,
+        "fadingIn": false
+      },
+      "paths": {
+        "roots": {
+          "file": "628-roots.f32",
+          "sha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+        },
+        "base": {
+          "file": "628-base.f32",
+          "sha256": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e"
+        },
+        "dynamic": {
+          "file": "628-dynamic.f32",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamicWeights": {
+          "file": "628-dynamicWeights.f32",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "resolvedStarLum1e6LsunR": 4398.00094708015
+    },
+    "941": {
+      "baseCount": 26000,
+      "macroCount": 8951,
+      "cap": 76000,
+      "stats": {
+        "baseStarCount": 26000,
+        "dynamicPrimCount": 0,
+        "activeOctreeLevels": 0,
+        "cachedCells": 0,
+        "cellHits": 0,
+        "cellMisses": 0,
+        "splatsChanged": true,
+        "weightsUnchanged": false,
+        "budgetExhausted": false,
+        "fadingIn": false
+      },
+      "paths": {
+        "roots": {
+          "file": "941-roots.f32",
+          "sha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+        },
+        "base": {
+          "file": "941-base.f32",
+          "sha256": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e"
+        },
+        "dynamic": {
+          "file": "941-dynamic.f32",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamicWeights": {
+          "file": "941-dynamicWeights.f32",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "resolvedStarLum1e6LsunR": 4398.00094708015
+    }
+  }
+}

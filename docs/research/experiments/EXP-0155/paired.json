@@ -1,0 +1,873 @@
+{
+  "commit": "8142fd0cd0040932019a65c010a1ffe935d16c78",
+  "settings": {
+    "preset": "Grand design",
+    "survey": "hst_true_halpha",
+    "observation": {
+      "enableDeepField": true,
+      "deepFieldDensity": 0.35,
+      "enableMilkyWayStars": true,
+      "cirrusStrength": 0.14,
+      "volumetricScattering": 1,
+      "godRayStrength": 0.85,
+      "dustAlbedo": 0.65,
+      "hgAnisotropyG": 0.65
+    },
+    "camera": {
+      "width": 1440,
+      "height": 900,
+      "inclDeg": 34,
+      "azDeg": 20,
+      "zoom": 1.2,
+      "panGal": [
+        0,
+        0,
+        0
+      ]
+    },
+    "frames": 24,
+    "warmup": 3,
+    "performanceGateMs": 16.67
+  },
+  "casePlan": {
+    "orbit": {
+      "camera": {
+        "inclDeg": 35.546504115464394,
+        "azDeg": 28.450000000000003,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {},
+      "archived": "stock-a"
+    },
+    "deep": {
+      "camera": {
+        "inclDeg": 36.95634918996538,
+        "azDeg": 24.55,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 53.272555819285415,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0.94,
+          0.38,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {}
+    },
+    "fly": {
+      "camera": {
+        "inclDeg": 34,
+        "azDeg": 20,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "fly",
+        "flyPos": [
+          0.95,
+          -1.194,
+          0.18
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 60,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {}
+    },
+    "orbit-deep-field-off": {
+      "camera": {
+        "inclDeg": 35.546504115464394,
+        "azDeg": 28.450000000000003,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {
+        "enableDeepField": false,
+        "deepFieldDensity": 0
+      },
+      "archived": "deep-field-off"
+    },
+    "orbit-stellar-shell-off": {
+      "camera": {
+        "inclDeg": 35.546504115464394,
+        "azDeg": 28.450000000000003,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {
+        "enableMilkyWayStars": false
+      },
+      "archived": "stellar-shell-off"
+    },
+    "orbit-ifn-off": {
+      "camera": {
+        "inclDeg": 35.546504115464394,
+        "azDeg": 28.450000000000003,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {
+        "cirrusStrength": 0
+      },
+      "archived": "ifn-off"
+    },
+    "orbit-all-sky-off": {
+      "camera": {
+        "inclDeg": 35.546504115464394,
+        "azDeg": 28.450000000000003,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {
+        "enableDeepField": false,
+        "deepFieldDensity": 0,
+        "enableMilkyWayStars": false,
+        "cirrusStrength": 0
+      },
+      "archived": "all-sky-off"
+    },
+    "fly-foreground-flag-off": {
+      "camera": {
+        "inclDeg": 34,
+        "azDeg": 20,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "fly",
+        "flyPos": [
+          0.95,
+          -1.194,
+          0.18
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 60,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {
+        "enableMilkyWayStars": false
+      }
+    },
+    "offline-mask-seed-fallback": {
+      "camera": {
+        "inclDeg": 35.546504115464394,
+        "azDeg": 28.450000000000003,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1.2,
+        "width": 1440,
+        "height": 900,
+        "baseScale256": 36,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "obs": {},
+      "seed": 941
+    }
+  },
+  "exact": false,
+  "snapshots": {
+    "stock-a": {
+      "orbit": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "deep": {
+        "raster": {
+          "sha256": "2c992d4b23e54b070e9472bda6d2f4de2fc697336fa1d63c51ec73aa5c622c51",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "ddd59940f36c00333706b39aff1639abe783a11d9ec276a43ecac0f6a70dcad8",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "b471bb3a2971d84629a5710618017ac2ff1c9a67295794d7a0b974b72a9f4350",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "fly": {
+        "raster": {
+          "sha256": "bf190f001689f64b4818b9ead5f5c176af2c36f0eb8726c1b2515c38302bb27a",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "baf4a9ec93063af0e3764f1918b1d164b8aa442c67b477c55faa870b5a3a4da7",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "2324b40e7ad5b78cee80e315267ab098407ff92d5f5c3187065f2ba3a348d629",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-deep-field-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "67cb63b060432e8dda8b692b7d3d10a7978b8b3f151c4fa178528a44f7c5665b",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "596ef389c6ac44481f50e2c27a2c287a905fb67a56b2a6fc98d11cb963e33da8",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-stellar-shell-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "7879e350497fcf1b484e59bd78878a69c7e7a1018aceab61969cfd365c298009",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "89cf044a4a2be673d49b3c0b873c489fe61cddc25be73d05e185923eccdd2e76",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-ifn-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "deb265ae325626e2de2f9f91d5dad16fa9d1f18c3d345707bf392615b9e59994",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "b8c2f46d7975094ef6a3b6577533e464d0d525358cbdbaba84eba88bbeccc694",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-all-sky-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "ae8ce10cee3022b598a9cdc5d737ba492502fd64fc90accf9081b659d3a32788",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "f23d67a7859ac06ea8b10d2481e411928db575beeff8b82454a37bb852f04746",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "fly-foreground-flag-off": {
+        "raster": {
+          "sha256": "bf190f001689f64b4818b9ead5f5c176af2c36f0eb8726c1b2515c38302bb27a",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "48b9c0de4e995ac1c81953f8d6f49c77f55f435a98dd48dc02ea46445bb02d8d",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "68b9690832dde295bb14539967b4683389cac862131c71568aece38b48fa59be",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "offline-mask-seed-fallback": {
+        "raster": {
+          "sha256": "5482a87058abf88b850446d4be77c259f51216a8c905858a4ad214ca8267ccff",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "31698e76640cfd4d12418a20c039451faec9f0058947c0fd07e7934c087b9a56",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "db2a6bedfd32bfdbf13e1809656d16bf968adbf16e85d0f07a22666efca18919",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "stock-b": {
+      "orbit": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "deep": {
+        "raster": {
+          "sha256": "2c992d4b23e54b070e9472bda6d2f4de2fc697336fa1d63c51ec73aa5c622c51",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "ddd59940f36c00333706b39aff1639abe783a11d9ec276a43ecac0f6a70dcad8",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "b471bb3a2971d84629a5710618017ac2ff1c9a67295794d7a0b974b72a9f4350",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "fly": {
+        "raster": {
+          "sha256": "bf190f001689f64b4818b9ead5f5c176af2c36f0eb8726c1b2515c38302bb27a",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "baf4a9ec93063af0e3764f1918b1d164b8aa442c67b477c55faa870b5a3a4da7",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "2324b40e7ad5b78cee80e315267ab098407ff92d5f5c3187065f2ba3a348d629",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-deep-field-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "67cb63b060432e8dda8b692b7d3d10a7978b8b3f151c4fa178528a44f7c5665b",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "596ef389c6ac44481f50e2c27a2c287a905fb67a56b2a6fc98d11cb963e33da8",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-stellar-shell-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "7879e350497fcf1b484e59bd78878a69c7e7a1018aceab61969cfd365c298009",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "89cf044a4a2be673d49b3c0b873c489fe61cddc25be73d05e185923eccdd2e76",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-ifn-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "deb265ae325626e2de2f9f91d5dad16fa9d1f18c3d345707bf392615b9e59994",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "b8c2f46d7975094ef6a3b6577533e464d0d525358cbdbaba84eba88bbeccc694",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "orbit-all-sky-off": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "ae8ce10cee3022b598a9cdc5d737ba492502fd64fc90accf9081b659d3a32788",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "f23d67a7859ac06ea8b10d2481e411928db575beeff8b82454a37bb852f04746",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "fly-foreground-flag-off": {
+        "raster": {
+          "sha256": "bf190f001689f64b4818b9ead5f5c176af2c36f0eb8726c1b2515c38302bb27a",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "48b9c0de4e995ac1c81953f8d6f49c77f55f435a98dd48dc02ea46445bb02d8d",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "68b9690832dde295bb14539967b4683389cac862131c71568aece38b48fa59be",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      },
+      "offline-mask-seed-fallback": {
+        "raster": {
+          "sha256": "5482a87058abf88b850446d4be77c259f51216a8c905858a4ad214ca8267ccff",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "31698e76640cfd4d12418a20c039451faec9f0058947c0fd07e7934c087b9a56",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "db2a6bedfd32bfdbf13e1809656d16bf968adbf16e85d0f07a22666efca18919",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "candidate": {
+      "orbit": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "5793261a9a46a1fa661fabdfd10167b202f6cecafbff62dd1de9c8dfd8850bdf",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    }
+  },
+  "pairs": [],
+  "errors": []
+}

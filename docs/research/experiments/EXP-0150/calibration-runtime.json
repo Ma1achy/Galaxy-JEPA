@@ -1,0 +1,11 @@
+{
+  "wall_seconds": 43.583242166787386,
+  "user_cpu_seconds": 38.176395,
+  "system_cpu_seconds": 5.101635,
+  "child_max_resident_bytes_macos": 558399488,
+  "command": [
+    "python",
+    "moments.py",
+    "--importance-gaussian"
+  ]
+}

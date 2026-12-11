@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0149",
+  "experiment": "EXP-0157",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1475,7 +1475,7 @@
     {
       "id": "diagnose-base-stellar-placement",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "partition-compact-spiral-contributors"
       ],
@@ -1483,13 +1483,14 @@
       "artifacts": [
         "docs/research/experiments/EXP-0098.md",
         "docs/research/experiments/EXP-0100.md",
-        "docs/research/experiments/EXP-0147/README.md"
+        "docs/research/experiments/EXP-0147/README.md",
+        "docs/research/experiments/EXP-0149/README.md"
       ]
     },
     {
       "id": "screen-positive-hii-cross-band-repair",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "partition-compact-spiral-contributors"
       ],
@@ -1497,7 +1498,80 @@
       "artifacts": [
         "docs/research/experiments/EXP-0120.md",
         "docs/research/experiments/EXP-0125.md",
-        "docs/research/experiments/EXP-0148/README.md"
+        "docs/research/experiments/EXP-0148/README.md",
+        "docs/research/experiments/EXP-0150/README.md"
+      ]
+    },
+    {
+      "id": "screen-matched-sdss-psf-field",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [],
+      "action": "Validate exact DEV object IDs and field footprint before retrieving matched public SDSS PSField coefficients. Test empirical sampled PSF parity under documented native conditions, with independent physical controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0086.md"
+      ]
+    },
+    {
+      "id": "test-young-stellar-drift-clock",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "diagnose-base-stellar-placement"
+      ],
+      "action": "Test a position-only young analytic point drift intervention against exact stock, zero-drift and birth-phase controls. Evaluate held geometry before scheduling native image or physics validation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0149/README.md",
+        "docs/research/experiments/EXP-0153/README.md"
+      ]
+    },
+    {
+      "id": "screen-stellar-branch-arithmetic",
+      "role": "gpu-performance",
+      "status": "done",
+      "after": [
+        "cross-check-stellar-shell-pruning"
+      ],
+      "action": "Screen explicit bright-tail control flow against exact orbit readbacks and disabled-sky controls before timing.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0152/README.md"
+      ]
+    },
+    {
+      "id": "test-stellar-occupancy-buffer",
+      "role": "gpu-performance",
+      "status": "done",
+      "after": [
+        "screen-stellar-branch-arithmetic"
+      ],
+      "action": "Measure fixed-seed spawn mask parity and fallback. Require exact observation output before using benchmark timing.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0154/README.md",
+        "docs/research/experiments/EXP-0155/README.md"
+      ]
+    },
+    {
+      "id": "test-clock-assignment-with-fixed-marginals",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-young-stellar-drift-clock"
+      ],
+      "action": "Compare deterministic rank coupling of the stellar age and placement clock to fixed-arm, fixed-radius temporary clock histograms and shuffled controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0153/README.md"
+      ]
+    },
+    {
+      "id": "calibrate-single-native-hii-profile",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "screen-positive-hii-cross-band-repair"
+      ],
+      "action": "Trace the exact signed H II payload and effective profile for one root. Compare source-only positivity and calibrated fixed-profile compatibility with untouched opacity, admission and exact disabled/restored controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0150/README.md"
       ]
     }
   ]

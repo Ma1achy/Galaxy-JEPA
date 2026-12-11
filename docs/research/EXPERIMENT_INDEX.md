@@ -148,6 +148,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0146 | Signed F814W contribution maps. | The signed output passes additive closure and confirms smoother local phase in diffuse light. [Report](experiments/EXP-0146/README.md) |
 | EXP-0147 | Native F814W stellar-family partition. | Base camera point sources match the point-star contribution exactly in three views; cluster beads follow related ridges. [Report](experiments/EXP-0147/README.md) |
 | EXP-0148 | Paired F814W and F657N signed H II witness. | Negative direct H II support overlaps by 97.0–98.1%. The full F657N planes expose more negative pixels. [Report](experiments/EXP-0148/README.md) |
+| EXP-0149 | Base stellar positions, weights and age clock. | Exact replay finds weak temporary-clock association with final ages and seed-dependent luminosity effects. [Report](experiments/EXP-0149/README.md) |
+| EXP-0150 | Compact positive H II volume normalization. | Exact-profile moments reproduce spectral budgets after targeted refinement. Profile interpolation and held midpoint projection retain substantial errors. [Report](experiments/EXP-0150/README.md) |
+| EXP-0152 | Conditional stellar bright-tail evaluation. | Linear orbit changes and exact gate fails before candidate timing. Stellar-shell-off recovers exact output. [Report](experiments/EXP-0152/README.md) |
+| EXP-0153 | Final-age substitution in the analytic arm placement clock. | Conserved payloads but moved selected points by median 22–25″. Count effects overlap the clock-distribution-preserving reassignment controls. [Report](experiments/EXP-0153/README.md) |
+| EXP-0154 | Conservative stellar-shell occupancy sizing. | Measures mask storage and possible candidate reduction for seven shells without a runtime speed claim. [Report](experiments/EXP-0154/README.md) |
+| EXP-0155 | Fixed-seed stellar spawn mask. | Five native and linear captures match byte-for-byte. Single-count display differences persist in bypass controls and the gate stops timing. [Report](experiments/EXP-0155/README.md) |
 
 ## Other negative or invalid results from the takeover
 

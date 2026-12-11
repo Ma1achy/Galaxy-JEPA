@@ -1,0 +1,49 @@
+{
+  "seed": 628,
+  "bytes": 759880,
+  "mask_sha256": "bad78d2a0be08b57e70d6d7f5531b6c294beaeaf1a40a4a09d94afb4026bd755",
+  "layouts": [
+    {
+      "salt": "0x27d4e959",
+      "bound": 86,
+      "side": 173,
+      "start_word": 0
+    },
+    {
+      "salt": "0x6a09e413",
+      "bound": 44,
+      "side": 89,
+      "start_word": 161804
+    },
+    {
+      "salt": "0x517cc3c3",
+      "bound": 10,
+      "side": 21,
+      "start_word": 183835
+    },
+    {
+      "salt": "0x85ebc81f",
+      "bound": 9,
+      "side": 19,
+      "start_word": 184125
+    },
+    {
+      "salt": "0x94d04bcf",
+      "bound": 9,
+      "side": 19,
+      "start_word": 184340
+    },
+    {
+      "salt": "0x3c6ef106",
+      "bound": 27,
+      "side": 55,
+      "start_word": 184555
+    },
+    {
+      "salt": "0xd1b54841",
+      "bound": 9,
+      "side": 19,
+      "start_word": 189755
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "7": {
+    "common_F814W_plane_sha256": "68cae9300f4f6f71e7df374772f1e6e6b88913f8c7370524a6623d7e8b63923f",
+    "source_slots": {
+      "macro": 8951,
+      "macroAndLodSlots": 41719,
+      "base": 26000,
+      "activeTotalSlots": 67719
+    }
+  },
+  "628": {
+    "common_F814W_plane_sha256": "c99793e78e01253ec18636d08f2408ab2404d8a8ae6bfecb0ac2b5ca72b54c21",
+    "source_slots": {
+      "macro": 8951,
+      "macroAndLodSlots": 41719,
+      "base": 26000,
+      "activeTotalSlots": 67719
+    }
+  },
+  "941": {
+    "common_F814W_plane_sha256": "ae85634acee064afa032eb97560bc3e887a5a3d324df255e566df0e89ba9905c",
+    "source_slots": {
+      "macro": 8951,
+      "macroAndLodSlots": 41719,
+      "base": 26000,
+      "activeTotalSlots": 67719
+    }
+  }
+}

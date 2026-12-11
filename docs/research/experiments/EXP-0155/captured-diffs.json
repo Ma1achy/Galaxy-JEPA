@@ -1,0 +1,154 @@
+{
+  "orbit": {
+    "exact_native": true,
+    "scene_exact": true,
+    "display_exact": false,
+    "changed_linear_words": 0,
+    "max_linear_absolute_difference": 0.0,
+    "changed_display_pixels": 3,
+    "changed_display_components": 3,
+    "max_display_component_absolute_difference": 1,
+    "example_changed_display_yx": [
+      [
+        189,
+        692
+      ],
+      [
+        439,
+        608
+      ],
+      [
+        659,
+        752
+      ]
+    ]
+  },
+  "orbit-stellar-shell-off": {
+    "exact_native": true,
+    "scene_exact": true,
+    "display_exact": false,
+    "changed_linear_words": 0,
+    "max_linear_absolute_difference": 0.0,
+    "changed_display_pixels": 2,
+    "changed_display_components": 2,
+    "max_display_component_absolute_difference": 1,
+    "example_changed_display_yx": [
+      [
+        189,
+        692
+      ],
+      [
+        439,
+        608
+      ]
+    ]
+  },
+  "orbit-deep-field-off": {
+    "exact_native": true,
+    "scene_exact": true,
+    "display_exact": false,
+    "changed_linear_words": 0,
+    "max_linear_absolute_difference": 0.0,
+    "changed_display_pixels": 5,
+    "changed_display_components": 5,
+    "max_display_component_absolute_difference": 1,
+    "example_changed_display_yx": [
+      [
+        261,
+        98
+      ],
+      [
+        488,
+        627
+      ],
+      [
+        766,
+        233
+      ],
+      [
+        834,
+        1291
+      ],
+      [
+        870,
+        73
+      ]
+    ]
+  },
+  "orbit-all-sky-off": {
+    "exact_native": true,
+    "scene_exact": true,
+    "display_exact": false,
+    "changed_linear_words": 0,
+    "max_linear_absolute_difference": 0.0,
+    "changed_display_pixels": 6,
+    "changed_display_components": 6,
+    "max_display_component_absolute_difference": 1,
+    "example_changed_display_yx": [
+      [
+        488,
+        627
+      ],
+      [
+        495,
+        568
+      ],
+      [
+        732,
+        640
+      ],
+      [
+        766,
+        233
+      ],
+      [
+        834,
+        1291
+      ],
+      [
+        870,
+        73
+      ]
+    ]
+  },
+  "offline-mask-seed-fallback": {
+    "exact_native": true,
+    "scene_exact": true,
+    "display_exact": false,
+    "changed_linear_words": 0,
+    "max_linear_absolute_difference": 0.0,
+    "changed_display_pixels": 7,
+    "changed_display_components": 7,
+    "max_display_component_absolute_difference": 1,
+    "example_changed_display_yx": [
+      [
+        33,
+        1293
+      ],
+      [
+        214,
+        166
+      ],
+      [
+        309,
+        700
+      ],
+      [
+        396,
+        894
+      ],
+      [
+        462,
+        608
+      ],
+      [
+        472,
+        855
+      ],
+      [
+        479,
+        1017
+      ]
+    ]
+  }
+}

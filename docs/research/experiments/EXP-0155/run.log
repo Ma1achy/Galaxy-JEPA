@@ -1,0 +1,79 @@
+exact stock-a orbit f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f
+exact stock-a deep b471bb3a2971d84629a5710618017ac2ff1c9a67295794d7a0b974b72a9f4350
+exact stock-a fly 2324b40e7ad5b78cee80e315267ab098407ff92d5f5c3187065f2ba3a348d629
+exact stock-a orbit-deep-field-off 596ef389c6ac44481f50e2c27a2c287a905fb67a56b2a6fc98d11cb963e33da8
+exact stock-a orbit-stellar-shell-off 89cf044a4a2be673d49b3c0b873c489fe61cddc25be73d05e185923eccdd2e76
+exact stock-a orbit-ifn-off b8c2f46d7975094ef6a3b6577533e464d0d525358cbdbaba84eba88bbeccc694
+exact stock-a orbit-all-sky-off f23d67a7859ac06ea8b10d2481e411928db575beeff8b82454a37bb852f04746
+exact stock-a fly-foreground-flag-off 68b9690832dde295bb14539967b4683389cac862131c71568aece38b48fa59be
+exact stock-a offline-mask-seed-fallback db2a6bedfd32bfdbf13e1809656d16bf968adbf16e85d0f07a22666efca18919
+exact stock-b orbit f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f
+exact stock-b deep b471bb3a2971d84629a5710618017ac2ff1c9a67295794d7a0b974b72a9f4350
+exact stock-b fly 2324b40e7ad5b78cee80e315267ab098407ff92d5f5c3187065f2ba3a348d629
+exact stock-b orbit-deep-field-off 596ef389c6ac44481f50e2c27a2c287a905fb67a56b2a6fc98d11cb963e33da8
+exact stock-b orbit-stellar-shell-off 89cf044a4a2be673d49b3c0b873c489fe61cddc25be73d05e185923eccdd2e76
+exact stock-b orbit-ifn-off b8c2f46d7975094ef6a3b6577533e464d0d525358cbdbaba84eba88bbeccc694
+exact stock-b orbit-all-sky-off f23d67a7859ac06ea8b10d2481e411928db575beeff8b82454a37bb852f04746
+exact stock-b fly-foreground-flag-off 68b9690832dde295bb14539967b4683389cac862131c71568aece38b48fa59be
+exact stock-b offline-mask-seed-fallback db2a6bedfd32bfdbf13e1809656d16bf968adbf16e85d0f07a22666efca18919
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: candidate orbit
++ actual - expected
+
+  {
+    display: {
+      format: 'bgra8unorm',
+      height: 900,
+      lit: 1296000,
++     rgbaSha256: '5793261a9a46a1fa661fabdfd10167b202f6cecafbff62dd1de9c8dfd8850bdf',
+-     rgbaSha256: 'f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f',
+      width: 1440
+    },
+    raster: {
+      sha256: 'aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735',
+      shape: [
+
+    at file:///private/tmp/rosse-exp0155.wocGOH/paired.mjs:165:37 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    raster: {
+      sha256: 'aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735',
+      shape: [ 3, 900, 1440 ]
+    },
+    scene: {
+      sha256: '8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6',
+      shape: [ 3, 900, 1440 ]
+    },
+    display: {
+      rgbaSha256: '5793261a9a46a1fa661fabdfd10167b202f6cecafbff62dd1de9c8dfd8850bdf',
+      width: 1440,
+      height: 900,
+      format: 'bgra8unorm',
+      lit: 1296000
+    }
+  },
+  expected: {
+    raster: {
+      sha256: 'aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735',
+      shape: [ 3, 900, 1440 ]
+    },
+    scene: {
+      sha256: '8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6',
+      shape: [ 3, 900, 1440 ]
+    },
+    display: {
+      rgbaSha256: 'f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f',
+      width: 1440,
+      height: 900,
+      format: 'bgra8unorm',
+      lit: 1296000
+    }
+  },
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.14.0

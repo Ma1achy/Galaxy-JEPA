@@ -1,0 +1,10 @@
+{
+  "wall_seconds": 4.862624249886721,
+  "user_cpu_seconds": 4.33531,
+  "system_cpu_seconds": 0.436091,
+  "child_max_resident_bytes_macos": 1049886720,
+  "command": [
+    "python",
+    "refine.py"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "wall_seconds": 4.412363791838288,
+  "user_cpu_seconds": 3.913397,
+  "system_cpu_seconds": 0.28720399999999996,
+  "child_max_resident_bytes_macos": 163135488,
+  "command": [
+    "python",
+    "midpoint.py",
+    "report.json",
+    "turbulence.npy"
+  ]
+}
