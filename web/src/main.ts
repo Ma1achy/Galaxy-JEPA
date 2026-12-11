@@ -13,6 +13,7 @@ import {
   stepFlyCamera,
   zoomOrbitAtScreenPoint,
   type CameraControlMode,
+  type CameraGeometryPolicy,
   type CameraState,
   type FlyInputState,
 } from './rosse-core/camera';
@@ -75,6 +76,7 @@ interface LinearSceneReadbackOptions {
   bandIds?: [string, string, string];
   bandWavelengthsUm?: [number, number, number];
   stage?: LinearSceneStage;
+  geometryPolicy?: CameraGeometryPolicy;
 }
 
 export interface GalaxyViewerApi {
@@ -1936,7 +1938,9 @@ async function boot(): Promise<void> {
         ...(options?.bandIds ? { bandIds: options.bandIds, surveyPreset: 'custom_bands' } : {}),
         ...(options?.bandWavelengthsUm ? { bandWavelengthsUm: options.bandWavelengthsUm } : {}),
       };
-      const planar = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap, options?.stage);
+      const planar = await renderer.renderSceneLinearReadback(
+        params, camSnap, obsSnap, options?.stage, options?.geometryPolicy,
+      );
       return { planar, width, height };
     } finally {
       scriptedRafActive = prevScripted;

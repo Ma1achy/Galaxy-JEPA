@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "setup": {
+    "params": {
+      "seed": 628,
+      "nStellar": 8400,
+      "nDustEmit": 4600,
+      "nFgStars": 0,
+      "bulge": 0.2,
+      "bulgeSize": 0.28,
+      "bulgeFlat": 0.78,
+      "sersicN": 2.1,
+      "thick": 0.1,
+      "halo": 0.05,
+      "arms": 2,
+      "pitchDeg": 17.5,
+      "armStrength": 0.86,
+      "armWidth": 0.28,
+      "flocc": 0.24,
+      "bar": 0.12,
+      "barLen": 0.55,
+      "barAngleDeg": 22,
+      "ring": 0,
+      "ringR": 1.05,
+      "nRings": 1,
+      "dust": 0.74,
+      "knots": 0.84,
+      "intrinsicLum1e6LsunR": 24000,
+      "photometricLit": true,
+      "scaffoldOnly": false,
+      "unrestricted": false,
+      "qualityTier": "desktop_96k",
+      "enableDiffuseStellar": true,
+      "enableFractalDust": true,
+      "enableHiiNebulae": true,
+      "enableStarClusters": true,
+      "enableCameraStars": true,
+      "bpPseudobulge": 0,
+      "warpStrength": 0,
+      "warpAngleDeg": 20,
+      "lopsidedM1": 0,
+      "quenchRadius": 0,
+      "agnStrength": 0,
+      "agnConeDeg": 30,
+      "clumpVdi": 0,
+      "tidalShells": 0,
+      "streamStrength": 0,
+      "mergerSep": 0,
+      "mergerAngleDeg": 36,
+      "mergerMassRatio": 0.75,
+      "collisionalRing": 0,
+      "polarRing": 0,
+      "polarTiltDeg": 84,
+      "ramPressure": 0,
+      "ramAngleDeg": 32,
+      "gcSwarm": 0,
+      "winding": 1,
+      "prolate": false,
+      "boxyA4": 0,
+      "isophoteTwistDeg": 0,
+      "coreBreak": 0,
+      "jetStrength": 0,
+      "jetTiltDeg": 22,
+      "shellTime": 72,
+      "shellAxisDeg": 25,
+      "outerTail": 0,
+      "companions": 0,
+      "ovStar": 0,
+      "mergerActive": false,
+      "mStage": 1.2,
+      "mPeri": 1,
+      "mTilt": 22,
+      "mTime": 10
+    },
+    "obs": {
+      "surveyPreset": "hst_true_halpha",
+      "bandIds": [
+        "hst.acs.f814w",
+        "hst.wfc3.f555w",
+        "hst.wfc3.f438w"
+      ],
+      "bandWavelengthsUm": [
+        0.8057,
+        0.5308,
+        0.4326
+      ],
+      "bandLabels": [
+        "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+        "HST WFC3 F555W V (0.53 µm)",
+        "HST WFC3 F438W B + Hβ (0.43 µm)"
+      ],
+      "distanceMpc": 100,
+      "redshiftZ": 0.023,
+      "displayPsfSigmaPx": 0.52,
+      "exposureScale": 0.2,
+      "enableDust": true,
+      "presentMode": 1,
+      "viewSurveyMode": "mode_a",
+      "provenanceFilter": -1,
+      "displayGainMult": 1,
+      "halphaNarrowbandWeight": 1.95,
+      "shaderDebugMode": 0,
+      "enableDeepField": true,
+      "deepFieldDensity": 0.35,
+      "enableMilkyWayStars": true,
+      "spikeMode": "hst_4vane",
+      "spikeStrength": 0.9,
+      "enableLensing": false,
+      "einsteinRadius": 1.5,
+      "lensAxisRatioQ": 0.82,
+      "lensCoreRadius": 0.004,
+      "lensPaDeg": 18,
+      "shearGamma": 0.03,
+      "shearPhiDeg": 25,
+      "enableLensedSource": true,
+      "sourceOffsetX": 0.02,
+      "sourceOffsetY": 0.015,
+      "sourceScale": 0.14,
+      "sourceRedshiftZ": 1.85,
+      "lensMode": "single",
+      "lensLock": true,
+      "cirrusStrength": 0.14,
+      "artefactMode": "none",
+      "starRings": 0,
+      "ccdBleed": 0,
+      "luptonQ": 9.2,
+      "volumetricScattering": 1,
+      "godRayStrength": 0.85,
+      "dustAlbedo": 0.65,
+      "hgAnisotropyG": 0.65,
+      "multiScatterBoost": 1,
+      "tonemapMode": "lupton_asinh",
+      "autoExposure": false,
+      "meteringMode": "centre_weighted",
+      "adaptationTimeSec": 0.85,
+      "preferHdrDisplay": false,
+      "motionBlurStrength": 0,
+      "enableDetectorNoise": false,
+      "enableSaturationBleed": false
+    }
+  },
+  "reports": [
+    {
+      "name": "auto_wide",
+      "zoom": 3.5,
+      "autoPersp": true,
+      "persp": 0,
+      "stage": "raster",
+      "camera": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 3.5,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "nativeGeometry": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 3.5,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "fly",
+        "flyPos": [
+          0.23407548590687693,
+          0.5750175394968946,
+          1.337070051537159
+        ],
+        "flyQuat": [
+          0.2061329802167779,
+          -0.027137921871524126,
+          0.12767388430578494,
+          0.9697794114795991
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "captures": {
+        "defaultRaster": {
+          "filename": "auto_wide-defaultRaster.f32",
+          "sha256": "690016760700029f83f3b11bda9db272bec06c9864a7ee0666a7cfccd6d43d25"
+        },
+        "explicitLiteral": {
+          "filename": "auto_wide-explicitLiteral.f32",
+          "sha256": "690016760700029f83f3b11bda9db272bec06c9864a7ee0666a7cfccd6d43d25"
+        },
+        "nativeRaster": {
+          "filename": "auto_wide-nativeRaster.f32",
+          "sha256": "3a9923bbe68213db2220e9ac7ead4d131585a4ea38fe5a5b21e624bdfd344139"
+        },
+        "explicitNative": {
+          "filename": "auto_wide-explicitNative.f32",
+          "sha256": "3a9923bbe68213db2220e9ac7ead4d131585a4ea38fe5a5b21e624bdfd344139"
+        },
+        "returnRaster": {
+          "filename": "auto_wide-returnRaster.f32",
+          "sha256": "690016760700029f83f3b11bda9db272bec06c9864a7ee0666a7cfccd6d43d25"
+        }
+      },
+      "checks": {
+        "default_vs_literal": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "native_vs_literal_effective_pose": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "default_vs_return": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "literal_vs_native": {
+          "byteIdentical": false,
+          "relativeL1": 0.5216071694863692,
+          "maxAbs": 23.704947292804718
+        }
+      }
+    },
+    {
+      "name": "auto_near",
+      "zoom": 16,
+      "autoPersp": true,
+      "persp": 0,
+      "stage": "raster",
+      "camera": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 16,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "nativeGeometry": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 16,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "fly",
+        "flyPos": [
+          0.11370401254212933,
+          0.12578508676494568,
+          0.2924840737737536
+        ],
+        "flyQuat": [
+          0.2061329802167779,
+          -0.027137921871524126,
+          0.12767388430578494,
+          0.9697794114795991
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "captures": {
+        "defaultRaster": {
+          "filename": "auto_near-defaultRaster.f32",
+          "sha256": "b8b82750afcb087d6ab3ebfa0df0cf2d6e9d4662a789ad55c214428ba7fa6734"
+        },
+        "explicitLiteral": {
+          "filename": "auto_near-explicitLiteral.f32",
+          "sha256": "b8b82750afcb087d6ab3ebfa0df0cf2d6e9d4662a789ad55c214428ba7fa6734"
+        },
+        "nativeRaster": {
+          "filename": "auto_near-nativeRaster.f32",
+          "sha256": "0cdb2cc6d898b7424a40764e2881dfde399d8f7b7d83b9d8f61c919d314eff54"
+        },
+        "explicitNative": {
+          "filename": "auto_near-explicitNative.f32",
+          "sha256": "0cdb2cc6d898b7424a40764e2881dfde399d8f7b7d83b9d8f61c919d314eff54"
+        },
+        "returnRaster": {
+          "filename": "auto_near-returnRaster.f32",
+          "sha256": "b8b82750afcb087d6ab3ebfa0df0cf2d6e9d4662a789ad55c214428ba7fa6734"
+        }
+      },
+      "checks": {
+        "default_vs_literal": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "native_vs_literal_effective_pose": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "default_vs_return": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "literal_vs_native": {
+          "byteIdentical": false,
+          "relativeL1": 0.21729061993401955,
+          "maxAbs": 156.32505762577057
+        }
+      }
+    },
+    {
+      "name": "explicit_ortho",
+      "zoom": 16,
+      "autoPersp": false,
+      "persp": 0,
+      "stage": "raster",
+      "camera": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 16,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": false
+      },
+      "nativeGeometry": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 16,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": false
+      },
+      "captures": {
+        "defaultRaster": {
+          "filename": "explicit_ortho-defaultRaster.f32",
+          "sha256": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8"
+        },
+        "explicitLiteral": {
+          "filename": "explicit_ortho-explicitLiteral.f32",
+          "sha256": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8"
+        },
+        "nativeRaster": {
+          "filename": "explicit_ortho-nativeRaster.f32",
+          "sha256": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8"
+        },
+        "explicitNative": {
+          "filename": "explicit_ortho-explicitNative.f32",
+          "sha256": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8"
+        },
+        "returnRaster": {
+          "filename": "explicit_ortho-returnRaster.f32",
+          "sha256": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8"
+        }
+      },
+      "checks": {
+        "default_vs_literal": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "native_vs_literal_effective_pose": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "default_vs_return": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "literal_vs_native": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        }
+      }
+    },
+    {
+      "name": "explicit_weak",
+      "zoom": 16,
+      "autoPersp": true,
+      "persp": 0.05,
+      "stage": "raster",
+      "camera": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 16,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0.05,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "nativeGeometry": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 16,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0.05,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "captures": {
+        "defaultRaster": {
+          "filename": "explicit_weak-defaultRaster.f32",
+          "sha256": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c"
+        },
+        "explicitLiteral": {
+          "filename": "explicit_weak-explicitLiteral.f32",
+          "sha256": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c"
+        },
+        "nativeRaster": {
+          "filename": "explicit_weak-nativeRaster.f32",
+          "sha256": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c"
+        },
+        "explicitNative": {
+          "filename": "explicit_weak-explicitNative.f32",
+          "sha256": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c"
+        },
+        "returnRaster": {
+          "filename": "explicit_weak-returnRaster.f32",
+          "sha256": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c"
+        }
+      },
+      "checks": {
+        "default_vs_literal": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "native_vs_literal_effective_pose": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "default_vs_return": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "literal_vs_native": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        }
+      }
+    },
+    {
+      "name": "auto_scene",
+      "zoom": 3.5,
+      "autoPersp": true,
+      "persp": 0,
+      "stage": "scene",
+      "camera": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 3.5,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "orbit",
+        "flyPos": [
+          0,
+          -5.2,
+          4.2
+        ],
+        "flyQuat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "nativeGeometry": {
+        "inclDeg": 24,
+        "azDeg": 15,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 3.5,
+        "width": 320,
+        "height": 256,
+        "baseScale256": 48,
+        "persp": 0,
+        "panGal": [
+          0.08,
+          0,
+          0
+        ],
+        "mode": "fly",
+        "flyPos": [
+          0.23407548590687693,
+          0.5750175394968946,
+          1.337070051537159
+        ],
+        "flyQuat": [
+          0.2061329802167779,
+          -0.027137921871524126,
+          0.12767388430578494,
+          0.9697794114795991
+        ],
+        "fovYDeg": 55,
+        "flySpeed": 1.8,
+        "nearClip": 0.015,
+        "flyBankRad": 0,
+        "freeZeroGFly": false,
+        "autoPersp": true
+      },
+      "captures": {
+        "defaultRaster": {
+          "filename": "auto_scene-defaultRaster.f32",
+          "sha256": "05533b70c02d534026a54b825d0ab471a5db1bf44e6acf2d0d54933dc29a817f"
+        },
+        "explicitLiteral": {
+          "filename": "auto_scene-explicitLiteral.f32",
+          "sha256": "05533b70c02d534026a54b825d0ab471a5db1bf44e6acf2d0d54933dc29a817f"
+        },
+        "nativeRaster": {
+          "filename": "auto_scene-nativeRaster.f32",
+          "sha256": "c59795ba03699a3544547247809afad291ceb240a09ab968e25aae6f9f525c39"
+        },
+        "explicitNative": {
+          "filename": "auto_scene-explicitNative.f32",
+          "sha256": "c59795ba03699a3544547247809afad291ceb240a09ab968e25aae6f9f525c39"
+        },
+        "returnRaster": {
+          "filename": "auto_scene-returnRaster.f32",
+          "sha256": "05533b70c02d534026a54b825d0ab471a5db1bf44e6acf2d0d54933dc29a817f"
+        }
+      },
+      "checks": {
+        "default_vs_literal": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "native_vs_literal_effective_pose": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "default_vs_return": {
+          "byteIdentical": true,
+          "relativeL1": 0,
+          "maxAbs": 0
+        },
+        "literal_vs_native": {
+          "byteIdentical": false,
+          "relativeL1": 0.5206424689783421,
+          "maxAbs": 23.70495517551899
+        }
+      }
+    }
+  ]
+}

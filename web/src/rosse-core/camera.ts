@@ -9,6 +9,9 @@
 
 export type CameraControlMode = 'orbit' | 'fly';
 
+/** Literal uses the requested projection. Native applies the display geometry policy. */
+export type CameraGeometryPolicy = 'literal' | 'native';
+
 export interface CameraState {
   inclDeg: number;
   azDeg: number;
@@ -225,6 +228,20 @@ export function toUnifiedPinholeCamera(
   };
   unified.nearClip = computeAdaptiveNearClipHr(unified, anchors);
   return unified;
+}
+
+export function resolveCameraGeometry(
+  cam: CameraState,
+  policy: CameraGeometryPolicy,
+  anchors?: readonly StructureAnchor3D[],
+): CameraState {
+  if (policy === 'native') {
+    return toUnifiedPinholeCamera(cam, anchors);
+  }
+  if (policy !== 'literal') {
+    throw new RangeError(`Unknown camera geometry policy: ${policy}`);
+  }
+  return cam;
 }
 
 /** Convert unit quaternion [x, y, z, w] directly to row-major 3x3 R_cam. */

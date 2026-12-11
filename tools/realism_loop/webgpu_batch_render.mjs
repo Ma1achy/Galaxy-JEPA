@@ -17,6 +17,7 @@
  *         "linearWidth": 512,
  *         "linearHeight": 512,
  *         "linearStage": "raster",
+ *         "geometryPolicy": "literal",
  *         "bandIds": ["sdss.g", "sdss.r", "sdss.i"],
  *         "pngOutPath": "/abs/path/to/mode_a_display.png"
  *       }
@@ -99,6 +100,7 @@ async function main() {
             bandIds: j.bandIds,
             bandWavelengthsUm: j.bandWavelengthsUm,
             stage: j.linearStage,
+            geometryPolicy: j.geometryPolicy,
           });
         }
         // Re-render display frame cleanly if screenshot requested

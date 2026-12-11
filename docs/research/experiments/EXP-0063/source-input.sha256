@@ -1,0 +1,6 @@
+f059386e848cdc0efaa2de1e53f07b6bb56149fdb9aa5298d20d713209e67999  web/src/rosse-core/camera.ts
+37d1344021ba1619f854e0ac2c77581a92f99e2bf1964f5fd151ee9ef194db09  web/src/photometric/renderer.ts
+ee2135cbc9f1eea744aba9b75d80d935a8072cfded92b2faa344130b6a0291cd  web/src/main.ts
+df2b489ba3d9a6d7d704f8b341b0bf04d40c8fb098467328fa58757f2c323d72  web/src/shaders/photometric/tile-cull-count.wgsl
+e70a290985207f02cb26e76b3d16cf1891cae45eae6dba408182acc51e7d24c7  web/src/shaders/photometric/splat-types.wgsl
+0845409ba72f1536582a9c24beb26ff441ed674a1dd9e842e20b039152236b21  web/src/shaders/photometric/tile-prefix-scatter.wgsl

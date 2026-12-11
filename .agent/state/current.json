@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0064",
+  "experiment": "EXP-0068",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -538,11 +538,12 @@
     {
       "id": "trace-projection-geometry-entry-points",
       "role": "architecture-critic",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Compare display and linear camera geometry policies and the admission effects with a deterministic fixture.",
       "artifacts": [
-        "docs/research/experiments/EXP-0061.md"
+        "docs/research/experiments/EXP-0061.md",
+        "docs/research/experiments/EXP-0063.md"
       ]
     },
     {
@@ -560,13 +561,62 @@
     {
       "id": "measure-m51-arm-tracer-width",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "find-resolved-arm-coverage"
       ],
       "action": "Measure DEV arm-normal profiles offset from independent continuum ridge tracks, with beam and sector sensitivity.",
       "artifacts": [
-        "docs/research/experiments/EXP-0060.md"
+        "docs/research/experiments/EXP-0060.md",
+        "docs/research/experiments/EXP-0065.md"
+      ]
+    },
+    {
+      "id": "expose-native-readback-geometry",
+      "role": "implementation",
+      "status": "done",
+      "after": [
+        "trace-projection-geometry-entry-points"
+      ],
+      "action": "Expose display geometry as an opt-in linear readback policy and retain the exact literal default.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0066.md"
+      ]
+    },
+    {
+      "id": "compare-synthetic-m51-arm-profiles",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "measure-m51-arm-tracer-width"
+      ],
+      "action": "Compare continuum and isolated model nebular morphology against the measured M51 arm-normal profiles.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0067.md"
+      ]
+    },
+    {
+      "id": "benchmark-diffuse-tile-support",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "test-conservative-subtile-support"
+      ],
+      "action": "Profile a finite-f32 conservative whole-tile support rejection on diffuse sources after exactness review.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0057.md"
+      ]
+    },
+    {
+      "id": "test-diffuse-ionization-response",
+      "role": "gas-dynamics",
+      "status": "pending",
+      "after": [
+        "compare-synthetic-m51-arm-profiles"
+      ],
+      "action": "Use survey-based leakage ranges to test a conserving diffuse line morphology hypothesis before changing the scene generator.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0067.md"
       ]
     }
   ]

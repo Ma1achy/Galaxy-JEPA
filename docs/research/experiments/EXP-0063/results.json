@@ -1,0 +1,317 @@
+{
+  "orbit": {
+    "inclDeg": 0,
+    "azDeg": 0,
+    "paDeg": 0,
+    "winding": 1,
+    "zoom": 16,
+    "width": 272,
+    "height": 272,
+    "baseScale256": 36,
+    "persp": 0,
+    "panGal": [
+      0,
+      0,
+      0
+    ],
+    "mode": "orbit",
+    "flyPos": [
+      0,
+      -5.2,
+      4.2
+    ],
+    "flyQuat": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fovYDeg": 55,
+    "flySpeed": 1.8,
+    "nearClip": 0.015,
+    "flyBankRad": 0,
+    "freeZeroGFly": false,
+    "autoPersp": true
+  },
+  "native": {
+    "inclDeg": 0,
+    "azDeg": 0,
+    "paDeg": 0,
+    "winding": 1,
+    "zoom": 16,
+    "width": 272,
+    "height": 272,
+    "baseScale256": 36,
+    "persp": 0,
+    "panGal": [
+      0,
+      0,
+      0
+    ],
+    "mode": "fly",
+    "flyPos": [
+      0,
+      0,
+      0.4268849171047036
+    ],
+    "flyQuat": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fovYDeg": 55,
+    "flySpeed": 1.8,
+    "nearClip": 0.015,
+    "flyBankRad": 0,
+    "freeZeroGFly": false,
+    "autoPersp": true
+  },
+  "spot": {
+    "pivot": {
+      "world": [
+        0,
+        0,
+        0
+      ],
+      "headlessLiteral": {
+        "accepted": true,
+        "centrePx": [
+          136,
+          136
+        ],
+        "scale": 612,
+        "depth": 0,
+        "tiles": [
+          144
+        ]
+      },
+      "displayAuto": {
+        "accepted": true,
+        "centrePx": [
+          136,
+          136
+        ],
+        "scale": 612,
+        "depth": 0.4268849171047036,
+        "tiles": [
+          144
+        ]
+      }
+    },
+    "twoTileMarker": {
+      "world": [
+        0.026143790849673203,
+        0,
+        0.2134424585523518
+      ],
+      "headlessLiteral": {
+        "accepted": true,
+        "centrePx": [
+          152,
+          136
+        ],
+        "scale": 612,
+        "depth": -0.2134424585523518,
+        "tiles": [
+          145
+        ]
+      },
+      "displayAuto": {
+        "accepted": true,
+        "centrePx": [
+          168,
+          136
+        ],
+        "scale": 1224,
+        "depth": 0.2134424585523518,
+        "tiles": [
+          146
+        ]
+      }
+    },
+    "viewerSide": {
+      "world": [
+        0,
+        0,
+        0.4768849171047036
+      ],
+      "headlessLiteral": {
+        "accepted": true,
+        "centrePx": [
+          136,
+          136
+        ],
+        "scale": 612,
+        "depth": -0.4768849171047036,
+        "tiles": [
+          144
+        ]
+      },
+      "displayAuto": {
+        "accepted": false,
+        "reason": "near-plane",
+        "depth": -0.04999999999999999,
+        "near": 0.015
+      }
+    },
+    "clippedBeforeEye": {
+      "world": [
+        0,
+        0,
+        0.4193849171047036
+      ],
+      "headlessLiteral": {
+        "accepted": true,
+        "centrePx": [
+          136,
+          136
+        ],
+        "scale": 612,
+        "depth": -0.4193849171047036,
+        "tiles": [
+          144
+        ]
+      },
+      "displayAuto": {
+        "accepted": false,
+        "reason": "near-plane",
+        "depth": 0.007500000000000007,
+        "near": 0.015
+      }
+    }
+  },
+  "capacity": {
+    "500": {
+      "headlessLiteral": [
+        {
+          "tile": [
+            8,
+            8
+          ],
+          "raw": 1026,
+          "local": 1024,
+          "cap": 211,
+          "passingRank": 175,
+          "retainedCount": 175,
+          "saturatedAtomicIdentities": false
+        },
+        {
+          "tile": [
+            9,
+            8
+          ],
+          "raw": 1,
+          "local": 1,
+          "cap": 1,
+          "passingRank": 1,
+          "retainedCount": 1,
+          "saturatedAtomicIdentities": false
+        }
+      ],
+      "displayAuto": [
+        {
+          "tile": [
+            8,
+            8
+          ],
+          "raw": 1,
+          "local": 1,
+          "cap": 1,
+          "passingRank": 1,
+          "retainedCount": 1,
+          "saturatedAtomicIdentities": false
+        },
+        {
+          "tile": [
+            10,
+            8
+          ],
+          "raw": 1,
+          "local": 1,
+          "cap": 1,
+          "passingRank": 1,
+          "retainedCount": 1,
+          "saturatedAtomicIdentities": false
+        }
+      ]
+    },
+    "33554432": {
+      "headlessLiteral": [
+        {
+          "tile": [
+            8,
+            8
+          ],
+          "raw": 1026,
+          "local": 1024,
+          "cap": 1024,
+          "passingRank": 1024,
+          "retainedCount": 1024,
+          "saturatedAtomicIdentities": false
+        },
+        {
+          "tile": [
+            9,
+            8
+          ],
+          "raw": 1,
+          "local": 1,
+          "cap": 1,
+          "passingRank": 1,
+          "retainedCount": 1,
+          "saturatedAtomicIdentities": false
+        }
+      ],
+      "displayAuto": [
+        {
+          "tile": [
+            8,
+            8
+          ],
+          "raw": 1,
+          "local": 1,
+          "cap": 1,
+          "passingRank": 1,
+          "retainedCount": 1,
+          "saturatedAtomicIdentities": false
+        },
+        {
+          "tile": [
+            10,
+            8
+          ],
+          "raw": 1,
+          "local": 1,
+          "cap": 1,
+          "passingRank": 1,
+          "retainedCount": 1,
+          "saturatedAtomicIdentities": false
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "explicitOrthoMatches": true,
+    "explicitWeakMatches": true,
+    "literalFly": {
+      "accepted": false,
+      "reason": "near-plane",
+      "depth": 0.006000000000000005,
+      "near": 0.015
+    },
+    "adaptiveFly": {
+      "accepted": true,
+      "centrePx": [
+        136,
+        136
+      ],
+      "scale": 43542.26154467973,
+      "depth": 0.006000000000000005,
+      "tiles": [
+        144
+      ]
+    },
+    "cpuHelperFly": null
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "view": "auto_wide",
+    "restoredBaselineExact": true,
+    "relativeL1": 0,
+    "baselineSHA": "690016760700029f83f3b11bda9db272bec06c9864a7ee0666a7cfccd6d43d25",
+    "candidateSHA": "690016760700029f83f3b11bda9db272bec06c9864a7ee0666a7cfccd6d43d25"
+  },
+  {
+    "view": "auto_near",
+    "restoredBaselineExact": true,
+    "relativeL1": 0,
+    "baselineSHA": "b8b82750afcb087d6ab3ebfa0df0cf2d6e9d4662a789ad55c214428ba7fa6734",
+    "candidateSHA": "b8b82750afcb087d6ab3ebfa0df0cf2d6e9d4662a789ad55c214428ba7fa6734"
+  },
+  {
+    "view": "explicit_ortho",
+    "restoredBaselineExact": true,
+    "relativeL1": 0,
+    "baselineSHA": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8",
+    "candidateSHA": "01fabb7036a8094dc8353f72456363a630467ea850538cac5ebba82c69b00dd8"
+  },
+  {
+    "view": "explicit_weak",
+    "restoredBaselineExact": true,
+    "relativeL1": 0,
+    "baselineSHA": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c",
+    "candidateSHA": "24d7e67ff23bc553f99ba46c6d6ef196ca0e90262c2089444f962dc87aa8e09c"
+  },
+  {
+    "view": "auto_scene",
+    "restoredBaselineExact": true,
+    "relativeL1": 0,
+    "baselineSHA": "05533b70c02d534026a54b825d0ab471a5db1bf44e6acf2d0d54933dc29a817f",
+    "candidateSHA": "05533b70c02d534026a54b825d0ab471a5db1bf44e6acf2d0d54933dc29a817f"
+  }
+]

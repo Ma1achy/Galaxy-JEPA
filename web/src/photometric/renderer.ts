@@ -21,7 +21,9 @@ import {
   cameraRotationMatrix,
   cameraScalePx,
   projectPoint3DToScreen,
+  resolveCameraGeometry,
   toUnifiedPinholeCamera,
+  type CameraGeometryPolicy,
   type CameraState,
 } from '../rosse-core/camera';
 import {
@@ -1816,11 +1818,8 @@ export class PhotometricGalaxyRenderer {
     const w = Math.max(64, Math.floor(camera.width));
     const h = Math.max(64, Math.floor(camera.height));
     const { tilesX, tilesY, numTiles, halfW, halfH } = this.ensureViewportBuffers(w, h);
-    // Unify Orbit & Fly into the exact same 3D pinhole camera for all interactive/Mode A display renders!
-    const effCam =
-      obs.presentMode === 1
-        ? toUnifiedPinholeCamera(camera, data.structureCtx.anchors)
-        : camera;
+    const geometryPolicy = obs.presentMode === 1 ? 'native' : 'literal';
+    const effCam = resolveCameraGeometry(camera, geometryPolicy, data.structureCtx.anchors);
 
     const tCpu0 = performance.now();
     const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
@@ -2477,6 +2476,7 @@ export class PhotometricGalaxyRenderer {
     ones.fill(1.0);
     this.device.queue.writeBuffer(this.lodWeightsBuf!, 0, ones);
 
+    // Raw parity fixtures (Mode 0) and physical fixture probes keep their literal input geometry.
     const dummyParams = { seed } as ProceduralGalaxyParams;
     const linearObs: ObsState = {
       ...fix.obs,
@@ -2549,6 +2549,7 @@ export class PhotometricGalaxyRenderer {
     camera: CameraState,
     obs: ObsState,
     stage: LinearSceneStage = 'scene',
+    geometryPolicy: CameraGeometryPolicy = 'literal',
   ): Promise<Float32Array> {
     if (stage !== 'scene' && stage !== 'raster') {
       throw new RangeError(`Unknown linear readback stage: ${stage}`);
@@ -2565,7 +2566,6 @@ export class PhotometricGalaxyRenderer {
 
     const w = Math.max(32, Math.floor(camera.width));
     const h = Math.max(32, Math.floor(camera.height));
-    const camLocal: CameraState = { ...camera, width: w, height: h };
     const linearSceneObs: ObsState = {
       ...obs,
       presentMode: 2,
@@ -2577,6 +2577,7 @@ export class PhotometricGalaxyRenderer {
     // Warm-up hierarchy spawns (up to 3 passes) so L0..L2 children are fully resident
     this.rebuildModelIfNeeded(params, false);
     const data = this.currentData!;
+    const camLocal = resolveCameraGeometry({ ...camera, width: w, height: h }, geometryPolicy, data.structureCtx.anchors);
     const { tilesX, tilesY, numTiles, halfW, halfH } = this.ensureViewportBuffers(w, h);
     const macroAndLodSlots = data.count + this.hierarchy.childPoolCapacity;
 

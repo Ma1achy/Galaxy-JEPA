@@ -1,0 +1,1439 @@
+{
+  "exactness_tolerance_l1": 1e-05,
+  "scenes": {
+    "7": {
+      "control": {
+        "integrated_linear": [
+          481461.72806119605,
+          481461.72806119605,
+          423935.83361984626
+        ]
+      },
+      "probe": {
+        "integrated_linear": [
+          481461.72806119605,
+          161337.47577160582,
+          423935.83361984626
+        ]
+      },
+      "untouched_channel_bitwise": [
+        true,
+        true
+      ],
+      "untouched_channel_relative_l1": [
+        0.0,
+        0.0
+      ],
+      "control_f657_duplicate_relative_l1": 0.0,
+      "probe_nebular_fraction": 0.33509927449747173,
+      "measurement_primary": [
+        {
+          "radial_band_arcsec": [
+            65,
+            95
+          ],
+          "n_per_arm": [
+            60,
+            60
+          ],
+          "n_radial_blocks_per_arm": [
+            6,
+            6
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 13.288090783931136,
+              "bounded_contrast": 0.31110966948059793,
+              "cross_peak_arcsec": 0.0,
+              "amplitude": 0.34480270670702323,
+              "background_at_peak": 0.38174842168028317,
+              "angular_peak_deg": -0.5
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 4.439430763274784,
+              "bounded_contrast": 0.9963875776063021,
+              "cross_peak_arcsec": 3.5,
+              "amplitude": 0.1358902614896873,
+              "background_at_peak": 0.0002463363829114127,
+              "angular_peak_deg": 8.5
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -8.848660020656352,
+              "bounded_contrast": 0.6852779081257042,
+              "cross_peak_arcsec": 3.5,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 9.0
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 13.937081321356459,
+                "bounded_contrast": 0.2920456571697202,
+                "cross_peak_arcsec": 0.5,
+                "amplitude": 0.3336388293924224,
+                "background_at_peak": 0.40439063620095156,
+                "angular_peak_deg": 1.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.851297984685246,
+                "bounded_contrast": 0.9988951418262763,
+                "cross_peak_arcsec": 3.0,
+                "amplitude": 0.36836741290437214,
+                "background_at_peak": 0.00020372195741025987,
+                "angular_peak_deg": 5.0
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 11.430250842553665,
+                "bounded_contrast": 0.33565081805226243,
+                "cross_peak_arcsec": 0.0,
+                "amplitude": 0.3682024630471239,
+                "background_at_peak": 0.36438910909850825,
+                "angular_peak_deg": -1.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.359413795522178,
+                "bounded_contrast": 0.9839813776381285,
+                "cross_peak_arcsec": 3.0,
+                "amplitude": 0.03574244814304459,
+                "background_at_peak": 0.00029093273109827224,
+                "angular_peak_deg": 9.5
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                8.88098190661856,
+                14.425458868562174
+              ],
+              "bounded_contrast": [
+                0.26428065366660025,
+                0.3518502226871314
+              ],
+              "cross_peak_arcsec": [
+                -0.5,
+                1.0
+              ],
+              "amplitude": [
+                0.2910637852196642,
+                0.4374263111930787
+              ],
+              "background_at_peak": [
+                0.35807619474076213,
+                0.42956327469715216
+              ],
+              "angular_peak_deg": [
+                -2.0124999999999993,
+                2.0
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                3.569071048451336,
+                5.337132025035943
+              ],
+              "bounded_contrast": [
+                0.9761308670449271,
+                0.9983026131101923
+              ],
+              "cross_peak_arcsec": [
+                2.5,
+                4.0
+              ],
+              "amplitude": [
+                0.04403992011766667,
+                0.2833250156086498
+              ],
+              "background_at_peak": [
+                0.00018512069007428633,
+                0.0012890180137332871
+              ],
+              "angular_peak_deg": [
+                2.4875000000000007,
+                13.0
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -10.413942038133968,
+                -4.308057296062887
+              ],
+              "bounded_contrast": [
+                0.6395290568142848,
+                0.7238678272799522
+              ],
+              "cross_peak_arcsec": [
+                2.0,
+                4.0
+              ],
+              "angular_peak_deg": [
+                2.5,
+                13.5
+              ]
+            }
+          }
+        },
+        {
+          "radial_band_arcsec": [
+            95,
+            125
+          ],
+          "n_per_arm": [
+            60,
+            60
+          ],
+          "n_radial_blocks_per_arm": [
+            6,
+            6
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 11.654715978293952,
+              "bounded_contrast": 0.43695814041323305,
+              "cross_peak_arcsec": 0.0,
+              "amplitude": 0.4387230199682891,
+              "background_at_peak": 0.28265799645345946,
+              "angular_peak_deg": -0.5
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 4.282728638608018,
+              "bounded_contrast": 0.9983605336617118,
+              "cross_peak_arcsec": 5.0,
+              "amplitude": 0.08759454948218749,
+              "background_at_peak": 7.19220714619283e-05,
+              "angular_peak_deg": 10.0
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -7.371987339685934,
+              "bounded_contrast": 0.5614023932484788,
+              "cross_peak_arcsec": 5.0,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 10.5
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 11.059074848888859,
+                "bounded_contrast": 0.4748162359604726,
+                "cross_peak_arcsec": 0.0,
+                "amplitude": 0.42503774707205005,
+                "background_at_peak": 0.23506243780252986,
+                "angular_peak_deg": 0.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 2.7089877214996743,
+                "bounded_contrast": 0.997481506802878,
+                "cross_peak_arcsec": 4.5,
+                "amplitude": 0.054226265057972955,
+                "background_at_peak": 6.845664742776321e-05,
+                "angular_peak_deg": 10.5
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 9.820483088945542,
+                "bounded_contrast": 0.4894181953617739,
+                "cross_peak_arcsec": -0.5,
+                "amplitude": 0.5610700459437926,
+                "background_at_peak": 0.2926660260093888,
+                "angular_peak_deg": -0.5
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.040215531781509,
+                "bounded_contrast": 0.998973703922281,
+                "cross_peak_arcsec": 5.5,
+                "amplitude": 0.14854802680352744,
+                "background_at_peak": 7.630544060507012e-05,
+                "angular_peak_deg": 8.0
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                7.987700034868753,
+                13.862986838898141
+              ],
+              "bounded_contrast": [
+                0.3744448947870561,
+                0.5487706363996049
+              ],
+              "cross_peak_arcsec": [
+                -1.0,
+                0.5
+              ],
+              "amplitude": [
+                0.3574068360023967,
+                0.6230214687326365
+              ],
+              "background_at_peak": [
+                0.21895492490090213,
+                0.32110675315225673
+              ],
+              "angular_peak_deg": [
+                -1.5000000000000002,
+                1.5000000000000002
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                2.985157119550945,
+                6.198766349747017
+              ],
+              "bounded_contrast": [
+                0.9868509783749129,
+                0.999262792972923
+              ],
+              "cross_peak_arcsec": [
+                3.0,
+                5.5
+              ],
+              "amplitude": [
+                0.01056548769609239,
+                0.1750520805853408
+              ],
+              "background_at_peak": [
+                4.519833914258343e-05,
+                9.564553130236343e-05
+              ],
+              "angular_peak_deg": [
+                6.5,
+                11.0
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -9.348169257186674,
+                -3.8059369002186014
+              ],
+              "bounded_contrast": [
+                0.4492171146868461,
+                0.6239877017931043
+              ],
+              "cross_peak_arcsec": [
+                3.0,
+                6.5
+              ],
+              "angular_peak_deg": [
+                6.499999999999999,
+                12.0
+              ]
+            }
+          }
+        },
+        {
+          "radial_band_arcsec": [
+            125,
+            152
+          ],
+          "n_per_arm": [
+            29,
+            28
+          ],
+          "n_radial_blocks_per_arm": [
+            3,
+            3
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 9.873774560574816,
+              "bounded_contrast": 0.6281022959550854,
+              "cross_peak_arcsec": -1.5,
+              "amplitude": 0.6163615098173046,
+              "background_at_peak": 0.18247300785149825,
+              "angular_peak_deg": 2.5
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 5.080412616339167,
+              "bounded_contrast": 0.9994770542541032,
+              "cross_peak_arcsec": 1.0,
+              "amplitude": 0.2067340040132741,
+              "background_at_peak": 5.40836167628024e-05,
+              "angular_peak_deg": 4.5
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -4.793361944235649,
+              "bounded_contrast": 0.3713747582990178,
+              "cross_peak_arcsec": 2.5,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 2.0
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 8.908928980807001,
+                "bounded_contrast": 0.5046003091340271,
+                "cross_peak_arcsec": -2.0,
+                "amplitude": 0.6032927218782238,
+                "background_at_peak": 0.29614629887273825,
+                "angular_peak_deg": -1.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.84636188692189,
+                "bounded_contrast": 0.9992451573679401,
+                "cross_peak_arcsec": -1.5,
+                "amplitude": 0.937457606568664,
+                "background_at_peak": 0.0003540837611116307,
+                "angular_peak_deg": 4.0
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 14.037227342407707,
+                "bounded_contrast": 0.6017570750332661,
+                "cross_peak_arcsec": 7.0,
+                "amplitude": 0.44972017991665436,
+                "background_at_peak": 0.14881244217749612,
+                "angular_peak_deg": 1.5000000000000002
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.643242678711336,
+                "bounded_contrast": 0.9994998087746456,
+                "cross_peak_arcsec": 9.0,
+                "amplitude": 0.41190113818318225,
+                "background_at_peak": 0.00010306622033540356,
+                "angular_peak_deg": 6.5
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                7.766599285145307,
+                16.217104430778278
+              ],
+              "bounded_contrast": [
+                0.5222326543250916,
+                0.666182461025575
+              ],
+              "cross_peak_arcsec": [
+                -4.5,
+                7.5
+              ],
+              "amplitude": [
+                0.34579117019137884,
+                0.8899146052088905
+              ],
+              "background_at_peak": [
+                0.14663833855380984,
+                0.2886369700016101
+              ],
+              "angular_peak_deg": [
+                -1.5000000000000002,
+                4.0
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                3.4360411530313426,
+                12.246276259219908
+              ],
+              "bounded_contrast": [
+                0.9923161565201256,
+                0.9998947158542244
+              ],
+              "cross_peak_arcsec": [
+                -0.5,
+                9.5
+              ],
+              "amplitude": [
+                0.06300347389338086,
+                2.6882192929801563
+              ],
+              "background_at_peak": [
+                3.50831089788423e-05,
+                0.010407904656996224
+              ],
+              "angular_peak_deg": [
+                1.5000000000000002,
+                13.0
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -10.289768298084507,
+                -1.4744607867129538
+              ],
+              "bounded_contrast": [
+                0.33324472304860286,
+                0.4774397410349456
+              ],
+              "cross_peak_arcsec": [
+                0.0,
+                10.5
+              ],
+              "angular_peak_deg": [
+                -1.5000000000000002,
+                11.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "628": {
+      "control": {
+        "integrated_linear": [
+          498505.2454604527,
+          498505.2454604527,
+          430238.7366005073
+        ]
+      },
+      "probe": {
+        "integrated_linear": [
+          498505.2454604527,
+          173325.14059066394,
+          430238.7366005073
+        ]
+      },
+      "untouched_channel_bitwise": [
+        true,
+        true
+      ],
+      "untouched_channel_relative_l1": [
+        0.0,
+        0.0
+      ],
+      "control_f657_duplicate_relative_l1": 0.0,
+      "probe_nebular_fraction": 0.34768970270427,
+      "measurement_primary": [
+        {
+          "radial_band_arcsec": [
+            65,
+            95
+          ],
+          "n_per_arm": [
+            60,
+            60
+          ],
+          "n_radial_blocks_per_arm": [
+            6,
+            6
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 11.027647782396087,
+              "bounded_contrast": 0.4728955666579263,
+              "cross_peak_arcsec": 0.0,
+              "amplitude": 0.7345957452112799,
+              "background_at_peak": 0.4094018862891786,
+              "angular_peak_deg": 0.5
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 6.021857080026379,
+              "bounded_contrast": 0.9982437500547974,
+              "cross_peak_arcsec": 6.0,
+              "amplitude": 0.3888547727279154,
+              "background_at_peak": 0.00034206383624127374,
+              "angular_peak_deg": 12.5
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -5.005790702369708,
+              "bounded_contrast": 0.5253481833968711,
+              "cross_peak_arcsec": 6.0,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 12.0
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 10.55905241954495,
+                "bounded_contrast": 0.5601776879457746,
+                "cross_peak_arcsec": -0.5,
+                "amplitude": 0.9381376202708527,
+                "background_at_peak": 0.368288371753675,
+                "angular_peak_deg": -0.5
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 6.872313742673723,
+                "bounded_contrast": 0.9995831776963295,
+                "cross_peak_arcsec": 4.5,
+                "amplitude": 1.3376284974679795,
+                "background_at_peak": 0.0002788929446847431,
+                "angular_peak_deg": 7.499999999999999
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 12.483607287419627,
+                "bounded_contrast": 0.4272222422808526,
+                "cross_peak_arcsec": -0.5,
+                "amplitude": 0.614937128023974,
+                "background_at_peak": 0.4122237496898346,
+                "angular_peak_deg": 0.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 7.149769013451433,
+                "bounded_contrast": 0.9905512160690699,
+                "cross_peak_arcsec": 8.0,
+                "amplitude": 0.17070076389884073,
+                "background_at_peak": 0.0008141500453280857,
+                "angular_peak_deg": 12.5
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                8.785100012379266,
+                14.51637276620917
+              ],
+              "bounded_contrast": [
+                0.39254654930736294,
+                0.566050959742739
+              ],
+              "cross_peak_arcsec": [
+                -1.0,
+                0.5
+              ],
+              "amplitude": [
+                0.5662804205035786,
+                0.9976409712456036
+              ],
+              "background_at_peak": [
+                0.37744276113185715,
+                0.4449231219321033
+              ],
+              "angular_peak_deg": [
+                -2.0,
+                1.0
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                3.828300770666095,
+                9.788813085563406
+              ],
+              "bounded_contrast": [
+                0.9645070754495125,
+                0.9997090274822555
+              ],
+              "cross_peak_arcsec": [
+                3.0,
+                8.5
+              ],
+              "amplitude": [
+                0.11455310195213587,
+                1.3126236976675323
+              ],
+              "background_at_peak": [
+                0.0001265651347815712,
+                0.0035296538158844618
+              ],
+              "angular_peak_deg": [
+                6.000000000000001,
+                13.0
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -9.274610756742469,
+                -0.1670867152223842
+              ],
+              "bounded_contrast": [
+                0.43144047869725,
+                0.5980054627378089
+              ],
+              "cross_peak_arcsec": [
+                3.0,
+                9.0
+              ],
+              "angular_peak_deg": [
+                6.000000000000001,
+                14.000000000000002
+              ]
+            }
+          }
+        },
+        {
+          "radial_band_arcsec": [
+            95,
+            125
+          ],
+          "n_per_arm": [
+            60,
+            60
+          ],
+          "n_radial_blocks_per_arm": [
+            6,
+            6
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 9.920846288099044,
+              "bounded_contrast": 0.610298570757526,
+              "cross_peak_arcsec": -0.5,
+              "amplitude": 0.750289526933215,
+              "background_at_peak": 0.2395457854576074,
+              "angular_peak_deg": 0.0
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 5.275684673866304,
+              "bounded_contrast": 0.9999109064616664,
+              "cross_peak_arcsec": 2.0,
+              "amplitude": 1.275617427652063,
+              "background_at_peak": 5.682969825361863e-05,
+              "angular_peak_deg": 2.0
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -4.64516161423274,
+              "bounded_contrast": 0.38961233570414033,
+              "cross_peak_arcsec": 2.5,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 2.0
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 9.809437399800927,
+                "bounded_contrast": 0.6213212005078861,
+                "cross_peak_arcsec": -1.5,
+                "amplitude": 0.7585581621701089,
+                "background_at_peak": 0.2311605446270903,
+                "angular_peak_deg": -2.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.405715063443974,
+                "bounded_contrast": 0.9983517483894815,
+                "cross_peak_arcsec": 2.0,
+                "amplitude": 1.4964257937473877,
+                "background_at_peak": 0.0012352791631528505,
+                "angular_peak_deg": 2.0
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 9.365941007254351,
+                "bounded_contrast": 0.6035215540245934,
+                "cross_peak_arcsec": 0.0,
+                "amplitude": 0.7619169577805337,
+                "background_at_peak": 0.25026749199650433,
+                "angular_peak_deg": 0.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.467884334309868,
+                "bounded_contrast": 0.9999400178205968,
+                "cross_peak_arcsec": 2.5,
+                "amplitude": 1.1767841558046739,
+                "background_at_peak": 3.529515625646598e-05,
+                "angular_peak_deg": 6.5
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                7.037871463963474,
+                11.692768363283083
+              ],
+              "bounded_contrast": [
+                0.5046505963736931,
+                0.6750471139617826
+              ],
+              "cross_peak_arcsec": [
+                -0.5,
+                0.5
+              ],
+              "amplitude": [
+                0.5308644263770848,
+                0.9879973474614765
+              ],
+              "background_at_peak": [
+                0.22214721737282037,
+                0.26864160122389846
+              ],
+              "angular_peak_deg": [
+                -2.5,
+                1.0
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                4.659949165998734,
+                7.481724415458884
+              ],
+              "bounded_contrast": [
+                0.99929485047772,
+                0.9999478107431748
+              ],
+              "cross_peak_arcsec": [
+                1.0,
+                3.5
+              ],
+              "amplitude": [
+                0.5583442074581182,
+                1.7003351482787352
+              ],
+              "background_at_peak": [
+                3.812083683599723e-05,
+                0.0004866047464346521
+              ],
+              "angular_peak_deg": [
+                1.0,
+                7.012499999999932
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -6.045026486303363,
+                -1.4036614844946105
+              ],
+              "bounded_contrast": [
+                0.3246654975891032,
+                0.4951818440966119
+              ],
+              "cross_peak_arcsec": [
+                0.5,
+                4.0
+              ],
+              "angular_peak_deg": [
+                0.5,
+                8.0
+              ]
+            }
+          }
+        },
+        {
+          "radial_band_arcsec": [
+            125,
+            152
+          ],
+          "n_per_arm": [
+            20,
+            20
+          ],
+          "n_radial_blocks_per_arm": [
+            2,
+            2
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 10.549020296637483,
+              "bounded_contrast": 0.573137040671712,
+              "cross_peak_arcsec": 0.5,
+              "amplitude": 0.5078842962840404,
+              "background_at_peak": 0.1891318989382419,
+              "angular_peak_deg": -1.5000000000000002
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 5.715809637622711,
+              "bounded_contrast": 0.9999361873177623,
+              "cross_peak_arcsec": 4.0,
+              "amplitude": 1.220959304863336,
+              "background_at_peak": 3.8958830140637995e-05,
+              "angular_peak_deg": 2.5
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -4.833210659014772,
+              "bounded_contrast": 0.42679914664605034,
+              "cross_peak_arcsec": 3.5,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 4.0
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 8.70702107362908,
+                "bounded_contrast": 0.6696818841009043,
+                "cross_peak_arcsec": 0.5,
+                "amplitude": 0.6746523986910216,
+                "background_at_peak": 0.16638490193117259,
+                "angular_peak_deg": -0.5
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.45800427251639,
+                "bounded_contrast": 0.9999673844939374,
+                "cross_peak_arcsec": 4.0,
+                "amplitude": 2.5713656276740884,
+                "background_at_peak": 4.1934563326457356e-05,
+                "angular_peak_deg": 4.5
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 10.996094775870308,
+                "bounded_contrast": 0.5449313473731864,
+                "cross_peak_arcsec": -1.0,
+                "amplitude": 0.4683595676344161,
+                "background_at_peak": 0.1955620266806826,
+                "angular_peak_deg": -1.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.822196655180953,
+                "bounded_contrast": 0.9999544158673512,
+                "cross_peak_arcsec": 4.0,
+                "amplitude": 0.7591128579387755,
+                "background_at_peak": 1.7302539327041978e-05,
+                "angular_peak_deg": 8.0
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                7.79695408276396,
+                14.246891968858465
+              ],
+              "bounded_contrast": [
+                0.5110820361714606,
+                0.6705526783812735
+              ],
+              "cross_peak_arcsec": [
+                0.0,
+                0.5
+              ],
+              "amplitude": [
+                0.36388744864821937,
+                0.8028621152986924
+              ],
+              "background_at_peak": [
+                0.17354355937004934,
+                0.197225946627198
+              ],
+              "angular_peak_deg": [
+                -2.5,
+                -0.5
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                4.685280691821168,
+                5.986688815342555
+              ],
+              "bounded_contrast": [
+                0.9998446023510743,
+                0.9999695564538785
+              ],
+              "cross_peak_arcsec": [
+                3.5,
+                4.5
+              ],
+              "amplitude": [
+                0.4859907782897215,
+                2.3932158981945877
+              ],
+              "background_at_peak": [
+                2.9458483907916286e-05,
+                9.183304733849433e-05
+              ],
+              "angular_peak_deg": [
+                2.5,
+                5.0
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -8.450919223571022,
+                -2.6134137303083316
+              ],
+              "bounded_contrast": [
+                0.329413882026832,
+                0.48877943724289774
+              ],
+              "cross_peak_arcsec": [
+                3.5,
+                4.5
+              ],
+              "angular_peak_deg": [
+                4.0,
+                5.5
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "941": {
+      "control": {
+        "integrated_linear": [
+          484392.6173296685,
+          484392.6173296685,
+          418227.5880037425
+        ]
+      },
+      "probe": {
+        "integrated_linear": [
+          484392.6173296685,
+          168202.85744618913,
+          418227.5880037425
+        ]
+      },
+      "untouched_channel_bitwise": [
+        true,
+        true
+      ],
+      "untouched_channel_relative_l1": [
+        0.0,
+        0.0
+      ],
+      "control_f657_duplicate_relative_l1": 0.0,
+      "probe_nebular_fraction": 0.3472448824126348,
+      "measurement_primary": [
+        {
+          "radial_band_arcsec": [
+            65,
+            95
+          ],
+          "n_per_arm": [
+            60,
+            60
+          ],
+          "n_radial_blocks_per_arm": [
+            6,
+            6
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 11.924046470168511,
+              "bounded_contrast": 0.40662681419583036,
+              "cross_peak_arcsec": -0.5,
+              "amplitude": 0.6071220637018506,
+              "background_at_peak": 0.442973680699367,
+              "angular_peak_deg": -0.5
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 5.148743896334234,
+              "bounded_contrast": 0.999391477420023,
+              "cross_peak_arcsec": 4.5,
+              "amplitude": 0.4587762448491076,
+              "background_at_peak": 0.0001396728461545699,
+              "angular_peak_deg": 11.0
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -6.775302573834277,
+              "bounded_contrast": 0.5927646632241926,
+              "cross_peak_arcsec": 5.0,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 11.5
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 11.695737144990499,
+                "bounded_contrast": 0.44505769231927755,
+                "cross_peak_arcsec": -1.0,
+                "amplitude": 0.6653183493687256,
+                "background_at_peak": 0.4147926285881851,
+                "angular_peak_deg": -0.5
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 7.828337402077408,
+                "bounded_contrast": 0.9995060218200812,
+                "cross_peak_arcsec": 4.5,
+                "amplitude": 0.5717937058445964,
+                "background_at_peak": 0.00014129660449059282,
+                "angular_peak_deg": 10.0
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 13.078152873881677,
+                "bounded_contrast": 0.3700943058114287,
+                "cross_peak_arcsec": -0.5,
+                "amplitude": 0.5320198452376413,
+                "background_at_peak": 0.4527526155823443,
+                "angular_peak_deg": -0.5
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.408685383994567,
+                "bounded_contrast": 0.9987757347082241,
+                "cross_peak_arcsec": 4.0,
+                "amplitude": 0.1769096814824955,
+                "background_at_peak": 0.0001084249322904295,
+                "angular_peak_deg": 13.0
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                9.707902475533254,
+                13.964200417713172
+              ],
+              "bounded_contrast": [
+                0.31140803393028255,
+                0.4900005882717843
+              ],
+              "cross_peak_arcsec": [
+                -1.5,
+                0.5
+              ],
+              "amplitude": [
+                0.44772957072934083,
+                0.8084375822456851
+              ],
+              "background_at_peak": [
+                0.3884498863395317,
+                0.5019276961722495
+              ],
+              "angular_peak_deg": [
+                -2.5,
+                2.0
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                4.291160611258477,
+                8.622526380121375
+              ],
+              "bounded_contrast": [
+                0.9949113203284511,
+                0.9998638625303621
+              ],
+              "cross_peak_arcsec": [
+                -0.5,
+                5.5
+              ],
+              "amplitude": [
+                0.18247570246479816,
+                0.7765214616780641
+              ],
+              "background_at_peak": [
+                4.590221919123678e-05,
+                0.0009195975927457319
+              ],
+              "angular_peak_deg": [
+                8.0,
+                13.0
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -8.651056956802162,
+                -2.277537382714093
+              ],
+              "bounded_contrast": [
+                0.5095784778974869,
+                0.6841583634008043
+              ],
+              "cross_peak_arcsec": [
+                0.5,
+                6.0
+              ],
+              "angular_peak_deg": [
+                7.5,
+                15.0
+              ]
+            }
+          }
+        },
+        {
+          "radial_band_arcsec": [
+            95,
+            125
+          ],
+          "n_per_arm": [
+            60,
+            60
+          ],
+          "n_radial_blocks_per_arm": [
+            6,
+            6
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 10.100246099240564,
+              "bounded_contrast": 0.6047040992794258,
+              "cross_peak_arcsec": 0.5,
+              "amplitude": 0.7259074733949887,
+              "background_at_peak": 0.23726335647252927,
+              "angular_peak_deg": 0.0
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 7.235191074234938,
+              "bounded_contrast": 0.9997377741106396,
+              "cross_peak_arcsec": 4.5,
+              "amplitude": 0.4617709209675506,
+              "background_at_peak": 6.05600256223087e-05,
+              "angular_peak_deg": 4.0
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -2.865055025005627,
+              "bounded_contrast": 0.39503367483121377,
+              "cross_peak_arcsec": 4.0,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 4.0
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 9.544730707663835,
+                "bounded_contrast": 0.4608540061728275,
+                "cross_peak_arcsec": 0.0,
+                "amplitude": 0.39332539480991674,
+                "background_at_peak": 0.2300726564615474,
+                "angular_peak_deg": -1.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.3952994998062636,
+                "bounded_contrast": 0.9987458576534165,
+                "cross_peak_arcsec": 5.0,
+                "amplitude": 0.08616918236708887,
+                "background_at_peak": 5.4102061975477855e-05,
+                "angular_peak_deg": 12.5
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 9.657632273792167,
+                "bounded_contrast": 0.7002096373874954,
+                "cross_peak_arcsec": 1.5,
+                "amplitude": 1.2452677127178098,
+                "background_at_peak": 0.26657677873313956,
+                "angular_peak_deg": 1.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.425052708973955,
+                "bounded_contrast": 0.9998904968869419,
+                "cross_peak_arcsec": 2.5,
+                "amplitude": 3.479198638260398,
+                "background_at_peak": 0.00019051240261958968,
+                "angular_peak_deg": 3.0000000000000004
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                7.257649771186738,
+                11.836145848522701
+              ],
+              "bounded_contrast": [
+                0.49958311540231926,
+                0.6642657569823966
+              ],
+              "cross_peak_arcsec": [
+                -0.5,
+                1.5
+              ],
+              "amplitude": [
+                0.4479696455532454,
+                1.0210521085819142
+              ],
+              "background_at_peak": [
+                0.2229745850339364,
+                0.26500167486269194
+              ],
+              "angular_peak_deg": [
+                -1.0,
+                2.0
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                4.671374882631471,
+                8.426015407757886
+              ],
+              "bounded_contrast": [
+                0.998311948109408,
+                0.9999339725439566
+              ],
+              "cross_peak_arcsec": [
+                1.0,
+                6.0
+              ],
+              "amplitude": [
+                0.07271799481334897,
+                1.8811321805380052
+              ],
+              "background_at_peak": [
+                5.062163934333073e-05,
+                9.324338942311957e-05
+              ],
+              "angular_peak_deg": [
+                -1.5000000000000002,
+                11.5
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -6.2231143550304,
+                0.35107387062339324
+              ],
+              "bounded_contrast": [
+                0.33563262608492644,
+                0.49929060110004136
+              ],
+              "cross_peak_arcsec": [
+                0.5,
+                6.0
+              ],
+              "angular_peak_deg": [
+                -1.0,
+                12.0
+              ]
+            }
+          }
+        },
+        {
+          "radial_band_arcsec": [
+            125,
+            152
+          ],
+          "n_per_arm": [
+            20,
+            20
+          ],
+          "n_radial_blocks_per_arm": [
+            2,
+            2
+          ],
+          "measurements": {
+            "I": {
+              "fwhm_arcsec": 8.353843475230317,
+              "bounded_contrast": 0.47434790574625235,
+              "cross_peak_arcsec": 0.5,
+              "amplitude": 0.2912918670455066,
+              "background_at_peak": 0.16139860437527026,
+              "angular_peak_deg": 1.5000000000000002
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": 3.8016239849306177,
+              "bounded_contrast": 0.9977037703850672,
+              "cross_peak_arcsec": 5.5,
+              "amplitude": 0.03213493456161113,
+              "background_at_peak": 3.6979507647756886e-05,
+              "angular_peak_deg": 7.499999999999999
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": -4.552219490299699,
+              "bounded_contrast": 0.5233558646388148,
+              "cross_peak_arcsec": 5.0,
+              "amplitude": null,
+              "background_at_peak": null,
+              "angular_peak_deg": 5.999999999999999
+            }
+          },
+          "single_arm_sensitivity": {
+            "1": {
+              "I": {
+                "fwhm_arcsec": 11.269459400537698,
+                "bounded_contrast": 0.4308739666083999,
+                "cross_peak_arcsec": 0.0,
+                "amplitude": 0.24361495916782258,
+                "background_at_peak": 0.16089114930451284,
+                "angular_peak_deg": 0.0
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 4.333107275582185,
+                "bounded_contrast": 0.9948599137169292,
+                "cross_peak_arcsec": 9.0,
+                "amplitude": 0.022177147662511852,
+                "background_at_peak": 5.72907054179228e-05,
+                "angular_peak_deg": 13.0
+              }
+            },
+            "2": {
+              "I": {
+                "fwhm_arcsec": 5.753038637831143,
+                "bounded_contrast": 0.5446374382170758,
+                "cross_peak_arcsec": 0.5,
+                "amplitude": 0.41428452903133306,
+                "background_at_peak": 0.1731883003345338,
+                "angular_peak_deg": 3.5
+              },
+              "HA_SUB": {
+                "fwhm_arcsec": 5.295579570795897,
+                "bounded_contrast": 0.9998498569723782,
+                "cross_peak_arcsec": 4.5,
+                "amplitude": 0.1591622265286147,
+                "background_at_peak": 1.1950343547778332e-05,
+                "angular_peak_deg": 8.0
+              }
+            }
+          },
+          "radial_block_bootstrap_median_ci_95pct": {
+            "I": {
+              "fwhm_arcsec": [
+                7.599924890940869,
+                11.322928243376968
+              ],
+              "bounded_contrast": [
+                0.4566739881700048,
+                0.4954119105245893
+              ],
+              "cross_peak_arcsec": [
+                0.0,
+                1.0
+              ],
+              "amplitude": [
+                0.2773858863586865,
+                0.31370027440671694
+              ],
+              "background_at_peak": [
+                0.15322415281101245,
+                0.16801607224860765
+              ],
+              "angular_peak_deg": [
+                1.0,
+                3.0000000000000004
+              ]
+            },
+            "HA_SUB": {
+              "fwhm_arcsec": [
+                3.0662301891065606,
+                5.5514908160357805
+              ],
+              "bounded_contrast": [
+                0.9892296709976804,
+                0.9995714964423744
+              ],
+              "cross_peak_arcsec": [
+                -10.5,
+                7.5
+              ],
+              "amplitude": [
+                0.006444344545476952,
+                0.13777806561003073
+              ],
+              "background_at_peak": [
+                2.2861345970235296e-05,
+                4.978968098832763e-05
+              ],
+              "angular_peak_deg": [
+                0.0,
+                12.5
+              ]
+            },
+            "line_minus_continuum": {
+              "fwhm_arcsec": [
+                -7.846168477409755,
+                -2.477499735392607
+              ],
+              "bounded_contrast": [
+                0.4963757592262618,
+                0.5418918042688025
+              ],
+              "cross_peak_arcsec": [
+                -10.5,
+                6.5
+              ],
+              "angular_peak_deg": [
+                -1.0,
+                11.0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
