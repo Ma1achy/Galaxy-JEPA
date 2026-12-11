@@ -132,6 +132,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0130 | Orbit GPU timing attribution. | Two fixed 1440 × 900 orbit replays reproduce the performance failure. [Report](experiments/EXP-0130.md) |
 | EXP-0131 | Sky and god-ray GPU attribution. | Sky removal reduces the fixed orbit GPU span by 8.59–8.71 ms while visibly removing diffuse sky and bright stars. [Report](experiments/EXP-0131.md) |
 | EXP-0133 | Independent birth-site eligibility. | The approved M51 line-proxy and continuum tracks identify one local weak-line run across both grid offsets. [Report](experiments/EXP-0133.md) |
+| EXP-0134 | Portable and local task continuation. | Locked sync picks up new tracked tasks while preserving compatible local progress. [Report](experiments/EXP-0134.md) |
 
 ## Other negative or invalid results from the takeover
 

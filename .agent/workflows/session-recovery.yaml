@@ -20,4 +20,7 @@ steps:
   - id: resume-verified-next-action
     after: [reconcile-evidence]
     skills: [recover-session]
-    action: Update local continuity notes and resume the exact authorised pending action.
+    action: >-
+      Run the agent controller sync after verifying the portable checkpoint.
+      Reconcile conflicting local claims, update continuity notes, and resume the
+      exact authorised pending action.

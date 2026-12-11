@@ -8,10 +8,13 @@ Run from the photometric working tree using the project Python environment. The 
 
 ```sh
 python -m tools.realism_loop.agent_controller check
+python -m tools.realism_loop.agent_controller sync
 python -m tools.realism_loop.agent_controller next
 python -m tools.realism_loop.agent_controller next --capability reason --capability source-read --capability shell
 python -m tools.realism_loop.agent_controller claim render-merger-continuity --owner local-render-session
 python -m tools.realism_loop.agent_controller finish render-merger-continuity --owner local-render-session --status done
 ```
+
+Run `sync` after verifying a new tracked checkpoint. It refreshes task definitions and adds newly published tasks under the local ownership lock. Compatible local claims and progress survive. If the checkpoint conflicts with an active owner or omits local-only work, the controller reports the affected task before writing anything.
 
 Inspect [repository configuration](repository.yaml) before using the [checkpoint skill](skills/checkpoint-git/SKILL.md). The configured target owns the photometric work. The upstream ink renderer is a distinct repository under the bridge contract.

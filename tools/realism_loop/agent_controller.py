@@ -71,7 +71,7 @@ def load_registry(root: Path) -> tuple[dict, dict, set]:
     return roles, workflows, capabilities
 
 
-def load_state(path: Path, roles: dict, workflows: dict) -> dict:
+def load_state(path: Path, roles: dict, workflows: dict, *, tracked: bool = False) -> dict:
     state = json.loads(path.read_text())
     if state["version"] != 1 or type(state["iteration"]) is not int or state["iteration"] < 0:
         raise ValueError("Invalid checkpoint version or iteration")
@@ -81,12 +81,19 @@ def load_state(path: Path, roles: dict, workflows: dict) -> dict:
         raise ValueError("Expected a full baseline commit SHA")
     if not re.fullmatch(r"EXP-[0-9]{4,}", state["experiment"]):
         raise ValueError("Expected a stable experiment identifier")
-    for task in graph(state["tasks"]).values():
+    tasks = graph(state["tasks"])
+    for task in tasks.values():
         if task["role"] not in roles or task["status"] not in {"pending", "running", "blocked", "done"}:
             raise ValueError(f"Invalid status or role for {task['id']}")
         owner = task.get("owner")
         if (task["status"] == "running") != bool(owner) or not task["action"].strip():
             raise ValueError(f"Invalid owner or action for {task['id']}")
+        if tracked and task["status"] == "running":
+            raise ValueError(f"Tracked task ownership is invalid: {task['id']}")
+        if tracked and task["status"] == "done":
+            unresolved = [key for key in task.get("after", []) if tasks[key]["status"] != "done"]
+            if unresolved:
+                raise ValueError(f"Tracked completion has unresolved dependencies: {task['id']}")
     return state
 
 
@@ -122,6 +129,42 @@ def reopen_task(state: dict, task_id: str, reason: str) -> None:
     task.setdefault("metadata", {})["reopened_reason"] = reason
 
 
+def sync_state(portable: dict, local: dict) -> dict:
+    """Refresh task definitions while retaining compatible local progress."""
+    local_tasks = graph(local["tasks"])
+    portable_tasks = graph(portable["tasks"])
+    local_only = local_tasks.keys() - portable_tasks.keys()
+    if local_only:
+        raise ValueError(f"Record local-only tasks before syncing: {sorted(local_only)}")
+
+    same_baseline = all(
+        local[key] == portable[key] for key in ("iteration", "workflow", "baseline_commit")
+    )
+    edges = {key: task.get("after", []) for key, task in portable_tasks.items()}
+    merged = {}
+    for task_id in TopologicalSorter(edges).static_order():
+        task = portable_tasks[task_id]
+        previous = local_tasks.get(task_id)
+        if previous is None:
+            merged[task_id] = task
+            continue
+        dependencies_done = all(merged[key]["status"] == "done" for key in edges[task_id])
+        same_work = same_baseline and all(
+            task.get(key, []) == previous.get(key, []) for key in ("role", "action", "after")
+        )
+        retain_local = same_work and dependencies_done and task["status"] == "pending"
+        if previous["status"] == "running" and not retain_local:
+            raise ValueError(f"Resolve the active local claim before syncing: {task_id}")
+        if retain_local:
+            task = {**task, "status": previous["status"]}
+            if "owner" in previous:
+                task["owner"] = previous["owner"]
+            if "metadata" in previous:
+                task["metadata"] = {**task.get("metadata", {}), **previous["metadata"]}
+        merged[task_id] = task
+    return {**portable, "tasks": [merged[key] for key in portable_tasks]}
+
+
 def write_state(path: Path, state: dict) -> None:
     temp_path = None
     try:
@@ -145,6 +188,7 @@ def main() -> None:
     parser.add_argument("--state", type=Path, help="Override the per-worktree local state file")
     command = parser.add_subparsers(dest="command", required=True)
     command.add_parser("check")
+    command.add_parser("sync", help="Refresh portable task definitions and keep compatible local progress")
     command.add_parser("next").add_argument("--capability", action="append")
     for name in ("claim", "finish"):
         sub = command.add_parser(name)
@@ -161,21 +205,24 @@ def main() -> None:
     path = args.state or portable.with_name("local.json")
     try:
         roles, workflows, capabilities = load_registry(root)
-        writable = args.command in {"claim", "finish", "reopen"}
+        writable = args.command in {"claim", "finish", "reopen", "sync"}
         if path.resolve() == portable.resolve() and writable:
             raise ValueError("Task ownership belongs in a local state file")
         if writable:
             with path.with_suffix(path.suffix + ".lock").open("a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
-                state = load_state(path if path.exists() else portable, roles, workflows)
-                if args.command == "reopen":
+                portable_state = load_state(portable, roles, workflows, tracked=True)
+                state = load_state(path, roles, workflows) if path.exists() else portable_state
+                if args.command == "sync":
+                    state = sync_state(portable_state, state)
+                elif args.command == "reopen":
                     reopen_task(state, args.task, args.reason)
                 else:
                     transition(state, args.task, args.owner, args.status if args.command == "finish" else "running")
                 write_state(path, state)
         else:
-            load_state(portable, roles, workflows)
-            state = load_state(path if path.exists() else portable, roles, workflows)
+            portable_state = load_state(portable, roles, workflows, tracked=True)
+            state = load_state(path, roles, workflows) if path.exists() else portable_state
             if args.command == "next":
                 available = set(args.capability or [])
                 if available - capabilities:
