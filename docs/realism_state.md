@@ -102,7 +102,7 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 
 ### Iteration 16 diagnostic checkpoint
 
-EXP-0045 independently checked 36 projected overlapping-emission rays in WebGPU. Reversing the input order preserved all results bitwise. EXP-0046 measured extractor and completeness sensitivity on bounded NGC 300 Field D DEV data. EXP-0047 improved phase-centroid accuracy in a centred PSF candidate and left the frozen cardinal gate open. EXP-0048 isolated a viewing-angle bias in the H II boundary-wall term and established a clipped analytic reference. EXP-0049 advances the wall to isolated GPU and paired native-view tests. The accepted generator, frozen gates and HOLDOUT access status are unchanged. See the [experiment index](research/EXPERIMENT_INDEX.md).
+EXP-0045 independently checked 36 projected overlapping-emission rays in WebGPU. Reversing the input order preserved all results bitwise. EXP-0046 measured extractor and completeness sensitivity on bounded NGC 300 Field D DEV data. EXP-0047 improved phase-centroid accuracy in a centred PSF candidate and left the frozen cardinal gate open. EXP-0048 isolated a viewing-angle bias in the H II boundary-wall term and established a clipped analytic reference. EXP-0049 rejected the isolated wall correction after three paired native-view tests. It mostly changed local emission intensity and added 5.28 ms to S5 median GPU time. EXP-0050 investigates spiral ridge regularity with the fixed visual archive and resolved DEV references. The accepted generator, frozen gates and HOLDOUT access status are unchanged. See the [experiment index](research/EXPERIMENT_INDEX.md).
 
 ## Next target
 

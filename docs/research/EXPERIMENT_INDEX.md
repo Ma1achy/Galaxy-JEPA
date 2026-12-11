@@ -57,6 +57,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 
 ## Other negative or invalid results from the takeover
 
+- **EXP-0049** · RQ-04. Clipped H II wall integral improved scalar integration in a numerical fixture. Three paired native views mainly changed emission intensity along existing filaments. Rejected for production given 5.28 ms additional S5 median GPU time. [Experiment record](experiments/EXP-0049.md)
+
 - Old headless native captures contained blank frames. The original six blank synthetic images cannot support the judge interpretation. A later Roman staging attempt passed HWC values to a CHW input. That corrupted batch was discarded and recorded before a pixel-verified repeat.
 - Dust detail octave gates, SBF grain, extended glare, god rays, no sky and direct in-scattering ablations individually failed to explain the S5 gradient deficit. This is evidence at the tested settings and views.
 - Hard allocation alone does not solve tile seams. One accepted-rank overshoot fixture depends on thread arrival ordering, and neighbouring tiles can choose different inclusion thresholds.

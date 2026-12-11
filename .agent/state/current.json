@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0049",
+  "experiment": "EXP-0050",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -369,13 +369,24 @@
     {
       "id": "measure-hii-wall-gpu-profile",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-overlapping-emission-gpu"
       ],
       "action": "Evaluate the finite H II wall integral against clipped rays, paired native DEV synthetic views and full-frame GPU cost in an isolated candidate.",
       "artifacts": [
-        "docs/research/experiments/EXP-0048.md"
+        "docs/research/experiments/EXP-0048.md",
+        "docs/research/experiments/EXP-0049.md"
+      ]
+    },
+    {
+      "id": "trace-spiral-ridge-regularity",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [],
+      "action": "Compare archived DEV visual baseline, resolved DEV spiral-arm references and intrinsic arm tracers. Test width and contrast with radius while isolating instrument and display effects.",
+      "artifacts": [
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
       ]
     }
   ]

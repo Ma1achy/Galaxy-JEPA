@@ -1,0 +1,278 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "views": {
+    "s4_concave_dust_filament": {
+      "display": {
+        "mean_rgb_8bit": [
+          [
+            72.14078944830247,
+            74.43318962191358,
+            84.9619849537037
+          ],
+          [
+            71.96157310956791,
+            74.35351032021605,
+            84.87141107253086
+          ]
+        ],
+        "mean_absolute_pixel_delta_8bit": 0.33659561471193417,
+        "fraction_pixel_channel_delta_gt_4_16_32": [
+          0.026753472222222224,
+          0.0012210648148148148,
+          0.0
+        ],
+        "detail": [
+          {
+            "hf_power_ratio_f0125": 0.179854,
+            "gradient_energy": 0.00024748,
+            "laplacian_variance": 0.00122969,
+            "resolved_features_per_mpix": 9136.285
+          },
+          {
+            "hf_power_ratio_f0125": 0.179897,
+            "gradient_energy": 0.000244,
+            "laplacian_variance": 0.00120628,
+            "resolved_features_per_mpix": 9029.707
+          }
+        ]
+      },
+      "linear_raster": {
+        "planar_band_integrated_sum": [
+          [
+            11374.905073862756,
+            10337.32518637681,
+            10218.804306299891
+          ],
+          [
+            11366.555936363642,
+            10327.531174943957,
+            10212.294743324615
+          ]
+        ],
+        "band_signed_delta_fraction": [
+          -0.0007339962351244764,
+          -0.0009474415534261521,
+          -0.0006370180678832226
+        ],
+        "band_absolute_l1_over_control": [
+          0.0017130773516066992,
+          0.003025225376077851,
+          0.0022891560368735646
+        ],
+        "all_rgb_l1_over_control": 0.0023222319385293377,
+        "fraction_pixel_change_gt_relative_one_percent": 0.11961130401234568
+      }
+    },
+    "s4_hii_starforming_complex": {
+      "display": {
+        "mean_rgb_8bit": [
+          [
+            46.06409722222222,
+            46.12468557098765,
+            50.30367717978395
+          ],
+          [
+            46.00838252314815,
+            46.10879340277778,
+            50.29030333719136
+          ]
+        ],
+        "mean_absolute_pixel_delta_8bit": 0.25362911522633746,
+        "fraction_pixel_channel_delta_gt_4_16_32": [
+          0.02015769675925926,
+          0.0006746720679012345,
+          0.0
+        ],
+        "detail": [
+          {
+            "hf_power_ratio_f0125": 0.223742,
+            "gradient_energy": 0.00014083,
+            "laplacian_variance": 0.0007383,
+            "resolved_features_per_mpix": 4091.435
+          },
+          {
+            "hf_power_ratio_f0125": 0.238767,
+            "gradient_energy": 0.00014113,
+            "laplacian_variance": 0.00073985,
+            "resolved_features_per_mpix": 4046.586
+          }
+        ]
+      },
+      "linear_raster": {
+        "planar_band_integrated_sum": [
+          [
+            3372.2689941541757,
+            2677.865042737263,
+            2326.1185422275594
+          ],
+          [
+            3369.572465057252,
+            2675.809001576534,
+            2325.010923258771
+          ]
+        ],
+        "band_signed_delta_fraction": [
+          -0.0007996186252040387,
+          -0.0007677911798825074,
+          -0.00047616617497387435
+        ],
+        "band_absolute_l1_over_control": [
+          0.0033396915349614724,
+          0.006972471789430993,
+          0.006152831582182498
+        ],
+        "all_rgb_l1_over_control": 0.00528230158920906,
+        "fraction_pixel_change_gt_relative_one_percent": 0.10005304783950618
+      },
+      "timing_control": {
+        "frames": 10,
+        "active_splats": [
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391
+        ],
+        "static_gpu_median_ms": 39.6705615,
+        "static_raster_median_ms": 29.0437855,
+        "gpu_min_max_ms": [
+          38.032753,
+          40.492008
+        ]
+      },
+      "timing_wall": {
+        "frames": 10,
+        "active_splats": [
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391,
+          35391
+        ],
+        "static_gpu_median_ms": 39.55523049999999,
+        "static_raster_median_ms": 28.319109499999996,
+        "gpu_min_max_ms": [
+          38.437246,
+          40.834626
+        ]
+      }
+    },
+    "s5_inside_arm_nebula_pillars": {
+      "display": {
+        "mean_rgb_8bit": [
+          [
+            82.6071590470679,
+            72.98983072916667,
+            75.76913966049382
+          ],
+          [
+            82.54872444058643,
+            73.01449122299383,
+            75.82192033179012
+          ]
+        ],
+        "mean_absolute_pixel_delta_8bit": 0.5263155864197531,
+        "fraction_pixel_channel_delta_gt_4_16_32": [
+          0.02820650077160494,
+          0.0001408179012345679,
+          0.0
+        ],
+        "detail": [
+          {
+            "hf_power_ratio_f0125": 0.130142,
+            "gradient_energy": 0.00069401,
+            "laplacian_variance": 0.00360564,
+            "resolved_features_per_mpix": 21011.285
+          },
+          {
+            "hf_power_ratio_f0125": 0.130216,
+            "gradient_energy": 0.00069327,
+            "laplacian_variance": 0.00360264,
+            "resolved_features_per_mpix": 21072.531
+          }
+        ]
+      },
+      "linear_raster": {
+        "planar_band_integrated_sum": [
+          [
+            11863.754082706786,
+            7489.890461012546,
+            5813.228476698427
+          ],
+          [
+            11859.020190705443,
+            7492.375181556366,
+            5817.074241886941
+          ]
+        ],
+        "band_signed_delta_fraction": [
+          -0.0003990214200615447,
+          0.00033174324200785414,
+          0.000661554109550293
+        ],
+        "band_absolute_l1_over_control": [
+          0.0033723959466008526,
+          0.0073369860430332785,
+          0.006549669138018321
+        ],
+        "all_rgb_l1_over_control": 0.005286203851961876,
+        "fraction_pixel_change_gt_relative_one_percent": 0.20368971836419753
+      },
+      "timing_control": {
+        "frames": 10,
+        "active_splats": [
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295
+        ],
+        "static_gpu_median_ms": 123.5990305,
+        "static_raster_median_ms": 108.9035255,
+        "gpu_min_max_ms": [
+          122.57804499999999,
+          125.663623
+        ]
+      },
+      "timing_wall": {
+        "frames": 10,
+        "active_splats": [
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295,
+          39295
+        ],
+        "static_gpu_median_ms": 128.8789085,
+        "static_raster_median_ms": 114.12519549999999,
+        "gpu_min_max_ms": [
+          125.07517499999999,
+          131.711948
+        ]
+      }
+    }
+  }
+}
