@@ -276,21 +276,34 @@ To place an artefact, ask which of these applies:
 
 ## Migration
 
+The owner decided on 2026-12-11 that the whole migration, including track U, comes before any optimisation-loop iterations.
+
+### How steps are executed
+
+1. **One branch and worktree per step**, named `arch/<step>`, branched from `feat/s0-photometric-splats`. WIP is committed there.
+2. **Fast-forward on pass only.** The feature branch fast-forwards only when the step passes its gate. The owner's live view (:5173) serves the feature worktree, so it never breaks mid-refactor.
+3. **Update the Status column on every merge.** This table is the handoff for Claude, Codex and Gemini.
+4. **J1–J4 preserve behaviour strictly.** No fixes, including the known-wrong artefact ordering. A failing test is never skipped. It is fixed, or retired with a stated reason in the commit.
+5. **Track steps declare their intended changes up front.** Each one says which golden scenes and taps must stay identical and which are meant to move. Re-anchoring the goldens happens only after someone has looked at a diff contact sheet.
+6. **GPU work is serial** through the lock at `datasets/splat_realism_bench/.gpu.lock`.
+
 ### Serial joints
 
 These come first. Their purpose is to make everything after them parallel.
 
-| # | Step | Gate |
-|---|---|---|
-| J0 | Golden harness: about 12 scenes (isolated, merger stages, star, each survey) at `raster` and `scene`, measuring flux, r50, colour and moments. The first output is the rerun variance. | Tolerances come from the measured variance |
-| J1 | `RendererSession` + headless entry | Goldens unchanged |
-| J2 | `P/renderer.ts` → pass graph, no behaviour change | Goldens unchanged; perf within noise |
-| J3 | Split `W/sky-and-lensing.wgsl` into stage passes with taps, keeping the current ordering | Display within tolerance |
-| J4 | Config codegen; ABI v2 (u32 meta word: frame id, emitter family, component, level, flags; wider index) | Goldens unchanged; drift test passes |
+| # | Step | Gate | Status |
+|---|---|---|---|
+| J0 | Golden harness covering isolated, barred, elliptical and irregular galaxies, merger stages, star, artefacts, lensing, sky layers, S3–S5 close range, S6 frames, and each survey. Captures the `raster`, `scene` and **display** taps with exposure pinned. Records the rerun variance and the current test baseline (tsc, WGSL, vitest, pytest splats, Playwright parity). | Tolerances come from the measured variance | in progress |
+| J1 | `RendererSession` + headless entry. The readback also carries pixel scale and flux unit (additive only). | Goldens unchanged | todo |
+| J2 | `P/renderer.ts` → pass graph, with no behaviour change | Goldens unchanged; perf within noise | todo |
+| J3 | Split `W/sky-and-lensing.wgsl` into stage passes with taps, keeping the current ordering. Check that each sampled or blended rgba32float intermediate is legal on core WebGPU; use an optional feature or another format if not. | Display within tolerance | todo |
+| J4 | Config codegen; ABI v2 (u32 meta word: frame id, emitter family, component, level, flags; wider index). The Python twin and `parity_v1` fixtures are regenerated for ABI v2 in the same step. | Goldens unchanged; drift test and parity pass | todo |
+| C | **Contracts commit.** Interfaces only, no behaviour: `GalaxySpec`, the Deformation interface, `TelescopePreset`, the point-source buffer, stage tap names, and the frame-table entry (with the hi/lo camera). The tracks share `spectra.ts`, the star emission path and the emitters, so these interfaces land once, serially, before the tracks fan out. | Goldens unchanged | todo |
+| A | **App/UI.** Rebuild the UI on `RendererSession` controls: scene list (N galaxies, dynamics mode), telescope/instrument and band selector, camera, exposure. Remove dead options. This can run in parallel with the tracks once C lands. | Goldens unchanged; UI smoke | todo |
 
 ### Parallel tracks
 
-After the joints, four tracks run in separate worktrees on disjoint files.
+After C, four tracks run in separate worktrees. They merge into the feature branch in this order whenever two are ready together: S, then O, then G, then U.
 
 **G — galaxy model.** G1 → G2 → G3 are serial. G4 may start after G2.
 
