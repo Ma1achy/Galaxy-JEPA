@@ -1,0 +1,50 @@
+{
+  "628-z5-raster": {
+    "F657N": {
+      "shared_99_5_flux": 12.374695544242869,
+      "arcsinh_softening_flux": 1.0312246286869058,
+      "residual_cut_each_side": 0.7706512343883526
+    },
+    "F814W": {
+      "shared_99_5_flux": 11.007743391990672,
+      "arcsinh_softening_flux": 0.917311949332556,
+      "residual_cut_each_side": 0.052330328375101105
+    }
+  },
+  "628-z48-raster": {
+    "F657N": {
+      "shared_99_5_flux": 10.328995485305787,
+      "arcsinh_softening_flux": 0.8607496237754823,
+      "residual_cut_each_side": 0.5765838757157327
+    },
+    "F814W": {
+      "shared_99_5_flux": 1.0310921972990037,
+      "arcsinh_softening_flux": 0.08592434977491697,
+      "residual_cut_each_side": 0.040505190938711175
+    }
+  },
+  "7-z12-scene": {
+    "F657N": {
+      "shared_99_5_flux": 71.04223461151123,
+      "arcsinh_softening_flux": 5.920186217625936,
+      "residual_cut_each_side": 4.793343440294267
+    },
+    "F814W": {
+      "shared_99_5_flux": 8.901679978370666,
+      "arcsinh_softening_flux": 0.7418066648642222,
+      "residual_cut_each_side": 0.3414251416921619
+    }
+  },
+  "941-z12-scene": {
+    "F657N": {
+      "shared_99_5_flux": 40.2099370193482,
+      "arcsinh_softening_flux": 3.3508280849456837,
+      "residual_cut_each_side": 3.4662648653984074
+    },
+    "F814W": {
+      "shared_99_5_flux": 3.6258892083168033,
+      "arcsinh_softening_flux": 0.3021574340264003,
+      "residual_cut_each_side": 0.23421248018741617
+    }
+  }
+}

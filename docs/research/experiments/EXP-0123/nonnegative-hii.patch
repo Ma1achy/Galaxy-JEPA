@@ -1,0 +1,13 @@
+--- a/web/src/shaders/photometric/splat-types.wgsl
++++ b/web/src/shaders/photometric/splat-types.wgsl
+@@ -294 +294 @@
+-  return mix(1.0, shell * froth, clamp(detail, 0.0, 1.35));
++  return max(mix(1.0, shell * froth, clamp(detail, 0.0, 1.35)), 0.0);
+@@ -407 +407 @@
+-  let emit_mult = mix(1.0, struct_env * wisp_mult, clamp(detail, 0.0, 1.35));
++  let emit_mult = max(mix(1.0, struct_env * wisp_mult, clamp(detail, 0.0, 1.35)), 0.0);
+--- a/src/galaxy_jepa/splats/renderer.py
++++ b/src/galaxy_jepa/splats/renderer.py
+@@ -215 +215 @@
+-    return (1.0 - d_cl) + d_cl * (shell * froth)
++    return torch.clamp_min((1.0 - d_cl) + d_cl * (shell * froth), 0.0)

@@ -1,0 +1,931 @@
+{
+  "renderAndEncodeWallMs": {
+    "628-wide-raster": {
+      "stock-a": 1269.5999999046326,
+      "stock-b": 1347.8000001907349,
+      "candidate": 1224.5999999046326
+    },
+    "628-z4-raster": {
+      "stock-a": 382,
+      "stock-b": 384.90000009536743,
+      "candidate": 381.80000019073486
+    },
+    "628-z5-raster": {
+      "stock-a": 369.30000019073486,
+      "stock-b": 369.6000003814697,
+      "candidate": 380.59999990463257
+    },
+    "628-z48-raster": {
+      "stock-a": 419.90000009536743,
+      "stock-b": 432.7999997138977,
+      "candidate": 427
+    },
+    "628-z64-raster": {
+      "stock-a": 464.40000009536743,
+      "stock-b": 472.40000009536743,
+      "candidate": 462.30000019073486
+    },
+    "7-wide-raster": {
+      "stock-a": 428.5,
+      "stock-b": 422.40000009536743,
+      "candidate": 412.2000002861023
+    },
+    "7-z12-raster": {
+      "stock-a": 438.6000003814697,
+      "stock-b": 427.59999990463257,
+      "candidate": 417.30000019073486
+    },
+    "941-wide-raster": {
+      "stock-a": 482.5,
+      "stock-b": 455,
+      "candidate": 425.40000009536743
+    },
+    "941-z12-raster": {
+      "stock-a": 435.5,
+      "stock-b": 386.7000002861023,
+      "candidate": 381.90000009536743
+    },
+    "628-z5-scene": {
+      "stock-a": 409.90000009536743,
+      "stock-b": 397,
+      "candidate": 389.09999990463257
+    },
+    "628-z48-scene": {
+      "stock-a": 433.40000009536743,
+      "stock-b": 440.1000003814697,
+      "candidate": 420.19999980926514
+    },
+    "7-z12-scene": {
+      "stock-a": 440.59999990463257,
+      "stock-b": 431.09999990463257,
+      "candidate": 445.1000003814697
+    },
+    "941-z12-scene": {
+      "stock-a": 408.3999996185303,
+      "stock-b": 403.30000019073486,
+      "candidate": 411.30000019073486
+    }
+  },
+  "productionDisplaySequence": {
+    "stock-a": {
+      "628-z5": {
+        "totalWallMs": 1271.9000000953674,
+        "stats": {
+          "hasTimestampQuery": true,
+          "hasFloat32Blendable": true,
+          "width": 1280,
+          "height": 1280,
+          "warmupFrames": 2,
+          "numFrames": 5,
+          "frames": [
+            {
+              "frameIndex": 0,
+              "pacedFrameMs": 57.80000019073486,
+              "pipelinedHwFrameMs": 53.697292,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.3000001907348633,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.3000001907348633
+              },
+              "gpu": {
+                "splatsCullSortMs": 6.439371999999999,
+                "rasterMs": 40.890795,
+                "volumetricsMs": 2.274689,
+                "composeMs": 6.193134,
+                "totalPassesMs": 55.79799,
+                "gpuSpanMs": 53.697292,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002542,
+                  "cullCountMs": 0.452395,
+                  "extSplatMs": 0.10174599999999999,
+                  "extResolveMs": 0.065122,
+                  "precomputeLightMs": 0.024166,
+                  "prefixMs": 0.032499,
+                  "scatterMs": 3.1919779999999998,
+                  "sortMs": 2.7599579999999997,
+                  "rasterTilesMs": 40.884128,
+                  "spikeMaskMs": 0.006666999999999999,
+                  "godRayMarchMs": 1.697631,
+                  "godRayBilateralMs": 0.386024,
+                  "autoExposureMs": 0.008374999999999999,
+                  "composeSkyMs": 6.184759
+                }
+              }
+            },
+            {
+              "frameIndex": 1,
+              "pacedFrameMs": 56.19999980926514,
+              "pipelinedHwFrameMs": 55.840109999999996,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.09999990463256836,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.09999990463256836
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.126517,
+                "rasterMs": 44.279805999999994,
+                "volumetricsMs": 27.806684999999998,
+                "composeMs": 6.218547999999999,
+                "totalPassesMs": 83.43155599999999,
+                "gpuSpanMs": 55.840109999999996,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.00275,
+                  "cullCountMs": 0.447522,
+                  "extSplatMs": 0.10232899999999999,
+                  "extResolveMs": 0.065164,
+                  "precomputeLightMs": 0.023582,
+                  "prefixMs": 0.030789999999999998,
+                  "scatterMs": 3.1748969999999996,
+                  "sortMs": 1.470558,
+                  "rasterTilesMs": 44.273306999999996,
+                  "spikeMaskMs": 0.006499,
+                  "godRayMarchMs": 11.261151,
+                  "godRayBilateralMs": 16.354459,
+                  "autoExposureMs": 0.008666,
+                  "composeSkyMs": 6.2098819999999995
+                }
+              }
+            },
+            {
+              "frameIndex": 2,
+              "pacedFrameMs": 54.200000286102295,
+              "pipelinedHwFrameMs": 53.882782999999996,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.2999997138977051,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.2999997138977051
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.166471,
+                "rasterMs": 42.245898999999994,
+                "volumetricsMs": 28.275123999999998,
+                "composeMs": 6.303544,
+                "totalPassesMs": 81.99103799999999,
+                "gpuSpanMs": 53.882782999999996,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0026249999999999997,
+                  "cullCountMs": 0.45718699999999995,
+                  "extSplatMs": 0.099996,
+                  "extResolveMs": 0.065247,
+                  "precomputeLightMs": 0.024207,
+                  "prefixMs": 0.031748,
+                  "scatterMs": 3.206104,
+                  "sortMs": 1.468807,
+                  "rasterTilesMs": 42.239442,
+                  "spikeMaskMs": 0.006457,
+                  "godRayMarchMs": 11.188654999999999,
+                  "godRayBilateralMs": 16.897019,
+                  "autoExposureMs": 0.008374,
+                  "composeSkyMs": 6.29517
+                }
+              }
+            },
+            {
+              "frameIndex": 3,
+              "pacedFrameMs": 54.59999990463257,
+              "pipelinedHwFrameMs": 54.256927,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0.09999990463256836,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.20000028610229492,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.3000001907348633
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.160133,
+                "rasterMs": 42.369624,
+                "volumetricsMs": 29.713136,
+                "composeMs": 6.221267999999999,
+                "totalPassesMs": 83.464161,
+                "gpuSpanMs": 54.256927,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.035123,
+                  "cullCountMs": 0.453486,
+                  "extSplatMs": 0.458736,
+                  "extResolveMs": 0.06579,
+                  "precomputeLightMs": 0.024582999999999997,
+                  "prefixMs": 0.032249,
+                  "scatterMs": 3.164945,
+                  "sortMs": 1.47433,
+                  "rasterTilesMs": 42.36275,
+                  "spikeMaskMs": 0.006874,
+                  "godRayMarchMs": 12.22621,
+                  "godRayBilateralMs": 16.937817,
+                  "autoExposureMs": 0.008874,
+                  "composeSkyMs": 6.212394
+                }
+              }
+            },
+            {
+              "frameIndex": 4,
+              "pacedFrameMs": 54.59999990463257,
+              "pipelinedHwFrameMs": 54.286801,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.2999997138977051,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.2999997138977051
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.159299999999999,
+                "rasterMs": 42.682446999999996,
+                "volumetricsMs": 28.452088999999997,
+                "composeMs": 6.214226,
+                "totalPassesMs": 82.508062,
+                "gpuSpanMs": 54.286801,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002417,
+                  "cullCountMs": 0.45036099999999996,
+                  "extSplatMs": 0.10095499999999999,
+                  "extResolveMs": 0.065123,
+                  "precomputeLightMs": 0.026914999999999998,
+                  "prefixMs": 0.034499,
+                  "scatterMs": 3.2020679999999997,
+                  "sortMs": 1.469955,
+                  "rasterTilesMs": 42.676114,
+                  "spikeMaskMs": 0.006333,
+                  "godRayMarchMs": 12.315957,
+                  "godRayBilateralMs": 15.943138999999999,
+                  "autoExposureMs": 0.008458,
+                  "composeSkyMs": 6.205768
+                }
+              }
+            }
+          ],
+          "continuity": null
+        }
+      },
+      "628-z48": {
+        "totalWallMs": 674.0999999046326,
+        "stats": {
+          "hasTimestampQuery": true,
+          "hasFloat32Blendable": true,
+          "width": 1280,
+          "height": 1280,
+          "warmupFrames": 2,
+          "numFrames": 5,
+          "frames": [
+            {
+              "frameIndex": 0,
+              "pacedFrameMs": 89.60000038146973,
+              "pipelinedHwFrameMs": 88.19348699999999,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0.10000038146972656,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.19999980926513672,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.3000001907348633
+              },
+              "gpu": {
+                "splatsCullSortMs": 6.717730999999999,
+                "rasterMs": 75.034105,
+                "volumetricsMs": 2.084469,
+                "composeMs": 6.274361999999999,
+                "totalPassesMs": 90.11066699999999,
+                "gpuSpanMs": 88.19348699999999,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0024579999999999997,
+                  "cullCountMs": 0.543534,
+                  "extSplatMs": 0.09991499999999999,
+                  "extResolveMs": 0.065041,
+                  "precomputeLightMs": 0.026167,
+                  "prefixMs": 0.03304,
+                  "scatterMs": 3.3353669999999997,
+                  "sortMs": 2.8033319999999997,
+                  "rasterTilesMs": 75.026772,
+                  "spikeMaskMs": 0.007332999999999999,
+                  "godRayMarchMs": 1.5481429999999998,
+                  "godRayBilateralMs": 0.345203,
+                  "autoExposureMs": 0.007916,
+                  "composeSkyMs": 6.266445999999999
+                }
+              }
+            },
+            {
+              "frameIndex": 1,
+              "pacedFrameMs": 89.5,
+              "pipelinedHwFrameMs": 89.324095,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.549748999999999,
+                "rasterMs": 77.28628,
+                "volumetricsMs": 58.382234999999994,
+                "composeMs": 6.272904,
+                "totalPassesMs": 147.49116800000002,
+                "gpuSpanMs": 89.324095,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002417,
+                  "cullCountMs": 0.538867,
+                  "extSplatMs": 0.091624,
+                  "extResolveMs": 0.065041,
+                  "precomputeLightMs": 0.026206999999999998,
+                  "prefixMs": 0.033082,
+                  "scatterMs": 3.2697,
+                  "sortMs": 1.7056829999999998,
+                  "rasterTilesMs": 77.279071,
+                  "spikeMaskMs": 0.007208999999999999,
+                  "godRayMarchMs": 27.600538,
+                  "godRayBilateralMs": 30.598824999999998,
+                  "autoExposureMs": 0.008,
+                  "composeSkyMs": 6.264904
+                }
+              }
+            },
+            {
+              "frameIndex": 2,
+              "pacedFrameMs": 87.2999997138977,
+              "pipelinedHwFrameMs": 87.094546,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.622373,
+                "rasterMs": 75.007063,
+                "volumetricsMs": 75.19043599999999,
+                "composeMs": 6.298277999999999,
+                "totalPassesMs": 162.11814999999999,
+                "gpuSpanMs": 87.094546,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002709,
+                  "cullCountMs": 0.546742,
+                  "extSplatMs": 0.091332,
+                  "extResolveMs": 0.065374,
+                  "precomputeLightMs": 0.025082,
+                  "prefixMs": 0.031916,
+                  "scatterMs": 3.2929079999999997,
+                  "sortMs": 1.748098,
+                  "rasterTilesMs": 74.999481,
+                  "spikeMaskMs": 0.007581999999999999,
+                  "godRayMarchMs": 49.392745999999995,
+                  "godRayBilateralMs": 25.615902,
+                  "autoExposureMs": 0.008124,
+                  "composeSkyMs": 6.290153999999999
+                }
+              }
+            },
+            {
+              "frameIndex": 3,
+              "pacedFrameMs": 86.5,
+              "pipelinedHwFrameMs": 86.312766,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.556623,
+                "rasterMs": 74.20082599999999,
+                "volumetricsMs": 69.20857,
+                "composeMs": 6.408568999999999,
+                "totalPassesMs": 155.374588,
+                "gpuSpanMs": 86.312766,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0024579999999999997,
+                  "cullCountMs": 0.5203249999999999,
+                  "extSplatMs": 0.088249,
+                  "extResolveMs": 0.065833,
+                  "precomputeLightMs": 0.024083,
+                  "prefixMs": 0.03125,
+                  "scatterMs": 3.2958239999999996,
+                  "sortMs": 1.706766,
+                  "rasterTilesMs": 74.18457599999999,
+                  "spikeMaskMs": 0.01625,
+                  "godRayMarchMs": 43.548210999999995,
+                  "godRayBilateralMs": 25.482194,
+                  "autoExposureMs": 0.024709,
+                  "composeSkyMs": 6.383859999999999
+                }
+              }
+            },
+            {
+              "frameIndex": 4,
+              "pacedFrameMs": 85.5,
+              "pipelinedHwFrameMs": 85.145575,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.09999990463256836,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.09999990463256836
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.663957,
+                "rasterMs": 73.056468,
+                "volumetricsMs": 70.51167299999999,
+                "composeMs": 6.265237,
+                "totalPassesMs": 155.497335,
+                "gpuSpanMs": 85.145575,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002542,
+                  "cullCountMs": 0.537534,
+                  "extSplatMs": 0.093457,
+                  "extResolveMs": 0.065166,
+                  "precomputeLightMs": 0.024457,
+                  "prefixMs": 0.032749,
+                  "scatterMs": 3.3336989999999997,
+                  "sortMs": 1.757433,
+                  "rasterTilesMs": 73.04951,
+                  "spikeMaskMs": 0.006958,
+                  "godRayMarchMs": 45.507597,
+                  "godRayBilateralMs": 24.820995999999997,
+                  "autoExposureMs": 0.008333,
+                  "composeSkyMs": 6.256904
+                }
+              }
+            }
+          ],
+          "continuity": null
+        }
+      }
+    },
+    "candidate": {
+      "628-z5": {
+        "totalWallMs": 1250.5,
+        "stats": {
+          "hasTimestampQuery": true,
+          "hasFloat32Blendable": true,
+          "width": 1280,
+          "height": 1280,
+          "warmupFrames": 2,
+          "numFrames": 5,
+          "frames": [
+            {
+              "frameIndex": 0,
+              "pacedFrameMs": 56.19999980926514,
+              "pipelinedHwFrameMs": 53.738164999999995,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.19999980926513672,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.19999980926513672
+              },
+              "gpu": {
+                "splatsCullSortMs": 6.4439969999999995,
+                "rasterMs": 40.904500999999996,
+                "volumetricsMs": 2.271356,
+                "composeMs": 6.215424,
+                "totalPassesMs": 55.83527799999999,
+                "gpuSpanMs": 53.738164999999995,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0025,
+                  "cullCountMs": 0.45556199999999997,
+                  "extSplatMs": 0.10203799999999999,
+                  "extResolveMs": 0.064997,
+                  "precomputeLightMs": 0.024541,
+                  "prefixMs": 0.031957,
+                  "scatterMs": 3.197354,
+                  "sortMs": 2.756624,
+                  "rasterTilesMs": 40.897543,
+                  "spikeMaskMs": 0.006958,
+                  "godRayMarchMs": 1.707922,
+                  "godRayBilateralMs": 0.37185799999999997,
+                  "autoExposureMs": 0.008624999999999999,
+                  "composeSkyMs": 6.206798999999999
+                }
+              }
+            },
+            {
+              "frameIndex": 1,
+              "pacedFrameMs": 56.40000009536743,
+              "pipelinedHwFrameMs": 56.038599999999995,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.10000038146972656,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.10000038146972656
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.121639,
+                "rasterMs": 44.552212,
+                "volumetricsMs": 39.087503999999996,
+                "composeMs": 6.195174,
+                "totalPassesMs": 94.95652899999999,
+                "gpuSpanMs": 56.038599999999995,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002583,
+                  "cullCountMs": 0.45002,
+                  "extSplatMs": 0.10262099999999999,
+                  "extResolveMs": 0.065247,
+                  "precomputeLightMs": 0.024499,
+                  "prefixMs": 0.033582,
+                  "scatterMs": 3.167313,
+                  "sortMs": 1.468141,
+                  "rasterTilesMs": 44.545378,
+                  "spikeMaskMs": 0.006834,
+                  "godRayMarchMs": 10.375608999999999,
+                  "godRayBilateralMs": 28.519527999999998,
+                  "autoExposureMs": 0.008542,
+                  "composeSkyMs": 6.1866319999999995
+                }
+              }
+            },
+            {
+              "frameIndex": 2,
+              "pacedFrameMs": 56.5,
+              "pipelinedHwFrameMs": 56.199051999999995,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.3000001907348633,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.3000001907348633
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.181345,
+                "rasterMs": 44.540836999999996,
+                "volumetricsMs": 44.122980999999996,
+                "composeMs": 6.227173,
+                "totalPassesMs": 100.07233599999998,
+                "gpuSpanMs": 56.199051999999995,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002499,
+                  "cullCountMs": 0.465686,
+                  "extSplatMs": 0.100037,
+                  "extResolveMs": 0.065164,
+                  "precomputeLightMs": 0.024624,
+                  "prefixMs": 0.034415999999999995,
+                  "scatterMs": 3.210728,
+                  "sortMs": 1.468016,
+                  "rasterTilesMs": 44.534253,
+                  "spikeMaskMs": 0.006584,
+                  "godRayMarchMs": 11.299316,
+                  "godRayBilateralMs": 32.63384,
+                  "autoExposureMs": 0.008499999999999999,
+                  "composeSkyMs": 6.218673
+                }
+              }
+            },
+            {
+              "frameIndex": 3,
+              "pacedFrameMs": 56.80000019073486,
+              "pipelinedHwFrameMs": 56.566731,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.19999980926513672,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.19999980926513672
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.165594,
+                "rasterMs": 45.012916999999995,
+                "volumetricsMs": 44.886630999999994,
+                "composeMs": 6.2191849999999995,
+                "totalPassesMs": 101.28432699999998,
+                "gpuSpanMs": 56.566731,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0027919999999999998,
+                  "cullCountMs": 0.456445,
+                  "extSplatMs": 0.10162199999999999,
+                  "extResolveMs": 0.06529,
+                  "precomputeLightMs": 0.023916999999999997,
+                  "prefixMs": 0.034582,
+                  "scatterMs": 3.2014449999999997,
+                  "sortMs": 1.47033,
+                  "rasterTilesMs": 45.006584,
+                  "spikeMaskMs": 0.006333,
+                  "godRayMarchMs": 10.450263999999999,
+                  "godRayBilateralMs": 34.245537999999996,
+                  "autoExposureMs": 0.008291999999999999,
+                  "composeSkyMs": 6.2108929999999996
+                }
+              }
+            },
+            {
+              "frameIndex": 4,
+              "pacedFrameMs": 56.39999961853027,
+              "pipelinedHwFrameMs": 56.095121,
+              "activeSplatCount": 32330,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 403,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.19999980926513672,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.19999980926513672
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.165425999999999,
+                "rasterMs": 44.562931,
+                "volumetricsMs": 37.990759,
+                "composeMs": 6.202144,
+                "totalPassesMs": 93.92125999999999,
+                "gpuSpanMs": 56.095121,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002499,
+                  "cullCountMs": 0.455986,
+                  "extSplatMs": 0.098955,
+                  "extResolveMs": 0.065248,
+                  "precomputeLightMs": 0.023833999999999998,
+                  "prefixMs": 0.032332,
+                  "scatterMs": 3.1956949999999997,
+                  "sortMs": 1.4789139999999998,
+                  "rasterTilesMs": 44.556473,
+                  "spikeMaskMs": 0.006457999999999999,
+                  "godRayMarchMs": 12.024467,
+                  "godRayBilateralMs": 25.778254999999998,
+                  "autoExposureMs": 0.00825,
+                  "composeSkyMs": 6.193893999999999
+                }
+              }
+            }
+          ],
+          "continuity": null
+        }
+      },
+      "628-z48": {
+        "totalWallMs": 657.7999997138977,
+        "stats": {
+          "hasTimestampQuery": true,
+          "hasFloat32Blendable": true,
+          "width": 1280,
+          "height": 1280,
+          "warmupFrames": 2,
+          "numFrames": 5,
+          "frames": [
+            {
+              "frameIndex": 0,
+              "pacedFrameMs": 85.89999961853027,
+              "pipelinedHwFrameMs": 84.426002,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.2999997138977051,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.2999997138977051
+              },
+              "gpu": {
+                "splatsCullSortMs": 6.640274,
+                "rasterMs": 71.357452,
+                "volumetricsMs": 2.073886,
+                "composeMs": 6.264029,
+                "totalPassesMs": 86.335641,
+                "gpuSpanMs": 84.426002,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.00225,
+                  "cullCountMs": 0.531659,
+                  "extSplatMs": 0.096873,
+                  "extResolveMs": 0.065041,
+                  "precomputeLightMs": 0.024541999999999998,
+                  "prefixMs": 0.03025,
+                  "scatterMs": 3.2784899999999997,
+                  "sortMs": 2.797625,
+                  "rasterTilesMs": 71.350411,
+                  "spikeMaskMs": 0.0070409999999999995,
+                  "godRayMarchMs": 1.55081,
+                  "godRayBilateralMs": 0.33662,
+                  "autoExposureMs": 0.007875,
+                  "composeSkyMs": 6.2561539999999995
+                }
+              }
+            },
+            {
+              "frameIndex": 1,
+              "pacedFrameMs": 85.5,
+              "pipelinedHwFrameMs": 85.25944899999999,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.601870999999999,
+                "rasterMs": 73.15463399999999,
+                "volumetricsMs": 73.094885,
+                "composeMs": 6.310778999999999,
+                "totalPassesMs": 158.16216899999998,
+                "gpuSpanMs": 85.25944899999999,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002541,
+                  "cullCountMs": 0.583116,
+                  "extSplatMs": 0.089749,
+                  "extResolveMs": 0.065624,
+                  "precomputeLightMs": 0.023916,
+                  "prefixMs": 0.031041,
+                  "scatterMs": 3.2764499999999996,
+                  "sortMs": 1.708723,
+                  "rasterTilesMs": 73.147759,
+                  "spikeMaskMs": 0.006875,
+                  "godRayMarchMs": 25.850064,
+                  "godRayBilateralMs": 47.065532,
+                  "autoExposureMs": 0.00775,
+                  "composeSkyMs": 6.3030289999999995
+                }
+              }
+            },
+            {
+              "frameIndex": 2,
+              "pacedFrameMs": 85.5,
+              "pipelinedHwFrameMs": 85.16257499999999,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.10000038146972656,
+                "lodSpawnCpuMs": 0.09999990463256836,
+                "totalMs": 0.20000028610229492
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.564582,
+                "rasterMs": 73.16096599999999,
+                "volumetricsMs": 73.118134,
+                "composeMs": 6.282738,
+                "totalPassesMs": 158.12642,
+                "gpuSpanMs": 85.16257499999999,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0024579999999999997,
+                  "cullCountMs": 0.534075,
+                  "extSplatMs": 0.08529099999999999,
+                  "extResolveMs": 0.069206,
+                  "precomputeLightMs": 0.023417,
+                  "prefixMs": 0.03075,
+                  "scatterMs": 3.2906999999999997,
+                  "sortMs": 1.706599,
+                  "rasterTilesMs": 73.15379899999999,
+                  "spikeMaskMs": 0.007167,
+                  "godRayMarchMs": 25.804188999999997,
+                  "godRayBilateralMs": 47.136030999999996,
+                  "autoExposureMs": 0.007709,
+                  "composeSkyMs": 6.275029
+                }
+              }
+            },
+            {
+              "frameIndex": 3,
+              "pacedFrameMs": 86,
+              "pipelinedHwFrameMs": 85.731484,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0.10000038146972656,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.09999990463256836,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.20000028610229492
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.556082999999999,
+                "rasterMs": 73.675208,
+                "volumetricsMs": 70.937125,
+                "composeMs": 6.265905,
+                "totalPassesMs": 156.43432099999998,
+                "gpuSpanMs": 85.731484,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.002417,
+                  "cullCountMs": 0.551909,
+                  "extSplatMs": 0.106164,
+                  "extResolveMs": 0.065707,
+                  "precomputeLightMs": 0.025332999999999998,
+                  "prefixMs": 0.032166,
+                  "scatterMs": 3.216868,
+                  "sortMs": 1.752723,
+                  "rasterTilesMs": 73.667917,
+                  "spikeMaskMs": 0.007291,
+                  "godRayMarchMs": 23.528433,
+                  "godRayBilateralMs": 47.211487999999996,
+                  "autoExposureMs": 0.007958,
+                  "composeSkyMs": 6.257947
+                }
+              }
+            },
+            {
+              "frameIndex": 4,
+              "pacedFrameMs": 88.2000002861023,
+              "pipelinedHwFrameMs": 88.12757099999999,
+              "activeSplatCount": 33678,
+              "spawnsThisFrame": 0,
+              "dynamicPrimCount": 2839,
+              "cpu": {
+                "hierarchyMs": 0,
+                "starfieldMs": 0,
+                "uniformUploadMs": 0.10000038146972656,
+                "lodSpawnCpuMs": 0,
+                "totalMs": 0.10000038146972656
+              },
+              "gpu": {
+                "splatsCullSortMs": 5.576079999999999,
+                "rasterMs": 75.95004999999999,
+                "volumetricsMs": 75.626762,
+                "composeMs": 6.39561,
+                "totalPassesMs": 163.548502,
+                "gpuSpanMs": 88.12757099999999,
+                "subpasses": {
+                  "lodSpawnMs": 0,
+                  "clearMs": 0.0024579999999999997,
+                  "cullCountMs": 0.5359079999999999,
+                  "extSplatMs": 0.08624899999999999,
+                  "extResolveMs": 0.065583,
+                  "precomputeLightMs": 0.024124,
+                  "prefixMs": 0.031457,
+                  "scatterMs": 3.299825,
+                  "sortMs": 1.706432,
+                  "rasterTilesMs": 75.93305,
+                  "spikeMaskMs": 0.016999999999999998,
+                  "godRayMarchMs": 26.104559,
+                  "godRayBilateralMs": 49.346247,
+                  "autoExposureMs": 0.063166,
+                  "composeSkyMs": 6.332444
+                }
+              }
+            }
+          ],
+          "continuity": null
+        }
+      }
+    }
+  }
+}

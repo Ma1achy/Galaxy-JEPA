@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0123",
+  "experiment": "EXP-0125",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1228,14 +1228,15 @@
     {
       "id": "validate-paired-hii-positivity-renderer",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-nonnegative-hii-across-render-paths"
       ],
       "action": "Compare immutable stock and two-mode H II positivity candidates in native and parity scenes. Require exact control replay, valid sample and opacity preservation, matched visual review, and independent performance and photometric validation before applying frozen acceptance gates.",
       "artifacts": [
         "docs/research/experiments/EXP-0121.md",
-        "docs/research/experiments/EXP-0120.md"
+        "docs/research/experiments/EXP-0120.md",
+        "docs/research/experiments/EXP-0123.md"
       ]
     },
     {
@@ -1249,6 +1250,20 @@
       "artifacts": [
         "docs/research/experiments/EXP-0122.md",
         "docs/research/experiments/EXP-0119.md"
+      ]
+    },
+    {
+      "id": "derive-positive-hii-profile-normalization",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "validate-paired-hii-positivity-renderer"
+      ],
+      "action": "Measure an intrinsic quadrature target for nonnegative H II profiles while retaining spectral and attenuation semantics. Distinguish source luminosity from projection and telescope operators. Compare signed stock and positivity probes without calibrating against signed stock totals.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0123.md",
+        "docs/research/experiments/EXP-0073.md",
+        "docs/research/experiments/EXP-0075.md"
       ]
     }
   ]

@@ -1,0 +1,321 @@
+{
+  "commit": "8142fd0cd0040932019a65c010a1ffe935d16c78",
+  "bands": [
+    "hst.wfc3.f657n",
+    "hst.wfc3.f657n",
+    "hst.acs.f814w"
+  ],
+  "wavelengths": [
+    0.6567,
+    0.6567,
+    0.8057
+  ],
+  "cases": [
+    {
+      "id": "628-wide",
+      "seed": 628,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster"
+      ],
+      "archivedRasterSha256": "43dc4c4043d209ebf14c4fda9af8dad2e1f5909331cd81aa6f9eb157a6f49ed0"
+    },
+    {
+      "id": "628-z4",
+      "seed": 628,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 4,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster"
+      ],
+      "target": {
+        "slot": 3418,
+        "xyz": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ]
+      },
+      "archivedRasterSha256": "6c0fbc4642385338d6ca0394fd9e48de55ab0e1638f06f21235c53c8ff4035b2"
+    },
+    {
+      "id": "628-z5",
+      "seed": 628,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 5,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster",
+        "scene"
+      ],
+      "target": {
+        "slot": 3418,
+        "xyz": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ]
+      },
+      "archivedRasterSha256": "0fa8032cc42fffcc2ba1abbd0f24db3b219fd09f67b15aee924ec1b2670bef38"
+    },
+    {
+      "id": "628-z48",
+      "seed": 628,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 48,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster",
+        "scene"
+      ],
+      "target": {
+        "slot": 3418,
+        "xyz": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ]
+      },
+      "archivedRasterSha256": "fb1057ed0f2f5c54d5874555d18ac3d973705afe01880658a9596f00dbc85aef"
+    },
+    {
+      "id": "628-z64",
+      "seed": 628,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 64,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster"
+      ],
+      "target": {
+        "slot": 3418,
+        "xyz": [
+          -0.8683227300643921,
+          -0.19533102214336395,
+          -0.03913310170173645
+        ]
+      },
+      "archivedRasterSha256": "9d92444b40aaa614d3e529c836935af38e6319ed42c12d1b60c7e07435d482f0"
+    },
+    {
+      "id": "7-wide",
+      "seed": 7,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster"
+      ],
+      "archivedRasterSha256": null
+    },
+    {
+      "id": "7-z12",
+      "seed": 7,
+      "preset": "spiral",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 12,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          0.2575122117996216,
+          -0.16203321516513824,
+          -0.023850522935390472
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster",
+        "scene"
+      ],
+      "target": {
+        "slot": 3207,
+        "seedId": 50561,
+        "xyz": [
+          0.2575122117996216,
+          -0.16203321516513824,
+          -0.023850522935390472
+        ]
+      },
+      "archivedRasterSha256": null
+    },
+    {
+      "id": "941-wide",
+      "seed": 941,
+      "preset": "barred",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 1,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          0,
+          0,
+          0
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster"
+      ],
+      "archivedRasterSha256": null
+    },
+    {
+      "id": "941-z12",
+      "seed": 941,
+      "preset": "barred",
+      "dist": 8.58,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 63,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 12,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          0.8435567021369934,
+          0.661655843257904,
+          -0.016182340681552887
+        ],
+        "autoPersp": false
+      },
+      "stages": [
+        "raster",
+        "scene"
+      ],
+      "target": {
+        "slot": 3987,
+        "seedId": 50600,
+        "xyz": [
+          0.8435567021369934,
+          0.661655843257904,
+          -0.016182340681552887
+        ]
+      },
+      "archivedRasterSha256": null
+    }
+  ]
+}
