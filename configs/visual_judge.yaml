@@ -1,0 +1,104 @@
+# Blind "spot the render" visual judge (tools/realism_loop/visual_judge.py).
+#
+# A cell is one point of scale x morphology x scene x instrument. It runs only when it names
+# both a render source and a real reference source that resolve on disk; every other point of
+# the matrix is reported as skipped. Paths are relative to datasets/splat_realism_bench/.
+# Real references come from the bench manifest's DEV split only (HOLDOUT is refused in code) or
+# from references/<cell_id>/ (linear CHW .npy/.fits in the instrument's calibrated units, so the
+# one shared stretch still applies; pre-stretched PNG/JPEG is refused).
+
+seed: 20261211
+k: 4                      # images per grid: k-1 reals + 1 render
+control_fraction: 0.25    # share of trials that are all-real control grids
+trials_per_cell: 40
+max_tokens: 16000         # thinking counts towards this; the smoke run lowers it
+concurrency: 4
+cost_gate_usd: 2.0        # estimates above this need --yes
+est_output_tokens_per_trial: 2000   # count_tokens sees input only; thinking dominates output
+default_model: claude-opus-5-5
+
+# $ per million tokens. Batch halves every rate. Cache rates are multiples of the input rate
+# (5-minute writes 1.25x; reads 0.05x on Opus/Sonnet 5.5, 0.1x on Haiku 5.5 per models docs).
+models:
+  claude-opus-5-5:
+    effort: high
+    server_fallback: true
+    usd_per_mtok_in: 4.0
+    usd_per_mtok_out: 20.0
+    cache_read_multiplier: 0.05
+  claude-sonnet-5-5:
+    effort: high
+    server_fallback: true
+    usd_per_mtok_in: 2.0
+    usd_per_mtok_out: 10.0
+    cache_read_multiplier: 0.05
+  claude-haiku-5-5:
+    effort: medium
+    server_fallback: false   # no server-side fallback exists for Haiku 5.5; refusals are recorded
+    usd_per_mtok_in: 0.10
+    usd_per_mtok_out: 0.50
+    cache_read_multiplier: 0.1
+
+instruments:
+  # SDSS uses the sdss_dr17 profile stretch until the GZ2 recipe's input unit is settled. The
+  # recipe as written (alpha=0.06 on nanomaggies) gives near-black frames, and scales
+  # 1.000/1.176/1.818 on g/r/i give an orange cast; 1.818 on g and 1.000 on i look like GZ2.
+  # To switch, uncomment and confirm input_scale and the band order:
+  # sdss:
+  #   survey_id: sdss_dr17
+  #   gz2_stretch: {q: 3.5, alpha: 0.06, band_scales_gri: [1.818, 1.176, 1.0], input_scale: 20.0}
+  sdss: {survey_id: sdss_dr17}
+  hst: {survey_id: hst_archival}
+  jwst: {survey_id: jwst_phangs}
+  euclid: {survey_id: euclid_q1_ero}
+
+axes:
+  scales: [S1, S2, S3, S4, S5]
+  morphologies: [spiral, barred_spiral, flocculent, elliptical, edge_on, irregular, ringed]
+  scenes: [isolated, satellites, interacting, group]
+  instruments: [sdss, hst, jwst, euclid]
+
+# The bench DEV stamps share one 101" SDSS field. "S1, small in frame" is taken as
+# petroRad_r < 12". The only render batch (gz2_grand_design_2arm) used the S2 camera
+# (render_pilot.py takes S2 views[0]) for every target, so all of it belongs to S2. S1 has no
+# render until one is made with an S1 camera.
+cells:
+  - scale: S1
+    morphology: spiral
+    scene: isolated
+    instrument: sdss
+    reference:
+      bench_categories: [spirals]
+      where: {petroRad_r: [null, 12.0]}
+  - scale: S2
+    morphology: spiral
+    scene: isolated
+    instrument: sdss
+    # These renders have no field stars or deep field (nFgStars 0), while the reals do. That is
+    # a presentation tell; trials still run so the judge can show whether it uses it.
+    render:
+      spec: iteration16_takeover/gz2_grand_design_2arm/render_jobs_radius.json
+      pixel_scale_arcsec: 0.099
+      flux: catalogue-r
+      catalogue: iteration16_takeover/gz2_grand_design_2arm/dev_sample_manifest.json
+      psf_fwhm_r_key: psfWidth_r
+    reference:
+      bench_categories: [spirals]
+  # References exist, renders do not yet: listed so the gap is reported, not forgotten.
+  - {scale: S2, morphology: barred_spiral, scene: isolated, instrument: sdss,
+     reference: {bench_categories: [barred]}}
+  - {scale: S2, morphology: flocculent, scene: isolated, instrument: sdss,
+     reference: {bench_categories: [flocculent]}}
+  - {scale: S2, morphology: elliptical, scene: isolated, instrument: sdss,
+     reference: {bench_categories: [ellipticals]}}
+  - {scale: S2, morphology: edge_on, scene: isolated, instrument: sdss,
+     reference: {bench_categories: [edge_on]}}
+  - {scale: S2, morphology: irregular, scene: isolated, instrument: sdss,
+     reference: {bench_categories: [irregulars]}}
+  - {scale: S2, morphology: ringed, scene: isolated, instrument: sdss,
+     reference: {bench_categories: [ringed]}}
+  - {scale: S2, morphology: spiral, scene: interacting, instrument: sdss,
+     reference: {bench_categories: [mergers]}}
+  # Higher-resolution instruments wait on references/<cell_id>/ material (HST, JWST/PHANGS).
+  - {scale: S3, morphology: spiral, scene: isolated, instrument: hst, reference: {folder: true}}
+  - {scale: S3, morphology: spiral, scene: isolated, instrument: jwst, reference: {folder: true}}
