@@ -1,0 +1,828 @@
+{
+  "total_case_count": 48,
+  "sum_over_repeated_held_cases": {
+    "same_cell": 777764,
+    "opening_bound": 1832481,
+    "flat_support": 2019693,
+    "accept": 34057,
+    "singleton": 22353
+  },
+  "rows": [
+    {
+      "seed": 7252,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 1054,
+        "opening_bound": 5844,
+        "flat_support": 20491,
+        "accept": 580,
+        "singleton": 780
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 1019,
+        "opening_bound": 6067,
+        "flat_support": 20444,
+        "accept": 483,
+        "singleton": 736
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 1313,
+        "opening_bound": 4802,
+        "flat_support": 21337,
+        "accept": 552,
+        "singleton": 745
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 1036,
+        "opening_bound": 5830,
+        "flat_support": 20416,
+        "accept": 802,
+        "singleton": 665
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "opening_bound": 11311,
+        "same_cell": 4117,
+        "flat_support": 9211,
+        "accept": 385,
+        "singleton": 175
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 3788,
+        "opening_bound": 9378,
+        "flat_support": 11566,
+        "accept": 334,
+        "singleton": 133
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 3879,
+        "opening_bound": 11118,
+        "flat_support": 9207,
+        "accept": 853,
+        "singleton": 142
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 4239,
+        "opening_bound": 8587,
+        "flat_support": 11754,
+        "accept": 474,
+        "singleton": 145
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "opening_bound": 21345,
+        "same_cell": 3178,
+        "flat_support": 10271,
+        "accept": 280,
+        "singleton": 32
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "opening_bound": 16032,
+        "same_cell": 7370,
+        "flat_support": 11555,
+        "accept": 121,
+        "singleton": 28
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "opening_bound": 19216,
+        "same_cell": 3693,
+        "flat_support": 11322,
+        "accept": 831,
+        "singleton": 44
+      }
+    },
+    {
+      "seed": 7252,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "opening_bound": 14447,
+        "same_cell": 9121,
+        "flat_support": 11393,
+        "accept": 98,
+        "singleton": 47
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 2896,
+        "opening_bound": 13737,
+        "flat_support": 48233,
+        "accept": 1260,
+        "singleton": 1147
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 2484,
+        "opening_bound": 15850,
+        "accept": 1321,
+        "flat_support": 46738,
+        "singleton": 880
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 3009,
+        "opening_bound": 15516,
+        "accept": 1878,
+        "flat_support": 45654,
+        "singleton": 1216
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 2067,
+        "opening_bound": 15547,
+        "flat_support": 46830,
+        "accept": 1691,
+        "singleton": 1138
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 19231,
+        "opening_bound": 57096,
+        "flat_support": 59693,
+        "accept": 660,
+        "singleton": 185
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 16616,
+        "opening_bound": 64393,
+        "flat_support": 54796,
+        "accept": 906,
+        "singleton": 154
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 16293,
+        "opening_bound": 61652,
+        "flat_support": 58141,
+        "accept": 614,
+        "singleton": 165
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 18383,
+        "opening_bound": 54628,
+        "flat_support": 62735,
+        "accept": 951,
+        "singleton": 168
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "opening_bound": 84537,
+        "same_cell": 42589,
+        "flat_support": 92878,
+        "accept": 273,
+        "singleton": 59
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "opening_bound": 96448,
+        "same_cell": 89118,
+        "flat_support": 34510,
+        "accept": 197,
+        "singleton": 63
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "opening_bound": 93284,
+        "flat_support": 82190,
+        "same_cell": 44678,
+        "accept": 144,
+        "singleton": 40
+      }
+    },
+    {
+      "seed": 2685,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "opening_bound": 129046,
+        "same_cell": 59131,
+        "flat_support": 31891,
+        "accept": 213,
+        "singleton": 55
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 2180,
+        "opening_bound": 12313,
+        "flat_support": 42063,
+        "accept": 1356,
+        "singleton": 1333
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 2178,
+        "opening_bound": 12310,
+        "flat_support": 42196,
+        "accept": 1201,
+        "singleton": 1360
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 2271,
+        "opening_bound": 12487,
+        "flat_support": 41854,
+        "accept": 1274,
+        "singleton": 1359
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "opening_bound": 12155,
+        "same_cell": 2455,
+        "flat_support": 41908,
+        "accept": 1483,
+        "singleton": 1244
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 11269,
+        "opening_bound": 49621,
+        "flat_support": 58657,
+        "accept": 721,
+        "singleton": 208
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 12628,
+        "flat_support": 65137,
+        "opening_bound": 41656,
+        "accept": 825,
+        "singleton": 230
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 12690,
+        "opening_bound": 42950,
+        "flat_support": 63888,
+        "accept": 759,
+        "singleton": 189
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 12430,
+        "flat_support": 66299,
+        "opening_bound": 40677,
+        "accept": 798,
+        "singleton": 272
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 13112,
+        "opening_bound": 64508,
+        "flat_support": 78100,
+        "accept": 340,
+        "singleton": 155
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 34483,
+        "flat_support": 76427,
+        "opening_bound": 44842,
+        "accept": 307,
+        "singleton": 156
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 15854,
+        "flat_support": 73844,
+        "opening_bound": 66065,
+        "accept": 328,
+        "singleton": 124
+      }
+    },
+    {
+      "seed": 5426,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "opening_bound": 36950,
+        "flat_support": 82496,
+        "same_cell": 36319,
+        "accept": 303,
+        "singleton": 147
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "opening_bound": 12790,
+        "same_cell": 2435,
+        "flat_support": 43292,
+        "accept": 1311,
+        "singleton": 1340
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "first",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 2862,
+        "opening_bound": 12573,
+        "flat_support": 43031,
+        "accept": 1488,
+        "singleton": 1214
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 2170,
+        "opening_bound": 12294,
+        "flat_support": 43940,
+        "accept": 1435,
+        "singleton": 1329
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "first",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 2296,
+        "opening_bound": 12544,
+        "flat_support": 43223,
+        "accept": 1712,
+        "singleton": 1393
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 9744,
+        "flat_support": 56481,
+        "opening_bound": 61457,
+        "accept": 341,
+        "singleton": 74
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "chosen",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 35785,
+        "opening_bound": 37557,
+        "flat_support": 54455,
+        "accept": 193,
+        "singleton": 107
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 11524,
+        "opening_bound": 66185,
+        "accept": 544,
+        "flat_support": 49736,
+        "singleton": 108
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "chosen",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 34139,
+        "opening_bound": 27291,
+        "flat_support": 66177,
+        "accept": 389,
+        "singleton": 101
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 15110,
+        "opening_bound": 104870,
+        "flat_support": 12391,
+        "accept": 257,
+        "singleton": 230
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "last",
+      "pose": "stored",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 61639,
+        "opening_bound": 65369,
+        "flat_support": 5479,
+        "singleton": 219,
+        "accept": 152
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pair_counts": {
+        "same_cell": 16417,
+        "opening_bound": 98100,
+        "flat_support": 17797,
+        "singleton": 267,
+        "accept": 277
+      }
+    },
+    {
+      "seed": 3921,
+      "phase": "last",
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "pair_counts": {
+        "same_cell": 65472,
+        "opening_bound": 49206,
+        "flat_support": 17566,
+        "accept": 362,
+        "singleton": 252
+      }
+    }
+  ]
+}

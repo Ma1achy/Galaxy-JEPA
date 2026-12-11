@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0280",
+  "experiment": "EXP-0283",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2937,13 +2937,13 @@
     {
       "id": "test-quadratic-force-on-held-merger-states",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-reciprocal-quadratic-cell-forces"
       ],
       "action": "Measure the unchanged quadratic force approximation against the direct reference on exact synthetic stored gas states and independent regimes, preserving scoped force and work gates.",
       "artifacts": [
-        "docs/research/experiments/EXP-0277/README.md"
+        "docs/research/experiments/EXP-0280/README.md"
       ]
     },
     {
@@ -2980,6 +2980,18 @@
       "action": "Preflight exact authorized native channel edges in an official bounded ZIP descriptor. Metadata only, preserve the earlier identity rejection.",
       "artifacts": [
         "docs/research/experiments/EXP-0279/README.md"
+      ]
+    },
+    {
+      "id": "compare-reciprocal-gravity-physical-support",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-quadratic-force-on-held-merger-states"
+      ],
+      "action": "Compare pair-force support models on fresh exact synthetic gas states. Preserve mass-weighted linear and angular closure, local tail force gradients and scientific scope.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0280/README.md"
       ]
     }
   ]

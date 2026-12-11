@@ -278,6 +278,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0277 | Quadratic reciprocal cell force and local tide. | Compact unequal-knot cases pass the preregistered force and work gates at 0.30. Other geometries save too little work. [Report](experiments/EXP-0277/README.md) |
 | EXP-0278 | Coupled moving-contact scope and operation caps. | The next-coarser tier passes numerical labels. The tightest tier exhausts its budget on two four-body workloads and finite slot-order sensitivity remains. [Report](experiments/EXP-0278/README.md) |
 | EXP-0279 | Arp 256 SODA single-response ZIP metadata. | One response can advertise a gapped band bundle below the size cap. Exact member WCS, authorized channel windows and detector support remain pending. [Report](experiments/EXP-0279/README.md) |
+| EXP-0280 | Held inherited gas-state quadratic-force test. | Accurate reciprocal quadratic forces fail the work gate across all 192 actual synthetic frozen-state comparisons. [Report](experiments/EXP-0280/README.md) |
 
 ## Other negative or invalid results from the takeover
 
