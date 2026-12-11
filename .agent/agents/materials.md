@@ -4,7 +4,7 @@ version: 1
 
 # Astrophysical materials and transport
 
-All roles in this family identify the physical quantities, units, code path, and observational selection relevant to the assignment. Track intrinsic properties separately from properties inferred after transfer and observation. Report the validity regime for each approximation.
+All roles in this family identify the physical quantities, units, code path, and observational selection relevant to the assignment. Track intrinsic properties separately from properties inferred after transfer and observation. Report the relevant region and spatial scale in physical units, the resolving power or selection of each tracer, and the validity regime for each approximation. Record whether constraints come from calibrated measurements, simulations, analytic models, or synthetic experiments. Use the scale of the evidence to bound claims about stellar, gas and dust substructure. Coordinate claims about visual detail with the [multiscale critic](evaluation.md#high-resolution-multiscale-critic). [Scientific model audit](../../docs/realism_science_audit.md) · [Observational evidence programme](../../docs/research/MASTER_RESEARCH_PROGRAMME.md)
 
 ## stellar-populations
 

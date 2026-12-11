@@ -2,7 +2,7 @@
 
 Read the [constitution](constitution.md), [research programme](../docs/research/MASTER_RESEARCH_PROGRAMME.md), [science state](../docs/realism_state.md) and [experiment index](../docs/research/EXPERIMENT_INDEX.md). The [role registry](registry.yaml), [capability vocabulary](capabilities.yaml), [workflow directory](workflows/) and [skill directory](skills/) are provider-independent. Prefer existing deterministic scripts for scientific measurements. The [adapter notes](adapters/README.md) give currently verified entry points.
 
-The tracked [state](state/current.json) is the portable resume checkpoint. Local task claims are in ignored `state/local.json`. The lead agent owns promotion from local to tracked state. Keep local paths or prior conversation identifiers in the ignored handoff, and durable research evidence in the tracked experiment registry. A task owner can complete or release a claim. On interruption, verify ownership explicitly before recovery. Never auto-steal a task.
+The tracked [state](state/current.json) is the portable resume checkpoint. Local task claims are in ignored `state/local.json`. The lead agent owns promotion from local to tracked state. Keep local paths or prior conversation identifiers in the ignored handoff, and durable research evidence in the tracked experiment registry. A task owner can complete or release a claim. On interruption, verify ownership explicitly before recovery. Never auto-steal a task. After verifying that a blocker is resolved, the lead can use `reopen <task> --reason <evidence>`. The reason is preserved in local task metadata.
 
 Run from the photometric working tree using the project Python environment. The controller makes no network or provider calls.
 

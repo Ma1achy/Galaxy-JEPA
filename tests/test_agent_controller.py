@@ -19,6 +19,23 @@ def controller(state: Path, *args: str) -> subprocess.CompletedProcess:
     )
 
 
+
+@pytest.fixture
+def task_state(tmp_path):
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({
+        "version": 1, "iteration": 1, "workflow": "optimisation", "step": "run-ablation",
+        "baseline_commit": "0" * 40, "experiment": "EXP-1111",
+        "tasks": [
+            {"id": "render-merger-continuity", "role": "implementation",
+             "status": "pending", "action": "Replay the fixture"},
+            {"id": "review-merger-evidence", "role": "adjudication",
+             "status": "pending", "after": ["render-merger-continuity"], "action": "Inspect the fixture"},
+        ],
+    }))
+    return state
+
+
 def test_live_registry_resolves_roles_and_workflows():
     roles, workflows, capabilities = load_registry(ROOT)
     assert {"implementation", "independent-code-review", "blind-judge"} <= roles.keys()
@@ -33,8 +50,8 @@ def test_unknown_dependencies_and_cycles_are_rejected():
         graph([{"id": "one", "after": ["two"]}, {"id": "two", "after": ["one"]}])
 
 
-def test_independent_processes_continue_owned_tasks(tmp_path):
-    state = tmp_path / "state.json"
+def test_independent_processes_continue_owned_tasks(task_state):
+    state = task_state
     start = controller(state, "next")
     assert start.returncode == 0
     assert "review-merger-evidence" not in {task["id"] for task in json.loads(start.stdout)}
@@ -49,8 +66,8 @@ def test_independent_processes_continue_owned_tasks(tmp_path):
     assert "independent" in tasks["review-merger-evidence"]["missing_capabilities"]
 
 
-def test_concurrent_claims_have_one_owner(tmp_path):
-    state = tmp_path / "state.json"
+def test_concurrent_claims_have_one_owner(task_state):
+    state = task_state
     with ThreadPoolExecutor(max_workers=2) as workers:
         results = list(workers.map(
             lambda owner: controller(state, "claim", "render-merger-continuity", "--owner", owner),
@@ -60,3 +77,15 @@ def test_concurrent_claims_have_one_owner(tmp_path):
     tasks = json.loads(state.read_text())["tasks"]
     assert tasks[0]["owner"] in ("run-a", "run-b")
     assert tasks[0]["status"] == "running"
+
+
+def test_blocked_task_recovers_only_with_explicit_reopen_reason(task_state):
+    state = task_state
+    task = "render-merger-continuity"
+    assert controller(state, "reopen", task, "--reason", "too early").returncode != 0
+    assert controller(state, "claim", task, "--owner", "run-a").returncode == 0
+    assert controller(state, "finish", task, "--owner", "run-a", "--status", "blocked").returncode == 0
+    assert controller(state, "claim", task, "--owner", "run-b").returncode != 0
+    assert controller(state, "reopen", task, "--reason", "GPU restored").returncode == 0
+    assert controller(state, "claim", task, "--owner", "run-b").returncode == 0
+    assert json.loads(state.read_text())["tasks"][0]["metadata"]["reopened_reason"] == "GPU restored"

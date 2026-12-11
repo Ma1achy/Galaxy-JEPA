@@ -87,6 +87,12 @@ roles:
     section: wavelength-critic
     requires: [reason, source-read, image, independent, structured]
     skills: [critique-render]
+  high-resolution-multiscale-critic:
+    definition: .agent/agents/evaluation.md
+    section: high-resolution-multiscale-critic
+    requires: [reason, source-read, image, independent, structured]
+    optional: [literature, shell]
+    skills: [critique-render, acquire-observations, audit-physics]
   cross-wavelength-critic:
     definition: .agent/agents/evaluation.md
     section: cross-wavelength-critic

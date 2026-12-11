@@ -16,15 +16,24 @@ steps:
   - id: establish-baseline
     after: [select-hypothesis]
     skills: [run-experiment]
-    action: Register the question, baseline, matched controls, DEV scope, and decision criteria.
+    action: >-
+      Register the question, baseline, matched controls, DEV scope, and decision
+      criteria. For refinement, record source resolution and provenance and fix
+      the parent scene and the conditional seed ensemble before comparison.
   - id: run-ablation
     after: [establish-baseline]
     skills: [run-experiment, profile-gpu]
-    action: Compare an isolated candidate with the baseline and measure its relevant scientific and engineering effects.
+    action: >-
+      Compare an isolated candidate with the baseline. For refinement, check
+      material and intrinsic spectral budgets separately from attenuated
+      transport and rendering cost.
   - id: review-evidence
     after: [run-ablation]
     skills: [critique-render, audit-physics, audit-architecture]
-    action: Review the source diff, measured outputs, limitations, and applicable performance and correctness checks independently.
+    action: >-
+      Review the diff, outputs, and relevant gates independently. For refinement,
+      compare through the original optical observing operator and evaluate native
+      detail against independent higher-resolution or multiwavelength references.
   - id: adjudicate
     after: [review-evidence]
     skills: [run-experiment]

@@ -1,34 +1,65 @@
 {
   "version": 1,
   "iteration": 16,
-  "workflow": "optimisation",
-  "step": "run-ablation",
+  "workflow": "multiscale-evaluation",
+  "step": "instantiate-conditional-scenes",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0008",
+  "experiment": "EXP-0012",
   "tasks": [
     {
       "id": "render-merger-continuity",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Replay EXP-0008 using the tapered gas-sheet candidate and a fixed wide camera. Preserve matched active-wet, dry and isolated controls, and request independent visual review.",
-      "artifacts": ["docs/research/EXPERIMENT_INDEX.md"]
+      "artifacts": [
+        "docs/research/EXPERIMENT_INDEX.md"
+      ]
     },
     {
       "id": "score-matched-sdss-cohort",
       "role": "lejepa-evaluation",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Encode the matched DEV GZ2 and synthetic SDSS FITS through the frozen CPU C4 preprocessing and measure EXP-0010. Keep results diagnostic.",
-      "artifacts": ["docs/research/EXPERIMENT_INDEX.md"]
+      "artifacts": [
+        "docs/research/EXPERIMENT_INDEX.md"
+      ]
     },
     {
       "id": "review-merger-evidence",
       "role": "adjudication",
-      "status": "pending",
-      "after": ["render-merger-continuity"],
+      "status": "done",
+      "after": [
+        "render-merger-continuity"
+      ],
       "action": "Compare the refined candidate against frozen gates and independent evidence. Record disposition without promoting incomplete experiments.",
-      "artifacts": ["docs/realism_state.md"]
+      "artifacts": [
+        "docs/realism_state.md"
+      ]
+    },
+    {
+      "id": "check-angular-scale-pilot",
+      "role": "lejepa-evaluation",
+      "status": "pending",
+      "after": [
+        "score-matched-sdss-cohort"
+      ],
+      "action": "Finish EXP-0012. Compare fixed-seed Regime A SDSS-like images under centered optics and angular size matching. Keep C4 output diagnostic and audit native morphology independently.",
+      "artifacts": [
+        "docs/research/SCALE_DEPENDENT_VALIDATION.md"
+      ]
+    },
+    {
+      "id": "profile-resolved-disc-light",
+      "role": "high-resolution-multiscale-critic",
+      "status": "pending",
+      "after": [],
+      "action": "Select a Regime B/C S5 evaluation set for a spectral-budget-preserving old stellar donor experiment. Check physical resolution, diffuse and point component profiles, transport and independent native visual evidence.",
+      "artifacts": [
+        "docs/research/SCALE_DEPENDENT_VALIDATION.md",
+        "docs/realism_state.md"
+      ]
     }
   ]
 }

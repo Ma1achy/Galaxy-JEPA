@@ -13,8 +13,14 @@ steps:
   - id: render-matched-products
     after: [obtain-reference]
     skills: [run-experiment]
-    action: Match the observing operator and compare linear physical outputs and instrument products at declared sampling.
+    action: >-
+      Match the observing operator and compare linear physical outputs and
+      instrument products at declared sampling. For refinement, reobserve the
+      candidate through the original optical PSF, passbands, and pixel response.
   - id: judge-calibration
     after: [render-matched-products]
     skills: [critique-render, audit-physics, run-experiment]
-    action: Inspect actual images and report calibration residuals, range of validity, and any missing measurements.
+    action: >-
+      Inspect actual images and report residuals and validity limits. Evaluate
+      native detail independently at the validation instrument's sampling and mark
+      absent coverage or constraints explicitly.

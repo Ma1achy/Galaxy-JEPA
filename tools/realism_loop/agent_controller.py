@@ -114,6 +114,14 @@ def transition(state: dict, task_id: str, owner: str, status: str) -> None:
     task["status"] = status
 
 
+def reopen_task(state: dict, task_id: str, reason: str) -> None:
+    task = {item["id"]: item for item in state["tasks"]}[task_id]
+    if task["status"] != "blocked" or not reason.strip():
+        raise ValueError("Reopening requires a blocked task and a reason")
+    task["status"] = "pending"
+    task.setdefault("metadata", {})["reopened_reason"] = reason
+
+
 def write_state(path: Path, state: dict) -> None:
     temp_path = None
     try:
@@ -144,19 +152,26 @@ def main() -> None:
         sub.add_argument("--owner", required=True)
         if name == "finish":
             sub.add_argument("--status", choices=["pending", "blocked", "done"], required=True)
+    reopen = command.add_parser("reopen", help="Lead agent explicitly reopens a resolved blocker")
+    reopen.add_argument("task")
+    reopen.add_argument("--reason", required=True)
     args = parser.parse_args()
     root = args.root.resolve()
     portable = root / ".agent/state/current.json"
     path = args.state or portable.with_name("local.json")
     try:
         roles, workflows, capabilities = load_registry(root)
-        if path.resolve() == portable.resolve() and args.command in {"claim", "finish"}:
+        writable = args.command in {"claim", "finish", "reopen"}
+        if path.resolve() == portable.resolve() and writable:
             raise ValueError("Task ownership belongs in a local state file")
-        if args.command in {"claim", "finish"}:
+        if writable:
             with path.with_suffix(path.suffix + ".lock").open("a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 state = load_state(path if path.exists() else portable, roles, workflows)
-                transition(state, args.task, args.owner, args.status if args.command == "finish" else "running")
+                if args.command == "reopen":
+                    reopen_task(state, args.task, args.reason)
+                else:
+                    transition(state, args.task, args.owner, args.status if args.command == "finish" else "running")
                 write_state(path, state)
         else:
             load_state(portable, roles, workflows)

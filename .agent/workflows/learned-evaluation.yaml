@@ -17,4 +17,7 @@ steps:
   - id: record-hypothesis
     after: [inspect-neighbourhoods]
     skills: [run-experiment, audit-physics]
-    action: Record what the diagnostic suggests and the independent physical or observational test needed before promotion.
+    action: >-
+      Record what the source-domain diagnostic suggests and the test needed
+      before promotion. Evidence at matched optical survey resolution cannot
+      establish the accuracy of conditional native fine structure.

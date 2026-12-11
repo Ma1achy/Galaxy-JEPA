@@ -70,3 +70,5 @@ Compare matched synthetic and real populations conditional on morphology, confid
 The [architecture audit](realism_architecture.md) records ownership, duplicated scientific and rendering paths, equivalence tests, legacy entry points and evidence. A separate reviewer examines substantive changes and a broad source audit accompanies each milestone. Prefer narrow changes that demonstrably reduce divergence or remove a confirmed defect. Keep existing branches used for independent references and controlled experiments, and remove superseded exploratory code once the decision is recorded.
 
 The complete [master research programme](research/MASTER_RESEARCH_PROGRAMME.md) governs the long-term scope and experiments. The [experiment index](research/EXPERIMENT_INDEX.md) links current results and negative findings to their reproduction evidence.
+
+The [scale-dependent validation protocol](research/SCALE_DEPENDENT_VALIDATION.md) assigns observational feedback by physical scale and defines how to test procedural refinement against both native and survey-resolution evidence. Keep the LeJEPA diagnostic within its trained observational regime.
