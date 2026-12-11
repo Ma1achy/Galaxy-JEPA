@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0182",
+  "experiment": "EXP-0183",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1781,13 +1781,14 @@
     {
       "id": "screen-new-distance-bracketed-cloud",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "assess-bounded-infrared-distance-selection"
       ],
       "action": "Search for an independent cloud-distance and on/off-source DEV reference. Apply exact frozen split before using science rows or image pixels.",
       "artifacts": [
-        "docs/research/experiments/EXP-0172/README.md"
+        "docs/research/experiments/EXP-0172/README.md",
+        "docs/research/experiments/EXP-0180/README.md"
       ]
     },
     {
@@ -1806,7 +1807,7 @@
     {
       "id": "select-matched-spiral-coherence-discriminator",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "render-bounded-bar-tip-rotation"
       ],
@@ -1814,7 +1815,8 @@
       "artifacts": [
         "docs/research/experiments/EXP-0178/README.md",
         "docs/research/experiments/EXP-0076.md",
-        "docs/research/experiments/EXP-0084.md"
+        "docs/research/experiments/EXP-0084.md",
+        "docs/research/experiments/EXP-0182/README.md"
       ]
     },
     {
@@ -1839,6 +1841,30 @@
       "action": "Hold atlas bytes fixed and test reader depth coordinates with native-derived finite rays and analytic interior and seam controls.",
       "artifacts": [
         "docs/research/experiments/EXP-0179/README.md"
+      ]
+    },
+    {
+      "id": "compare-labelled-spiral-ridge-mechanisms",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "select-matched-spiral-coherence-discriminator"
+      ],
+      "action": "Start from the preregistered manufactured discriminator. Then use the existing M51 and M61 matched DEV arrays and record available labelled support.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0182/README.md"
+      ]
+    },
+    {
+      "id": "preregister-orion-line-ratio-uncertainty",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "screen-new-distance-bracketed-cloud"
+      ],
+      "action": "Define exact Orion Bar template line-ratio extraction, sampled support and uncertainties before reading science rows. Retain screen and mixed material alternatives.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0180/README.md"
       ]
     }
   ]

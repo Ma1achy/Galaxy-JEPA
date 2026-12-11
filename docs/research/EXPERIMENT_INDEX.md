@@ -179,7 +179,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0177 | Coordinate frame of the extinction atlas prefilter. | World-axis covariance is invariant to equivalent axis encodings. The correction leaves the fine-cloud column bias and slightly worsens mixed fixed cases. [Report](experiments/EXP-0177/README.md) |
 | EXP-0178 | Native full-bar diffuse covariance A/B. | All 75 exact controls pass. The localized rotation response does not yield a consistent visible improvement. [Report](experiments/EXP-0178/README.md) |
 | EXP-0179 | Extinction atlas representation at fixed resolution. | Restoring integrated extinction leaves the original short-ray bias. Exclusive analytic fine ownership performs well as a reference. [Report](experiments/EXP-0179/README.md) |
+| EXP-0180 | Orion Bar distance and attenuation reference. | Two exact DEV template apertures have independent regional distance and emission-path diagnostics. The Gaia stellar distance bracket is unsupported. [Report](experiments/EXP-0180/README.md) |
 | EXP-0181 | Isolate camera H II phase identity from tile rank. | All 8,592 sampled ordinary rows rephase under the simple packed-seed substitution. A phase-only native control is planned. [Report](experiments/EXP-0181/README.md) |
+| EXP-0182 | Resolved labelled-ridge diagnostic design. | Define held geometry, tracer-weight and topology controls on admitted resolved galaxies before modifying spiral placement. [Report](experiments/EXP-0182/README.md) |
 
 ## Other negative or invalid results from the takeover
 

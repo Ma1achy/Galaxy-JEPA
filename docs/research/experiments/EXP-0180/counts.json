@@ -1,0 +1,56 @@
+{
+  "tap": "https://dc.g-vo.org/tap/sync",
+  "results": {
+    "hii": {
+      "gaia_dr3lite": {
+        "query": "SELECT COUNT(*) AS n_all,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 THEN 1 ELSE 0 END),0) AS n_quality,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 AND parallax-2*parallax_error > 2.941176470588235 THEN 1 ELSE 0 END),0) AS n_foreground,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 AND parallax+2*parallax_error < 2.247191011235955 THEN 1 ELSE 0 END),0) AS n_background FROM gaia.dr3lite WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.83397708333332,-5.416568333333334,0.0016666666666666668))",
+        "counts": {
+          "n_all": 1,
+          "n_quality": 0,
+          "n_foreground": 0,
+          "n_background": 0
+        }
+      },
+      "xpparams2_main": {
+        "query": "SELECT COUNT(*) AS n_all FROM xpparams2.main WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.83397708333332,-5.416568333333334,0.0016666666666666668))",
+        "counts": {
+          "n_all": 0
+        }
+      }
+    },
+    "df3": {
+      "gaia_dr3lite": {
+        "query": "SELECT COUNT(*) AS n_all,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 THEN 1 ELSE 0 END),0) AS n_quality,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 AND parallax-2*parallax_error > 2.941176470588235 THEN 1 ELSE 0 END),0) AS n_foreground,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 AND parallax+2*parallax_error < 2.247191011235955 THEN 1 ELSE 0 END),0) AS n_background FROM gaia.dr3lite WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.83628958333331,-5.422319722222222,0.0016666666666666668))",
+        "counts": {
+          "n_all": 0,
+          "n_quality": 0,
+          "n_foreground": 0,
+          "n_background": 0
+        }
+      },
+      "xpparams2_main": {
+        "query": "SELECT COUNT(*) AS n_all FROM xpparams2.main WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.83628958333331,-5.422319722222222,0.0016666666666666668))",
+        "counts": {
+          "n_all": 0
+        }
+      }
+    },
+    "bar_reference": {
+      "gaia_dr3lite": {
+        "query": "SELECT COUNT(*) AS n_all,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 THEN 1 ELSE 0 END),0) AS n_quality,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 AND parallax-2*parallax_error > 2.941176470588235 THEN 1 ELSE 0 END),0) AS n_foreground,COALESCE(SUM(CASE WHEN parallax_error > 0 AND parallax > 10 * parallax_error AND ruwe < 1.4 AND parallax+2*parallax_error < 2.247191011235955 THEN 1 ELSE 0 END),0) AS n_background FROM gaia.dr3lite WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.83531208333332,-5.419569444444445,0.03333333333333333))",
+        "counts": {
+          "n_all": 249,
+          "n_quality": 94,
+          "n_foreground": 2,
+          "n_background": 0
+        }
+      },
+      "xpparams2_main": {
+        "query": "SELECT COUNT(*) AS n_all FROM xpparams2.main WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',83.83531208333332,-5.419569444444445,0.03333333333333333))",
+        "counts": {
+          "n_all": 100
+        }
+      }
+    }
+  }
+}
