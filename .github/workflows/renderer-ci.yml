@@ -1,0 +1,45 @@
+name: Renderer CI
+
+on:
+  push:
+    paths:
+      - "web/**"
+      - ".github/workflows/renderer-ci.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/renderer-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renderer-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    name: Renderer portable checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Type-check and build
+        run: npm run build
+      - name: Check WGSL reflection and layouts
+        run: npm run validate:wgsl
+      - name: Run renderer unit tests
+        run: npm run test:unit

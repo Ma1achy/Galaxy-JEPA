@@ -60,6 +60,7 @@ BENCH_DIR = REPO_ROOT / "datasets" / "splat_realism_bench"
 MANIFEST_PATH = BENCH_DIR / "manifest.json"
 HOLDOUT_SHA256_PATH = BENCH_DIR / "holdout_sha256.txt"
 BLIND_KEYS_DIR = BENCH_DIR / "blind_keys"
+MILESTONE_MINIMUM_IMAGES = 50
 EXPECTED_HOLDOUT_SHA256 = "2c3224f29af7a01c5016132e1cf8867514469818647f8f9c52361e7ade73285f"
 
 # ============================================================================
@@ -307,7 +308,7 @@ def prepare_milestone_scoring_batch(
     real_holdout_items: list[BlindImageInput],
     render_items: list[BlindImageInput],
     target_size_px: int = 256,
-    min_renders_required: int = 50,
+    min_renders_required: int = MILESTONE_MINIMUM_IMAGES,
     staging_root: Path | None = None,
     key_dir: Path | None = None,
     rng_seed: int | None = None,
@@ -445,6 +446,45 @@ def _matches_survey_family(predicted_source: str, true_survey_id: str) -> bool:
     return any(kw in pred for kw in keywords)
 
 
+def _index_milestone_responses(
+    key: dict[str, Any], responses: list[dict[str, Any]], id_field: str
+) -> dict[str, dict[str, Any]]:
+    indexed = {}
+    for response in responses:
+        response_id = response.get(id_field) if isinstance(response, dict) else None
+        if not isinstance(response_id, str) or response_id not in key or response_id in indexed:
+            raise ValueError(f"Invalid, unknown or duplicate milestone {id_field}")
+        indexed[response_id] = response
+    if indexed.keys() != key.keys():
+        raise ValueError(f"Incomplete milestone {id_field} response coverage")
+    return indexed
+
+
+def _valid_rate(value: Any) -> bool:
+    return type(value) in (int, float) and 0 <= value <= 1
+
+
+def _validate_milestone_counts(n_real: Any, n_render: Any, n_2afc: Any) -> tuple[int, int, int]:
+    counts = (n_real, n_render, n_2afc)
+    if (
+        any(type(count) is not int or count < MILESTONE_MINIMUM_IMAGES for count in counts)
+        or n_2afc != min(n_real, n_render)
+    ):
+        raise ValueError("Invalid milestone sample counts")
+    return counts
+
+
+def _milestone_parity(
+    fool_rate: float,
+    real_ci_wilson: tuple[float, float],
+    two_choice_acc: float,
+    two_choice_ci_wilson: tuple[float, float],
+) -> bool:
+    return fool_rate >= real_ci_wilson[0] and (
+        two_choice_ci_wilson[0] <= 0.50 <= two_choice_ci_wilson[1] or two_choice_acc <= 0.50
+    )
+
+
 def score_milestone_judge_responses(
     key_payload: dict[str, Any],
     single_responses: list[dict[str, Any]],
@@ -461,58 +501,66 @@ def score_milestone_judge_responses(
     single_key = key_payload["single_key"]
     pair_key = key_payload["pair_key"]
 
-    resp_by_id = {str(r["image_id"]): r for r in single_responses}
-    pair_by_id = {str(r["pair_id"]): r for r in pair_responses}
+    if any(type(truth.get("is_real")) is not bool for truth in single_key.values()):
+        raise ValueError("Invalid milestone image truth record")
+    n_real = sum(truth["is_real"] for truth in single_key.values())
+    n_render = len(single_key) - n_real
+    n_2afc = len(pair_key)
+    _validate_milestone_counts(n_real, n_render, n_2afc)
+    resp_by_id = _index_milestone_responses(single_key, single_responses, "image_id")
+    pair_by_id = _index_milestone_responses(pair_key, pair_responses, "pair_id")
 
-    n_real = 0
     k_real_pass = 0
-    n_render = 0
     k_render_fool = 0
-    n_survey_tot = 0
     k_survey_hit = 0
     tell_counts: dict[str, int] = {}
 
     for img_id, truth in single_key.items():
-        r = resp_by_id.get(img_id)
-        if r is None:
-            continue
-        prob_real = float(r.get("prob_real", 0.0))
+        r = resp_by_id[img_id]
+        prob_real = r.get("prob_real")
+        pred_source = r.get("predicted_source")
+        tags = r.get("tell_tags", [])
+        if (
+            not _valid_rate(prob_real)
+            or not isinstance(pred_source, str)
+            or not isinstance(r.get("explanation"), str)
+            or not isinstance(tags, list)
+            or any(not isinstance(tag, str) for tag in tags)
+        ):
+            raise ValueError("Malformed milestone image response")
         judged_real = prob_real > 0.5
-        pred_source = str(r.get("predicted_source", ""))
-        n_survey_tot += 1
+        if r.get("verdict") != ("real" if judged_real else "computer-generated"):
+            raise ValueError("Milestone image verdict conflicts with its probability")
         if _matches_survey_family(pred_source, truth["survey_id"]):
             k_survey_hit += 1
 
         if truth["is_real"]:
-            n_real += 1
             if judged_real:
                 k_real_pass += 1
         else:
-            n_render += 1
             if judged_real:
                 k_render_fool += 1
             else:
-                for tag in r.get("tell_tags", []) or []:
-                    norm_tag = str(tag).strip().lower()
+                for norm_tag in {tag.strip().lower() for tag in tags}:
                     if norm_tag:
                         tell_counts[norm_tag] = tell_counts.get(norm_tag, 0) + 1
 
-    n_2afc = 0
     k_2afc_correct = 0
     for pid, ptruth in pair_key.items():
-        pr = pair_by_id.get(pid)
-        if pr is None:
-            continue
-        choice = str(pr.get("real_choice", "")).strip().upper()
-        if choice in ("A", "B"):
-            n_2afc += 1
-            if choice == ptruth["real_choice"]:
-                k_2afc_correct += 1
+        pr = pair_by_id[pid]
+        raw_choice = pr.get("real_choice")
+        choice = raw_choice.strip().upper() if isinstance(raw_choice, str) else None
+        if choice not in ("A", "B") or not isinstance(pr.get("explanation"), str):
+            raise ValueError("Malformed milestone pair response")
+        if ptruth.get("real_choice") not in ("A", "B"):
+            raise ValueError("Invalid milestone pair truth record")
+        if choice == ptruth["real_choice"]:
+            k_2afc_correct += 1
 
-    fool_rate = k_render_fool / max(n_render, 1)
-    real_pass_rate = k_real_pass / max(n_real, 1)
-    two_choice_acc = k_2afc_correct / max(n_2afc, 1)
-    survey_id_acc = k_survey_hit / max(n_survey_tot, 1)
+    fool_rate = k_render_fool / n_render
+    real_pass_rate = k_real_pass / n_real
+    two_choice_acc = k_2afc_correct / n_2afc
+    survey_id_acc = k_survey_hit / len(single_key)
 
     fool_ci_wilson = wilson_ci_95(k_render_fool, n_render)
     fool_ci_cp = clopper_pearson_ci_95(k_render_fool, n_render)
@@ -520,11 +568,6 @@ def score_milestone_judge_responses(
     real_ci_cp = clopper_pearson_ci_95(k_real_pass, n_real)
     two_choice_ci_wilson = wilson_ci_95(k_2afc_correct, n_2afc)
     two_choice_ci_cp = clopper_pearson_ci_95(k_2afc_correct, n_2afc)
-
-    # Parity check (docs/realism_goal.md lines 350-353):
-    # fool rate within confidence interval of real-image pass rate AND 2AFC within CI of 50%.
-    parity_fool_met = fool_rate >= real_ci_wilson[0]
-    parity_2afc_met = two_choice_ci_wilson[0] <= 0.50 <= two_choice_ci_wilson[1] or two_choice_acc <= 0.50
 
     recurring_tells = [
         {"tell": tag, "count": cnt, "frequency": round(cnt / max(n_render, 1), 4)}
@@ -537,6 +580,9 @@ def score_milestone_judge_responses(
         "n_real": n_real,
         "n_render": n_render,
         "n_2afc": n_2afc,
+        "k_render_fool": k_render_fool,
+        "k_real_pass": k_real_pass,
+        "k_2afc_correct": k_2afc_correct,
         "fool_rate": round(fool_rate, 5),
         "fool_ci95_wilson": [round(fool_ci_wilson[0], 5), round(fool_ci_wilson[1], 5)],
         "fool_ci95_clopper_pearson": [round(fool_ci_cp[0], 5), round(fool_ci_cp[1], 5)],
@@ -553,7 +599,9 @@ def score_milestone_judge_responses(
             round(two_choice_ci_cp[1], 5),
         ],
         "survey_id_accuracy": round(survey_id_acc, 5),
-        "parity_with_real_met": bool(parity_fool_met and parity_2afc_met),
+        "parity_with_real_met": _milestone_parity(
+            fool_rate, real_ci_wilson, two_choice_acc, two_choice_ci_wilson
+        ),
         "aggregated_recurring_tells": recurring_tells,
     }
 
@@ -654,11 +702,20 @@ def evaluate_ratchet_step(
       ``fool_rate_target`` by +0.10 (never above min judge ``real_pass_rate``) and lower
       ``two_choice_target`` by -0.05 (down to 0.50).
     """
-    distinct_models = {str(js["judge_model"]) for js in judge_scores}
+    if not _valid_rate(cnn_holdout_accuracy) or type(hard_constraints_met) is not bool:
+        raise ValueError("Invalid milestone CNN accuracy or hard-constraint disposition")
+    models = [js.get("judge_model") for js in judge_scores]
+    if any(
+        not isinstance(model, str) or not model.strip() or model.strip() != model for model in models
+    ):
+        raise ValueError("Invalid milestone judge model identifier")
+    distinct_models = set(models)
     if len(distinct_models) < 2:
         raise ValueError(
             f"Ratcheting requires >= 2 distinct judge models; got {sorted(distinct_models)}"
         )
+    if len(distinct_models) != len(models):
+        raise ValueError("Duplicate milestone judge model")
 
     next_state = CategoryRatchetState(**asdict(state))
     cnn_ok = cnn_holdout_accuracy <= state.cnn_accuracy_target
@@ -667,17 +724,48 @@ def evaluate_ratchet_step(
     all_judges_parity = True
     min_real_pass_rate = 1.0
 
+    common_counts = None
     for js in judge_scores:
+        counts = _validate_milestone_counts(js.get("n_real"), js.get("n_render"), js.get("n_2afc"))
+        if common_counts is not None and counts != common_counts:
+            raise ValueError("Milestone judge sample counts differ")
+        common_counts = counts
+        rates = []
+        for rate_key, success_key, total in zip(
+            ("real_pass_rate", "fool_rate", "two_choice_accuracy"),
+            ("k_real_pass", "k_render_fool", "k_2afc_correct"),
+            counts,
+            strict=True,
+        ):
+            rate = js.get(rate_key)
+            k = js.get(success_key)
+            if (
+                type(k) is not int
+                or not 0 <= k <= total
+                or not _valid_rate(rate)
+                or rate != round(k / total, 5)
+            ):
+                raise ValueError(f"Invalid milestone outcome count or rate for {rate_key}")
+            rates.append(rate)
+        real_pass, fool_rate, two_choice_acc = rates
+        k_real = js["k_real_pass"]
+        k_fool = js["k_render_fool"]
+        k_pair = js["k_2afc_correct"]
+        parity = _milestone_parity(
+            k_fool / counts[1], wilson_ci_95(k_real, counts[0]),
+            k_pair / counts[2], wilson_ci_95(k_pair, counts[2]),
+        )
+        if js.get("parity_with_real_met") is not parity:
+            raise ValueError("Milestone parity flag conflicts with the recorded outcomes")
         m_name = str(js["judge_model"])
-        real_pass = float(js["real_pass_rate"])
         min_real_pass_rate = min(min_real_pass_rate, real_pass)
         eff_fool_target = min(state.fool_rate_target, real_pass)
         j_ok = (
-            float(js["fool_rate"]) >= eff_fool_target
-            and float(js["two_choice_accuracy"]) <= state.two_choice_target
+            fool_rate >= eff_fool_target
+            and two_choice_acc <= state.two_choice_target
         )
         per_judge_pass[m_name] = bool(j_ok)
-        if not js.get("parity_with_real_met", False):
+        if not parity:
             all_judges_parity = False
 
     passed_all = bool(hard_constraints_met and cnn_ok and all(per_judge_pass.values()))

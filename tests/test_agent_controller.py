@@ -8,7 +8,9 @@ import sys
 
 import pytest
 
-from tools.realism_loop.agent_controller import graph, load_registry, main, ready_tasks, sync_state
+from tools.realism_loop.agent_controller import (
+    graph, load_registry, main, ready_tasks, sync_state, validate_recovery,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,6 +44,79 @@ def test_live_registry_resolves_roles_and_workflows():
     assert {"implementation", "independent-code-review", "blind-judge"} <= roles.keys()
     assert "independent" in capabilities
     assert "record-and-continue" in workflows["optimisation"]
+
+
+@pytest.fixture
+def recoverable_checkpoint(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(
+        ["git", "-c", "commit.gpgsign=false", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+         "commit", "--allow-empty", "-qm", "fixture"],
+        cwd=tmp_path, check=True,
+    )
+    baseline = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
+    docs = tmp_path / "docs/research"
+    record = docs / "experiments/EXP-0123/README.md"
+    record.parent.mkdir(parents=True)
+    record.write_text("# EXP-0123\nActive hypothesis and replay plan.\n")
+    (docs / "EXPERIMENT_INDEX.md").write_text(
+        "| EXP-0123 | Active. | [Record](experiments/EXP-0123/README.md) |\n"
+    )
+    subprocess.run(["git", "add", "--", "docs"], cwd=tmp_path, check=True)
+    state = {
+        "baseline_commit": baseline, "experiment": "EXP-0123",
+        "metadata": {"experiment_status": "active"},
+        "tasks": [{
+            "id": "previous", "status": "done", "artifacts": [record.relative_to(tmp_path).as_posix()],
+        }],
+    }
+    return tmp_path, state, record
+
+
+def test_portable_recovery_accepts_active_definition_without_results(recoverable_checkpoint):
+    root, state, _ = recoverable_checkpoint
+    validate_recovery(root, state)
+
+
+def test_portable_recovery_rejects_unrecoverable_baseline_and_experiment(recoverable_checkpoint):
+    root, state, record = recoverable_checkpoint
+    with pytest.raises(ValueError, match="not a local commit"):
+        validate_recovery(root, {**state, "baseline_commit": "0" * 40})
+    record.rename(record.with_name("draft.md"))
+    with pytest.raises(ValueError, match="one canonical record"):
+        validate_recovery(root, state)
+
+
+def test_portable_recovery_requires_index_and_concluded_disposition(recoverable_checkpoint):
+    root, state, _ = recoverable_checkpoint
+    state["metadata"]["experiment_status"] = "concluded"
+    results = root / "docs/research/results.jsonl"
+    results.write_text('{"id":"EXP-0001","decision":"diagnostic"}\n')
+    with pytest.raises(ValueError, match="recorded disposition"):
+        validate_recovery(root, state)
+    results.write_text('{"id":"EXP-0123","decision":"diagnostic"}\n')
+    validate_recovery(root, state)
+    (root / "docs/research/EXPERIMENT_INDEX.md").write_text("| EXP-0123 | Broken link |\n")
+    with pytest.raises(ValueError, match="matching experiment-index link"):
+        validate_recovery(root, state)
+
+
+def test_portable_recovery_requires_blocker_and_safe_evidence_path(recoverable_checkpoint):
+    root, state, _ = recoverable_checkpoint
+    task = state["tasks"][0]
+    task["status"] = "blocked"
+    with pytest.raises(ValueError, match="Missing portable blocker"):
+        validate_recovery(root, state)
+    task["metadata"] = {"blocker": "Native test route unavailable"}
+    validate_recovery(root, state)
+    task["artifacts"] = ["../external.md"]
+    with pytest.raises(ValueError, match="Invalid recovery artifact"):
+        validate_recovery(root, state)
+    draft = root / "docs/research/draft.md"
+    draft.write_text("This exists only in the current worktree.")
+    task["artifacts"] = [draft.relative_to(root).as_posix()]
+    with pytest.raises(ValueError, match="Invalid recovery artifact"):
+        validate_recovery(root, state)
 
 
 def test_unknown_dependencies_and_cycles_are_rejected():

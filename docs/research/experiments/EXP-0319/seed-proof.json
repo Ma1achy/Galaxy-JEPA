@@ -1,0 +1,38 @@
+{
+  "hash_seed_inputs": [
+    1,
+    2,
+    19
+  ],
+  "old_pair_changes_by_stage": {
+    "scene": 108,
+    "detector": 108,
+    "cnn": 9
+  },
+  "patched_unique_seed_counts": {
+    "scene": 108,
+    "detector": 108,
+    "cnn": 9
+  },
+  "patched_counts": {
+    "scene": 108,
+    "detector": 108,
+    "cnn": 9
+  },
+  "spirals_first_old_seed_1": {
+    "scene": 1213,
+    "detector": 30458,
+    "cnn": 2039
+  },
+  "spirals_first_old_seed_2": {
+    "scene": 1098,
+    "detector": 30216,
+    "cnn": 2124
+  },
+  "spirals_first_versioned": {
+    "scene": 3570414335,
+    "detector": 1451571717,
+    "cnn": 2023739218
+  },
+  "scheme": "rosse.dev-category.sha256-u32be-v1"
+}

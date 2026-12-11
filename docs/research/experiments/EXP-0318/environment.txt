@@ -1,0 +1,8 @@
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+arm64
+hw.model: Mac15,6
+hw.memsize: 19327352832
+Now drawing from 'AC Power'
+v22.14.0

@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0312",
+  "experiment": "EXP-0316",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2824,7 +2824,10 @@
       "action": "Validate only safe FITS metadata ranges on the identified Arp 256 South cutout with stable receipt identity. Stop before voxels.",
       "artifacts": [
         "docs/research/experiments/EXP-0272/README.md"
-      ]
+      ],
+      "metadata": {
+        "blocker": "Repeated identical byte-zero requests returned inconsistent FITS bytes without a strong validator. The science request was deferred."
+      }
     },
     {
       "id": "test-swept-merger-moving-contact-tiers",
@@ -3158,7 +3161,10 @@
       "action": "Automatic review needs direct user authorisation for the exact opaque 1,111,680-byte North object. No outbound request was sent.",
       "artifacts": [
         "docs/research/experiments/EXP-0297/README.md"
-      ]
+      ],
+      "metadata": {
+        "blocker": "Automatic review rejected the opaque transfer for the exact NAOJ object. Direct user authorisation for that object is absent."
+      }
     },
     {
       "id": "recover-fixed-native-collar-coverage",
@@ -3315,9 +3321,10 @@
         "scope-native-source-group-cross-scale-ledger"
       ],
       "action": "Validate the private observer core and readback schema in isolation with exact original stock transport arithmetic.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
-        "docs/research/experiments/EXP-0308/README.md"
+        "docs/research/experiments/EXP-0308/README.md",
+        "docs/research/experiments/EXP-0312/README.md"
       ]
     },
     {
@@ -3327,9 +3334,10 @@
         "qualify-resolved-collisional-ring-product-metadata"
       ],
       "action": "Check published measured H II positions against the exact MUSE polygon and retain independent calibrated-pixel eligibility.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
-        "docs/research/experiments/EXP-0311/README.md"
+        "docs/research/experiments/EXP-0311/README.md",
+        "docs/research/experiments/EXP-0313/README.md"
       ]
     },
     {
@@ -3339,10 +3347,105 @@
         "test-seed2207-native-fine-collar"
       ],
       "action": "Plan a fixed dynamic point-source ledger for detector-only comparison and an independent stock per-grid policy check.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0310/README.md",
+        "docs/research/experiments/EXP-0314/README.md"
+      ]
+    },
+    {
+      "id": "audit-milestone-1-cadence-and-complete-response",
+      "role": "independent-code-review",
+      "after": [],
+      "action": "Audit cadence and harden incomplete-result admission using manufactured inputs.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0317/README.md"
+      ]
+    },
+    {
+      "id": "verify-milestone-evaluator-isolation",
+      "role": "adjudication",
+      "after": [
+        "audit-milestone-1-cadence-and-complete-response"
+      ],
+      "action": "Prove isolated evaluator I/O, independently pinned provenance, distinct actual judge identities and per-scope inventory on manufactured data.",
       "status": "pending",
       "artifacts": [
-        "docs/research/experiments/EXP-0310/README.md"
+        "docs/research/INFRASTRUCTURE_AUDIT.md"
+      ]
+    },
+    {
+      "id": "evaluate-overdue-milestone-1",
+      "role": "adjudication",
+      "after": [
+        "verify-milestone-evaluator-isolation"
+      ],
+      "action": "Run the overdue frozen milestone with separately authorised scope and publish aggregate results.",
+      "status": "blocked",
+      "artifacts": [
+        "docs/research/experiments/EXP-0317/MILESTONE_AUDIT.md"
+      ],
+      "metadata": {
+        "milestone": 1,
+        "due_overall_iteration": 14,
+        "blocker": "No verified private scorer boundary, fresh per-scope inventory receipt, or resolved independent judge model execution."
+      }
+    },
+    {
+      "id": "adjudicate-iteration-16-closeout",
+      "role": "adjudication",
+      "after": [],
+      "action": "Record the frozen-gate candidate disposition and schedule deferred work without treating the milestone as a success prerequisite.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/INFRASTRUCTURE_AUDIT.md"
+      ]
+    },
+    {
+      "id": "rebaseline-accepted-renderer-six-scales",
+      "role": "gpu-performance",
+      "after": [],
+      "action": "Run the frozen S1\u2013S6 benchmark on the exact accepted source and record hardware and time-field limitations.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0318/README.md"
+      ]
+    },
+    {
+      "id": "trace-held-native-signed-transport-terms",
+      "role": "gpu-performance",
+      "after": [
+        "stage-detached-native-source-term-core"
+      ],
+      "action": "Wire the audited detached observer through held native inputs and verify exact stock terminal closure on the prospectively registered rays.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0312/README.md"
+      ]
+    },
+    {
+      "id": "verify-portable-clean-checkout-recovery",
+      "role": "independent-code-review",
+      "after": [],
+      "action": "Reproduce the portable check and dependency queue from a clean checkout without previous conversation or local claims.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0316/README.md"
+      ]
+    },
+    {
+      "id": "reproduce-morphology-with-stable-dev-cohort",
+      "role": "adjudication",
+      "after": [],
+      "status": "pending",
+      "action": "Use the new explicit DEV seed scheme and an independently admitted cohort for historical-versus-current morphology comparisons.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0319/README.md"
       ]
     }
-  ]
+  ],
+  "metadata": {
+    "experiment_status": "active"
+  }
 }

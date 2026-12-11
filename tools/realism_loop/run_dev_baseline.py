@@ -3,14 +3,18 @@
 
 Strictly reads ONLY ``split == "DEV"`` entries from ``datasets/splat_realism_bench/manifest.json``
 (verifying ``holdout_sha256.txt`` up front and never reading any HOLDOUT cutout).
-Writes ``datasets/splat_realism_bench/dev_quantitative_baseline.json`` for:
+Writes ``datasets/splat_realism_bench/dev_quantitative_baseline_seed_v1.json`` for:
 1. ``docs/realism_approximations.md`` (quantitative WebGPU 3DGRT vs 3D Peel-Off MCRT errors across
    face-on 18 deg, inclined 60 deg, and edge-on 88 deg spirals in NUV, g, r, i, F200W, F770W).
 2. ``docs/realism_state.md`` ``## Baselines`` and ``## Scorecard`` before Phase 4 tuning begins.
+
+The versioned seed schedule draws a fresh DEV population. Historical runs used Python's
+process-salted category hash and retain their original result file.
 """
 
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -43,8 +47,15 @@ from tools.realism_loop.quantitative_metrics import (
 
 BENCH_DIR = REPO_ROOT / "datasets" / "splat_realism_bench"
 MANIFEST_PATH = BENCH_DIR / "manifest.json"
-OUT_JSON_PATH = BENCH_DIR / "dev_quantitative_baseline.json"
+OUT_JSON_PATH = BENCH_DIR / "dev_quantitative_baseline_seed_v1.json"
+DEV_CATEGORY_SEED_SCHEME = "rosse.dev-category.sha256-u32be-v1"
 BATCH_RENDER_SCRIPT = REPO_ROOT / "tools" / "realism_loop" / "webgpu_batch_render.mjs"
+
+
+def _dev_category_seed(stream: str, category: str, sample_index: int = 0) -> int:
+    """SHA-256 over NUL-separated scheme, stream, category and sample index."""
+    token = f"{DEV_CATEGORY_SEED_SCHEME}\0{stream}\0{category}\0{sample_index}".encode("utf-8")
+    return int.from_bytes(sha256(token).digest()[:4], "big")
 
 
 def _radial_profile_12bin(img2d: np.ndarray) -> np.ndarray:
@@ -339,7 +350,7 @@ def measure_dev_category_baselines() -> dict[str, Any]:
                 pa = float(rng.uniform(-85.0, 85.0))
                 zm = float(rng.uniform(*rec["zoom_range"]))
                 dist_mpc = float(rng.uniform(75.0, 145.0))
-                seed_val = int(1000 + k * 97 + abs(hash(cat)) % 500)
+                seed_val = _dev_category_seed("scene", cat, k)
                 out_bin = td_path / f"{cat}_{k:02d}.bin"
                 jid = f"{cat}_{k:02d}"
 
@@ -402,7 +413,7 @@ def measure_dev_category_baselines() -> dict[str, Any]:
                 mode_a_chw=mode_a_chw,
                 mode_a_pixel_scale_arcsec=mode_a_px_scale,
                 survey_id=surv,
-                rng=30000 + k * 13 + abs(hash(cat)) % 997,
+                rng=_dev_category_seed("detector", cat, k),
             )
             renders_by_cat.setdefault(cat, []).append(mode_b_cutout)
 
@@ -435,7 +446,7 @@ def measure_dev_category_baselines() -> dict[str, Any]:
                 eval_real_rgb=real_rgbs[n_tr_r:],
                 eval_render_rgb=rend_rgbs[n_tr_g:],
                 epochs=18,
-                seed=2026 + abs(hash(cat)) % 100,
+                seed=_dev_category_seed("cnn", cat),
             )
             batch_eval["dev_split_cnn"] = cnn_dev
             results[cat] = batch_eval
@@ -473,7 +484,8 @@ def main() -> None:
     dev_cats = measure_dev_category_baselines()
 
     payload = {
-        "protocol": "dev_quantitative_and_mcrt_baseline_iter9",
+        "protocol": "dev_quantitative_and_mcrt_baseline_iter9_seed_v1",
+        "dev_category_seed_scheme": DEV_CATEGORY_SEED_SCHEME,
         "split_used": "DEV_ONLY",
         "mcrt_vs_webgpu_3dgrt": mcrt_parity,
         "dev_categories": dev_cats,

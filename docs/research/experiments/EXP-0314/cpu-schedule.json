@@ -1,0 +1,474 @@
+{
+  "frames": {
+    "off": {
+      "stock448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "stock1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          1344,
+          1344
+        ],
+        "schedulerScalePx": 170.1,
+        "schedulerFocalPx": 1290.8999893246237,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 92,
+        "activeSlots": 72423,
+        "weightsHash": "69edba2a275910987f306b96215fd8998c854f4156a390255e9306f94cfd4456",
+        "dynamicWeightHash": "1ea41c1d4da661f09369c6c9d1d2825df5de1640859a7d7bcd8cd875957a1574",
+        "dynamicPackedHash": "61504d8e7c06b40f9ec5c42a047647aaa97f1cca0667795149ff3f5e6c226ab1",
+        "dynamicBytes": 5888,
+        "hierarchyTasks": 0
+      }
+    },
+    "dust": {
+      "stock448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "stock1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          1344,
+          1344
+        ],
+        "schedulerScalePx": 170.1,
+        "schedulerFocalPx": 1290.8999893246237,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 92,
+        "activeSlots": 72423,
+        "weightsHash": "69edba2a275910987f306b96215fd8998c854f4156a390255e9306f94cfd4456",
+        "dynamicWeightHash": "1ea41c1d4da661f09369c6c9d1d2825df5de1640859a7d7bcd8cd875957a1574",
+        "dynamicPackedHash": "61504d8e7c06b40f9ec5c42a047647aaa97f1cca0667795149ff3f5e6c226ab1",
+        "dynamicBytes": 5888,
+        "hierarchyTasks": 0
+      }
+    },
+    "dust-repeat": {
+      "stock448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "stock1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          1344,
+          1344
+        ],
+        "schedulerScalePx": 170.1,
+        "schedulerFocalPx": 1290.8999893246237,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 92,
+        "activeSlots": 72423,
+        "weightsHash": "69edba2a275910987f306b96215fd8998c854f4156a390255e9306f94cfd4456",
+        "dynamicWeightHash": "1ea41c1d4da661f09369c6c9d1d2825df5de1640859a7d7bcd8cd875957a1574",
+        "dynamicPackedHash": "61504d8e7c06b40f9ec5c42a047647aaa97f1cca0667795149ff3f5e6c226ab1",
+        "dynamicBytes": 5888,
+        "hierarchyTasks": 0
+      }
+    },
+    "restore": {
+      "stock448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked448": {
+        "detectorSize": [
+          448,
+          448
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "locked1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          448,
+          448
+        ],
+        "schedulerScalePx": 56.7,
+        "schedulerFocalPx": 430.29999644154117,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 79,
+        "activeSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+        "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+        "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+        "dynamicBytes": 5056,
+        "hierarchyTasks": 0
+      },
+      "stock1344": {
+        "detectorSize": [
+          1344,
+          1344
+        ],
+        "schedulerSize": [
+          1344,
+          1344
+        ],
+        "schedulerScalePx": 170.1,
+        "schedulerFocalPx": 1290.8999893246237,
+        "macroCount": 13563,
+        "childPoolSlots": 32768,
+        "baseCount": 26000,
+        "dynamicOffset": 72331,
+        "dynamicCount": 92,
+        "activeSlots": 72423,
+        "weightsHash": "69edba2a275910987f306b96215fd8998c854f4156a390255e9306f94cfd4456",
+        "dynamicWeightHash": "1ea41c1d4da661f09369c6c9d1d2825df5de1640859a7d7bcd8cd875957a1574",
+        "dynamicPackedHash": "61504d8e7c06b40f9ec5c42a047647aaa97f1cca0667795149ff3f5e6c226ab1",
+        "dynamicBytes": 5888,
+        "hierarchyTasks": 0
+      }
+    }
+  },
+  "nonSquare": {
+    "widthOnly": {
+      "detectorSize": [
+        1344,
+        448
+      ],
+      "schedulerSize": [
+        1344,
+        448
+      ],
+      "schedulerScalePx": 56.7,
+      "schedulerFocalPx": 430.29999644154117,
+      "macroCount": 13563,
+      "childPoolSlots": 32768,
+      "baseCount": 26000,
+      "dynamicOffset": 72331,
+      "dynamicCount": 79,
+      "activeSlots": 72410,
+      "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+      "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+      "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+      "dynamicBytes": 5056,
+      "hierarchyTasks": 0
+    },
+    "heightOnly": {
+      "detectorSize": [
+        448,
+        1344
+      ],
+      "schedulerSize": [
+        448,
+        1344
+      ],
+      "schedulerScalePx": 56.7,
+      "schedulerFocalPx": 1290.8999893246237,
+      "macroCount": 13563,
+      "childPoolSlots": 32768,
+      "baseCount": 26000,
+      "dynamicOffset": 72331,
+      "dynamicCount": 180,
+      "activeSlots": 72511,
+      "weightsHash": "8865a5cb2d73e309bbfadcafc7c3822f7606290c078a09e83762c2d6490ff1cb",
+      "dynamicWeightHash": "37e96d5ffc62d8bf3ab4342da53113f3244e688f536236af0f2adb73f09ac61f",
+      "dynamicPackedHash": "97b9cc058dfbd30da1ff75232f4d8bf04b297b8f6058755af6abb87bf601d70a",
+      "dynamicBytes": 11520,
+      "hierarchyTasks": 0
+    },
+    "widthLocked": {
+      "detectorSize": [
+        1344,
+        448
+      ],
+      "schedulerSize": [
+        448,
+        448
+      ],
+      "schedulerScalePx": 56.7,
+      "schedulerFocalPx": 430.29999644154117,
+      "macroCount": 13563,
+      "childPoolSlots": 32768,
+      "baseCount": 26000,
+      "dynamicOffset": 72331,
+      "dynamicCount": 79,
+      "activeSlots": 72410,
+      "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+      "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+      "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+      "dynamicBytes": 5056,
+      "hierarchyTasks": 0
+    },
+    "heightLocked": {
+      "detectorSize": [
+        448,
+        1344
+      ],
+      "schedulerSize": [
+        448,
+        448
+      ],
+      "schedulerScalePx": 56.7,
+      "schedulerFocalPx": 430.29999644154117,
+      "macroCount": 13563,
+      "childPoolSlots": 32768,
+      "baseCount": 26000,
+      "dynamicOffset": 72331,
+      "dynamicCount": 79,
+      "activeSlots": 72410,
+      "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd",
+      "dynamicWeightHash": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2",
+      "dynamicPackedHash": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+      "dynamicBytes": 5056,
+      "hierarchyTasks": 0
+    }
+  }
+}

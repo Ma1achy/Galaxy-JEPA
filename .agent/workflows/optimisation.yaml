@@ -40,8 +40,16 @@ steps:
     after: [review-evidence]
     skills: [run-experiment]
     action: Apply the frozen acceptance rules and record the evidence for the disposition.
-  - id: record-and-continue
+  - id: check-milestone-cadence
     after: [adjudicate]
+    skills: [run-experiment, recover-session]
+    action: >-
+      Check the recorded tuning iteration and qualifying thresholds against the
+      governing milestone cadence. Record any due milestone as its own task,
+      including an explicit readiness blocker when necessary. Candidate promotion
+      does not defer a due milestone. Use the milestone workflow for evaluation.
+  - id: record-and-continue
+    after: [check-milestone-cadence]
     skills: [run-experiment, recover-session, checkpoint-git]
     action: >-
       Persist the decision and replay evidence. Commit the validated scope, push

@@ -225,6 +225,49 @@ def test_milestone_batch_50_minimum_2afc_and_scoring(tmp_path: Path) -> None:
     assert scored["aggregated_recurring_tells"][0]["count"] == 30
 
 
+def test_complete_valid_unique_responses_required_for_scoring() -> None:
+    key = {
+        "single_key": {
+            f"single-{i}": {"is_real": i < 50, "survey_id": "sdss_dr17"}
+            for i in range(100)
+        },
+        "pair_key": {f"pair-{i}": {"real_choice": "A"} for i in range(50)},
+    }
+    singles = [
+        {"image_id": image_id, "prob_real": .75, "verdict": "real",
+         "predicted_source": "SDSS", "explanation": "Manufactured"}
+        for image_id in key["single_key"]
+    ]
+    pairs = [
+        {"pair_id": pair_id, "real_choice": "A", "explanation": "Manufactured"}
+        for pair_id in key["pair_key"]
+    ]
+    assert score_milestone_judge_responses(key, singles, pairs, "pro")["n_2afc"] == 50
+    for invalid_singles in (
+        [],
+        singles[:-1],
+        singles + singles[:1],
+        [{**singles[0], "image_id": "unknown"}, *singles[1:]],
+        [{**singles[0], "verdict": "computer-generated"}, *singles[1:]],
+        *(
+            [{**singles[0], "prob_real": p}, *singles[1:]]
+            for p in (float("nan"), float("inf"), True, -0.1, 1.1, "0.75")
+        ),
+    ):
+        with pytest.raises(ValueError):
+            score_milestone_judge_responses(key, invalid_singles, pairs, "pro")
+    for invalid_pairs in (
+        pairs[:-1], pairs + pairs[:1], [{**pairs[0], "real_choice": "C"}, *pairs[1:]],
+    ):
+        with pytest.raises(ValueError):
+            score_milestone_judge_responses(key, singles, invalid_pairs, "pro")
+    with pytest.raises(ValueError, match="sample counts"):
+        score_milestone_judge_responses(
+            {**key, "pair_key": dict(list(key["pair_key"].items())[:-1])},
+            singles, pairs[:-1], "pro",
+        )
+
+
 def test_slice_rotation_and_multi_judge_ratcheting() -> None:
     slices = [0, 1, 2]
     assert [select_holdout_slice_for_milestone(slices, u) for u in range(10)] == [
@@ -246,18 +289,27 @@ def test_slice_rotation_and_multi_judge_ratcheting() -> None:
     assert 0.35 < lo_cp < 0.50 < hi_cp < 0.65
 
     st = CategoryRatchetState()
+    sample_counts = {"n_real": 100, "n_render": 100, "n_2afc": 100}
     j_pro = {
+        **sample_counts,
         "judge_model": "pro",
         "fool_rate": 0.38,
         "real_pass_rate": 0.88,
         "two_choice_accuracy": 0.70,
+        "k_render_fool": 38,
+        "k_real_pass": 88,
+        "k_2afc_correct": 70,
         "parity_with_real_met": False,
     }
     j_inh = {
+        **sample_counts,
         "judge_model": "inherit",
         "fool_rate": 0.41,
         "real_pass_rate": 0.90,
         "two_choice_accuracy": 0.68,
+        "k_render_fool": 41,
+        "k_real_pass": 90,
+        "k_2afc_correct": 68,
         "parity_with_real_met": False,
     }
 
@@ -293,8 +345,10 @@ def test_slice_rotation_and_multi_judge_ratcheting() -> None:
     st3, v3 = evaluate_ratchet_step(
         st2,
         [
-            {**j_pro, "fool_rate": 0.60, "two_choice_accuracy": 0.55},
-            {**j_inh, "fool_rate": 0.62, "two_choice_accuracy": 0.54},
+            {**j_pro, "fool_rate": 0.60, "two_choice_accuracy": 0.55,
+             "k_render_fool": 60, "k_2afc_correct": 55},
+            {**j_inh, "fool_rate": 0.62, "two_choice_accuracy": 0.54,
+             "k_render_fool": 62, "k_2afc_correct": 54},
         ],
         cnn_holdout_accuracy=0.65,
         hard_constraints_met=False,
@@ -302,6 +356,19 @@ def test_slice_rotation_and_multi_judge_ratcheting() -> None:
     )
     assert v3["passed_milestone"] is False
     assert st3.consecutive_passes == 0
+
+    for overrides in (
+        {"n_2afc": 0}, {"n_2afc": 200}, {"n_real": 101},
+        {"k_real_pass": 101}, {"k_2afc_correct": True},
+        {"real_pass_rate": float("nan")}, {"fool_rate": 0.3},
+        {"parity_with_real_met": True},
+    ):
+        with pytest.raises(ValueError):
+            evaluate_ratchet_step(st, [j_pro, {**j_inh, **overrides}], .55, True, 0)
+    with pytest.raises(ValueError, match="Duplicate"):
+        evaluate_ratchet_step(st, [j_pro, j_inh, j_pro], .55, True, 0)
+    with pytest.raises(ValueError, match="CNN accuracy"):
+        evaluate_ratchet_step(st, [j_pro, j_inh], float("nan"), True, 0)
 
 
 def test_feedback_scoring_and_workflow_scripts_compile() -> None:

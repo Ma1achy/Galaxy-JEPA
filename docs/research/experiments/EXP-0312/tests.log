@@ -1,0 +1,13 @@
+test_derived_shader_keeps_original_accumulators_and_predicates (test_abi.WitnessTests.test_derived_shader_keeps_original_accumulators_and_predicates) ... ok
+test_malformed_or_aliasing_shader_descriptors_are_rejected (test_abi.WitnessTests.test_malformed_or_aliasing_shader_descriptors_are_rejected) ... ok
+test_reject_overlapping_nonadjacent_selected_tile_spans (test_abi.WitnessTests.test_reject_overlapping_nonadjacent_selected_tile_spans) ... ok
+test_reject_transmission_drop_after_zero_tau_and_impossible_overdraw (test_abi.WitnessTests.test_reject_transmission_drop_after_zero_tau_and_impossible_overdraw) ... ok
+test_signed_native_terms_and_opacity_suffix_close (test_abi.WitnessTests.test_signed_native_terms_and_opacity_suffix_close) ... ok
+test_thinned_and_overfilled_tile_fail_before_plan (test_abi.WitnessTests.test_thinned_and_overfilled_tile_fail_before_plan) ... ok
+test_trace_and_stock_gates_reject_malformed_state (test_abi.WitnessTests.test_trace_and_stock_gates_reject_malformed_state) ... ok
+test_uniform_shader_offsets_and_deduplicated_tiles (test_abi.WitnessTests.test_uniform_shader_offsets_and_deduplicated_tiles) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+OK

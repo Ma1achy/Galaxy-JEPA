@@ -315,6 +315,14 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0309 | Temporal loss of dust placement tied to initial donor rings. | On the held wet history, the intervention becomes persistently small at stored step 56 and exactly inert from step 112. [Report](experiments/EXP-0309/README.md) |
 | EXP-0310 | Seed 2207 native resolution-only guard. | A resolution-dependent procedural point cohort breaks the fixed-LOD gate on the first fine frame. [Report](experiments/EXP-0310/README.md) |
 | EXP-0311 | Catalogue footprint for a resolved collisional-ring control. | One exact MUSE cube is identified. The proposed circular aperture fails the catalogue footprint check. [Report](experiments/EXP-0311/README.md) |
+| EXP-0312 | Detached native transport trace and guard validation. | Detached shader and host ABI pass offline tests. Native dispatch and stock-terminal closure remain open. [Report](experiments/EXP-0312/README.md) |
+| EXP-0313 | Published H II landmarks and MUSE coverage. | All 179 published landmarks have nominal polygon coverage. Valid contiguous diffuse coverage remains unverified. [Report](experiments/EXP-0313/README.md) |
+| EXP-0314 | Fixed dynamic starfield synthetic collar. | The fine grid measures all fixed rays. Dust relocation brightens the centre less than the shoulders, lowering relative contrast. [Report](experiments/EXP-0314/README.md) |
+| EXP-0315 | Calibrated local MUSE Hα and continuum patch. | One screened calibrated patch. The fixed rest-system window misses much of the local line, and map registration remains open. [Report](experiments/EXP-0315/README.md) |
+| EXP-0316 | Portable research checkpoint recovery. | Active corrective action. [Record](experiments/EXP-0316/README.md) |
+| EXP-0317 | Overdue milestone and complete-response integrity guard. | Manufactured false parity is rejected. Milestone 1 remains blocked on isolated execution and scope provenance. [Report](experiments/EXP-0317/README.md) |
+| EXP-0318 | Fresh accepted-source S1–S6 performance baseline. | Clean 1080p run completes. None of six full checkpoint budgets and the S6 continuity gate pass. [Report](experiments/EXP-0318/README.md) |
+| EXP-0319 | Reproducible DEV baseline seed schedule. | Versioned DEV-only seed streams reproduce across three process hash seeds. Historical metrics stay separate. [Report](experiments/EXP-0319/README.md) |
 
 ## Other negative or invalid results from the takeover
 

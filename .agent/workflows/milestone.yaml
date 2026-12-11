@@ -1,11 +1,15 @@
 version: 1
 id: milestone
-description: Evaluate a qualifying snapshot under the frozen milestone rules.
+description: Evaluate a due snapshot under the frozen milestone rules.
 steps:
   - id: confirm-eligibility
     after: []
     skills: [recover-session, run-experiment]
-    action: Confirm eligibility from the frozen rules and record the candidate, authorized slice, and evaluator provenance.
+    action: >-
+      Record the due trigger, exact evaluation snapshot, authorized fresh slice
+      and evaluator provenance. Record due status separately from renderer
+      promotion or readiness. Preserve any unavailable per-scope evaluation
+      as a documented blocker.
   - id: verify-readiness
     after: [confirm-eligibility]
     skills: [audit-architecture, audit-physics, profile-gpu]
@@ -14,6 +18,9 @@ steps:
     after: [verify-readiness]
     skills: [run-experiment]
     action: >-
+      Require separately verified evaluator and judge identities, complete
+      registered scope, private scorer custody and isolated judge access before
+      reading protected data.
       Run the authorized frozen harness with its declared dataset slice and prompts.
       Enforce blind staging and keep protected items out of tuning.
   - id: adjudicate-milestone

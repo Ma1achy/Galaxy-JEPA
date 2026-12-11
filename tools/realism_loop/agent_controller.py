@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 import re
+import subprocess
 import tempfile
 from graphlib import TopologicalSorter
 from pathlib import Path
@@ -95,6 +96,72 @@ def load_state(path: Path, roles: dict, workflows: dict, *, tracked: bool = Fals
             if unresolved:
                 raise ValueError(f"Tracked completion has unresolved dependencies: {task['id']}")
     return state
+
+
+def validate_recovery(root: Path, state: dict) -> None:
+    """Check whether the portable checkpoint can be recovered from this checkout."""
+    baseline = state["baseline_commit"]
+    object_type = subprocess.run(
+        ["git", "cat-file", "-t", baseline], cwd=root, text=True, capture_output=True,
+    )
+    if object_type.returncode or object_type.stdout.strip() != "commit":
+        raise ValueError(f"Accepted baseline is not a local commit: {baseline}")
+    ancestry = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", baseline, "HEAD"],
+        cwd=root, capture_output=True,
+    )
+    if ancestry.returncode:
+        raise ValueError(f"Accepted baseline is outside the visible HEAD history: {baseline}")
+    tracked = set(subprocess.check_output(
+        ["git", "ls-files", "-z"], cwd=root, text=True,
+    ).split("\0"))
+
+    research = root / "docs/research"
+    experiment = state["experiment"]
+    experiment_status = state.get("metadata", {}).get("experiment_status")
+    if experiment_status not in {"planned", "active", "blocked", "concluded"}:
+        raise ValueError(f"Missing or invalid portable experiment status: {experiment}")
+    directory = research / "experiments"
+    records = [directory / (experiment + ".md"), directory / experiment / "README.md"]
+    present = [record for record in records if record.is_file()]
+    if len(present) != 1:
+        raise ValueError(f"Expected one canonical record for {experiment}")
+    record = present[0]
+    if record.relative_to(root).as_posix() not in tracked:
+        raise ValueError(f"Canonical experiment record is untracked: {experiment}")
+    link = record.relative_to(research).as_posix()
+    matching_rows = [
+        line for line in (research / "EXPERIMENT_INDEX.md").read_text().splitlines()
+        if line.startswith(f"| {experiment} |")
+    ]
+    if len(matching_rows) != 1 or f"]({link})" not in matching_rows[0]:
+        raise ValueError(f"Expected one matching experiment-index link for {experiment}")
+    if experiment_status == "concluded":
+        results = [
+            row for line in (research / "results.jsonl").read_text().splitlines()
+            if line.strip() and (row := json.loads(line)).get("id") == experiment
+        ]
+        if len(results) != 1 or not results[0].get("decision"):
+            raise ValueError(f"Expected a recorded disposition for {experiment}")
+    if experiment_status == "blocked" and not state["metadata"].get("experiment_blocker", "").strip():
+        raise ValueError(f"Expected a portable blocker for {experiment}")
+
+    for task in state["tasks"]:
+        artifacts = task.get("artifacts", [])
+        if task["status"] in {"done", "blocked"} and not artifacts:
+            raise ValueError(f"Missing recovery evidence for task {task['id']}")
+        if task["status"] == "blocked" and not task.get("metadata", {}).get("blocker", "").strip():
+            raise ValueError(f"Missing portable blocker for task {task['id']}")
+        for artifact in artifacts:
+            path = Path(artifact)
+            resolved = root / path
+            if (
+                path.is_absolute() or ".." in path.parts
+                or path.as_posix() not in tracked
+                or not resolved.resolve().is_relative_to(root)
+                or not resolved.is_file() or not resolved.stat().st_size
+            ):
+                raise ValueError(f"Invalid recovery artifact for task {task['id']}: {artifact}")
 
 
 def ready_tasks(state: dict) -> list[dict]:
@@ -233,7 +300,11 @@ def main() -> None:
                 ]
                 print(json.dumps(eligible, indent=2))
             else:
-                print(f"Validated {len(roles)} roles and {len(workflows)} workflows")
+                validate_recovery(root, portable_state)
+                print(
+                    f"Validated {len(roles)} roles, {len(workflows)} workflows, "
+                    f"and portable checkpoint {portable_state['experiment']}"
+                )
     except (KeyError, OSError, TypeError, ValueError, yaml.YAMLError) as error:
         parser.exit(2, f"{error}\n")
 

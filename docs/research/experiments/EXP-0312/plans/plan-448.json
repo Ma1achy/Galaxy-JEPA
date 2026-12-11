@@ -1,0 +1,198 @@
+{
+  "side": 448,
+  "active_slots": 72331,
+  "tiles": [
+    {
+      "index": 406,
+      "x": 14,
+      "y": 14,
+      "first_ray": 0,
+      "ray_count": 1,
+      "offset": 115863,
+      "count": 128
+    },
+    {
+      "index": 509,
+      "x": 5,
+      "y": 18,
+      "first_ray": 1,
+      "ray_count": 1,
+      "offset": 127198,
+      "count": 111
+    },
+    {
+      "index": 526,
+      "x": 22,
+      "y": 18,
+      "first_ray": 2,
+      "ray_count": 1,
+      "offset": 131159,
+      "count": 139
+    },
+    {
+      "index": 629,
+      "x": 13,
+      "y": 22,
+      "first_ray": 3,
+      "ray_count": 1,
+      "offset": 157836,
+      "count": 965
+    },
+    {
+      "index": 656,
+      "x": 12,
+      "y": 23,
+      "first_ray": 4,
+      "ray_count": 1,
+      "offset": 167649,
+      "count": 1209
+    },
+    {
+      "index": 657,
+      "x": 13,
+      "y": 23,
+      "first_ray": 5,
+      "ray_count": 1,
+      "offset": 168858,
+      "count": 1453
+    },
+    {
+      "index": 659,
+      "x": 15,
+      "y": 23,
+      "first_ray": 6,
+      "ray_count": 1,
+      "offset": 171638,
+      "count": 1168
+    },
+    {
+      "index": 684,
+      "x": 12,
+      "y": 24,
+      "first_ray": 7,
+      "ray_count": 1,
+      "offset": 180515,
+      "count": 1907
+    },
+    {
+      "index": 687,
+      "x": 15,
+      "y": 24,
+      "first_ray": 8,
+      "ray_count": 1,
+      "offset": 188615,
+      "count": 1373
+    },
+    {
+      "index": 741,
+      "x": 13,
+      "y": 26,
+      "first_ray": 9,
+      "ray_count": 2,
+      "offset": 218672,
+      "count": 2353
+    },
+    {
+      "index": 742,
+      "x": 14,
+      "y": 26,
+      "first_ray": 11,
+      "ray_count": 1,
+      "offset": 221025,
+      "count": 2167
+    }
+  ],
+  "rays": [
+    {
+      "x": 224,
+      "y": 225,
+      "lane": 16,
+      "first_event": 0,
+      "count": 128
+    },
+    {
+      "x": 88,
+      "y": 290,
+      "lane": 40,
+      "first_event": 128,
+      "count": 111
+    },
+    {
+      "x": 356,
+      "y": 290,
+      "lane": 36,
+      "first_event": 239,
+      "count": 139
+    },
+    {
+      "x": 221,
+      "y": 367,
+      "lane": 253,
+      "first_event": 378,
+      "count": 965
+    },
+    {
+      "x": 193,
+      "y": 381,
+      "lane": 209,
+      "first_event": 1343,
+      "count": 1209
+    },
+    {
+      "x": 221,
+      "y": 378,
+      "lane": 173,
+      "first_event": 2552,
+      "count": 1453
+    },
+    {
+      "x": 249,
+      "y": 381,
+      "lane": 217,
+      "first_event": 4005,
+      "count": 1168
+    },
+    {
+      "x": 201,
+      "y": 387,
+      "lane": 57,
+      "first_event": 5173,
+      "count": 1907
+    },
+    {
+      "x": 241,
+      "y": 387,
+      "lane": 49,
+      "first_event": 7080,
+      "count": 1373
+    },
+    {
+      "x": 217,
+      "y": 417,
+      "lane": 25,
+      "first_event": 8453,
+      "count": 2353
+    },
+    {
+      "x": 221,
+      "y": 417,
+      "lane": 29,
+      "first_event": 10806,
+      "count": 2353
+    },
+    {
+      "x": 225,
+      "y": 417,
+      "lane": 17,
+      "first_event": 13159,
+      "count": 2167
+    }
+  ],
+  "event_count": 15326,
+  "uniform_sha256": "5e50a625fae103ddb1b143a0f7428ec2f8b0b84217a2d88a1d1e130a18701d23",
+  "sizing": {
+    "uniform_bytes": 2176,
+    "event_bytes": 980864,
+    "terminal_bytes": 384
+  }
+}

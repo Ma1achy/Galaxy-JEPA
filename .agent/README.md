@@ -18,3 +18,5 @@ python -m tools.realism_loop.agent_controller finish render-merger-continuity --
 Run `sync` after verifying a new tracked checkpoint. It refreshes task definitions and adds newly published tasks under the local ownership lock. Compatible local claims and progress survive. If the checkpoint conflicts with an active owner or omits local-only work, the controller reports the affected task before writing anything.
 
 Inspect [repository configuration](repository.yaml) before using the [checkpoint skill](skills/checkpoint-git/SKILL.md). The configured target owns the photometric work. The upstream ink renderer is a distinct repository under the bridge contract.
+
+The portable `check` requires a reachable baseline commit, an indexed active experiment record and readable tracked evidence references. A planned experiment may have no result. Record an explicit reason and evidence for a blocked task. Use a tracked provenance record when a required dataset or output remains external. This check validates recovery metadata without evaluating the scientific evidence or claiming independent execution.
