@@ -140,6 +140,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0138 | Adaptive positive H II volume. | Lossless merging reduced traversed leaves. Positive-detail merging brought little further benefit and fine-ray error stayed above the limit. [Report](experiments/EXP-0138/README.md) |
 | EXP-0139 | Reused D2 shell intersection. | First orbit linear-scene hash differs despite matching raster and display. Timings were stopped. [Report](experiments/EXP-0139/README.md) |
 | EXP-0140 | Conditional deep-field line evaluation. | Exact linear orbit gate failed before timing despite matching native raster and display. [Report](experiments/EXP-0140/README.md) |
+| EXP-0142 | Deep-field linear output drift. | Raw array differences reproduce only with deep field enabled. Maximum absolute error is below 4 × 10⁻⁹ in the held orbit. [Report](experiments/EXP-0142/README.md) |
 
 ## Other negative or invalid results from the takeover
 

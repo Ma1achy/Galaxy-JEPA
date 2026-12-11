@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0141",
+  "experiment": "EXP-0143",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1417,14 +1417,38 @@
     {
       "id": "localise-deep-field-linear-drift",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-exact-stellar-shell-pruning"
       ],
       "action": "Compare raw orbit scene arrays for the two failed exact shader candidates and two stock controls. Measure sign, size, location and sky-disabled controls before trying another rewrite. Preserve the exact gate.",
       "artifacts": [
         "docs/research/experiments/EXP-0139/README.md",
-        "docs/research/experiments/EXP-0140/README.md"
+        "docs/research/experiments/EXP-0140/README.md",
+        "docs/research/experiments/EXP-0142/README.md"
+      ]
+    },
+    {
+      "id": "attribute-resolved-spiral-coherence",
+      "role": "high-resolution-multiscale-critic",
+      "status": "pending",
+      "after": [],
+      "action": "Use fixed independently anchored radial intervals and matched orientations to distinguish excessive continuum spiral phase coherence in the intrinsic scene, transport and projection. Keep the archived user captures and current scene configs separate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0076.md",
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
+      ]
+    },
+    {
+      "id": "cross-check-stellar-shell-pruning",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "test-exact-stellar-shell-pruning"
+      ],
+      "action": "Compare exact fixed raster, linear scene and display snapshots of the isolated stellar-shell optimization across supported optical instruments and lensed and internal viewpoints. Preserve independent stock controls and the existing performance gate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0137/README.md"
       ]
     }
   ]
