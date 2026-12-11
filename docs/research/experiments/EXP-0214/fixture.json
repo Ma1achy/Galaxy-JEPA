@@ -1,0 +1,39 @@
+{
+  "state": "manufactured local transfer payloads only",
+  "manufactured_payload_request_count": 768,
+  "manufactured_payload_bytes": 656064,
+  "all_valid_fixture": {
+    "DF1": [
+      true,
+      true,
+      true
+    ],
+    "DF2": [
+      true,
+      true,
+      true
+    ],
+    "DF3": [
+      true,
+      true,
+      true
+    ]
+  },
+  "zero_miri_con_fixture": {
+    "DF1": [
+      false,
+      false,
+      false
+    ],
+    "DF2": [
+      false,
+      false,
+      false
+    ],
+    "DF3": [
+      false,
+      false,
+      false
+    ]
+  }
+}

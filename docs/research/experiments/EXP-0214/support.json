@@ -1,0 +1,591 @@
+{
+  "state": "metadata and manufactured inputs only",
+  "sample_shape": [
+    3,
+    3,
+    27,
+    3
+  ],
+  "exact_template_geometry": {
+    "DF1": {
+      "centre_xy_arcsec": [
+        -0.3701633410077596,
+        2.2297317401205086
+      ],
+      "guarded_bounds_xy_arcsec": [
+        -1.8701633410077596,
+        0.0297317401205085,
+        1.1298366589922404,
+        4.429731740120509
+      ],
+      "cut_icrs_deg": [
+        [
+          83.83558993837319,
+          -5.419929220144923
+        ],
+        [
+          83.83546041666665,
+          -5.419980833333334
+        ],
+        [
+          83.83533089493797,
+          -5.420032446494216
+        ]
+      ],
+      "guarded_corners_icrs_deg": [
+        [
+          83.83562086376371,
+          -5.419258646185077
+        ],
+        [
+          83.83484373407116,
+          -5.419568324942038
+        ],
+        [
+          83.83529996918587,
+          -5.420703020439347
+        ],
+        [
+          83.83607710010456,
+          -5.420393341100553
+        ]
+      ]
+    },
+    "DF2": {
+      "centre_xy_arcsec": [
+        -0.7724493231818463,
+        5.363657605691237
+      ],
+      "guarded_bounds_xy_arcsec": [
+        -2.272449323181846,
+        3.163657605691237,
+        0.7275506768181537,
+        7.563657605691237
+      ],
+      "cut_icrs_deg": [
+        [
+          83.8360191051676,
+          -5.420695886720372
+        ],
+        [
+          83.83588958333331,
+          -5.420747500000002
+        ],
+        [
+          83.83576006147689,
+          -5.420799113252101
+        ]
+      ],
+      "guarded_corners_icrs_deg": [
+        [
+          83.83605003012086,
+          -5.420025312738745
+        ],
+        [
+          83.83527289966185,
+          -5.420334992043018
+        ],
+        [
+          83.83572913616204,
+          -5.421469687219011
+        ],
+        [
+          83.83650626784721,
+          -5.421160007332905
+        ]
+      ]
+    },
+    "DF3": {
+      "centre_xy_arcsec": [
+        -3.4906908474852116e-09,
+        11.1510586764629
+      ],
+      "guarded_bounds_xy_arcsec": [
+        -1.5000000034906908,
+        8.9510586764629,
+        1.4999999965093092,
+        13.351058676462902
+      ],
+      "cut_icrs_deg": [
+        [
+          83.8364191054706,
+          -5.422268108857574
+        ],
+        [
+          83.83628958333331,
+          -5.422319722222223
+        ],
+        [
+          83.8361600611739,
+          -5.422371335559342
+        ]
+      ],
+      "guarded_corners_icrs_deg": [
+        [
+          83.83645003006023,
+          -5.421597534855648
+        ],
+        [
+          83.83567289778324,
+          -5.421907214670035
+        ],
+        [
+          83.83612913622267,
+          -5.423041909546553
+        ],
+        [
+          83.83690626972584,
+          -5.422732229150328
+        ]
+      ]
+    }
+  },
+  "instruments": {
+    "F212N": {
+      "native_wcs_shape_yx": [
+        5086,
+        10599
+      ],
+      "all_registered_native_pixels": 29852,
+      "all_registered_indices_sha256": "9a66d350e75864758a9914ff61b4c2824aa383ff2999a08ae39a3c01cd97d116",
+      "variants": [
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.0,
+            0.0
+          ],
+          "native_pixels": 27069,
+          "nonzero_kernel_coefficients": 953532,
+          "exact_required_indices_sha256": "2ddcbb4a570e537af4001b65ce259755091b4f6a41286befd1bbd974cf9f83cb",
+          "bounding_xyxy": [
+            9244,
+            3482,
+            9652,
+            3648
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.0,
+            0.0
+          ],
+          "native_pixels": 29852,
+          "nonzero_kernel_coefficients": 1236384,
+          "exact_required_indices_sha256": "9a66d350e75864758a9914ff61b4c2824aa383ff2999a08ae39a3c01cd97d116",
+          "bounding_xyxy": [
+            9241,
+            3479,
+            9655,
+            3651
+          ]
+        }
+      ]
+    },
+    "F210M": {
+      "native_wcs_shape_yx": [
+        5087,
+        10599
+      ],
+      "all_registered_native_pixels": 30993,
+      "all_registered_indices_sha256": "95b17b02486175630f77d4f402b6f160ed7e9fd545cfe951d20bd627d9cea472",
+      "variants": [
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.0,
+            -0.1
+          ],
+          "native_pixels": 27039,
+          "nonzero_kernel_coefficients": 953532,
+          "exact_required_indices_sha256": "10d1d3f581ef35ee4dbb9a656ab140a12b51f1abe8e7be1dcdce07c673a18a7f",
+          "bounding_xyxy": [
+            9248,
+            3481,
+            9655,
+            3648
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.0,
+            0
+          ],
+          "native_pixels": 27033,
+          "nonzero_kernel_coefficients": 953532,
+          "exact_required_indices_sha256": "9618022e13cbee073e257de60f8e9ff7882a1db95ffaf3895dfd698716aa81fb",
+          "bounding_xyxy": [
+            9245,
+            3482,
+            9652,
+            3648
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.0,
+            0.1
+          ],
+          "native_pixels": 27032,
+          "nonzero_kernel_coefficients": 953532,
+          "exact_required_indices_sha256": "20a0a148d3ace357b5f42d9a10f4fb1c622b9069248ecb63c20be53092383f36",
+          "bounding_xyxy": [
+            9242,
+            3483,
+            9649,
+            3649
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.0,
+            -0.1
+          ],
+          "native_pixels": 29822,
+          "nonzero_kernel_coefficients": 1236384,
+          "exact_required_indices_sha256": "a7fc782175a3a63f557206207ff770bb358a9f08a9a168defd35b27ea0e7512d",
+          "bounding_xyxy": [
+            9245,
+            3478,
+            9658,
+            3651
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.0,
+            0
+          ],
+          "native_pixels": 29816,
+          "nonzero_kernel_coefficients": 1236384,
+          "exact_required_indices_sha256": "0cb99bcc1fa2167b346f8ea854951a3210b2e48cce76048e7f2782ca870f9801",
+          "bounding_xyxy": [
+            9242,
+            3479,
+            9655,
+            3651
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.0,
+            0.1
+          ],
+          "native_pixels": 29816,
+          "nonzero_kernel_coefficients": 1236384,
+          "exact_required_indices_sha256": "bf19124fbaeb690542b52c8fc2d02cd78799c3751840516d2edf3ae7c30bbcde",
+          "bounding_xyxy": [
+            9239,
+            3480,
+            9652,
+            3652
+          ]
+        }
+      ]
+    },
+    "F770W": {
+      "native_wcs_shape_yx": [
+        376,
+        389
+      ],
+      "all_registered_native_pixels": 2190,
+      "all_registered_indices_sha256": "b58c49d0bfb531800117198351faaccf1fe243884e1768980969408e5c9212a7",
+      "variants": [
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            -0.1,
+            -0.1
+          ],
+          "native_pixels": 1540,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "36f258fd4370ae99207692cf37aff90009465a3f43dcb10ff4c9404ff3a82811",
+          "bounding_xyxy": [
+            253,
+            116,
+            359,
+            172
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            -0.1,
+            0
+          ],
+          "native_pixels": 1553,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "0163b497ccd3b99ac07994cf305cdd9a4a60f79a2a17f867b9ad5306327783ee",
+          "bounding_xyxy": [
+            252,
+            116,
+            358,
+            173
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            -0.1,
+            0.1
+          ],
+          "native_pixels": 1546,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "695876bfad822ccb160f2a2ca95d87f5ed47fea20642e7b248a1adbac3143d43",
+          "bounding_xyxy": [
+            251,
+            117,
+            357,
+            173
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0,
+            -0.1
+          ],
+          "native_pixels": 1550,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "e74ca80850fdf9674fb6bbafdab1a4297877b59c862342060c2f2b8a9c54dfa4",
+          "bounding_xyxy": [
+            253,
+            115,
+            359,
+            171
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0,
+            0
+          ],
+          "native_pixels": 1544,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "905fcc450371d4357ed425a419265722b49e2a2099c6ad7b6bade1c17357344d",
+          "bounding_xyxy": [
+            252,
+            116,
+            358,
+            172
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0,
+            0.1
+          ],
+          "native_pixels": 1542,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "92e5a098d0db14767f8308f6a52dc07da293d70e12cc2883ce1c1f19863a0368",
+          "bounding_xyxy": [
+            251,
+            116,
+            357,
+            172
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.1,
+            -0.1
+          ],
+          "native_pixels": 1556,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "6f341a1dba48e86f9b45d7830935020f57cadf6a00d289d2a3dab68cd364de6c",
+          "bounding_xyxy": [
+            252,
+            114,
+            358,
+            171
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.1,
+            0
+          ],
+          "native_pixels": 1551,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "b70d9dfaa8a11d64296354bcf3cd6ef74e8aa9cd5264a3b2ea6d764ee1c3aa77",
+          "bounding_xyxy": [
+            251,
+            115,
+            357,
+            171
+          ]
+        },
+        {
+          "target_psf": 0.3,
+          "map_shift_xy_arcsec": [
+            0.1,
+            0.1
+          ],
+          "native_pixels": 1563,
+          "nonzero_kernel_coefficients": 23328,
+          "exact_required_indices_sha256": "41408c4613db56d7f3a00e60e3dba7f2bba4c80801efe793066c5c5f6abd6d25",
+          "bounding_xyxy": [
+            250,
+            115,
+            357,
+            171
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            -0.1,
+            -0.1
+          ],
+          "native_pixels": 1905,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "4a402a1cd41ef7b4dd60b7c00bf2f0e8a72004825da07cac8cc14101b75b7831",
+          "bounding_xyxy": [
+            251,
+            114,
+            361,
+            174
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            -0.1,
+            0
+          ],
+          "native_pixels": 1927,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "2bf4574b0d2fde7f6da4ba08caeb884ca73deb90c12cb9a252770e0a601e09dd",
+          "bounding_xyxy": [
+            250,
+            114,
+            360,
+            175
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            -0.1,
+            0.1
+          ],
+          "native_pixels": 1913,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "5a0780d39f0b255963c8662aca25e767da710815fa426fe159016e39f7628599",
+          "bounding_xyxy": [
+            249,
+            115,
+            359,
+            175
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0,
+            -0.1
+          ],
+          "native_pixels": 1916,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "094329fe36430aea0ec96e6e7d4a742b6e7c5e2c157f6ef7defd5fd10aaee47b",
+          "bounding_xyxy": [
+            251,
+            113,
+            361,
+            173
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0,
+            0
+          ],
+          "native_pixels": 1917,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "3fc201c7319dbb5c831b6976c4511a6c6b8549e53f18b54ecf421cc9b7348432",
+          "bounding_xyxy": [
+            250,
+            114,
+            360,
+            174
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0,
+            0.1
+          ],
+          "native_pixels": 1911,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "95648774fc3c64aec7525970212a38523b79877dcb952b99815e0a00fbe231ce",
+          "bounding_xyxy": [
+            249,
+            114,
+            359,
+            174
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.1,
+            -0.1
+          ],
+          "native_pixels": 1929,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "328747358a4f3a70517f27134049656a1b727972e539dbafb1eaae9d17b338ae",
+          "bounding_xyxy": [
+            250,
+            112,
+            360,
+            173
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.1,
+            0
+          ],
+          "native_pixels": 1919,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "2aabf17eb6a00ff35c01bd9fc916af9efec9104199feb89c10744b2afa9a19a0",
+          "bounding_xyxy": [
+            249,
+            113,
+            359,
+            173
+          ]
+        },
+        {
+          "target_psf": 0.34,
+          "map_shift_xy_arcsec": [
+            0.1,
+            0.1
+          ],
+          "native_pixels": 1929,
+          "nonzero_kernel_coefficients": 49572,
+          "exact_required_indices_sha256": "9e6c32dc766ee32c703206c969f00f7fd7b06c282ba03d198ab68053d61075a5",
+          "bounding_xyxy": [
+            248,
+            113,
+            359,
+            173
+          ]
+        }
+      ]
+    }
+  }
+}

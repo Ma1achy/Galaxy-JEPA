@@ -211,6 +211,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0209 | Deterministic selection on actual overflow cohorts. | The existing selector makes native outputs match exactly across stock A/B runs, with complete restoration and untouched outside words. [Report](experiments/EXP-0209/README.md) |
 | EXP-0210 | Production ownership and finite opacity index build. | A reduced candidate builder matches archived CSR lists. No existing material-compatible replacement is verified, and device or frame cost remains open. [Report](experiments/EXP-0210/README.md) |
 | EXP-0211 | Published inner M51 spur points as independent optical controls. | Most labelled positions show excess line contrast at 104 pc. None lies within the earlier outer ridge analysis and the result is limited to point tracers. [Report](experiments/EXP-0211/README.md) |
+| EXP-0212 | Pinned dust modulation mean under uniform texture sampling. | A corrected CPU bake and independent scalar calculation find that the documented unit mean fails in the tested texture measure. Cloud-weighted and native transfer remain open. [Report](experiments/EXP-0212/README.md) |
+| EXP-0213 | Full-scene faint LOD repair with deterministic retention. | The natural scene matches exactly in both states. A separate retained-source sensitivity removes a two-pixel F770W leak at fixed optical depth and restores the stock images. [Report](experiments/EXP-0213/README.md) |
+| EXP-0214 | Orion imager stencil and support-only transfer controls. | Exact WCS contributors and synthetic complete-kernel controls pass. The leaner quality-only transfer freezes 768 bounded ranges. [Report](experiments/EXP-0214/README.md) |
+| EXP-0215 | Inner PAWS footprint admission and synthetic connection test. | The bounded published-panel footprint is admitted. The straight-corridor ranks distinguish all paired synthetic attachments but fail the reversing control. [Report](experiments/EXP-0215/README.md) |
+| EXP-0216 | Native periodic texture and material coefficient probe. | Repeated WebGPU texture bakes match exactly. The native coefficient fails unit mean under chart sampling. Phase-weighted quadrature remains unconverged. [Report](experiments/EXP-0216/README.md) |
+| EXP-0219 | Orion Bar observed quality-only support. | All guarded MAST requests pass. Only DF2 has the required two complete cuts across the frozen instrument and registration sensitivities. [Report](experiments/EXP-0219/README.md) |
 
 ## Other negative or invalid results from the takeover
 

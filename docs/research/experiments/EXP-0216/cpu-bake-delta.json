@@ -1,0 +1,49 @@
+{
+  "svg_native_sha": "23c35b70e82687172a0e62d4c248900fdbb4609b9b3a90171b17b60595bd54dc",
+  "input_cpu_source_sha": "7ead9ed7098a8c86a91a54299d74d1ee86cc06870eb1f1fe1006aaf9af41c87d",
+  "error": "CPU blue b2 used macro instead of canonical micro curl at the third octave",
+  "original": {
+    "sha256": "4276657c3e77ee1ae499f1b6b49a57d723db5ed5d8c437a228cabb89a727b6f4",
+    "difference_bytes_per_channel": [
+      57,
+      123,
+      2002153,
+      11
+    ],
+    "max_delta_per_channel": [
+      1,
+      1,
+      70,
+      1
+    ],
+    "number_affected_texels": 2002159,
+    "signed_means": [
+      4.291534423828125e-06,
+      -1.430511474609375e-06,
+      -0.006102085113525391,
+      1.430511474609375e-06
+    ]
+  },
+  "corrected": {
+    "sha256": "a86a834ebd9f2ef136f94e26da533df742551f0ccae7c2d5366720424f803907",
+    "difference_bytes_per_channel": [
+      57,
+      123,
+      68,
+      11
+    ],
+    "max_delta_per_channel": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "number_affected_texels": 259,
+    "signed_means": [
+      4.291534423828125e-06,
+      -1.430511474609375e-06,
+      -1.049041748046875e-05,
+      1.430511474609375e-06
+    ]
+  }
+}

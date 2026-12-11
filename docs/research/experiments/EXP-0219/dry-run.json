@@ -1,0 +1,20 @@
+{
+  "state": "offline dry-run verified",
+  "plan_sha256": "e93eb3727713e7f2d108a04a98acef7451685b0ae61ded0e1e63a8de80390f54",
+  "count": 768,
+  "bytes": 656064,
+  "products": {
+    "F212N": [
+      "jw01288-o001_t011_nircam_clear-f212n_i2d.fits",
+      "92317672"
+    ],
+    "F210M": [
+      "jw01288-o001_t011_nircam_clear-f210m_i2d.fits",
+      "92317624"
+    ],
+    "F770W": [
+      "jw01288-o015_t012_miri_f770w-sub128_i2d.fits",
+      "93456034"
+    ]
+  }
+}

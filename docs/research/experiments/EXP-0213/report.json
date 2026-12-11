@@ -1,0 +1,100 @@
+{
+  "nominal": {
+    "naturalRetainedLOD": 12427,
+    "minLogAmp": -2.4792401790618896,
+    "nativeBandEmissionSums": [
+      3671447.6646598224,
+      6041387.7027642075,
+      8227439.348140209
+    ],
+    "allNaturalProductsExactlyEqual": true,
+    "shotSensitivity": [
+      {
+        "stage": "native-raster",
+        "signedSum": [
+          0,
+          0,
+          0.00018310546875
+        ],
+        "L1": [
+          0,
+          0,
+          0.00018310546875
+        ],
+        "changedPixels": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "stage": "composed-scene",
+        "signedSum": [
+          0,
+          0,
+          2.288818359375e-05
+        ],
+        "L1": [
+          0,
+          0,
+          2.288818359375e-05
+        ],
+        "changedPixels": [
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "nativeRetainedTilesForShot": 14
+  },
+  "no-godray": {
+    "naturalRetainedLOD": 12427,
+    "minLogAmp": -2.4792401790618896,
+    "nativeBandEmissionSums": [
+      3663421.261536864,
+      6007075.290387449,
+      8227425.056596226
+    ],
+    "allNaturalProductsExactlyEqual": true,
+    "shotSensitivity": [
+      {
+        "stage": "native-raster",
+        "signedSum": [
+          0,
+          0,
+          0.00018310546875
+        ],
+        "L1": [
+          0,
+          0,
+          0.00018310546875
+        ],
+        "changedPixels": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "stage": "composed-scene",
+        "signedSum": [
+          0,
+          0,
+          2.288818359375e-05
+        ],
+        "L1": [
+          0,
+          0,
+          2.288818359375e-05
+        ],
+        "changedPixels": [
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "nativeRetainedTilesForShot": 14
+  }
+}

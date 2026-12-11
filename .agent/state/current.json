@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0213",
+  "experiment": "EXP-0217",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2188,61 +2188,128 @@
     {
       "id": "compare-full-scene-faint-lod-repair",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "restore-deterministic-native-tile-membership"
       ],
       "action": "Use the exact overflow repair fixture and held material controls to evaluate paired local faint LOD conversion on full-scene data.",
       "artifacts": [
-        "docs/research/experiments/EXP-0209/README.md"
+        "docs/research/experiments/EXP-0209/README.md",
+        "docs/research/experiments/EXP-0213/README.md"
       ]
     },
     {
       "id": "validate-orion-native-kernel-support",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "prepare-orion-imaging-structural-controls"
       ],
       "action": "Validate complete common-filter support in manufactured observations and verify the reduced support-only byte plans.",
       "artifacts": [
-        "docs/research/experiments/EXP-0208/README.md"
+        "docs/research/experiments/EXP-0208/README.md",
+        "docs/research/experiments/EXP-0214/README.md"
       ]
     },
     {
       "id": "screen-inner-paws-co-geometry",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "find-independent-spiral-spur-reference"
       ],
       "action": "Verify the exact prior admitted PAWS release and inner spur geometry, then test rank-based connected and detached positive controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0211/README.md"
+        "docs/research/experiments/EXP-0211/README.md",
+        "docs/research/experiments/EXP-0215/README.md"
       ]
     },
     {
       "id": "check-dust-material-mean-closure",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "assess-production-finite-opacity-integration"
       ],
       "action": "Reproduce the pinned historical texture baker and documented dust modulation expectation in CPU controls. Obtain an independent source and numerical review.",
       "artifacts": [
-        "docs/research/experiments/EXP-0210/README.md"
+        "docs/research/experiments/EXP-0210/README.md",
+        "docs/research/experiments/EXP-0212/README.md"
       ]
     },
     {
       "id": "verify-native-dust-coefficient",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "check-dust-material-mean-closure"
       ],
       "action": "Test the actual baked texture and canonical WGSL dust function with bounded native readback and fixed independently specified probe cells.",
       "artifacts": [
-        "docs/research/experiments/EXP-0210/README.md"
+        "docs/research/experiments/EXP-0210/README.md",
+        "docs/research/experiments/EXP-0212/README.md",
+        "docs/research/experiments/EXP-0216/README.md"
+      ]
+    },
+    {
+      "id": "design-production-overflow-selection",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "compare-full-scene-faint-lod-repair"
+      ],
+      "action": "Design a bounded GPU-resident stage with the current per-pool policy and explicit failure and capacity handling. Establish independent correctness and production timing gates.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0213/README.md"
+      ]
+    },
+    {
+      "id": "fetch-admitted-orion-support-only",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [
+        "validate-orion-native-kernel-support"
+      ],
+      "action": "Execute the locked low-collateral WHT/CON acquisition with exact range, object identity and complete-stencil checks. Keep SCI and ERR unopened.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0214/README.md",
+        "docs/research/experiments/EXP-0219/README.md"
+      ]
+    },
+    {
+      "id": "test-bounded-inner-paws-moment",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "screen-inner-paws-co-geometry"
+      ],
+      "action": "Reuse the verified local moment product only within its admitted crop and independently evaluate fixed line versus CO point comparisons. Keep topology claims pending independent anchors.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0215/README.md"
+      ]
+    },
+    {
+      "id": "prepare-orion-df2-exact-science-plan",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "fetch-admitted-orion-support-only"
+      ],
+      "action": "Verify exact SCI/ERR intervals only for the two supported fixed DF2 cuts. Preserve the original controls and lock interpretation before retrieval.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0219/README.md"
+      ]
+    },
+    {
+      "id": "check-converged-dust-cloud-quadrature",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "verify-native-dust-coefficient"
+      ],
+      "action": "Test independently scrambled importance samples with native texels and a pinned material function. Record true historical size gates and finite-ray limits.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0216/README.md"
       ]
     }
   ]
