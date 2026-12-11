@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0098",
+  "experiment": "EXP-0100",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -960,13 +960,14 @@
     {
       "id": "measure-native-point-source-attribution",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "attribute-excess-optical-peaks-by-component"
       ],
       "action": "Compare the matched F814W base camera point contribution at raster stage with physically unchanged source budgets.",
       "artifacts": [
-        "docs/research/experiments/EXP-0094.md"
+        "docs/research/experiments/EXP-0094.md",
+        "docs/research/experiments/EXP-0098.md"
       ]
     },
     {
@@ -984,13 +985,28 @@
     {
       "id": "validate-compact-luminosity-envelope",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "attribute-excess-optical-peaks-by-component"
       ],
       "action": "Compare camera-base model compact luminosities with a physically interpretable LEGUS-scale optical envelope and moments.",
       "artifacts": [
-        "docs/research/experiments/EXP-0094.md"
+        "docs/research/experiments/EXP-0094.md",
+        "docs/research/experiments/EXP-0099.md"
+      ]
+    },
+    {
+      "id": "test-local-young-light-redistribution",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "measure-native-point-source-attribution",
+        "validate-compact-luminosity-envelope"
+      ],
+      "action": "Measure paired F814W peak and arm responses for a centroid-preserving redistribution of 25% or 50% of young camera-source light with 20\u201345 pc added dispersion. Retain the exact null and test cluster scale, side corridors and recovery risk. Use the thin proxy to screen for a native test.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0098.md",
+        "docs/research/experiments/EXP-0099.md"
       ]
     }
   ]
