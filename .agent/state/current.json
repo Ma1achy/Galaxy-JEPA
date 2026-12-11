@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0050",
+  "experiment": "EXP-0053",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -382,11 +382,44 @@
     {
       "id": "trace-spiral-ridge-regularity",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Compare archived DEV visual baseline, resolved DEV spiral-arm references and intrinsic arm tracers. Test width and contrast with radius while isolating instrument and display effects.",
       "artifacts": [
-        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0050.md"
+      ]
+    },
+    {
+      "id": "check-acs-charge-response-transfer",
+      "role": "instrument-optics",
+      "status": "pending",
+      "after": [],
+      "action": "Compare charge-response candidates across the ACS F814W ePSF phases and both chips.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0047.md"
+      ]
+    },
+    {
+      "id": "read-s5-raw-tile-pressure",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [],
+      "action": "Measure native tile counts and allocation in a post-frame readback with fixed camera poses and untouched shader output.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0049.md"
+      ]
+    },
+    {
+      "id": "render-parent-hub-width",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "trace-spiral-ridge-regularity"
+      ],
+      "action": "Replay common GMA rotation at native face-on, edge-on and resolved scales. Compare settled matched linear outputs and direct images. Measure intrinsic spectral drift and seek independent review.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0050.md"
       ]
     }
   ]

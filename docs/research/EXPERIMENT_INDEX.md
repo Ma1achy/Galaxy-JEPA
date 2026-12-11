@@ -49,11 +49,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0042 | RQ-04. Distributed source and absorber overlap. | 895 analytic CPU rays verify pure-extinction transmission and compare depth-order, emitter-centre and bounded quadrature approximations. |
 | EXP-0043 | RQ-05. Unequal angular footprint registration. | Corrects two mismatched fields and finite area loss, with unchanged six matched-footprint controls. Independent validation confirms the known cardinal PSF gate remains open. |
 | EXP-0044 | RQ-03, RQ-05. Bounded NGC 300 Field D Hα image. | Verified 0.20″ subcube, real Hα proxy and 0.701″ continuum PSF header estimate. Same-source aperture flux depends strongly on extraction. |
-
 | EXP-0045 | RQ-04. Projected diffuse emission overlapping dust. | Isolated WebGPU fixture agrees with the analytic reference in 36 cases, with bitwise agreement on input reversal. Whole-scene effects and cost remain open. |
 | EXP-0046 | RQ-03, RQ-05. NGC 300 Field D source recovery. | Peak counts, spacing and conditional injection recovery vary with extraction, source width and crowding. The data support a selection-function experiment. |
 | EXP-0047 | RQ-05. Exact centred PSF rebinning. | Improves phase centroids and the ACS empirical comparison. The cardinal threshold remains open. |
 | EXP-0048 | RQ-04. Finite line integral of an H II boundary wall. | Finds a strong viewing-angle bias in the isolated midpoint wall term and supplies analytic references for clip handling. |
+| EXP-0050 | RQ-03, RQ-06. Intrinsic parent-hub confinement to spiral ridges. | Main-arm GMA parents lie on the shock ridge; children extend principally along it. Re-reviewed real local DEV images and separated the archived beading and annular cases. |
 
 ## Other negative or invalid results from the takeover
 
