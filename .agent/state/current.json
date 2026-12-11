@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0095",
+  "experiment": "EXP-0098",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -921,37 +921,52 @@
     {
       "id": "test-canonical-ob-lookup-identity",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "prototype-stable-ob-donor-sidecar"
       ],
       "action": "Bind an offline canonical donor catalogue identity to generator version and physical allocation, with no transient scrub capture.",
       "artifacts": [
-        "docs/research/experiments/EXP-0091.md"
+        "docs/research/experiments/EXP-0091.md",
+        "docs/research/experiments/EXP-0093.md"
       ]
     },
     {
       "id": "attribute-excess-optical-peaks-by-component",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "separate-compact-and-smooth-arm-structure"
       ],
       "action": "Audit F814W compact residuals by packed emitter class, retaining native matched controls and exact source budgets.",
       "artifacts": [
-        "docs/research/experiments/EXP-0090.md"
+        "docs/research/experiments/EXP-0090.md",
+        "docs/research/experiments/EXP-0094.md"
       ]
     },
     {
       "id": "test-native-two-tile-repair-raster",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "trace-native-overflow-eligible-records"
       ],
       "action": "Apply deterministic selections to actual eligible lists in the private frozen raster replay, testing exact count, neighbour effects and restoration.",
       "artifacts": [
-        "docs/research/experiments/EXP-0092.md"
+        "docs/research/experiments/EXP-0092.md",
+        "docs/research/experiments/EXP-0095.md"
+      ]
+    },
+    {
+      "id": "measure-native-point-source-attribution",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "attribute-excess-optical-peaks-by-component"
+      ],
+      "action": "Compare the matched F814W base camera point contribution at raster stage with physically unchanged source budgets.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0094.md"
       ]
     }
   ]

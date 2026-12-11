@@ -92,6 +92,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0090 | RQ-03. Matched arm peak density and smooth width. | Compact optical residual peaks are more abundant in two synthetic arm strata with similar injection recovery. Normal widths differ in opposite directions by radius. [Report](experiments/EXP-0090.md) |
 | EXP-0091 | RQ-04. Opt-in OB-root source catalogue. | Tested packed and CPU camera inputs are bitwise invariant with the sidecar. A caller-supplied revision can alias different scrub allocations. [Report](experiments/EXP-0091.md) |
 | EXP-0092 | RQ-09. Native two-tile stock eligible-record trace. | Four full traversal and inverse schedules match native eligible sets. Before-and-after stock outputs remain byte identical. [Report](experiments/EXP-0092.md) |
+| EXP-0093 | Offline donor identity and merger collision review. | [Report](experiments/EXP-0093.md) |
+| EXP-0094 | Compact F814W peak source attribution. | [Report](experiments/EXP-0094.md) |
+| EXP-0095 | Isolated native two-tile selection and reraster. | [Report](experiments/EXP-0095.md) |
+| EXP-0097 | Exact merger trajectory cache identity. | [Report](experiments/EXP-0097.md) |
 
 ## Other negative or invalid results from the takeover
 

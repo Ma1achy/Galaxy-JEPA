@@ -1,0 +1,3121 @@
+{
+  "scope": "CPU projected source proxy without hierarchy/culling/attenuation",
+  "input_sha256": "0bb0de9a3237ce4d0865c1adc6aee13d2f1802e123dd56ad72609ea96827d3de",
+  "source_budget_audit_sha256": "d104b25b1f1205384cbdcdf3a2379983e1a8aba42153c767a4fc06381cc69d36",
+  "spectral_integral_max_abs_relative_error": {
+    "628": 1.6271929682186999e-09,
+    "7": 6.88299098021127e-10,
+    "941": 1.6130600892874558e-10
+  },
+  "observational_inputs": {
+    "datasets/splat_realism_bench/iteration16_takeover/m51_sings_dev/m51_sings_dev_common.fits": "b0c3c8e76869c63c5accd9c32c0d8475b5f4d57ed0d9de4d69341081ddbd9b99",
+    "docs/research/experiments/EXP-0060/sings_analysis_provenance.json": "da9f7cc2482bbc629178984e0096e85d36d196c91fa1af8efca7321054b1a735",
+    "datasets/splat_realism_bench/iteration16_takeover/m51_arm_profiles/continuum_tracks.npz": "e2eb54f85bef9e542621f5ee47dbd5a355b0d79ef245b852bf14ae259a95b367",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/manifest.json": "49cced61b6b49ce70795190d56701ac616f06dacb8af5bec2318a747cf082876",
+    "docs/research/experiments/EXP-0065/measure.py": "e0e045d9582eec5f5c5d9afdc507db3a713dbcafeec980560d0681e1d0ac3257",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/probe/7.f32": "76e29bf262df3d531fd6a7d6f323a3eb56c9b4bffff93e9a0f50710f1ca2a1f2",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/analysis-7/continuum_tracks.npz": "b32cd8ecfca0791359e433aa910965294c3f8f195712ed897de9e93147c56503",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/probe/628.f32": "353ee199cb96271d4f94b3f618a309c6fb7f49d05733419fd9e35d89cb393391",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/analysis-628/continuum_tracks.npz": "8cc8fe4f9f41be5147d8479693a501f61074705096d1c89d2e70f46400aebec3",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/probe/941.f32": "863513fcd8330800a5d803c13804f1dea35c2a9dd9ea3fadaab1eab74e9383bf",
+    "datasets/splat_realism_bench/iteration16_takeover/synthetic_m51_profiles/analysis-941/continuum_tracks.npz": "f3677339a31b968693df4b86da6d0a1677ca166bb0a10240c9646b3e382f4170"
+  },
+  "maps": {
+    "628": {
+      "budget": {
+        "macroDiffuseDisc": {
+          "n_records": 2200,
+          "n_positive": 2200,
+          "input_continuum": 284069.24182128906,
+          "input_nebular": 1.867856914177537,
+          "image_sum_pre_crop_factor": 267546.731541629,
+          "fraction_flux_in_frame": 0.9418301348725919,
+          "effective_width_sky_arcsec_q10_50_90": [
+            25.524770148383656,
+            33.41839737849794,
+            48.13120605778045
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.00813894151434549,
+            0.019570721108816223,
+            0.0441960149092096
+          ]
+        },
+        "macroHii": {
+          "n_records": 704,
+          "n_positive": 704,
+          "input_continuum": 9259.77074471116,
+          "input_nebular": 12600.839750766754,
+          "image_sum_pre_crop_factor": 21346.26258237305,
+          "fraction_flux_in_frame": 0.9764714753409443,
+          "effective_width_sky_arcsec_q10_50_90": [
+            3.2676650801518936,
+            4.0712681000991315,
+            7.313675306126872
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.056851348102874386,
+            0.16852463429533293,
+            0.3991544519689518
+          ]
+        },
+        "macroOtherDiffuse": {
+          "n_records": 446,
+          "n_positive": 446,
+          "input_continuum": 139765.97920983285,
+          "input_nebular": 0.0,
+          "image_sum_pre_crop_factor": 130903.57526023203,
+          "fraction_flux_in_frame": 0.9365911218187399,
+          "effective_width_sky_arcsec_q10_50_90": [
+            8.370241520544923,
+            25.437924421193365,
+            156.90759057271697
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.055812003303633784,
+            0.23532552624959002,
+            1.0944291310828467
+          ]
+        },
+        "macroYoungCluster": {
+          "n_records": 1001,
+          "n_positive": 1001,
+          "input_continuum": 50780.39023514092,
+          "input_nebular": 486.10986788384616,
+          "image_sum_pre_crop_factor": 50511.23474431067,
+          "fraction_flux_in_frame": 0.9852678580126141,
+          "effective_width_sky_arcsec_q10_50_90": [
+            3.0173299254555004,
+            3.6833147410410754,
+            4.537669053311369
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.20815146523614264,
+            0.6334479823547352,
+            1.0470804449244944
+          ]
+        },
+        "basePoint": {
+          "n_records": 26000,
+          "n_positive": 26000,
+          "input_continuum": 83213.8475248199,
+          "input_nebular": 0.0,
+          "image_sum_pre_crop_factor": 79473.40593432452,
+          "fraction_flux_in_frame": 0.9550502506283016,
+          "effective_width_sky_arcsec_q10_50_90": [
+            2.5133760596318355,
+            2.5133760596318355,
+            2.5133760596318355
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.008218148094857878,
+            0.10538337287258476,
+            0.42592515797160735
+          ]
+        }
+      },
+      "variants": {
+        "all_sources": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 45,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 5.797505001625308,
+                "ci95": [
+                  4.755741460371421,
+                  6.81955787297545
+                ],
+                "raw_candidates": 45,
+                "reference": 48,
+                "recall_count": 40,
+                "distinct_matches": 40
+              },
+              "0.2": {
+                "count": 35,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 4.509170556819684,
+                "ci95": [
+                  3.729729472488692,
+                  5.128449453598973
+                ],
+                "raw_candidates": 35,
+                "reference": 40,
+                "recall_count": 32,
+                "distinct_matches": 32
+              },
+              "0.3": {
+                "count": 20,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 2.576668889611248,
+                "ci95": [
+                  2.1361900809580128,
+                  3.039799026717375
+                ],
+                "raw_candidates": 20,
+                "reference": 26,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.4": {
+                "count": 15,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.932501667208436,
+                "ci95": [
+                  1.5188766499230277,
+                  2.2518779557144035
+                ],
+                "raw_candidates": 15,
+                "reference": 17,
+                "recall_count": 15,
+                "distinct_matches": 15
+              },
+              "0.6": {
+                "count": 9,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.1595010003250616,
+                "ci95": [
+                  0.6439581969160143,
+                  1.4913304650664267
+                ],
+                "raw_candidates": 9,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 59,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 5.443109725891643,
+                "ci95": [
+                  4.7623411003696035,
+                  6.143186698688759
+                ],
+                "raw_candidates": 59,
+                "reference": 59,
+                "recall_count": 52,
+                "distinct_matches": 52
+              },
+              "0.2": {
+                "count": 52,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 4.797317046548567,
+                "ci95": [
+                  4.01624428230968,
+                  5.606524626993679
+                ],
+                "raw_candidates": 52,
+                "reference": 57,
+                "recall_count": 46,
+                "distinct_matches": 46
+              },
+              "0.3": {
+                "count": 34,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 3.1367072996663707,
+                "ci95": [
+                  2.5205448564145936,
+                  3.6514767314619063
+                ],
+                "raw_candidates": 34,
+                "reference": 44,
+                "recall_count": 31,
+                "distinct_matches": 31
+              },
+              "0.4": {
+                "count": 21,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 1.937378038029229,
+                "ci95": [
+                  1.3839088462235931,
+                  2.3423653893724863
+                ],
+                "raw_candidates": 21,
+                "reference": 25,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.6": {
+                "count": 8,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.7380487763920872,
+                "ci95": [
+                  0.236691820460772,
+                  1.1842303919291888
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              }
+            }
+          }
+        ],
+        "blurred_basePoint": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 27,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 3.4785030009751847,
+                "ci95": [
+                  2.916846868934855,
+                  4.111056653485077
+                ],
+                "raw_candidates": 27,
+                "reference": 48,
+                "recall_count": 17,
+                "distinct_matches": 17
+              },
+              "0.2": {
+                "count": 17,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 2.190168556169561,
+                "ci95": [
+                  1.731234468336254,
+                  2.766088085166043
+                ],
+                "raw_candidates": 17,
+                "reference": 40,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.3": {
+                "count": 5,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 0.644167222402812,
+                "ci95": [
+                  0.21536467171863713,
+                  1.1514350713881596
+                ],
+                "raw_candidates": 5,
+                "reference": 26,
+                "recall_count": 3,
+                "distinct_matches": 3
+              },
+              "0.4": {
+                "count": 2,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 0.25766688896112483,
+                "ci95": [
+                  0.0,
+                  0.5687888153433429
+                ],
+                "raw_candidates": 2,
+                "reference": 17,
+                "recall_count": 2,
+                "distinct_matches": 2
+              },
+              "0.6": {
+                "count": 0,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "raw_candidates": 0,
+                "reference": 9,
+                "recall_count": 0,
+                "distinct_matches": 0
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 34,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 3.1367072996663707,
+                "ci95": [
+                  2.653113021243622,
+                  3.5284118188781934
+                ],
+                "raw_candidates": 34,
+                "reference": 59,
+                "recall_count": 17,
+                "distinct_matches": 17
+              },
+              "0.2": {
+                "count": 26,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 2.3986585232742836,
+                "ci95": [
+                  1.5481953992137407,
+                  3.0353748803673692
+                ],
+                "raw_candidates": 26,
+                "reference": 57,
+                "recall_count": 14,
+                "distinct_matches": 14
+              },
+              "0.3": {
+                "count": 14,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 1.2915853586861528,
+                "ci95": [
+                  0.6498353760191411,
+                  1.9205860860007105
+                ],
+                "raw_candidates": 14,
+                "reference": 44,
+                "recall_count": 9,
+                "distinct_matches": 9
+              },
+              "0.4": {
+                "count": 4,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.3690243881960436,
+                "ci95": [
+                  0.09084274552204889,
+                  0.7392044723000115
+                ],
+                "raw_candidates": 4,
+                "reference": 25,
+                "recall_count": 3,
+                "distinct_matches": 3
+              },
+              "0.6": {
+                "count": 0,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "raw_candidates": 0,
+                "reference": 9,
+                "recall_count": 0,
+                "distinct_matches": 0
+              }
+            }
+          }
+        ],
+        "blurred_macroHii": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 46,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 5.926338446105871,
+                "ci95": [
+                  4.936622022664663,
+                  6.873147889095648
+                ],
+                "raw_candidates": 46,
+                "reference": 48,
+                "recall_count": 41,
+                "distinct_matches": 41
+              },
+              "0.2": {
+                "count": 34,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 4.380337112339122,
+                "ci95": [
+                  3.6550502768642885,
+                  5.034375197847095
+                ],
+                "raw_candidates": 34,
+                "reference": 40,
+                "recall_count": 31,
+                "distinct_matches": 31
+              },
+              "0.3": {
+                "count": 20,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 2.576668889611248,
+                "ci95": [
+                  2.1361900809580128,
+                  3.039799026717375
+                ],
+                "raw_candidates": 20,
+                "reference": 26,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.4": {
+                "count": 14,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.8036682227278737,
+                "ci95": [
+                  1.3370928266429107,
+                  2.193100196912241
+                ],
+                "raw_candidates": 14,
+                "reference": 17,
+                "recall_count": 14,
+                "distinct_matches": 14
+              },
+              "0.6": {
+                "count": 9,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.1595010003250616,
+                "ci95": [
+                  0.6439581969160143,
+                  1.4913304650664267
+                ],
+                "raw_candidates": 9,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 58,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 5.350853628842632,
+                "ci95": [
+                  4.8311064448417715,
+                  5.962484120368827
+                ],
+                "raw_candidates": 58,
+                "reference": 59,
+                "recall_count": 55,
+                "distinct_matches": 55
+              },
+              "0.2": {
+                "count": 53,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 4.889573143597578,
+                "ci95": [
+                  4.398470311240727,
+                  5.425083239207661
+                ],
+                "raw_candidates": 53,
+                "reference": 57,
+                "recall_count": 51,
+                "distinct_matches": 51
+              },
+              "0.3": {
+                "count": 33,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 3.04445120261736,
+                "ci95": [
+                  2.4809291365296593,
+                  3.4754338768789266
+                ],
+                "raw_candidates": 33,
+                "reference": 44,
+                "recall_count": 32,
+                "distinct_matches": 32
+              },
+              "0.4": {
+                "count": 18,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 1.6606097468821963,
+                "ci95": [
+                  1.1086479197192247,
+                  2.0460657430151867
+                ],
+                "raw_candidates": 18,
+                "reference": 25,
+                "recall_count": 16,
+                "distinct_matches": 16
+              },
+              "0.6": {
+                "count": 8,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.7380487763920872,
+                "ci95": [
+                  0.236691820460772,
+                  1.1842303919291888
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              }
+            }
+          }
+        ],
+        "blurred_macroYoungCluster": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 49,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 6.312838779547558,
+                "ci95": [
+                  5.660145464362348,
+                  7.078280495071735
+                ],
+                "raw_candidates": 49,
+                "reference": 48,
+                "recall_count": 33,
+                "distinct_matches": 33
+              },
+              "0.2": {
+                "count": 33,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 4.251503667858559,
+                "ci95": [
+                  3.4223713773031075,
+                  4.876859829368208
+                ],
+                "raw_candidates": 33,
+                "reference": 40,
+                "recall_count": 25,
+                "distinct_matches": 25
+              },
+              "0.3": {
+                "count": 19,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 2.4478354451306856,
+                "ci95": [
+                  1.730664343470852,
+                  3.077445643648183
+                ],
+                "raw_candidates": 19,
+                "reference": 26,
+                "recall_count": 15,
+                "distinct_matches": 15
+              },
+              "0.4": {
+                "count": 12,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.5460013337667489,
+                "ci95": [
+                  1.045550014161078,
+                  2.0149714759979713
+                ],
+                "raw_candidates": 12,
+                "reference": 17,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.6": {
+                "count": 8,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.0306675558444993,
+                "ci95": [
+                  0.6144967109210288,
+                  1.2940202166995642
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 7,
+                "distinct_matches": 7
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 57,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 5.2585975317936215,
+                "ci95": [
+                  4.473420171009475,
+                  5.9311688712075155
+                ],
+                "raw_candidates": 57,
+                "reference": 59,
+                "recall_count": 42,
+                "distinct_matches": 42
+              },
+              "0.2": {
+                "count": 51,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 4.705060949499556,
+                "ci95": [
+                  3.8922391055097907,
+                  5.517944380620313
+                ],
+                "raw_candidates": 51,
+                "reference": 57,
+                "recall_count": 39,
+                "distinct_matches": 39
+              },
+              "0.3": {
+                "count": 28,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 2.5831707173723055,
+                "ci95": [
+                  2.0904838401265153,
+                  3.0513704468181446
+                ],
+                "raw_candidates": 28,
+                "reference": 44,
+                "recall_count": 24,
+                "distinct_matches": 24
+              },
+              "0.4": {
+                "count": 16,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 1.4760975527841744,
+                "ci95": [
+                  0.9798596988363124,
+                  1.8638450212334088
+                ],
+                "raw_candidates": 16,
+                "reference": 25,
+                "recall_count": 14,
+                "distinct_matches": 14
+              },
+              "0.6": {
+                "count": 8,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.7380487763920872,
+                "ci95": [
+                  0.20568764839757428,
+                  1.1849655820989469
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 7,
+                "distinct_matches": 7
+              }
+            }
+          }
+        ],
+        "blurred_macroDiffuseDisc": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 45,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 5.797505001625308,
+                "ci95": [
+                  4.755741460371421,
+                  6.81955787297545
+                ],
+                "raw_candidates": 45,
+                "reference": 48,
+                "recall_count": 40,
+                "distinct_matches": 40
+              },
+              "0.2": {
+                "count": 35,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 4.509170556819684,
+                "ci95": [
+                  3.729729472488692,
+                  5.128449453598973
+                ],
+                "raw_candidates": 35,
+                "reference": 40,
+                "recall_count": 32,
+                "distinct_matches": 32
+              },
+              "0.3": {
+                "count": 20,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 2.576668889611248,
+                "ci95": [
+                  2.1361900809580128,
+                  3.039799026717375
+                ],
+                "raw_candidates": 20,
+                "reference": 26,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.4": {
+                "count": 15,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.932501667208436,
+                "ci95": [
+                  1.5188766499230277,
+                  2.2518779557144035
+                ],
+                "raw_candidates": 15,
+                "reference": 17,
+                "recall_count": 15,
+                "distinct_matches": 15
+              },
+              "0.6": {
+                "count": 9,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.1595010003250616,
+                "ci95": [
+                  0.6439581969160143,
+                  1.4913304650664267
+                ],
+                "raw_candidates": 9,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 59,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 5.443109725891643,
+                "ci95": [
+                  4.7623411003696035,
+                  6.143186698688759
+                ],
+                "raw_candidates": 59,
+                "reference": 59,
+                "recall_count": 52,
+                "distinct_matches": 52
+              },
+              "0.2": {
+                "count": 52,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 4.797317046548567,
+                "ci95": [
+                  4.01624428230968,
+                  5.606524626993679
+                ],
+                "raw_candidates": 52,
+                "reference": 57,
+                "recall_count": 46,
+                "distinct_matches": 46
+              },
+              "0.3": {
+                "count": 34,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 3.1367072996663707,
+                "ci95": [
+                  2.5205448564145936,
+                  3.6514767314619063
+                ],
+                "raw_candidates": 34,
+                "reference": 44,
+                "recall_count": 31,
+                "distinct_matches": 31
+              },
+              "0.4": {
+                "count": 21,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 1.937378038029229,
+                "ci95": [
+                  1.3839088462235931,
+                  2.3423653893724863
+                ],
+                "raw_candidates": 21,
+                "reference": 25,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.6": {
+                "count": 8,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.7380487763920872,
+                "ci95": [
+                  0.236691820460772,
+                  1.1842303919291888
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              }
+            }
+          }
+        ],
+        "blurred_Hii_and_young_cluster": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 49,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 6.312838779547558,
+                "ci95": [
+                  5.5625577582862205,
+                  7.096651453134975
+                ],
+                "raw_candidates": 49,
+                "reference": 48,
+                "recall_count": 33,
+                "distinct_matches": 33
+              },
+              "0.2": {
+                "count": 33,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 4.251503667858559,
+                "ci95": [
+                  3.4223713773031075,
+                  4.876859829368208
+                ],
+                "raw_candidates": 33,
+                "reference": 40,
+                "recall_count": 25,
+                "distinct_matches": 25
+              },
+              "0.3": {
+                "count": 19,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 2.4478354451306856,
+                "ci95": [
+                  1.730664343470852,
+                  3.077445643648183
+                ],
+                "raw_candidates": 19,
+                "reference": 26,
+                "recall_count": 15,
+                "distinct_matches": 15
+              },
+              "0.4": {
+                "count": 12,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.5460013337667489,
+                "ci95": [
+                  1.045550014161078,
+                  2.0149714759979713
+                ],
+                "raw_candidates": 12,
+                "reference": 17,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.6": {
+                "count": 8,
+                "usable_primary_kpc": 7.761959668406396,
+                "peaks_per_primary_kpc": 1.0306675558444993,
+                "ci95": [
+                  0.6144967109210288,
+                  1.2940202166995642
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 7,
+                "distinct_matches": 7
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 60,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 5.535365822940654,
+                "ci95": [
+                  4.9284740371552855,
+                  6.139576999938253
+                ],
+                "raw_candidates": 60,
+                "reference": 59,
+                "recall_count": 46,
+                "distinct_matches": 46
+              },
+              "0.2": {
+                "count": 47,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 4.336036561303512,
+                "ci95": [
+                  3.430824149195257,
+                  5.20072038007683
+                ],
+                "raw_candidates": 47,
+                "reference": 57,
+                "recall_count": 40,
+                "distinct_matches": 40
+              },
+              "0.3": {
+                "count": 27,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 2.4909146203232946,
+                "ci95": [
+                  1.963947152366806,
+                  2.946617612228678
+                ],
+                "raw_candidates": 27,
+                "reference": 44,
+                "recall_count": 23,
+                "distinct_matches": 23
+              },
+              "0.4": {
+                "count": 16,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 1.4760975527841744,
+                "ci95": [
+                  0.8635745587253355,
+                  1.9709732859721412
+                ],
+                "raw_candidates": 16,
+                "reference": 25,
+                "recall_count": 14,
+                "distinct_matches": 14
+              },
+              "0.6": {
+                "count": 7,
+                "usable_primary_kpc": 10.839391996701872,
+                "peaks_per_primary_kpc": 0.6457926793430764,
+                "ci95": [
+                  0.1913320030034222,
+                  1.0837689576673417
+                ],
+                "raw_candidates": 7,
+                "reference": 9,
+                "recall_count": 7,
+                "distinct_matches": 7
+              }
+            }
+          }
+        ]
+      }
+    },
+    "7": {
+      "budget": {
+        "macroDiffuseDisc": {
+          "n_records": 2200,
+          "n_positive": 2200,
+          "input_continuum": 283522.255317688,
+          "input_nebular": 1.021992564201355,
+          "image_sum_pre_crop_factor": 265579.2689094219,
+          "fraction_flux_in_frame": 0.9367106342341176,
+          "effective_width_sky_arcsec_q10_50_90": [
+            25.52696943346117,
+            33.30227673414606,
+            48.82328428999961
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.008082657766806885,
+            0.019298484782237266,
+            0.04694760912482821
+          ]
+        },
+        "macroHii": {
+          "n_records": 704,
+          "n_positive": 704,
+          "input_continuum": 9254.295455773361,
+          "input_nebular": 12174.42794288788,
+          "image_sum_pre_crop_factor": 21386.091271638175,
+          "fraction_flux_in_frame": 0.998010514848228,
+          "effective_width_sky_arcsec_q10_50_90": [
+            3.26282871249707,
+            3.998749387685155,
+            7.044228078540922
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.04948714520431165,
+            0.20565284199224096,
+            0.45992045968590217
+          ]
+        },
+        "macroOtherDiffuse": {
+          "n_records": 446,
+          "n_positive": 446,
+          "input_continuum": 139585.9699286744,
+          "input_nebular": 0.0,
+          "image_sum_pre_crop_factor": 130339.35703093691,
+          "fraction_flux_in_frame": 0.9337568603602331,
+          "effective_width_sky_arcsec_q10_50_90": [
+            8.131868881094004,
+            25.437924421193365,
+            156.90759057271697
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.05505158642642734,
+            0.2341934171558125,
+            1.0994857347198046
+          ]
+        },
+        "macroYoungCluster": {
+          "n_records": 1001,
+          "n_positive": 1001,
+          "input_continuum": 49684.45692205429,
+          "input_nebular": 692.7760909497738,
+          "image_sum_pre_crop_factor": 50208.524460167464,
+          "fraction_flux_in_frame": 0.9966510952915367,
+          "effective_width_sky_arcsec_q10_50_90": [
+            3.0173299254555004,
+            3.489984684394606,
+            4.524296434271379
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.21914336712259389,
+            0.6277851128219328,
+            1.05475782135259
+          ]
+        },
+        "basePoint": {
+          "n_records": 26000,
+          "n_positive": 26000,
+          "input_continuum": 83153.80876406468,
+          "input_nebular": 0.0,
+          "image_sum_pre_crop_factor": 81050.42327168706,
+          "fraction_flux_in_frame": 0.974704880947238,
+          "effective_width_sky_arcsec_q10_50_90": [
+            2.5133760596318355,
+            2.5133760596318355,
+            2.5133760596318355
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.00817397458577574,
+            0.10450032564486476,
+            0.43760038623104536
+          ]
+        }
+      },
+      "variants": {
+        "all_sources": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 37,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 4.259988654922674,
+                "ci95": [
+                  3.318667191693694,
+                  5.268259617706945
+                ],
+                "raw_candidates": 37,
+                "reference": 41,
+                "recall_count": 28,
+                "distinct_matches": 28
+              },
+              "0.2": {
+                "count": 24,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 2.7632358842741667,
+                "ci95": [
+                  1.9922548646782068,
+                  3.5537838768693817
+                ],
+                "raw_candidates": 24,
+                "reference": 32,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.3": {
+                "count": 14,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.6118875991599306,
+                "ci95": [
+                  0.8972932095419454,
+                  2.2831721612987734
+                ],
+                "raw_candidates": 14,
+                "reference": 19,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.4": {
+                "count": 10,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.1513482851142363,
+                "ci95": [
+                  0.5236035887999873,
+                  1.6569324687014018
+                ],
+                "raw_candidates": 10,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.4605393140456945,
+                "ci95": [
+                  0.11212859305117952,
+                  0.8904965145500939
+                ],
+                "raw_candidates": 4,
+                "reference": 2,
+                "recall_count": 2,
+                "distinct_matches": 2
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 43,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 4.983798878481592,
+                "ci95": [
+                  3.8866316534952055,
+                  6.134189068930833
+                ],
+                "raw_candidates": 43,
+                "reference": 44,
+                "recall_count": 40,
+                "distinct_matches": 40
+              },
+              "0.2": {
+                "count": 36,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 4.172482781984589,
+                "ci95": [
+                  3.389063418977598,
+                  4.93124084105194
+                ],
+                "raw_candidates": 36,
+                "reference": 38,
+                "recall_count": 35,
+                "distinct_matches": 35
+              },
+              "0.3": {
+                "count": 31,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 3.5929712844867288,
+                "ci95": [
+                  2.758532938691273,
+                  4.391447495115269
+                ],
+                "raw_candidates": 31,
+                "reference": 35,
+                "recall_count": 30,
+                "distinct_matches": 30
+              },
+              "0.4": {
+                "count": 23,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.665752888490154,
+                "ci95": [
+                  1.6992411876166835,
+                  3.54290440549302
+                ],
+                "raw_candidates": 23,
+                "reference": 23,
+                "recall_count": 20,
+                "distinct_matches": 20
+              },
+              "0.6": {
+                "count": 12,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 1.3908275939948627,
+                "ci95": [
+                  0.6193138216116215,
+                  2.2328391751701795
+                ],
+                "raw_candidates": 12,
+                "reference": 11,
+                "recall_count": 11,
+                "distinct_matches": 11
+              }
+            }
+          }
+        ],
+        "blurred_basePoint": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 16,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.842157256182778,
+                "ci95": [
+                  1.1748768446420064,
+                  2.4599433704215605
+                ],
+                "raw_candidates": 16,
+                "reference": 41,
+                "recall_count": 10,
+                "distinct_matches": 10
+              },
+              "0.2": {
+                "count": 8,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.921078628091389,
+                "ci95": [
+                  0.3445021688848391,
+                  1.5517220390044173
+                ],
+                "raw_candidates": 8,
+                "reference": 32,
+                "recall_count": 6,
+                "distinct_matches": 6
+              },
+              "0.3": {
+                "count": 2,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.23026965702284724,
+                "ci95": [
+                  0.0,
+                  0.6060235590081429
+                ],
+                "raw_candidates": 2,
+                "reference": 19,
+                "recall_count": 1,
+                "distinct_matches": 1
+              },
+              "0.4": {
+                "count": 1,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.11513482851142362,
+                "ci95": [
+                  0.0,
+                  0.3735477871271638
+                ],
+                "raw_candidates": 1,
+                "reference": 9,
+                "recall_count": 1,
+                "distinct_matches": 1
+              },
+              "0.6": {
+                "count": 0,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "raw_candidates": 0,
+                "reference": 2,
+                "recall_count": 0,
+                "distinct_matches": 0
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 24,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.7816551879897253,
+                "ci95": [
+                  2.226559870432599,
+                  3.3524686224522213
+                ],
+                "raw_candidates": 24,
+                "reference": 44,
+                "recall_count": 15,
+                "distinct_matches": 15
+              },
+              "0.2": {
+                "count": 16,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 1.8544367919931504,
+                "ci95": [
+                  1.2566609648357436,
+                  2.4172280282754164
+                ],
+                "raw_candidates": 16,
+                "reference": 38,
+                "recall_count": 11,
+                "distinct_matches": 11
+              },
+              "0.3": {
+                "count": 6,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 0.6954137969974313,
+                "ci95": [
+                  0.1212488039629329,
+                  1.386097731584275
+                ],
+                "raw_candidates": 6,
+                "reference": 35,
+                "recall_count": 6,
+                "distinct_matches": 6
+              },
+              "0.4": {
+                "count": 3,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 0.34770689849871567,
+                "ci95": [
+                  0.0,
+                  0.7706809315615141
+                ],
+                "raw_candidates": 3,
+                "reference": 23,
+                "recall_count": 3,
+                "distinct_matches": 3
+              },
+              "0.6": {
+                "count": 0,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "raw_candidates": 0,
+                "reference": 11,
+                "recall_count": 0,
+                "distinct_matches": 0
+              }
+            }
+          }
+        ],
+        "blurred_macroHii": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 37,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 4.259988654922674,
+                "ci95": [
+                  3.4795047329099416,
+                  5.017887999298338
+                ],
+                "raw_candidates": 37,
+                "reference": 41,
+                "recall_count": 28,
+                "distinct_matches": 28
+              },
+              "0.2": {
+                "count": 22,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 2.5329662272513196,
+                "ci95": [
+                  1.7546854787638173,
+                  3.3952950103725463
+                ],
+                "raw_candidates": 22,
+                "reference": 32,
+                "recall_count": 17,
+                "distinct_matches": 17
+              },
+              "0.3": {
+                "count": 14,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.6118875991599306,
+                "ci95": [
+                  0.8972932095419454,
+                  2.2831721612987734
+                ],
+                "raw_candidates": 14,
+                "reference": 19,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.4": {
+                "count": 10,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.1513482851142363,
+                "ci95": [
+                  0.5236035887999873,
+                  1.6569324687014018
+                ],
+                "raw_candidates": 10,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.4605393140456945,
+                "ci95": [
+                  0.11212859305117952,
+                  0.8904965145500939
+                ],
+                "raw_candidates": 4,
+                "reference": 2,
+                "recall_count": 2,
+                "distinct_matches": 2
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 42,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 4.86789657898202,
+                "ci95": [
+                  3.8714557510664713,
+                  5.945125748756479
+                ],
+                "raw_candidates": 42,
+                "reference": 44,
+                "recall_count": 39,
+                "distinct_matches": 39
+              },
+              "0.2": {
+                "count": 35,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 4.056580482485017,
+                "ci95": [
+                  3.3517470003313843,
+                  4.802463744280724
+                ],
+                "raw_candidates": 35,
+                "reference": 38,
+                "recall_count": 35,
+                "distinct_matches": 35
+              },
+              "0.3": {
+                "count": 30,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 3.4770689849871568,
+                "ci95": [
+                  2.6879191800305184,
+                  4.312253628024151
+                ],
+                "raw_candidates": 30,
+                "reference": 35,
+                "recall_count": 30,
+                "distinct_matches": 30
+              },
+              "0.4": {
+                "count": 21,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.43394828949101,
+                "ci95": [
+                  1.6121869316863842,
+                  3.3458376703903694
+                ],
+                "raw_candidates": 21,
+                "reference": 23,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.6": {
+                "count": 12,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 1.3908275939948627,
+                "ci95": [
+                  0.6193138216116215,
+                  2.2328391751701795
+                ],
+                "raw_candidates": 12,
+                "reference": 11,
+                "recall_count": 11,
+                "distinct_matches": 11
+              }
+            }
+          }
+        ],
+        "blurred_macroYoungCluster": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 41,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 4.720527968968368,
+                "ci95": [
+                  3.571446978196268,
+                  5.914708668748254
+                ],
+                "raw_candidates": 41,
+                "reference": 41,
+                "recall_count": 27,
+                "distinct_matches": 27
+              },
+              "0.2": {
+                "count": 24,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 2.7632358842741667,
+                "ci95": [
+                  1.8485652536418344,
+                  3.771889671215714
+                ],
+                "raw_candidates": 24,
+                "reference": 32,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.3": {
+                "count": 12,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.3816179421370833,
+                "ci95": [
+                  0.7122045484410148,
+                  1.9968604198569546
+                ],
+                "raw_candidates": 12,
+                "reference": 19,
+                "recall_count": 10,
+                "distinct_matches": 10
+              },
+              "0.4": {
+                "count": 8,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.921078628091389,
+                "ci95": [
+                  0.3715467147767845,
+                  1.395612191017283
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 7,
+                "distinct_matches": 7
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.4605393140456945,
+                "ci95": [
+                  0.11212859305117952,
+                  0.8904965145500939
+                ],
+                "raw_candidates": 4,
+                "reference": 2,
+                "recall_count": 2,
+                "distinct_matches": 2
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 47,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 5.44740807647988,
+                "ci95": [
+                  4.427860413464477,
+                  6.428692338218137
+                ],
+                "raw_candidates": 47,
+                "reference": 44,
+                "recall_count": 34,
+                "distinct_matches": 34
+              },
+              "0.2": {
+                "count": 34,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 3.9406781829854447,
+                "ci95": [
+                  3.103815075504935,
+                  4.781440013145575
+                ],
+                "raw_candidates": 34,
+                "reference": 38,
+                "recall_count": 28,
+                "distinct_matches": 28
+              },
+              "0.3": {
+                "count": 24,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.7816551879897253,
+                "ci95": [
+                  1.8015087756449149,
+                  3.795076171908397
+                ],
+                "raw_candidates": 24,
+                "reference": 35,
+                "recall_count": 24,
+                "distinct_matches": 24
+              },
+              "0.4": {
+                "count": 18,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.0862413909922943,
+                "ci95": [
+                  1.1477143216541494,
+                  3.091642433174095
+                ],
+                "raw_candidates": 18,
+                "reference": 23,
+                "recall_count": 16,
+                "distinct_matches": 16
+              },
+              "0.6": {
+                "count": 10,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 1.159022994995719,
+                "ci95": [
+                  0.4273695621544567,
+                  1.9539195819534025
+                ],
+                "raw_candidates": 10,
+                "reference": 11,
+                "recall_count": 9,
+                "distinct_matches": 9
+              }
+            }
+          }
+        ],
+        "blurred_macroDiffuseDisc": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 37,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 4.259988654922674,
+                "ci95": [
+                  3.318667191693694,
+                  5.268259617706945
+                ],
+                "raw_candidates": 37,
+                "reference": 41,
+                "recall_count": 28,
+                "distinct_matches": 28
+              },
+              "0.2": {
+                "count": 24,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 2.7632358842741667,
+                "ci95": [
+                  1.9922548646782068,
+                  3.5537838768693817
+                ],
+                "raw_candidates": 24,
+                "reference": 32,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.3": {
+                "count": 14,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.6118875991599306,
+                "ci95": [
+                  0.8972932095419454,
+                  2.2831721612987734
+                ],
+                "raw_candidates": 14,
+                "reference": 19,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.4": {
+                "count": 10,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.1513482851142363,
+                "ci95": [
+                  0.5236035887999873,
+                  1.6569324687014018
+                ],
+                "raw_candidates": 10,
+                "reference": 9,
+                "recall_count": 8,
+                "distinct_matches": 8
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.4605393140456945,
+                "ci95": [
+                  0.11212859305117952,
+                  0.8904965145500939
+                ],
+                "raw_candidates": 4,
+                "reference": 2,
+                "recall_count": 2,
+                "distinct_matches": 2
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 43,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 4.983798878481592,
+                "ci95": [
+                  3.8866316534952055,
+                  6.134189068930833
+                ],
+                "raw_candidates": 43,
+                "reference": 44,
+                "recall_count": 40,
+                "distinct_matches": 40
+              },
+              "0.2": {
+                "count": 37,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 4.288385081484161,
+                "ci95": [
+                  3.444660327185372,
+                  5.108107973543105
+                ],
+                "raw_candidates": 37,
+                "reference": 38,
+                "recall_count": 35,
+                "distinct_matches": 35
+              },
+              "0.3": {
+                "count": 31,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 3.5929712844867288,
+                "ci95": [
+                  2.758532938691273,
+                  4.391447495115269
+                ],
+                "raw_candidates": 31,
+                "reference": 35,
+                "recall_count": 30,
+                "distinct_matches": 30
+              },
+              "0.4": {
+                "count": 23,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.665752888490154,
+                "ci95": [
+                  1.6992411876166835,
+                  3.54290440549302
+                ],
+                "raw_candidates": 23,
+                "reference": 23,
+                "recall_count": 20,
+                "distinct_matches": 20
+              },
+              "0.6": {
+                "count": 12,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 1.3908275939948627,
+                "ci95": [
+                  0.6193138216116215,
+                  2.2328391751701795
+                ],
+                "raw_candidates": 12,
+                "reference": 11,
+                "recall_count": 11,
+                "distinct_matches": 11
+              }
+            }
+          }
+        ],
+        "blurred_Hii_and_young_cluster": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 43,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 4.950797625991216,
+                "ci95": [
+                  3.762745236455728,
+                  6.302302516489891
+                ],
+                "raw_candidates": 43,
+                "reference": 41,
+                "recall_count": 28,
+                "distinct_matches": 28
+              },
+              "0.2": {
+                "count": 22,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 2.5329662272513196,
+                "ci95": [
+                  1.737288183181797,
+                  3.354662253925515
+                ],
+                "raw_candidates": 22,
+                "reference": 32,
+                "recall_count": 18,
+                "distinct_matches": 18
+              },
+              "0.3": {
+                "count": 12,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 1.3816179421370833,
+                "ci95": [
+                  0.7122045484410148,
+                  1.9968604198569546
+                ],
+                "raw_candidates": 12,
+                "reference": 19,
+                "recall_count": 10,
+                "distinct_matches": 10
+              },
+              "0.4": {
+                "count": 8,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.921078628091389,
+                "ci95": [
+                  0.3715467147767845,
+                  1.395612191017283
+                ],
+                "raw_candidates": 8,
+                "reference": 9,
+                "recall_count": 7,
+                "distinct_matches": 7
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.68546914021573,
+                "peaks_per_primary_kpc": 0.4605393140456945,
+                "ci95": [
+                  0.11212859305117952,
+                  0.8904965145500939
+                ],
+                "raw_candidates": 4,
+                "reference": 2,
+                "recall_count": 2,
+                "distinct_matches": 2
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 45,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 5.215603477480736,
+                "ci95": [
+                  4.232934232237528,
+                  6.208533859522389
+                ],
+                "raw_candidates": 45,
+                "reference": 44,
+                "recall_count": 34,
+                "distinct_matches": 34
+              },
+              "0.2": {
+                "count": 32,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 3.7088735839863007,
+                "ci95": [
+                  2.910559704842097,
+                  4.4933489439643735
+                ],
+                "raw_candidates": 32,
+                "reference": 38,
+                "recall_count": 28,
+                "distinct_matches": 28
+              },
+              "0.3": {
+                "count": 24,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.7816551879897253,
+                "ci95": [
+                  1.8015087756449149,
+                  3.795076171908397
+                ],
+                "raw_candidates": 24,
+                "reference": 35,
+                "recall_count": 24,
+                "distinct_matches": 24
+              },
+              "0.4": {
+                "count": 18,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 2.0862413909922943,
+                "ci95": [
+                  1.1477143216541494,
+                  3.091642433174095
+                ],
+                "raw_candidates": 18,
+                "reference": 23,
+                "recall_count": 16,
+                "distinct_matches": 16
+              },
+              "0.6": {
+                "count": 10,
+                "usable_primary_kpc": 8.627956514389032,
+                "peaks_per_primary_kpc": 1.159022994995719,
+                "ci95": [
+                  0.4273695621544567,
+                  1.9539195819534025
+                ],
+                "raw_candidates": 10,
+                "reference": 11,
+                "recall_count": 9,
+                "distinct_matches": 9
+              }
+            }
+          }
+        ]
+      }
+    },
+    "941": {
+      "budget": {
+        "macroDiffuseDisc": {
+          "n_records": 2200,
+          "n_positive": 2200,
+          "input_continuum": 283785.87691116333,
+          "input_nebular": 0.4522903710603714,
+          "image_sum_pre_crop_factor": 265212.77982877445,
+          "fraction_flux_in_frame": 0.9345509368790993,
+          "effective_width_sky_arcsec_q10_50_90": [
+            25.508953136372707,
+            33.35087466300118,
+            48.11837107760432
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.008092043538433999,
+            0.019489652008430645,
+            0.04105661547263592
+          ]
+        },
+        "macroHii": {
+          "n_records": 704,
+          "n_positive": 704,
+          "input_continuum": 9254.339909959584,
+          "input_nebular": 12202.704388387501,
+          "image_sum_pre_crop_factor": 20303.591797437817,
+          "fraction_flux_in_frame": 0.9462436445173334,
+          "effective_width_sky_arcsec_q10_50_90": [
+            3.2517492752021107,
+            3.942510148702781,
+            7.313591678985494
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.05481084324226796,
+            0.18438855565821433,
+            0.46354732664766285
+          ]
+        },
+        "macroOtherDiffuse": {
+          "n_records": 446,
+          "n_positive": 446,
+          "input_continuum": 139796.5515288636,
+          "input_nebular": 0.0,
+          "image_sum_pre_crop_factor": 130511.3113185018,
+          "fraction_flux_in_frame": 0.9335803343586433,
+          "effective_width_sky_arcsec_q10_50_90": [
+            8.303258223200038,
+            25.437924421193365,
+            156.90759057271697
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.055993953169037936,
+            0.2349087463512149,
+            1.0868478046567607
+          ]
+        },
+        "macroYoungCluster": {
+          "n_records": 1001,
+          "n_positive": 1001,
+          "input_continuum": 49590.150800690055,
+          "input_nebular": 713.3443561317399,
+          "image_sum_pre_crop_factor": 47598.714660934726,
+          "fraction_flux_in_frame": 0.9462307641356752,
+          "effective_width_sky_arcsec_q10_50_90": [
+            3.0173299254555004,
+            3.551991783771054,
+            4.594230411675956
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.2138925260852967,
+            0.6083211165660187,
+            0.9424103688913679
+          ]
+        },
+        "basePoint": {
+          "n_records": 26000,
+          "n_positive": 26000,
+          "input_continuum": 82070.7406769935,
+          "input_nebular": 0.0,
+          "image_sum_pre_crop_factor": 75696.48327233693,
+          "fraction_flux_in_frame": 0.9223321569651262,
+          "effective_width_sky_arcsec_q10_50_90": [
+            2.5133760596318355,
+            2.5133760596318355,
+            2.5133760596318355
+          ],
+          "single_isolated_packet_F814W_peak_proxy_q50_90_99": [
+            0.008200488219307894,
+            0.10537920840319318,
+            0.4193596954814522
+          ]
+        }
+      },
+      "variants": {
+        "all_sources": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 45,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 5.101207544433911,
+                "ci95": [
+                  4.489068817224093,
+                  5.631032484430296
+                ],
+                "raw_candidates": 45,
+                "reference": 48,
+                "recall_count": 42,
+                "distinct_matches": 42
+              },
+              "0.2": {
+                "count": 34,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 3.8542457002389545,
+                "ci95": [
+                  3.066269566743698,
+                  4.685152498664195
+                ],
+                "raw_candidates": 34,
+                "reference": 37,
+                "recall_count": 33,
+                "distinct_matches": 33
+              },
+              "0.3": {
+                "count": 21,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 2.380563520735825,
+                "ci95": [
+                  1.859552835122236,
+                  2.9511850044812538
+                ],
+                "raw_candidates": 21,
+                "reference": 27,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.4": {
+                "count": 13,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.4736821795031296,
+                "ci95": [
+                  1.0625964607303213,
+                  1.907631295762505
+                ],
+                "raw_candidates": 13,
+                "reference": 20,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.6": {
+                "count": 5,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.5668008382704345,
+                "ci95": [
+                  0.30585355521384755,
+                  0.8783183556393644
+                ],
+                "raw_candidates": 5,
+                "reference": 6,
+                "recall_count": 4,
+                "distinct_matches": 4
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 51,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 6.153534996472806,
+                "ci95": [
+                  5.065539407669179,
+                  7.266831258823862
+                ],
+                "raw_candidates": 51,
+                "reference": 49,
+                "recall_count": 45,
+                "distinct_matches": 45
+              },
+              "0.2": {
+                "count": 43,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 5.188274604869228,
+                "ci95": [
+                  4.2734501154401565,
+                  6.427466005528779
+                ],
+                "raw_candidates": 43,
+                "reference": 42,
+                "recall_count": 39,
+                "distinct_matches": 39
+              },
+              "0.3": {
+                "count": 29,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 3.4990689195629683,
+                "ci95": [
+                  3.1252166787784907,
+                  3.993522201304697
+                ],
+                "raw_candidates": 29,
+                "reference": 30,
+                "recall_count": 26,
+                "distinct_matches": 26
+              },
+              "0.4": {
+                "count": 15,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 1.8098632342567076,
+                "ci95": [
+                  1.3666738878859068,
+                  2.328075743659785
+                ],
+                "raw_candidates": 15,
+                "reference": 17,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.48263019580178873,
+                "ci95": [
+                  0.1245105907517706,
+                  0.8823249045591669
+                ],
+                "raw_candidates": 4,
+                "reference": 4,
+                "recall_count": 3,
+                "distinct_matches": 3
+              }
+            }
+          }
+        ],
+        "blurred_basePoint": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 28,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 3.174084694314433,
+                "ci95": [
+                  2.7042093545922956,
+                  3.710591450070378
+                ],
+                "raw_candidates": 28,
+                "reference": 48,
+                "recall_count": 18,
+                "distinct_matches": 18
+              },
+              "0.2": {
+                "count": 21,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 2.380563520735825,
+                "ci95": [
+                  1.6991169684415546,
+                  3.07413518564982
+                ],
+                "raw_candidates": 21,
+                "reference": 37,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.3": {
+                "count": 6,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.6801610059245214,
+                "ci95": [
+                  0.3445623914718132,
+                  1.0673009285503998
+                ],
+                "raw_candidates": 6,
+                "reference": 27,
+                "recall_count": 4,
+                "distinct_matches": 4
+              },
+              "0.4": {
+                "count": 1,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.11336016765408691,
+                "ci95": [
+                  0.0,
+                  0.3190030072034316
+                ],
+                "raw_candidates": 1,
+                "reference": 20,
+                "recall_count": 1,
+                "distinct_matches": 1
+              },
+              "0.6": {
+                "count": 0,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "raw_candidates": 0,
+                "reference": 6,
+                "recall_count": 0,
+                "distinct_matches": 0
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 22,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 2.654466076909838,
+                "ci95": [
+                  1.6773614548592968,
+                  3.542265150174509
+                ],
+                "raw_candidates": 22,
+                "reference": 49,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.2": {
+                "count": 14,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 1.6892056853062605,
+                "ci95": [
+                  0.8402647920999569,
+                  2.571038539402397
+                ],
+                "raw_candidates": 14,
+                "reference": 42,
+                "recall_count": 9,
+                "distinct_matches": 9
+              },
+              "0.3": {
+                "count": 7,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.8446028426531302,
+                "ci95": [
+                  0.25880737615053856,
+                  1.4804738446501455
+                ],
+                "raw_candidates": 7,
+                "reference": 30,
+                "recall_count": 4,
+                "distinct_matches": 4
+              },
+              "0.4": {
+                "count": 1,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.12065754895044718,
+                "ci95": [
+                  0.0,
+                  0.36933059412012625
+                ],
+                "raw_candidates": 1,
+                "reference": 17,
+                "recall_count": 0,
+                "distinct_matches": 0
+              },
+              "0.6": {
+                "count": 0,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "raw_candidates": 0,
+                "reference": 4,
+                "recall_count": 0,
+                "distinct_matches": 0
+              }
+            }
+          }
+        ],
+        "blurred_macroHii": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 46,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 5.214567712087997,
+                "ci95": [
+                  4.523997629893254,
+                  5.852208040720944
+                ],
+                "raw_candidates": 46,
+                "reference": 48,
+                "recall_count": 42,
+                "distinct_matches": 42
+              },
+              "0.2": {
+                "count": 35,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 3.9676058678930417,
+                "ci95": [
+                  3.1263244119670115,
+                  4.7785582576225245
+                ],
+                "raw_candidates": 35,
+                "reference": 37,
+                "recall_count": 33,
+                "distinct_matches": 33
+              },
+              "0.3": {
+                "count": 21,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 2.380563520735825,
+                "ci95": [
+                  1.859552835122236,
+                  2.9511850044812538
+                ],
+                "raw_candidates": 21,
+                "reference": 27,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.4": {
+                "count": 13,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.4736821795031296,
+                "ci95": [
+                  1.1543301228569889,
+                  1.8710235898903267
+                ],
+                "raw_candidates": 13,
+                "reference": 20,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.6": {
+                "count": 5,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.5668008382704345,
+                "ci95": [
+                  0.30585355521384755,
+                  0.8783183556393644
+                ],
+                "raw_candidates": 5,
+                "reference": 6,
+                "recall_count": 4,
+                "distinct_matches": 4
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 49,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 5.912219898571911,
+                "ci95": [
+                  4.956470132577029,
+                  7.088803963251338
+                ],
+                "raw_candidates": 49,
+                "reference": 49,
+                "recall_count": 44,
+                "distinct_matches": 44
+              },
+              "0.2": {
+                "count": 42,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 5.067617055918781,
+                "ci95": [
+                  4.126641925447412,
+                  6.327424030931982
+                ],
+                "raw_candidates": 42,
+                "reference": 42,
+                "recall_count": 39,
+                "distinct_matches": 39
+              },
+              "0.3": {
+                "count": 28,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 3.378411370612521,
+                "ci95": [
+                  2.796793894559904,
+                  4.064869884976562
+                ],
+                "raw_candidates": 28,
+                "reference": 30,
+                "recall_count": 26,
+                "distinct_matches": 26
+              },
+              "0.4": {
+                "count": 15,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 1.8098632342567076,
+                "ci95": [
+                  1.33856344328111,
+                  2.416669138319934
+                ],
+                "raw_candidates": 15,
+                "reference": 17,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.48263019580178873,
+                "ci95": [
+                  0.1245105907517706,
+                  0.8823249045591669
+                ],
+                "raw_candidates": 4,
+                "reference": 4,
+                "recall_count": 3,
+                "distinct_matches": 3
+              }
+            }
+          }
+        ],
+        "blurred_macroYoungCluster": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 43,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 4.8744872091257365,
+                "ci95": [
+                  3.874839746902218,
+                  5.797888184332554
+                ],
+                "raw_candidates": 43,
+                "reference": 48,
+                "recall_count": 33,
+                "distinct_matches": 33
+              },
+              "0.2": {
+                "count": 26,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 2.9473643590062593,
+                "ci95": [
+                  2.16592752429223,
+                  3.800975531431696
+                ],
+                "raw_candidates": 26,
+                "reference": 37,
+                "recall_count": 23,
+                "distinct_matches": 23
+              },
+              "0.3": {
+                "count": 14,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.5870423471572166,
+                "ci95": [
+                  1.0371094778101024,
+                  2.1642762470755663
+                ],
+                "raw_candidates": 14,
+                "reference": 27,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.4": {
+                "count": 12,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.360322011849043,
+                "ci95": [
+                  0.9771220909827161,
+                  1.7463065522751213
+                ],
+                "raw_candidates": 12,
+                "reference": 20,
+                "recall_count": 12,
+                "distinct_matches": 12
+              },
+              "0.6": {
+                "count": 6,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.6801610059245214,
+                "ci95": [
+                  0.3327291729087339,
+                  1.0121618400450856
+                ],
+                "raw_candidates": 6,
+                "reference": 6,
+                "recall_count": 5,
+                "distinct_matches": 5
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 50,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 6.032877447522359,
+                "ci95": [
+                  5.071849841187637,
+                  6.847996166018542
+                ],
+                "raw_candidates": 50,
+                "reference": 49,
+                "recall_count": 34,
+                "distinct_matches": 34
+              },
+              "0.2": {
+                "count": 39,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 4.70564440906744,
+                "ci95": [
+                  3.6725715412104005,
+                  5.573797177156269
+                ],
+                "raw_candidates": 39,
+                "reference": 42,
+                "recall_count": 29,
+                "distinct_matches": 29
+              },
+              "0.3": {
+                "count": 24,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 2.895781174810732,
+                "ci95": [
+                  2.0647091705874354,
+                  3.7442793287534815
+                ],
+                "raw_candidates": 24,
+                "reference": 30,
+                "recall_count": 18,
+                "distinct_matches": 18
+              },
+              "0.4": {
+                "count": 14,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 1.6892056853062605,
+                "ci95": [
+                  1.3359153534981643,
+                  2.083137932365434
+                ],
+                "raw_candidates": 14,
+                "reference": 17,
+                "recall_count": 10,
+                "distinct_matches": 10
+              },
+              "0.6": {
+                "count": 5,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.6032877447522359,
+                "ci95": [
+                  0.24625411491410915,
+                  0.9843411823699934
+                ],
+                "raw_candidates": 5,
+                "reference": 4,
+                "recall_count": 3,
+                "distinct_matches": 3
+              }
+            }
+          }
+        ],
+        "blurred_macroDiffuseDisc": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 45,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 5.101207544433911,
+                "ci95": [
+                  4.489068817224093,
+                  5.631032484430296
+                ],
+                "raw_candidates": 45,
+                "reference": 48,
+                "recall_count": 42,
+                "distinct_matches": 42
+              },
+              "0.2": {
+                "count": 34,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 3.8542457002389545,
+                "ci95": [
+                  3.066269566743698,
+                  4.685152498664195
+                ],
+                "raw_candidates": 34,
+                "reference": 37,
+                "recall_count": 33,
+                "distinct_matches": 33
+              },
+              "0.3": {
+                "count": 21,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 2.380563520735825,
+                "ci95": [
+                  1.859552835122236,
+                  2.9511850044812538
+                ],
+                "raw_candidates": 21,
+                "reference": 27,
+                "recall_count": 19,
+                "distinct_matches": 19
+              },
+              "0.4": {
+                "count": 13,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.4736821795031296,
+                "ci95": [
+                  1.0625964607303213,
+                  1.907631295762505
+                ],
+                "raw_candidates": 13,
+                "reference": 20,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.6": {
+                "count": 5,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.5668008382704345,
+                "ci95": [
+                  0.30585355521384755,
+                  0.8783183556393644
+                ],
+                "raw_candidates": 5,
+                "reference": 6,
+                "recall_count": 4,
+                "distinct_matches": 4
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 51,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 6.153534996472806,
+                "ci95": [
+                  5.065539407669179,
+                  7.266831258823862
+                ],
+                "raw_candidates": 51,
+                "reference": 49,
+                "recall_count": 45,
+                "distinct_matches": 45
+              },
+              "0.2": {
+                "count": 43,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 5.188274604869228,
+                "ci95": [
+                  4.2734501154401565,
+                  6.427466005528779
+                ],
+                "raw_candidates": 43,
+                "reference": 42,
+                "recall_count": 39,
+                "distinct_matches": 39
+              },
+              "0.3": {
+                "count": 29,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 3.4990689195629683,
+                "ci95": [
+                  3.1252166787784907,
+                  3.993522201304697
+                ],
+                "raw_candidates": 29,
+                "reference": 30,
+                "recall_count": 26,
+                "distinct_matches": 26
+              },
+              "0.4": {
+                "count": 17,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 2.051178332157602,
+                "ci95": [
+                  1.5617391639136704,
+                  2.544327165161863
+                ],
+                "raw_candidates": 17,
+                "reference": 17,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.6": {
+                "count": 4,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.48263019580178873,
+                "ci95": [
+                  0.1245105907517706,
+                  0.8823249045591669
+                ],
+                "raw_candidates": 4,
+                "reference": 4,
+                "recall_count": 3,
+                "distinct_matches": 3
+              }
+            }
+          }
+        ],
+        "blurred_Hii_and_young_cluster": [
+          {
+            "range_arcsec": [
+              65,
+              95
+            ],
+            "n_blocks": [
+              5,
+              5
+            ],
+            "densities": {
+              "0.1": {
+                "count": 42,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 4.76112704147165,
+                "ci95": [
+                  3.7771553484036735,
+                  5.729409240019721
+                ],
+                "raw_candidates": 42,
+                "reference": 48,
+                "recall_count": 31,
+                "distinct_matches": 31
+              },
+              "0.2": {
+                "count": 23,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 2.6072838560439986,
+                "ci95": [
+                  1.7649377437148364,
+                  3.480887948385089
+                ],
+                "raw_candidates": 23,
+                "reference": 37,
+                "recall_count": 21,
+                "distinct_matches": 21
+              },
+              "0.3": {
+                "count": 15,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.7004025148113036,
+                "ci95": [
+                  1.1439565077591833,
+                  2.249570283629783
+                ],
+                "raw_candidates": 15,
+                "reference": 27,
+                "recall_count": 13,
+                "distinct_matches": 13
+              },
+              "0.4": {
+                "count": 11,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 1.246961844194956,
+                "ci95": [
+                  0.9564260267655688,
+                  1.5505219578081664
+                ],
+                "raw_candidates": 11,
+                "reference": 20,
+                "recall_count": 11,
+                "distinct_matches": 11
+              },
+              "0.6": {
+                "count": 6,
+                "usable_primary_kpc": 8.821440729087945,
+                "peaks_per_primary_kpc": 0.6801610059245214,
+                "ci95": [
+                  0.3327291729087339,
+                  1.0121618400450856
+                ],
+                "raw_candidates": 6,
+                "reference": 6,
+                "recall_count": 5,
+                "distinct_matches": 5
+              }
+            }
+          },
+          {
+            "range_arcsec": [
+              95,
+              125
+            ],
+            "n_blocks": [
+              6,
+              6
+            ],
+            "densities": {
+              "0.1": {
+                "count": 49,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 5.912219898571911,
+                "ci95": [
+                  4.979615168600457,
+                  6.916955401052271
+                ],
+                "raw_candidates": 49,
+                "reference": 49,
+                "recall_count": 35,
+                "distinct_matches": 35
+              },
+              "0.2": {
+                "count": 37,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 4.464329311166545,
+                "ci95": [
+                  3.837711487085336,
+                  5.131410903507718
+                ],
+                "raw_candidates": 37,
+                "reference": 42,
+                "recall_count": 29,
+                "distinct_matches": 29
+              },
+              "0.3": {
+                "count": 22,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 2.654466076909838,
+                "ci95": [
+                  1.7075979888831883,
+                  3.671627891016505
+                ],
+                "raw_candidates": 22,
+                "reference": 30,
+                "recall_count": 16,
+                "distinct_matches": 16
+              },
+              "0.4": {
+                "count": 14,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 1.6892056853062605,
+                "ci95": [
+                  1.171694220790763,
+                  2.262842336519827
+                ],
+                "raw_candidates": 14,
+                "reference": 17,
+                "recall_count": 11,
+                "distinct_matches": 11
+              },
+              "0.6": {
+                "count": 5,
+                "usable_primary_kpc": 8.287919062657984,
+                "peaks_per_primary_kpc": 0.6032877447522359,
+                "ci95": [
+                  0.24625411491410915,
+                  0.9843411823699934
+                ],
+                "raw_candidates": 5,
+                "reference": 4,
+                "recall_count": 3,
+                "distinct_matches": 3
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1186 @@
+{
+  "validation": true,
+  "seed": 628,
+  "frame": 9,
+  "width": 1920,
+  "height": 1080,
+  "errors": [],
+  "shaders": [
+    "7e829d45e8528001420857c582762d4b31f7172351cac772809e905a3554226f",
+    "7974ff94b43310872ffaec309a77650b7dc66d11b14ab2dd501d89dbab83b777",
+    "0c22c91dd1eca194893b8d43265f70af199b66b2ff1d2ceeb8208f26a3d5c866"
+  ],
+  "browser": "158.0.8127.108",
+  "cases": [
+    {
+      "name": "current-stock",
+      "beforeDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0,
+            0,
+            0
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "pixels": 512
+        }
+      },
+      "afterDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.8984978199005127,
+            0.42666560783982277,
+            0.29248211439698935
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "within": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.8984978199005127,
+            0.42666560783982277,
+            0.29248211439698935
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "neighbors": [
+        {
+          "id": 3898,
+          "emittedBandSums": [
+            12.191990662366152,
+            6.352467236109078,
+            4.2471989810001105
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3899,
+          "emittedBandSums": [
+            16.70428649894893,
+            8.31651569204405,
+            5.656061738729477
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3900,
+          "emittedBandSums": [
+            21.263162061572075,
+            10.739128125831485,
+            7.621003502979875
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3901,
+          "emittedBandSums": [
+            17.581494133919477,
+            11.112038605846465,
+            8.68431184371002
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4018,
+          "emittedBandSums": [
+            29.821663927286863,
+            15.758119758218527,
+            11.137875558808446
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4021,
+          "emittedBandSums": [
+            25.21875812113285,
+            13.89351786673069,
+            10.206944934092462
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4140,
+          "emittedBandSums": [
+            47.53061458468437,
+            23.909383222460747,
+            14.833820270374417
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4141,
+          "emittedBandSums": [
+            22.110882312059402,
+            11.975640248507261,
+            8.03928208630532
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        }
+      ],
+      "beforeLists": [
+        {
+          "file": "case-0-before-list-0.u32",
+          "sha256": "9bb13a08bed76e59454ecd943384da55967056b030043cc5b372d1b4c41b6598",
+          "bytes": 13232
+        },
+        {
+          "file": "case-0-before-list-1.u32",
+          "sha256": "0ff2e415de2a2f25c857318af264f2a1259c2ab42368964060cc9fe1870b2fc1",
+          "bytes": 13256
+        }
+      ],
+      "finalLists": [
+        {
+          "id": 4020,
+          "status": [
+            1,
+            2284,
+            2,
+            1024
+          ],
+          "file": "case-0-repair-list-0.u32",
+          "sha256": "b39c7c71789c187e7dc5089323ae9a0793c1fb9f3c0f625c59a6d92b5d94bac6",
+          "bytes": 13232
+        },
+        {
+          "id": 4019,
+          "status": [
+            1,
+            2290,
+            2,
+            1024
+          ],
+          "file": "case-0-repair-list-1.u32",
+          "sha256": "2a3d23e041733bedd4a6e368489d97ec547882cac53d160541436d54e6a2fcf2",
+          "bytes": 13256
+        }
+      ],
+      "beforePixels": [
+        {
+          "file": "case-0-before-pixels-0.u32",
+          "sha256": "1d2971308356ec4de6ba02b892e7006d7fd2456fc0049c2a36121c2700180960",
+          "bytes": 8192
+        },
+        {
+          "file": "case-0-before-pixels-1.u32",
+          "sha256": "c61d50aff3adc5e3ebc4eac56add149a1bdfd830758d02c5475d3ab098fae067",
+          "bytes": 8192
+        }
+      ],
+      "afterPixels": [
+        {
+          "file": "case-0-after-pixels-0.u32",
+          "sha256": "bbda4ca440eada1d71909bcf781c3c6992d1409ed68c6b00a33ff909cd67540f",
+          "bytes": 8192
+        },
+        {
+          "file": "case-0-after-pixels-1.u32",
+          "sha256": "02a675a48adea267a42cadb6dfd316547090645182d845b724f50e6ce22bac6e",
+          "bytes": 8192
+        }
+      ]
+    },
+    {
+      "name": "archived-stock",
+      "beforeDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.038577038794755936,
+            0.016287390142679214,
+            0.009383625350892544
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            138.90240200981498,
+            54.14681261219084,
+            33.734378442168236
+          ],
+          "pixels": 512
+        }
+      },
+      "afterDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.8984978199005127,
+            0.42666560783982277,
+            0.29248211439698935
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "within": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.9114450924098492,
+            0.4322364963591099,
+            0.29615101404488087
+          ],
+          "sumOld": [
+            138.90240200981498,
+            54.14681261219084,
+            33.734378442168236
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "neighbors": [
+        {
+          "id": 3898,
+          "emittedBandSums": [
+            12.191990662366152,
+            6.352467236109078,
+            4.2471989810001105
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3899,
+          "emittedBandSums": [
+            16.70428649894893,
+            8.31651569204405,
+            5.656061738729477
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3900,
+          "emittedBandSums": [
+            21.263162061572075,
+            10.739128125831485,
+            7.621003502979875
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3901,
+          "emittedBandSums": [
+            17.581494133919477,
+            11.112038605846465,
+            8.68431184371002
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4018,
+          "emittedBandSums": [
+            29.821663927286863,
+            15.758119758218527,
+            11.137875558808446
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4021,
+          "emittedBandSums": [
+            25.21875812113285,
+            13.89351786673069,
+            10.206944934092462
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4140,
+          "emittedBandSums": [
+            47.53061458468437,
+            23.909383222460747,
+            14.833820270374417
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4141,
+          "emittedBandSums": [
+            22.110882312059402,
+            11.975640248507261,
+            8.03928208630532
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        }
+      ],
+      "beforeLists": [
+        {
+          "file": "case-1-before-list-0.u32",
+          "sha256": "64b98016c00b87676abd9d749ee549a457ebc13a00671397e5d4fc90020cb677",
+          "bytes": 13232
+        },
+        {
+          "file": "case-1-before-list-1.u32",
+          "sha256": "0ff2e415de2a2f25c857318af264f2a1259c2ab42368964060cc9fe1870b2fc1",
+          "bytes": 13256
+        }
+      ],
+      "finalLists": [
+        {
+          "id": 4020,
+          "status": [
+            1,
+            2284,
+            2,
+            1024
+          ],
+          "file": "case-1-repair-list-0.u32",
+          "sha256": "b39c7c71789c187e7dc5089323ae9a0793c1fb9f3c0f625c59a6d92b5d94bac6",
+          "bytes": 13232
+        },
+        {
+          "id": 4019,
+          "status": [
+            1,
+            2290,
+            2,
+            1024
+          ],
+          "file": "case-1-repair-list-1.u32",
+          "sha256": "2a3d23e041733bedd4a6e368489d97ec547882cac53d160541436d54e6a2fcf2",
+          "bytes": 13256
+        }
+      ],
+      "beforePixels": [
+        {
+          "file": "case-1-before-pixels-0.u32",
+          "sha256": "01e8d0704bf98141670c2911f338d108c750d64f04e6321f0874b545594c4bfa",
+          "bytes": 8192
+        },
+        {
+          "file": "case-1-before-pixels-1.u32",
+          "sha256": "c61d50aff3adc5e3ebc4eac56add149a1bdfd830758d02c5475d3ab098fae067",
+          "bytes": 8192
+        }
+      ],
+      "afterPixels": [
+        {
+          "file": "case-1-after-pixels-0.u32",
+          "sha256": "bbda4ca440eada1d71909bcf781c3c6992d1409ed68c6b00a33ff909cd67540f",
+          "bytes": 8192
+        },
+        {
+          "file": "case-1-after-pixels-1.u32",
+          "sha256": "02a675a48adea267a42cadb6dfd316547090645182d845b724f50e6ce22bac6e",
+          "bytes": 8192
+        }
+      ]
+    },
+    {
+      "name": "modeled-inverse-forward",
+      "beforeDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.6241378113627434,
+            0.2779307868331671,
+            0.17233638744801283
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            139.4780464321375,
+            54.30367241054773,
+            33.741988776251674
+          ],
+          "pixels": 512
+        }
+      },
+      "afterDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.8984978199005127,
+            0.42666560783982277,
+            0.29248211439698935
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "within": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.4435763582587242,
+            0.2835239786654711,
+            0.25862746499478817
+          ],
+          "sumOld": [
+            139.4780464321375,
+            54.30367241054773,
+            33.741988776251674
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "neighbors": [
+        {
+          "id": 3898,
+          "emittedBandSums": [
+            12.191990662366152,
+            6.352467236109078,
+            4.2471989810001105
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3899,
+          "emittedBandSums": [
+            16.70428649894893,
+            8.31651569204405,
+            5.656061738729477
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3900,
+          "emittedBandSums": [
+            21.263162061572075,
+            10.739128125831485,
+            7.621003502979875
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3901,
+          "emittedBandSums": [
+            17.581494133919477,
+            11.112038605846465,
+            8.68431184371002
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4018,
+          "emittedBandSums": [
+            29.821663927286863,
+            15.758119758218527,
+            11.137875558808446
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4021,
+          "emittedBandSums": [
+            25.21875812113285,
+            13.89351786673069,
+            10.206944934092462
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4140,
+          "emittedBandSums": [
+            47.53061458468437,
+            23.909383222460747,
+            14.833820270374417
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4141,
+          "emittedBandSums": [
+            22.110882312059402,
+            11.975640248507261,
+            8.03928208630532
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        }
+      ],
+      "beforeLists": [
+        {
+          "file": "case-2-before-list-0.u32",
+          "sha256": "9fe4877bca0ef7b604bd46acf4b6cedc0d12cbd07aa0664d47467a725db77b21",
+          "bytes": 13232
+        },
+        {
+          "file": "case-2-before-list-1.u32",
+          "sha256": "67f1ee88c86262735ce9db7c7b78391b5792b674ec401e7782f7209df5f8e715",
+          "bytes": 13256
+        }
+      ],
+      "finalLists": [
+        {
+          "id": 4020,
+          "status": [
+            1,
+            2284,
+            2,
+            1024
+          ],
+          "file": "case-2-repair-list-0.u32",
+          "sha256": "b39c7c71789c187e7dc5089323ae9a0793c1fb9f3c0f625c59a6d92b5d94bac6",
+          "bytes": 13232
+        },
+        {
+          "id": 4019,
+          "status": [
+            1,
+            2290,
+            2,
+            1024
+          ],
+          "file": "case-2-repair-list-1.u32",
+          "sha256": "2a3d23e041733bedd4a6e368489d97ec547882cac53d160541436d54e6a2fcf2",
+          "bytes": 13256
+        }
+      ],
+      "beforePixels": [
+        {
+          "file": "case-2-before-pixels-0.u32",
+          "sha256": "e84743f356c5fcb566c1750aa3c199d6b53d1c29892a1804d451e5d933af2b1a",
+          "bytes": 8192
+        },
+        {
+          "file": "case-2-before-pixels-1.u32",
+          "sha256": "c217fb6aa2c612cc1af97b256ede4d0ecaa713e2dd25c6b4660d4e88d38a9573",
+          "bytes": 8192
+        }
+      ],
+      "afterPixels": [
+        {
+          "file": "case-2-after-pixels-0.u32",
+          "sha256": "bbda4ca440eada1d71909bcf781c3c6992d1409ed68c6b00a33ff909cd67540f",
+          "bytes": 8192
+        },
+        {
+          "file": "case-2-after-pixels-1.u32",
+          "sha256": "02a675a48adea267a42cadb6dfd316547090645182d845b724f50e6ce22bac6e",
+          "bytes": 8192
+        }
+      ]
+    },
+    {
+      "name": "modeled-inverse-reverse",
+      "beforeDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            1.0363713055849075,
+            0.4360914658755064,
+            0.21417212951928377
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            137.93957869708538,
+            53.7456477843225,
+            33.5371611546725
+          ],
+          "pixels": 512
+        }
+      },
+      "afterDelta": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            0.8984978199005127,
+            0.42666560783982277,
+            0.29248211439698935
+          ],
+          "sumOld": [
+            138.91499917954206,
+            54.1512188334018,
+            33.73596665542573
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "within": {
+        "outside": {
+          "pixels": 0,
+          "words": 0
+        },
+        "inside": {
+          "l1": [
+            1.775657944381237,
+            0.7785568106919527,
+            0.46022696420550346
+          ],
+          "sumOld": [
+            137.93957869708538,
+            53.7456477843225,
+            33.5371611546725
+          ],
+          "sumNew": [
+            139.14389925450087,
+            54.13901566155255,
+            33.612534541636705
+          ],
+          "pixels": 512
+        }
+      },
+      "neighbors": [
+        {
+          "id": 3898,
+          "emittedBandSums": [
+            12.191990662366152,
+            6.352467236109078,
+            4.2471989810001105
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3899,
+          "emittedBandSums": [
+            16.70428649894893,
+            8.31651569204405,
+            5.656061738729477
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3900,
+          "emittedBandSums": [
+            21.263162061572075,
+            10.739128125831485,
+            7.621003502979875
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 3901,
+          "emittedBandSums": [
+            17.581494133919477,
+            11.112038605846465,
+            8.68431184371002
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4018,
+          "emittedBandSums": [
+            29.821663927286863,
+            15.758119758218527,
+            11.137875558808446
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4021,
+          "emittedBandSums": [
+            25.21875812113285,
+            13.89351786673069,
+            10.206944934092462
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4140,
+          "emittedBandSums": [
+            47.53061458468437,
+            23.909383222460747,
+            14.833820270374417
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        },
+        {
+          "id": 4141,
+          "emittedBandSums": [
+            22.110882312059402,
+            11.975640248507261,
+            8.03928208630532
+          ],
+          "signedBandDelta": [
+            0,
+            0,
+            0
+          ],
+          "exactBytes": true
+        }
+      ],
+      "beforeLists": [
+        {
+          "file": "case-3-before-list-0.u32",
+          "sha256": "36dc4547463cafd7f6e80014f757e8fa5ae970a03cb78a5ba2be4ffedbb8d0bb",
+          "bytes": 13232
+        },
+        {
+          "file": "case-3-before-list-1.u32",
+          "sha256": "df8724b8e7d191837d6b9916bdb66d6cb1f13b839c45c85679b658c81fb751a3",
+          "bytes": 13256
+        }
+      ],
+      "finalLists": [
+        {
+          "id": 4020,
+          "status": [
+            1,
+            2284,
+            2,
+            1024
+          ],
+          "file": "case-3-repair-list-0.u32",
+          "sha256": "b39c7c71789c187e7dc5089323ae9a0793c1fb9f3c0f625c59a6d92b5d94bac6",
+          "bytes": 13232
+        },
+        {
+          "id": 4019,
+          "status": [
+            1,
+            2290,
+            2,
+            1024
+          ],
+          "file": "case-3-repair-list-1.u32",
+          "sha256": "2a3d23e041733bedd4a6e368489d97ec547882cac53d160541436d54e6a2fcf2",
+          "bytes": 13256
+        }
+      ],
+      "beforePixels": [
+        {
+          "file": "case-3-before-pixels-0.u32",
+          "sha256": "0433754b35de31c8b0eadcc0cc8baa95a385c2e23d7b4e529faa5890ec319a30",
+          "bytes": 8192
+        },
+        {
+          "file": "case-3-before-pixels-1.u32",
+          "sha256": "33dcebf12847707895bf3b4ec45bb4975dd2b917078d6c80c16bd3281f526f65",
+          "bytes": 8192
+        }
+      ],
+      "afterPixels": [
+        {
+          "file": "case-3-after-pixels-0.u32",
+          "sha256": "bbda4ca440eada1d71909bcf781c3c6992d1409ed68c6b00a33ff909cd67540f",
+          "bytes": 8192
+        },
+        {
+          "file": "case-3-after-pixels-1.u32",
+          "sha256": "02a675a48adea267a42cadb6dfd316547090645182d845b724f50e6ce22bac6e",
+          "bytes": 8192
+        }
+      ]
+    }
+  ],
+  "native": {
+    "submittedSlots": 67743,
+    "activeSplatCount": 34975,
+    "tiles": [
+      {
+        "id": 4020,
+        "xy": [
+          60,
+          33
+        ],
+        "rawMulti": 2284,
+        "rawSingle": 1717,
+        "cap": 3308,
+        "retained": 3308,
+        "offset": 33743,
+        "cursor": 3372
+      },
+      {
+        "id": 4019,
+        "xy": [
+          59,
+          33
+        ],
+        "rawMulti": 2290,
+        "rawSingle": 2258,
+        "cap": 3314,
+        "retained": 3314,
+        "offset": 30429,
+        "cursor": 3319
+      }
+    ],
+    "adjacentNonOverflow": [
+      {
+        "id": 3898,
+        "xy": [
+          58,
+          32
+        ],
+        "rawMulti": 927,
+        "rawSingle": 511,
+        "cap": 1438,
+        "retained": 1438,
+        "offset": 13335,
+        "cursor": 1438
+      },
+      {
+        "id": 3899,
+        "xy": [
+          59,
+          32
+        ],
+        "rawMulti": 1047,
+        "rawSingle": 680,
+        "cap": 1727,
+        "retained": 1727,
+        "offset": 14773,
+        "cursor": 1727
+      },
+      {
+        "id": 3900,
+        "xy": [
+          60,
+          32
+        ],
+        "rawMulti": 960,
+        "rawSingle": 600,
+        "cap": 1560,
+        "retained": 1560,
+        "offset": 16500,
+        "cursor": 1560
+      },
+      {
+        "id": 3901,
+        "xy": [
+          61,
+          32
+        ],
+        "rawMulti": 819,
+        "rawSingle": 699,
+        "cap": 1518,
+        "retained": 1518,
+        "offset": 18060,
+        "cursor": 1518
+      },
+      {
+        "id": 4018,
+        "xy": [
+          58,
+          33
+        ],
+        "rawMulti": 1478,
+        "rawSingle": 1851,
+        "cap": 2502,
+        "retained": 2477,
+        "offset": 27927,
+        "cursor": 2477
+      },
+      {
+        "id": 4021,
+        "xy": [
+          61,
+          33
+        ],
+        "rawMulti": 1507,
+        "rawSingle": 1137,
+        "cap": 2531,
+        "retained": 2528,
+        "offset": 37051,
+        "cursor": 2528
+      },
+      {
+        "id": 4140,
+        "xy": [
+          60,
+          34
+        ],
+        "rawMulti": 1732,
+        "rawSingle": 1210,
+        "cap": 2756,
+        "retained": 2756,
+        "offset": 52924,
+        "cursor": 2756
+      },
+      {
+        "id": 4141,
+        "xy": [
+          61,
+          34
+        ],
+        "rawMulti": 1243,
+        "rawSingle": 794,
+        "cap": 2037,
+        "retained": 2037,
+        "offset": 55680,
+        "cursor": 2037
+      }
+    ],
+    "eligible": [
+      {
+        "id": 4020,
+        "eligible": 3372,
+        "sha256": "02be0a2de555346c7071589718366fffeaa63d65284ea5ba04fc424d7b431d36"
+      },
+      {
+        "id": 4019,
+        "eligible": 3319,
+        "sha256": "5777de34b9d2e44262ea89ae089f98a46cf244cb42d5c1deb5766d00cc941e23"
+      }
+    ],
+    "baselineHash": "7422370d53c8d63a636578de45a9491df116022659475bbba74f4f3b0546b4fa",
+    "restoredHash": "7422370d53c8d63a636578de45a9491df116022659475bbba74f4f3b0546b4fa",
+    "originalRasterControl": true,
+    "originalWords": [
+      {
+        "file": "stock-original-list-0.u32",
+        "sha256": "9bb13a08bed76e59454ecd943384da55967056b030043cc5b372d1b4c41b6598",
+        "bytes": 13232
+      },
+      {
+        "file": "stock-original-list-1.u32",
+        "sha256": "0ff2e415de2a2f25c857318af264f2a1259c2ab42368964060cc9fe1870b2fc1",
+        "bytes": 13256
+      }
+    ],
+    "runError": null
+  }
+}
