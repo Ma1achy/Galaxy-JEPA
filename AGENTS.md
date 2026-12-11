@@ -55,7 +55,7 @@ The skills in `.agent/skills/` describe how to do each step. The skills plus git
 ## Now
 
 - **2026-12-11.** The process machinery was removed; everything before it is at tag `archive/realism-loop-iter17`.
-- **Current work:** architecture restructure (see `docs/RENDERER_ARCHITECTURE.md` once written), then the loop resumes.
+- **Current work:** the full architecture restructure in `docs/RENDERER_ARCHITECTURE.md`. The serial joints J0–J4 come first, then tracks G, O, S and U run in parallel worktrees. The owner decided (2026-12-11) that no optimisation-loop iterations start until the whole architecture is done. Loop tooling (judges, `loop.py`) may be built meanwhile.
 - **Known gaps:**
   - Merger galaxies look unlike isolated ones (separate code path).
   - Renders are too compact and too blue against SDSS.
