@@ -1,0 +1,88 @@
+"""Float64 oracles for Gaussian ray columns and co-spatial pure absorption.
+
+These small analytic cases are independent of the frozen realism evaluation.
+Distances and Gaussian scales use the same physical length unit. The peak
+extinction coefficient uses its reciprocal, so optical depth is dimensionless.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from scipy.special import ndtr
+
+
+def gaussian_ray_optical_depth(
+    origin: np.ndarray,
+    direction: np.ndarray,
+    centre: np.ndarray,
+    scale: np.ndarray,
+    rotation: np.ndarray,
+    peak_extinction: float,
+    start: float = 0.0,
+    stop: float = math.inf,
+) -> np.ndarray:
+    """Integrate one Gaussian along rays with broadcastable origin and direction.
+
+    Rotation maps local Gaussian axes to world coordinates. Ray bounds are
+    signed distances from the origin, and the direction is normalised here.
+    """
+    axes = np.asarray(scale, dtype=np.float64)
+    if np.any(axes <= 0.0) or peak_extinction < 0.0 or start > stop:
+        raise ValueError("Scales must be positive, with non-negative opacity and ordered bounds")
+
+    rays = np.asarray(direction, dtype=np.float64)
+    lengths = np.linalg.norm(rays, axis=-1, keepdims=True)
+    if np.any(lengths == 0.0):
+        raise ValueError("Ray directions must have nonzero length")
+
+    local_origin = ((np.asarray(origin, dtype=np.float64) - centre) @ rotation) / axes
+    local_direction = ((rays / lengths) @ rotation) / axes
+    rate = np.linalg.norm(local_direction, axis=-1)
+    unit_local = local_direction / rate[..., None]
+    along = np.sum(local_origin * unit_local, axis=-1)
+    closest = local_origin - along[..., None] * unit_local
+    peak = peak_extinction * np.exp(-0.5 * np.sum(closest * closest, axis=-1))
+
+    lo = along + start * rate
+    hi = along + stop * rate
+    # Use the survival-function difference for positive tails to avoid subtracting
+    # two values that both round to one.
+    cdf_span = np.where(lo > 0.0, ndtr(-lo) - ndtr(-hi), ndtr(hi) - ndtr(lo))
+    return (peak * math.sqrt(2.0 * math.pi) / rate) * cdf_span
+
+
+def mixed_emission_transmission(optical_depth: np.ndarray) -> np.ndarray:
+    """Fraction of unattenuated intensity for emissivity proportional to opacity."""
+    tau = np.asarray(optical_depth, dtype=np.float64)
+    if np.any(tau < 0.0):
+        raise ValueError("Optical depths must be non-negative")
+    return np.divide(-np.expm1(-tau), tau, out=np.ones_like(tau), where=tau != 0.0)
+
+
+def first_interaction_fractions(
+    optical_depth: np.ndarray, albedo: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return direct escape, absorption and scattering along an ordered ray.
+
+    Inputs broadcast to an array with the layer on the last axis. Albedo
+    is the scattering fraction of extinction in that layer. Scattered power
+    is a separate ledger entry, since its fate requires further transport.
+    """
+    tau, omega = np.broadcast_arrays(
+        np.asarray(optical_depth, dtype=np.float64), np.asarray(albedo, dtype=np.float64),
+    )
+    if tau.ndim == 0 or tau.shape[-1] == 0:
+        raise ValueError("At least one layer is required")
+    if not np.isfinite(tau).all() or np.any(tau < 0.0):
+        raise ValueError("Layer optical depths must be finite and non-negative")
+    if not np.isfinite(omega).all() or np.any((omega < 0.0) | (omega > 1.0)):
+        raise ValueError("Layer albedos must belong to [0, 1]")
+
+    cumulative_tau = np.cumsum(tau, axis=-1)
+    incident = np.exp(-np.concatenate(
+        (np.zeros_like(tau[..., :1]), cumulative_tau[..., :-1]), axis=-1,
+    ))
+    removed = incident * -np.expm1(-tau)
+    return np.exp(-cumulative_tau[..., -1]), removed * (1.0 - omega), removed * omega

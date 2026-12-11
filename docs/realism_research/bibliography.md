@@ -2,6 +2,8 @@
 
 Each source has a specific implementation or diagnostic role. [The audit](../realism_science_audit.md) records evidence from the renderer. The numbered notes document earlier investigations.
 
+The [BibTeX bibliography](../research/BIBLIOGRAPHY.bib) records publication metadata for the core sources examined in the audit.
+
 | Topic | Source and use |
 | --- | --- |
 | 3D radiative transport and benchmarks | [SKIRT 9](https://arxiv.org/abs/2003.00721) and [SKIRT benchmark library](https://skirt.ugent.be/root/_benchmarks.html) for validated transport cases. [Hyperion](https://arxiv.org/abs/1112.1071) and [RADMC-3D](https://www.ita.uni-heidelberg.de/~dullemond/software/radmc-3d/) are independent offline comparison options. |
