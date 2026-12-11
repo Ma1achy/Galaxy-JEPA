@@ -102,6 +102,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0100 | Limited redistribution of very young camera-point light. | Strongest conserving proxy bracket reduces compact peaks 224→198. Excess persists. [Report](experiments/EXP-0100.md) |
 | EXP-0101 | Browser noise and detector forwarding attribution. | Confirms the preview grain floor and measures browser-only block, directional and edge noise bias. [Report](experiments/EXP-0101.md) |
 | EXP-0102 | Explicit preview stellar grain strength. | Zero and low strengths take effect on display with exact scientific readbacks. [Report](experiments/EXP-0102.md) |
+| EXP-0104 | Ground telescope PSF atlas cache identity. | WebGPU upload responds to a changed effective detector scale and restores exact bytes on return. [Report](experiments/EXP-0104.md) |
 
 ## Other negative or invalid results from the takeover
 

@@ -1103,6 +1103,13 @@ export function computePolychromaticBandPsf(
   return out;
 }
 
+/** Detector-derived atlas scale for seeing-dominated optics. Other atlases use Airy sampling. */
+export function resolvePsfSpriteDetectorScaleArcsec(cam: PhysicalCameraConfig): number | undefined {
+  return cam.seeingFwhmArcsec > 0.05
+    ? Math.max(computeCameraPixelScaleArcsec(cam), cam.seeingFwhmArcsec * 0.36)
+    : undefined;
+}
+
 /**
  * Build the `512 x 256` `rgba16float` (IEEE-754 half-float Uint16Array) Dual-Scale Polychromatic
  * Fourier-Optics PSF Sprite Atlas uploaded to WebGPU (`t_psf_sprite`) whenever camera/band changes:
@@ -1125,10 +1132,7 @@ export function buildDualScaleFourierPsfSpriteRgba16(
   // ~1.65 px for mid-IR JWST MIRI 7.7-21 um diffraction!), so doubling `cam.apertureDiameterM` sharpens FWHM by 2x!
   const airyBaseArcsec = (1.028 * ((refLamUm * 1e-6) / dBase) * 206264.806247);
   const airySamplePx = cam.presetId === 'jwst_miri' || refLamUm > 4.5 ? 1.65 : 1.15;
-  const screenPxArcsec =
-    cam.seeingFwhmArcsec > 0.05
-      ? Math.max(computeCameraPixelScaleArcsec(cam), cam.seeingFwhmArcsec * 0.36)
-      : airyBaseArcsec / airySamplePx;
+  const screenPxArcsec = resolvePsfSpriteDetectorScaleArcsec(cam) ?? airyBaseArcsec / airySamplePx;
 
   // Relative chromatic wavelengths normalized around mid-band so inter-band rainbow dispersion is preserved
   const effLams: [number, number, number] = [

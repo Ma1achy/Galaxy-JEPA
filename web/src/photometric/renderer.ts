@@ -38,6 +38,7 @@ import {
   computeExcessFocalPsfSigmaPx,
   evaluateDetectorElectronsAndSnr,
   resolveCameraPresetForState,
+  resolvePsfSpriteDetectorScaleArcsec,
   type PhysicalCameraConfig,
 } from './camera-optics';
 import { compileLensAndSkyUniforms } from './lensing';
@@ -1379,7 +1380,8 @@ export class PhotometricGalaxyRenderer {
     };
 
     const effLams = resolveBandWavelengthsUm(obs);
-    const psfKey = `${effCamCfg.presetId}:${effCamCfg.apertureShape}:${effCamCfg.apertureDiameterM.toFixed(4)}:${effCamCfg.centralObstructionRatio.toFixed(4)}:${effCamCfg.seeingFwhmArcsec.toFixed(3)}:${effCamCfg.wavefrontRmsNm.toFixed(1)}:${effLams[0].toFixed(4)},${effLams[1].toFixed(4)},${effLams[2].toFixed(4)}`;
+    const detectorScale = resolvePsfSpriteDetectorScaleArcsec(effCamCfg);
+    const psfKey = `${effCamCfg.presetId}:${effCamCfg.apertureShape}:${effCamCfg.apertureDiameterM.toFixed(4)}:${effCamCfg.centralObstructionRatio.toFixed(4)}:${effCamCfg.seeingFwhmArcsec.toFixed(3)}:${effCamCfg.wavefrontRmsNm.toFixed(1)}:${effLams[0].toFixed(4)},${effLams[1].toFixed(4)},${effLams[2].toFixed(4)}:${detectorScale ?? ''}`;
     if (psfKey !== this.lastPsfSpriteKey) {
       const rgba16 = buildDualScaleFourierPsfSpriteRgba16(effCamCfg, effLams);
       dev.queue.writeTexture(

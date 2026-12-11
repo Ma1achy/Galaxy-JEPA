@@ -165,3 +165,59 @@ test('downloads the rendered viewport with its scene and observation settings', 
   }, png.toString('base64'));
   expect(colourfulPixels).toBeGreaterThan(100);
 });
+
+test('refreshes the ground PSF atlas when focal length changes its sampling', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto('/');
+  await expect(page.locator('#stat-backend')).toContainText('WebGPU');
+
+  const samples = await page.evaluate(async () => {
+    const viewer = window.__galaxyViewer!;
+    const renderer = window.__galaxyRenderer!;
+    viewer.setContinuousRender(false);
+    const { device, psfSpriteTex } = renderer as unknown as {
+      device: GPUDevice;
+      psfSpriteTex: GPUTexture;
+    };
+
+    const queue = device.queue;
+    const writeTexture = queue.writeTexture;
+    const uploads: Uint8Array<ArrayBuffer>[] = [];
+    queue.writeTexture = (...args: Parameters<GPUQueue['writeTexture']>) => {
+      const [destination, data] = args;
+      if (destination.texture === psfSpriteTex && ArrayBuffer.isView(data)) {
+        uploads.push(new Uint8Array(data.buffer, data.byteOffset, data.byteLength).slice());
+      }
+      writeTexture.apply(queue, args);
+    };
+
+    const steps = [
+      { cameraPreset: 'sdss_2p5m', focalLengthM: 12.5 },
+      { cameraPreset: 'sdss_2p5m', focalLengthM: 6 },
+      { cameraPreset: 'sdss_2p5m', focalLengthM: 12.5 },
+      { cameraPreset: 'sdss_2p5m', focalLengthM: 20 },
+      { cameraPreset: 'hst_acs', focalLengthM: 57.6 },
+      { cameraPreset: 'hst_acs', focalLengthM: 20 },
+    ] as const;
+    const counts: number[] = [];
+    try {
+      for (const change of steps) {
+        viewer.setObs(change);
+        const { params, camera, obs } = viewer.getState();
+        renderer.render(params, camera, obs);
+        counts.push(uploads.length);
+      }
+    } finally {
+      queue.writeTexture = writeTexture;
+    }
+    const hashes = await Promise.all(uploads.map(async bytes => {
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).join(',');
+    }));
+    return { counts, hashes };
+  });
+
+  expect(samples.counts).toEqual([1, 2, 3, 3, 4, 4]);
+  expect(samples.hashes[0]).not.toEqual(samples.hashes[1]);
+  expect(samples.hashes[2]).toEqual(samples.hashes[0]);
+});
