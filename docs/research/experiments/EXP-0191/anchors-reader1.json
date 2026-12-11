@@ -1,0 +1,13 @@
+{
+  "role": "EXP-0191 implementer, own labels nominated from nominal 200 pc trace-free continuum panel and viewed before trace execution",
+  "m51": {
+    "north_arc": {"start": [1.45, 3.63], "end": [-3.5, 4.46], "start_forward": [-0.9, 0.65], "end_forward": [-0.95, -0.28], "ambiguity": "Broad diffuse band at northern edge; several bright compact sources, and width straddles local ridges."},
+    "south_arc": {"start": [-1.65, -3.58], "end": [3.7, -4.02], "start_forward": [1.0, -0.55], "end_forward": [1.0, 0.38], "ambiguity": "Continuum corridior veers among compact bright sources near the southwest and southeast; same ridge identity is tentative."}
+  },
+  "m61": {
+    "west_arc": {"start": [-2.66, 3.04], "end": [-3.9, -1.76], "start_forward": [-0.69, -0.83], "end_forward": [0.16, -1.0], "ambiguity": "Several long ridges merge into the inner disk and form disconnected fragments near the southwest."},
+    "west_inner_approach": {"start": [-3.8, -2.19], "end": [-2.3, -3.6], "start_forward": [0.18, -0.99], "end_forward": [0.91, -0.41], "ambiguity": "Potential better supported inner continuation; within diffuse pedestals, physical identity open."},
+    "west_outer_approach": {"start": [-3.8, -2.19], "end": [-4.12, -4.33], "start_forward": [-0.1, -1.0], "end_forward": [0.62, -0.63], "ambiguity": "Tentative outer spur; patchy arm-like structure may simply consist of disconnected bright sources."}
+  },
+  "branch_pair": [["west_inner_approach","west_outer_approach"]]
+}

@@ -1,0 +1,191 @@
+{
+  "state": "unavailable: equivalent live mirror contract not demonstrated",
+  "truncation_observed": false,
+  "numeric_selector_success_observed": false,
+  "verified_mirror_for_science_rows": null,
+  "mirrors": {
+    "cfa": {
+      "metadata_test_results": {
+        "range_complete": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "union_complete": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "union_exact_cap": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "union_overflow": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "empty": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "wrong_column": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "wrong_constraint": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "wrong_syntax": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "catalogue_identity": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "table_identity": {
+          "http": 200,
+          "query_status": [
+            "ERROR"
+          ],
+          "error": "The database is not currently reachable.",
+          "table_count": 0,
+          "total_rows": 0
+        }
+      },
+      "valid_scoped_schema_forms": [
+        "t-g140h"
+      ],
+      "full_controls_executed": true,
+      "science_rows_requested": 0
+    },
+    "china": {
+      "metadata_test_results": {
+        "range_complete": {
+          "http": null,
+          "query_status": [],
+          "error": "ConnectionError",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "union_overflow": {
+          "http": null,
+          "query_status": [],
+          "error": "ConnectionError",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "catalogue_identity": {
+          "http": null,
+          "query_status": [],
+          "error": "ConnectionError",
+          "table_count": 0,
+          "total_rows": 0
+        }
+      },
+      "valid_scoped_schema_forms": [],
+      "full_controls_executed": false,
+      "science_rows_requested": 0
+    },
+    "idia": {
+      "metadata_test_results": {
+        "range_complete": {
+          "http": null,
+          "query_status": [],
+          "error": "ReadTimeout",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "union_overflow": {
+          "http": null,
+          "query_status": [],
+          "error": "ReadTimeout",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "catalogue_identity": {
+          "http": null,
+          "query_status": [],
+          "error": "ReadTimeout",
+          "table_count": 0,
+          "total_rows": 0
+        }
+      },
+      "valid_scoped_schema_forms": [],
+      "full_controls_executed": false,
+      "science_rows_requested": 0
+    },
+    "naoj": {
+      "metadata_test_results": {
+        "range_complete": {
+          "http": null,
+          "query_status": [],
+          "error": "ConnectTimeout",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "union_overflow": {
+          "http": null,
+          "query_status": [],
+          "error": "ConnectTimeout",
+          "table_count": 0,
+          "total_rows": 0
+        },
+        "catalogue_identity": {
+          "http": null,
+          "query_status": [],
+          "error": "ConnectTimeout",
+          "table_count": 0,
+          "total_rows": 0
+        }
+      },
+      "valid_scoped_schema_forms": [],
+      "full_controls_executed": false,
+      "science_rows_requested": 0
+    }
+  }
+}

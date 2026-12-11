@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0188",
+  "experiment": "EXP-0195",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1887,38 +1887,133 @@
     {
       "id": "screen-equivalent-orion-mirror-contract",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "preregister-orion-line-ratio-uncertainty"
       ],
       "action": "Verify official mirror metadata and selector semantics before proposing any separately gated science retrieval.",
       "artifacts": [
-        "docs/research/experiments/EXP-0186/README.md"
+        "docs/research/experiments/EXP-0186/README.md",
+        "docs/research/experiments/EXP-0188/README.md"
       ]
     },
     {
       "id": "test-labelled-geodesic-ridge-controls",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-labelled-spiral-ridge-mechanisms"
       ],
       "action": "Freeze labelled endpoint and tangent controls for 2D ribbon traces. Verify attachment, separation, occlusion abstention and both beams before using astronomical pixels.",
       "artifacts": [
-        "docs/research/experiments/EXP-0185/README.md"
+        "docs/research/experiments/EXP-0185/README.md",
+        "docs/research/experiments/EXP-0189/README.md"
       ]
     },
     {
       "id": "size-analytic-fine-cloud-query",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-native-extinction-coordinate-controls"
       ],
       "action": "Estimate qualified native thin-cloud and ray intersections. Validate a one-owner analytic fine transport model across relevant render queries without a global scan or duplicate opacity.",
       "artifacts": [
         "docs/research/experiments/EXP-0179/README.md",
-        "docs/research/experiments/EXP-0187/README.md"
+        "docs/research/experiments/EXP-0187/README.md",
+        "docs/research/experiments/EXP-0190/README.md"
+      ]
+    },
+    {
+      "id": "verify-resolved-ridge-labels",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "test-labelled-geodesic-ridge-controls"
+      ],
+      "action": "Test prior-labelled M51 and M61 paths across beam, geometry, mask and background sensitivity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0191/README.md"
+      ]
+    },
+    {
+      "id": "verify-orion-nirspec-range-addressing",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [
+        "screen-equivalent-orion-mirror-contract"
+      ],
+      "action": "Verify admitted public archive headers, authoritative WCS and fixed byte intervals without science data.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0192/README.md"
+      ]
+    },
+    {
+      "id": "measure-native-weighted-lod-moments",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [],
+      "action": "Compare pinned clean LOD shader and unchanged scoped overlay against independent moment and extinction-area proxy oracles.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0193/README.md"
+      ]
+    },
+    {
+      "id": "check-offline-dust-reference",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [],
+      "action": "Compare reference anisotropic extinction and dual-role source eligibility against manufactured ray and emissive Gaussian limits.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0194/README.md"
+      ]
+    },
+    {
+      "id": "recover-fine-opacity-post-lod-ownership",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "size-analytic-fine-cloud-query"
+      ],
+      "action": "Capture actual post-LOD owner inputs, map finite ray endpoints when feasible and evaluate conservative query cost against shared visibility.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0190/README.md"
+      ]
+    },
+    {
+      "id": "coalesce-orion-spectral-window-requests",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "verify-orion-nirspec-range-addressing"
+      ],
+      "action": "Verify full-spatial-plane WCS against the admitted cap and bound contiguous ranges to the exact preregistered line centres.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0192/README.md"
+      ]
+    },
+    {
+      "id": "test-native-lod-sentinel-radiative-leakage",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "measure-native-weighted-lod-moments"
+      ],
+      "action": "Test packed sentinel vs floor through native radiative output with strict fixed geometry, tau, band and weight.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0193/README.md"
+      ]
+    },
+    {
+      "id": "measure-local-ridge-significance",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "verify-resolved-ridge-labels"
+      ],
+      "action": "Test predeclared local prominence on paired connected and detached injections into admitted heterogeneous backgrounds, reserving whole patches.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0191/README.md"
       ]
     }
   ]

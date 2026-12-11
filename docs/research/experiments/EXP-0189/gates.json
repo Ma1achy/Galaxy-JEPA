@@ -1,0 +1,40 @@
+{
+  "verdict": "passed",
+  "gates": {
+    "200": {
+      "primary": true,
+      "primary_path_error": true,
+      "left": true,
+      "left_path_error": true,
+      "right": true,
+      "right_path_error": true,
+      "reversal": true,
+      "reversal_path_error": true,
+      "bright_knots": true,
+      "bright_knots_path_error": true,
+      "detached": true,
+      "knot_chain": true,
+      "shoulder": true,
+      "child_mask": true,
+      "primary_mask": true
+    },
+    "220": {
+      "primary": true,
+      "primary_path_error": true,
+      "left": true,
+      "left_path_error": true,
+      "right": true,
+      "right_path_error": true,
+      "reversal": true,
+      "reversal_path_error": true,
+      "bright_knots": true,
+      "bright_knots_path_error": true,
+      "detached": true,
+      "knot_chain": true,
+      "shoulder": true,
+      "child_mask": true,
+      "primary_mask": true
+    }
+  },
+  "failures": []
+}

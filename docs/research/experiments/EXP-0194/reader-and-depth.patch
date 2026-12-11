@@ -1,0 +1,61 @@
+--- compare.py
++++ readers_and_depth.py
+@@ -9,2 +9,3 @@
+ from scipy.integrate import quad
++from scipy.ndimage import map_coordinates
+ from scipy.spatial.transform import Rotation
+@@ -63,4 +64,19 @@
+                     ]
++                    def trilinear(steps):
++                        t = 2 * (np.arange(steps) + 0.5) / steps
++                        coords = origins[:, None, :] + t[None, :, None] * ray[:, None, :]
++                        indices = (coords + 1) / spacing - 0.5
++                        values = map_coordinates(
++                            grid.astype(float), np.moveaxis(indices, -1, 0),
++                            order=1, mode="grid-constant", cval=0.0, prefilter=False,
++                        )
++                        return values.sum(axis=1) * 2 / steps
++
++                    linear = trilinear(16384)
++                    coarse_linear = trilinear(8192)
++                    np.testing.assert_allclose(linear, coarse_linear, rtol=0, atol=2e-6)
+                     row[label] = {
+                         "columns": optical,
++                        "trilinear_columns": linear.tolist(),
++                        "trilinear_mean_column_error": float(np.mean(np.abs(linear / reference - 1))),
+                         "integrated_extinction": float(grid.sum(dtype=float) * np.prod(spacing)),
+@@ -99,15 +115,17 @@
+
+-    dusty = scene(axes, quat, 2)
+-    grid, *_ = rotated_grid(dusty, 96, 96, 96, 1, 1)
+-    # In the projected spherical Gaussian, u=e^(-R²/2σ²) is uniform
+-    # under the luminosity measure, so integrate the co-spatial escape
+-    # factor over that radial measure independently of the packet code.
+-    tau = float(dusty.tau_v0[0]) * lookup.bands[band]["k_ext_by_z"][0]
+-    analytic = quad(lambda u: float(mixed_emission_transmission(tau * u)), 0, 1)[0]
+-    samples = [run(emitter, dusty, grid, seed) for seed in [11, 29, 47, 71]]
+-    observed = [row["direct_flux_nmgy"] / row["unattenuated_flux_nmgy"] for row in samples]
+-    assert all(row["scattered_flux_nmgy"] == 0 for row in samples)
++    rows = []
++    for depth in [2, 32]:
++        dusty = scene(axes, quat, depth)
++        grid, *_ = rotated_grid(dusty, 96, 96, 96, 1, 1)
++        # Projected radial luminosity is uniform in u = exp(-R²/2σ²).
++        tau = float(dusty.tau_v0[0]) * lookup.bands[band]["k_ext_by_z"][0]
++        analytic = quad(lambda u: float(mixed_emission_transmission(tau * u)), 0, 1)[0]
++        samples = [run(emitter, dusty, grid, seed) for seed in [11, 29, 47, 71]]
++        observed = [row["direct_flux_nmgy"] / row["unattenuated_flux_nmgy"] for row in samples]
++        assert all(row["scattered_flux_nmgy"] == 0 for row in samples)
++        rows.append({"v_axis_tau": depth, "band_axis_tau": tau,
++                     "analytic_direct_fraction": analytic, "restored_direct_fractions": observed,
++                     "maximum_absolute_direct_fraction_error": max(abs(x - analytic) for x in observed)})
+     return {
+         "band": band,
+-        "line_centre_tau_at_band": tau,
+         "stock_dual_role_direct_nmgy_in_clear_case": lost["direct_flux_nmgy"],
+@@ -115,4 +133,3 @@
+         "emitter_only_and_restored_exact": True,
+-        "analytic_direct_fraction": analytic,
+-        "restored_direct_fractions": observed,
++        "co_spatial_sphere": rows,
+     }

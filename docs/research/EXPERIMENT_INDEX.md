@@ -187,6 +187,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0185 | Labelled spiral ridge geometry and topology controls. | Manufactured pitch and weight controls separate. The unchanged branch gate misses one beam condition, and real track labels remain inconsistent. [Report](experiments/EXP-0185/README.md) |
 | EXP-0186 | Orion Bar template line ratio access screen. | Preregistered aperture and query gates passed. All primary archive connection attempts timed out before any rows were received. [Report](experiments/EXP-0186/README.md) |
 | EXP-0187 | Native fixed-atlas confirmation of voxel-centre alignment. | Exact GPU restoration and structured gradients pass, with a regression for five sparse midpoints on the authored cloud. [Report](experiments/EXP-0187/README.md) |
+| EXP-0188 | Orion catalogue mirror contract. | No sampled official mirror demonstrates correct selector and overflow semantics. [Report](experiments/EXP-0188/README.md) |
+| EXP-0189 | Manufactured labelled geodesic ridge witness. | Supplied-label controls recover attached branches and abstain on masked corridors at 200 and 220 pc. [Report](experiments/EXP-0189/README.md) |
+| EXP-0190 | Finite analytic fine-cloud ownership feasibility. | Point and diffuse interval columns agree analytically. Native occupied bounds constrain opportunities without identifying individual eligible owners. [Report](experiments/EXP-0190/README.md) |
+| EXP-0191 | Resolved geodesic ridge eligibility. | Eight related paths trace one tentative M61 sector. A global brightness threshold rejects most valid endpoints. [Report](experiments/EXP-0191/README.md) |
+| EXP-0192 | Orion Bar header-only byte-range feasibility. | Three archive cubes permit exact verified range access. Narrow aperture data are fragmented across 36,516 requests. [Report](experiments/EXP-0192/README.md) |
+| EXP-0193 | Native weighted LOD moment screen. | Stock covariance and faint-source amplification are reproduced. An isolated existing overlay passes moment controls without proving downstream photometry. [Report](experiments/EXP-0193/README.md) |
+| EXP-0194 | Offline dust reference analytic checks. | The combined rotated deposit and independent emitter eligibility normalize the tested geometry and restore clear flux. Optical heating and scattering remain separately unvalidated. [Report](experiments/EXP-0194/README.md) |
 
 ## Other negative or invalid results from the takeover
 

@@ -1,0 +1,75 @@
+{
+  "metadata_controls": {
+    "range_complete": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/votable",
+      "params": {
+        "-source": "METAtab",
+        "catid": "0",
+        "-out": "tabid,name",
+        "-sort": "tabid",
+        "tabid": "12..14",
+        "-out.max": "8"
+      }
+    },
+    "union_overflow": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/votable",
+      "params": {
+        "-source": "METAtab",
+        "catid": "0",
+        "-out": "tabid,name",
+        "-sort": "tabid",
+        "tabid": "12..14|20..22",
+        "-out.max": "2"
+      }
+    },
+    "catalogue_identity": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/votable",
+      "params": {
+        "-source": "METAcat",
+        "catid": "36850074",
+        "-out": "catid,name,title",
+        "-out.max": "2"
+      }
+    }
+  },
+  "orion_schema_forms": {
+    "tableb1": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/VizieR-3",
+      "params": {
+        "-source": "J/A+A/685/A74/tableb1"
+      }
+    },
+    "t-g140h": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/VizieR-3",
+      "params": {
+        "-source": "J/A+A/685/A74/t-g140h"
+      }
+    },
+    "t-g235h": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/VizieR-3",
+      "params": {
+        "-source": "J/A+A/685/A74/t-g235h"
+      }
+    },
+    "t-g395h": {
+      "http": null,
+      "error": "ReadTimeout",
+      "path": "/viz-bin/VizieR-3",
+      "params": {
+        "-source": "J/A+A/685/A74/t-g395h"
+      }
+    }
+  }
+}

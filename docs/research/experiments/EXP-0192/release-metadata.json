@@ -1,0 +1,41 @@
+{
+  "doi": {
+    "url": "https://doi.org/10.17909/wqwy-p406",
+    "method": "HEAD",
+    "http_status": 302,
+    "location": "http://archive.stsci.edu/doi/resolve/resolve.html?doi=10.17909/wqwy-p406",
+    "content_type": "text/html;charset=utf-8"
+  },
+  "datacite": {
+    "url": "https://api.datacite.org/dois/10.17909/wqwy-p406",
+    "method": "GET",
+    "http_status": 200,
+    "location": null,
+    "content_type": "application/json; charset=utf-8",
+    "landing_url": "http://archive.stsci.edu/doi/resolve/resolve.html?doi=10.17909/wqwy-p406",
+    "titles": [
+      {
+        "lang": "en",
+        "title": "Data from PDRs4All JWST ERS program HLSP; These include NIRCAM and MIRI images and NIRSpec and MIRI IFU mosaics (obtained by applying a modified pipeline and additional processing), template spectra of the key zones in a PDR, simulated spectra of the key zones in a PDR, maps of line fluxes and PAH bands, line list"
+      }
+    ],
+    "related_identifiers": []
+  },
+  "doi_https_landing": {
+    "url": "https://archive.stsci.edu/doi/resolve/resolve.html?doi=10.17909/wqwy-p406",
+    "method": "GET",
+    "metadata_exception": "ConnectionError"
+  },
+  "hlsp_guessed_index": {
+    "url": "https://archive.stsci.edu/hlsp/pdrs4all",
+    "method": "HEAD",
+    "http_status": 404,
+    "location": null,
+    "content_type": null
+  },
+  "author_index": {
+    "url": "https://www.pdrs4all.org/seps/",
+    "method": "GET",
+    "metadata_exception": "ConnectionError"
+  }
+}

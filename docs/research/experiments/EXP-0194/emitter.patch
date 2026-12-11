@@ -1,0 +1,11 @@
+--- stock.py
++++ emitter.py
+@@ -333,7 +333,7 @@
+         f_neb_or_pdr=scene.dust_or_neb.astype(np.float64),
+         is_dust_emit=scene.is_dust_emit,
+     )
+-    emit_mask = (~scene.is_dust_ext) & (~scene.is_fg_star) & (flux_all > 1e-12)
++    emit_mask = (scene.is_dust_emit | ~scene.is_dust_ext) & (~scene.is_fg_star) & (flux_all > 1e-12)
+     unatten_total = float(np.sum(flux_all[emit_mask]))
+     if unatten_total <= 1e-12:
+         return {

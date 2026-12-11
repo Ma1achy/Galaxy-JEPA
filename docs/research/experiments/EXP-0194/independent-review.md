@@ -1,0 +1,19 @@
+# Independent review of EXP-0194
+
+The private stock file matches the pinned 3e098556350c4d808240123d51350f15191a311d MCRT reference SHA-256. The external SED file matches the pinned table. Independent execution of compare.py reproduced the primary JSON byte-for-byte. No source files or GPU state changed.
+
+## Dual-role emission
+
+The role toggle is isolated. Both zero-opacity fixtures preserve the dust-emitter bit, band coefficients, geometry, packet seeds and zero opacity grid. The proposed private code changes only the emitter eligibility predicate. The SED request depends on the dust-emitter bit, and the stock mask excludes the additional extinction bit before packet creation. The restored equality therefore isolates a real selection defect, with a clear nonzero same-input emission witness.
+
+For the spherical finite-opacity fixture, the unattenuated probability density is proportional to the extinction field, with central effective F770W depth 0.06238. Along each ray, optical-depth coordinate is uniform under the source measure. The transverse measure gives a second independent uniform variable through exp(−R²/(2σ²)). The escape factor is therefore E[exp(−τUV)] for two independent uniforms. Summing its Taylor series gives 0.9846186778639521, within 1.2×10⁻¹⁶ of the experiment quadrature. The analytic packet standard error at 32,768 packets is 7.43×10⁻⁵. The four measured deviations from the exact continuum reference are 0.29–1.20 of those standard errors before ratio rounding. The ±1 finite extinction box has a conservative escape error bound of 1.63×10⁻¹⁶ for σ = 0.12. A pessimistic continuous ±5σ box yields 1.19×10⁻⁶. Grid discretization, ray stepping and printed flux rounding are separate effects. This is a thin-band direct-escape consistency check and does not validate a different band or high opacity, elliptical packet sampling, dust scattering, emissive equilibrium or a bolometric energy ledger.
+
+## Rotated columns
+
+Independent covariance-tensor scalar quadrature agrees with all finite Gaussian ray columns to 8.9×10⁻¹⁶. Row-vector multiplication by the physical basis converts world offsets into local axes. A cyclic column and corresponding scale permutation preserves the tensor. Normalizing peak opacity using the minimum physical axis makes the volume target invariant to the cyclic ordering. Legacy z-axis normalization drops total nominal opacity by 41.67% in the second fixture representation, while the candidate grid retains the analytic target to about 1.5×10⁻⁵ relative in the tested cases. The three directions are Cartesian world-axis rays. At 45° they are generally different from Gaussian principal directions.
+
+The private candidate deposit changes the full covariance, axis-normalization convention, bounding support, subgrid floor and grid mass normalization. The results validate the combined representation against these independent analytic constraints. They do not isolate the size of each individual change or validate boundary-clipped or subgrid kernels.
+
+For the fixed reader comparison, independent transverse bilinear weights and exact 1D piecewise-linear integration match the reported trilinear columns to within 2×10⁻⁹ absolute. Nearest-cell case mean errors are nonmonotonic. The maximum candidate case mean trilinear error falls from 0.59786% at 64³ to 0.51894% at 128³ across these fixtures. This is evidence for the alternate reconstruction in this controlled panel. Two resolutions, one isolated scale ratio and three Cartesian directions do not establish a general convergence regime. Frozen reader behavior and its production performance remain outside the intervention.
+
+The results support bounded reference defect diagnosis and focused follow-up. They establish neither S5 validation nor scientific acceptance of an implementation.

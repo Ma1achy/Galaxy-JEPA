@@ -1,0 +1,623 @@
+{
+  "G140H": {
+    "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+    "header_bytes": 89280,
+    "hdus": [
+      {
+        "header_start": 0,
+        "data_start": 23040,
+        "data_bytes": 0,
+        "next_header": 23040,
+        "sha256": "ab0675a4115214faebd91a14d4043838f4a632b5af297b1a222e77c3b390b0b2",
+        "keywords": {
+          "TELESCOP": "JWST",
+          "INSTRUME": "NIRSPEC",
+          "EXP_TYPE": "NRS_IFU",
+          "PROGRAM": "01288",
+          "OBSERVTN": "003",
+          "TARGNAME": "ORIBAR-NIRSPEC",
+          "FILENAME": "jw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+          "GRATING": "G140H",
+          "FILTER": "F100LP",
+          "CAL_VER": "3.0.0",
+          "CRDS_CTX": "jwst_1584.pmap",
+          "CRDS_VER": "13.2.6",
+          "SDP_VER": "2026_2a",
+          "DATAMODL": "IFUCubeModel",
+          "NAXIS": 0,
+          "BITPIX": 8
+        }
+      },
+      {
+        "header_start": 23040,
+        "data_start": 31680,
+        "data_bytes": 539440020,
+        "next_header": 539472960,
+        "sha256": "315be5d5331453690d40c9e31dfbe785943755ab6626535e16b167ca300fe3b0",
+        "keywords": {
+          "S_REGION": "POLYGON ICRS  83.833473924 -5.423146104 83.833473924 -5.415979437 83.837157076 -5.415979437 83.837157076 -5.423146104",
+          "EXTNAME": "SCI",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3915,
+          "BITPIX": -32,
+          "BUNIT": "MJy/sr",
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "WCSAXES": 3,
+          "RADESYS": "ICRS",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CTYPE3": "WAVE",
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CUNIT3": "um",
+          "CRVAL1": 83.83531550000001,
+          "CRVAL2": -5.419562773,
+          "CRVAL3": 0.9701175286099897,
+          "CRPIX1": 67.0,
+          "CRPIX2": 130.0,
+          "CRPIX3": 1.0,
+          "CDELT1": 2.77777781916989e-05,
+          "CDELT2": 2.77777781916989e-05,
+          "CDELT3": 0.000234999999520368,
+          "PC1_1": -1.0,
+          "PC1_2": 0.0,
+          "PC1_3": 0,
+          "PC2_1": 0.0,
+          "PC2_2": 1.0,
+          "PC2_3": 0,
+          "PC3_1": 0,
+          "PC3_2": 0,
+          "PC3_3": 1
+        }
+      },
+      {
+        "header_start": 539472960,
+        "data_start": 539475840,
+        "data_bytes": 539440020,
+        "next_header": 1078917120,
+        "sha256": "20f8346bf667d4352049fbdf85d3cd24de73389ab8c73d61b26ca73a065d5568",
+        "keywords": {
+          "EXTNAME": "ERR",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3915,
+          "BITPIX": -32,
+          "BUNIT": "MJy/sr",
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 1078917120,
+        "data_start": 1078920000,
+        "data_bytes": 539440020,
+        "next_header": 1618361280,
+        "sha256": "9ee52a242a25bd6cccd366da01db4b629e78d7d9efab73315ec8624dea0f9cc5",
+        "keywords": {
+          "EXTNAME": "DQ",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3915,
+          "BITPIX": 32,
+          "BSCALE": 1,
+          "BZERO": 2147483648,
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 1618361280,
+        "data_start": 1618364160,
+        "data_bytes": 539440020,
+        "next_header": 2157805440,
+        "sha256": "e6adc29081a11e7850d75ed8cb79ee012204f768233a17f604c539d95eef4448",
+        "keywords": {
+          "EXTNAME": "WMAP",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3915,
+          "BITPIX": -32,
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 2157805440,
+        "data_start": 2157808320,
+        "data_bytes": 15660,
+        "next_header": 2157825600,
+        "sha256": "c3c0690e13601fcd4cad12c878fa3c64cbf4f1f14460ea6eac84f072d8a06898",
+        "keywords": {
+          "EXTNAME": "WCS-TABLE",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 15660,
+          "NAXIS2": 1,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 1,
+          "TTYPE1": "wavelength",
+          "TFORM1": "3915E"
+        }
+      },
+      {
+        "header_start": 2157825600,
+        "data_start": 2157868800,
+        "data_bytes": 224856,
+        "next_header": 2158096320,
+        "sha256": "ebe9d0b308256e3057d9c7ec1fca4427166ba3fadd69503e567dd19210331e46",
+        "keywords": {
+          "EXTNAME": "HDRTAB",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 3123,
+          "NAXIS2": 72,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 253,
+          "TTYPE1": "DATE",
+          "TFORM1": "23A"
+        }
+      },
+      {
+        "header_start": 2158096320,
+        "data_start": 2158099200,
+        "data_bytes": 154953,
+        "next_header": 2158254720,
+        "sha256": "b7e48f88231316c1f83488defc0bf4d06de4383f09752565318501c13c2c8013",
+        "keywords": {
+          "EXTNAME": "ASDF",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 154953,
+          "NAXIS2": 1,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 1,
+          "TTYPE1": "ASDF_METADATA",
+          "TFORM1": "154953B"
+        }
+      }
+    ],
+    "state": "complete header read only",
+    "file_bytes": 2158254720,
+    "etag": "\"6abad7a5-80a45a80\"",
+    "prior_attempts": [
+      {
+        "url": "https://stpubdata.s3.amazonaws.com/jwst/public/jw01288/L3/t/jw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+        "header_bytes": 0,
+        "state": "exact range refused; response body unopened",
+        "http": 404,
+        "content_range": "",
+        "attempted_offset": 0
+      }
+    ]
+  },
+  "G235H": {
+    "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+    "header_bytes": 89280,
+    "hdus": [
+      {
+        "header_start": 0,
+        "data_start": 23040,
+        "data_bytes": 0,
+        "next_header": 23040,
+        "sha256": "d028e964e6fa176d22727221b96fed6e2bf44775b0758c79fe29107b6454fcd3",
+        "keywords": {
+          "TELESCOP": "JWST",
+          "INSTRUME": "NIRSPEC",
+          "EXP_TYPE": "NRS_IFU",
+          "PROGRAM": "01288",
+          "OBSERVTN": "003",
+          "TARGNAME": "ORIBAR-NIRSPEC",
+          "FILENAME": "jw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+          "GRATING": "G235H",
+          "FILTER": "F170LP",
+          "CAL_VER": "3.0.0",
+          "CRDS_CTX": "jwst_1584.pmap",
+          "CRDS_VER": "13.2.6",
+          "SDP_VER": "2026_2a",
+          "DATAMODL": "IFUCubeModel",
+          "NAXIS": 0,
+          "BITPIX": 8
+        }
+      },
+      {
+        "header_start": 23040,
+        "data_start": 31680,
+        "data_bytes": 525523432,
+        "next_header": 525556800,
+        "sha256": "7838ac09f1af040648d9674219b79f4059653b8ebb8cdccff1600a0dbf0999a1",
+        "keywords": {
+          "S_REGION": "POLYGON ICRS  83.833472716 -5.423151686 83.833472716 -5.415985019 83.837155870 -5.415985019 83.837155870 -5.423151686",
+          "EXTNAME": "SCI",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3814,
+          "BITPIX": -32,
+          "BUNIT": "MJy/sr",
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "WCSAXES": 3,
+          "RADESYS": "ICRS",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CTYPE3": "WAVE",
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CUNIT3": "um",
+          "CRVAL1": 83.83531429300001,
+          "CRVAL2": -5.419568355,
+          "CRVAL3": 1.6601979666156694,
+          "CRPIX1": 67.0,
+          "CRPIX2": 130.0,
+          "CRPIX3": 1.0,
+          "CDELT1": 2.77777781916989e-05,
+          "CDELT2": 2.77777781916989e-05,
+          "CDELT3": 0.000395999988541007,
+          "PC1_1": -1.0,
+          "PC1_2": 0.0,
+          "PC1_3": 0,
+          "PC2_1": 0.0,
+          "PC2_2": 1.0,
+          "PC2_3": 0,
+          "PC3_1": 0,
+          "PC3_2": 0,
+          "PC3_3": 1
+        }
+      },
+      {
+        "header_start": 525556800,
+        "data_start": 525559680,
+        "data_bytes": 525523432,
+        "next_header": 1051084800,
+        "sha256": "1dc7011a65478694a8a7592de152cd0d219cd05c47e61fbd9a69739dd669ffd6",
+        "keywords": {
+          "EXTNAME": "ERR",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3814,
+          "BITPIX": -32,
+          "BUNIT": "MJy/sr",
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 1051084800,
+        "data_start": 1051087680,
+        "data_bytes": 525523432,
+        "next_header": 1576612800,
+        "sha256": "b48a27048a83ce167b86cf2ee7e481bc5c941c549aac5df6c477038d294378fd",
+        "keywords": {
+          "EXTNAME": "DQ",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3814,
+          "BITPIX": 32,
+          "BSCALE": 1,
+          "BZERO": 2147483648,
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 1576612800,
+        "data_start": 1576615680,
+        "data_bytes": 525523432,
+        "next_header": 2102140800,
+        "sha256": "1c40652525fdc5b3fc62bae7c5960f9aefdf7aa615f5c0be9de44fd9a43ee6c6",
+        "keywords": {
+          "EXTNAME": "WMAP",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3814,
+          "BITPIX": -32,
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 2102140800,
+        "data_start": 2102143680,
+        "data_bytes": 15256,
+        "next_header": 2102160960,
+        "sha256": "5db1f3b20e3da02b1f5506202c4b5490fc1187565419ca6e2fd3079cddabbe05",
+        "keywords": {
+          "EXTNAME": "WCS-TABLE",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 15256,
+          "NAXIS2": 1,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 1,
+          "TTYPE1": "wavelength",
+          "TFORM1": "3814E"
+        }
+      },
+      {
+        "header_start": 2102160960,
+        "data_start": 2102204160,
+        "data_bytes": 224856,
+        "next_header": 2102431680,
+        "sha256": "ebe9d0b308256e3057d9c7ec1fca4427166ba3fadd69503e567dd19210331e46",
+        "keywords": {
+          "EXTNAME": "HDRTAB",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 3123,
+          "NAXIS2": 72,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 253,
+          "TTYPE1": "DATE",
+          "TFORM1": "23A"
+        }
+      },
+      {
+        "header_start": 2102431680,
+        "data_start": 2102434560,
+        "data_bytes": 154886,
+        "next_header": 2102590080,
+        "sha256": "70c1e923b88aed19963afe7e24ac8b0c5485f23e5b9fa0986dae8f096af80c1f",
+        "keywords": {
+          "EXTNAME": "ASDF",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 154886,
+          "NAXIS2": 1,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 1,
+          "TTYPE1": "ASDF_METADATA",
+          "TFORM1": "154886B"
+        }
+      }
+    ],
+    "state": "complete header read only",
+    "file_bytes": 2102590080,
+    "etag": "\"6abad7a5-7d52fa80\"",
+    "prior_attempts": [
+      {
+        "url": "https://stpubdata.s3.amazonaws.com/jwst/public/jw01288/L3/t/jw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+        "header_bytes": 0,
+        "state": "exact range refused; response body unopened",
+        "http": 404,
+        "content_range": "",
+        "attempted_offset": 0
+      }
+    ]
+  },
+  "G395H": {
+    "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+    "header_bytes": 89280,
+    "hdus": [
+      {
+        "header_start": 0,
+        "data_start": 23040,
+        "data_bytes": 0,
+        "next_header": 23040,
+        "sha256": "9b9accb9bc4006c7f703b7a0d8328f8acc624c88a177bb40862dd84f409974f9",
+        "keywords": {
+          "TELESCOP": "JWST",
+          "INSTRUME": "NIRSPEC",
+          "EXP_TYPE": "NRS_IFU",
+          "PROGRAM": "01288",
+          "OBSERVTN": "003",
+          "TARGNAME": "ORIBAR-NIRSPEC",
+          "FILENAME": "jw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+          "GRATING": "G395H",
+          "FILTER": "F290LP",
+          "CAL_VER": "3.0.0",
+          "CRDS_CTX": "jwst_1584.pmap",
+          "CRDS_VER": "13.2.6",
+          "SDP_VER": "2026_2a",
+          "DATAMODL": "IFUCubeModel",
+          "NAXIS": 0,
+          "BITPIX": 8
+        }
+      },
+      {
+        "header_start": 23040,
+        "data_start": 31680,
+        "data_bytes": 497414680,
+        "next_header": 497448000,
+        "sha256": "892be8a4c2e963f99a30a4c93b852d1f07008e8605bfc3bec9f6df7e6a257739",
+        "keywords": {
+          "S_REGION": "POLYGON ICRS  83.833471648 -5.423156838 83.833471648 -5.415990171 83.837154802 -5.415990171 83.837154802 -5.423156838",
+          "EXTNAME": "SCI",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3610,
+          "BITPIX": -32,
+          "BUNIT": "MJy/sr",
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "WCSAXES": 3,
+          "RADESYS": "ICRS",
+          "CTYPE1": "RA---TAN",
+          "CTYPE2": "DEC--TAN",
+          "CTYPE3": "WAVE",
+          "CUNIT1": "deg",
+          "CUNIT2": "deg",
+          "CUNIT3": "um",
+          "CRVAL1": 83.835313225,
+          "CRVAL2": -5.4195735075,
+          "CRVAL3": 2.870332385558868,
+          "CRPIX1": 67.0,
+          "CRPIX2": 130.0,
+          "CRPIX3": 1.0,
+          "CDELT1": 2.77777781916989e-05,
+          "CDELT2": 2.77777781916989e-05,
+          "CDELT3": 0.000664999999571591,
+          "PC1_1": -1.0,
+          "PC1_2": 0.0,
+          "PC1_3": 0,
+          "PC2_1": 0.0,
+          "PC2_2": 1.0,
+          "PC2_3": 0,
+          "PC3_1": 0,
+          "PC3_2": 0,
+          "PC3_3": 1
+        }
+      },
+      {
+        "header_start": 497448000,
+        "data_start": 497450880,
+        "data_bytes": 497414680,
+        "next_header": 994867200,
+        "sha256": "c4f7bc68ae0d83d3b39fb32290a04fe17b775e4a7c5b6ffe63bffd40db7ea0de",
+        "keywords": {
+          "EXTNAME": "ERR",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3610,
+          "BITPIX": -32,
+          "BUNIT": "MJy/sr",
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 994867200,
+        "data_start": 994870080,
+        "data_bytes": 497414680,
+        "next_header": 1492286400,
+        "sha256": "6dd86391e865bb7d1858478d98f3c46e6c96894a1ffa7fe620ca1561b0f5b86d",
+        "keywords": {
+          "EXTNAME": "DQ",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3610,
+          "BITPIX": 32,
+          "BSCALE": 1,
+          "BZERO": 2147483648,
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 1492286400,
+        "data_start": 1492289280,
+        "data_bytes": 497414680,
+        "next_header": 1989705600,
+        "sha256": "dea9e5544f21ffcc2030bc19e2e611823a3bd6602242cc3683e91ad00c60b51b",
+        "keywords": {
+          "EXTNAME": "WMAP",
+          "XTENSION": "IMAGE",
+          "NAXIS": 3,
+          "NAXIS1": 133,
+          "NAXIS2": 259,
+          "NAXIS3": 3610,
+          "BITPIX": -32,
+          "PCOUNT": 0,
+          "GCOUNT": 1
+        }
+      },
+      {
+        "header_start": 1989705600,
+        "data_start": 1989708480,
+        "data_bytes": 14440,
+        "next_header": 1989725760,
+        "sha256": "52ce4bba468aa8bd06481e538e28d3aba914e2a1dccaa63ef53c4134f6a25a44",
+        "keywords": {
+          "EXTNAME": "WCS-TABLE",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 14440,
+          "NAXIS2": 1,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 1,
+          "TTYPE1": "wavelength",
+          "TFORM1": "3610E"
+        }
+      },
+      {
+        "header_start": 1989725760,
+        "data_start": 1989768960,
+        "data_bytes": 224856,
+        "next_header": 1989996480,
+        "sha256": "ebe9d0b308256e3057d9c7ec1fca4427166ba3fadd69503e567dd19210331e46",
+        "keywords": {
+          "EXTNAME": "HDRTAB",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 3123,
+          "NAXIS2": 72,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 253,
+          "TTYPE1": "DATE",
+          "TFORM1": "23A"
+        }
+      },
+      {
+        "header_start": 1989996480,
+        "data_start": 1989999360,
+        "data_bytes": 154830,
+        "next_header": 1990154880,
+        "sha256": "a02a7a38a31e13035851bb14cdad3fe880ffab01c1fa34db2c2f5e93c9a2d7e9",
+        "keywords": {
+          "EXTNAME": "ASDF",
+          "XTENSION": "BINTABLE",
+          "NAXIS": 2,
+          "NAXIS1": 154830,
+          "NAXIS2": 1,
+          "BITPIX": 8,
+          "PCOUNT": 0,
+          "GCOUNT": 1,
+          "TFIELDS": 1,
+          "TTYPE1": "ASDF_METADATA",
+          "TFORM1": "154830B"
+        }
+      }
+    ],
+    "state": "complete header read only",
+    "file_bytes": 1990154880,
+    "etag": "\"6abad7a2-769f5a80\"",
+    "prior_attempts": [
+      {
+        "url": "https://stpubdata.s3.amazonaws.com/jwst/public/jw01288/L3/t/jw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+        "header_bytes": 0,
+        "state": "exact range refused; response body unopened",
+        "http": 404,
+        "content_range": "",
+        "attempted_offset": 0
+      }
+    ]
+  }
+}

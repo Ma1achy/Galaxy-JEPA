@@ -1,0 +1,371 @@
+{
+  "200": {
+    "primary": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.06711626306004248,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.13851545418265326,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "left": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 1,
+        "attached": 1,
+        "maximum_primary_p90_error_fwhm": 0.2380709587561007,
+        "maximum_attached_child_p90_error_fwhm": 0.1848211005029068
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 24,
+        "attached": 24,
+        "maximum_primary_p90_error_fwhm": 0.4106998428125232,
+        "maximum_attached_child_p90_error_fwhm": 0.282113780698968
+      }
+    },
+    "right": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 1,
+        "attached": 1,
+        "maximum_primary_p90_error_fwhm": 0.20366325474076538,
+        "maximum_attached_child_p90_error_fwhm": 0.13551527595386398
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 24,
+        "attached": 24,
+        "maximum_primary_p90_error_fwhm": 0.5161796296251803,
+        "maximum_attached_child_p90_error_fwhm": 0.2666866327919224
+      }
+    },
+    "reversal": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.1500347760479626,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.2223576803865904,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "bright_knots": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.07810066833305367,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.12755625659883066,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "detached": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.06711626306004248,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.13836692081023835,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "knot_chain": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.06711626306004248,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.12908871294486388,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "shoulder": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 1,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.1738620669607796,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 24,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.19440690438971028,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "child_mask": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.20366325474076538,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.5278120148907658,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "primary_mask": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 0,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": null,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 0,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": null,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    }
+  },
+  "220": {
+    "primary": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.06109758863345537,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.12605817050460744,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "left": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 1,
+        "attached": 1,
+        "maximum_primary_p90_error_fwhm": 0.22212354194079162,
+        "maximum_attached_child_p90_error_fwhm": 0.168258263022264
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 24,
+        "attached": 24,
+        "maximum_primary_p90_error_fwhm": 0.3762742138620404,
+        "maximum_attached_child_p90_error_fwhm": 0.25675431314685176
+      }
+    },
+    "right": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 1,
+        "attached": 1,
+        "maximum_primary_p90_error_fwhm": 0.1854660705621153,
+        "maximum_attached_child_p90_error_fwhm": 0.11531349075658728
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 24,
+        "attached": 24,
+        "maximum_primary_p90_error_fwhm": 0.4697337567672209,
+        "maximum_attached_child_p90_error_fwhm": 0.24313364220032813
+      }
+    },
+    "reversal": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.13639525095269328,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.20950453281331613,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "bright_knots": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.07135256346242914,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.11640297310407671,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "detached": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.06109758863345537,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.12904325781954987,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "knot_chain": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.06109758863345537,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.1273816544233467,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "shoulder": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 1,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.15991527313543738,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 24,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.17737542060847133,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "child_mask": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 1,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.1854660705621153,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 24,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": 0.4801495724431951,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    },
+    "primary_mask": {
+      "clean": {
+        "total": 1,
+        "primary_traced": 0,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": null,
+        "maximum_attached_child_p90_error_fwhm": null
+      },
+      "noisy": {
+        "total": 24,
+        "primary_traced": 0,
+        "child_traced": 0,
+        "attached": 0,
+        "maximum_primary_p90_error_fwhm": null,
+        "maximum_attached_child_p90_error_fwhm": null
+      }
+    }
+  },
+  "input_dependencies": {
+    "preregistration_sha256": "6d7e8af56eff116d3cbbdb9f006dd546a9eb0ae9cd305776b3b8c78d15ab2cc2",
+    "script_sha256": "75c932535c0fa70e772199c408e70c6c78040dd2eb2aa4fd69030652a190dfd4"
+  },
+  "complete_report_sha256": "cd9484c90d8a6a5d2e9a6adc700049638836ba002473b5f6b698d98173ba99c6"
+}
