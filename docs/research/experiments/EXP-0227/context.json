@@ -1,0 +1,37 @@
+{
+  "source_decision_sha256": "27fe4697ffc3ddd4ef9a2258253f8512401ef1bc213692b59ee258a381f75457",
+  "observed_study_decision": "unsupported: DF2 does not have two valid single-ridge cuts",
+  "observed_profile_treated_as": "unassigned projected emission ridges",
+  "fixed_observed_competing_cut_arcsec": 0.5,
+  "observed_nominal_profile_peaks": {
+    "signed_difference": [
+      {
+        "sampled_y_arcsec": -0.19999999999999996,
+        "sideband_residual_mjy_sr": 9.84133103408979,
+        "relative_sampled_peak_amplitude": 1.0
+      },
+      {
+        "sampled_y_arcsec": 0.5,
+        "sideband_residual_mjy_sr": 8.347444213402348,
+        "relative_sampled_peak_amplitude": 0.8482027669313523
+      }
+    ],
+    "matched_F770W": [
+      {
+        "sampled_y_arcsec": -0.09999999999999987,
+        "sideband_residual_mjy_sr": 234.0244682733653,
+        "relative_sampled_peak_amplitude": 0.8324606885948111
+      },
+      {
+        "sampled_y_arcsec": 0.6000000000000001,
+        "sideband_residual_mjy_sr": 281.123747318804,
+        "relative_sampled_peak_amplitude": 1.0
+      }
+    ]
+  },
+  "persistence_of_observed_signed_ridge_conflict": {
+    "multiple comparable ridges": 162
+  },
+  "observed_profile_was_fit_in_EXP0227": false,
+  "observed_result_or_gate_reopened": false
+}

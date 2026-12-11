@@ -1,0 +1,28 @@
+{
+  "precise_figure5_contour_candidates": 60,
+  "fig3_contour_candidates": 72,
+  "finite_candidate_pair_count": 0,
+  "best_finite_shape_distance_arcsec": null,
+  "counts": {
+    "fit_centre/unavailable": 38,
+    "held_east/unavailable": 21,
+    "held_west/unavailable": 13
+  },
+  "fitted_translation_east_arcsec": null,
+  "subsets": {
+    "fit_centre": {
+      "eligible": 0,
+      "evaluated": false
+    },
+    "held_east": {
+      "eligible": 0,
+      "evaluated": false
+    },
+    "held_west": {
+      "eligible": 0,
+      "evaluated": false
+    }
+  },
+  "matched_landmarks": [],
+  "protocol_sha256": "9a3aef653c69180513e16ec085f1b53a9a4c86adb11ee3827f6d581d117390a5"
+}

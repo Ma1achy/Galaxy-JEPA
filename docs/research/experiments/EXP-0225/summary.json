@@ -1,0 +1,337 @@
+{
+  "source_hashes": {
+    "figure3-author.eps": "c94f0406126bda3b58f08ae1e46b4ee1388f905d05f71ce328b21648ce23f252",
+    "figure5b-author.eps": "9f6707ede2fe19a46c4b4eed65b6be474553d80439b4d785fe4aa2747fd2ab4e",
+    "figure5d-author.eps": "fadac7efe72c412c7d78b5f1f888eacf59b4241ffe0b0fc7ade1b086611a2804",
+    "figure3-page.svg": "984902c9703cd7fa5ee40f398e0f67ad70d6492b5be6ecf45be6e884a05a8e37"
+  },
+  "held_ticks": {
+    "fig3_dec40_arcsec": -0.004952947003467045,
+    "fig5_dec40_arcsec": -0.005078720162515538,
+    "fig5_inner_ra_arcsec": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fig3_ra_labels_round_to_time_seconds": true
+  },
+  "markers": {
+    "spur": {
+      "colour": 2,
+      "fiducials_used_in_fit": 0,
+      "ambiguous_within_0_30_arcsec": 0,
+      "residuals": {
+        "count": 21,
+        "median_arcsec": 0.0066776811960392955,
+        "rms_arcsec": 0.007557372589741322,
+        "maximum_arcsec": 0.013692402491090432,
+        "p90_arcsec": 0.010707749594982751
+      },
+      "positions": [
+        {
+          "catalogue_id": 6795,
+          "residual_arcsec": 0.008094077225241025,
+          "eps_reconstructed_east_north_arcsec": [
+            21.145975182378404,
+            5.312341289994919
+          ]
+        },
+        {
+          "catalogue_id": 8291,
+          "residual_arcsec": 0.0038402538086380633,
+          "eps_reconstructed_east_north_arcsec": [
+            32.3005659824031,
+            -0.39614017267648194
+          ]
+        },
+        {
+          "catalogue_id": 4088,
+          "residual_arcsec": 0.0066776811960392955,
+          "eps_reconstructed_east_north_arcsec": [
+            -6.242710424968339,
+            0.5078720162519019
+          ]
+        },
+        {
+          "catalogue_id": 10450,
+          "residual_arcsec": 0.002806070334108815,
+          "eps_reconstructed_east_north_arcsec": [
+            47.67622461249183,
+            -4.103605891315389
+          ]
+        },
+        {
+          "catalogue_id": 5841,
+          "residual_arcsec": 0.012390479725509303,
+          "eps_reconstructed_east_north_arcsec": [
+            11.860641857039068,
+            6.256983240223462
+          ]
+        },
+        {
+          "catalogue_id": 4121,
+          "residual_arcsec": 0.013692402491090432,
+          "eps_reconstructed_east_north_arcsec": [
+            -5.33855871166942,
+            5.901472828847133
+          ]
+        },
+        {
+          "catalogue_id": 5732,
+          "residual_arcsec": 0.0044147172553510505,
+          "eps_reconstructed_east_north_arcsec": [
+            10.73299196741903,
+            0.8125952260030473
+          ]
+        },
+        {
+          "catalogue_id": 4690,
+          "residual_arcsec": 0.00875963854948312,
+          "eps_reconstructed_east_north_arcsec": [
+            2.7886477000061913,
+            5.545962417470797
+          ]
+        },
+        {
+          "catalogue_id": 10816,
+          "residual_arcsec": 0.004404881217726438,
+          "eps_reconstructed_east_north_arcsec": [
+            49.27626837479047,
+            0.9141696292534292
+          ]
+        },
+        {
+          "catalogue_id": 5902,
+          "residual_arcsec": 0.009708912269604004,
+          "eps_reconstructed_east_north_arcsec": [
+            12.673362498206563,
+            4.255967496190962
+          ]
+        },
+        {
+          "catalogue_id": 4554,
+          "residual_arcsec": 0.010707749594982751,
+          "eps_reconstructed_east_north_arcsec": [
+            1.488294674138111,
+            11.78263077704419
+          ]
+        },
+        {
+          "catalogue_id": 10901,
+          "residual_arcsec": 0.00309617857299037,
+          "eps_reconstructed_east_north_arcsec": [
+            50.251533144191555,
+            -10.929405789740986
+          ]
+        },
+        {
+          "catalogue_id": 8786,
+          "residual_arcsec": 0.005762043138059479,
+          "eps_reconstructed_east_north_arcsec": [
+            32.97106051136638,
+            1.2798374809547965
+          ]
+        },
+        {
+          "catalogue_id": 8100,
+          "residual_arcsec": 0.008090551996750357,
+          "eps_reconstructed_east_north_arcsec": [
+            28.572210041046972,
+            3.4332148298628766
+          ]
+        },
+        {
+          "catalogue_id": 4540,
+          "residual_arcsec": 0.007455318430262601,
+          "eps_reconstructed_east_north_arcsec": [
+            1.1124113775981224,
+            7.115286947689185
+          ]
+        },
+        {
+          "catalogue_id": 4010,
+          "residual_arcsec": 0.008851753623863689,
+          "eps_reconstructed_east_north_arcsec": [
+            -8.701190364500144,
+            2.844083291010662
+          ]
+        },
+        {
+          "catalogue_id": 7881,
+          "residual_arcsec": 0.009918917592869376,
+          "eps_reconstructed_east_north_arcsec": [
+            27.378526599332083,
+            4.144235652615542
+          ]
+        },
+        {
+          "catalogue_id": 10932,
+          "residual_arcsec": 0.005918276906410655,
+          "eps_reconstructed_east_north_arcsec": [
+            50.063591495921536,
+            -3.9410868461147786
+          ]
+        },
+        {
+          "catalogue_id": 11086,
+          "residual_arcsec": 0.0014361941464371298,
+          "eps_reconstructed_east_north_arcsec": [
+            51.556965674066966,
+            -7.795835449466736
+          ]
+        },
+        {
+          "catalogue_id": 11070,
+          "residual_arcsec": 0.0021441339287034213,
+          "eps_reconstructed_east_north_arcsec": [
+            51.521409146015884,
+            -9.908583037074656
+          ]
+        },
+        {
+          "catalogue_id": 10690,
+          "residual_arcsec": 0.004343382195210161,
+          "eps_reconstructed_east_north_arcsec": [
+            47.93527931686404,
+            -5.368207211782632
+          ]
+        }
+      ]
+    },
+    "arm": {
+      "colour": 4,
+      "fiducials_used_in_fit": 0,
+      "ambiguous_within_0_30_arcsec": 0,
+      "residuals": {
+        "count": 5,
+        "median_arcsec": 0.0050488442541761595,
+        "rms_arcsec": 0.004593174311063895,
+        "maximum_arcsec": 0.006158956548922026,
+        "p90_arcsec": 0.005927485687557109
+      },
+      "positions": [
+        {
+          "catalogue_id": 7346,
+          "residual_arcsec": 0.0026572359337395488,
+          "eps_reconstructed_east_north_arcsec": [
+            24.35622171499026,
+            -1.2188928390045675
+          ]
+        },
+        {
+          "catalogue_id": 10634,
+          "residual_arcsec": 0.006158956548922026,
+          "eps_reconstructed_east_north_arcsec": [
+            47.90480229282021,
+            -16.038598273235145
+          ]
+        },
+        {
+          "catalogue_id": 10755,
+          "residual_arcsec": 0.0019652623858259053,
+          "eps_reconstructed_east_north_arcsec": [
+            48.499104261673985,
+            -14.591163026917215
+          ]
+        },
+        {
+          "catalogue_id": 9797,
+          "residual_arcsec": 0.005580279395509733,
+          "eps_reconstructed_east_north_arcsec": [
+            41.63161484380818,
+            -6.165566277298119
+          ]
+        },
+        {
+          "catalogue_id": 8213,
+          "residual_arcsec": 0.0050488442541761595,
+          "eps_reconstructed_east_north_arcsec": [
+            29.01920639368914,
+            -0.7110208227526655
+          ]
+        }
+      ]
+    }
+  },
+  "fig3_horizontal_offset_arcsec": -0.3013978662167109,
+  "fit_co_contour_residual": {
+    "count": 2929,
+    "median_arcsec": 0.25174013858114574,
+    "rms_arcsec": 0.647917388101381,
+    "maximum_arcsec": 4.653305425401626,
+    "p90_arcsec": 0.6758972906413244
+  },
+  "held_co_contour_residual": {
+    "count": 2359,
+    "median_arcsec": 0.2802790869241753,
+    "rms_arcsec": 1.467865412780455,
+    "maximum_arcsec": 11.541079213311454,
+    "p90_arcsec": 1.020726063034447
+  },
+  "held_nominal_co_contour_residual": {
+    "count": 2359,
+    "median_arcsec": 0.26327041300380044,
+    "rms_arcsec": 1.4314336749695473,
+    "maximum_arcsec": 11.240633449260942,
+    "p90_arcsec": 0.9259753143207465
+  },
+  "pdf_vs_eps": {
+    "2": {
+      "edge_count": 5000,
+      "pdf_stroke_width_fixed": "6.12",
+      "held_vertices": 3002,
+      "held_rms_pdf_points": 0.001661309583105037,
+      "held_max_pdf_points": 0.003331722305179794
+    },
+    "4": {
+      "edge_count": 622,
+      "pdf_stroke_width_fixed": "6.12",
+      "held_vertices": 374,
+      "held_rms_pdf_points": 0.0022073092842996313,
+      "held_max_pdf_points": 0.004376427730448399
+    }
+  },
+  "ranges": {
+    "spur": {
+      "segments": 5000,
+      "margin_to_admitted_padded_edge_native_pixel": 59.02599377858735,
+      "registered_native_xy_min": [
+        374.99958930121124,
+        447.97994832656536
+      ],
+      "registered_native_xy_max": [
+        593.8867332509955,
+        539.9740062214127
+      ],
+      "number_of_stroke_components": 51,
+      "number_of_panel_edge_touching_stroke_components": 8
+    },
+    "arm": {
+      "segments": 622,
+      "margin_to_admitted_padded_edge_native_pixel": 51.982615097098915,
+      "registered_native_xy_min": [
+        381.9974490527722,
+        429.9826150970989
+      ],
+      "registered_native_xy_max": [
+        586.9951320954557,
+        497.97083515212205
+      ],
+      "number_of_stroke_components": 1,
+      "number_of_panel_edge_touching_stroke_components": 1
+    }
+  },
+  "assessment_scope": {
+    "label_admission_bounds_xy_half_open": [
+      262,
+      378,
+      709,
+      599
+    ],
+    "science_pixel_values_read": 0,
+    "observing_raster_objects_in_pdf_page46": 0,
+    "figure4_raster_decoded": false
+  },
+  "full_report_sha256": "b8ccca8670075103cad54281f38ec78036ee0b66e5deed24096d110aeee3cf14",
+  "author_path_scratch_artifact_sha256": "b155500cb541a1c6d2f931f977d52f2d044ef51e9e294c8393c32555eccf1a8c"
+}

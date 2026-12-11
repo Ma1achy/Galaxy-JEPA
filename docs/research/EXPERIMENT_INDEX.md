@@ -225,6 +225,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0223 | Native historical isolated dust chord. | Two native repeats confirm the predicted midpoint extinction. Camera, projection, zero-opacity transmission and restoration checks pass. [Report](experiments/EXP-0223/README.md) |
 | EXP-0224 | Verified DF2 dual-ridge rejection. | All SCI and ERR ranges verify. The fixed second cut shows competing peaks under every condition, withholding any two-cut result. [Report](experiments/EXP-0224/README.md) |
 | EXP-0226 | Compact clean overflow admission record. | Two words preserve every selected native replay membership and reduce estimated scratch roughly in half. Native integration remains pending. [Report](experiments/EXP-0226/README.md) |
+| EXP-0225 | Published PAWS vector custody and held astrometry. | Exact author outlines are available. Separate Fig. 3 sky registration remains uncertain at about one native beam. [Report](experiments/EXP-0225/README.md) |
+| EXP-0227 | Identifiability limits in manufactured two-ridge profiles. | At 0.15 arcsec few cases recover the injected parameters. Curved continua and correlated noise can produce false splits. The observed DF2 rejection remains. [Report](experiments/EXP-0227/README.md) |
+| EXP-0229 | Held finite-ray validation of sparse material quadrature. | Two material evaluations miss both preregistered thresholds. Four and eight reduce held error but still miss the accuracy gate. [Report](experiments/EXP-0229/README.md) |
 
 ## Other negative or invalid results from the takeover
 

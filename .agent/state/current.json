@@ -2323,25 +2323,27 @@
     {
       "id": "register-independent-paws-vector-anchors",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-bounded-inner-paws-moment"
       ],
       "action": "Use independently published vector components verified against fixed coordinate ticks and held fiducials for responsible connected and detached comparison.",
       "artifacts": [
-        "docs/research/experiments/EXP-0218/README.md"
+        "docs/research/experiments/EXP-0218/README.md",
+        "docs/research/experiments/EXP-0225/README.md"
       ]
     },
     {
       "id": "test-competing-resolved-ridge-models",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "prepare-orion-df2-exact-science-plan"
       ],
       "action": "Preserve the DF2 rejection and measure identifiability of resolved synthetic profiles under the unchanged beam, continuum and noise scope.",
       "artifacts": [
-        "docs/research/experiments/EXP-0224/README.md"
+        "docs/research/experiments/EXP-0224/README.md",
+        "docs/research/experiments/EXP-0227/README.md"
       ]
     },
     {
@@ -2360,14 +2362,51 @@
     {
       "id": "compare-budgeted-native-texture-rays",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "check-converged-dust-cloud-quadrature"
       ],
       "action": "Compare symmetric bounded material sample rules against held native-texture finite-ray integrals, using exact archived cloud geometry and embedded endpoints.",
       "artifacts": [
         "docs/research/experiments/EXP-0221/README.md",
-        "docs/research/experiments/EXP-0223/README.md"
+        "docs/research/experiments/EXP-0223/README.md",
+        "docs/research/experiments/EXP-0229/README.md"
+      ]
+    },
+    {
+      "id": "test-bounded-finite-dust-cache",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "compare-budgeted-native-texture-rays"
+      ],
+      "action": "Evaluate a budget-compatible cached material description on held owners and fixed finite segments. Retain orientation, native material and phase provenance.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0229/README.md"
+      ]
+    },
+    {
+      "id": "build-scene-space-ridge-controls",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "test-competing-resolved-ridge-models"
+      ],
+      "action": "Use existing physical components and instrument transfer to test an explicit scene-space geometry against a same-envelope null and fixed adjacent cuts.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0227/README.md"
+      ]
+    },
+    {
+      "id": "test-held-paws-contour-registration",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "register-independent-paws-vector-anchors"
+      ],
+      "action": "Test whether fixed published contours can be registered within a native beam using predeclared intensity levels, held detached shapes and the existing admitted crop.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0225/README.md"
       ]
     }
   ]
