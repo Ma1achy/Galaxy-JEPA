@@ -1,0 +1,12 @@
+{
+  "experiment": "EXP-0195",
+  "view": "EXP-0171 S5 along spiral arm plane, exact 480x270 Grand design seed 628, HST raster",
+  "radii_sigma": [4, 6, 8],
+  "owner_selection_sigma": 6,
+  "radial_prefix_endpoints_hr": [0.25, 0.5, 1.0, 2.0, null],
+  "pixel_rays": "all 129600 native pinhole pixel centres; lower endpoint is pinhole near plane",
+  "point_rays": "all GPU cull-supported positive-flux in-galaxy point-star centres; lower endpoint observer; point endpoint reconstructed from packed position plus residual",
+  "geometric_admission": "native post-LOD extinction threshold and dust bit, full fine-only routing, raw six-sigma covariance bound wholly inside untapered fine region",
+  "support_checks": "coarse residual partition stays untouched. Count candidate AABB tests and exact clipped ellipsoid intersections separately at q 4, 6 and 8. Independently full-scan native pixel indices satisfying i mod 257 = 0 and every point-centre ray.",
+  "differences_to_transport": "No diffuse event or tile-pair stream capture. Point-centre candidate workload is geometric, not an exact count of actual point raster sample or shadow queries. No claim about runtime or retaining fractal dust transfer."
+}

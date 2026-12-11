@@ -194,6 +194,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0192 | Orion Bar header-only byte-range feasibility. | Three archive cubes permit exact verified range access. Narrow aperture data are fragmented across 36,516 requests. [Report](experiments/EXP-0192/README.md) |
 | EXP-0193 | Native weighted LOD moment screen. | Stock covariance and faint-source amplification are reproduced. An isolated existing overlay passes moment controls without proving downstream photometry. [Report](experiments/EXP-0193/README.md) |
 | EXP-0194 | Offline dust reference analytic checks. | The combined rotated deposit and independent emitter eligibility normalize the tested geometry and restore clear flux. Optical heating and scattering remain separately unvalidated. [Report](experiments/EXP-0194/README.md) |
+| EXP-0195 | Native post-LOD opacity owner workload. | An exact along-arm capture identifies 41 finite-query geometry candidates. Point and pixel intersections bound workload. [Report](experiments/EXP-0195/README.md) |
+| EXP-0196 | Orion Bar coalesced wavelength windows. | Full spatial planes pass the original footprint guard. Coalescing needs 16 locked ranges with no added wavelength planes. [Report](experiments/EXP-0196/README.md) |
+| EXP-0197 | Native downstream LOD sentinel amplitude test. | The stock floor leaks positive band flux at fixed opacity in actual raster fixtures. Guarded non-emitting controls remain exact. [Report](experiments/EXP-0197/README.md) |
+| EXP-0198 | Orion Bar independent fixed-window spectral quotients. | All sixteen guarded ranges return exact coverage and hashes. Measured line-window ratios retain blend and grating uncertainty. [Report](experiments/EXP-0198/README.md) |
+| EXP-0199 | Local ridge prominence under heterogeneous background injections. | Local eligibility removes development false joins while lowering held patch attachment recovery. [Report](experiments/EXP-0199/README.md) |
+| EXP-0200 | Finite opacity through native LOD split records. | Equal optical budgets and corrected covariance do not preserve held finite-ray transmissions. [Report](experiments/EXP-0200/README.md) |
 
 ## Other negative or invalid results from the takeover
 

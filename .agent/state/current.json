@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0195",
+  "experiment": "EXP-0202",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1971,49 +1971,101 @@
     {
       "id": "recover-fine-opacity-post-lod-ownership",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "size-analytic-fine-cloud-query"
       ],
       "action": "Capture actual post-LOD owner inputs, map finite ray endpoints when feasible and evaluate conservative query cost against shared visibility.",
       "artifacts": [
-        "docs/research/experiments/EXP-0190/README.md"
+        "docs/research/experiments/EXP-0190/README.md",
+        "docs/research/experiments/EXP-0195/README.md"
       ]
     },
     {
       "id": "coalesce-orion-spectral-window-requests",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-orion-nirspec-range-addressing"
       ],
       "action": "Verify full-spatial-plane WCS against the admitted cap and bound contiguous ranges to the exact preregistered line centres.",
       "artifacts": [
-        "docs/research/experiments/EXP-0192/README.md"
+        "docs/research/experiments/EXP-0192/README.md",
+        "docs/research/experiments/EXP-0196/README.md"
       ]
     },
     {
       "id": "test-native-lod-sentinel-radiative-leakage",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-native-weighted-lod-moments"
       ],
       "action": "Test packed sentinel vs floor through native radiative output with strict fixed geometry, tau, band and weight.",
       "artifacts": [
-        "docs/research/experiments/EXP-0193/README.md"
+        "docs/research/experiments/EXP-0193/README.md",
+        "docs/research/experiments/EXP-0197/README.md"
       ]
     },
     {
       "id": "measure-local-ridge-significance",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-resolved-ridge-labels"
       ],
       "action": "Test predeclared local prominence on paired connected and detached injections into admitted heterogeneous backgrounds, reserving whole patches.",
       "artifacts": [
-        "docs/research/experiments/EXP-0191/README.md"
+        "docs/research/experiments/EXP-0191/README.md",
+        "docs/research/experiments/EXP-0199/README.md"
+      ]
+    },
+    {
+      "id": "measure-admitted-orion-line-windows",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [
+        "coalesce-orion-spectral-window-requests"
+      ],
+      "action": "Measure fixed aperture and wavelength windows with exact native array custody and conservative uncertainties.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0198/README.md"
+      ]
+    },
+    {
+      "id": "test-finite-transport-after-lod-split",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "measure-native-weighted-lod-moments"
+      ],
+      "action": "Use held native raw records to measure directional finite-ray and full column fidelity across exact parent-child weights.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0200/README.md"
+      ]
+    },
+    {
+      "id": "test-lod-small-amplitude-repair",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "test-native-lod-sentinel-radiative-leakage"
+      ],
+      "action": "Compare isolated inverse-only and paired LOD-only conversion with exact native restoration, separating geometric changes and checking visible and faint amplitudes.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0197/README.md"
+      ]
+    },
+    {
+      "id": "assess-orion-line-profile-identifiability",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "measure-admitted-orion-line-windows"
+      ],
+      "action": "Assess physically legitimate line profiles and uncertainty while keeping exact aperture, vacuum labels and verified input windows fixed.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0198/README.md"
       ]
     }
   ]

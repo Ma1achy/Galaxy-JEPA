@@ -1,0 +1,357 @@
+{
+  "state": "remeasurement on independently calibrated public archive cubes",
+  "apertures": {
+    "HII": {
+      "common_coverage": 1.0,
+      "sample_count": 126000,
+      "quality": {
+        "H I Pa delta": {
+          "spaxels": 362,
+          "good_voxel_fraction": 1.0,
+          "spaxels_complete_fraction": 1.0,
+          "fraction_dq_nonzero": 0.0,
+          "fraction_wmap_nonpositive_or_nonfinite": 0.0
+        },
+        "H I Br gamma": {
+          "spaxels": 361,
+          "good_voxel_fraction": 1.0,
+          "spaxels_complete_fraction": 1.0,
+          "fraction_dq_nonzero": 0.0,
+          "fraction_wmap_nonpositive_or_nonfinite": 0.0
+        }
+      },
+      "coarser_sample_coverage": 1.0,
+      "lines": {
+        "H I Pa delta": {
+          "linear": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0034291464858967288,
+            "unc_independent_mw_m2_sr": 1.4291064424556231e-05,
+            "unc_correlation_bound_mw_m2_sr": 0.0001710141207188042,
+            "snr_correlation_bound": 20.05183239537991,
+            "sideband_robust_noise_mjy_sr": 5.751023101818719,
+            "core_channels": 9,
+            "continuum_channels": 22,
+            "peak_um": 1.0053675285380448,
+            "peak_offset_resolution_elements": 1.1486527083418625
+          },
+          "quadratic": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0033364621294126834,
+            "unc_independent_mw_m2_sr": 3.2215398479902465e-05,
+            "unc_correlation_bound_mw_m2_sr": 0.0002459835034432303,
+            "snr_correlation_bound": 13.563763759396547,
+            "sideband_robust_noise_mjy_sr": 8.4517131689654,
+            "core_channels": 9,
+            "continuum_channels": 22,
+            "peak_um": 1.0053675285380448,
+            "peak_offset_resolution_elements": 1.1486527083418625
+          },
+          "coarser_quadrature": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.003429207895428983,
+            "unc_independent_mw_m2_sr": 1.4305352305821907e-05,
+            "unc_correlation_bound_mw_m2_sr": 0.00017101097233157688,
+            "snr_correlation_bound": 20.052560655464944,
+            "sideband_robust_noise_mjy_sr": 5.756772843950855,
+            "core_channels": 9,
+            "continuum_channels": 22,
+            "peak_um": 1.0053675285380448,
+            "peak_offset_resolution_elements": 1.1486527083418625
+          }
+        },
+        "H I Br gamma": {
+          "linear": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0029713317096852717,
+            "unc_independent_mw_m2_sr": 7.838914362815884e-06,
+            "unc_correlation_bound_mw_m2_sr": 0.00010568252016187703,
+            "snr_correlation_bound": 28.11564017525316,
+            "sideband_robust_noise_mjy_sr": 7.482553753785634,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1662859519710764,
+            "peak_offset_resolution_elements": 0.20685387785849121
+          },
+          "quadratic": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0029091291420924054,
+            "unc_independent_mw_m2_sr": 2.071570845333478e-05,
+            "unc_correlation_bound_mw_m2_sr": 0.00014774965578455497,
+            "snr_correlation_bound": 19.68958321185146,
+            "sideband_robust_noise_mjy_sr": 12.8742206587858,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1662859519710764,
+            "peak_offset_resolution_elements": 0.20685387785849121
+          },
+          "coarser_quadrature": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0029713259120873357,
+            "unc_independent_mw_m2_sr": 7.805546836674692e-06,
+            "unc_correlation_bound_mw_m2_sr": 0.00010568932523612054,
+            "snr_correlation_bound": 28.113775023627937,
+            "sideband_robust_noise_mjy_sr": 7.450703130545425,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1662859519710764,
+            "peak_offset_resolution_elements": 0.20685387785849121
+          }
+        }
+      }
+    },
+    "DF3": {
+      "common_coverage": 1.0,
+      "sample_count": 106200,
+      "quality": {
+        "H I Pa delta": {
+          "spaxels": 314,
+          "good_voxel_fraction": 1.0,
+          "spaxels_complete_fraction": 1.0,
+          "fraction_dq_nonzero": 0.0,
+          "fraction_wmap_nonpositive_or_nonfinite": 0.0
+        },
+        "H I Br gamma": {
+          "spaxels": 314,
+          "good_voxel_fraction": 1.0,
+          "spaxels_complete_fraction": 1.0,
+          "fraction_dq_nonzero": 0.0,
+          "fraction_wmap_nonpositive_or_nonfinite": 0.0
+        },
+        "H2 1-0 S(1)": {
+          "spaxels": 314,
+          "good_voxel_fraction": 1.0,
+          "spaxels_complete_fraction": 1.0,
+          "fraction_dq_nonzero": 0.0,
+          "fraction_wmap_nonpositive_or_nonfinite": 0.0
+        },
+        "H2 1-0 O(5)": {
+          "spaxels": 314,
+          "good_voxel_fraction": 1.0,
+          "spaxels_complete_fraction": 1.0,
+          "fraction_dq_nonzero": 0.0,
+          "fraction_wmap_nonpositive_or_nonfinite": 0.0
+        }
+      },
+      "coarser_sample_coverage": 1.0,
+      "lines": {
+        "H I Pa delta": {
+          "linear": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0009351039991741313,
+            "unc_independent_mw_m2_sr": 2.8312659634282507e-06,
+            "unc_correlation_bound_mw_m2_sr": 0.00013220109460951806,
+            "snr_correlation_bound": 7.073345360234308,
+            "sideband_robust_noise_mjy_sr": 1.1393606157908363,
+            "core_channels": 9,
+            "continuum_channels": 22,
+            "peak_um": 1.0051325285385244,
+            "peak_offset_resolution_elements": 0.5172717316616668
+          },
+          "quadratic": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.00092004241232264,
+            "unc_independent_mw_m2_sr": 4.9127478511982265e-06,
+            "unc_correlation_bound_mw_m2_sr": 0.0001984148180101508,
+            "snr_correlation_bound": 4.63696422247844,
+            "sideband_robust_noise_mjy_sr": 1.2888599138601817,
+            "core_channels": 9,
+            "continuum_channels": 22,
+            "peak_um": 1.0051325285385244,
+            "peak_offset_resolution_elements": 0.5172717316616668
+          },
+          "coarser_quadrature": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0009350387942687946,
+            "unc_independent_mw_m2_sr": 2.8410625254143585e-06,
+            "unc_correlation_bound_mw_m2_sr": 0.000132200939528493,
+            "snr_correlation_bound": 7.072860432033977,
+            "sideband_robust_noise_mjy_sr": 1.1433029571467184,
+            "core_channels": 9,
+            "continuum_channels": 22,
+            "peak_um": 1.0051325285385244,
+            "peak_offset_resolution_elements": 0.5172717316616668
+          }
+        },
+        "H I Br gamma": {
+          "linear": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0007786428495973746,
+            "unc_independent_mw_m2_sr": 4.217371787811612e-06,
+            "unc_correlation_bound_mw_m2_sr": 7.354877607533118e-05,
+            "snr_correlation_bound": 10.586754683719848,
+            "sideband_robust_noise_mjy_sr": 4.025648149913407,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1662859519710764,
+            "peak_offset_resolution_elements": 0.20685387785849121
+          },
+          "quadratic": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0007598507209567449,
+            "unc_independent_mw_m2_sr": 5.5965911997403465e-06,
+            "unc_correlation_bound_mw_m2_sr": 0.0001083778694259903,
+            "snr_correlation_bound": 7.01112436497597,
+            "sideband_robust_noise_mjy_sr": 3.478121455743755,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1662859519710764,
+            "peak_offset_resolution_elements": 0.20685387785849121
+          },
+          "coarser_quadrature": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0007786316778877739,
+            "unc_independent_mw_m2_sr": 4.206639249970244e-06,
+            "unc_correlation_bound_mw_m2_sr": 7.354671350151323e-05,
+            "snr_correlation_bound": 10.586899683447493,
+            "sideband_robust_noise_mjy_sr": 4.015403518119303,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1662859519710764,
+            "peak_offset_resolution_elements": 0.20685387785849121
+          }
+        },
+        "H2 1-0 S(1)": {
+          "linear": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.00040122842479850686,
+            "unc_independent_mw_m2_sr": 5.527631637338462e-06,
+            "unc_correlation_bound_mw_m2_sr": 7.03435271727281e-05,
+            "snr_correlation_bound": 5.7038428541306,
+            "sideband_robust_noise_mjy_sr": 5.062481913209194,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1219339532544836,
+            "peak_offset_resolution_elements": 0.13227911147714255
+          },
+          "quadratic": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0004242671823718662,
+            "unc_independent_mw_m2_sr": 1.0991389160651956e-05,
+            "unc_correlation_bound_mw_m2_sr": 0.00010487447504252737,
+            "snr_correlation_bound": 4.045476100832188,
+            "sideband_robust_noise_mjy_sr": 6.553966461838981,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1219339532544836,
+            "peak_offset_resolution_elements": 0.13227911147714255
+          },
+          "coarser_quadrature": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0004011812347230967,
+            "unc_independent_mw_m2_sr": 5.545238345645047e-06,
+            "unc_correlation_bound_mw_m2_sr": 7.034177531366487e-05,
+            "snr_correlation_bound": 5.703314039689324,
+            "sideband_robust_noise_mjy_sr": 5.0786070185348,
+            "core_channels": 12,
+            "continuum_channels": 28,
+            "peak_um": 2.1219339532544836,
+            "peak_offset_resolution_elements": 0.13227911147714255
+          }
+        },
+        "H2 1-0 O(5)": {
+          "linear": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.00021155781549511265,
+            "unc_independent_mw_m2_sr": 1.5674684255957316e-06,
+            "unc_correlation_bound_mw_m2_sr": 4.0772634094689986e-05,
+            "snr_correlation_bound": 5.1887208220050915,
+            "sideband_robust_noise_mjy_sr": 2.0669304657318546,
+            "core_channels": 11,
+            "continuum_channels": 25,
+            "peak_um": 3.235417385323671,
+            "peak_offset_resolution_elements": 0.35670600957427956
+          },
+          "quadratic": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.00021755958057365353,
+            "unc_independent_mw_m2_sr": 1.4549944162965703e-06,
+            "unc_correlation_bound_mw_m2_sr": 6.094714465709037e-05,
+            "snr_correlation_bound": 3.569643529614368,
+            "sideband_robust_noise_mjy_sr": 1.2419844219488152,
+            "core_channels": 11,
+            "continuum_channels": 25,
+            "peak_um": 3.235417385323671,
+            "peak_offset_resolution_elements": 0.35670600957427956
+          },
+          "coarser_quadrature": {
+            "state": "measured",
+            "integrated_mw_m2_sr": 0.0002115597109296791,
+            "unc_independent_mw_m2_sr": 1.5619539811365183e-06,
+            "unc_correlation_bound_mw_m2_sr": 4.0772744169758e-05,
+            "snr_correlation_bound": 5.1887533016871945,
+            "sideband_robust_noise_mjy_sr": 2.059658884966199,
+            "core_channels": 11,
+            "continuum_channels": 25,
+            "peak_um": 3.235417385323671,
+            "peak_offset_resolution_elements": 0.35670600957427956
+          }
+        }
+      }
+    }
+  },
+  "line_identity_diagnostic": {
+    "pa_delta_reference_vacuum_um": 1.00521,
+    "pa_delta_reference_source": "https://www2.gemini.edu/observing/resources/near-ir-resources/spectroscopy/hydrogen-recombination-lines",
+    "pa_delta_measured_peak_um": {
+      "HII": 1.0053675285380448,
+      "DF3": 1.0051325285385244
+    },
+    "pa_delta_peak_distance_from_vacuum_in_nominal_resels": {
+      "HII": 0.4231225840581488,
+      "DF3": -0.20808880331861426
+    },
+    "br_gamma_core_contains_nominal_feii_2_1644_um": true,
+    "analysis_gate": "No recentering, recropping, or deblending applied; line-identity interpretation is post hoc"
+  },
+  "ratios": {
+    "hii_pa_delta_over_br_gamma": {
+      "state": "observed fixed-window quotient; not a deblended or PSF-homogenized ratio",
+      "ratio": 1.1540773030217988,
+      "literal_frozen_centre_peak_check": false,
+      "position_note": "H II Pa\u03b4 fails a one-resolution-element diagnostic with the mislabeled frozen air centre",
+      "conditional_stat_unc_independent_grating": 0.07069259505151457,
+      "conditional_stat_unc_cross_grating_bound": 0.09860222526107763,
+      "sensitivity_ratios": {
+        "quadratic": 1.1468937838259448,
+        "coarser_quadrature": 1.1541002222203178
+      },
+      "line_snr_bounds": [
+        20.05183239537991,
+        28.11564017525316
+      ]
+    },
+    "df3_pa_delta_over_br_gamma": {
+      "state": "observed fixed-window quotient; not a deblended or PSF-homogenized ratio",
+      "ratio": 1.2009408416935448,
+      "literal_frozen_centre_peak_check": true,
+      "position_note": null,
+      "conditional_stat_unc_independent_grating": 0.20419303927994018,
+      "conditional_stat_unc_cross_grating_bound": 0.283222049453082,
+      "sensitivity_ratios": {
+        "quadratic": 1.2108199504821082,
+        "coarser_quadrature": 1.2008743297027327
+      },
+      "line_snr_bounds": [
+        7.073345360234308,
+        10.586754683719848
+      ]
+    },
+    "df3_h2_s1_over_o5": {
+      "state": "observed fixed-window quotient; not a deblended or PSF-homogenized ratio",
+      "ratio": 1.896542672552676,
+      "literal_frozen_centre_peak_check": true,
+      "position_note": null,
+      "conditional_stat_unc_independent_grating": 0.4941228868597966,
+      "conditional_stat_unc_cross_grating_bound": 0.6980151844548387,
+      "sensitivity_ratios": {
+        "quadratic": 1.95011950865677,
+        "coarser_quadrature": 1.8963026228394044
+      },
+      "line_snr_bounds": [
+        5.7038428541306,
+        5.1887208220050915
+      ]
+    }
+  }
+}

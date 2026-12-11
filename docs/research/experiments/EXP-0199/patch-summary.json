@@ -1,0 +1,122 @@
+{
+  "patch_metrics": {
+    "m51r-00": {
+      "split": "development_patch",
+      "pairs": 30,
+      "methods": {
+        "global/unknown_mask_unfaithful_parent": 6,
+        "global/unknown_negative_parent_unavailable": 12,
+        "global/unknown_positive_missing_connectivity": 12,
+        "local/unknown_mask_unfaithful_parent": 6,
+        "local/unknown_negative_parent_unavailable": 12,
+        "local/unknown_positive_missing_connectivity": 12
+      },
+      "changed_status": {}
+    },
+    "m51r-02": {
+      "split": "held_out_patch",
+      "pairs": 30,
+      "methods": {
+        "global/unknown_mask_unfaithful_parent": 6,
+        "global/unknown_negative_parent_unavailable": 12,
+        "global/unknown_positive_missing_connectivity": 12,
+        "local/correct_abstention": 2,
+        "local/correct_nonattachment_child_unavailable": 4,
+        "local/unknown_mask_unfaithful_parent": 4,
+        "local/unknown_negative_parent_unavailable": 8,
+        "local/unknown_positive_missing_connectivity": 12
+      },
+      "changed_status": {
+        "unknown_mask_unfaithful_parent -> correct_abstention": 2,
+        "unknown_negative_parent_unavailable -> correct_nonattachment_child_unavailable": 4
+      }
+    },
+    "m51r-09": {
+      "split": "development_patch",
+      "pairs": 30,
+      "methods": {
+        "global/correct_abstention": 2,
+        "global/correct_nonattachment_supported_child": 8,
+        "global/false_attachment": 4,
+        "global/true_positive": 4,
+        "global/unknown_mask_unfaithful_parent": 4,
+        "global/unknown_positive_missing_connectivity": 8,
+        "local/correct_nonattachment_child_unavailable": 6,
+        "local/unknown_mask_unfaithful_parent": 6,
+        "local/unknown_negative_parent_unavailable": 6,
+        "local/unknown_positive_missing_connectivity": 12
+      },
+      "changed_status": {
+        "correct_abstention -> unknown_mask_unfaithful_parent": 2,
+        "correct_nonattachment_supported_child -> correct_nonattachment_child_unavailable": 2,
+        "correct_nonattachment_supported_child -> unknown_negative_parent_unavailable": 6,
+        "false_attachment -> correct_nonattachment_child_unavailable": 4,
+        "true_positive -> unknown_positive_missing_connectivity": 4
+      }
+    },
+    "m51r-11": {
+      "split": "held_out_patch",
+      "pairs": 30,
+      "methods": {
+        "global/unknown_mask_unfaithful_parent": 6,
+        "global/unknown_negative_parent_unavailable": 12,
+        "global/unknown_positive_missing_connectivity": 12,
+        "local/unknown_mask_unfaithful_parent": 6,
+        "local/unknown_negative_parent_unavailable": 12,
+        "local/unknown_positive_missing_connectivity": 12
+      },
+      "changed_status": {}
+    },
+    "m61r-00": {
+      "split": "development_patch",
+      "pairs": 30,
+      "methods": {
+        "global/unknown_mask_unfaithful_parent": 6,
+        "global/unknown_negative_parent_unavailable": 12,
+        "global/unknown_positive_missing_connectivity": 12,
+        "local/correct_abstention": 1,
+        "local/correct_nonattachment_child_unavailable": 4,
+        "local/true_positive": 2,
+        "local/unknown_mask_unfaithful_parent": 5,
+        "local/unknown_negative_parent_unavailable": 8,
+        "local/unknown_positive_missing_connectivity": 10
+      },
+      "changed_status": {
+        "unknown_mask_unfaithful_parent -> correct_abstention": 1,
+        "unknown_negative_parent_unavailable -> correct_nonattachment_child_unavailable": 4,
+        "unknown_positive_missing_connectivity -> true_positive": 2
+      }
+    },
+    "m61r-08": {
+      "split": "held_out_patch",
+      "pairs": 30,
+      "methods": {
+        "global/correct_abstention": 4,
+        "global/correct_nonattachment_child_unavailable": 8,
+        "global/true_positive": 4,
+        "global/unknown_mask_unfaithful_parent": 2,
+        "global/unknown_negative_parent_unavailable": 4,
+        "global/unknown_positive_missing_connectivity": 8,
+        "local/unknown_mask_unfaithful_parent": 6,
+        "local/unknown_negative_parent_unavailable": 12,
+        "local/unknown_positive_missing_connectivity": 12
+      },
+      "changed_status": {
+        "correct_abstention -> unknown_mask_unfaithful_parent": 4,
+        "correct_nonattachment_child_unavailable -> unknown_negative_parent_unavailable": 8,
+        "true_positive -> unknown_positive_missing_connectivity": 4
+      }
+    }
+  },
+  "maximum_pre_psf_column_flux_error_before_explicit_compact_addition": 5.976683058095327e-16,
+  "hashes": {
+    "protocol.md": "f44788a3c4bd18a64b9a54d9317ed114dbeb5f5fc97ee49d55010c3fcdd1a417",
+    "implementation-freeze.md": "2fad5735c83b1f8bc6cc79b750baecea5a91d5939dae094997532e4e3f0dd226",
+    "patch-manifest.json": "53e4ecfd3596b6849fb59a125a4faebd43ca85ace871539df4a62d3dbc2a58cf",
+    "patches.npz": "e9b20e38e622111e6f141389c496e629bfb8d3df3328525938ef3e0f544b7351",
+    "patches.py": "71c2d55b9f19a982964e4a61ee6591da419c5ce1ecb1f4f3a35ea4898b05241c",
+    "shared_solver.py": "1f8aa00369f62fdeb151ccab0a68cb8290356b25943636e8938132df54aee1d1",
+    "compare.py": "e2fbc32207b501e938c30ce6b5613a96cc7babed44622cae0c75054c1493a403"
+  },
+  "full_result_sha256": "2beaa328aea0c092c34e8ad7e19f583ee6a19bf3f7108ab07870dd58e2397536"
+}

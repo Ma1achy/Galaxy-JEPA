@@ -1,0 +1,256 @@
+{
+  "locked": {
+    "source/default_sed_v2.json": "c005ee1b0eb39f9650858ef25a69a2089bfee5932c2f1e9bb9e7ebba38d1f5a3",
+    "source/spectra.ts": "8828346b7a0dd3740a52c2af769a2ed8669542c739009453878de42fc049b239",
+    "source/splat-types.wgsl": "7bb3d5fc63e6fba6fd9e9d76a3d084c91ba049fa3f1726d4ed0fce06b5852ca2",
+    "source/tile-cull-count.wgsl": "46bb73ad9080dc7166e56b32570e58e4bd4293df2e66b9b1f76075ade6ea1784",
+    "source/tile-radiative-raster.wgsl": "4ec9a943af3b0653a85547abb2be17a2e876061e1c3e91523e83a00da79ead87",
+    "source/types.ts": "070b454ffde16f0aaa441d8e65fcdfb0a63e68494c9a605b9bf2fa2e1ea08d28"
+  },
+  "priorRootSha": "802e96e916c7d576c23b814a7e2f3ac8f99da8e981f988ebfc682e4f013b3f0a",
+  "priorLodReadback": {
+    "stock": "5b9f3ec6a211b7c62968758d920e17295bba150ad4b955705ed08f5196a58e82",
+    "overlay": "26bae90836faec1ffd420b8e19133fb06f90c419047fea1a82947fa88fed8ded"
+  },
+  "side": 64,
+  "scalePx": 40,
+  "tiles": 4,
+  "mode": 2,
+  "weight": 0.625,
+  "pan": [
+    -0.5767340064048767,
+    0.02170509099960327,
+    0
+  ],
+  "matrix": [
+    {
+      "id": "optical",
+      "bandIds": [
+        "hst.acs.f814w",
+        "hst.wfc3.f657n",
+        "sdss.g"
+      ],
+      "obs": {
+        "bandIds": [
+          "hst.acs.f814w",
+          "hst.wfc3.f657n",
+          "sdss.g"
+        ],
+        "presentMode": 2,
+        "redshiftZ": 0,
+        "distanceMpc": 8.58,
+        "surveyPreset": "custom_bands",
+        "bandWavelengthsUm": [
+          0.8057,
+          0.6567,
+          0.4686
+        ]
+      },
+      "lut": "inputs/optical-lut.bin",
+      "uniform": "inputs/optical-obs.bin",
+      "kExt": [
+        0.62016,
+        0.80096,
+        1.22224
+      ]
+    },
+    {
+      "id": "uv-nir-ir",
+      "bandIds": [
+        "galex.fuv",
+        "jwst.nircam.f200w",
+        "jwst.miri.f770w"
+      ],
+      "obs": {
+        "bandIds": [
+          "galex.fuv",
+          "jwst.nircam.f200w",
+          "jwst.miri.f770w"
+        ],
+        "presentMode": 2,
+        "redshiftZ": 0,
+        "distanceMpc": 8.58,
+        "surveyPreset": "custom_bands",
+        "bandWavelengthsUm": [
+          0.1539,
+          1.9886,
+          7.6393
+        ]
+      },
+      "lut": "inputs/uv-nir-ir-lut.bin",
+      "uniform": "inputs/uv-nir-ir-obs.bin",
+      "kExt": [
+        4.91958,
+        0.15984,
+        0.03119
+      ]
+    },
+    {
+      "id": "mir",
+      "bandIds": [
+        "jwst.miri.f770w",
+        "jwst.miri.f1130w",
+        "jwst.miri.f2100w"
+      ],
+      "obs": {
+        "bandIds": [
+          "jwst.miri.f770w",
+          "jwst.miri.f1130w",
+          "jwst.miri.f2100w"
+        ],
+        "presentMode": 2,
+        "redshiftZ": 0,
+        "distanceMpc": 8.58,
+        "surveyPreset": "custom_bands",
+        "bandWavelengthsUm": [
+          7.6393,
+          11.3085,
+          20.795
+        ]
+      },
+      "lut": "inputs/mir-lut.bin",
+      "uniform": "inputs/mir-obs.bin",
+      "kExt": [
+        0.03119,
+        0.03841,
+        0.01802
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "dust-emission-and-extinction--legacy-floor",
+      "variant": "legacy-floor",
+      "material": "dust-emission-and-extinction",
+      "amp": -13.745160102844238,
+      "lod": 0.625,
+      "path": "inputs/dust-emission-and-extinction--legacy-floor.bin"
+    },
+    {
+      "id": "dust-emission-and-extinction--conserving",
+      "variant": "conserving",
+      "material": "dust-emission-and-extinction",
+      "amp": -23.974376678466797,
+      "lod": 0.625,
+      "path": "inputs/dust-emission-and-extinction--conserving.bin"
+    },
+    {
+      "id": "dust-emission-and-extinction--same-geometry-sentinel",
+      "variant": "same-geometry-sentinel",
+      "material": "dust-emission-and-extinction",
+      "amp": -22,
+      "lod": 0.625,
+      "path": "inputs/dust-emission-and-extinction--same-geometry-sentinel.bin"
+    },
+    {
+      "id": "dust-emission-and-extinction--threshold-below",
+      "variant": "threshold-below",
+      "material": "dust-emission-and-extinction",
+      "amp": -16.000001907348633,
+      "lod": 0.625,
+      "path": "inputs/dust-emission-and-extinction--threshold-below.bin"
+    },
+    {
+      "id": "dust-emission-and-extinction--threshold-at",
+      "variant": "threshold-at",
+      "material": "dust-emission-and-extinction",
+      "amp": -16,
+      "lod": 0.625,
+      "path": "inputs/dust-emission-and-extinction--threshold-at.bin"
+    },
+    {
+      "id": "dust-emission-and-extinction--parent-sentinel",
+      "variant": "parent-sentinel",
+      "material": "dust-emission-and-extinction",
+      "amp": -22,
+      "lod": 0.625,
+      "path": "inputs/dust-emission-and-extinction--parent-sentinel.bin"
+    },
+    {
+      "id": "dust-emission-and-extinction--inactive",
+      "variant": "inactive",
+      "material": "dust-emission-and-extinction",
+      "amp": -13.745160102844238,
+      "lod": 0,
+      "path": "inputs/dust-emission-and-extinction--inactive.bin"
+    },
+    {
+      "id": "opacity-only-flag--legacy-floor",
+      "variant": "legacy-floor",
+      "material": "opacity-only-flag",
+      "amp": -13.745160102844238,
+      "lod": 0.625,
+      "path": "inputs/opacity-only-flag--legacy-floor.bin"
+    },
+    {
+      "id": "opacity-only-flag--conserving",
+      "variant": "conserving",
+      "material": "opacity-only-flag",
+      "amp": -23.974376678466797,
+      "lod": 0.625,
+      "path": "inputs/opacity-only-flag--conserving.bin"
+    },
+    {
+      "id": "opacity-only-flag--same-geometry-sentinel",
+      "variant": "same-geometry-sentinel",
+      "material": "opacity-only-flag",
+      "amp": -22,
+      "lod": 0.625,
+      "path": "inputs/opacity-only-flag--same-geometry-sentinel.bin"
+    },
+    {
+      "id": "opacity-only-flag--threshold-below",
+      "variant": "threshold-below",
+      "material": "opacity-only-flag",
+      "amp": -16.000001907348633,
+      "lod": 0.625,
+      "path": "inputs/opacity-only-flag--threshold-below.bin"
+    },
+    {
+      "id": "opacity-only-flag--threshold-at",
+      "variant": "threshold-at",
+      "material": "opacity-only-flag",
+      "amp": -16,
+      "lod": 0.625,
+      "path": "inputs/opacity-only-flag--threshold-at.bin"
+    },
+    {
+      "id": "opacity-only-flag--parent-sentinel",
+      "variant": "parent-sentinel",
+      "material": "opacity-only-flag",
+      "amp": -22,
+      "lod": 0.625,
+      "path": "inputs/opacity-only-flag--parent-sentinel.bin"
+    },
+    {
+      "id": "opacity-only-flag--inactive",
+      "variant": "inactive",
+      "material": "opacity-only-flag",
+      "amp": -13.745160102844238,
+      "lod": 0,
+      "path": "inputs/opacity-only-flag--inactive.bin"
+    }
+  ],
+  "files": {
+    "inputs/optical-lut.bin": "13aefe858d50698333d64a8800eff185abd1da0bc21d59e5b02710eb7ada5051",
+    "inputs/optical-obs.bin": "f61b944a9649c96310534e7de967d34da5aad377a2b4e9906187b8e2d5b7f9a9",
+    "inputs/uv-nir-ir-lut.bin": "f6b7ef8589f0b93f50fe3584d504cc3abba2bce5907fa1fe0e5e33024daf000a",
+    "inputs/uv-nir-ir-obs.bin": "80c8c5801f906b5378b18e38f445f46652c607b37d615f01a1bc701baefde1cb",
+    "inputs/mir-lut.bin": "27e1b5f9a80dad0b6660794f5d7b6e212f3d633d6e097211a4f4339840b23a47",
+    "inputs/mir-obs.bin": "88cb826cdaf0205b29b048f939ff81b4583af00ebbbf657966276a44ef6717d8",
+    "inputs/dust-emission-and-extinction--legacy-floor.bin": "a874bd8ff682bfadc5a62c4645f2e0d4a23f1c54a0e53482364b36dc41aa7f94",
+    "inputs/dust-emission-and-extinction--conserving.bin": "63f54284630dc607a708d4eb6699c745a161b08d42a8a2baddf2725f860a5d96",
+    "inputs/dust-emission-and-extinction--same-geometry-sentinel.bin": "812ef1080fb3424975f3dac778cb59097d39dd6e1140c31de958f9e7104cd2b4",
+    "inputs/dust-emission-and-extinction--threshold-below.bin": "39e93bac681e8869b1c8b99ce147d0d7d3fb027196a0091e880a6ed4a47b9531",
+    "inputs/dust-emission-and-extinction--threshold-at.bin": "aec2a338007f98f4a909bbbc0243557aab8f73ec07c146f3599930158d39ea2d",
+    "inputs/dust-emission-and-extinction--parent-sentinel.bin": "d9ea12b710e373565d3c7d2468e8e0b476a26482dbfc01648decdbe7e52e52b1",
+    "inputs/dust-emission-and-extinction--inactive.bin": "a874bd8ff682bfadc5a62c4645f2e0d4a23f1c54a0e53482364b36dc41aa7f94",
+    "inputs/opacity-only-flag--legacy-floor.bin": "d5c0b6f743a4fb0c7479972d1d0b43a59ba40780daf53f5c180087413298855f",
+    "inputs/opacity-only-flag--conserving.bin": "9f08db636a3d636b43f276a1b0a7f83cd0aa2be5b19d4a2caced73e8fa801151",
+    "inputs/opacity-only-flag--same-geometry-sentinel.bin": "f14ce762c65bacb85603c3ad2dfb467d8848661af8b9aaee70e407bb769be8e0",
+    "inputs/opacity-only-flag--threshold-below.bin": "bfc1e532403b676df19cd6afb39b4f0125cf38cbd708a5bdeca898a6b2a2847c",
+    "inputs/opacity-only-flag--threshold-at.bin": "ef8a975785208cee6254b7d739d595e98e5e67147d0933ae1ea6aa76d6bbd985",
+    "inputs/opacity-only-flag--parent-sentinel.bin": "f7ba0da5b1d213cc70ae5f4ce59749f95df58ea02b5d7f76ec4a4f023c9db51f",
+    "inputs/opacity-only-flag--inactive.bin": "d5c0b6f743a4fb0c7479972d1d0b43a59ba40780daf53f5c180087413298855f"
+  }
+}

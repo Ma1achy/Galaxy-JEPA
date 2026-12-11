@@ -1,0 +1,453 @@
+{
+  "rows_recomputed": 720,
+  "ray_count_per_row": 81,
+  "maximum_report_absolute_residual": 1.3855583347321954e-12,
+  "max_ray_segment_complement_residual": 2.3163693185779266e-12,
+  "max_full_v_long_ray_column_residual": 1.8822277070285054e-11,
+  "opacity_roots": {
+    "hii-clump": {
+      "stock": {
+        "opacity_volume_proxy_relative_change": 0.00012937397482781776,
+        "per_weight": {
+          "0.5": {
+            "finite": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": 1.0,
+              "uv_transverse_sigmas": [
+                -0.5,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.04343513764033535,
+              "tau_parent": 0.04389546877354915,
+              "tau_blended": 0.0551590075588809,
+              "transmittance_parent": 0.805777789199386,
+              "transmittance_blended": 0.7623426515590507,
+              "centre_tau_parent": 0.34555231121833524,
+              "centre_tau_blended": 0.33464524898549686
+            },
+            "full": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                -0.5,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.0412956006250752,
+              "tau_parent": 0.05217298732614067,
+              "tau_blended": 0.06332371847092268,
+              "transmittance_parent": 0.7736240979016927,
+              "transmittance_blended": 0.7323284972766175,
+              "centre_tau_parent": 0.4107142914162603,
+              "centre_tau_blended": 0.4002077708548609
+            }
+          },
+          "1.0": {
+            "finite": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": 1.0,
+              "uv_transverse_sigmas": [
+                -0.5,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.0845289211168766,
+              "tau_parent": 0.04389546877354915,
+              "tau_blended": 0.06642254634421266,
+              "transmittance_parent": 0.805777789199386,
+              "transmittance_blended": 0.7212488680825094,
+              "centre_tau_parent": 0.34555231121833524,
+              "centre_tau_blended": 0.32373818675265853
+            },
+            "full": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                -0.5,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.08038686630814029,
+              "tau_parent": 0.05217298732614067,
+              "tau_blended": 0.07447444961570468,
+              "transmittance_parent": 0.7736240979016927,
+              "transmittance_blended": 0.6932372315935524,
+              "centre_tau_parent": 0.4107142914162603,
+              "centre_tau_blended": 0.3897012502934616
+            }
+          }
+        }
+      },
+      "overlay": {
+        "opacity_volume_proxy_relative_change": 0.00012937397482781776,
+        "per_weight": {
+          "0.5": {
+            "finite": {
+              "ray_family": 0,
+              "sign": 1,
+              "depth": 1.0,
+              "uv_transverse_sigmas": [
+                -2.0,
+                1.0
+              ],
+              "abs_fuv_delta": 0.03946885640868347,
+              "tau_parent": 0.04590363216032445,
+              "tau_blended": 0.056216321903087695,
+              "transmittance_parent": 0.7978564453953556,
+              "transmittance_blended": 0.7583875889866721,
+              "centre_tau_parent": 0.3455523112183351,
+              "centre_tau_blended": 0.33324125202934096
+            },
+            "full": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                2.0,
+                1.0
+              ],
+              "abs_fuv_delta": 0.0352472025249827,
+              "tau_parent": 0.054559836945347384,
+              "tau_blended": 0.0641532768957426,
+              "transmittance_parent": 0.7645930995774838,
+              "transmittance_blended": 0.7293458970525011,
+              "centre_tau_parent": 0.4107142914162603,
+              "centre_tau_blended": 0.4004501718102521
+            }
+          },
+          "1.0": {
+            "finite": {
+              "ray_family": 0,
+              "sign": 1,
+              "depth": 1.0,
+              "uv_transverse_sigmas": [
+                -2.0,
+                1.0
+              ],
+              "abs_fuv_delta": 0.07698524300252763,
+              "tau_parent": 0.04590363216032445,
+              "tau_blended": 0.06652901164585094,
+              "transmittance_parent": 0.7978564453953556,
+              "transmittance_blended": 0.720871202392828,
+              "centre_tau_parent": 0.3455523112183351,
+              "centre_tau_blended": 0.3209301928403468
+            },
+            "full": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                2.0,
+                1.0
+              ],
+              "abs_fuv_delta": 0.0688695338779346,
+              "tau_parent": 0.054559836945347384,
+              "tau_blended": 0.0737467168461378,
+              "transmittance_parent": 0.7645930995774838,
+              "transmittance_blended": 0.6957235656995492,
+              "centre_tau_parent": 0.4107142914162603,
+              "centre_tau_blended": 0.39018605220424396
+            }
+          }
+        }
+      }
+    },
+    "rotated-dust": {
+      "stock": {
+        "opacity_volume_proxy_relative_change": -5.5580982804115386e-05,
+        "per_weight": {
+          "0.5": {
+            "finite": {
+              "ray_family": 4,
+              "sign": 1,
+              "depth": -0.5,
+              "uv_transverse_sigmas": [
+                2.0,
+                -0.5
+              ],
+              "abs_fuv_delta": 0.06130104888895305,
+              "tau_parent": 0.16138783859543915,
+              "tau_blended": 0.19100971247352444,
+              "transmittance_parent": 0.4520509505723773,
+              "transmittance_blended": 0.39074990168342427,
+              "centre_tau_parent": 1.0561001381769513,
+              "centre_tau_blended": 1.0298688181031372
+            },
+            "full": {
+              "ray_family": 3,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                -0.5,
+                1.5
+              ],
+              "abs_fuv_delta": 0.05590738440232135,
+              "tau_parent": 0.21112699870744123,
+              "tau_blended": 0.2460750603509598,
+              "transmittance_parent": 0.3539299876879637,
+              "transmittance_blended": 0.29802260328564234,
+              "centre_tau_parent": 2.0487150576563367,
+              "centre_tau_blended": 1.8361022106472986
+            }
+          },
+          "1.0": {
+            "finite": {
+              "ray_family": 4,
+              "sign": 1,
+              "depth": -0.5,
+              "uv_transverse_sigmas": [
+                2.0,
+                -0.5
+              ],
+              "abs_fuv_delta": 0.11428927686661766,
+              "tau_parent": 0.16138783859543915,
+              "tau_blended": 0.2206315863516097,
+              "transmittance_parent": 0.4520509505723773,
+              "transmittance_blended": 0.33776167370575966,
+              "centre_tau_parent": 1.0561001381769513,
+              "centre_tau_blended": 1.0036374980293232
+            },
+            "full": {
+              "ray_family": 2,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                -1.0,
+                0.0
+              ],
+              "abs_fuv_delta": 0.10446586392825352,
+              "tau_parent": 0.10664306623383522,
+              "tau_blended": 0.14612408039498032,
+              "transmittance_parent": 0.591768897722837,
+              "transmittance_blended": 0.4873030337945835,
+              "centre_tau_parent": 1.250000000000002,
+              "centre_tau_blended": 0.9689807910500371
+            }
+          }
+        }
+      },
+      "overlay": {
+        "opacity_volume_proxy_relative_change": -5.5580982804115386e-05,
+        "per_weight": {
+          "0.5": {
+            "finite": {
+              "ray_family": 0,
+              "sign": -1,
+              "depth": -1.0,
+              "uv_transverse_sigmas": [
+                -1.0,
+                2.0
+              ],
+              "abs_fuv_delta": 0.09682876609992186,
+              "tau_parent": 0.21578389054797806,
+              "tau_blended": 0.2825366304229187,
+              "transmittance_parent": 0.34591364629293825,
+              "transmittance_blended": 0.2490848801930164,
+              "centre_tau_parent": 2.627727560125169,
+              "centre_tau_blended": 2.673151374571999
+            },
+            "full": {
+              "ray_family": 4,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                -1.5,
+                -1.0
+              ],
+              "abs_fuv_delta": 0.07175462155318751,
+              "tau_parent": 0.17684203323868766,
+              "tau_blended": 0.21502837730605268,
+              "transmittance_parent": 0.4189563546995821,
+              "transmittance_blended": 0.3472017331463946,
+              "centre_tau_parent": 3.4229226775380655,
+              "centre_tau_blended": 3.2694688446333346
+            }
+          },
+          "1.0": {
+            "finite": {
+              "ray_family": 0,
+              "sign": 1,
+              "depth": -1.0,
+              "uv_transverse_sigmas": [
+                1.0,
+                2.0
+              ],
+              "abs_fuv_delta": 0.1806259947475915,
+              "tau_parent": 0.21578389054796873,
+              "tau_blended": 0.13038280882055195,
+              "transmittance_parent": 0.3459136462929541,
+              "transmittance_blended": 0.5265396410405456,
+              "centre_tau_parent": 2.627727560125169,
+              "centre_tau_blended": 2.718575982014609
+            },
+            "full": {
+              "ray_family": 4,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                -1.5,
+                -1.0
+              ],
+              "abs_fuv_delta": 0.13121983477902532,
+              "tau_parent": 0.17684203323868766,
+              "tau_blended": 0.2532147213734177,
+              "transmittance_parent": 0.4189563546995821,
+              "transmittance_blended": 0.28773651992055677,
+              "centre_tau_parent": 3.4229226775380655,
+              "centre_tau_blended": 3.116015011728604
+            }
+          }
+        }
+      }
+    },
+    "thick-dust-axis-permuted": {
+      "stock": {
+        "opacity_volume_proxy_relative_change": -0.0001886252891631912,
+        "per_weight": {
+          "0.5": {
+            "finite": {
+              "ray_family": 2,
+              "sign": 1,
+              "depth": -1.0,
+              "uv_transverse_sigmas": [
+                -1.0,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.18225288274507145,
+              "tau_parent": 0.1614489604531239,
+              "tau_blended": 0.26640188090661776,
+              "transmittance_parent": 0.45191504205768496,
+              "transmittance_blended": 0.2696621593126135,
+              "centre_tau_parent": 14.91359416507474,
+              "centre_tau_blended": 14.208916670529291
+            },
+            "full": {
+              "ray_family": 4,
+              "sign": -1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                0.0,
+                1.0
+              ],
+              "abs_fuv_delta": 0.09215782581417187,
+              "tau_parent": 0.14714589660599786,
+              "tau_blended": 0.11177435726004412,
+              "transmittance_parent": 0.48485955367871625,
+              "transmittance_blended": 0.5770173794928881,
+              "centre_tau_parent": 8.944973038390936,
+              "centre_tau_blended": 8.557957827593688
+            }
+          },
+          "1.0": {
+            "finite": {
+              "ray_family": 2,
+              "sign": 1,
+              "depth": -1.0,
+              "uv_transverse_sigmas": [
+                -1.0,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.2910049740191458,
+              "tau_parent": 0.1614489604531239,
+              "tau_blended": 0.3713548013601116,
+              "transmittance_parent": 0.45191504205768496,
+              "transmittance_blended": 0.1609100680385391,
+              "centre_tau_parent": 14.91359416507474,
+              "centre_tau_blended": 13.504239175983844
+            },
+            "full": {
+              "ray_family": 4,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                0.0,
+                1.0
+              ],
+              "abs_fuv_delta": 0.2018321980062729,
+              "tau_parent": 0.14714589660599803,
+              "tau_blended": 0.07640281791409047,
+              "transmittance_parent": 0.48485955367871586,
+              "transmittance_blended": 0.6866917516849887,
+              "centre_tau_parent": 8.944973038390936,
+              "centre_tau_blended": 8.17094261679643
+            }
+          }
+        }
+      },
+      "overlay": {
+        "opacity_volume_proxy_relative_change": -0.0001886252891631912,
+        "per_weight": {
+          "0.5": {
+            "finite": {
+              "ray_family": 2,
+              "sign": 1,
+              "depth": -1.0,
+              "uv_transverse_sigmas": [
+                -1.0,
+                -2.0
+              ],
+              "abs_fuv_delta": 0.10889509464794772,
+              "tau_parent": 0.1614489604531239,
+              "tau_blended": 0.21749146833543828,
+              "transmittance_parent": 0.45191504205768496,
+              "transmittance_blended": 0.34301994740973724,
+              "centre_tau_parent": 14.91359416507474,
+              "centre_tau_blended": 14.262007532325608
+            },
+            "full": {
+              "ray_family": 3,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                2.0,
+                -1.0
+              ],
+              "abs_fuv_delta": 0.08843327767323428,
+              "tau_parent": 0.14570303749804295,
+              "tau_blended": 0.11186972127123965,
+              "transmittance_parent": 0.48831345709859053,
+              "transmittance_blended": 0.5767467347718248,
+              "centre_tau_parent": 12.624024614417879,
+              "centre_tau_blended": 12.210601702587965
+            }
+          },
+          "1.0": {
+            "finite": {
+              "ray_family": 2,
+              "sign": -1,
+              "depth": -1.0,
+              "uv_transverse_sigmas": [
+                -1.0,
+                2.0
+              ],
+              "abs_fuv_delta": 0.23659743218646523,
+              "tau_parent": 0.1614489604531254,
+              "tau_blended": 0.07586457440998841,
+              "transmittance_parent": 0.4519150420576816,
+              "transmittance_blended": 0.6885124742441469,
+              "centre_tau_parent": 14.91359416507454,
+              "centre_tau_blended": 13.610418495137734
+            },
+            "full": {
+              "ray_family": 3,
+              "sign": 1,
+              "depth": null,
+              "uv_transverse_sigmas": [
+                2.0,
+                -1.0
+              ],
+              "abs_fuv_delta": 0.19288176952159697,
+              "tau_parent": 0.14570303749804295,
+              "tau_blended": 0.07803640504443636,
+              "transmittance_parent": 0.48831345709859053,
+              "transmittance_blended": 0.6811952266201875,
+              "centre_tau_parent": 12.624024614417879,
+              "centre_tau_blended": 11.797178790758053
+            }
+          }
+        }
+      }
+    }
+  }
+}

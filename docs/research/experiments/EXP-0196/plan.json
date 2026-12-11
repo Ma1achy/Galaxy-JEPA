@@ -1,0 +1,568 @@
+{
+  "state": "whole planes pass frozen geographic admission; metadata and transfer feasibility only",
+  "authorization": "No science request issued",
+  "parent_uid": "s5_nebula_2mass_orion_m42_p0",
+  "parent_inscribed_radius_arcsec": 252.00000000000003,
+  "parent_existing_positive_cap_footprint_proof": {
+    "G140H": {
+      "centre_icrs_deg": [
+        83.83531550000001,
+        -5.419562772999996
+      ],
+      "corners_icrs_deg": [
+        [
+          83.83717102787962,
+          -5.423159992444161
+        ],
+        [
+          83.8334599721204,
+          -5.423159992444161
+        ],
+        [
+          83.83345999422482,
+          -5.415965547905727
+        ],
+        [
+          83.83717100577519,
+          -5.415965547905727
+        ]
+      ],
+      "corner_separations_from_dev_parent_arcsec": [
+        127.42993640959527,
+        122.38656075509178,
+        98.34001711128768,
+        104.54987986189727
+      ],
+      "minimum_clearance_from_parent_inscribed_cap_arcsec": 124.57006359040476,
+      "minimum_clearance_from_preexisting_120arcsec_geometric_cap_arcsec": 105.415397277059,
+      "full_plane_bounding_radius_arcsec": 14.55764423294473,
+      "minimum_clearance_to_protected_footprint_caps_arcsec": {
+        "manifest.json": 108366.37569820347,
+        "manifest_iter13_extended.json": 124892.97416899796
+      },
+      "shape_zyx": [
+        3915,
+        259,
+        133
+      ],
+      "plane_bytes_per_extension": 137788
+    },
+    "G235H": {
+      "centre_icrs_deg": [
+        83.83531429300001,
+        -5.419568354999996
+      ],
+      "corners_icrs_deg": [
+        [
+          83.83716982089678,
+          -5.423165574444161
+        ],
+        [
+          83.83345876510325,
+          -5.423165574444161
+        ],
+        [
+          83.83345878720768,
+          -5.415971129905725
+        ],
+        [
+          83.83716979879235,
+          -5.415971129905725
+        ]
+      ],
+      "corner_separations_from_dev_parent_arcsec": [
+        127.44630395896858,
+        122.40407274249107,
+        98.35651884699925,
+        104.56485137158198
+      ],
+      "minimum_clearance_from_parent_inscribed_cap_arcsec": 124.55369604103144,
+      "minimum_clearance_from_preexisting_120arcsec_geometric_cap_arcsec": 105.43524839178836,
+      "full_plane_bounding_radius_arcsec": 14.557644232969782,
+      "minimum_clearance_to_protected_footprint_caps_arcsec": {
+        "manifest.json": 108366.39573707107,
+        "manifest_iter13_extended.json": 124892.95790787887
+      },
+      "shape_zyx": [
+        3814,
+        259,
+        133
+      ],
+      "plane_bytes_per_extension": 137788
+    },
+    "G395H": {
+      "centre_icrs_deg": [
+        83.835313225,
+        -5.419573507500004
+      ],
+      "corners_icrs_deg": [
+        [
+          83.8371687529126,
+          -5.423170726944166
+        ],
+        [
+          83.83345769708738,
+          -5.423170726944166
+        ],
+        [
+          83.83345771919184,
+          -5.415976282405732
+        ],
+        [
+          83.83716873080814,
+          -5.415976282405732
+        ]
+      ],
+      "corner_separations_from_dev_parent_arcsec": [
+        127.46148325357639,
+        122.42029310380669,
+        98.37182064427095,
+        104.57875797813386
+      ],
+      "minimum_clearance_from_parent_inscribed_cap_arcsec": 124.53851674642364,
+      "minimum_clearance_from_preexisting_120arcsec_geometric_cap_arcsec": 105.42747467827128,
+      "full_plane_bounding_radius_arcsec": 14.557644232959177,
+      "minimum_clearance_to_protected_footprint_caps_arcsec": {
+        "manifest.json": 108366.4142361648,
+        "manifest_iter13_extended.json": 124892.94302433885
+      },
+      "shape_zyx": [
+        3610,
+        259,
+        133
+      ],
+      "plane_bytes_per_extension": 137788
+    }
+  },
+  "request_comparison": {
+    "strict_template_rows": {
+      "requests": 36516,
+      "payload_bytes": 2148240
+    },
+    "complete_spatial_planes": {
+      "requests": 16,
+      "payload_bytes": 97553904
+    },
+    "additional_spatial_payload_bytes": 95405664,
+    "fraction_of_payload_outside_guarded_template_ranges": 0.9779789438257642,
+    "additional_planes_or_fits_padding_bytes": 0
+  },
+  "complete_plane_requests": [
+    {
+      "line": "H I Pa delta",
+      "grating": "G140H",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+      "etag": "\"6abad7a5-80a45a80\"",
+      "if_match": "\"6abad7a5-80a45a80\"",
+      "file_bytes": 2158254720,
+      "zero_based_inclusive_planes": [
+        130,
+        167
+      ],
+      "expected_content_range": "bytes 17944120-23180063/2158254720",
+      "http_range": "bytes=17944120-23180063",
+      "start": 17944120,
+      "end_inclusive": 23180063,
+      "payload_bytes": 5235944,
+      "requested_wave_centre_bounds_um": [
+        1.0004736,
+        1.0094064
+      ],
+      "covered_wave_centres_first_last_um": [
+        1.0006675285476376,
+        1.009362528529891
+      ]
+    },
+    {
+      "line": "H I Pa delta",
+      "grating": "G140H",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+      "etag": "\"6abad7a5-80a45a80\"",
+      "if_match": "\"6abad7a5-80a45a80\"",
+      "file_bytes": 2158254720,
+      "zero_based_inclusive_planes": [
+        130,
+        167
+      ],
+      "expected_content_range": "bytes 557388280-562624223/2158254720",
+      "http_range": "bytes=557388280-562624223",
+      "start": 557388280,
+      "end_inclusive": 562624223,
+      "payload_bytes": 5235944,
+      "requested_wave_centre_bounds_um": [
+        1.0004736,
+        1.0094064
+      ],
+      "covered_wave_centres_first_last_um": [
+        1.0006675285476376,
+        1.009362528529891
+      ]
+    },
+    {
+      "line": "H I Pa delta",
+      "grating": "G140H",
+      "extension": "DQ",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+      "etag": "\"6abad7a5-80a45a80\"",
+      "if_match": "\"6abad7a5-80a45a80\"",
+      "file_bytes": 2158254720,
+      "zero_based_inclusive_planes": [
+        130,
+        167
+      ],
+      "expected_content_range": "bytes 1096832440-1102068383/2158254720",
+      "http_range": "bytes=1096832440-1102068383",
+      "start": 1096832440,
+      "end_inclusive": 1102068383,
+      "payload_bytes": 5235944,
+      "requested_wave_centre_bounds_um": [
+        1.0004736,
+        1.0094064
+      ],
+      "covered_wave_centres_first_last_um": [
+        1.0006675285476376,
+        1.009362528529891
+      ]
+    },
+    {
+      "line": "H I Pa delta",
+      "grating": "G140H",
+      "extension": "WMAP",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g140h-f100lp_s3d.fits",
+      "etag": "\"6abad7a5-80a45a80\"",
+      "if_match": "\"6abad7a5-80a45a80\"",
+      "file_bytes": 2158254720,
+      "zero_based_inclusive_planes": [
+        130,
+        167
+      ],
+      "expected_content_range": "bytes 1636276600-1641512543/2158254720",
+      "http_range": "bytes=1636276600-1641512543",
+      "start": 1636276600,
+      "end_inclusive": 1641512543,
+      "payload_bytes": 5235944,
+      "requested_wave_centre_bounds_um": [
+        1.0004736,
+        1.0094064
+      ],
+      "covered_wave_centres_first_last_um": [
+        1.0006675285476376,
+        1.009362528529891
+      ]
+    },
+    {
+      "line": "H I Br gamma",
+      "grating": "G235H",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1254,
+        1301
+      ],
+      "expected_content_range": "bytes 172817832-179431655/2102590080",
+      "http_range": "bytes=172817832-179431655",
+      "start": 172817832,
+      "end_inclusive": 179431655,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.1564928,
+        2.1757472
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1567819522460923,
+        2.1753939517075196
+      ]
+    },
+    {
+      "line": "H I Br gamma",
+      "grating": "G235H",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1254,
+        1301
+      ],
+      "expected_content_range": "bytes 698345832-704959655/2102590080",
+      "http_range": "bytes=698345832-704959655",
+      "start": 698345832,
+      "end_inclusive": 704959655,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.1564928,
+        2.1757472
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1567819522460923,
+        2.1753939517075196
+      ]
+    },
+    {
+      "line": "H I Br gamma",
+      "grating": "G235H",
+      "extension": "DQ",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1254,
+        1301
+      ],
+      "expected_content_range": "bytes 1223873832-1230487655/2102590080",
+      "http_range": "bytes=1223873832-1230487655",
+      "start": 1223873832,
+      "end_inclusive": 1230487655,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.1564928,
+        2.1757472
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1567819522460923,
+        2.1753939517075196
+      ]
+    },
+    {
+      "line": "H I Br gamma",
+      "grating": "G235H",
+      "extension": "WMAP",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1254,
+        1301
+      ],
+      "expected_content_range": "bytes 1749401832-1756015655/2102590080",
+      "http_range": "bytes=1749401832-1756015655",
+      "start": 1749401832,
+      "end_inclusive": 1756015655,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.1564928,
+        2.1757472
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1567819522460923,
+        2.1753939517075196
+      ]
+    },
+    {
+      "line": "H2 1-0 S(1)",
+      "grating": "G235H",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1142,
+        1189
+      ],
+      "expected_content_range": "bytes 157385576-163999399/2102590080",
+      "http_range": "bytes=157385576-163999399",
+      "start": 157385576,
+      "end_inclusive": 163999399,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.11239964,
+        2.13126036
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1124299535294995,
+        2.131041952990927
+      ]
+    },
+    {
+      "line": "H2 1-0 S(1)",
+      "grating": "G235H",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1142,
+        1189
+      ],
+      "expected_content_range": "bytes 682913576-689527399/2102590080",
+      "http_range": "bytes=682913576-689527399",
+      "start": 682913576,
+      "end_inclusive": 689527399,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.11239964,
+        2.13126036
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1124299535294995,
+        2.131041952990927
+      ]
+    },
+    {
+      "line": "H2 1-0 S(1)",
+      "grating": "G235H",
+      "extension": "DQ",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1142,
+        1189
+      ],
+      "expected_content_range": "bytes 1208441576-1215055399/2102590080",
+      "http_range": "bytes=1208441576-1215055399",
+      "start": 1208441576,
+      "end_inclusive": 1215055399,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.11239964,
+        2.13126036
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1124299535294995,
+        2.131041952990927
+      ]
+    },
+    {
+      "line": "H2 1-0 S(1)",
+      "grating": "G235H",
+      "extension": "WMAP",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g235h-f170lp_s3d.fits",
+      "etag": "\"6abad7a5-7d52fa80\"",
+      "if_match": "\"6abad7a5-7d52fa80\"",
+      "file_bytes": 2102590080,
+      "zero_based_inclusive_planes": [
+        1142,
+        1189
+      ],
+      "expected_content_range": "bytes 1733969576-1740583399/2102590080",
+      "http_range": "bytes=1733969576-1740583399",
+      "start": 1733969576,
+      "end_inclusive": 1740583399,
+      "payload_bytes": 6613824,
+      "requested_wave_centre_bounds_um": [
+        2.11239964,
+        2.13126036
+      ],
+      "covered_wave_centres_first_last_um": [
+        2.1124299535294995,
+        2.131041952990927
+      ]
+    },
+    {
+      "line": "H2 1-0 O(5)",
+      "grating": "G395H",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+      "etag": "\"6abad7a2-769f5a80\"",
+      "if_match": "\"6abad7a2-769f5a80\"",
+      "file_bytes": 1990154880,
+      "zero_based_inclusive_planes": [
+        527,
+        569
+      ],
+      "expected_content_range": "bytes 72645956-78570839/1990154880",
+      "http_range": "bytes=72645956-78570839",
+      "start": 72645956,
+      "end_inclusive": 78570839,
+      "payload_bytes": 5924884,
+      "requested_wave_centre_bounds_um": [
+        3.22061227,
+        3.24936773
+      ],
+      "covered_wave_centres_first_last_um": [
+        3.220787385333096,
+        3.248717385315103
+      ]
+    },
+    {
+      "line": "H2 1-0 O(5)",
+      "grating": "G395H",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+      "etag": "\"6abad7a2-769f5a80\"",
+      "if_match": "\"6abad7a2-769f5a80\"",
+      "file_bytes": 1990154880,
+      "zero_based_inclusive_planes": [
+        527,
+        569
+      ],
+      "expected_content_range": "bytes 570065156-575990039/1990154880",
+      "http_range": "bytes=570065156-575990039",
+      "start": 570065156,
+      "end_inclusive": 575990039,
+      "payload_bytes": 5924884,
+      "requested_wave_centre_bounds_um": [
+        3.22061227,
+        3.24936773
+      ],
+      "covered_wave_centres_first_last_um": [
+        3.220787385333096,
+        3.248717385315103
+      ]
+    },
+    {
+      "line": "H2 1-0 O(5)",
+      "grating": "G395H",
+      "extension": "DQ",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+      "etag": "\"6abad7a2-769f5a80\"",
+      "if_match": "\"6abad7a2-769f5a80\"",
+      "file_bytes": 1990154880,
+      "zero_based_inclusive_planes": [
+        527,
+        569
+      ],
+      "expected_content_range": "bytes 1067484356-1073409239/1990154880",
+      "http_range": "bytes=1067484356-1073409239",
+      "start": 1067484356,
+      "end_inclusive": 1073409239,
+      "payload_bytes": 5924884,
+      "requested_wave_centre_bounds_um": [
+        3.22061227,
+        3.24936773
+      ],
+      "covered_wave_centres_first_last_um": [
+        3.220787385333096,
+        3.248717385315103
+      ]
+    },
+    {
+      "line": "H2 1-0 O(5)",
+      "grating": "G395H",
+      "extension": "WMAP",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o003_t014_nirspec_g395h-f290lp_s3d.fits",
+      "etag": "\"6abad7a2-769f5a80\"",
+      "if_match": "\"6abad7a2-769f5a80\"",
+      "file_bytes": 1990154880,
+      "zero_based_inclusive_planes": [
+        527,
+        569
+      ],
+      "expected_content_range": "bytes 1564903556-1570828439/1990154880",
+      "http_range": "bytes=1564903556-1570828439",
+      "start": 1564903556,
+      "end_inclusive": 1570828439,
+      "payload_bytes": 5924884,
+      "requested_wave_centre_bounds_um": [
+        3.22061227,
+        3.24936773
+      ],
+      "covered_wave_centres_first_last_um": [
+        3.220787385333096,
+        3.248717385315103
+      ]
+    }
+  ]
+}
