@@ -114,16 +114,6 @@ fn sky_focal_and_pan_px() -> vec3<f32> {
   return vec3<f32>(f_eq, pan_vx, pan_vy);
 }
 
-fn camera_eye_world_3d() -> vec3<f32> {
-  let ref_orig = vec3<f32>(obs.inv_cam_r0.w, obs.inv_cam_r1.w, obs.inv_cam_r2.w);
-  if (obs.reserved0.x > 0.5) {
-    return ref_orig;
-  }
-  let focal_55 = 0.960491 * obs.screen_cfg.y;
-  let d_eye = focal_55 / max(obs.cam_r2.w, 1e-3);
-  return ref_orig + d_eye * obs.cam_r2.xyz;
-}
-
 struct ShellHit3D {
   u_dir: vec3<f32>,
   eye_eff: vec3<f32>,
@@ -160,7 +150,7 @@ fn intersect_world_shell_3d_ex(
     let persp_near = clamp(r_shell / max(t_near, 0.28 * r_shell), 0.62, 2.55);
     return ShellHit3D(u_near, eye_world, persp_near, t_near);
   }
-  let max_e = 0.64 * r_shell;
+  let max_e = 0.45 * r_shell;
   let e2 = dot(eye_world, eye_world);
   let eye_eff = eye_world * inverseSqrt(1.0 + e2 / max(max_e * max_e, 1e-4));
   let b = dot(eye_eff, ray_dir);
@@ -971,13 +961,14 @@ fn eval_diffraction_psf_ex(
 
   let r2 = dot(d_px, d_px);
   let full_well_norm = max(u_cam_opt.opt0.y, 0.85);
-  let eff_bleed_str = max(ccd_bleed, u_cam_opt.opt0.z * 0.85);
+  // Only render vertical CCD full-well bleed columns when `ccd_bleed` is explicitly enabled (never forced onto clean Mode A renders!)
+  let eff_bleed_str = ccd_bleed;
   let has_bleed = eff_bleed_str > 0.01 && obs_lum > full_well_norm;
   if (!has_bleed && r2 > max_r_px * max_r_px) {
     return vec3<f32>(0.0);
   }
   let r_px = sqrt(r2);
-  let outer_fade = pow(smoothstep(max_r_px, max_r_px * 0.28, r_px), 1.35);
+  let outer_fade = smoothstep(max_r_px, max_r_px * 0.45, r_px);
 
   var out_rgb = vec3<f32>(0.0);
   let use_fourier = u_cam_opt.opt0.x > 0.5 && spike_mode != 3u && spike_str > 1e-3;
@@ -1006,28 +997,29 @@ fn eval_diffraction_psf_ex(
 
     // Undo fp16 subnormal guard factor (`1 / 64.0 = 0.015625`) to recover physical `I_psf(dx_px, dy_px)` (`px^-2`)!
     let psf_phys = psf_samp * 0.015625;
-    // Sky-shell spiky stars (`include_core == true`) represent bright saturated foreground stars (`F_tot ~ 6,500..26,000`)
-    // so their Fraunhofer spider-vane spikes outshine the inner r=4..6 px Airy sidelobes without hollow bullseye rings!
-    let f_tot_star = select(obs_lum * 420.0, obs_lum * 1.65, !include_core);
-    let aureole_gate = smoothstep(1400.0, 6200.0, f_tot_star);
-    let aureole_w = psf_phys.w * max(u_cam_opt.opt3.x, 0.35) * 0.45 * aureole_gate;
-    let diff_rgb = max(psf_phys.xyz - vec3<f32>(psf_phys.w), vec3<f32>(0.0));
+    let f_tot_star = select(obs_lum * 380.0, obs_lum, !include_core);
     let opt_gain = clamp(spike_str, 0.0, 1.6);
-    var psf_rgb = diff_rgb * (opt_gain * 1.75) + vec3<f32>(1.04, 1.0, 0.96) * (aureole_w * min(opt_gain, 1.0));
+
+    // The point raster already deposited a pixel-integrated core. Apply the pupil PSF wings
+    // outside that core with the post-extinction flux, including the atlas's optical aureole.
+    let core_wing_handoff = select(1.0, smoothstep(0.55, 1.85, r_px), !include_core);
+    let psf_wing_rgb = psf_phys.xyz * (opt_gain * core_wing_handoff);
+
+    let r_sat = clamp(0.095 * pow(max(f_tot_star, 1.0), 0.34), 1.05, 10.5);
+    let survey_detector = u32(round(u_sky.artefact_cfg.w)) != 0u;
+    let bloom_gate = select(0.0, smoothstep(90.0, 440.0, f_tot_star), survey_detector);
+    let bloom_col = mix(col_unit, vec3<f32>(1.0, 0.99, 0.97), smoothstep(260.0, 2800.0, f_tot_star) * 0.72);
+    // Continuous two-component Moffat + exponential HDR optical glow on genuinely bright stars (keeps S3/S4 moderate stars razor-sharp!):
+    let inner_bloom = min(f_tot_star * 0.0095, 18.0) * bloom_gate * opt_gain / pow(1.0 + (r2 / max(r_sat * r_sat * 1.15, 1.35)), 1.95);
+    let wide_glow = min(f_tot_star * 0.00070, 0.85) * bloom_gate * opt_gain * exp(-r_px / max(r_sat * 2.45, 5.5)) / (1.0 + r2 * 0.012);
 
     if (!include_core) {
-      // Narrow 1.2-px Moffat point-star core is already in `fg_emission`; subtract ONLY central 1.3 px (never a wide dark moat!)
-      let core_sub = 1.0 - 0.88 * exp(-0.68 * r2);
-      psf_rgb = psf_rgb * core_sub;
-      let airy_peak = min(f_tot_star * 0.014, 18.0) * opt_gain * exp(-0.68 * r2);
-      out_rgb = out_rgb + col_unit * (airy_peak * outer_fade);
+      out_rgb = out_rgb + (bloom_col * inner_bloom + col_unit * wide_glow) * outer_fade;
     } else {
-      // Filled, blazing detector-bloomed Airy core on bright foreground stars (monotonic radial falloff -> zero hollow fried-egg rings!)
-      let sat_w = smoothstep(4.0, 28.0, obs_lum);
-      let shell_core = obs_lum * (2.15 * exp(-0.82 * r2) + 0.36 * sat_w * exp(-0.14 * r2) + 0.042 / pow(1.0 + r2 * 0.34, 2.0));
-      out_rgb = out_rgb + col_unit * (shell_core * outer_fade);
+      let shell_core = obs_lum * 1.85 * exp(-0.82 * r2) + inner_bloom + wide_glow;
+      out_rgb = out_rgb + mix(col_unit, bloom_col, 0.55) * (shell_core * outer_fade);
     }
-    out_rgb = out_rgb + (col_unit * psf_rgb) * (f_tot_star * outer_fade);
+    out_rgb = out_rgb + (col_unit * psf_wing_rgb) * (f_tot_star * outer_fade);
   } else if (include_core && r_px <= max_r_px) {
     // Crisp 1.1-px diffraction-limited space-telescope point star core
     let core = obs_lum * (1.82 * exp(-0.96 * r2) + 0.042 / pow(1.0 + r2 * 0.36, 2.0)) * outer_fade;
@@ -1036,13 +1028,15 @@ fn eval_diffraction_psf_ex(
 
   let eff_lum_norm = select(obs_lum, obs_lum * 0.008, !include_core);
 
-  // Optional internal optical ghost ring around ultra-bright post-extinction stars
-  if (star_rings > 0.01 && eff_lum_norm > 1.1 && r_px <= max_r_px) {
-    let r_ring1 = clamp(14.0 * sqrt(eff_lum_norm), 15.0, max_r_px * 0.62);
-    let ring1 = exp(-pow((r_px - r_ring1) / 2.2, 2.0));
-    let ring2 = 0.45 * exp(-pow((r_px - r_ring1 * 1.55) / 3.1, 2.0));
-    let ring_chroma = vec3<f32>(1.14, 0.98, 0.85);
-    out_rgb = out_rgb + col_unit * ring_chroma * (eff_lum_norm * star_rings * 0.055 * (ring1 + ring2) * outer_fade);
+  // Optional subtle dichroic filter ghost (strictly opt-in via `star_rings`, soft & translucent — never an opaque peach disc!)
+  if (star_rings > 0.01 && eff_lum_norm > 6.5 && r_px <= max_r_px) {
+    let over_gate = smoothstep(6.5, 18.0, eff_lum_norm);
+    let r_pupil = clamp(7.0 * pow(eff_lum_norm, 0.32), 14.0, max_r_px * 0.36);
+    let outer_edge = smoothstep(r_pupil * 1.14, r_pupil * 0.72, r_px);
+    let inner_obst = smoothstep(r_pupil * 0.24, r_pupil * 0.44, r_px);
+    let pupil_ghost = outer_edge * inner_obst;
+    let ring_chroma = vec3<f32>(0.84, 0.94, 1.14);
+    out_rgb = out_rgb + col_unit * ring_chroma * (min(eff_lum_norm, 18.0) * over_gate * star_rings * 0.0018 * pupil_ghost * outer_fade);
   }
 
   // Physical CCD vertical full-well charge bleed column (strictly post-extinction & CCD-only!)
@@ -1084,7 +1078,10 @@ fn eval_stellar_shell_3d(
   if (spawn_prob <= 1e-5 || lum_scale <= 1e-5) {
     return vec3<f32>(0.0);
   }
-  let hit = intersect_world_shell_3d_ex(eye_world, dir_world, r_shell, use_near_root);
+  // Always enclose the camera across 4*pi steradians (never `use_near_root = true`, which created a finite 3D ball
+  // silhouette that sliced & foreshortened star diffraction spikes/halos onto a curved 3D sphere at grazing angles!).
+  let _unused_near = use_near_root;
+  let hit = intersect_world_shell_3d_ex(eye_world, dir_world, r_shell, false);
   if (hit.t_hit < 0.0) {
     return vec3<f32>(0.0);
   }
@@ -1093,20 +1090,25 @@ fn eval_stellar_shell_3d(
   let fl_p3 = floor(p3);
   let base_c = vec3<i32>(fl_p3);
   let fr = p3 - fl_p3;
-  let max_ang_rad = 0.80 / grid_res;
-  let safe_px_bound = max_ang_rad * px_per_rad * min(0.75 * hit.persp_scale, 1.0);
+  let max_ang_rad = 0.84 / grid_res;
+  // Exact upper bound on world-sphere chord per camera radian: `||du_sphere / dd_cam|| <= (t_hit / r_shell) / cos(gamma)`
+  // plus off-axis flat-sensor tangent factor `1 + r_scr^2 / f^2`, guaranteeing 100% pure 2D camera-facing screen-space
+  // billboarding with ZERO oblique 3D sphere-surface clipping or foreshortening!
+  let cos_gamma = select(max(dot(dir_s, dir_world), 0.65), 1.0, r_shell >= 1e5);
+  let t_over_r = select(hit.t_hit / max(r_shell, 1e-3), 1.0, r_shell >= 1e5);
+  let cam_to_sphere_jac = clamp(t_over_r / cos_gamma, 0.45, 2.25);
+  let safe_px_bound = (max_ang_rad / cam_to_sphere_jac) * px_per_rad * 0.92;
   let has_wide_psf = (spike_str > 1e-3 && spike_mode != 3u) || star_rings > 0.01;
   let wide_r = select(min(144.0, safe_px_bound), min(116.0, safe_px_bound), spike_mode == 2u && u_cam_opt.opt0.x < 0.5);
   let max_r_px = select(min(7.5, safe_px_bound), wide_r, has_wide_psf);
   let has_bleed_shell = (ccd_bleed > 0.01 || u_cam_opt.opt0.z > 0.5) && lum_scale >= 0.8;
   let eff_reach_px = select(max_r_px, max(max_r_px, 280.0), has_bleed_shell);
-  let eff_px_scale = max(px_per_rad * clamp(hit.persp_scale * 0.92, 0.58, 1.0), 64.0);
-  let eff_ang_rad = min(max_ang_rad, (eff_reach_px + 2.5) / eff_px_scale);
-  let max_chord2 = eff_ang_rad * eff_ang_rad;
-  let faint_ang_rad = min(max_ang_rad, 10.0 / eff_px_scale);
+  let eff_ang_rad = min(max_ang_rad, ((eff_reach_px + 4.0) / max(px_per_rad, 64.0)) * cam_to_sphere_jac * 1.15);
+  let broad_chord2 = (eff_ang_rad * 1.18) * (eff_ang_rad * 1.18);
+  let faint_ang_rad = min(max_ang_rad, (11.0 / max(px_per_rad, 64.0)) * cam_to_sphere_jac * 1.18);
   let faint_chord2 = faint_ang_rad * faint_ang_rad;
 
-  let reach_v = 0.505 * abs(dir_s) + vec3<f32>(eff_ang_rad * grid_res + 0.025);
+  let reach_v = 0.505 * abs(dir_s) + vec3<f32>(eff_ang_rad * grid_res + 0.035);
   let dx_lo = select(0, -1, fr.x <= reach_v.x);
   let dx_hi = select(0,  1, fr.x >= 1.0 - reach_v.x);
   let dy_lo = select(0, -1, fr.y <= reach_v.y);
@@ -1142,11 +1144,14 @@ fn eval_stellar_shell_3d(
         let u_bright = u32_to_u01(h2.x);
         let is_spiky_cand = has_wide_psf && u_bright > 0.72;
         let diff = dir_s - s_dir;
-        let req_chord2 = select(faint_chord2, max_chord2, is_spiky_cand);
+        // Conservative broad-phase only (generously padded by `cam_to_sphere_jac * 1.18`); exact PSF footprint
+        // clipping happens strictly in 2D camera screen space `d_px` below so every star always faces the camera!
+        let req_chord2 = select(faint_chord2, broad_chord2, is_spiky_cand);
         if (dot(diff, diff) > req_chord2) {
           continue;
         }
-        let star_vec = s_dir * r_shell - hit.eye_eff;
+        let star_pos_w = s_dir * r_shell;
+        let star_vec = star_pos_w - hit.eye_eff;
         let t_star_dist = select(length(star_vec), 1e6, r_shell >= 1e5);
         let star_ray = select(star_vec / max(t_star_dist, 1e-5), s_dir, r_shell >= 1e5);
         let star_proj = world_dir_to_pixel(star_ray);
@@ -1165,7 +1170,10 @@ fn eval_stellar_shell_3d(
         // whereas Target-Galaxy 3D disc/halo stars (`apply_gal_dust == true`) march exact 3D `t_ext3d` / `fg_trans`!
         var t_los_s = vec3<f32>(1.0);
         if (apply_gal_dust) {
-          t_los_s = star_los_transmittance_world(eye_world, star_ray, t_star_dist, star_proj.xy, w_u, h_u);
+          let los_vec = star_pos_w - eye_world;
+          let t_los_dist = select(length(los_vec), 1e6, r_shell >= 1e5);
+          let los_ray = select(los_vec / max(t_los_dist, 1e-5), s_dir, r_shell >= 1e5);
+          t_los_s = star_los_transmittance_world(eye_world, los_ray, t_los_dist, star_proj.xy, w_u, h_u);
           if (max(t_los_s.x, max(t_los_s.y, t_los_s.z)) <= 1e-4) {
             continue;
           }
@@ -1388,11 +1396,12 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
        max(fg_emission[u32(p_sw.y) * w_u + u32(p_sw.x)].xyz, vec3<f32>(0.0))) * w_d;
   }
 
-  // Global Telescope Optical Glare & Polychromatic Fourier-PSF Bloom across ALL bright light emitters
-  // (bright galactic cores, bars, blazing H II regions, starburst rings, AGN, super-star-clusters!):
-  // Gated on galaxy emission footprint (`max(i_fg) > 0.022`) so empty deep-sky pixels incur 0 extra buffer reads!
-  let local_fg_peak = max(i_fg.x, max(i_fg.y, i_fg.z));
-  if (debug_mode == 0u && obs.counts_pad.z == 1u && local_fg_peak > 0.022 && u_cam_opt.opt0.x > 0.5 && obs.sky_cfg.w > 1e-3 && u32(round(obs.sky_cfg.z)) != 3u) {
+  // Global Extended-Source Telescope Optical Glare (`t_psf_sprite` Fraunhofer inner halo/vane glow across bright
+  // extended galactic cores, bars & blazing H II complexes):
+  // Uses a 3-radius continuous monotonic tap ladder (4.0, 8.5, 14.0 px) on EXTENDED surface brightness
+  // (`min(src_c, src_adj)` filters out 1-px `POINT_STAR` impulses which already render exact `prepped_spikes`!)
+  // and applies uniformly across the viewport (zero `local_fg_peak > 0.022` galaxy-disc silhouette clipping!).
+  if (debug_mode == 0u && obs.counts_pad.z == 1u && u_cam_opt.opt0.x > 0.5 && obs.sky_cfg.w > 1e-3 && u32(round(obs.sky_cfg.z)) != 3u) {
     let inner_h = max(u_cam_opt.opt3.z, 16.0);
     let dirs4 = array<vec2<f32>, 4>(
       vec2<f32>(0.70710678, 0.70710678), vec2<f32>(-0.70710678, 0.70710678),
@@ -1403,29 +1412,52 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
       vec2<f32>(0.8660254, 0.5), vec2<f32>(-0.8660254, -0.5),
       vec2<f32>(0.8660254, -0.5), vec2<f32>(-0.8660254, 0.5),
     );
+    let radii3 = array<f32, 3>(4.5, 9.0, 15.0);
+    let r_weights3 = array<f32, 3>(0.52, 0.31, 0.17);
     let sp_m = u32(round(obs.sky_cfg.z));
     let is_hex_like = sp_m == 0u || sp_m == 4u || sp_m == 5u;
     let n_dirs = select(4u, 6u, is_hex_like);
     var glare_acc = vec3<f32>(0.0);
     let max_xy_g = vec2<i32>(i32(w_u) - 1, i32(h_u) - 1);
     let w_disp_peak = max(obs.display_weights.w, 1e-4);
-    for (var d_i: u32 = 0u; d_i < n_dirs; d_i = d_i + 1u) {
-      let dir_g = select(dirs4[min(d_i, 3u)], dirs6[d_i], is_hex_like);
-      let d_off = dir_g * 14.0;
-      let s_xy = clamp(vec2<i32>(i32(round(p_px.x - d_off.x)), i32(round(p_px.y - d_off.y))), vec2<i32>(0), max_xy_g);
-      let src_e = max(fg_emission[u32(s_xy.y) * w_u + u32(s_xy.x)].xyz, vec3<f32>(0.0));
-      let src_disp = max(src_e.x, max(src_e.y, src_e.z)) * w_disp_peak;
-      if (src_disp > 0.55) {
-        let uv_g = vec2<f32>(
-          0.25 + (d_off.x / (2.0 * inner_h)) * 0.492,
-          0.5 + (d_off.y / (2.0 * inner_h)) * 0.984,
-        );
-        let psf_g = textureSampleLevel(t_psf_sprite, s_psf_sprite, uv_g, 0.0).xyz * 0.015625;
-        let excess_w = smoothstep(0.55, 2.4, src_disp);
-        glare_acc = glare_acc + src_e * psf_g * (46.0 * excess_w * clamp(obs.sky_cfg.w, 0.0, 1.5));
+    // Cheap 18-px bounding probe: only evaluate 3-radius directional taps if a bright extended core/bar is nearby!
+    let p_pr0 = clamp(vec2<i32>(i32(px) + 9, i32(py)), vec2<i32>(0), max_xy_g);
+    let p_pr1 = clamp(vec2<i32>(i32(px) - 9, i32(py)), vec2<i32>(0), max_xy_g);
+    let p_pr2 = clamp(vec2<i32>(i32(px), i32(py) + 9), vec2<i32>(0), max_xy_g);
+    let p_pr3 = clamp(vec2<i32>(i32(px), i32(py) - 9), vec2<i32>(0), max_xy_g);
+    let near_peak = max(
+      max(i_fg.x, max(i_fg.y, i_fg.z)),
+      max(
+        max(fg_emission[u32(p_pr0.y) * w_u + u32(p_pr0.x)].y, fg_emission[u32(p_pr1.y) * w_u + u32(p_pr1.x)].y),
+        max(fg_emission[u32(p_pr2.y) * w_u + u32(p_pr2.x)].y, fg_emission[u32(p_pr3.y) * w_u + u32(p_pr3.x)].y),
+      ),
+    ) * w_disp_peak;
+    if (near_peak > 1.45) {
+      for (var d_i: u32 = 0u; d_i < n_dirs; d_i = d_i + 1u) {
+        let dir_g = select(dirs4[min(d_i, 3u)], dirs6[d_i], is_hex_like);
+        for (var r_i: u32 = 0u; r_i < 3u; r_i = r_i + 1u) {
+          let d_off = dir_g * radii3[r_i];
+          let s_xy = clamp(vec2<i32>(i32(round(p_px.x - d_off.x)), i32(round(p_px.y - d_off.y))), vec2<i32>(0), max_xy_g);
+          let s_adj = clamp(s_xy + vec2<i32>(select(-2, 2, s_xy.x < 4), 0), vec2<i32>(0), max_xy_g);
+          // Extended-emitter guard (`min(src_c, src_adj)`): rejects 1-px `POINT_STAR` cores so stars never get detached 15-px ghost dots!
+          let src_e = min(
+            max(fg_emission[u32(s_xy.y) * w_u + u32(s_xy.x)].xyz, vec3<f32>(0.0)),
+            max(fg_emission[u32(s_adj.y) * w_u + u32(s_adj.x)].xyz, vec3<f32>(0.0)) * 1.35,
+          );
+          let src_disp = max(src_e.x, max(src_e.y, src_e.z)) * w_disp_peak;
+          if (src_disp > 1.95) {
+            let uv_g = vec2<f32>(
+              0.25 + (d_off.x / (2.0 * inner_h)) * 0.492,
+              0.5 + (d_off.y / (2.0 * inner_h)) * 0.984,
+            );
+            let psf_g = textureSampleLevel(t_psf_sprite, s_psf_sprite, uv_g, 0.0).xyz * 0.015625;
+            let excess_w = smoothstep(1.95, 6.2, src_disp) * r_weights3[r_i];
+            glare_acc = glare_acc + src_e * psf_g * (26.0 * excess_w * clamp(obs.sky_cfg.w, 0.0, 1.5));
+          }
+        }
       }
+      i_fg = i_fg + glare_acc * 0.36;
     }
-    i_fg = i_fg + glare_acc * 0.45;
   }
 
   // Optional camera-velocity flight motion blur on linear foreground radiance (OFF by default: mb_v == (0, 0))
@@ -1473,7 +1505,7 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
   if (debug_mode == 0u) {
     let fp = sky_focal_and_pan_px();
     let px_per_rad = fp.x;
-    let eye_3d = camera_eye_world_3d();
+    let eye_3d = camera_eye_world_3d(obs);
     let alpha_px = total_lens_deflection_px(p_px);
     let has_lens = dot(alpha_px, alpha_px) > 1e-6;
     let dir_unlens = pixel_to_world_dir(p_px);
@@ -1531,9 +1563,16 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
 
       // D1: Nearby background supercluster volume (z = 0.05 .. 0.24, 9-24 px resolved background spirals & lenticulars)
       let sh1 = eval_deep_field_shell_3d(
-        eye_3d, dir_bg_near, 58.0, px_per_rad, 22.0, min(0.11 * dens_eff, 0.26), 0.076, 0.162, 0.05, 0.24, 0.5 * (web_inf + web_mid), seed ^ 0xbb67ae85u, lam_um,
+        eye_3d, dir_bg_near, 64.0, px_per_rad, 22.0, min(0.12 * dens_eff, 0.28), 0.078, 0.165, 0.05, 0.24, 0.5 * (web_inf + web_mid), seed ^ 0xbb67ae85u, lam_um,
       );
       i_bg = i_bg * exp(-sh1.w) + sh1.xyz;
+
+      // D0: Local Galaxy Group / Cluster 3D Environment (`R = 26 h_R`, strong 3D parallax as you orbit/fly around
+      // the target galaxy so the galaxy genuinely lives inside a 3D galaxy group rather than an infinite static skybox!)
+      let sh0_group = eval_deep_field_shell_3d(
+        eye_3d, dir_unlens, 26.0, px_per_rad, 11.5, min(0.065 * dens_eff, 0.16), 0.068, 0.195, 0.012, 0.055, 0.65, seed ^ 0x6a09e667u, lam_um,
+      );
+      i_bg = i_bg * exp(-sh0_group.w) + sh0_group.xyz;
     } else if (bg_visible) {
       i_bg = eval_calibrated_lensed_sources_rgss(p_px, alpha_px);
     }
@@ -1548,51 +1587,35 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     let cirrus_str = u_sky.sky_fx_cfg.y;
     let star_rings = select(u_sky.sky_fx_cfg.z, 0.0, obs.counts_pad.z == 2u);
     let ccd_bleed = select(u_sky.sky_fx_cfg.w, 0.0, obs.counts_pad.z == 2u);
+    let mode_b_active = u32(round(u_sky.artefact_cfg.w)) > 0u;
 
     let eye_r = length(eye_3d);
-    // Wide C^2-continuous quintic hand-off (`eye_r in [2.2, 16.5] h_R`) between external extragalactic view
-    // (sparse foreground Milky Way observer sky strictly IN FRONT OF the external 100-Mpc galaxy) and in-galaxy
-    // interior flight (target galaxy's own 3D disc/arm/bulge star shells occluded by target-galaxy 3D dust),
-    // keeping d^2(Flux)/dt^2 smooth across fast S6 fly-throughs!
-    let u_tr = clamp((eye_r - 2.4) / 5.1, 0.0, 1.0);
-    let ext_obs_w = u_tr * u_tr * u_tr * (u_tr * (u_tr * 6.0 - 15.0) + 10.0);
-    let in_gal_w = 1.0 - ext_obs_w;
+    // Physically grounded 3D observer location:
+    // - Outside the galaxy (`eye_r > 3.2 h_R` or high above the disc `|eye_z| > 0.85 h_R`), the camera is in 3D
+    //   intergalactic/intragroup space: NO giant Milky Way spiky foreground stars float around the galaxy in 3D!
+    //   Instead, subtle 3D outer-halo / intragroup pinpoint stars (`R = 16 & 34 h_R`) + 3D Local-Group galaxies (`sh0_group`)
+    //   provide rich multi-depth 3D parallax around the galaxy!
+    // - ONLY when the camera physically enters the galaxy's stellar disc/bulge (`in_disc_w -> 1`, e.g. S5 Milky-Way-like
+    //   views inside the plane!), nearby 3D in-galaxy stars surround the camera with bright near-field diffraction spikes!
+    // - When `mode_b_active` is enabled ("View as SDSS / DECaLS / HST / JWST / Euclid / Roman"), the telescope observes
+    //   from Earth/L2 through our Milky Way foreground, enabling the foreground Milky Way star & IFN cirrus layers!
+    let r_cyl_eye = length(eye_3d.xy);
+    let z_eff_eye = mix(abs(eye_3d.z), eye_r * 0.30, clamp(u_sky.artefact_cfg.z, 0.0, 1.0));
+    let u_in_r = 1.0 - smoothstep(1.90, 3.35, r_cyl_eye);
+    let u_in_z = 1.0 - smoothstep(0.28, 0.88, z_eff_eye);
+    let in_disc_t = clamp(u_in_r * u_in_z, 0.0, 1.0);
+    // C^2 quintic smooth transition into the stellar disc -> zero popping on S6 fly-throughs!
+    let in_disc_w = in_disc_t * in_disc_t * in_disc_t * (in_disc_t * (in_disc_t * 6.0 - 15.0) + 10.0);
 
-    // Layer 2: Target Galaxy's OWN 3D Stellar Halo & In-Disc Shells (physically inside/around the target galaxy ->
-    // attenuated & reddened by the target galaxy's 3D dust `apply_gal_dust = true`!)
-    var i_gal_3d_stars = vec3<f32>(0.0);
-    if (obs.sky_cfg.y > 0.5 && in_gal_w > 1e-3) {
-      if (bg_visible) {
-        // Far Galactic disc, thick-disc & halo background star sheet behind local dust clouds (pinpoints only -> 0 clipped rings)
-        i_gal_3d_stars = i_gal_3d_stars + in_gal_w * eval_stellar_shell_3d(
-          eye_3d, dir_unlens, 22.0, false, true, 0.45, p_px, px_per_rad, 84.0, 0.068, 0.34, 3u, 0.0, 0.0, 0.0, lam_um, w_u, h_u, seed ^ 0x27d4eb2du,
-        );
-        i_gal_3d_stars = i_gal_3d_stars + in_gal_w * eval_stellar_shell_3d(
-          eye_3d, dir_unlens, 9.2, false, true, 0.55, p_px, px_per_rad, 42.0, 0.060, 0.62, 3u, 0.0, 0.0, 0.0, lam_um, w_u, h_u, seed ^ 0x6a09e667u,
-        );
-        // Outer Perseus/Cygnus 3D Galactic spiral-arm star shell (visible when looking outward in S5 arm nebulae!)
-        i_gal_3d_stars = i_gal_3d_stars + in_gal_w * eval_stellar_shell_3d(
-          eye_3d, dir_unlens, 6.8, false, true, 0.55, p_px, px_per_rad, 8.0, 0.064, 1.25, spike_mode, spike_str * 0.70, star_rings * 0.75, ccd_bleed * 0.75, lam_um, w_u, h_u, seed ^ 0x517cc1b7u,
-        );
-      }
-      // Mid/Inner Galactic spiral-arm & Scutum/Sagittarius 3D bright star shells (`grid_res <= 7.0` so 110-px Fraunhofer spikes never clip!)
-      i_gal_3d_stars = i_gal_3d_stars + in_gal_w * eval_stellar_shell_3d(
-        eye_3d, dir_unlens, 3.2, false, true, 0.65, p_px, px_per_rad, 6.5, 0.072, 1.75, spike_mode, spike_str * 0.90, star_rings, ccd_bleed, lam_um, w_u, h_u, seed ^ 0x85ebca6bu,
-      );
-      if (eye_r < 6.0) {
-        i_gal_3d_stars = i_gal_3d_stars + in_gal_w * eval_stellar_shell_3d(
-          eye_3d, dir_unlens, 1.32, true, true, 0.9, p_px, px_per_rad, 6.5, 0.068, 1.95, spike_mode, spike_str, star_rings, ccd_bleed, lam_um, w_u, h_u, seed ^ 0x94d049bbu,
-        );
-      }
-    }
+    // Mode A Extragalactic Skybox (`i_bg + i_cluster_members`):
+    // Contains ONLY Cosmological Deep-Field galaxies (`z = 0.05..5.5`) and 3D neighboring group/cluster galaxies —
+    // ZERO spherical skybox star shells! Every star in Mode A is a true 3D `ARCHETYPE_POINT_STAR` splat living
+    // physically inside the 3D galaxy disc, spiral arms, bar, bulge, and 3D octree cells (`camera-starfield.ts`).
+    var i_scene = i_fg + t_fg * (i_bg + i_cluster_members);
 
-    // Extragalactic composite at target-galaxy depth: Deep-field galaxies & cluster members sit furthest back behind
-    // target-galaxy 3D dust `t_fg`, combined with target galaxy emission `i_fg` and target galaxy 3D stars `i_gal_3d_stars`!
-    var i_scene = i_fg + t_fg * (i_bg + i_cluster_members) + i_gal_3d_stars;
-
-    // Layer 3: Foreground Milky Way Galactic IFN Dust Cirrus (150-400 pc inside OUR Milky Way -> strictly IN FRONT OF
-    // both the external 100-Mpc galaxy and the Cosmological Deep Field!)
-    if (ext_obs_w > 1e-3 && cirrus_str > 1e-3 && (obs.sky_cfg.x > 0.5 || obs.sky_cfg.y > 0.5)) {
+    // Layer 3 & 4 (Milky Way Observer Foreground — ONLY active when emulating an Earth/L2 survey cutout in Mode B!):
+    let mw_obs_w = select(0.0, 1.0 - in_disc_w, mode_b_active);
+    if (cirrus_str > 1e-3 && (mode_b_active || cirrus_str > 0.35) && (obs.sky_cfg.x > 0.5 || obs.sky_cfg.y > 0.5)) {
       let eye_mw_local = eye_3d * 0.035;
       let hit_cirrus = intersect_world_shell_3d(eye_mw_local, dir_unlens, 40.0);
       let cirrus = eval_galactic_cirrus_3d(
@@ -1600,24 +1623,20 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
         hit_cirrus.persp_scale,
         lam_um,
         seed,
-        cirrus_str * ext_obs_w,
+        cirrus_str * (1.0 - in_disc_w),
       );
       i_scene = i_scene * exp(-cirrus.w) + cirrus.xyz;
     }
 
-    // Layer 4 (Nearest to Telescope): Sparse High-Latitude Foreground Milky Way Field Stars (`enableMilkyWayStars`,
-    // 50 pc - 3 kpc inside OUR Milky Way -> strictly IN FRONT OF the external galaxy & deep field, `apply_gal_dust = false`!
-    // ~25-40 pinpoint M/K/G stars + 2-4 bright Fraunhofer-spiky stars per 1080p frame so the Deep Field dominates background sources!)
     var i_mw_fg_stars = vec3<f32>(0.0);
-    if (obs.sky_cfg.y > 0.5 && ext_obs_w > 1e-3) {
+    if (obs.sky_cfg.y > 0.5 && mw_obs_w > 1e-3) {
       let eye_mw_fg = eye_3d * 0.045;
-      // Faint/medium Milky Way halo & thick-disc foreground pinpoints (`spike_mode = 3u` -> crisp 1.1 px points, 0 bullseye coins!)
-      i_mw_fg_stars = i_mw_fg_stars + ext_obs_w * eval_stellar_shell_3d(
+      let mode_b_bleed = select(ccd_bleed, max(ccd_bleed, 0.45), u_cam_opt.opt0.z > 0.5);
+      i_mw_fg_stars = i_mw_fg_stars + mw_obs_w * eval_stellar_shell_3d(
         eye_mw_fg, dir_unlens, 120.0, false, false, 0.0, p_px, px_per_rad, 25.0, 0.042, 0.34, 3u, 0.0, 0.0, 0.0, lam_um, w_u, h_u, seed ^ 0x3c6ef372u,
       );
-      // Sparse Solar-neighbourhood bright spiky Milky Way foreground stars (~2-4 spiky stars per 1080p frame, 100 px unclipped Fraunhofer spikes!)
-      i_mw_fg_stars = i_mw_fg_stars + ext_obs_w * eval_stellar_shell_3d(
-        eye_mw_fg, dir_unlens, 48.0, false, false, 0.0, p_px, px_per_rad, 6.5, 0.135, 1.85, spike_mode, spike_str, star_rings, ccd_bleed, lam_um, w_u, h_u, seed ^ 0xd1b54a35u,
+      i_mw_fg_stars = i_mw_fg_stars + mw_obs_w * eval_stellar_shell_3d(
+        eye_mw_fg, dir_unlens, 48.0, false, false, 0.0, p_px, px_per_rad, 4.8, 0.165, 1.45, spike_mode, spike_str, star_rings, mode_b_bleed, lam_um, w_u, h_u, seed ^ 0xd1b54a35u,
       );
     }
 

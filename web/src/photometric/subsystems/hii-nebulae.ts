@@ -77,6 +77,26 @@ export function emitHiiNebulaeSubsystem(
   const dynMerger = isDynamicalMergerEnabled(p) ? evaluateDynamicalMerger(p) : null;
   const wEllDusty = dynMerger ? 0.0 : ctx.wEllip * smoothstep01(0.25, 0.65, p.dust) * (1.0 - smoothstep01(0.0, 0.35, polar));
 
+  // Precompute normalized CDF over collisional gas shock filaments & self-gravitating TDG knots!
+  let mergerHiiCdf: Float64Array | null = null;
+  if (dynMerger && dynMerger.gasTracers.length > 0) {
+    const gt = dynMerger.gasTracers;
+    mergerHiiCdf = new Float64Array(gt.length);
+    let acc = 0.0;
+    for (let k = 0; k < gt.length; k++) {
+      const tr = gt[k]!;
+      const outerFade = tr.tidalStretch > 1.50 && !tr.isTdg && tr.shock < 0.08 ? 0.04 : 1.0;
+      const wG =
+        (0.14 + 4.10 * tr.shock + (tr.isTdg ? 3.20 : 0.0) + (tr.inNuclearInflow ? 2.10 : 0.0)) *
+        Math.min(Math.max(tr.gasDens * 0.55, 0.32), 2.8) *
+        outerFade;
+      acc += Math.max(wG, 1e-5);
+      mergerHiiCdf[k] = acc;
+    }
+    const inv = 1.0 / Math.max(acc, 1e-9);
+    for (let k = 0; k < gt.length; k++) mergerHiiCdf[k] = mergerHiiCdf[k]! * inv;
+  }
+
   const scratch = ensureHiiScratch(nMaxPool);
   let wMaxSum = 0.0;
 
@@ -110,35 +130,42 @@ export function emitHiiNebulaeSubsystem(
     let logZ = 0.02;
 
     if (dynMerger) {
+      // KDK Collisional Sticky-Gas Shock Starbursts + Self-Gravitating TDG Blisters (zero hardcoded 2D parabola!):
       const sc = dynMerger.scaleFactor;
-      const ovShare = 0.42 * smoothstep01(0.0, 0.85, dynMerger.overlapStrength);
-      if (uMode < ovShare) {
-        // Intense bowed overlap shock starburst firestorm (Antennae NGC 4038/39 overlap zone!)
-        const dx = dynMerger.core1[0] - dynMerger.core0[0];
-        const dy = dynMerger.core1[1] - dynMerger.core0[1];
-        const sepCur = Math.max(Math.hypot(dx, dy), 0.25);
-        const px = -dy / sepCur;
-        const py = dx / sepCur;
-        const sArc = (u1 * 2.0 - 1.0) * 0.65;
-        const bow = 0.16 * (1.0 - sArc * sArc);
-        x = dynMerger.overlapCentre[0] + px * sArc + (dx / sepCur) * (bow + g1 * 0.075);
-        y = dynMerger.overlapCentre[1] + py * sArc + (dy / sepCur) * (bow + g2 * 0.075);
-        z = dynMerger.overlapCentre[2] + g3 * 0.055 * sc;
-        size = (0.024 + 0.048 * Math.pow(u2, 2.2)) * sc;
-        weight = 2.95;
-        q = quatFromTangentAndNormal(px, py, 0);
+      if (mergerHiiCdf && dynMerger.gasTracers.length > 0) {
+        let lo = 0;
+        let hi = mergerHiiCdf.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (mergerHiiCdf[mid]! < uMode) lo = mid + 1;
+          else hi = mid;
+        }
+        const tr = dynMerger.gasTracers[lo]!;
+        const segOk = tr.segLen <= 0.36 * sc;
+        const uSeg = segOk ? u1 : 0.0;
+        const bx = segOk ? tr.x + uSeg * (tr.nextX - tr.x) : tr.x;
+        const by = segOk ? tr.y + uSeg * (tr.nextY - tr.y) : tr.y;
+        const bz = segOk ? tr.z + uSeg * (tr.nextZ - tr.z) : tr.z;
+        const spread = (tr.isTdg ? 0.016 : tr.shock > 0.25 ? 0.020 : 0.018) * sc;
+        x = bx + g1 * spread;
+        y = by + g2 * spread;
+        z = bz + g3 * spread * 0.65;
+        const shockSizeBoost = tr.shock > 0.30 || tr.isTdg ? 1.22 : 1.0;
+        size = (0.013 + 0.026 * Math.pow(u2, 2.2)) * shockSizeBoost * sc;
+        weight =
+          (0.55 + 2.85 * Math.min(tr.shock, 1.5) + (tr.isTdg ? 2.4 : 0.0) + (tr.inNuclearInflow ? 1.45 : 0.0)) *
+          (0.65 + 1.45 * Math.pow(uPareto, 2.2));
+        q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, tr.nx, tr.ny, tr.nz);
+        logZ = tr.gal === 0 ? 0.02 : -0.22;
       } else {
-        const pool = dynMerger.gasTracers.length > 0 ? dynMerger.gasTracers : dynMerger.tracers;
+        const pool = dynMerger.tracers;
         const tr = pool[(i * 13 + 5) % Math.max(pool.length, 1)]!;
-        const G = dynMerger.gals[tr.gal];
-        x = tr.x + g1 * 0.024 * sc;
-        y = tr.y + g2 * 0.024 * sc;
-        z = tr.z + g3 * 0.016 * sc;
-        size = (0.015 + 0.030 * Math.pow(u2, 2.1)) * sc;
-        // Aged outer tails have sparse SF EXCEPT at compact tail-tip Tidal Dwarf Galaxies (stretch > 2.2)!
-        const tailAtten = tr.tidalStretch > 2.2 ? 2.1 : tr.tidalStretch > 1.45 ? 0.32 : 1.35;
-        weight = tailAtten;
-        q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, G.n[0], G.n[1], G.n[2]);
+        x = tr.x + g1 * 0.020 * sc;
+        y = tr.y + g2 * 0.020 * sc;
+        z = tr.z + g3 * 0.014 * sc;
+        size = (0.013 + 0.024 * Math.pow(u2, 2.1)) * sc;
+        weight = tr.tidalStretch > 1.5 ? 0.12 : 0.95;
+        q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, tr.nx, tr.ny, tr.nz);
         logZ = tr.gal === 0 ? 0.0 : -0.22;
       }
     } else if (wEllDusty > 1e-3 && uMode < wEllDusty) {
@@ -174,17 +201,29 @@ export function emitHiiNebulaeSubsystem(
 
       let cursor = collShare;
       if (collShare > 1e-4 && uMode < cursor) {
-        const nRimComplexes = 42;
-        const cIdx = i % nRimComplexes;
-        const basePhi = (2 * Math.PI * cIdx) / nRimComplexes + 0.08 * Math.sin(cIdx * 3.7);
-        const phi = basePhi + g2 * 0.018;
-        const r = 2.38 + g1 * 0.032;
-        x = r * Math.cos(phi);
-        y = r * Math.sin(phi);
-        z = g3 * 0.018;
-        size = 0.016 + 0.028 * Math.pow(u2, 2.4);
-        weight = (1.4 + 2.4 * Math.pow(u2, 2.0)) * evalQuench(r);
-        q = quatFromTangentAndNormal(-Math.sin(phi), Math.cos(phi), 0);
+        // Off-centre eccentric 18-bead Cartwheel starburst rim (`cxRim = +0.24, cyRim = -0.09, qRim = 0.85, paRim = 0.34`)!
+        const cxRim = 0.24;
+        const cyRim = -0.09;
+        const rRimBase = 2.34;
+        const qRim = 0.85;
+        const paRim = 0.34;
+        const cPa = Math.cos(paRim);
+        const sPa = Math.sin(paRim);
+        const beadIdx = i % 18;
+        const beadCenter = ((beadIdx + 0.5) / 18.0) * 2.0 * Math.PI + 0.09 * Math.sin(beadIdx * 2.7 + seed);
+        const phi = u1 < 0.80 ? beadCenter + g2 * 0.052 : 2.0 * Math.PI * u1;
+        const rLoc = rRimBase + g1 * 0.022 + 0.04 * Math.sin(3.0 * phi + 1.1);
+        const lx = rLoc * Math.cos(phi);
+        const ly = rLoc * qRim * Math.sin(phi);
+        x = cxRim + cPa * lx - sPa * ly;
+        y = cyRim + sPa * lx + cPa * ly;
+        z = g3 * 0.016;
+        size = 0.015 + 0.026 * Math.pow(u2, 2.4);
+        const crescent = 1.0 + 0.38 * Math.cos(phi - 0.55);
+        weight = (1.35 + 2.45 * Math.pow(u2, 2.0)) * crescent * evalQuench(rLoc);
+        const dxT = -Math.sin(phi);
+        const dyT = qRim * Math.cos(phi);
+        q = quatFromTangentAndNormal(cPa * dxT - sPa * dyT, sPa * dxT + cPa * dyT, 0);
         logZ = -0.25;
       } else if (ramShare > 1e-4 && uMode < (cursor += ramShare)) {
         const cRam = Math.cos(ctx.ramAngleRad);

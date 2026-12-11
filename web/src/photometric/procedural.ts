@@ -1,7 +1,7 @@
 import { randF32 } from '../rosse-core/rng';
 import { STREAM_PHOTO_FGSTARS } from '../rosse-core/streams';
 import { fromVotesPhotometricFull, type Gz2CatalogExtras } from './from-votes-photometric';
-import { isDynamicalMergerEnabled } from './sim/merger-sim';
+import { evaluateDynamicalMerger, isDynamicalMergerEnabled, MERGER_DEFAULT_MTIME } from './sim/merger-sim';
 import { bolometricUvNirPerLr } from './spectra';
 import { emitDiffuseStellarSubsystem } from './subsystems/diffuse-stellar';
 import { emitFractalDustSubsystem } from './subsystems/fractal-dust';
@@ -297,8 +297,11 @@ export const PRESETS: Record<CorePresetId, ProceduralGalaxyParams> = {
     scaffoldOnly: false,
     unrestricted: false,
     qualityTier: DEFAULT_TIER,
-    tidalShells: 0.95,
-    streamStrength: 0.85,
+    tidalShells: 0.96,
+    shellTime: 68.0,
+    shellAxisDeg: 28,
+    streamStrength: 0.24,
+    streamCount: 1,
     gcSwarm: 0.55,
   },
   antennae_merger: {
@@ -307,18 +310,18 @@ export const PRESETS: Record<CorePresetId, ProceduralGalaxyParams> = {
     nDustEmit: DEFAULT_BUDGET.nDustMacro,
     nFgStars: 0,
     bulge: 0.24,
-    bulgeSize: 0.28,
+    bulgeSize: 0.26,
     bulgeFlat: 0.78,
     sersicN: 2.3,
-    thick: 0.13,
+    thick: 0.10,
     halo: 0.08,
     arms: 2,
-    pitchDeg: 22,
-    armStrength: 0.82,
-    armWidth: 0.34,
-    flocc: 0.42,
-    bar: 0.2,
-    barLen: 0.7,
+    pitchDeg: 20,
+    armStrength: 0.84,
+    armWidth: 0.30,
+    flocc: 0.34,
+    bar: 0.18,
+    barLen: 0.68,
     barAngleDeg: 15,
     ring: 0.0,
     ringR: 1.0,
@@ -330,10 +333,22 @@ export const PRESETS: Record<CorePresetId, ProceduralGalaxyParams> = {
     scaffoldOnly: false,
     unrestricted: false,
     qualityTier: DEFAULT_TIER,
-    mergerSep: 1.72,
-    mergerAngleDeg: 36,
-    mergerMassRatio: 0.78,
-    lopsidedM1: 0.32,
+    mergerActive: true,
+    mTime: MERGER_DEFAULT_MTIME,
+    mergerMassRatio: 0.96,
+    mPeri: 1.05,
+    mStage: 3.55,
+    mSpin1: 38,
+    mSpin2: 44,
+    mNode1Deg: -32,
+    mNode2Deg: 148,
+    mTilt: 16,
+    mEcc: 0.98,
+    mFriction: 0.36,
+    mType1: 'spiral',
+    mType2: 'spiral',
+    mArms1: 2,
+    mArms2: 2,
   },
   cartwheel_ring: {
     seed: 350,
@@ -630,7 +645,7 @@ export function generateProceduralSplats(
     for (let k = 0; k < nCompStars; k++) {
       const x = (randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 0) - 0.5) * 4.8;
       const y = (randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 1) - 0.5) * 4.8;
-      const z = 0.6 + randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 2) * 1.4;
+      const z = (randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 2) - 0.5) * 4.8;
       const uL = randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 3);
       const uA = randF32(seed, STREAM_PHOTO_FGSTARS, 50 + k, 4);
       writer.emit({
@@ -676,6 +691,8 @@ export function generateProceduralSplats(
   const dynMergerOn = isDynamicalMergerEnabled(params);
   const isDryEllipMerger =
     dynMergerOn && params.mType1 === 'elliptical' && params.mType2 === 'elliptical';
+  const dynMergerState = dynMergerOn ? evaluateDynamicalMerger(params) : null;
+  const shockMult = dynMergerState ? dynMergerState.shockSfrMultiplier : 1.0;
   const nStarTotal = Math.max(0, Math.round(params.nStellar));
   const exactBudgetMode = nStarTotal <= 1800;
 
@@ -692,26 +709,30 @@ export function generateProceduralSplats(
   const ovVal = Math.max(params.ovStar ?? 0, 0.0);
   const nOvStars = exactBudgetMode ? (ovVal > 0.02 ? 4 : 0) : ovVal > 1e-4 ? 4 : 0;
 
-  // Continuous C1 star-formation, globular-cluster, and AGN strengths from 0.000 (ZERO 0.14 / 0.04 / 0.55 cliffs!)
+  // Causal shock-triggered merger star formation: quiescent (`~0.20 * knots`) during pre-pericentre infall,
+  // surging smoothly (`up to 1.0` + boosted H II/OB luminosity share) during active gas-disc collisions!
+  const shockSurge01 = Math.min(Math.max((shockMult - 1.03) / 1.85, 0.0), 1.0);
   const mergerGasSf =
     dynMergerOn && !isDryEllipMerger
       ? params.mType1 === 'lenticular' && params.mType2 === 'lenticular'
-        ? 0.08
-        : Math.max(params.knots, 0.72)
+        ? 0.06 + 0.14 * shockSurge01
+        : Math.min(1.0, Math.max(params.knots, 0.35) * (0.20 + 0.85 * shockSurge01))
       : smoothstep01(0.0, 0.45, params.mergerSep ?? 0) * Math.max(params.knots, 0.65);
 
   const sfActivity =
     params.scaffoldOnly || isDryEllipMerger
       ? 0.0
-      : Math.min(
-          1.0,
-          Math.max(
-            Math.max(params.knots, 0.0),
-            (params.collisionalRing ?? 0) * 0.85,
-            (params.ramPressure ?? 0) * 0.80,
-            mergerGasSf,
-          ),
-        );
+      : dynMergerOn
+        ? mergerGasSf
+        : Math.min(
+            1.0,
+            Math.max(
+              Math.max(params.knots, 0.0),
+              (params.collisionalRing ?? 0) * 0.85,
+              (params.ramPressure ?? 0) * 0.80,
+              mergerGasSf,
+            ),
+          );
   const gcStrength = params.scaffoldOnly ? 0.0 : Math.max(params.gcSwarm ?? 0, 0.0);
   const agnStrength = params.scaffoldOnly ? 0.0 : Math.max(params.agnStrength ?? 0, 0.0);
 
@@ -766,10 +787,11 @@ export function generateProceduralSplats(
   const resolvedStarLum = params.intrinsicLum1e6LsunR * resolvedFrac;
   const macroStellarLum = params.intrinsicLum1e6LsunR * (1.0 - resolvedFrac);
 
-  // Smooth C1 luminosity shares from 0.000 at slider = 0.00
-  const hiiLumShare = nHiiMax > 0 ? 0.046 * Math.pow(sfActivity, 1.08) : 0.0;
+  // Smooth C1 luminosity shares from 0.000 at slider = 0.00 (with causal starburst boost during wet-merger shock epochs!)
+  const mergerBurstGain = dynMergerOn && !isDryEllipMerger ? 1.0 + 0.95 * shockSurge01 : 1.0;
+  const hiiLumShare = nHiiMax > 0 ? 0.046 * Math.pow(sfActivity, 1.08) * mergerBurstGain : 0.0;
   const gcLumShare = nGcMax > 0 ? 0.0068 * Math.min(gcStrength, 1.2) : 0.0;
-  const obLumShare = nObMax > 0 ? 0.145 * Math.pow(sfActivity, 1.08) : 0.0;
+  const obLumShare = nObMax > 0 ? 0.145 * Math.pow(sfActivity, 1.08) * mergerBurstGain : 0.0;
   const agnLumShare = nAgnMax > 0 ? 0.052 * Math.pow(Math.min(agnStrength, 1.0), 1.05) : 0.0;
   const clustTotShare = gcLumShare + obLumShare + agnLumShare;
   const diffLumShare = nDiffPool > 0 ? Math.max(1.0 - hiiLumShare - clustTotShare, 0.22) : 0.0;

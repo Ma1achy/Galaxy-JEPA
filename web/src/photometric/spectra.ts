@@ -1,3 +1,4 @@
+import type { PsfBandSample, PsfChannelMix } from './camera-optics';
 import sedTableRaw from './default_sed_v2.json';
 import type { DiffractionSpikeMode, ObsState, SurveyPresetId } from './types';
 
@@ -127,6 +128,27 @@ export function resolveBandWavelengthsUm(obs: ObsState): [number, number, number
     out[c] = entry ? entry.effective_wavelength_um : (obs.bandWavelengthsUm[c] ?? fallbacks[c]!);
   }
   return out;
+}
+
+/** Approximate the continuum PSF of a displayed RGB mix using its registered filter centres. */
+export function resolvePsfChannelMix(obs: ObsState): PsfChannelMix | undefined {
+  if (obs.presentMode !== 1 || obs.surveyPreset === 'custom_bands' || obs.surveyPreset === 'custom_lambda') {
+    return undefined;
+  }
+  const mix = SURVEY_PRESETS[obs.surveyPreset].channelMix;
+  if (!mix) return undefined;
+
+  const resolve = (terms: SurveyBandMixTerm[]): PsfBandSample[] => {
+    const result: PsfBandSample[] = [];
+    for (const term of terms) {
+      const band = SED_TABLE.bands[term.bandId];
+      if (band && !term.nebularDeltaOnly && term.weight > 0) {
+        result.push({ wavelengthUm: band.effective_wavelength_um, weight: term.weight });
+      }
+    }
+    return result;
+  };
+  return [resolve(mix[0]), resolve(mix[1]), resolve(mix[2])];
 }
 
 /**

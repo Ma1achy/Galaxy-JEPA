@@ -240,6 +240,59 @@ Priority when references disagree: real calibrated observations >
 full-resolution space-telescope releases > simulation mocks >
 illustrations > other renderers.
 
+### Galaxy Zoo 2 (SDSS DR7) reference set
+Location: the GZ2/SDSS DR7 corpus (zoo2MainSpecz, ~230k galaxies, ~30 GB)
+on /Volumes/X10 Pro. First inspect the directory layout, file formats
+(images/FITS, bands, cutout sizes, pixel scale), and the metadata/vote
+tables. Document what you find in docs/realism_research/gz2_corpus.md.
+
+#### Rules for using it
+- READ-ONLY. Never modify, move, re-encode or write into the corpus or its
+  caches. It's used by active Galaxy-JEPA runs. Copy small samples into
+  the worktree if needed.
+- Don't run heavy I/O over the whole corpus while a JEPA training run is
+  active. Sample subsets.
+- Use RAW vote fractions only. Debiased vote fractions are forbidden in
+  this project.
+- Select galaxies with SDSS PhotoObj metadata too: axis ratio (expAB_r,
+  deVAB_r) for inclination, size/redshift for physical scale.
+
+#### Fair comparisons (Mode B, SDSS-matched)
+- Render through the SDSS forward model so renders look exactly like the
+  GZ2 images: SDSS pixel scale (0.396″/px), gri bands, SDSS PSF/seeing,
+  sky and noise levels, depth, the same cutout size and framing rule as
+  the GZ2 images (check how they were scaled, e.g. relative to Petrosian
+  radius), and the same colour composite/stretch and file format. Degrade
+  a COPY of the Mode A render only (existing rule).
+- Match like with like using the vote fractions: build reference classes
+  from votes, e.g. smooth vs featured, edge-on, bar, spiral arms, arm count
+  (1/2/3/4/more), arm winding (tight/medium/loose), bulge prominence,
+  bulge shape for edge-ons, mergers/odd features, rings. Set thresholds on
+  raw vote fractions plus minimum vote counts, and record them.
+- For each render, set the generator's parameters to the intended class
+  (e.g. barred, 2-arm, loose winding, inclination from axis ratio), then
+  compare it only with GZ2 galaxies of the same class, similar axis ratio
+  and similar apparent size. Log the matching criteria for every
+  comparison.
+- Use these comparisons in: the visual critique loop (DEV split), the
+  population-level checks (vote-fraction distributions of real vs a
+  rendered population), quantitative metrics, and the Mode B blind judge
+  tests (HOLDOUT split).
+- Split by galaxy ID into DEV and HOLDOUT. Avoid overlap with any splits
+  that matter for Galaxy-JEPA evaluation if that's documented; if not,
+  note the choice.
+
+#### Limits
+- GZ2/SDSS images are low resolution and shallow. Use them for large-scale
+  morphology, colours, population statistics and survey-matched realism
+  only, never for fine detail (that's the high-resolution set's job).
+- Galaxy Zoo labels are human votes: noisy and affected by image quality.
+  Use them as soft labels.
+
+#### Bonus
+- Keep the SDSS forward model reusable: it's also the "synthetic
+  degradation" tool Galaxy-JEPA's imaging-depth experiments could use later.
+
 ## Phase 3: Forward model (before tuning galaxy features)
 Implement Mode B fully (see Render modes). If renders differ from references
 in pixel scale, PSF, noise, sky, depth, stretch or format, judges detect the

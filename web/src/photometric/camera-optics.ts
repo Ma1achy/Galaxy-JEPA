@@ -1043,6 +1043,13 @@ function sampleCenteredPsfBilinear(psf: Float32Array, n: number, dx: number, dy:
   return v0 * (1.0 - ty) + v1 * ty;
 }
 
+export interface PsfBandSample {
+  wavelengthUm: number;
+  weight: number;
+}
+
+export type PsfChannelMix = [PsfBandSample[], PsfBandSample[], PsfBandSample[]];
+
 /**
  * Synthesise a polychromatic broadband PSF on `n x n` by integrating `numSubLambdas` wavelengths
  * across the filter transmission profile `[lambda * (1 - bw/2), lambda * (1 + bw/2)]`, capturing
@@ -1054,10 +1061,11 @@ export function computePolychromaticBandPsf(
   gridSize: number,
   angularStepArcsec: number,
   numSubLambdas = 7,
+  bandMix: readonly PsfBandSample[] = [],
 ): Float32Array {
   const base = computeMonochromaticFourierPsf(cam, bandCenterWavelengthUm, gridSize, angularStepArcsec);
   const bw = Math.min(Math.max(cam.filterFracBandwidth, 0.02), 0.45);
-  if (numSubLambdas <= 1) {
+  if (numSubLambdas <= 1 && bandMix.length === 0) {
     return base.psf;
   }
 
@@ -1066,18 +1074,24 @@ export function computePolychromaticBandPsf(
   const out = new Float32Array(n * n);
   const weights: number[] = [];
   const scales: number[] = [];
-  let wSum = 0.0;
-  for (let m = 0; m < numSubLambdas; m++) {
-    const u = numSubLambdas === 1 ? 0 : (m / (numSubLambdas - 1)) * 2.0 - 1.0;
-    // Super-Gaussian flat-top filter transmission curve T(lambda)
-    const w = Math.exp(-0.5 * Math.pow(u * 1.45, 4.0));
-    const lamRatio = Math.max(1.0 + 0.5 * bw * u, 0.5);
-    weights.push(w);
-    scales.push(1.0 / lamRatio);
-    wSum += w;
-  }
-  for (let m = 0; m < numSubLambdas; m++) {
-    weights[m] = weights[m]! / Math.max(wSum, 1e-12);
+  const bands = bandMix.length > 0 ? bandMix : [{ wavelengthUm: bandCenterWavelengthUm, weight: 1 }];
+  const totalBandWeight = bands.reduce((sum, band) => sum + band.weight, 0);
+  for (const band of bands) {
+    const first = weights.length;
+    const samples = Math.max(3, Math.round((numSubLambdas * band.weight) / totalBandWeight));
+    let sampleWeight = 0.0;
+    for (let m = 0; m < samples; m++) {
+      const u = (m / (samples - 1)) * 2.0 - 1.0;
+      // Use a super-Gaussian passband around each contributing filter.
+      const weight = Math.exp(-0.5 * Math.pow(u * 1.45, 4.0));
+      const wavelength = band.wavelengthUm * (1.0 + 0.5 * bw * u);
+      weights.push(weight);
+      scales.push(bandCenterWavelengthUm / wavelength);
+      sampleWeight += weight;
+    }
+    for (let m = first; m < weights.length; m++) {
+      weights[m] = (weights[m]! * band.weight) / (sampleWeight * totalBandWeight);
+    }
   }
 
   let outSum = 0.0;
@@ -1087,7 +1101,7 @@ export function computePolychromaticBandPsf(
     for (let x = 0; x < n; x++) {
       const dx = x - c;
       let acc = 0.0;
-      for (let m = 0; m < numSubLambdas; m++) {
+      for (let m = 0; m < scales.length; m++) {
         const s = scales[m]!;
         // 2D Jacobian s^2 preserves flux at every sub-wavelength!
         acc += weights[m]! * (s * s) * sampleCenteredPsfBilinear(base.psf, n, dx * s, dy * s);
@@ -1101,6 +1115,22 @@ export function computePolychromaticBandPsf(
     out[i] = out[i]! * invSum;
   }
   return out;
+}
+
+function samplePsfPixel(
+  psf: Float32Array,
+  n: number,
+  x: number,
+  y: number,
+  apertureOffset: number,
+): number {
+  // Product two-point Gauss–Legendre quadrature over a unit square pixel.
+  return 0.25 * (
+    sampleCenteredPsfBilinear(psf, n, x - apertureOffset, y - apertureOffset) +
+    sampleCenteredPsfBilinear(psf, n, x + apertureOffset, y - apertureOffset) +
+    sampleCenteredPsfBilinear(psf, n, x - apertureOffset, y + apertureOffset) +
+    sampleCenteredPsfBilinear(psf, n, x + apertureOffset, y + apertureOffset)
+  );
 }
 
 /** Detector-derived atlas scale for seeing-dominated optics. Other atlases use Airy sampling. */
@@ -1121,6 +1151,7 @@ export function resolvePsfSpriteDetectorScaleArcsec(cam: PhysicalCameraConfig): 
 export function buildDualScaleFourierPsfSpriteRgba16(
   cam: PhysicalCameraConfig,
   bandWavelengthsUm: [number, number, number],
+  channelMix?: PsfChannelMix,
 ): Uint16Array<ArrayBuffer> {
   const n = PSF_SPRITE_TILE_PX; // 256
   const nOuterFft = 1024; // 1024x1024 outer Fraunhofer FFT -> >5.5 samples across spider vanes & +-210 screen-px unclipped reach!
@@ -1143,7 +1174,8 @@ export function buildDualScaleFourierPsfSpriteRgba16(
 
   const innerStepArcsec = screenPxArcsec * ((2.0 * PSF_INNER_HALF_SPAN_PX) / n); // 0.25 screen px
   const outerSpriteStepArcsec = screenPxArcsec * ((2.0 * PSF_OUTER_HALF_SPAN_PX) / n); // 1.50 screen px
-  const minEffLam = Math.max(Math.min(effLams[0], effLams[1], effLams[2]) * 0.86, 0.10);
+  const mixedWavelengths = channelMix?.flatMap((channel) => channel.map((band) => band.wavelengthUm)) ?? [];
+  const minEffLam = Math.max(Math.min(...effLams, ...mixedWavelengths) * 0.86, 0.10);
   const maxSafeStepInner = (0.44 * ((minEffLam * 1e-6) / dEff) * 206264.806247);
   const maxSafeStepOuter = (0.44 * ((minEffLam * 1e-6) / dEff) * 206264.806247);
   const effInnerStep = Math.min(innerStepArcsec, maxSafeStepInner);
@@ -1156,26 +1188,31 @@ export function buildDualScaleFourierPsfSpriteRgba16(
   const outerCam: PhysicalCameraConfig =
     cam.seeingFwhmArcsec > 0.05 ? { ...cam, seeingFwhmArcsec: 0.0 } : cam;
 
+  // Compute display optics before the one-pixel aperture integration below. The point raster
+  // supplies the centre of resolved stars, and instrument detector effects require calibration.
   const innerBands = [
-    computePolychromaticBandPsf(cam, effLams[0], n, effInnerStep, 7),
-    computePolychromaticBandPsf(cam, effLams[1], n, effInnerStep, 7),
-    computePolychromaticBandPsf(cam, effLams[2], n, effInnerStep, 7),
+    computePolychromaticBandPsf(cam, effLams[0], n, effInnerStep, 7, channelMix?.[0]),
+    computePolychromaticBandPsf(cam, effLams[1], n, effInnerStep, 7, channelMix?.[1]),
+    computePolychromaticBandPsf(cam, effLams[2], n, effInnerStep, 7, channelMix?.[2]),
   ] as const;
 
   const outerBands = [
-    computePolychromaticBandPsf(outerCam, effLams[0], nOuterFft, effOuterFftStep, 15),
-    computePolychromaticBandPsf(outerCam, effLams[1], nOuterFft, effOuterFftStep, 15),
-    computePolychromaticBandPsf(outerCam, effLams[2], nOuterFft, effOuterFftStep, 15),
+    computePolychromaticBandPsf(outerCam, effLams[0], nOuterFft, effOuterFftStep, 15, channelMix?.[0]),
+    computePolychromaticBandPsf(outerCam, effLams[1], nOuterFft, effOuterFftStep, 15, channelMix?.[1]),
+    computePolychromaticBandPsf(outerCam, effLams[2], nOuterFft, effOuterFftStep, 15, channelMix?.[2]),
   ] as const;
 
   // Exact Jacobian converting per-FFT-bin probability mass (`sum == 1.0`) to screen-pixel surface brightness (`px^-2`)
   const innerFftBinPxArea = Math.pow(effInnerStep / Math.max(screenPxArcsec, 1e-7), 2.0);
   const outerFftBinPxArea = Math.pow(effOuterFftStep / Math.max(screenPxArcsec, 1e-7), 2.0);
+  const apertureNode = 0.5 / Math.sqrt(3.0);
+  const innerApertureOffset = apertureNode * screenPxArcsec / effInnerStep;
+  const outerApertureOffset = apertureNode * screenPxArcsec / effOuterFftStep;
 
-  // Tight physical mirror-microroughness Racine/King scattering wing (zero wide veil or circular halo edge!)
-  const aureoleFrac = Math.min(Math.max(cam.aureoleEnergyFrac * 0.22, 0.0), 0.08);
-  const rCoreA = Math.max(cam.aureoleCorePx * 0.55, 1.6);
-  const gammaA = 1.62;
+  // Tight physical mirror-microroughness Racine/Sandin scattering wing (steep r^-4.9 falloff -> zero 144-px Petri-dish circle!)
+  const aureoleFrac = Math.min(Math.max(cam.aureoleEnergyFrac * 0.14, 0.0), 0.045);
+  const rCoreA = Math.max(cam.aureoleCorePx * 0.48, 1.4);
+  const gammaA = 2.45;
   const maxRatio2 = (PSF_OUTER_HALF_SPAN_PX * PSF_OUTER_HALF_SPAN_PX) / (rCoreA * rCoreA);
   const aureoleNorm =
     ((gammaA - 1.0) / (Math.PI * rCoreA * rCoreA)) /
@@ -1199,15 +1236,15 @@ export function buildDualScaleFourierPsfSpriteRgba16(
       const gx = dxTex * innerCoordScale;
       const gy = dyTex * innerCoordScale;
       const rVal =
-        ((1.0 - aureoleFrac) * (sampleCenteredPsfBilinear(innerBands[0], n, gx, gy) / innerFftBinPxArea) +
+        ((1.0 - aureoleFrac) * (samplePsfPixel(innerBands[0], n, gx, gy, innerApertureOffset) / innerFftBinPxArea) +
           aureoleIn * 1.05) *
         sbScale;
       const gVal =
-        ((1.0 - aureoleFrac) * (sampleCenteredPsfBilinear(innerBands[1], n, gx, gy) / innerFftBinPxArea) +
+        ((1.0 - aureoleFrac) * (samplePsfPixel(innerBands[1], n, gx, gy, innerApertureOffset) / innerFftBinPxArea) +
           aureoleIn) *
         sbScale;
       const bVal =
-        ((1.0 - aureoleFrac) * (sampleCenteredPsfBilinear(innerBands[2], n, gx, gy) / innerFftBinPxArea) +
+        ((1.0 - aureoleFrac) * (samplePsfPixel(innerBands[2], n, gx, gy, innerApertureOffset) / innerFftBinPxArea) +
           aureoleIn * 0.96) *
         sbScale;
 
@@ -1239,15 +1276,15 @@ export function buildDualScaleFourierPsfSpriteRgba16(
       const gx = dxTex * outerCoordScale;
       const gy = dyTex * outerCoordScale;
       const rVal =
-        ((1.0 - aureoleFrac) * (sampleCenteredPsfBilinear(outerBands[0], nOuterFft, gx, gy) / outerFftBinPxArea) * edgeTaper +
+        ((1.0 - aureoleFrac) * (samplePsfPixel(outerBands[0], nOuterFft, gx, gy, outerApertureOffset) / outerFftBinPxArea) * edgeTaper +
           aureoleOut * 1.05) *
         sbScale;
       const gVal =
-        ((1.0 - aureoleFrac) * (sampleCenteredPsfBilinear(outerBands[1], nOuterFft, gx, gy) / outerFftBinPxArea) * edgeTaper +
+        ((1.0 - aureoleFrac) * (samplePsfPixel(outerBands[1], nOuterFft, gx, gy, outerApertureOffset) / outerFftBinPxArea) * edgeTaper +
           aureoleOut) *
         sbScale;
       const bVal =
-        ((1.0 - aureoleFrac) * (sampleCenteredPsfBilinear(outerBands[2], nOuterFft, gx, gy) / outerFftBinPxArea) * edgeTaper +
+        ((1.0 - aureoleFrac) * (samplePsfPixel(outerBands[2], nOuterFft, gx, gy, outerApertureOffset) / outerFftBinPxArea) * edgeTaper +
           aureoleOut * 0.96) *
         sbScale;
 

@@ -10,7 +10,7 @@ from galaxy_jepa.splats.dust_volume import DustVolumeConfig
 from galaxy_jepa.splats.hierarchy import FourArySplatHierarchy
 from galaxy_jepa.splats.procedural import ProceduralGalaxyParams, generate_procedural_galaxy
 from galaxy_jepa.splats.renderer import RadiativeSplatRenderer
-from galaxy_jepa.splats.structs import CameraView, ObsUniform
+from galaxy_jepa.splats.structs import CameraView, ObsUniform, SplatComponent
 
 
 def _radial_profile(img_2d: np.ndarray, r_edges_px: np.ndarray) -> np.ndarray:
@@ -177,6 +177,46 @@ def test_dust_energy_balance_and_4slab_vs_64slab_across_inclinations() -> None:
     )
     miri_img = renderer.render(scene, cam_89, obs_miri).image_linear[2]
     assert float(miri_img[22:26, 14:34].mean()) > float(miri_img[4:10, 14:34].mean()) * 4.0
+
+
+@pytest.mark.unit
+@pytest.mark.invariant
+@pytest.mark.parametrize("archetype", [0, 1])
+def test_unequal_child_flux_preserves_rotated_parent_covariance(archetype: int) -> None:
+    hierarchy = FourArySplatHierarchy(eta_spread=0.30)
+    angle = 0.73
+    c, s = np.cos(angle), np.sin(angle)
+    rot = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+    quat = np.array([0.0, 0.0, np.sin(angle / 2), np.cos(angle / 2)])
+    centre = np.array([0.31, -0.18, 0.09])
+    axes = np.array([0.31, 0.12, 0.025])
+    intrinsic_luminosity = 2.0e-10
+
+    positions, scales, rotations, log_amp = hierarchy.synthesize_children_single(
+        seed=42,
+        key32=913,
+        parent_pos=centre,
+        parent_scale=axes,
+        parent_quat=quat,
+        parent_rotmat=rot,
+        parent_log_amp=float(np.log(np.expm1(intrinsic_luminosity))),
+        parent_u_spec=np.zeros(4),
+        parent_dn=0.0,
+        parent_cls=1,
+        parent_comp=int(SplatComponent.CLUMP),
+        parent_flags=archetype << 6,
+        parent_global_idx=0,
+    )
+    luminosities = np.logaddexp(0.0, log_amp.astype(np.float64))
+    assert np.ptp(luminosities) > 1e-12
+    assert luminosities.sum() == pytest.approx(intrinsic_luminosity, rel=1e-5, abs=0.0)
+    weights = luminosities / luminosities.sum()
+    np.testing.assert_allclose(weights @ positions, centre, atol=1e-7)
+    np.testing.assert_allclose(rotations, np.tile(quat, (4, 1)), atol=1e-7)
+    delta = positions - centre
+    between = (delta.T * weights) @ delta
+    within = rot @ np.diag(weights @ (scales**2)) @ rot.T
+    np.testing.assert_allclose(within + between, rot @ np.diag(axes**2) @ rot.T, atol=2e-7)
 
 
 @pytest.mark.unit

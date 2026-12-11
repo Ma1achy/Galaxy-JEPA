@@ -11,6 +11,16 @@ const ARCHETYPE_AGN_OUTFLOW: u32 = 5u;
 const TILE_SIZE_PX: u32 = 16u;
 // 4,096 sorted primitives per 16x16 tile packed as 32-bit (depth13 << 19 | idx19) in 16,384 B shared SRAM!
 const MAX_PRIMS_PER_TILE: u32 = 4096u;
+// Sort stores both the allocated capacity and the retained count in the same tile word.
+const TILE_CAPACITY_BITS: u32 = 13u;
+const TILE_CAPACITY_MASK: u32 = (1u << TILE_CAPACITY_BITS) - 1u;
+const TILE_PRIM_INDEX_BITS: u32 = 19u;
+const TILE_PRIM_INDEX_MASK: u32 = (1u << TILE_PRIM_INDEX_BITS) - 1u;
+
+fn pack_tile_entry(depth13: u32, prim_idx: u32) -> u32 {
+  // Leave the all-ones word available as bitonic sort padding.
+  return (min(depth13, 8190u) << TILE_PRIM_INDEX_BITS) | (prim_idx & TILE_PRIM_INDEX_MASK);
+}
 const SPIKE_MACRO_TILE_PX: u32 = 64u;
 
 // Dual-Cascade 3D Extinction Volume dimensions (Cascade 0: z in [1..30]; Cascade 1: z in [33..62])
@@ -105,7 +115,17 @@ struct ObsUniform {
   reserved0: vec4<f32>,       // x = proj_mode (0=orbit, 1=pinhole_fly), y = focal_px, z = near_clip, w = exposure_scale
   lens_cfg1: vec4<f32>,       // x = cos_lens_pa, y = sin_lens_pa, z = shear_g1, w = shear_g2
   sky_cfg: vec4<f32>,         // x = enable_deep_field, y = enable_mw_stars, z = spike_mode, w = spike_strength
-  counts_pad: vec4<u32>,      // x = num_splats, y = galaxy_seed, z = present_mode (0=lin, 1=disp), w = debug_mode
+  counts_pad: vec4<u32>,      // active slots, seed, presentation mode, debug or readback stage
+}
+
+fn camera_eye_world_3d(obs: ObsUniform) -> vec3<f32> {
+  let ref_orig = vec3<f32>(obs.inv_cam_r0.w, obs.inv_cam_r1.w, obs.inv_cam_r2.w);
+  if (obs.reserved0.x > 0.5) {
+    return ref_orig;
+  }
+  let focal_55 = 0.960491 * obs.screen_cfg.y;
+  let d_eye = focal_55 / max(obs.cam_r2.w, 1e-3);
+  return ref_orig + d_eye * obs.cam_r2.xyz;
 }
 
 fn unpack_u_scores(yz: vec2<f32>) -> vec4<f32> {
@@ -118,7 +138,11 @@ fn softplus_f32(x: f32) -> f32 {
   if (x > 20.0) {
     return x;
   }
-  return log(1.0 + exp(x));
+  let e = exp(x);
+  if (x < -8.0) {
+    return e * (1.0 + e * (-0.5 + e / 3.0));
+  }
+  return log(1.0 + e);
 }
 
 // Self-attenuation factor phi(tau) = (1 - exp(-tau)) / tau for homogeneous optical depth tau
@@ -273,7 +297,7 @@ fn eval_dust_filament_3d_tex(
   let f_norm = f_comb * inverseSqrt(var_sum);
   // Exact log-normal mean-preserving (`E[exp(sig*Z - 0.5*sig^2)] === 1.0`) close-range Mach-number contrast boost
   // (Federrath+08 supersonic molecular filaments at S4/S5 close zoom; 0 change at S1-S2 where log2_diam_px < 5.3!)
-  let close_mach = 1.0 + 0.58 * smoothstep(5.3, 7.6, log2_diam_px);
+  let close_mach = 1.0 + 0.58 * smoothstep(5.3, 7.6, log2_diam_px) + 0.24 * smoothstep(7.2, 9.2, log2_diam_px);
   let sig = 0.82 * close_mach * clamp(detail, 0.0, 1.38);
   return clamp(exp(sig * f_norm - 0.5 * sig * sig) * ridge_mult, 0.02, 6.0);
 }
@@ -598,14 +622,15 @@ fn conic_row_tile_span_i32(
 }
 
 // Slot 0 (`multi_cnt`): splats crossing >= 1 tile border (NEVER thinned per-tile, multiplier === 1.0 -> zero 16x16 seams!).
-// Slot 1 (`single_cnt`): splats strictly inside a single 16x16 tile (zero at all 4 tile borders; guaranteed star reserve -> zero in-disc star flicker!).
-const MAX_SINGLE_TILE_PRIMS: u32 = 640u;
+// Slot 1 (`single_cnt`): compact stars & sub-tile primitives (guaranteed 1024-star reserve -> zero in-disc star flicker!).
+const MAX_SINGLE_TILE_PRIMS: u32 = 1024u;
+const MAX_BRIGHT_SPIKE_CANDIDATES: u32 = 512u;
 
 fn compute_tile_budgets(cap: u32, multi_cnt: u32, single_cnt: u32) -> vec2<u32> {
   if (cap == 0u) {
     return vec2<u32>(0u, 0u);
   }
-  let star_reserve = min(single_cnt, min(MAX_SINGLE_TILE_PRIMS, cap >> 2u));
+  let star_reserve = min(single_cnt, min(MAX_SINGLE_TILE_PRIMS, cap >> 1u));
   let multi_keep = min(multi_cnt, cap - star_reserve);
   let single_keep = min(single_cnt, min(cap - multi_keep, MAX_SINGLE_TILE_PRIMS));
   return vec2<u32>(multi_keep, single_keep);

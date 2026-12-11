@@ -17,18 +17,48 @@
 @group(0) @binding(10) var t_ext3d: texture_3d<f32>;
 @group(0) @binding(11) var s_ext3d: sampler;
 
+fn emit_deterministic_spike_candidate(
+  idx: u32,
+  sp: RadiativeSplat3D,
+  cx_px: f32,
+  cy_px: f32,
+  col_norm: vec3<f32>,
+  f_tot: f32,
+) {
+  let id_tag = f32(idx & 255u) / 255.0;
+  let pay_base = 256u + idx * 4u;
+  atomicStore(&bright_spikes[pay_base + 0u], bitcast<u32>(cx_px));
+  atomicStore(&bright_spikes[pay_base + 1u], bitcast<u32>(cy_px));
+  atomicStore(&bright_spikes[pay_base + 2u], pack4x8unorm(vec4<f32>(col_norm, id_tag)));
+  atomicStore(&bright_spikes[pay_base + 3u], bitcast<u32>(f_tot));
+  // World-seed-locked 256-slot bucket + commutative atomicMax `(flux_u13 << 19) | idx19` (<= 8 storage buffers/stage!):
+  // 100% invariant to GPU thread scheduling, camera pan across screen grid lines, and dynamic slot packing!
+  var sh_sp = sp.seed_id
+    ^ (bitcast<u32>(sp.pos_pop.x) * 747796405u)
+    ^ (bitcast<u32>(sp.pos_pop.y) * 2891336453u)
+    ^ (bitcast<u32>(sp.pos_pop.z) * 277803737u);
+  sh_sp = ((sh_sp >> 16u) ^ sh_sp) * 0x45d9f3bu;
+  let sp_bucket = (sh_sp ^ (sh_sp >> 16u)) & 255u;
+  let flux_u13 = u32(clamp(round(log2(max(f_tot, 0.25)) * 512.0 + 1536.0), 1.0, 8191.0));
+  let sp_key = (flux_u13 << 19u) | (idx & 0x7ffffu);
+  atomicMax(&bright_spikes[sp_bucket], sp_key);
+}
+
+fn pack_tile_depth_and_rank(depth13: u32, sample_id: u32) -> u32 {
+  // Hash once per projected splat. For streamed children sample_id is the persistent seed.
+  var h = sample_id * 747796405u + 2891336453u;
+  h = ((h >> ((h >> 28u) + 4u)) ^ h) * 277803737u;
+  h ^= h >> 22u;
+  return depth13 | ((h & 0xffffu) << 13u);
+}
+
 // 6-Point Gauss-Legendre 3D Line-of-Sight Dust Transmittance T_los(eye -> pos_star) through Dual-Cascade t_ext3d.
 // Clipped analytically to Cascade-0 dust AABB so stars in front of the galaxy dust volume do ZERO 3D texture taps!
-fn march_star_los_transmittance_3d(pos_gal: vec3<f32>, pan_gal: vec3<f32>, is_pinhole: bool) -> vec3<f32> {
+fn march_star_los_transmittance_3d(pos_gal: vec3<f32>) -> vec3<f32> {
   if (obs.flux_cfg.w < 0.5 || obs.counts_pad.z == 0u || u_vol.casc0_center.w <= 1e-5) {
     return vec3<f32>(1.0);
   }
-  var eye_gal = pan_gal;
-  if (!is_pinhole) {
-    let focal_55 = 0.960491 * obs.screen_cfg.y;
-    let d_eye = focal_55 / max(obs.cam_r2.w, 1e-3);
-    eye_gal = pan_gal + d_eye * obs.cam_r2.xyz;
-  }
+  let eye_gal = camera_eye_world_3d(obs);
   let to_star = pos_gal - eye_gal;
   let d_star = length(to_star);
   if (d_star <= 1e-5) {
@@ -241,6 +271,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let pop_u = bitcast<u32>(sp.pos_pop.w);
   let comp = (pop_u >> 8u) & 0xfu;
   let prov = (pop_u >> 12u) & 3u;
+  let seed_id = sp.seed_id;
+  let sample_id = select(idx, seed_id, prov >= 2u);
   let flags = (pop_u >> 14u) & 0x3FFFFu;
   let is_dust_emit = (flags & 1u) != 0u;
   let is_fg_star = (flags & 2u) != 0u;
@@ -295,7 +327,9 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let mu_v = vec3<f32>(dot(r0, p_rel), dot(r1, p_rel), dot(r2, p_rel));
 
   let is_pinhole = obs.reserved0.x > 0.5;
-  let is_fg_2d = is_fg_star && !is_pinhole;
+  // Never force `depth13 = 0u` on 3D stars: every star (in-galaxy or placed 3D star) sorts at its true 3D view depth
+  // in BOTH Orbit and Fly modes so foreground 3D galaxy dust clouds genuinely obscure & redden stars behind them!
+  let is_fg_2d = false;
   let persp = obs.screen_cfg.z;
   let w_scr = obs.screen_cfg.x;
   let h_scr = obs.screen_cfg.y;
@@ -346,52 +380,56 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     let cx_px_s = obs.cam_r0.w + mu_v.x * s_eff_s;
     let cy_px_s = obs.cam_r1.w + mu_v.y * s_eff_s;
     let disp_psf_s = select(0.0, obs.screen_cfg.w, present_mode == 1u);
-    let psf_var_px_s = 0.22 + 0.14 * disp_psf_s * disp_psf_s;
-    let inv_var_px_s = 1.0 / max(psf_var_px_s, 0.08);
+    // Exact optical Airy core sigma_psf_px (`0.36 px` diffraction-limited space telescope -> integrated analytically over
+    // each `[x-0.5, x+0.5] x [y-0.5, y+0.5]` detector pixel via telescoping `erf` in `tile-radiative-raster.wgsl`!):
+    // Guarantees BOTH razor-sharp 1-px space-telescope crispness AND exact 100.000% discrete pixel sum invariance (zero twinkling!).
+    let psf_var_px_s = 0.13 + 0.14 * disp_psf_s * disp_psf_s;
+    let inv_sqrt2_sig_s = inverseSqrt(max(2.0 * psf_var_px_s, 0.04));
 
-    let norm_2d = (s_eff_s * s_eff_s * near_fade) / (6.28318530718 * base256 * base256 * psf_var_px_s);
-    let star_flux_2d = flux_obs_eff * norm_2d;
-    // Keep `peak_flux_unw_s` & `q_max_s` from `star_flux_2d` because Pass 5 (`tile-radiative-raster.wgsl`) already
-    // attenuates `POINT_STAR` cores by exact front-to-back `trans_rgb` (zero double-extinction or radius shrinkage!).
-    let peak_flux_unw_s = max(star_flux_2d.x, max(star_flux_2d.y, star_flux_2d.z)) * inv_w_lod;
+    // Smooth ultra-close L0 association-clump handoff (`present_mode == 1u` & `s_eff_s > 4200` only -> 100.00% S1-S4 & Mode-0/2 flux parity!):
+    // Only stars within `< 0.25 h_R` of the pinhole camera yield gently to L6+ parsec octree stars while keeping rich S5 near-field contrast!
+    var l0_close_atten = 1.0;
+    if (present_mode == 1u && is_gal_point_star && hier_lvl == 0u && comp != 0u && s_eff_s > 4200.0) {
+      let over_s = max(s_eff_s / 4200.0 - 1.0, 0.0);
+      l0_close_atten = 1.0 / (1.0 + pow(over_s, 1.05));
+    }
+
+    // Store total 2D screen-pixel integrated star flux `F_tot_2d` (in nMgy * px):
+    // `tile-radiative-raster.wgsl` multiplies `F_tot_2d` by the exact unit-sum 2D pixel-box `erf` fraction `p_box_x * p_box_y`!
+    let tot_2d_scale = (s_eff_s * s_eff_s * near_fade * l0_close_atten) / (base256 * base256);
+    let star_tot_flux_2d = flux_obs_eff * tot_2d_scale;
+    let star_peak_est = star_tot_flux_2d / (6.28318530718 * max(psf_var_px_s, 0.20));
+    let peak_flux_unw_s = max(star_peak_est.x, max(star_peak_est.y, star_peak_est.z)) * inv_w_lod;
     if (peak_flux_unw_s < eps_cut * 0.15) {
       tile_bounds[idx] = vec4<u32>(0u, 0u, 0u, 0u);
       return;
     }
 
-    let q_max_s = clamp(2.0 * log(max(peak_flux_unw_s, 1e-12) / eps_cut), 4.5, 6.8);
-    let ext_s = max(sqrt(q_max_s * psf_var_px_s) * 1.10, 1.30);
+    let q_max_s = clamp(2.0 * log(max(peak_flux_unw_s, 1e-12) / eps_cut), 4.5, 7.5);
+    let ext_s = max(sqrt(q_max_s * psf_var_px_s) + 0.65, 1.85);
 
     // Unified mode-invariant post-extinction Fourier-optics PSF sprite / diffraction spike queue:
-    // Only marches 3D dust `t_ext3d` for candidate bright stars (`pre_peak > sp_lo`), then gates & scales PSF/spikes
-    // strictly by TRUE UNCLAMPED f32 post-extinction integrated star flux (`f_tot_post`)!
+    // Collects up to `MAX_BRIGHT_SPIKE_CANDIDATES` (2048) candidates, ranked deterministically in `build_spike_tile_masks`!
     if (debug_mode == 0u && cx_px_s >= -188.0 && cx_px_s <= w_scr + 188.0 && cy_px_s >= -188.0 && cy_px_s <= h_scr + 188.0) {
-      let disp_pre = star_flux_2d * 1.363 * obs.display_weights.xyz * max(obs.display_weights.w, 1e-4);
+      let disp_pre = star_tot_flux_2d * obs.display_weights.xyz * max(obs.display_weights.w, 1e-4);
       let pre_peak = max(disp_pre.x, max(disp_pre.y, disp_pre.z));
-      // `comp == 0u` (`BULGE` + `ARCHETYPE_POINT_STAR`) is the Active Galactic Nucleus / Quasar core (`star-clusters.ts:99000`)!
-      let is_agn_point = is_gal_point_star && comp == 0u;
-      let sp_lo = select(select(360.0, 5.5, is_agn_point), 3.2, is_fg_star);
-      let sp_hi = select(select(820.0, 16.0, is_agn_point), 8.5, is_fg_star);
+      // AGN centres use the active-nucleus spectral class within the bulge component.
+      // Resolved bulge stars have the ordinary stellar class and share the stellar threshold.
+      let is_agn_point = is_gal_point_star && comp == 0u && (pop_u & 0xffu) == 2u;
+      // Unified physical integrated-flux threshold across ALL 3D stars:
+      // genuinely luminous stars sprout smooth Fraunhofer spikes & HDR bloom while faint stars stay crisp 1-px pixel-integrated points!
+      let sp_lo = select(select(34.0, 6.0, is_agn_point), 12.0, is_fg_star);
+      let sp_hi = select(select(96.0, 17.0, is_agn_point), 38.0, is_fg_star);
       if (pre_peak > sp_lo) {
-        let t_los_star = march_star_los_transmittance_3d(pos, pan, is_pinhole);
+        let t_los_star = march_star_los_transmittance_3d(pos);
         let disp_rgb = disp_pre * t_los_star;
         let app_peak = max(disp_rgb.x, max(disp_rgb.y, disp_rgb.z));
         if (app_peak > sp_lo) {
           let sp_ramp = smoothstep(sp_lo, sp_hi, app_peak);
-          // Integrated 2D display flux F_tot = 2 * pi * sigma^2 * app_peak (full f32 range -> true 10^4x dynamic range spikes!)
-          let fg_prom = select(select(1.0, 34.0, is_agn_point), 2.8, is_fg_star);
-          let f_tot_post = app_peak * (6.2831853 * psf_var_px_s) * sp_ramp * fg_prom;
+          let f_tot_post = app_peak * sp_ramp;
           if (f_tot_post > 0.5) {
-            let sp_slot = atomicAdd(&bright_spikes[0], 1u);
-            if (sp_slot < 256u) {
-              let col_norm = clamp(disp_rgb / max(app_peak, 1e-5), vec3<f32>(0.0), vec3<f32>(1.0));
-              let signed_flux = select(f_tot_post, -f_tot_post, is_fg_star);
-              let base_s = 1u + sp_slot * 4u;
-              atomicStore(&bright_spikes[base_s + 0u], bitcast<u32>(cx_px_s));
-              atomicStore(&bright_spikes[base_s + 1u], bitcast<u32>(cy_px_s));
-              atomicStore(&bright_spikes[base_s + 2u], pack4x8unorm(vec4<f32>(col_norm, 1.0)));
-              atomicStore(&bright_spikes[base_s + 3u], bitcast<u32>(signed_flux));
-            }
+            let col_norm = clamp(disp_rgb / max(app_peak, 1e-5), vec3<f32>(0.0), vec3<f32>(1.0));
+            emit_deterministic_spike_candidate(idx, sp, cx_px_s, cy_px_s, col_norm, f_tot_post);
           }
         }
       }
@@ -411,23 +449,25 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
       return;
     }
 
+    // Keep point stars in the protected pool as they cross a tile boundary.
+    // Only truly single-tile stars may receive the tile's local flux multiplier.
+    let prio_tag_s = 2u;
     let is_single_s = (utx0_s == utx1_s) && (uty0_s == uty1_s);
-    let prio_tag_s = select(1u, 2u, is_single_s);
     let single_bit_s = select(0u, 1u << 23u, is_single_s);
     let arch_flags_s = ARCHETYPE_POINT_STAR | ((flags & 0x7fffu) << 8u) | single_bit_s;
     proj_prims[idx] = TileProjectedPrim(
-      vec4<f32>(cx_px_s, cy_px_s, inv_var_px_s, q_max_s),
+      vec4<f32>(cx_px_s, cy_px_s, inv_sqrt2_sig_s, ext_s * ext_s),
       vec4<f32>(0.0),
       vec4<f32>(0.0),
       vec4<f32>(0.0),
-      vec4<f32>(star_flux_2d, bitcast<f32>(arch_flags_s)),
+      vec4<f32>(star_tot_flux_2d, bitcast<f32>(arch_flags_s)),
     );
 
     let depth13_s = encode_view_depth13(select(mu_v.z, depth_sort_s, is_pinhole), is_pinhole, is_fg_2d);
     tile_bounds[idx] = vec4<u32>(
       pack_tile_i16(utx0_s) | (pack_tile_i16(uty0_s) << 16u),
       pack_tile_i16(utx1_s) | (pack_tile_i16(uty1_s) << 16u),
-      depth13_s | 0x80000000u,
+      pack_tile_depth_and_rank(depth13_s, sample_id),
       prio_tag_s,
     );
 
@@ -755,48 +795,57 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let diam_px = max(2.0 * s_max_conv * s_eff, 1.0);
   let log2_q8 = u32(clamp(round(log2(diam_px) * 16.0), 0.0, 255.0));
 
-  // Global telescope Fourier-optics PSF / diffraction-spike / saturation admission for ALL compact light-emitting
-  // 3D splat archetypes (AGN/Seyfert nuclei, compact OB super-star-clusters, globular clusters, compact Wolf-Rayet
-  // H II cores, and compact distant galaxy nuclei!), attenuated by exact 3D midplane-stratified `t_ext3d` optical depth!
+  // Global telescope Fourier-optics PSF / diffraction-spike / saturation admission for compact light-emitting
+  // 3D splat cores (compact OB super-star-clusters, globular clusters, and compact Wolf-Rayet H II cores; note
+  // point AGN nuclei are already `ARCHETYPE_POINT_STAR` above, while extended 3D `ARCHETYPE_AGN_OUTFLOW` gas clouds
+  // must NEVER sprout point-star spikes!), projected at exact 3D camera centre `(cx_emit_px, cy_emit_px)` and
+  // attenuated by exact 3D midplane-stratified `t_ext3d` optical depth!
+  let is_compact_emitter = archetype == ARCHETYPE_STAR_CLUSTER || archetype == ARCHETYPE_HII_NEBULA;
   if (
     present_mode == 1u &&
     debug_mode == 0u &&
     !is_dust_ext &&
+    is_compact_emitter &&
     can_use_conic &&
-    diam_px <= 10.5 &&
-    cx_bound_px >= -160.0 &&
-    cx_bound_px <= w_scr + 160.0 &&
-    cy_bound_px >= -160.0 &&
-    cy_bound_px <= h_scr + 160.0
+    diam_px <= 8.5
   ) {
-    let disp_tot_pre = flux_obs_nmgy * obs.display_weights.xyz * max(obs.display_weights.w, 1e-4);
-    let pre_tot_peak = max(disp_tot_pre.x, max(disp_tot_pre.y, disp_tot_pre.z));
-    // AGN bicone knots & compact super-star-clusters / Wolf-Rayet H II knots diffract cleanly whenever compact surface brightness is high
-    let is_agn_or_ssc = archetype == ARCHETYPE_AGN_OUTFLOW || archetype == ARCHETYPE_STAR_CLUSTER;
-    let c_thresh_lo = select(34.0, 8.5, is_agn_or_ssc);
-    let c_thresh_hi = select(95.0, 26.0, is_agn_or_ssc);
-    let compact_w = smoothstep(10.5, 2.2, diam_px);
-    if (pre_tot_peak * compact_w > c_thresh_lo) {
-      let t_los_c = march_star_los_transmittance_3d(pos, pan, is_pinhole);
-      let disp_tot_post = disp_tot_pre * t_los_c;
-      let post_tot_peak = max(disp_tot_post.x, max(disp_tot_post.y, disp_tot_post.z)) * compact_w;
-      if (post_tot_peak > c_thresh_lo) {
-        let c_ramp = smoothstep(c_thresh_lo, c_thresh_hi, post_tot_peak);
-        let agn_prom = select(1.8, 3.8, is_agn_or_ssc);
-        let f_tot_emit = post_tot_peak * c_ramp * agn_prom;
-        if (f_tot_emit > 1.0) {
-          let sp_slot_c = atomicAdd(&bright_spikes[0], 1u);
-          if (sp_slot_c < 256u) {
+    var s_center_px = obs.cam_r2.w * k_persp;
+    var center_front = true;
+    if (is_pinhole) {
+      let near_c = max(obs.reserved0.z, 1.5e-4);
+      center_front = (-mu_v.z) > near_c;
+      s_center_px = max(obs.reserved0.y, 16.0) / max(-mu_v.z, near_c);
+    }
+    let cx_emit_px = obs.cam_r0.w + mu_v.x * s_center_px;
+    let cy_emit_px = obs.cam_r1.w + mu_v.y * s_center_px;
+    if (
+      center_front &&
+      cx_emit_px >= -160.0 &&
+      cx_emit_px <= w_scr + 160.0 &&
+      cy_emit_px >= -160.0 &&
+      cy_emit_px <= h_scr + 160.0
+    ) {
+      let disp_tot_pre = flux_obs_nmgy * obs.display_weights.xyz * max(obs.display_weights.w, 1e-4);
+      let pre_tot_peak = max(disp_tot_pre.x, max(disp_tot_pre.y, disp_tot_pre.z));
+      let is_ssc = archetype == ARCHETYPE_STAR_CLUSTER;
+      let c_thresh_lo = select(38.0, 9.5, is_ssc);
+      let c_thresh_hi = select(105.0, 28.0, is_ssc);
+      let compact_w = smoothstep(8.5, 2.2, diam_px);
+      if (pre_tot_peak * compact_w > c_thresh_lo) {
+        let t_los_c = march_star_los_transmittance_3d(pos);
+        let disp_tot_post = disp_tot_pre * t_los_c;
+        let post_tot_peak = max(disp_tot_post.x, max(disp_tot_post.y, disp_tot_post.z)) * compact_w;
+        if (post_tot_peak > c_thresh_lo) {
+          let c_ramp = smoothstep(c_thresh_lo, c_thresh_hi, post_tot_peak);
+          let ssc_prom = select(1.6, 3.4, is_ssc);
+          let f_tot_emit = post_tot_peak * c_ramp * ssc_prom;
+          if (f_tot_emit > 1.0) {
             let col_c = clamp(
               disp_tot_post / max(max(disp_tot_post.x, max(disp_tot_post.y, disp_tot_post.z)), 1e-5),
               vec3<f32>(0.0),
               vec3<f32>(1.0),
             );
-            let base_c = 1u + sp_slot_c * 4u;
-            atomicStore(&bright_spikes[base_c + 0u], bitcast<u32>(cx_bound_px));
-            atomicStore(&bright_spikes[base_c + 1u], bitcast<u32>(cy_bound_px));
-            atomicStore(&bright_spikes[base_c + 2u], pack4x8unorm(vec4<f32>(col_c, 1.0)));
-            atomicStore(&bright_spikes[base_c + 3u], bitcast<u32>(f_tot_emit));
+            emit_deterministic_spike_candidate(idx, sp, cx_emit_px, cy_emit_px, col_c, f_tot_emit);
           }
         }
       }
@@ -807,7 +856,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let prio_tag = select(1u, 2u, is_single);
   let single_bit = select(0u, 1u << 23u, is_single);
 
-  let phase_u = sp.seed_id ^ (idx * 747796405u + obs.counts_pad.y);
+  // A streamed cloud can move between slots without changing its physical turbulence phase.
+  let phase_u = seed_id ^ (sample_id * 747796405u + obs.counts_pad.y);
   // Pack exact pixel AABB into unused bits of `a_row1.w` (xmin/xmax i16) & `arch_flags_u` bits 3..22 (ymin4/ymax4 10b each, covering 0..4092 px Retina/4K!),
   // packing `(kappa_v_vol, micro_detail)` into `a_row0.w` via `pack2x16float` (zero struct layout change, 90% sub-tile reject!)
   let px_min_i = clamp(i32(floor(cx_bound_px - ext_x)), -8192, 16383);
@@ -842,7 +892,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   tile_bounds[idx] = vec4<u32>(
     pack_tile_i16(utx0) | (pack_tile_i16(uty0) << 16u),
     pack_tile_i16(utx1) | (pack_tile_i16(uty1) << 16u),
-    depth13_c | 0x80000000u,
+    pack_tile_depth_and_rank(depth13_c, sample_id),
     b_word,
   );
 

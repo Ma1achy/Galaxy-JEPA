@@ -7,7 +7,12 @@ import {
   type CameraState,
 } from '../../rosse-core/camera';
 import { pcg4d } from '../../rosse-core/rng';
-import { evaluateDynamicalMerger, isDynamicalMergerEnabled, type EvaluatedMergerState } from '../sim/merger-sim';
+import {
+  evaluateDynamicalMerger,
+  isDynamicalMergerEnabled,
+  sampleMergerLagrangianSheet,
+  type EvaluatedMergerState,
+} from '../sim/merger-sim';
 import {
   RADIATIVE_SPLAT_3D_FLOATS,
   SplatArchetype,
@@ -100,6 +105,19 @@ function maxPhysicalStarLum1e6LsunR(logAge: number): number {
   return 0.060 + 0.42 * t * t;
 }
 
+/**
+ * Continuous 3.5-decade Kroupa/Chabrier + RGB-tip / AGB / OB-supergiant power-law stellar luminosity draw:
+ * spans ~3,000:1 between the abundant faint main-sequence/subgiant carpet and rare supergiant beacons so stars
+ * NEVER cluster at a single uniform apparent brightness or size at any viewing distance!
+ */
+function sampleStarPowerLawLf(uLf: number, logAge: number): number {
+  const u = Math.min(Math.max(uLf, 0.0), 1.0);
+  const beacon = u > 0.962 ? 8.5 * Math.pow((u - 0.962) / 0.038, 2.25) : 0.0;
+  const giant = 1.65 * Math.pow(u, 5.2);
+  const subgiant = 0.52 * Math.pow(u, 1.95);
+  return maxPhysicalStarLum1e6LsunR(logAge) * (0.035 + subgiant + giant + beacon);
+}
+
 // Precomputed 32^3 3D merger tracer density/SF/dust lookup volume (built in <0.25ms on setModel)
 const MERGER_GRID_N = 32;
 const MERGER_GRID_BOUND = 4.6;
@@ -156,26 +174,43 @@ function buildMergerDensityVolume(
     }
   };
 
-  for (let i = 0; i < mState.tracers.length; i++) {
-    const tr = mState.tracers[i]!;
-    const isTdg = tr.tidalStretch > 2.2;
-    const isArm = tr.role === 2 && tr.tidalStretch < 1.48;
-    const sfW = isDry ? 0 : (isTdg ? 1.1 : isArm ? 0.75 : 0.12) * knotsCont;
-    splatToGrid(tr.x, tr.y, tr.z, 0.085, sfW * 0.085, 0.0);
+  // 1. Splat smooth progenitor spheroid cores directly (zero elliptical tracer shot-noise!)
+  for (let gIdx = 0 as 0 | 1; gIdx <= 1; gIdx = (gIdx + 1) as 0 | 1) {
+    const G = mState.gals[gIdx];
+    const core = gIdx === 0 ? mState.core0 : mState.core1;
+    const bW = G.mass * G.bulgeFrac * 1.35;
+    splatToGrid(core[0], core[1], core[2], bW, 0.0, 0.0);
   }
+
+  // 2. Splat continuous 2D Lagrangian stellar phase-sheet quads (skipping isolated torn outliers!)
+  for (let sIdx = 0; sIdx < mState.sheets.length; sIdx++) {
+    const sh = mState.sheets[sIdx]!;
+    const nQuads = Math.max(1, sh.nR - 1) * sh.nPhi;
+    for (let qIdx = 0; qIdx < nQuads; qIdx++) {
+      const pt = sampleMergerLagrangianSheet(sh, qIdx, 0.5, 0.5, mState.scaleFactor);
+      if (pt.torn) continue;
+      const wQ = (sh.quadLumWeight[qIdx] ?? 0.5) * 0.12;
+      // Outer stretched stellar tails carry ZERO diffuse SF so dynamic octree refinement never makes confetti puffs!
+      const sfArm = !isDry && pt.tidalStretch < 1.38 ? pt.armWeight * 0.45 * knotsCont : 0.0;
+      splatToGrid(pt.x, pt.y, pt.z, wQ, wQ * sfArm, 0.0);
+    }
+  }
+
+  // 3. Splat collisional sticky-gas shock lanes & self-gravitating TDGs for localized SF & dust!
   for (let i = 0; i < mState.gasTracers.length; i++) {
     const tr = mState.gasTracers[i]!;
-    splatToGrid(tr.x, tr.y, tr.z, 0.04, 0.09 * knotsCont, 0.14 * p.dust);
-  }
-  if (!isDry && mState.overlapStrength > 0.05) {
-    splatToGrid(
-      mState.overlapCentre[0],
-      mState.overlapCentre[1],
-      mState.overlapCentre[2],
-      1.6 * mState.overlapStrength,
-      2.4 * mState.overlapStrength * Math.max(knotsCont, 0.35),
-      2.6 * mState.overlapStrength * p.dust,
-    );
+    const outerSuppress = tr.tidalStretch > 1.55 && !tr.isTdg && tr.shock < 0.08 ? 0.08 : 1.0;
+    const sfShock =
+      isDry
+        ? 0.0
+        : (0.12 + 1.85 * tr.shock + (tr.isTdg ? 1.65 : 0.0) + (tr.inNuclearInflow ? 1.15 : 0.0)) *
+          knotsCont *
+          outerSuppress;
+    const duShock =
+      (0.10 + 0.42 * Math.min(tr.shock, 1.5) + (tr.inNuclearInflow ? 0.25 : 0.0)) *
+      p.dust *
+      outerSuppress;
+    splatToGrid(tr.x, tr.y, tr.z, 0.045, sfShock * 0.10, duShock);
   }
 
   return { dens, sf, dust, c0: mState.core0, c1: mState.core1 };
@@ -455,7 +490,6 @@ export interface PrefetchedStarfieldCell {
 interface CachedCellEntry {
   block: Float32Array;
   sourceAnchors?: Int32Array;
-  stamp: number;
 }
 
 export class CameraStarfieldRefiner {
@@ -470,7 +504,6 @@ export class CameraStarfieldRefiner {
 
   private readonly cellCache = new Map<number, CachedCellEntry>();
   private readonly maxCachedCells = 4096;
-  private cacheStamp = 1;
   private refineTick = 0;
   private readonly cellDeferredKeys = new Set<number>();
   private readonly cellBornTick = new Map<number, number>();
@@ -604,7 +637,9 @@ export class CameraStarfieldRefiner {
         let fy = baseFy;
         let fz = baseFz;
         if (!isOrthoOnly) {
-          const wRemote = smoothstep01(0.35 * cs, 1.25 * cs, dGalEye);
+          // Lock octree shells strictly to camera eye (`wRemote == 0`) anywhere inside or near the galaxy disc (`dGalEye <= 1.15 * cs`),
+          // guaranteeing 100% SO(3) camera-look rotation invariance and zero octree focus-jump star popping!
+          const wRemote = smoothstep01(1.15 * cs, 2.40 * cs, dGalEye);
           const tFocus = wRemote * tRayTarget;
           fx = eyeX + tFocus * fwdX;
           fy = eyeY + tFocus * fwdY;
@@ -809,6 +844,25 @@ export class CameraStarfieldRefiner {
     const knotsCont = Math.min(Math.max(p.knots, 0.0), 1.0);
     const bulgeShare = ctx.wEllip * (1.0 - 0.45 * polar) + (1.0 - ctx.wEllip) * p.bulge * 0.30;
 
+    let mergerGasStarCdf: Float64Array | null = null;
+    if (dynMerger && dynMerger.gasTracers.length > 0) {
+      const gt = dynMerger.gasTracers;
+      mergerGasStarCdf = new Float64Array(gt.length);
+      let acc = 0.0;
+      for (let k = 0; k < gt.length; k++) {
+        const tr = gt[k]!;
+        const outerFade = tr.tidalStretch > 1.50 && !tr.isTdg && tr.shock < 0.08 ? 0.04 : 1.0;
+        const wG =
+          (0.16 + 3.4 * tr.shock + (tr.isTdg ? 2.8 : 0.0) + (tr.inNuclearInflow ? 1.8 : 0.0)) *
+          Math.min(Math.max(tr.gasDens * 0.55, 0.35), 2.5) *
+          outerFade;
+        acc += Math.max(wG, 1e-5);
+        mergerGasStarCdf[k] = acc;
+      }
+      const inv = 1.0 / Math.max(acc, 1e-9);
+      for (let k = 0; k < gt.length; k++) mergerGasStarCdf[k] = mergerGasStarCdf[k]! * inv;
+    }
+
     for (let i = 0; i < nStars; i++) {
       const [h0, h1, h2, h3] = pcg4d(seed, STREAM_OCTREE_BASE, i, 0);
       const [h4, h5, h6, h7] = pcg4d(seed, STREAM_OCTREE_BASE, i, 1);
@@ -827,33 +881,73 @@ export class CameraStarfieldRefiner {
       let logZ = 0.0;
       let comp: number = SplatComponent.DISC;
 
-      if (dynMerger && dynMerger.tracers.length > 0) {
-        const tr = dynMerger.tracers[(i * 19 + 7) % dynMerger.tracers.length]!;
-        const G = dynMerger.gals[tr.gal];
+      if (dynMerger) {
         const sc = dynMerger.scaleFactor;
-        x = tr.x + g1 * 0.028 * sc;
-        y = tr.y + g2 * 0.028 * sc;
-        z = tr.z + (u3 - 0.5) * 0.035 * sc;
-        if (G.type === 'elliptical' || tr.role === 0) {
-          age = 9.85 + 0.25 * u3;
-          w = 0.08 + 0.14 * u0;
-          comp = SplatComponent.BULGE;
-        } else {
-          // Aged ivory outer tidal tails except TDG tips; intense young starbursts in overlap & inner arms!
-          const dOv = Math.hypot(
-            tr.x - dynMerger.overlapCentre[0],
-            tr.y - dynMerger.overlapCentre[1],
-            tr.z - dynMerger.overlapCentre[2],
-          ) / Math.max(sc, 0.25);
-          const inOv = dynMerger.overlapStrength * Math.exp(-Math.pow(dOv / 0.55, 2));
-          const isYoungLoc = (tr.role === 2 && tr.tidalStretch < 1.48) || tr.tidalStretch > 2.2 || inOv > 0.35;
-          const youngProb = isYoungLoc ? 0.65 * Math.max(knotsCont, 0.25) : 0.12 * knotsCont;
-          age = u0 < youngProb ? 6.42 + 1.15 * (u0 / Math.max(youngProb, 1e-3)) : 8.55 + 1.35 * u3;
-          const lumCap = maxPhysicalStarLum1e6LsunR(age);
-          w = lumCap * (0.25 + 2.2 * Math.pow(u2, 2.8));
+        const youngGasShare =
+          mergerGasStarCdf && dynMerger.gasTracers.length > 0
+            ? 0.42 * Math.max(knotsCont, 0.16)
+            : 0.0;
+        if (mergerGasStarCdf && u0 < youngGasShare) {
+          // Young sapphire OB supergiants sampled strictly along shocked gas filaments, arms & TDG condensations!
+          const uPick = u0 / Math.max(youngGasShare, 1e-5);
+          let lo = 0;
+          let hi = mergerGasStarCdf.length - 1;
+          while (lo < hi) {
+            const mid = (lo + hi) >> 1;
+            if (mergerGasStarCdf[mid]! < uPick) lo = mid + 1;
+            else hi = mid;
+          }
+          const tr = dynMerger.gasTracers[lo]!;
+          const segOk = tr.segLen <= 0.36 * sc;
+          const bx = segOk ? tr.x + u1 * (tr.nextX - tr.x) : tr.x;
+          const by = segOk ? tr.y + u1 * (tr.nextY - tr.y) : tr.y;
+          const bz = segOk ? tr.z + u1 * (tr.nextZ - tr.z) : tr.z;
+          x = bx + g1 * 0.017 * sc;
+          y = by + g2 * 0.017 * sc;
+          z = bz + (u3 - 0.5) * 0.018 * sc;
+          age = tr.shock > 0.25 || tr.isTdg ? 6.38 + 0.72 * u3 : 6.55 + 1.05 * u3;
+          w = sampleStarPowerLawLf(u2, age);
           comp = tr.tidalStretch > 1.5 ? SplatComponent.TIDAL : SplatComponent.DISC;
+          logZ = tr.gal === 0 ? 0.02 : -0.20;
+        } else {
+          // Older disc / tidal-tail / bulge RGB & AGB giants sampled continuously from Lagrangian sheets & MGE cores!
+          const uRem = (u0 - youngGasShare) / Math.max(1.0 - youngGasShare, 1e-5);
+          const qFrac = dynMerger.gals[1].mass / (1.0 + dynMerger.gals[1].mass);
+          const gIdx: 0 | 1 = ((i * 0.61803398875) % 1.0) < qFrac ? 1 : 0;
+          const G = dynMerger.gals[gIdx];
+          const core = gIdx === 0 ? dynMerger.core0 : dynMerger.core1;
+          const sh = dynMerger.sheets.find((s) => s.gal === gIdx);
+          if (!sh || G.type === 'elliptical' || uRem < G.bulgeFrac) {
+            let shIdx = 0;
+            while (shIdx < mgeCdf.length - 1 && u1 > mgeCdf[shIdx]!) shIdx++;
+            const sig = mgeShells[shIdx]!.sigma * Math.sqrt(G.mass) * sc * 0.92;
+            const gZ = boxMullerF32(u2, Math.max(u3, 1e-6));
+            x = core[0] + g1 * sig;
+            y = core[1] + g2 * sig * 0.88;
+            z = core[2] + gZ * sig * 0.78;
+            age = 9.82 + 0.28 * u3;
+            w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age);
+            comp = SplatComponent.BULGE;
+            logZ = gIdx === 0 ? 0.06 : -0.16;
+          } else {
+            const uSheet = (uRem - G.bulgeFrac) / Math.max(1.0 - G.bulgeFrac, 1e-5);
+            let lo = 0;
+            let hi = sh.quadCdf.length - 1;
+            while (lo < hi) {
+              const mid = (lo + hi) >> 1;
+              if (sh.quadCdf[mid]! < uSheet) lo = mid + 1;
+              else hi = mid;
+            }
+            const pt = sampleMergerLagrangianSheet(sh, lo, u1, u2, sc);
+            x = pt.x + pt.nx * (g1 * 0.011 * sc);
+            y = pt.y + pt.ny * (g1 * 0.011 * sc);
+            z = pt.z + pt.nz * (g1 * 0.011 * sc);
+            age = pt.tidalStretch > 1.38 ? 8.85 + 1.15 * u3 : 8.45 + 1.35 * u3 - 0.55 * pt.armWeight;
+            w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age) * (pt.torn ? 0.35 : 1.0);
+            comp = pt.tidalStretch > 1.45 ? SplatComponent.TIDAL : SplatComponent.DISC;
+            logZ = gIdx === 0 ? 0.02 : -0.20;
+          }
         }
-        logZ = tr.gal === 0 ? 0.02 : -0.2;
       } else if (u0 < bulgeShare) {
         let shIdx = 0;
         while (shIdx < mgeCdf.length - 1 && u1 > mgeCdf[shIdx]!) shIdx++;
@@ -870,7 +964,7 @@ export class CameraStarfieldRefiner {
         z = lz;
         age = 9.82 + 0.28 * u3;
         logZ = Math.max(-1.2, 0.14 - 0.24 * Math.log10(Math.max(sig / rEffBulge, 0.05)));
-        w = maxPhysicalStarLum1e6LsunR(age) * (0.35 + 0.85 * Math.pow(u3, 1.8));
+        w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age);
         comp = SplatComponent.BULGE;
       } else {
         const uSub = (u0 - bulgeShare) / Math.max(1.0 - bulgeShare, 1e-5);
@@ -879,14 +973,32 @@ export class CameraStarfieldRefiner {
         const polarShare = 0.38 * polar;
 
         if (collShare > 1e-4 && uSub < collShare) {
+          // Off-centre eccentric Cartwheel resolved stars (`cxRim = +0.24, cyRim = -0.09, qRim = 0.85, paRim = 0.34`)!
+          const cxRim = 0.24;
+          const cyRim = -0.09;
+          const rRimBase = 2.34;
+          const qRim = 0.85;
+          const paRim = 0.34;
+          const cPa = Math.cos(paRim);
+          const sPa = Math.sin(paRim);
           const phi = 2 * Math.PI * u1;
-          const r = u2 < 0.72 ? 2.38 - 0.32 * Math.pow(u3, 1.5) + g1 * 0.05 : 0.6 + u3 * 1.72;
-          x = r * Math.cos(phi);
-          y = r * Math.sin(phi);
-          z = g2 * 0.030;
-          age = u2 < 0.72 ? 6.45 + 2.0 * Math.max(2.38 - r, 0) : 8.6 + 0.9 * u3;
+          if (u2 < 0.74) {
+            const dr = 0.32 * Math.pow(u3, 1.5);
+            const rLoc = rRimBase - dr + g1 * 0.036 + 0.04 * Math.sin(3.0 * phi + 1.1);
+            const lx = rLoc * Math.cos(phi);
+            const ly = rLoc * qRim * Math.sin(phi);
+            x = cxRim + cPa * lx - sPa * ly;
+            y = cyRim + sPa * lx + cPa * ly;
+            age = 6.42 + 2.1 * dr;
+          } else {
+            const r = 0.56 + u3 * 1.72;
+            x = cxRim * u3 + r * Math.cos(phi);
+            y = cyRim * u3 + r * qRim * Math.sin(phi);
+            age = 8.55 + 0.9 * u3;
+          }
+          z = g2 * 0.024;
           logZ = -0.25;
-          w = maxPhysicalStarLum1e6LsunR(age) * (0.35 + 2.2 * Math.pow(u3, 2.6));
+          w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age);
           comp = SplatComponent.RING;
         } else if (sepShare > 1e-4 && uSub < collShare + sepShare) {
           const sepSafe = Math.max(sep, 0.35);
@@ -917,7 +1029,7 @@ export class CameraStarfieldRefiner {
             z = cz + Math.sin(tiltC) * ly + Math.cos(tiltC) * lz;
             age = 6.7 + 2.6 * u2;
           }
-          w = maxPhysicalStarLum1e6LsunR(age) * (0.35 + 2.0 * Math.pow(u2, 2.6));
+          w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age);
         } else if (polarShare > 1e-4 && uSub < collShare + sepShare + polarShare) {
           const tilt = ((p.polarTiltDeg ?? 84) * Math.PI) / 180;
           const r = 1.48 + 0.86 * u2;
@@ -930,7 +1042,7 @@ export class CameraStarfieldRefiner {
           z = Math.sin(tilt) * ly + Math.cos(tilt) * lz;
           age = 6.8 + 1.8 * u3;
           logZ = -0.35;
-          w = maxPhysicalStarLum1e6LsunR(age) * (0.35 + 1.8 * Math.pow(u3, 2.5));
+          w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age);
           comp = SplatComponent.RING;
         } else {
           let r = Math.min(-(Math.log(u1) + Math.log(u2)) * 0.56, 4.4);
@@ -1047,9 +1159,7 @@ export class CameraStarfieldRefiner {
           }
 
           const barGap = comp === SplatComponent.DISC ? evalBarSweptGap(ctx, x, y) : 1.0;
-          const lumCap = maxPhysicalStarLum1e6LsunR(age);
-          const lumPow = Math.pow(u32ToF01(h2 ^ h6), 2.8);
-          w = lumCap * (0.2 + 0.8 * lumPow) * (1.0 + 0.35 * aBlend * (inArm ? 1 : 0)) * barGap;
+          w = sampleStarPowerLawLf(u32ToF01(h2 ^ h6), age) * (1.0 + 0.35 * aBlend * (inArm ? 1 : 0)) * barGap;
         }
       }
 
@@ -1066,30 +1176,15 @@ export class CameraStarfieldRefiner {
     }
 
     if (wSum > 1e-12) {
-      // Exact two-pass physical cap redistribution so sum(lum1e6Lsun) === resolvedStarLum1e6LsunR (0.000% toggle drift!)
-      const scale0 = resolvedStarLum1e6LsunR / wSum;
-      let cappedSum = 0.0;
-      let freeWeightSum = 0.0;
-      for (let i = 0; i < nStars; i++) {
-        const o = i * BASE_STAR_STRIDE;
-        const age = scratch[o + 4] ?? 9.2;
-        const w = scratch[o + 3] ?? 0;
-        const physCap = maxPhysicalStarLum1e6LsunR(age) * 1.45;
-        if (w * scale0 >= physCap) {
-          cappedSum += physCap;
-        } else {
-          freeWeightSum += w;
-        }
-      }
-      const remLum = Math.max(resolvedStarLum1e6LsunR - cappedSum, 0.0);
-      const scaleFree = freeWeightSum > 1e-12 ? remLum / freeWeightSum : scale0;
+      // Exact single-pass power-law LF normalization (`sum(lum1e6Lsun) === resolvedStarLum1e6LsunR` to 0.0000%):
+      // Preserves the full 3,000:1 stellar luminosity hierarchy without clamping 95% of stars to a flat ceiling!
+      const scaleNorm = resolvedStarLum1e6LsunR / wSum;
 
       for (let i = 0; i < nStars; i++) {
         const o = i * BASE_STAR_STRIDE;
         const age = scratch[o + 4] ?? 9.2;
         const w = scratch[o + 3] ?? 0;
-        const physCap = maxPhysicalStarLum1e6LsunR(age) * 1.45;
-        const finalLum = w * scale0 >= physCap ? physCap : Math.min(w * scaleFree, physCap);
+        const finalLum = w * scaleNorm;
         writer.emit({
           x: scratch[o + 0] ?? 0,
           y: scratch[o + 1] ?? 0,
@@ -1137,7 +1232,8 @@ export class CameraStarfieldRefiner {
     const key53 = encodeCellKey53(level, ix, iy, iz);
     const existing = this.cellCache.get(key53);
     if (existing) {
-      existing.stamp = ++this.cacheStamp;
+      this.cellCache.delete(key53);
+      this.cellCache.set(key53, existing);
       return { block: existing.block, sourceAnchors: existing.sourceAnchors, hit: true };
     }
 
@@ -1171,21 +1267,26 @@ export class CameraStarfieldRefiner {
     const hzDisc = Math.max(p.thick * 0.62, 0.018);
     const slabFill = Math.min(1.0, (2.2 * hzDisc) / Math.max(cellSize, 1e-5));
     const effectiveDens = peakDens.totalDens * (0.35 + 0.65 * slabFill);
-    const fieldTargetStars = Math.min(28, Math.max(0, Math.round(effectiveDens * 22)));
-    const anchorTargetStars = nAnchors > 0 ? Math.min(22, nAnchors * (level >= 6 ? 10 : 7)) : 0;
+    // Multiscale volume-density taper at sub-50 pc shells (level >= 7): keeps S3-S5 (L1..L6) densely populated
+    // while preventing sub-parsec L8..L15 cells from exceeding physical parsec density or flooding the camera near-plane!
+    const subParsecVolTaper = level <= 6 ? 1.0 : Math.max(0.06, Math.pow(0.58, level - 6));
+    const fieldTargetStars = Math.min(76, Math.max(0, Math.round(effectiveDens * 68 * subParsecVolTaper)));
+    const anchorTargetStars =
+      nAnchors > 0 ? Math.min(38, Math.max(2, Math.round(nAnchors * (level >= 6 ? 14 : 11) * Math.max(subParsecVolTaper, 0.25)))) : 0;
     const targetStars = fieldTargetStars + anchorTargetStars;
 
-    // Fine shear-aligned dark Bok globules, H II proplyds, SNRs & blue reflection nebulae at deep levels >= 4!
+    // Fine shear-aligned dark Bok globules, H II proplyds, SNRs & blue reflection nebulae at levels 4..9 (tapered at sub-parsec >=8):
+    const cloudVolTaper = level <= 6 ? 1.0 : level <= 9 ? 0.5 : 0.0;
     const maxDustInCell =
-      level >= 4 && p.enableFractalDust !== false && p.dust > 1e-3 && peakDens.dustDens > 0.08
-        ? Math.min(4, Math.ceil(peakDens.dustDens * 2.0))
+      level >= 4 && cloudVolTaper > 0 && p.enableFractalDust !== false && p.dust > 1e-3 && peakDens.dustDens > 0.07
+        ? Math.min(4, Math.ceil(peakDens.dustDens * 2.1 * cloudVolTaper))
         : 0;
     const maxHiiInCell =
-      level >= 4 && p.enableHiiNebulae !== false && (peakDens.sfFrac > 0.16 || nAnchors > 0)
-        ? Math.min(4, Math.ceil(peakDens.sfFrac * 2.4 + (nAnchors > 0 ? 1 : 0)))
+      level >= 4 && cloudVolTaper > 0 && p.enableHiiNebulae !== false && (peakDens.sfFrac > 0.15 || nAnchors > 0)
+        ? Math.min(4, Math.ceil((peakDens.sfFrac * 2.4 + (nAnchors > 0 ? 1 : 0)) * cloudVolTaper))
         : 0;
     const maxReflInCell =
-      level >= 4 && p.dust > 0.05 && peakDens.sfFrac > 0.12 && peakDens.dustDens > 0.10 ? 2 : 0;
+      level >= 4 && level <= 8 && p.dust > 0.05 && peakDens.sfFrac > 0.12 && peakDens.dustDens > 0.10 ? 1 : 0;
 
     const totalCap = targetStars * 2 + maxDustInCell + maxHiiInCell + maxReflInCell;
     if (totalCap <= 0) {
@@ -1195,7 +1296,7 @@ export class CameraStarfieldRefiner {
 
     const writer = new SplatBufferWriter(totalCap);
     const sourceAnchors = this.trackYoungAnchors ? new Int32Array(totalCap).fill(-1) : undefined;
-    const levelLumScale = (p.intrinsicLum1e6LsunR / 18000) * 0.042 * Math.pow(3.35, -level);
+    const levelLumScale = (p.intrinsicLum1e6LsunR / 18000) * 0.072 * Math.pow(3.03, -level);
     const dispLvl = Math.min(level, 7);
 
     // 1A. Resolved King/Plummer Globular Cluster Stars & EFF Fractal OB Cluster Stars around L0 Anchors!
@@ -1260,8 +1361,10 @@ export class CameraStarfieldRefiner {
           continue;
         }
 
-        const physCeil = anc.kind === 0 ? 0.0022 : maxPhysicalStarLum1e6LsunR(age);
-        const lum = Math.min(levelLumScale * lumMult * 1.35, physCeil);
+        const physCeil = anc.kind === 0 ? 0.0028 : maxPhysicalStarLum1e6LsunR(age) * 1.8;
+        const rawAnc = levelLumScale * lumMult * (0.18 + 2.4 * Math.pow(uLum, 3.2));
+        const rAnc = rawAnc / Math.max(physCeil, 1e-12);
+        const lum = physCeil * (rAnc / (1.0 + rAnc));
         if (sourceAnchors) sourceAnchors[writer.count] = owner;
         writer.emit({
           x: sx,
@@ -1388,9 +1491,15 @@ export class CameraStarfieldRefiner {
       } else if (uPop > 0.68) {
         age = 9.55 + 0.52 * (uPop - 0.68);
       }
-      const physCeil = maxPhysicalStarLum1e6LsunR(age);
-      const rawLum = levelLumScale * (0.22 + 2.8 * Math.pow(uLum, 2.6));
-      const lum = Math.min(rawLum, physCeil);
+      // Continuous 3.5-decade Kroupa/Chabrier IMF + RGB-tip / AGB / OB-supergiant power-law LF with smooth Eddington roll-off:
+      // 96%+ crisp pinpoint/medium stars + continuous giant hierarchy + rare luminous diffraction-spike beacons (zero flat shelf!).
+      const supergiantTail =
+        uLum > 0.964 ? 26.0 * Math.pow((uLum - 0.964) / 0.036, 2.35) : 0.0;
+      const giantBranch = 3.2 * Math.pow(uLum, 6.2);
+      const physCeil = maxPhysicalStarLum1e6LsunR(age) * 3.4;
+      const rawLum = levelLumScale * (0.085 + 1.15 * Math.pow(uLum, 2.15) + giantBranch + supergiantTail);
+      const rEdd = rawLum / Math.max(physCeil, 1e-12);
+      const lum = physCeil * (rEdd / (1.0 + rEdd));
 
       writer.emit({
         x,
@@ -1465,6 +1574,7 @@ export class CameraStarfieldRefiner {
       const tang = loc.tangAngle + (u3 - 0.5) * 0.42;
       const q = quatFromTangentAndNormal(Math.cos(tang), Math.sin(tang), 0);
 
+      const s5BokMult = level >= 6 ? 1.95 : 0.62;
       writer.emit({
         x,
         y,
@@ -1476,11 +1586,11 @@ export class CameraStarfieldRefiner {
         qy: q[1],
         qz: q[2],
         qw: q[3],
-        lum1e6Lsun: Math.max(levelLumScale * 0.12, 1e-10),
+        lum1e6Lsun: Math.max(levelLumScale * 0.14 * s5BokMult, 1e-10),
         u0: 0.034,
         u1: 0.3,
-        tauV0: (0.45 + 0.75 * u3) * Math.min(p.dust, 1.4),
-        microDetail: 1.38,
+        tauV0: (0.65 + 0.95 * u3) * s5BokMult * Math.min(p.dust, 1.5),
+        microDetail: 1.45,
         dustOrNeb: 0.14,
         clsId: 3,
         component: SplatComponent.DUST_EMISSION,
@@ -1507,6 +1617,7 @@ export class CameraStarfieldRefiner {
       const sBubble = cellSize * (isSnrShell ? 0.13 + 0.09 * u3 : 0.085 + 0.095 * u3);
       const q = quatFromTangentAndNormal(Math.cos(loc.tangAngle), Math.sin(loc.tangAngle), 0);
 
+      const s5PillarMult = level >= 6 ? 3.25 : 0.50;
       writer.emit({
         x,
         y,
@@ -1518,7 +1629,7 @@ export class CameraStarfieldRefiner {
         qy: q[1],
         qz: q[2],
         qw: q[3],
-        lum1e6Lsun: Math.max(levelLumScale * (1.1 + 2.2 * u3), 1e-10),
+        lum1e6Lsun: Math.max(levelLumScale * (1.35 + 2.5 * u3) * s5PillarMult, 1e-10),
         u0: isSnrShell ? 6.18 : 6.22 + 0.25 * u3,
         u1: 0.0,
         tauV0: isSnrShell ? 0.0 : 0.07 * p.dust,
@@ -1584,20 +1695,10 @@ export class CameraStarfieldRefiner {
 
   private insertCache(key53: number, block: Float32Array, sourceAnchors?: Int32Array): void {
     if (this.cellCache.size >= this.maxCachedCells) {
-      // Evict oldest among first 8 probed Map entries (O(1) zero-allocation approximate LRU)
-      let victimKey = -1;
-      let victimStamp = Infinity;
-      let checked = 0;
-      for (const [k, v] of this.cellCache) {
-        if (v.stamp < victimStamp) {
-          victimStamp = v.stamp;
-          victimKey = k;
-        }
-        if (++checked >= 8) break;
-      }
-      if (victimKey >= 0) this.cellCache.delete(victimKey);
+      const oldest = this.cellCache.keys().next();
+      if (!oldest.done) this.cellCache.delete(oldest.value);
     }
-    this.cellCache.set(key53, { block, sourceAnchors, stamp: ++this.cacheStamp });
+    this.cellCache.set(key53, { block, sourceAnchors });
   }
 
   getDebugOctreeBoxes(): readonly OctreeCellDebugBox[] {
@@ -1761,17 +1862,30 @@ export class CameraStarfieldRefiner {
         break;
       }
 
+      let eligibleEnd = lobe === 0 ? 0 : 1;
+      while (eligibleEnd <= maxLIdx && maxEffZoom > CLIPMAP_LEVELS[eligibleEnd]!.zOn * 0.85) {
+        eligibleEnd++;
+      }
+      const minHeadroom = Math.min(1800, Math.max(320, Math.floor(slotCap * 0.035)));
+
       for (let lIdx = lobe === 0 ? 0 : 1; lIdx <= maxLIdx; lIdx++) {
         const lt = CLIPMAP_LEVELS[lIdx]!;
-        // Guard level entry with 1,800-slot headroom so no active clipmap shell EVER truncates mid-frustum into a half-screen wall!
-        if (maxEffZoom <= lt.zOn * 0.85 || slotCap - written < 1800) break;
+        // Guard level entry with proportional headroom and fair per-level reservation so coarse levels NEVER starve deep parsec shells!
+        if (maxEffZoom <= lt.zOn * 0.85 || slotCap - written < minHeadroom) break;
+        const remLevels = Math.max(1, eligibleEnd - lIdx);
+        const levelWriteLimit =
+          lobe === 0 && slotCap < 48000
+            ? Math.min(slotCap, written + Math.max(640, Math.floor(((slotCap - written) * 1.35) / remLevels)))
+            : slotCap;
         const cs = lt.cellSize;
 
         let fx = baseFx;
         let fy = baseFy;
         let fz = baseFz;
         if (!isOrthoOnly) {
-          const wRemote = smoothstep01(0.35 * cs, 1.25 * cs, dGalEye);
+          // Lock octree shells strictly to camera eye (`wRemote == 0`) anywhere inside or near the galaxy disc (`dGalEye <= 1.15 * cs`),
+          // guaranteeing 100% SO(3) camera-look rotation invariance and zero octree focus-jump star popping!
+          const wRemote = smoothstep01(1.15 * cs, 2.40 * cs, dGalEye);
           const tFocus = wRemote * tRayTarget;
           fx = eyeX + tFocus * fwdX;
           fy = eyeY + tFocus * fwdY;
@@ -1821,7 +1935,7 @@ export class CameraStarfieldRefiner {
         const lobeScale = lobe === 0 ? 1.0 : wBulgeLobe;
 
         for (let oIdx = 0; oIdx < SORTED_CELL_OFFSETS_5X5X5.length; oIdx++) {
-          if (written >= slotCap) break;
+          if (written >= levelWriteLimit) break;
           const off = SORTED_CELL_OFFSETS_5X5X5[oIdx]!;
           const ix = lCix + off[0];
           const iy = lCiy + off[1];
@@ -1952,7 +2066,7 @@ export class CameraStarfieldRefiner {
             next.set(this.curCopiedCells);
             this.curCopiedCells = next;
           }
-          // Keep the cell key and copied count exact at every octree level.
+          // Store the key and count separately so the comparison stays exact at deep levels.
           this.curCopiedCells[signatureIndex] = key53;
           this.curCopiedCells[signatureIndex + 1] = countToCopy;
           copiedCellCount++;

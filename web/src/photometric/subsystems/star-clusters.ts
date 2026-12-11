@@ -226,10 +226,13 @@ export function emitStarClustersSubsystem(
         let wy = sB * lx + cB * ly;
         let wz = lz;
         if (dynMerger) {
-          const core = i % 3 === 0 ? dynMerger.core1 : dynMerger.core0;
-          wx = core[0] + wx * 0.65;
-          wy = core[1] + wy * 0.65;
-          wz = core[2] + wz * 0.65;
+          const qFrac = dynMerger.gals[1].mass / (1.0 + dynMerger.gals[1].mass);
+          const useSec = ((i * 0.61803398875) % 1.0) < qFrac;
+          const core = useSec ? dynMerger.core1 : dynMerger.core0;
+          const gScale = useSec ? Math.sqrt(dynMerger.gals[1].mass) * 0.68 : 0.68;
+          wx = core[0] + wx * gScale;
+          wy = core[1] + wy * gScale;
+          wz = core[2] + wz * gScale;
         }
 
         const isRedGc = uColor < 0.62 * Math.exp(-r3 / Math.max(1.8 * rScale, 0.15));
@@ -322,6 +325,25 @@ export function emitStarClustersSubsystem(
     const sepStr = smoothstep01(0.0, 0.45, sep);
     const wEllDusty = dynMerger ? 0.0 : ctx.wEllip * smoothstep01(0.25, 0.65, p.dust) * (1.0 - smoothstep01(0.0, 0.35, polar));
 
+    let mergerObCdf: Float64Array | null = null;
+    if (dynMerger && dynMerger.gasTracers.length > 0) {
+      const gt = dynMerger.gasTracers;
+      mergerObCdf = new Float64Array(gt.length);
+      let acc = 0.0;
+      for (let k = 0; k < gt.length; k++) {
+        const tr = gt[k]!;
+        const outerFade = tr.tidalStretch > 1.55 && !tr.isTdg && tr.shock < 0.08 ? 0.05 : 1.0;
+        const wG =
+          (0.18 + 3.65 * tr.shock + (tr.isTdg ? 2.85 : 0.0) + (tr.inNuclearInflow ? 1.85 : 0.0)) *
+          Math.min(Math.max(tr.gasDens * 0.55, 0.35), 2.6) *
+          outerFade;
+        acc += Math.max(wG, 1e-5);
+        mergerObCdf[k] = acc;
+      }
+      const inv = 1.0 / Math.max(acc, 1e-9);
+      for (let k = 0; k < gt.length; k++) mergerObCdf[k] = mergerObCdf[k]! * inv;
+    }
+
     const scratch = ensureObScratch(budgets.nObMax);
     let wMaxSum = 0.0;
 
@@ -354,31 +376,43 @@ export function emitStarClustersSubsystem(
       let obTang = 2.0 * Math.PI * u1;
 
       if (dynMerger) {
+        // KDK Collisional Sticky-Gas Shock Super-Star Clusters & Self-Gravitating TDG SSCs (zero hardcoded 2D parabola!):
         const sc = dynMerger.scaleFactor;
-        const ovShare = 0.40 * smoothstep01(0.0, 0.85, dynMerger.overlapStrength);
-        if (uRole < ovShare) {
-          const dx = dynMerger.core1[0] - dynMerger.core0[0];
-          const dy = dynMerger.core1[1] - dynMerger.core0[1];
-          const sepCur = Math.max(Math.hypot(dx, dy), 0.25);
-          const px = -dy / sepCur;
-          const py = dx / sepCur;
-          const sArc = (u1 * 2.0 - 1.0) * 0.68;
-          const bow = 0.16 * (1.0 - sArc * sArc);
-          x = dynMerger.overlapCentre[0] + px * sArc + (dx / sepCur) * (bow + g1 * 0.08);
-          y = dynMerger.overlapCentre[1] + py * sArc + (dy / sepCur) * (bow + g2 * 0.08);
-          z = dynMerger.overlapCentre[2] + g3 * 0.06 * sc;
-          sz = (0.011 + 0.018 * Math.pow(u2, 2)) * sc;
-          w = 2.55;
-          age = 6.38 + 0.55 * u2;
+        if (mergerObCdf && dynMerger.gasTracers.length > 0) {
+          let lo = 0;
+          let hi = mergerObCdf.length - 1;
+          while (lo < hi) {
+            const mid = (lo + hi) >> 1;
+            if (mergerObCdf[mid]! < uRole) lo = mid + 1;
+            else hi = mid;
+          }
+          const tr = dynMerger.gasTracers[lo]!;
+          const segOk = tr.segLen <= 0.36 * sc;
+          const uSeg = segOk ? u1 : 0.0;
+          const bx = segOk ? tr.x + uSeg * (tr.nextX - tr.x) : tr.x;
+          const by = segOk ? tr.y + uSeg * (tr.nextY - tr.y) : tr.y;
+          const bz = segOk ? tr.z + uSeg * (tr.nextZ - tr.z) : tr.z;
+          const spread = (tr.isTdg ? 0.015 : 0.019) * sc;
+          x = bx + g1 * spread;
+          y = by + g2 * spread;
+          z = bz + g3 * spread * 0.65;
+          sz = (0.0085 + 0.0145 * Math.pow(u2, 2.0)) * sc;
+          const intenseBurst = tr.shock > 0.25 || tr.isTdg || tr.inNuclearInflow;
+          w =
+            (0.60 + 2.45 * Math.min(tr.shock, 1.45) + (tr.isTdg ? 2.2 : 0.0) + (tr.inNuclearInflow ? 1.35 : 0.0)) *
+            (0.65 + 1.35 * Math.pow(u0, 2.2));
+          age = intenseBurst ? 6.35 + 0.50 * u2 : 6.55 + 0.90 * u2;
+          logZ = tr.gal === 0 ? 0.02 : -0.22;
+          obTang = Math.atan2(tr.ty, tr.tx);
         } else {
-          const pool = dynMerger.gasTracers.length > 0 ? dynMerger.gasTracers : dynMerger.tracers;
+          const pool = dynMerger.tracers;
           const tr = pool[(i * 17 + 3) % Math.max(pool.length, 1)]!;
-          x = tr.x + g1 * 0.025 * sc;
-          y = tr.y + g2 * 0.025 * sc;
-          z = tr.z + g3 * 0.018 * sc;
-          sz = (0.010 + 0.016 * Math.pow(u2, 2)) * sc;
-          w = tr.tidalStretch > 2.15 ? 2.15 : tr.tidalStretch > 1.45 ? 0.35 : 1.25;
-          age = tr.tidalStretch > 2.15 ? 6.45 + 0.45 * u1 : 6.55 + 0.90 * u1;
+          x = tr.x + g1 * 0.020 * sc;
+          y = tr.y + g2 * 0.020 * sc;
+          z = tr.z + g3 * 0.014 * sc;
+          sz = (0.009 + 0.013 * Math.pow(u2, 2.0)) * sc;
+          w = tr.tidalStretch > 1.5 ? 0.14 : 0.95;
+          age = 6.60 + 0.90 * u1;
           logZ = tr.gal === 0 ? 0.0 : -0.22;
         }
       } else if (wEllDusty > 1e-3 && uRole < wEllDusty) {
@@ -411,16 +445,29 @@ export function emitStarClustersSubsystem(
 
         let cursor = collShare;
         if (collShare > 1e-4 && uRole < cursor) {
-          // Cartwheel Expanding Shock Age Stratification: youngest OB right at outer rim r=2.37, older trailing inward!
-          const phi = 2 * Math.PI * u1;
-          const drBehind = 0.42 * Math.pow(u2, 1.5);
-          const r = 2.38 - drBehind + g1 * 0.032;
-          x = r * Math.cos(phi);
-          y = r * Math.sin(phi);
-          z = g2 * 0.020;
-          sz = 0.012 + 0.018 * u0;
-          w = (1.85 - 0.85 * (drBehind / 0.42)) * evalQuench(r);
-          age = 6.38 + 2.1 * drBehind;
+          // Off-centre eccentric Cartwheel Expanding Shock Age Stratification (`cxRim = +0.24, cyRim = -0.09, qRim = 0.85, paRim = 0.34`):
+          // youngest OB right at beaded outer shock rim (`r = 2.34`), older post-shock B/A clusters trailing inward!
+          const cxRim = 0.24;
+          const cyRim = -0.09;
+          const rRimBase = 2.34;
+          const qRim = 0.85;
+          const paRim = 0.34;
+          const cPa = Math.cos(paRim);
+          const sPa = Math.sin(paRim);
+          const beadIdx = i % 18;
+          const beadCenter = ((beadIdx + 0.5) / 18.0) * 2.0 * Math.PI + 0.09 * Math.sin(beadIdx * 2.7 + seed);
+          const phi = u0 < 0.72 ? beadCenter + g1 * 0.058 : 2.0 * Math.PI * u1;
+          const drBehind = 0.38 * Math.pow(u2, 1.55);
+          const rLoc = rRimBase - drBehind + g2 * 0.022 + 0.04 * Math.sin(3.0 * phi + 1.1);
+          const lx = rLoc * Math.cos(phi);
+          const ly = rLoc * qRim * Math.sin(phi);
+          x = cxRim + cPa * lx - sPa * ly;
+          y = cyRim + sPa * lx + cPa * ly;
+          z = g3 * 0.018;
+          sz = 0.010 + 0.015 * u0;
+          const crescent = 1.0 + 0.36 * Math.cos(phi - 0.55);
+          w = (1.85 - 0.85 * (drBehind / 0.38)) * crescent * evalQuench(rLoc);
+          age = 6.38 + 2.25 * drBehind;
           logZ = -0.25;
         } else if (ramShare > 1e-4 && uRole < (cursor += ramShare)) {
           const cRam = Math.cos(ctx.ramAngleRad);
@@ -674,19 +721,18 @@ export function emitStarClustersSubsystem(
       const rSz = scratch[o + 3] ?? 0.004;
       const rAge = scratch[o + 5] ?? 6.8;
       const rLogZ = scratch[o + 6] ?? 0.0;
-      const aspectOb = scratch[o + 8] ?? 1.22;
 
       const macroIndex = writer.emit({
         x: rx,
         y: ry,
         z: rz,
-        sx: rSz * aspectOb,
-        sy: rSz / Math.sqrt(aspectOb),
-        sz: Math.min(rSz * 0.78, 0.025),
-        qx: scratch[o + 9] ?? 0,
-        qy: scratch[o + 10] ?? 0,
-        qz: scratch[o + 11] ?? 0,
-        qw: scratch[o + 12] ?? 1,
+        sx: rSz,
+        sy: rSz,
+        sz: Math.min(rSz * 0.96, 0.025),
+        qx: 0,
+        qy: 0,
+        qz: 0,
+        qw: 1,
         lum1e6Lsun: lum,
         u0: rAge,
         u1: rLogZ,

@@ -1,10 +1,8 @@
 // #import ./splat-types.wgsl
 // #import ../../rosse-core/rng.wgsl
 
-// L0 -> L4 4-Ary Tetrahedral Splat Hierarchy GPU Compute Synthesizer.
-// Uses unit-per-axis-variance tetrahedral offsets (+-1, +-1, +-1) so (1/4) sum u_j u_j^T == I_3,
-// conserving 100.00% of 0th (multi-band flux), 1st (3D centroid), and 2nd (3D covariance) moments
-// with strictly unimodal flat-topped profiles (Delta < sigma_child => zero 4-blob separation!).
+// L0 -> L4 four-child synthesis. The offsets have weighted mean zero and identity
+// covariance before applying the parent's orientation and between-child variance.
 
 struct LodUniform {
   // x = seed, y = num_tasks, z = n_base, w = child_pool_capacity
@@ -26,12 +24,15 @@ struct SpawnTask {
 
 const STREAM_PHOTO_LOD: u32 = 67u;
 
-// Unit-per-axis-variance tetrahedral vertices: E[u_x^2] = E[u_y^2] = E[u_z^2] = 1.0, E[u_a u_b] = 0
-fn unit_tet_offset(j: u32) -> vec3<f32> {
-  if (j == 0u) { return vec3<f32>( 1.0,  1.0,  1.0); }
-  if (j == 1u) { return vec3<f32>( 1.0, -1.0, -1.0); }
-  if (j == 2u) { return vec3<f32>(-1.0,  1.0, -1.0); }
-  return vec3<f32>(-1.0, -1.0,  1.0);
+fn weighted_tet_offset(shares: vec4<f32>, j: u32) -> vec3<f32> {
+  let left = shares.x + shares.y;
+  let right = shares.z + shares.w;
+  let is_left = j < 2u;
+  let pair = select(right, left, is_left);
+  let sign_in_pair = select(-1.0, 1.0, (j & 1u) == 0u);
+  let inner = sign_in_pair * sqrt(0.5 * shares[j ^ 1u] / (shares[j] * pair));
+  let between = select(-sqrt(left / right), sqrt(right / left), is_left);
+  return vec3<f32>(between, inner, select(-inner, inner, is_left));
 }
 
 fn quat_to_mat3_lod(q_in: vec4<f32>) -> mat3x3<f32> {
@@ -48,22 +49,14 @@ fn quat_to_mat3_lod(q_in: vec4<f32>) -> mat3x3<f32> {
 }
 
 fn inv_softplus_f32(y_in: f32) -> f32 {
-  let y = max(y_in, 1e-6);
+  let y = max(y_in, 1e-37);
   if (y > 20.0) {
     return y;
   }
+  if (y < 0.01) {
+    return log(y) + log(1.0 + y * (0.5 + y / 6.0));
+  }
   return log(exp(y) - 1.0);
-}
-
-fn quat_mul_lod(a: vec4<f32>, b: vec4<f32>) -> vec4<f32> {
-  return normalize(
-    vec4<f32>(
-      a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
-      a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
-      a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
-      a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
-    ),
-  );
 }
 
 fn synthesize_child_splat(
@@ -73,12 +66,9 @@ fn synthesize_child_splat(
   delta_gal: vec3<f32>,
   mean_shift: vec3<f32>,
   share: f32,
-  yaw_jitter_rad: f32,
   scale_mult: vec3<f32>,
 ) -> RadiativeSplat3D {
   let pop_in = bitcast<u32>(parent.pos_pop.w);
-  let flags_in = (pop_in >> 14u) & 0x3ffffu;
-  let arch = (flags_in >> 6u) & 7u;
 
   let p_sc = max(parent.scale_dust.xyz, vec3<f32>(1e-5));
   let child_scale = p_sc * scale_mult;
@@ -99,23 +89,16 @@ fn synthesize_child_splat(
 
   let u_hi = unpack2x16float(bitcast<u32>(parent.spec_parent.z));
   let tau_child = u_hi.x * (share / area_ratio);
-  let next_detail = select(u_hi.y, min(u_hi.y * 1.08, 1.42), u_hi.y > 0.0 && u_hi.y < 1.45);
   let z_packed = select(
     parent.spec_parent.z,
-    bitcast<f32>(pack2x16float(vec2<f32>(tau_child, next_detail))),
-    u_hi.x > 0.0 || (u_hi.y > 0.0 && u_hi.y < 1.45),
+    bitcast<f32>(pack2x16float(vec2<f32>(tau_child, u_hi.y))),
+    u_hi.x > 0.0,
   );
-
-  var child_quat = parent.quat;
-  if (arch == ARCHETYPE_FRACTAL_DUST && abs(yaw_jitter_rad) > 1e-4) {
-    let half_yaw = 0.5 * yaw_jitter_rad;
-    child_quat = quat_mul_lod(parent.quat, vec4<f32>(0.0, 0.0, sin(half_yaw), cos(half_yaw)));
-  }
 
   var out: RadiativeSplat3D;
   out.pos_pop = vec4<f32>(parent.pos_pop.xyz + (delta_gal - mean_shift), bitcast<f32>(pop_child));
   out.scale_dust = vec4<f32>(child_scale, parent.scale_dust.w);
-  out.quat = child_quat;
+  out.quat = parent.quat;
   out.spec_parent = vec3<f32>(log_amp_child, parent.spec_parent.y, z_packed);
   out.seed_id = task.key32 ^ (j * 2654435761u);
   return out;
@@ -168,8 +151,8 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   var deltas: array<vec3<f32>, 4>;
   var mean_shift = vec3<f32>(0.0);
   for (var j: u32 = 0u; j < 4u; j = j + 1u) {
-    let t = unit_tet_offset(j);
-    // For anisotropic dust, preserve x-vs-y axis alignment (gentle yaw jitter only) so eta_x + (1-eta_x) === 1!
+    let t = weighted_tet_offset(shares, j);
+    // Keep the anisotropic dust axes aligned with the parent cavity and dust lane.
     let rot_t = select(
       vec3<f32>(t.x * cp - t.y * sp, t.x * sp + t.y * cp, t.z),
       t,
@@ -185,7 +168,6 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let cap = u_lod.cfg.w;
   for (var j: u32 = 0u; j < 4u; j = j + 1u) {
     let slot = (task.child_slot_base + j) % cap;
-    let yaw_jit = (rand_f32(seed, STREAM_PHOTO_LOD, task.key32, 9u + j) - 0.5) * 0.22;
     all_splats[n_base + slot] = synthesize_child_splat(
       parent,
       task,
@@ -193,7 +175,6 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
       deltas[j],
       mean_shift,
       shares[j],
-      yaw_jit,
       scale_mult,
     );
   }

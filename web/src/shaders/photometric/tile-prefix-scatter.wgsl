@@ -23,8 +23,8 @@ struct SpikeSkyMini {
 @group(0) @binding(3) var<storage, read_write> tile_offsets: array<u32>;
 @group(0) @binding(4) var<storage, read_write> tile_caps: array<u32>;
 @group(0) @binding(5) var<storage, read_write> tile_cursors: array<atomic<u32>>;
-@group(0) @binding(6) var<storage, read_write> tile_entries: array<vec2<u32>>;
-@group(0) @binding(7) var<storage, read_write> bright_spikes: array<u32>;
+@group(0) @binding(6) var<storage, read_write> tile_entries: array<u32>;
+@group(0) @binding(7) var<storage, read_write> bright_spikes: array<atomic<u32>>;
 @group(0) @binding(8) var<storage, read> fg_trans_ro: array<vec4<f32>>;
 @group(0) @binding(9) var<storage, read_write> prepped_spikes: array<PreppedSpike>;
 @group(0) @binding(10) var<storage, read_write> spike_tile_masks: array<atomic<u32>>;
@@ -32,13 +32,19 @@ struct SpikeSkyMini {
 
 var<workgroup> sh_part: array<u32, 256>;
 var<workgroup> sh_excl: array<u32, 256>;
-var<workgroup> sh_eff_tile_cap: u32;
+const FULL_TILE_SCALE: u32 = 65536u;
+var<workgroup> sh_tile_scale: u32;
+
+fn scale_tile_offset(offset: u32, scale: u32) -> u32 {
+  // Exact floor(offset * scale / 2^16) without overflowing a u32 product.
+  return (offset >> 16u) * scale + (((offset & 0xffffu) * scale) >> 16u);
+}
 
 @compute @workgroup_size(256)
 fn clear_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
   let t = gid.x;
-  if (t == 0u) {
-    bright_spikes[0] = 0u;
+  if (t < 256u) {
+    atomicStore(&bright_spikes[t], 0u);
   }
   let num_tiles = u32(obs.tile_cfg.z);
   if (t >= num_tiles) {
@@ -67,54 +73,39 @@ fn prefix_sum_tiles(@builtin(local_invocation_index) tid: u32) {
   workgroupBarrier();
 
   if (tid == 0u) {
-    var acc: u32 = 0u;
-    for (var i: u32 = 0u; i < 256u; i = i + 1u) {
-      acc = acc + sh_part[i];
+    var total = 0u;
+    for (var i = 0u; i < 256u; i++) {
+      sh_excl[i] = total;
+      total += sh_part[i];
     }
-    // Proportional global budget scaling if total tile demand ever exceeds `max_pairs` (e.g. 5K/8K viewport):
-    // guarantees ZERO bottom-of-screen scanline black cutoffs (`cap == 0u`) at any zoom or inside the disc!
-    if (acc > max_pairs) {
-      let scaled = u32(floor(f32(MAX_PRIMS_PER_TILE) * (f32(max_pairs) / max(f32(acc), 1.0)) * 0.985));
-      sh_eff_tile_cap = clamp(scaled, 64u, MAX_PRIMS_PER_TILE);
-    } else {
-      sh_eff_tile_cap = MAX_PRIMS_PER_TILE;
-    }
-  }
-  workgroupBarrier();
-
-  let eff_tile_cap = sh_eff_tile_cap;
-  if (eff_tile_cap < MAX_PRIMS_PER_TILE) {
-    var rescaled_sum: u32 = 0u;
-    for (var t: u32 = start_t; t < end_t; t = t + 1u) {
-      let b = compute_tile_budgets(eff_tile_cap, tile_counts[2u * t], tile_counts[2u * t + 1u]);
-      rescaled_sum = rescaled_sum + (b.x + b.y);
-    }
-    sh_part[tid] = rescaled_sum;
-  }
-  workgroupBarrier();
-
-  if (tid == 0u) {
-    var acc2: u32 = 0u;
-    for (var i: u32 = 0u; i < 256u; i = i + 1u) {
-      sh_excl[i] = acc2;
-      acc2 = acc2 + sh_part[i];
+    sh_tile_scale = FULL_TILE_SCALE;
+    if (total > max_pairs) {
+      // Reserve one slot per tile so sparse tiles can survive even under pressure.
+      // Round the scale down by an extra quantum to cover f32 ratio rounding.
+      let available = max_pairs - min(max_pairs, num_tiles);
+      let scaled = f32(available) * f32(FULL_TILE_SCALE) / f32(total);
+      sh_tile_scale = u32(max(floor(scaled) - 1.0, 0.0));
     }
   }
   workgroupBarrier();
 
-  var running: u32 = sh_excl[tid];
-  for (var t: u32 = start_t; t < end_t; t = t + 1u) {
-    let b = compute_tile_budgets(eff_tile_cap, tile_counts[2u * t], tile_counts[2u * t + 1u]);
-    var cap = b.x + b.y;
-    if (running >= max_pairs) {
-      cap = 0u;
-    } else if (running + cap > max_pairs) {
-      cap = max_pairs - running;
+  let scale = sh_tile_scale;
+  var running = sh_excl[tid];
+  for (var t = start_t; t < end_t; t++) {
+    let budgets = compute_tile_budgets(MAX_PRIMS_PER_TILE, tile_counts[2u * t], tile_counts[2u * t + 1u]);
+    let requested = budgets.x + budgets.y;
+    var offset = running;
+    var cap = requested;
+    if (scale != FULL_TILE_SCALE) {
+      let start = scale_tile_offset(running, scale);
+      let end = scale_tile_offset(running + requested, scale);
+      offset = start + t;
+      cap = min(requested, 1u + end - start);
     }
-    tile_offsets[t] = running;
-    tile_caps[t] = cap;
+    tile_offsets[t] = offset;
+    tile_caps[t] = min(cap, max_pairs - min(offset, max_pairs));
     atomicStore(&tile_cursors[t], 0u);
-    running = running + cap;
+    running += requested;
   }
 }
 
@@ -135,18 +126,15 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
   let uty0 = unpack_tile_i16(b.x >> 16u);
   let utx1 = unpack_tile_i16(b.y);
   let uty1 = unpack_tile_i16(b.y >> 16u);
-  let fixed_depth13 = b.z & 0x7fffffffu;
+  let fixed_depth13 = b.z & 0x1fffu;
 
   let tiles_x_u = u32(obs.tile_cfg.x);
   let tiles_x_i = i32(tiles_x_u);
   let tiles_y_i = i32(u32(obs.tile_cfg.y));
 
-  // Unbiased uniform quantile rank q16 in [0, 65535] (splat-ID locked, identical across all tiles):
-  // Never bit-shifts q16 -> 0 (which previously bypassed quantile thinning and caused atomic-race tile seams!).
-  var h_id = (idx * 747796405u + 2891336453u);
-  h_id = ((h_id >> ((h_id >> 28u) + 4u)) ^ h_id) * 277803737u;
-  h_id = h_id ^ (h_id >> 22u);
-  let q16_unif = h_id & 0xffffu;
+  // The cull pass stores a persistent rank so the same splat stays consistent across tiles
+  // and carries its rank when the camera octree repacks its slots.
+  let q16_unif = (b.z >> 13u) & 0xffffu;
 
   let ty_lo = max(uty0, 0);
   let ty_hi = min(uty1, tiles_y_i - 1);
@@ -185,7 +173,7 @@ fn scatter_tiles(@builtin(global_invocation_id) gid: vec3<u32>) {
       }
       let slot = atomicAdd(&tile_cursors[t], 1u);
       if (slot < cap) {
-        tile_entries[tile_offsets[t] + slot] = vec2<u32>(fixed_depth13, idx);
+        tile_entries[tile_offsets[t] + slot] = pack_tile_entry(fixed_depth13, idx);
       }
     }
   }
@@ -205,23 +193,28 @@ fn build_spike_tile_masks(@builtin(local_invocation_index) tid: u32) {
   for (var i: u32 = tid; i < mask_words; i = i + 256u) {
     atomicStore(&spike_tile_masks[i], 0u);
   }
-  storageBarrier();
+  workgroupBarrier();
 
-  let n_dyn = min(bright_spikes[0], 256u);
-  if (tid >= n_dyn) {
+  let win_key = atomicLoad(&bright_spikes[tid]);
+  if (win_key == 0u) {
+    prepped_spikes[tid] = PreppedSpike(vec4<f32>(0.0), vec4<f32>(0.0));
+    return;
+  }
+  let win_idx = win_key & 0x7ffffu;
+  if (win_idx >= obs.counts_pad.x) {
     prepped_spikes[tid] = PreppedSpike(vec4<f32>(0.0), vec4<f32>(0.0));
     return;
   }
 
-  let base_s = 1u + tid * 4u;
-  let cx_s = bitcast<f32>(bright_spikes[base_s + 0u]);
-  let cy_s = bitcast<f32>(bright_spikes[base_s + 1u]);
-  let col_s = unpack4x8unorm(bright_spikes[base_s + 2u]).xyz;
-  let signed_flux = bitcast<f32>(bright_spikes[base_s + 3u]);
-  // Unclamped f32 post-extinction integrated star flux (`f_tot_post`), boosted 24x for placed nearby Milky Way test stars (`signed_flux < 0`)
-  let f_tot_eff = clamp(select(abs(signed_flux), abs(signed_flux) * 28.0, signed_flux < 0.0), 0.0, 2.5e5);
-  // Physical 1/r^2 Fraunhofer diffraction spike detection reach: r_vis ~ sqrt(F_tot), smooth from 14 px mini-spikes to 188 px beacons!
-  let r_dyn = clamp(1.15 * sqrt(max(f_tot_eff, 1.0)), 14.0, 188.0);
+  let pay_base = 256u + win_idx * 4u;
+  let cx_s = bitcast<f32>(atomicLoad(&bright_spikes[pay_base + 0u]));
+  let cy_s = bitcast<f32>(atomicLoad(&bright_spikes[pay_base + 1u]));
+  let col_s = unpack4x8unorm(atomicLoad(&bright_spikes[pay_base + 2u])).xyz;
+  let signed_flux = bitcast<f32>(atomicLoad(&bright_spikes[pay_base + 3u]));
+  // Unclamped f32 post-extinction integrated star flux (`f_tot_post`), unified across in-galaxy & placed 3D stars
+  let f_tot_eff = clamp(select(abs(signed_flux), abs(signed_flux) * 2.5, signed_flux < 0.0), 0.0, 8.5e4);
+  // Physical 1/r^2 Fraunhofer diffraction spike detection reach: r_vis ~ sqrt(F_tot), smooth from 14 px mini-spikes to 180 px beacons!
+  let r_dyn = clamp(1.08 * sqrt(max(f_tot_eff, 1.0)), 14.0, 180.0);
   let ccd_bleed = u_sky_mini.sky_fx_cfg.w;
   let y_reach = select(r_dyn, max(r_dyn, 280.0), ccd_bleed > 0.01 && f_tot_eff > 450.0);
   let keep_layout_alive = fg_trans_ro[0].w * 0.0;

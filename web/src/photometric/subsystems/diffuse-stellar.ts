@@ -1,6 +1,11 @@
 import { randF32 } from '../../rosse-core/rng';
 import { STREAM_PHOTO_STELLAR, STREAM_PHOTO_VARIATION } from '../../rosse-core/streams';
-import { evaluateDynamicalMerger, isDynamicalMergerEnabled } from '../sim/merger-sim';
+import {
+  evaluateDynamicalMerger,
+  isDynamicalMergerEnabled,
+  sampleMergerLagrangianSheet,
+  type MergerLagrangianSheet,
+} from '../sim/merger-sim';
 import { SplatArchetype, SplatComponent } from '../types';
 import {
   BAR_TIP_R,
@@ -466,145 +471,222 @@ export function emitDiffuseStellarSubsystem(
   const seed = p.seed >>> 0;
 
   // =========================================================================
-  // Full Two-Galaxy Dynamical KDK Merger Mode (Toomre 1972 / Antennae / Mice)
+  // Full Two-Galaxy Self-Consistent N-Body + 2D Polar Lagrangian Phase-Sheet Merger Mode
   // =========================================================================
   if (isDynamicalMergerEnabled(p)) {
     const mState = evaluateDynamicalMerger(p);
     const qMass = mState.gals[1].mass;
-    const fBulgeTot = Math.min(Math.max(p.bulge * 0.55 + 0.12, 0.14), 0.72);
-    const isTwoEllipticals =
-      mState.gals[0].type === 'elliptical' && mState.gals[1].type === 'elliptical';
-    const coreShare = isTwoEllipticals ? 0.48 : fBulgeTot;
+    const invTotM = 1.0 / (1.0 + qMass);
+    const lumGal0 = totalStellarLum1e6LsunR * invTotM;
+    const lumGal1 = totalStellarLum1e6LsunR - lumGal0;
+    const nGal0 = Math.round(nBudget * invTotM);
+    const nGal1 = Math.max(0, nBudget - nGal0);
 
-    const nCoreTot = Math.min(Math.round(nBudget * Math.min(coreShare, 0.35)), Math.floor(nBudget * 0.5));
-    const nCore0 = Math.round(nCoreTot / (1.0 + qMass));
-    const nCore1 = Math.max(0, nCoreTot - nCore0);
+    // Pure ellipticals keep 100% of their stellar light in smooth tidally-sheared 3D MGE spheroids (ZERO brown potato blobs!)
+    const fBulgeBase = Math.min(Math.max(p.bulge * 0.55 + 0.14, 0.16), 0.68);
+    const coreFrac0 =
+      mState.gals[0].type === 'elliptical'
+        ? 1.0
+        : mState.gals[0].type === 'lenticular'
+          ? 0.48
+          : Math.min(fBulgeBase, 0.36);
+    const coreFrac1 =
+      mState.gals[1].type === 'elliptical'
+        ? 1.0
+        : mState.gals[1].type === 'lenticular'
+          ? 0.48
+          : Math.min(fBulgeBase, 0.36);
+
+    const nCore0 =
+      mState.gals[0].type === 'elliptical'
+        ? nGal0
+        : Math.min(Math.round(nGal0 * coreFrac0), Math.floor(nGal0 * 0.45));
+    const nCore1 =
+      mState.gals[1].type === 'elliptical'
+        ? nGal1
+        : Math.min(Math.round(nGal1 * coreFrac1), Math.floor(nGal1 * 0.45));
     const nStream = Math.max(0, nBudget - nCore0 - nCore1);
 
-    const lumCoreTot = totalStellarLum1e6LsunR * coreShare;
-    const lumCore0 = lumCoreTot / (1.0 + qMass);
-    const lumCore1 = lumCoreTot - lumCore0;
-    const lumStreamTot = totalStellarLum1e6LsunR - lumCoreTot;
+    const lumCore0 = lumGal0 * coreFrac0;
+    const lumCore1 = lumGal1 * coreFrac1;
+    const lumStreamTot = Math.max(0.0, totalStellarLum1e6LsunR - lumCore0 - lumCore1);
 
     const sc = mState.scaleFactor;
-    emitMgeSpheroid3D({
-      writer,
-      seed,
-      idBase: ID_BULGE,
-      nSplats: nCore0,
-      totalLum: lumCore0,
-      cx: mState.core0[0],
-      cy: mState.core0[1],
-      cz: mState.core0[2],
-      rEff: (mState.gals[0].type === 'elliptical' ? 0.52 : Math.max(p.bulgeSize, 0.12)) * sc,
-      sersicN: mState.gals[0].type === 'elliptical' ? 4.0 : Math.max(p.sersicN, 2.0),
-      qFlat: p.bulgeFlat,
-      prolate: false,
-      coreBreak: 0,
-      boxyA4: p.boxyA4 ?? 0,
-      baseAngleRad: 0,
-      twistDeg: 0,
-      component: SplatComponent.BULGE,
-    });
-    emitMgeSpheroid3D({
-      writer,
-      seed: (seed + 7919) >>> 0,
-      idBase: ID_HALO,
-      nSplats: nCore1,
-      totalLum: lumCore1,
-      cx: mState.core1[0],
-      cy: mState.core1[1],
-      cz: mState.core1[2],
-      rEff:
-        (mState.gals[1].type === 'elliptical' ? 0.48 : Math.max(p.bulgeSize, 0.12)) *
-        Math.sqrt(qMass) *
-        sc,
-      sersicN: mState.gals[1].type === 'elliptical' ? 3.8 : 2.2,
-      qFlat: p.bulgeFlat,
-      prolate: false,
-      coreBreak: 0,
-      boxyA4: p.boxyA4 ?? 0,
-      baseAngleRad: 0.6,
-      twistDeg: 0,
-      component: SplatComponent.BULGE,
-    });
+    const tidalAxisRad = Math.atan2(
+      mState.core1[1] - mState.core0[1],
+      mState.core1[0] - mState.core0[0],
+    );
+    const tidalEllipFlat = mState.sep < 1.6 * sc ? Math.min(p.bulgeFlat, 0.76) : p.bulgeFlat;
 
-    if (nStream > 0 && mState.tracers.length > 0) {
-      const trCount = mState.tracers.length;
-      const lumEach = lumStreamTot / nStream;
-      const densScale = Math.pow(Math.max(nStream, 256) / 4800, -0.24) * sc;
+    if (nCore0 > 0 && lumCore0 > 1e-9) {
+      emitMgeSpheroid3D({
+        writer,
+        seed,
+        idBase: ID_BULGE,
+        nSplats: nCore0,
+        totalLum: lumCore0,
+        cx: mState.core0[0],
+        cy: mState.core0[1],
+        cz: mState.core0[2],
+        rEff: (mState.gals[0].type === 'elliptical' ? 0.50 : Math.max(p.bulgeSize, 0.14)) * sc,
+        sersicN: mState.gals[0].type === 'elliptical' ? 4.0 : Math.max(p.sersicN, 2.1),
+        qFlat: mState.gals[0].type === 'elliptical' ? tidalEllipFlat : p.bulgeFlat,
+        prolate: false,
+        coreBreak: 0,
+        boxyA4: p.boxyA4 ?? 0,
+        baseAngleRad: tidalAxisRad,
+        twistDeg: mState.gals[0].type === 'elliptical' ? 12 : 0,
+        component: SplatComponent.BULGE,
+      });
+    }
+    if (nCore1 > 0 && lumCore1 > 1e-9) {
+      emitMgeSpheroid3D({
+        writer,
+        seed: (seed + 7919) >>> 0,
+        idBase: ID_HALO,
+        nSplats: nCore1,
+        totalLum: lumCore1,
+        cx: mState.core1[0],
+        cy: mState.core1[1],
+        cz: mState.core1[2],
+        rEff:
+          (mState.gals[1].type === 'elliptical' ? 0.46 : Math.max(p.bulgeSize, 0.14)) *
+          Math.sqrt(qMass) *
+          sc,
+        sersicN: mState.gals[1].type === 'elliptical' ? 3.8 : 2.2,
+        qFlat: mState.gals[1].type === 'elliptical' ? tidalEllipFlat : p.bulgeFlat,
+        prolate: false,
+        coreBreak: 0,
+        boxyA4: p.boxyA4 ?? 0,
+        baseAngleRad: tidalAxisRad + 0.35,
+        twistDeg: mState.gals[1].type === 'elliptical' ? -12 : 0,
+        component: SplatComponent.BULGE,
+      });
+    }
+
+    if (nStream > 0 && lumStreamTot > 1e-9 && mState.sheets.length > 0) {
+      const sheet0 = mState.sheets.find((s) => s.gal === 0) ?? null;
+      const sheet1 = mState.sheets.find((s) => s.gal === 1) ?? null;
+      const discLum0 = sheet0 ? Math.max(0.0, lumGal0 - lumCore0) : 0.0;
+      const discLum1 = sheet1 ? Math.max(0.0, lumGal1 - lumCore1) : 0.0;
+      const pSheet0 = discLum0 / Math.max(discLum0 + discLum1, 1e-9);
+
+      const pickQuadByCdf = (sh: MergerLagrangianSheet, uCdf: number): number => {
+        const cdf = sh.quadCdf;
+        let lo = 0;
+        let hi = cdf.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (cdf[mid]! < uCdf) lo = mid + 1;
+          else hi = mid;
+        }
+        return lo;
+      };
+
       const ovC = mState.overlapCentre;
       const ovStr = mState.overlapStrength;
       const knotsCont = Math.min(Math.max(p.knots, 0.0), 1.2);
+      const densScale = Math.pow(Math.max(nStream, 512) / 14000, -0.22);
+
+      // Two-pass exact flux normalization over caustic/torn weights so 100.00% of `lumStreamTot` is conserved!
+      const streamRec = new Float32Array(nStream * 14);
+      let wStreamSum = 0.0;
 
       for (let i = 0; i < nStream; i++) {
         const id = ID_DISC + i;
-        const tr = mState.tracers[(i * 7 + (seed & 31)) % trCount]!;
-        const gJitX = boxMullerF32(
-          randF32(seed, STREAM_PHOTO_STELLAR, id, 0),
-          randF32(seed, STREAM_PHOTO_STELLAR, id, 1),
-        );
-        const gJitY = boxMullerF32(
-          randF32(seed, STREAM_PHOTO_STELLAR, id, 2),
-          randF32(seed, STREAM_PHOTO_STELLAR, id, 3),
-        );
-        const gJitZ = boxMullerF32(
+        const uGal = randF32(seed, STREAM_PHOTO_STELLAR, id, 0);
+        const sh =
+          sheet0 && sheet1 ? (uGal < pSheet0 ? sheet0 : sheet1) : (sheet0 ?? sheet1)!;
+        const uQuad = randF32(seed, STREAM_PHOTO_STELLAR, id, 1);
+        const uLoc = randF32(seed, STREAM_PHOTO_STELLAR, id, 2);
+        const vLoc = randF32(seed, STREAM_PHOTO_STELLAR, id, 3);
+        const gZ = boxMullerF32(
           randF32(seed, STREAM_PHOTO_STELLAR, id, 4),
           randF32(seed, STREAM_PHOTO_STELLAR, id, 5),
         );
         const uPop = randF32(seed, STREAM_PHOTO_STELLAR, id, 6);
-        const G = mState.gals[tr.gal];
-        const isTidal = tr.tidalStretch > 1.48;
-        const spread = (isTidal ? 0.044 : 0.028) * densScale;
-        const q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, G.n[0], G.n[1], G.n[2]);
 
-        let logAge = 9.55;
-        let logZ = tr.gal === 0 ? 0.04 : -0.18;
-        if (G.type === 'elliptical' || tr.role === 0) {
-          logAge = 9.95 + (uPop - 0.5) * 0.18;
-        } else if (G.type === 'lenticular') {
-          logAge = 9.72 + (uPop - 0.5) * 0.25;
+        const qIdx = pickQuadByCdf(sh, uQuad);
+        const pt = sampleMergerLagrangianSheet(sh, qIdx, uLoc, vLoc, sc);
+        const G = mState.gals[sh.gal];
+        const isTidal = pt.tidalStretch > 1.45;
+        const zJit = gZ * (isTidal ? 0.007 : 0.009) * sc;
+
+        const q = quatFromTangentAndNormal(pt.tx, pt.ty, pt.tz, pt.nx, pt.ny, pt.nz);
+        const sy = isTidal
+          ? Math.min(Math.max(pt.lenAcross * 1.32 * densScale, 0.052 * sc), 0.185 * sc)
+          : Math.min(Math.max(pt.lenAcross * 0.84 * densScale, 0.016 * sc), 0.068 * sc);
+        const sxRaw = isTidal
+          ? Math.min(Math.max(pt.lenAlong * 1.15 * densScale, 0.045 * sc), 0.26 * sc)
+          : Math.min(Math.max(pt.lenAlong * 0.84 * densScale, 0.022 * sc), 0.145 * sc);
+        const sx = Math.min(sxRaw, sy * 3.15);
+        const sz = Math.max((G.type === 'lenticular' ? 0.028 : isTidal ? 0.042 : 0.015) * sc, 0.011);
+
+        let logAge = 9.45;
+        let logZ = sh.gal === 0 ? 0.04 : -0.18;
+        if (G.type === 'lenticular') {
+          logAge = 9.72 + (uPop - 0.5) * 0.24;
+        } else if (isTidal) {
+          // Collisionless stretched tidal tails are warm ivory-gold (`logAge = 8.75..9.48`);
+          // localized young tail TDGs are emitted exclusively by shocked high-density gas in H II / SSC subsystems!
+          logAge = 8.76 + 0.44 * Math.min(pt.tidalStretch - 1.45, 1.5) + (uPop - 0.5) * 0.24;
+          logZ = Math.max(-1.1, logZ - 0.09 * pt.r0Norm);
         } else {
-          // Physical Antennae NGC 4038/39 age structure:
-          // - Outer stretched tidal tails age smoothly into warm ivory-gold (8.7..9.4) EXCEPT compact tail-tip TDGs (>2.25)!
-          // - Colliding overlap shock interface & inner spiral arms ignite intense young sapphire starbursts!
-          const dOv = Math.hypot(tr.x - ovC[0], tr.y - ovC[1], tr.z - ovC[2]) / Math.max(sc, 0.25);
-          const inOverlap = ovStr * Math.exp(-Math.pow(dOv / 0.55, 2));
-          if (isTidal && tr.tidalStretch < 2.25) {
-            logAge = 8.70 + 0.48 * Math.min(tr.tidalStretch - 1.45, 1.4) + (uPop - 0.5) * 0.25;
-          } else {
-            const sfBoost =
-              Math.max(
-                inOverlap * 0.92,
-                tr.tidalStretch >= 2.25 ? 0.78 : tr.role === 2 ? 0.68 : 0.22,
-              ) * Math.pow(knotsCont, 0.55);
-            logAge = 9.48 - sfBoost * (2.05 + 0.55 * (1.0 - uPop));
-          }
-          logZ = Math.max(-1.1, logZ - 0.08 * tr.r0Norm);
+          const dOv = Math.hypot(pt.x - ovC[0], pt.y - ovC[1], pt.z - ovC[2]) / Math.max(sc, 0.25);
+          const inOverlap = ovStr * Math.exp(-Math.pow(dOv / 0.42, 2));
+          const armSf = (0.18 + 0.68 * pt.armWeight) * Math.exp(-0.18 * pt.r0Norm);
+          const sfBoost = Math.max(inOverlap * 0.88, armSf) * Math.pow(knotsCont, 0.55);
+          logAge = 9.48 - sfBoost * (1.92 + 0.48 * (1.0 - uPop));
+          logZ = Math.max(-1.1, logZ - 0.08 * pt.r0Norm);
         }
 
-        const sx = (isTidal ? 0.16 : 0.11) * densScale;
-        const sy = (isTidal ? 0.062 : 0.068) * densScale;
-        const sz = (G.type === 'elliptical' ? 0.088 : 0.038) * densScale;
+        // Zero-weight genuinely torn bifurcated outlier quads (`pt.torn`) so zero isolated pick-up-stick needles ever emit!
+        const wLum = pt.torn ? 0.0 : pt.causticBoost;
+        wStreamSum += wLum;
+
+        const o = i * 14;
+        streamRec[o + 0] = pt.x + pt.nx * zJit;
+        streamRec[o + 1] = pt.y + pt.ny * zJit;
+        streamRec[o + 2] = pt.z + pt.nz * zJit;
+        streamRec[o + 3] = sx;
+        streamRec[o + 4] = sy;
+        streamRec[o + 5] = sz;
+        streamRec[o + 6] = q[0];
+        streamRec[o + 7] = q[1];
+        streamRec[o + 8] = q[2];
+        streamRec[o + 9] = q[3];
+        streamRec[o + 10] = wLum;
+        streamRec[o + 11] = Math.min(Math.max(logAge, 6.45), 10.1);
+        streamRec[o + 12] = logZ;
+        streamRec[o + 13] = isTidal ? 1.0 : 0.0;
+      }
+
+      const normStream = lumStreamTot / Math.max(wStreamSum, 1e-9);
+      for (let i = 0; i < nStream; i++) {
+        const id = ID_DISC + i;
+        const o = i * 14;
+        const logAge = streamRec[o + 11]!;
+        const logZ = streamRec[o + 12]!;
+        const isTidal = streamRec[o + 13]! > 0.5;
 
         writer.emit({
-          x: tr.x + gJitX * spread,
-          y: tr.y + gJitY * spread,
-          z: tr.z + gJitZ * spread * 0.7,
-          sx: Math.max(sx, 0.022),
-          sy: Math.max(sy, 0.018),
-          sz: Math.max(sz, 0.016),
-          qx: q[0],
-          qy: q[1],
-          qz: q[2],
-          qw: q[3],
-          lum1e6Lsun: lumEach,
-          u0: Math.min(Math.max(logAge, 6.42), 10.1),
+          x: streamRec[o + 0]!,
+          y: streamRec[o + 1]!,
+          z: streamRec[o + 2]!,
+          sx: streamRec[o + 3]!,
+          sy: streamRec[o + 4]!,
+          sz: streamRec[o + 5]!,
+          qx: streamRec[o + 6]!,
+          qy: streamRec[o + 7]!,
+          qz: streamRec[o + 8]!,
+          qw: streamRec[o + 9]!,
+          lum1e6Lsun: streamRec[o + 10]! * normStream,
+          u0: logAge,
           u1: logZ,
           tauV0: 0,
           microDetail: 0,
           dustOrNeb: 0,
-          clsId: logAge < 8.4 ? 1 : 0,
+          clsId: logAge < 8.35 ? 1 : 0,
           component: isTidal ? SplatComponent.TIDAL : SplatComponent.DISC,
           archetype: SplatArchetype.DIFFUSE_STELLAR,
           seedId: id,
@@ -1227,18 +1309,63 @@ export function emitDiffuseStellarSubsystem(
     }
   }
 
-  // 6. Collisional Ring + Wagon-Wheel Spokes ("Cartwheel", rank-gated smooth from 0.00!)
+  // 6. Off-Centre Eccentric Collisional Ring + Irregular Branching Spokes + Bullet Intruder (Cartwheel ESO 350-40!)
   if (nCollMax > 0 && fColl > 1e-6 && (exactBudgetMode || collVal > 1e-4)) {
     const gColl = exactBudgetMode ? 1.0 : Math.pow(collVal, 0.65);
     const nEff = gColl * nCollMax;
     const nActive = exactBudgetMode ? nCollMax : Math.min(nCollMax, Math.ceil(nEff));
-    const lumEach = (totalStellarLum1e6LsunR * fColl) / Math.max(nCollMax, 1);
-    const rRim = 2.38;
-    const rInner = 0.58;
-    const nSpokes = 9;
-    for (let i = 0; i < nActive; i++) {
+    const totCollLum = totalStellarLum1e6LsunR * fColl;
+
+    // Reserve 8% of collisional budget for the off-centre compact bullet intruder galaxy at (-2.25, +0.96, +0.34)
+    const nIntruder = Math.min(Math.max(12, Math.round(nCollMax * 0.08)), Math.floor(nActive * 0.25));
+    const nRingPool = Math.max(1, nCollMax - nIntruder);
+    const nRingActive = Math.max(0, nActive - nIntruder);
+    if (nIntruder > 0 && nActive >= nIntruder) {
+      emitMgeSpheroid3D({
+        writer,
+        seed: (seed + 35040) >>> 0,
+        idBase: ID_COLL_RING + 45000,
+        nSplats: nIntruder,
+        totalLum: totCollLum * 0.08 * gColl,
+        cx: -2.25,
+        cy: 0.96,
+        cz: 0.34,
+        rEff: 0.19,
+        sersicN: 2.6,
+        qFlat: 0.76,
+        prolate: false,
+        coreBreak: 0,
+        boxyA4: 0,
+        baseAngleRad: -0.4,
+        twistDeg: 0,
+        component: SplatComponent.BULGE,
+      });
+    }
+
+    // Off-centre impact geometry (Lynds & Toomre 1976; Appleton & Struck-Marcell 1996):
+    // Outer ring centre displaced by (+0.24, -0.09) relative to golden S0 nucleus + inner ring, elliptically compressed (q = 0.85)!
+    const cxRim = 0.24;
+    const cyRim = -0.09;
+    const rRimBase = 2.34;
+    const qRim = 0.85;
+    const paRim = 0.34;
+    const cPa = Math.cos(paRim);
+    const sPa = Math.sin(paRim);
+    const rInner = 0.56;
+    const nSpokes = 14;
+    // Irregular seeded spoke base azimuths + bifurcation weights (zero clockwork 40-deg symmetry!)
+    const spokeAngles = new Float64Array(nSpokes);
+    const spokeCurv = new Float64Array(nSpokes);
+    for (let s = 0; s < nSpokes; s++) {
+      const jAng = (randF32(seed, STREAM_PHOTO_VARIATION, 710 + s, 0) - 0.5) * 0.34;
+      spokeAngles[s] = (2.0 * Math.PI * s) / nSpokes + jAng;
+      spokeCurv[s] = 0.42 + 0.46 * randF32(seed, STREAM_PHOTO_VARIATION, 710 + s, 1);
+    }
+
+    const lumEach = (totCollLum * 0.92) / nRingPool;
+    for (let i = 0; i < nRingActive; i++) {
       const id = ID_COLL_RING + i;
-      const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
+      const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - (nIntruder + i), 0.0), 1.0);
       const uType = randF32(seed, STREAM_PHOTO_STELLAR, id, 0);
       const g1 = boxMullerF32(
         randF32(seed, STREAM_PHOTO_STELLAR, id, 1),
@@ -1248,52 +1375,98 @@ export function emitDiffuseStellarSubsystem(
         randF32(seed, STREAM_PHOTO_STELLAR, id, 3),
         randF32(seed, STREAM_PHOTO_STELLAR, id, 4),
       );
-      let r = rRim;
-      let phi = 2 * Math.PI * randF32(seed, STREAM_PHOTO_STELLAR, id, 5);
+      const uPhi = randF32(seed, STREAM_PHOTO_STELLAR, id, 5);
+      const uClump = randF32(seed, STREAM_PHOTO_STELLAR, id, 6);
+
+      let wx = 0;
+      let wy = 0;
+      let wz = gZ * 0.022;
       let logAge = 7.15;
-      let sx = 0.15;
-      let sy = 0.065;
-      let tang = phi + Math.PI * 0.5;
+      let sx = 0.095;
+      let sy = 0.032;
+      let tang = 0;
+      let wMod = 1.0;
 
       if (uType < 0.56) {
-        r = rRim + (g1 < 0 ? g1 * 0.14 : g1 * 0.05);
-        // Expanding shock-wave age gradient: youngest 4 Myr stars at outer rim, aging smoothly inward!
-        logAge = 6.55 + 2.2 * Math.max(rRim - r, 0);
-      } else if (uType < 0.76) {
-        r = rInner + g1 * 0.06;
-        logAge = 9.35;
-        sx = 0.11;
-        sy = 0.055;
+        // Beaded asymmetric outer shock rim: 18 starburst super-complexes + crescent compression on (+X, -Y) impact side!
+        const beadIdx = Math.floor(uPhi * 18.0);
+        const beadCenter = ((beadIdx + 0.5) / 18.0) * 2.0 * Math.PI + 0.09 * Math.sin(beadIdx * 2.7 + seed);
+        const phi = uClump < 0.68 ? beadCenter + g1 * 0.065 : 2.0 * Math.PI * uPhi;
+        // Asymmetric shock front: razor-sharp outer cliff (`0.018`) vs trailing aging interior wake (`0.22`)!
+        const dr = g1 > 0 ? g1 * 0.018 : -Math.abs(g1) * 0.16 * Math.pow(uClump, 0.7);
+        const rLoc = rRimBase + dr + 0.04 * Math.sin(3.0 * phi + 1.1);
+        const lx = rLoc * Math.cos(phi);
+        const ly = rLoc * qRim * Math.sin(phi);
+        wx = cxRim + cPa * lx - sPa * ly;
+        wy = cyRim + sPa * lx + cPa * ly;
+        const dxT = -Math.sin(phi);
+        const dyT = qRim * Math.cos(phi);
+        tang = Math.atan2(sPa * dxT + cPa * dyT, cPa * dxT - sPa * dyT);
+        logAge = 6.45 + 2.45 * Math.max(-dr, 0.0);
+        // Azimuthal crescent enhancement + dark dust notch gaps
+        const crescent = 1.0 + 0.36 * Math.cos(phi - 0.55);
+        const notch = 0.55 + 0.65 * Math.max(Math.sin(phi * 9.0 + Math.cos(phi * 4.0)), -0.35);
+        wMod = crescent * notch;
+        sx = 0.092;
+        sy = dr > -0.03 ? 0.022 : 0.045;
+      } else if (uType < 0.75) {
+        // Warm golden-ivory inner S0 ring centered near primary nucleus (0, 0)
+        const phi = 2.0 * Math.PI * uPhi;
+        const r = rInner * (1.0 + 0.08 * Math.cos(2.0 * phi - 0.4)) + g1 * 0.048;
+        wx = r * Math.cos(phi);
+        wy = r * Math.sin(phi);
+        tang = phi + Math.PI * 0.5;
+        logAge = 9.38 + 0.25 * (uClump - 0.5);
+        sx = 0.095;
+        sy = 0.044;
       } else {
+        // Irregular, narrow, branching wagon-wheel filaments connecting inner S0 ring (0,0) to eccentric outer rim!
         const spIdx = i % nSpokes;
-        const frac = randF32(seed, STREAM_PHOTO_STELLAR, id, 5);
-        r = rInner + frac * (rRim - rInner);
-        phi = (2 * Math.PI * spIdx) / nSpokes + ctx.winding * 0.62 * Math.log(r / rInner) + g1 * 0.05;
-        tang = phi + ctx.winding * 0.55;
-        logAge = 8.25 + 1.05 * (1 - frac);
-        sx = 0.16;
-        sy = 0.058;
+        const frac = Math.pow(uPhi, 0.92);
+        const branchShift = frac > 0.45 && (i & 3) === 0 ? (frac - 0.45) * 0.26 * ((i & 4) ? 1 : -1) : 0.0;
+        const phiIn = spokeAngles[spIdx]! + branchShift;
+        const phiOut = phiIn + ctx.winding * spokeCurv[spIdx]! * Math.log(1.0 + 2.8 * frac) + g1 * 0.024;
+        const pInX = rInner * Math.cos(phiIn);
+        const pInY = rInner * Math.sin(phiIn);
+        const lxOut = rRimBase * Math.cos(phiOut);
+        const lyOut = rRimBase * qRim * Math.sin(phiOut);
+        const pOutX = cxRim + cPa * lxOut - sPa * lyOut;
+        const pOutY = cyRim + sPa * lxOut + cPa * lyOut;
+        // Curved logarithmic-like interpolation between inner S0 ring and eccentric outer rim
+        const bow = ctx.winding * 0.22 * Math.sin(Math.PI * frac);
+        const dxS = pOutX - pInX;
+        const dyS = pOutY - pInY;
+        const lenS = Math.max(Math.hypot(dxS, dyS), 0.2);
+        wx = pInX + frac * dxS - (dyS / lenS) * bow;
+        wy = pInY + frac * dyS + (dxS / lenS) * bow;
+        const txS = dxS - (dyS / lenS) * bow * Math.PI * Math.cos(Math.PI * frac);
+        const tyS = dyS + (dxS / lenS) * bow * Math.PI * Math.cos(Math.PI * frac);
+        tang = Math.atan2(tyS, txS);
+        logAge = 8.15 + 1.15 * (1.0 - frac);
+        sx = 0.098;
+        sy = 0.022;
+        wMod = 0.75 + 0.55 * Math.sin(frac * 9.5 + spIdx);
       }
 
       const q = quatFromTangentAndNormal(Math.cos(tang), Math.sin(tang), 0);
       writer.emit({
-        x: r * Math.cos(phi),
-        y: r * Math.sin(phi),
-        z: gZ * 0.038,
+        x: wx,
+        y: wy,
+        z: wz,
         sx,
         sy,
-        sz: 0.036,
+        sz: 0.022,
         qx: q[0],
         qy: q[1],
         qz: q[2],
         qw: q[3],
-        lum1e6Lsun: entrance * lumEach,
+        lum1e6Lsun: entrance * lumEach * wMod,
         u0: Math.min(logAge, 9.85),
         u1: -0.25,
         tauV0: 0,
         microDetail: 0,
         dustOrNeb: 0.0,
-        clsId: 1,
+        clsId: logAge < 8.0 ? 1 : 0,
         component: SplatComponent.RING,
         archetype: SplatArchetype.DIFFUSE_STELLAR,
         seedId: id,
@@ -1497,31 +1670,37 @@ export function emitDiffuseStellarSubsystem(
     }
   }
 
-  // 9A. NGC 474 Phase-Wrapped Turning-Point Caustic Shells (continuous shellTime, razor-thin sz = 0.012!)
+  // 9A. NGC 474 Filled 3D Spherical-Cap Turning-Point Caustic Shells (Quinn 1984: smooth interior plateau + razor-sharp outer cliff!)
   if (nShellMax > 0 && fShells > 1e-6 && (exactBudgetMode || shellVal > 1e-4)) {
     const gSh = exactBudgetMode ? 1.0 : Math.pow(shellVal, 0.65);
     const nEff = gSh * nShellMax;
     const nActive = exactBudgetMode ? nShellMax : Math.min(nShellMax, Math.ceil(nEff));
     if (nActive > 0) {
-      const tCont = p.shellTime ?? 72.0;
-      const nFixedRungs = 18;
+      const tCont = p.shellTime ?? 68.0;
+      // Concentrate splat density onto 7 well-separated interleaved Quinn rungs (~200+ splats per cap -> zero scratchy gaps!)
+      const activeRungIds = [2, 3, 4, 5, 7, 9, 12];
+      const nFixedRungs = activeRungIds.length;
       const rungRadii = new Float64Array(nFixedRungs);
       const rungEnv = new Float64Array(nFixedRungs);
-      for (let m = 1; m <= nFixedRungs; m++) {
-        const rApo = solveContinuousShellApocentre(m, tCont);
-        rungRadii[m - 1] = rApo;
-        // Smooth radial visibility window [0.48 .. 4.55] h_R so rungs fade in/out cleanly as shellTime scrubs!
-        rungEnv[m - 1] =
-          smoothstep01(0.45, 0.85, rApo) * (1.0 - smoothstep01(3.45, 4.55, rApo));
+      for (let k = 0; k < nFixedRungs; k++) {
+        const rApo = solveContinuousShellApocentre(activeRungIds[k]!, tCont);
+        rungRadii[k] = rApo;
+        rungEnv[k] =
+          smoothstep01(0.45, 0.85, rApo) * (1.0 - smoothstep01(3.45, 4.65, rApo));
       }
 
-      const shellAxisRad = ((p.shellAxisDeg ?? 30) * Math.PI) / 180;
+      const shellAxisRad = ((p.shellAxisDeg ?? 28) * Math.PI) / 180;
       const totShellLum = totalStellarLum1e6LsunR * fShells;
 
       let shWMax = 0.0;
       for (let i = 0; i < nShellMax; i++) {
         const mIdx = i % nFixedRungs;
-        shWMax += rungEnv[mIdx]!;
+        const uPileEst = randF32(seed, STREAM_PHOTO_STELLAR, ID_SHELLS + i, 0);
+        const uRimEst = randF32(seed, STREAM_PHOTO_STELLAR, ID_SHELLS + i, 1);
+        const openH = 0.64 + 0.26 * Math.min(rungRadii[mIdx]! / 3.5, 1.0);
+        const thC = openH * Math.pow(uRimEst, 0.44);
+        const capTap = Math.max(Math.pow(Math.cos((0.5 * Math.PI * thC) / openH), 0.55), 0.12);
+        shWMax += rungEnv[mIdx]! * (1.30 - 0.58 * uPileEst) * capTap;
       }
       const denomSh = Math.max(shWMax, 1e-8);
 
@@ -1532,19 +1711,19 @@ export function emitDiffuseStellarSubsystem(
         if (!exactBudgetMode && env <= 1e-4) continue;
         const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
         const rApo = rungRadii[mIdx]!;
-        const mRung = mIdx + 1;
-        const side = mRung % 2 === 1 ? -1.0 : 1.0;
-        // Per-rung triaxial orbital precession produces NGC 474's interleaved multi-axis caustic arcs!
-        const precAx = shellAxisRad + 0.36 * Math.sin(2.1 * mRung + 0.7);
+        // Strictly alternate opposing sides (+1 / -1) across consecutive rungs with gentle triaxial precession!
+        const side = mIdx % 2 === 0 ? 1.0 : -1.0;
+        const precAx = shellAxisRad + 0.28 * Math.sin(1.9 * mIdx + 0.6);
         const cAx = Math.cos(precAx);
         const sAx = Math.sin(precAx);
-        const openHalf = 0.58 + 0.30 * Math.min(rApo / 3.5, 1.0);
+        const openHalf = 0.64 + 0.26 * Math.min(rApo / 3.5, 1.0);
 
-        // Sharp turning-point caustic pile-up rho ~ (r_apo - r)^-1/2 + limb-concentrated grazing rim!
+        // Filled 3D cap interior `[0.74 * rApo .. rApo]` with `(rApo - r)^(-1/2)` turning-point cliff pile-up at `uPile -> 0`!
         const uPile = randF32(seed, STREAM_PHOTO_STELLAR, id, 0);
-        const r = rApo * (1.0 - 0.036 * uPile * uPile * uPile);
+        const drFrac = 0.26 * Math.pow(uPile, 2.15);
+        const r = rApo * (1.0 - drFrac);
         const uRim = randF32(seed, STREAM_PHOTO_STELLAR, id, 1);
-        const thetaCap = openHalf * Math.pow(uRim, 0.42);
+        const thetaCap = openHalf * Math.pow(uRim, 0.44);
         const phiCap = 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_STELLAR, id, 2);
 
         const sinTh = Math.sin(thetaCap);
@@ -1555,22 +1734,23 @@ export function emitDiffuseStellarSubsystem(
         const wy = sAx * lx + cAx * ly;
         const wz = lz;
 
-        // Local Z is radial normal (wx, wy, wz) -> razor-thin sz = 0.012 * sqrt(rApo) creates crisp caustic arcs!
         const q = quatFromTangentAndNormal(-wy, wx, 0, wx, wy, wz);
-        const capTaper = Math.pow(Math.cos((0.5 * Math.PI * thetaCap) / openHalf), 0.65);
+        const capTaper = Math.max(Math.pow(Math.cos((0.5 * Math.PI * thetaCap) / openHalf), 0.55), 0.12);
         const lum =
           entrance *
           ((totShellLum * Math.max(env, exactBudgetMode ? 1e-4 : 0)) / denomSh) *
-          (1.22 - 0.44 * uPile) *
-          Math.max(capTaper, 0.10);
+          (1.30 - 0.58 * uPile) *
+          capTaper;
+        // Razor-thin radial thickness right at the outer turning-point cliff (`drFrac < 0.03`), broader smooth fill inside!
+        const szRadial = Math.max((0.016 + 0.085 * drFrac) * Math.sqrt(rApo), 0.011);
 
         writer.emit({
           x: r * wx,
           y: r * wy,
           z: r * wz,
-          sx: 0.18 * Math.sqrt(rApo),
-          sy: 0.16 * Math.sqrt(rApo),
-          sz: Math.max(0.012 * Math.sqrt(rApo), 0.008),
+          sx: 0.30 * Math.sqrt(rApo),
+          sy: 0.28 * Math.sqrt(rApo),
+          sz: szRadial,
           qx: q[0],
           qy: q[1],
           qz: q[2],
@@ -1590,19 +1770,19 @@ export function emitDiffuseStellarSubsystem(
     }
   }
 
-  // 9B. Dual 3D Kupper Tidal Streams (Stream 0 + Smoothly Faded Stream 1 — zero 0.60 brightness drop!)
+  // 9B. Dual 3D Kupper Tidal Streams (slim coherent arcs — zero fat foreshortened grey blimp!)
   if (nStreamMax > 0 && fStreams > 1e-6 && (exactBudgetMode || streamVal > 1e-4)) {
     const gSt = exactBudgetMode ? 1.0 : Math.pow(streamVal, 0.65);
     const nEff = gSt * nStreamMax;
     const nActive = exactBudgetMode ? nStreamMax : Math.min(nStreamMax, Math.ceil(nEff));
     if (nActive > 0) {
       const orbits = [0, 1].map((q) => {
-        const R0 = 2.05 + 1.15 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 0);
-        const span = 2.1 + 1.55 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 1);
+        const R0 = 2.25 + 1.15 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 0);
+        const span = 2.35 + 1.45 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 1);
         const a0 = 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 2);
-        const tilt = 0.38 + 0.92 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 3);
+        const tilt = 0.28 + 0.55 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 3);
         const mu = Math.cbrt(
-          Math.pow(10, -3.8 + 1.45 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 4)),
+          Math.pow(10, -4.1 + 1.15 * randF32(seed, STREAM_PHOTO_VARIATION, 840 + q, 4)),
         );
         return { R0, span, a0, tilt, mu };
       });
@@ -1613,7 +1793,9 @@ export function emitDiffuseStellarSubsystem(
       let stWMax = 0.0;
       for (let i = 0; i < nStreamMax; i++) {
         const orbIdx = forceSingle ? 0 : i % 2;
-        stWMax += orbIdx === 0 ? 1.0 : wOrb1;
+        const tEst = randF32(seed, STREAM_PHOTO_STELLAR, ID_STREAMS + i, 0) * 2.0 - 1.0;
+        const endTaper = Math.cos(0.5 * Math.PI * tEst * 0.92);
+        stWMax += (orbIdx === 0 ? 1.0 : wOrb1) * endTaper;
       }
       const denomSt = Math.max(stWMax, 1e-8);
 
@@ -1633,32 +1815,32 @@ export function emitDiffuseStellarSubsystem(
           randF32(seed, STREAM_PHOTO_STELLAR, id, 3),
           randF32(seed, STREAM_PHOTO_STELLAR, id, 4),
         );
-        const halfW = Math.max(0.5 * orb.R0 * orb.mu, 0.042);
+        const halfW = Math.max(0.45 * orb.R0 * orb.mu, 0.022);
         const tidalOff = (1.5 * orb.R0 * orb.mu) / Math.cbrt(2.0);
         const ang = orb.a0 + orb.span * 0.55 * t;
         const R =
           orb.R0 +
-          Math.sign(t) * Math.min(1.0, Math.abs(t) / 0.12) * tidalOff +
-          gLat * halfW * 0.62;
+          Math.sign(t) * Math.min(1.0, Math.abs(t) / 0.14) * tidalOff +
+          gLat * halfW * 0.48;
         const yOrb = R * Math.sin(ang);
-        const zOrb = gLift * halfW * 0.52;
+        const zOrb = gLift * halfW * 0.42;
         const cT = Math.cos(orb.tilt);
         const sT = Math.sin(orb.tilt);
         const wx = R * Math.cos(ang);
         const wy = yOrb * cT - zOrb * sT;
         const wz = yOrb * sT + zOrb * cT;
         const q = quatFromTangentAndNormal(-Math.sin(ang), Math.cos(ang) * cT, Math.cos(ang) * sT);
-        const progBoost = Math.abs(t) < 0.045 ? 1.85 : 1.0 - 0.35 * Math.abs(t);
+        const endTaper = Math.cos(0.5 * Math.PI * t * 0.92);
         const lum =
-          entrance * ((totStreamLum * Math.max(orbW, exactBudgetMode ? 1e-4 : 0)) / denomSt) * progBoost;
+          entrance * ((totStreamLum * Math.max(orbW, exactBudgetMode ? 1e-4 : 0)) / denomSt) * endTaper;
 
         writer.emit({
           x: wx,
           y: wy,
           z: wz,
-          sx: 0.18,
-          sy: Math.max(halfW * 1.1, 0.048),
-          sz: Math.max(halfW * 0.9, 0.042),
+          sx: 0.15,
+          sy: Math.min(Math.max(halfW * 0.85, 0.020), 0.042),
+          sz: Math.min(Math.max(halfW * 0.72, 0.018), 0.036),
           qx: q[0],
           qy: q[1],
           qz: q[2],

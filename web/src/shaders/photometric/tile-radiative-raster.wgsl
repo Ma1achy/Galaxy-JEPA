@@ -12,7 +12,7 @@
 @group(0) @binding(1) var<storage, read> proj_prims: array<TileProjectedPrim>;
 @group(0) @binding(2) var<storage, read> tile_offsets: array<u32>;
 @group(0) @binding(3) var<storage, read> tile_caps: array<u32>;
-@group(0) @binding(4) var<storage, read> tile_entries: array<vec2<u32>>;
+@group(0) @binding(4) var<storage, read> tile_entries: array<u32>;
 @group(0) @binding(5) var<storage, read_write> fg_emission: array<vec4<f32>>;
 @group(0) @binding(6) var<storage, read_write> fg_trans: array<vec4<f32>>;
 @group(0) @binding(7) var<storage, read> tile_counts_ro: array<u32>;
@@ -35,6 +35,24 @@ var<workgroup> sh_tile_meta: vec2<u32>;
 var<workgroup> sh_tile_mult: vec2<f32>;
 var<workgroup> sh_any_alive: atomic<u32>;
 var<workgroup> sh_alive_flag: u32;
+
+fn misses_perspective_tile(
+  ray_origin: vec3<f32>,
+  ray_at_corner: vec3<f32>,
+  ray_dx: vec3<f32>,
+  ray_dy: vec3<f32>,
+  q_max: f32,
+) -> bool {
+  let half_span = 0.5 * f32(TILE_SIZE_PX - 1u);
+  let ray_center = ray_at_corner + half_span * (ray_dx + ray_dy);
+  let cross_center = cross(ray_origin, ray_center);
+  let cross_radius = half_span * (abs(cross(ray_origin, ray_dx)) + abs(cross(ray_origin, ray_dy)));
+  let cross_lower = max(abs(cross_center) - cross_radius, vec3<f32>(0.0));
+  let ray_upper = abs(ray_center) + half_span * (abs(ray_dx) + abs(ray_dy));
+  // Allow for cancellation in the raster's f32 closest-approach expression o + t*d.
+  let q_radius = sqrt(max(q_max, 0.0)) + 0.0001 * (1.0 + length(ray_origin));
+  return dot(cross_lower, cross_lower) > q_radius * q_radius * dot(ray_upper, ray_upper);
+}
 
 // Zero-matrix register-lean Draine (2003) HG + Nubis2 powder in-scattering using already-computed `(1 - tr_step)`!
 fn eval_lean_cloud_inscatter_rgb(
@@ -89,8 +107,10 @@ fn main(
     if (tile_id < num_tiles) {
       let multi_cnt = tile_counts_ro[2u * tile_id];
       let single_cnt = tile_counts_ro[2u * tile_id + 1u];
-      let cap_orig = tile_caps[tile_id];
-      let budgets = compute_tile_budgets(MAX_PRIMS_PER_TILE, multi_cnt, single_cnt);
+      let cap_and_count = tile_caps[tile_id];
+      let allocated_cap = cap_and_count & TILE_CAPACITY_MASK;
+      let retained_count = cap_and_count >> TILE_CAPACITY_BITS;
+      let budgets = compute_tile_budgets(allocated_cap, multi_cnt, single_cnt);
       // CRITICAL SEAM-FREE INVARIANT: Multi-tile splats NEVER multiply by a tile-varying constant (`m_mult === 1.0`)!
       // Only strictly single-tile splats (identically 0.0000 on all 4 tile borders) receive Horvitz-Thompson `s_mult`.
       let s_mult = select(
@@ -98,7 +118,7 @@ fn main(
         min(f32(single_cnt) / f32(max(budgets.y, 1u)), 64.0),
         single_cnt > budgets.y && budgets.y > 0u,
       );
-      sh_tile_meta = vec2<u32>(tile_offsets[tile_id], cap_orig);
+      sh_tile_meta = vec2<u32>(tile_offsets[tile_id], retained_count);
       sh_tile_mult = vec2<f32>(1.0, s_mult);
     } else {
       sh_tile_meta = vec2<u32>(0u, 0u);
@@ -161,7 +181,6 @@ fn main(
     dot(obs.inv_cam_r1.xyz, d_v_hat),
     dot(obs.inv_cam_r2.xyz, d_v_hat),
   ));
-  let pan_gal = vec3<f32>(obs.inv_cam_r0.w, obs.inv_cam_r1.w, obs.inv_cam_r2.w);
 
   let k_ext = obs.k_ext_flags.xyz;
   let present_mode = obs.counts_pad.z;
@@ -186,27 +205,39 @@ fn main(
   var accum_tau_v: f32 = 0.0;
   var overdraw: f32 = 0.0;
 
+  let opaque_thresh = select(1.5e-3, 1.0e-2, present_mode == 1u);
   var base: u32 = 0u;
   while (base < tile_cnt) {
     let batch_len = min(CHUNK_SIZE, tile_cnt - base);
-    if (tid == 0u) {
-      atomicStore(&sh_any_alive, 0u);
+    let pixel_alive = inside && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) > opaque_thresh;
+    if (pixel_alive) {
+      atomicStore(&sh_any_alive, 1u);
     }
+    workgroupBarrier();
+    if (tid == 0u) {
+      sh_alive_flag = atomicExchange(&sh_any_alive, 0u);
+    }
+    if (workgroupUniformLoad(&sh_alive_flag) == 0u) {
+      break;
+    }
+
     if (tid < batch_len) {
-      let prim_idx = tile_entries[tile_off + base + tid].y;
+      let prim_idx = tile_entries[tile_off + base + tid] & TILE_PRIM_INDEX_MASK;
       let pl = proj_prims[prim_idx];
       let xb_u = bitcast<u32>(pl.a_row1.w);
       let arch_u = bitcast<u32>(pl.flux_arch.w);
       sh_aabb_arch[tid] = vec2<u32>(xb_u, arch_u);
       sh_flux_qmax[tid] = vec4<f32>(pl.flux_arch.xyz, pl.mu_qmax.w);
-      let inv_sx_p = length(pl.a_row0.xyz);
-      let inv_sy_p = length(pl.a_row1.xyz);
-      let inv_sz_p = length(pl.a_row2.xyz);
-      // Bounded physical cloud aspect ratios relative to major axis sx': prevents 10:1 thin disc dust pancakes from
-      // compressing 3D turbulence 22:1 vertically into razor-thin horizontal corduroy stripes when viewed at inclined angles!
-      let r_yx_p = select(1.0, clamp(inv_sx_p / max(inv_sy_p, 1e-5), 0.45, 1.0), inv_sx_p >= 1e-5);
-      let r_zx_p = select(1.0, clamp(inv_sx_p / max(inv_sz_p, 1e-5), 0.48, 1.0), inv_sx_p >= 1e-5);
-      let packed_aspect = pack2x16float(vec2<f32>(r_yx_p, r_zx_p));
+      var packed_aspect = 0u;
+      if (is_full_scene && (arch_u & 7u) == ARCHETYPE_FRACTAL_DUST) {
+        let inv_sx_p = length(pl.a_row0.xyz);
+        let inv_sy_p = length(pl.a_row1.xyz);
+        let inv_sz_p = length(pl.a_row2.xyz);
+        // Limit compression of the procedural turbulence inside thin disc dust.
+        let r_yx_p = select(1.0, clamp(inv_sx_p / max(inv_sy_p, 1e-5), 0.45, 1.0), inv_sx_p >= 1e-5);
+        let r_zx_p = select(1.0, clamp(inv_sx_p / max(inv_sz_p, 1e-5), 0.48, 1.0), inv_sx_p >= 1e-5);
+        packed_aspect = pack2x16float(vec2<f32>(r_yx_p, r_zx_p));
+      }
       sh_kd_seed_idx[tid] = vec4<u32>(bitcast<u32>(pl.a_row0.w), bitcast<u32>(pl.a_row2.w), prim_idx, packed_aspect);
       // Precompute workgroup-shared affine ray-whitening basis ONCE per primitive (or store 2D Moffat star centre in sh_u00!)
       if (dot(pl.a_row0.xyz, pl.a_row0.xyz) >= 1e-10) {
@@ -241,25 +272,18 @@ fn main(
           );
           sh_ux[tid] = vec3<f32>(pl.a_row0.x, pl.a_row1.x, pl.a_row2.x) * step_persp;
           sh_uy[tid] = vec3<f32>(pl.a_row0.y, pl.a_row1.y, pl.a_row2.y) * step_persp;
+          let arch = arch_u & 7u;
+          if (is_full_scene && (arch == ARCHETYPE_FRACTAL_DUST || arch == ARCHETYPE_HII_NEBULA || arch == ARCHETYPE_AGN_OUTFLOW) &&
+              misses_perspective_tile(sh_u00[tid], sh_dhat_chord[tid].xyz, sh_ux[tid], sh_uy[tid], pl.mu_qmax.w)) {
+            // Zero bounds encode x=-16384, so the existing per-pixel AABB test rejects this entry.
+            sh_aabb_arch[tid] = vec2<u32>(0u);
+          }
         }
       } else {
         sh_u00[tid] = pl.mu_qmax.xyz;
       }
     }
     workgroupBarrier();
-
-    let opaque_thresh = select(1.5e-3, 1.0e-2, present_mode == 1u);
-    let pixel_alive = inside && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) > opaque_thresh;
-    if (pixel_alive) {
-      atomicStore(&sh_any_alive, 1u);
-    }
-    workgroupBarrier();
-    if (tid == 0u) {
-      sh_alive_flag = atomicLoad(&sh_any_alive);
-    }
-    if (workgroupUniformLoad(&sh_alive_flag) == 0u) {
-      break;
-    }
 
     let py_qtr = i32(py >> 2u);
     let px_i = i32(px);
@@ -274,18 +298,23 @@ fn main(
         let arch_word = meta_k.y;
         let arch = arch_word & 0x7u;
 
-        // Fast 2D screen-space Moffat point-star path (`x_bounds_u == 0u` & `arch == ARCHETYPE_POINT_STAR`)
+        // Exact 2D Detector Pixel-Aperture `erf` Point-Star Integration (`x_bounds_u == 0u` & `arch == ARCHETYPE_POINT_STAR`):
+        // Telescoping pixel-box integral over `[xp-0.5, xp+0.5] x [yp-0.5, yp+0.5]` preserves 100.000% of star flux at EVERY
+        // sub-pixel position (zero half-pixel twinkling!) while keeping razor-sharp 1-px space-telescope star cores!
         if (is_full_scene && x_bounds_u == 0u && arch == ARCHETYPE_POINT_STAR) {
           if (!is_scatter_debug) {
             let mu_s = sh_u00[k];
             let dx_s = xp - mu_s.x;
             let dy_s = yp - mu_s.y;
-            let q_2d = (dx_s * dx_s + dy_s * dy_s) * mu_s.z;
+            let r2_px = dx_s * dx_s + dy_s * dy_s;
             let fq_s = sh_flux_qmax[k];
-            if (q_2d <= fq_s.w) {
+            if (r2_px <= fq_s.w) {
+              let k_sig = mu_s.z;
+              let px_frac_x = 0.5 * (erf_approx_f32((dx_s + 0.5) * k_sig) - erf_approx_f32((dx_s - 0.5) * k_sig));
+              let px_frac_y = 0.5 * (erf_approx_f32((dy_s + 0.5) * k_sig) - erf_approx_f32((dy_s - 0.5) * k_sig));
               let is_single_s = (arch_word & (1u << 23u)) != 0u;
               let s_mult = select(1.0, tile_mult.y, is_single_s);
-              let env_s = 0.88 * 1.50 * exp(-0.75 * q_2d) + 0.12 * 0.36 * exp(-0.18 * q_2d);
+              let env_s = max(px_frac_x * px_frac_y, 0.0);
               accum_rgb = accum_rgb + trans_rgb * (fq_s.xyz * (env_s * s_mult));
               overdraw = overdraw + 1.0;
             }
@@ -303,14 +332,12 @@ fn main(
         }
 
         var u_loc = vec3<f32>(0.0);
-        var d_tilde_hat = vec3<f32>(0.0, 0.0, -1.0);
         var chord_len = 1.0;
         var dt_norm2 = 1.0;
         var t_star = 0.0;
         if (is_ortho) {
           u_loc = sh_u00[k] + fx_loc * sh_ux[k] + fy_loc * sh_uy[k];
           let dc = sh_dhat_chord[k];
-          d_tilde_hat = dc.xyz;
           chord_len = dc.w;
         } else {
           let o_tilde = sh_u00[k];
@@ -319,7 +346,6 @@ fn main(
           let inv_dt_norm = inverseSqrt(dt_norm2);
           t_star = -dot(o_tilde, d_tilde) / dt_norm2;
           u_loc = o_tilde + t_star * d_tilde;
-          d_tilde_hat = d_tilde * inv_dt_norm;
           chord_len = sqrt_d_v_norm2 * inv_dt_norm;
         }
         let q_perp = dot(u_loc, u_loc);
@@ -332,11 +358,17 @@ fn main(
 
           if (is_pinhole && is_full_scene) {
             let erf_arg = (near_clip - t_star) * sqrt(0.5 * dt_norm2);
-            let front_frac = 0.5 * (1.0 - erf_approx_f32(erf_arg));
-            if (front_frac <= 1e-4) {
+            if (erf_arg >= 4.25) {
               continue;
             }
-            chord_len = chord_len * front_frac;
+            // Far from the near plane the existing f32 erf tail rounds to +/-1.
+            if (erf_arg > -4.25) {
+              let front_frac = 0.5 * (1.0 - erf_approx_f32(erf_arg));
+              if (front_frac <= 1e-4) {
+                continue;
+              }
+              chord_len = chord_len * front_frac;
+            }
           }
 
           let ht_mult = select(1.0, tile_mult.y, is_single_tile);
@@ -382,8 +414,8 @@ fn main(
             }
             overdraw = overdraw + 1.0;
             let phase = phase_from_seed_u32(seed_k);
-            // Keep full 5-octave parsec-scale MHD turbulence (`log2_diam_px`) across the entire cloud footprint!
-            let eff_log2_diam = select(min(log2_diam_px, 5.4), log2_diam_px, g_perp >= 0.008);
+            // Keep full 5-octave parsec-scale MHD turbulence on visible foreground clouds, gating ultra-deep octaves only on faint wings/occluded tails:
+            let eff_log2_diam = select(min(log2_diam_px, 4.8), log2_diam_px, g_perp >= 0.022 && max_tr >= 0.05);
 
             // Single-point crisp ray-midpoint evaluation (eliminates 2-point box-filter high-frequency cancellation
             // that previously halved S4/S5 parsec filament Laplacian variance while doubling 3D texture fetches!):

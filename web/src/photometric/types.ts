@@ -278,6 +278,9 @@ export interface ProceduralGalaxyParams {
   mArms2?: number;
   mBar1?: number;
   mBar2?: number;
+  /** Deterministic line-of-nodes azimuths in the orbital plane (deg) for reproducible Toomre encounter geometry. */
+  mNode1Deg?: number;
+  mNode2Deg?: number;
 
   // --- Nearby Dwarf Companions, Placed 3D Stars & Subject/Artefact Scenarios ---
   /** Nearby 3D dwarf satellite companion density in [0, 1] (spawns 1..3 dwarf satellites at 4..9 h_R). */

@@ -49,7 +49,7 @@ import {
 } from './lod-cache';
 import type { LodWorkerRequest, LodWorkerResponse } from './lod-worker';
 import { generateProceduralSplats, type GeneratedSplatBuffers } from './procedural';
-import { BAND_LUT_TOTAL_VEC4S, compileBandLut, resolveBandWavelengthsUm } from './spectra';
+import { BAND_LUT_TOTAL_VEC4S, compileBandLut, resolveBandWavelengthsUm, resolvePsfChannelMix } from './spectra';
 import {
   CameraStarfieldRefiner,
   type CameraStarfieldStats,
@@ -83,7 +83,8 @@ const EXT_VOL_NX = 96;
 const EXT_VOL_NY = 96;
 const EXT_VOL_NZ = 64;
 const DEFAULT_MAX_TILE_PAIRS = 14680064;
-const TARGET_MAX_TILE_PAIRS = 33554432; // 2^25 pairs (256 MiB > 8,160 tiles * 4,096 max_prims_per_tile at 1080p!)
+const TARGET_MAX_TILE_PAIRS = 33554432; // 2^25 entries, enough for all 8,160 tiles at 1080p.
+const TILE_ENTRY_BYTES = Uint32Array.BYTES_PER_ELEMENT;
 const MAX_LOD_PASSES = 5;
 const MAX_BRIGHT_SPIKES = 256;
 const SPLAT_LIGHT_CACHE_BYTES = 64; // 4 x vec4<f32> per splat
@@ -453,6 +454,13 @@ export class PhotometricGalaxyRenderer {
     return this.inFlightGpuFrames >= 2;
   }
 
+  /** Wait until all submitted WebGPU command buffers have finished executing. */
+  async waitForGpuIdle(): Promise<void> {
+    if (this.device) {
+      await this.device.queue.onSubmittedWorkDone();
+    }
+  }
+
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.hierarchy = new FourArySplatHierarchy({
@@ -531,7 +539,7 @@ export class PhotometricGalaxyRenderer {
       requiredFeatures.push('timestamp-query');
     }
 
-    const targetTileBytes = TARGET_MAX_TILE_PAIRS * 8;
+    const targetTileBytes = TARGET_MAX_TILE_PAIRS * TILE_ENTRY_BYTES;
     const reqMaxStorage = Math.min(
       adapter.limits.maxStorageBufferBindingSize,
       Math.max(134217728, targetTileBytes),
@@ -556,7 +564,7 @@ export class PhotometricGalaxyRenderer {
     // Multiple of 256 so IEEE-754 f32 in obs.tile_cfg.w is 100% bit-exact up to 2^31!
     this.maxTilePairs = Math.max(
       1048576,
-      Math.floor(usableBytes / (8 * 256)) * 256,
+      Math.floor(usableBytes / (TILE_ENTRY_BYTES * 256)) * 256,
     );
     device.addEventListener('uncapturederror', (ev) => {
       console.error('[WebGPU uncapturederror]', ev.error?.message ?? String(ev.error));
@@ -809,11 +817,11 @@ export class PhotometricGalaxyRenderer {
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
     this.tileEntriesBuf = device.createBuffer({
-      size: this.maxTilePairs * 8,
+      size: this.maxTilePairs * TILE_ENTRY_BYTES,
       usage: GPUBufferUsage.STORAGE,
     });
     this.brightSpikesBuf = device.createBuffer({
-      size: (1 + MAX_BRIGHT_SPIKES * 4) * 4,
+      size: (MAX_BRIGHT_SPIKES + 4096 * 4) * 4,
       usage: GPUBufferUsage.STORAGE,
     });
     this.preppedSpikesBuf = device.createBuffer({
@@ -858,6 +866,7 @@ export class PhotometricGalaxyRenderer {
     this.projPrimsBuf?.destroy();
     this.tileBoundsBuf?.destroy();
     this.splatLightCacheBuf?.destroy();
+    this.brightSpikesBuf?.destroy();
 
     this.splatsBuf = this.device.createBuffer({
       size: cap * RADIATIVE_SPLAT_3D_FLOATS * 4,
@@ -882,6 +891,10 @@ export class PhotometricGalaxyRenderer {
     this.splatLightCacheBuf = this.device.createBuffer({
       size: cap * SPLAT_LIGHT_CACHE_BYTES,
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+    });
+    this.brightSpikesBuf = this.device.createBuffer({
+      size: (MAX_BRIGHT_SPIKES + cap * 4) * 4,
+      usage: GPUBufferUsage.STORAGE,
     });
     this.lodWeightsCpu = new Float32Array(new ArrayBuffer(cap * 4));
     this.allocatedSplatSlots = cap;
@@ -1380,10 +1393,11 @@ export class PhotometricGalaxyRenderer {
     };
 
     const effLams = resolveBandWavelengthsUm(obs);
+    const displayMixId = obs.presentMode === 1 ? obs.surveyPreset : '';
     const detectorScale = resolvePsfSpriteDetectorScaleArcsec(effCamCfg);
-    const psfKey = `${effCamCfg.presetId}:${effCamCfg.apertureShape}:${effCamCfg.apertureDiameterM.toFixed(4)}:${effCamCfg.centralObstructionRatio.toFixed(4)}:${effCamCfg.seeingFwhmArcsec.toFixed(3)}:${effCamCfg.wavefrontRmsNm.toFixed(1)}:${effLams[0].toFixed(4)},${effLams[1].toFixed(4)},${effLams[2].toFixed(4)}:${detectorScale ?? ''}`;
+    const psfKey = `${displayMixId}:${effCamCfg.presetId}:${effCamCfg.apertureShape}:${effCamCfg.apertureDiameterM.toFixed(4)}:${effCamCfg.centralObstructionRatio.toFixed(4)}:${effCamCfg.seeingFwhmArcsec.toFixed(3)}:${effCamCfg.wavefrontRmsNm.toFixed(1)}:${effLams[0].toFixed(4)},${effLams[1].toFixed(4)},${effLams[2].toFixed(4)}:${detectorScale ?? ''}`;
     if (psfKey !== this.lastPsfSpriteKey) {
-      const rgba16 = buildDualScaleFourierPsfSpriteRgba16(effCamCfg, effLams);
+      const rgba16 = buildDualScaleFourierPsfSpriteRgba16(effCamCfg, effLams, resolvePsfChannelMix(obs));
       dev.queue.writeTexture(
         { texture: this.psfSpriteTex },
         rgba16,

@@ -193,8 +193,8 @@ export function tierBudgets(
       return {
         nStellarMacro: 8400,
         nDustMacro: 4600,
-        baseResolvedStars: 24000,
-        octreeDynamicCap: 54000,
+        baseResolvedStars: 26000,
+        octreeDynamicCap: 76000,
       };
   }
 }

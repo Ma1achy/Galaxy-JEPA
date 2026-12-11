@@ -27,13 +27,6 @@ import {
 } from './types';
 
 const EMPTY_KEY = 0xffffffff;
-// Unit-per-axis-variance tetrahedral offsets (+-1, +-1, +-1): E[u_axis^2] = 1.0 => exact 2nd-moment conservation!
-const UNIT_TET: readonly [number, number, number][] = [
-  [1.0, 1.0, 1.0],
-  [1.0, -1.0, -1.0],
-  [-1.0, 1.0, -1.0],
-  [-1.0, -1.0, 1.0],
-];
 
 export interface HierarchyStats {
   activeL0: number;
@@ -155,7 +148,7 @@ function softplus(x: number): number {
 }
 
 function invSoftplus(y: number): number {
-  const ys = Math.max(y, 1e-6);
+  const ys = Math.max(y, 1e-37);
   return ys > 20 ? ys : Math.log(Math.expm1(ys));
 }
 
@@ -580,6 +573,10 @@ export class FourArySplatHierarchy {
     }
     for (let j = 0; j < 4; j++) shares[j] = (shares[j] ?? 0.25) / wSum;
 
+    const leftShare = shares[0]! + shares[1]!;
+    const rightShare = shares[2]! + shares[3]!;
+    const leftOffset = Math.sqrt(rightShare / leftShare);
+    const rightOffset = -Math.sqrt(leftShare / rightShare);
     const dGalX = [0, 0, 0, 0];
     const dGalY = [0, 0, 0, 0];
     const dGalZ = [0, 0, 0, 0];
@@ -588,10 +585,14 @@ export class FourArySplatHierarchy {
     let meanZ = 0;
 
     for (let j = 0; j < 4; j++) {
-      const t = UNIT_TET[j]!;
-      const tx = isDustArch ? t[0] : t[0] * cp - t[1] * sp;
-      const ty = isDustArch ? t[1] : t[0] * sp + t[1] * cp;
-      const tz = t[2];
+      const isLeft = j < 2;
+      const pair = isLeft ? leftShare : rightShare;
+      const between = isLeft ? leftOffset : rightOffset;
+      const signInPair = (j & 1) === 0 ? 1 : -1;
+      const inner = signInPair * Math.sqrt((0.5 * shares[j ^ 1]!) / (shares[j]! * pair));
+      const tx = isDustArch ? between : between * cp - inner * sp;
+      const ty = isDustArch ? inner : between * sp + inner * cp;
+      const tz = isLeft ? inner : -inner;
       const lx = tx * sx * sqEtaX;
       const ly = ty * sy * sqEtaY;
       const lz = tz * sz * sqEtaZ;
@@ -617,30 +618,11 @@ export class FourArySplatHierarchy {
     const cArea = (cSx * cSy * cSz) / cMin;
     const areaRatio = Math.min(Math.max(cArea / Math.max(pArea, 1e-12), 0.25), 1.0);
     const [parentTau, parentDetail] = unpackHalf2FromU32(uPack1);
-    const hasCustomZ = parentTau > 0 || (parentDetail > 0 && parentDetail < 1.45);
-    const nextDetail = parentDetail > 0 && parentDetail < 1.45 ? Math.min(parentDetail * 1.08, 1.42) : parentDetail;
 
     for (let j = 0; j < 4; j++) {
       const dst = (childSlotBase + j) * 16;
-      const sh = shares[j] ?? 0.25;
-      let cqx = x;
-      let cqy = y;
-      let cqz = z;
-      let cqw = w;
-      if (isDustArch) {
-        const yawJit = (randF32(this.seed, STREAM_PHOTO_LOD, key32, 9 + j) - 0.5) * 0.22;
-        if (Math.abs(yawJit) > 1e-4) {
-          const szh = Math.sin(0.5 * yawJit);
-          const czh = Math.cos(0.5 * yawJit);
-          cqx = x * czh + y * szh;
-          cqy = -x * szh + y * czh;
-          cqz = w * szh + z * czh;
-          cqw = w * czh - z * szh;
-        }
-      }
-      const zPacked = hasCustomZ
-        ? packHalf2x16AsU32(parentTau * (sh / areaRatio), nextDetail)
-        : uPack1;
+      const sh = shares[j]!;
+      const zPacked = parentTau > 0 ? packHalf2x16AsU32(parentTau * (sh / areaRatio), parentDetail) : uPack1;
       this.cpuChildPool[dst + 0] = px + (dGalX[j] ?? 0) - meanX;
       this.cpuChildPool[dst + 1] = py + (dGalY[j] ?? 0) - meanY;
       this.cpuChildPool[dst + 2] = pz + (dGalZ[j] ?? 0) - meanZ;
@@ -649,10 +631,10 @@ export class FourArySplatHierarchy {
       this.cpuChildPool[dst + 5] = cSy;
       this.cpuChildPool[dst + 6] = cSz;
       this.cpuChildPool[dst + 7] = dn;
-      this.cpuChildPool[dst + 8] = cqx;
-      this.cpuChildPool[dst + 9] = cqy;
-      this.cpuChildPool[dst + 10] = cqz;
-      this.cpuChildPool[dst + 11] = cqw;
+      this.cpuChildPool[dst + 8] = qx;
+      this.cpuChildPool[dst + 9] = qy;
+      this.cpuChildPool[dst + 10] = qz;
+      this.cpuChildPool[dst + 11] = qw;
       this.cpuChildPool[dst + 12] = invSoftplus(lParent * sh);
       this.cpuChildPoolU32[dst + 13] = uPack0;
       this.cpuChildPoolU32[dst + 14] = zPacked;

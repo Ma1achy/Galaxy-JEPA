@@ -3,9 +3,8 @@
 Implements the exact math of ``web/src/photometric/lod-cache.ts`` and
 ``web/src/shaders/photometric/splat-lod.wgsl``:
 * 24-bit ``u32`` node keys ``((root_idx & 0xFFFF) << 8) | ((level & 0x3) << 6) | path6``.
-* Orthonormal regular tetrahedron rotated inside each parent's local quaternion ellipsoid
-  frame (``R(q_p)``), conserving total multi-band luminosity, luminosity-weighted 3D
-  centroid, and (for equal-weight smooth components) 3D second spatial moments.
+* Weighted tetrahedral offsets preserve intrinsic multi-band luminosity, centroid and
+  covariance in each parent's local ellipsoid frame, including for unequal child shares.
 * Continuous ``smoothstep(r_split_px, r_fade_px, r_px)`` parent-to-child cross-fade with
   parent culling (``weight = 0``) once ``r_px >= r_fade_px``.
 """
@@ -31,18 +30,6 @@ from galaxy_jepa.splats.structs import (
     rand_f32,
 )
 
-_INV_SQRT3 = 0.5773502691896258
-_ORTHO_TET = np.array(
-    [
-        [1.0, 1.0, 1.0],
-        [1.0, -1.0, -1.0],
-        [-1.0, 1.0, -1.0],
-        [-1.0, -1.0, 1.0],
-    ],
-    dtype=np.float32,
-) * np.float32(_INV_SQRT3)
-
-
 def encode_node_key32(root_idx: int, parent_level: int, path6: int) -> int:
     """Encode ``(root_idx, parent_level, path6)`` into a single 24-bit ``u32`` key."""
     return (((root_idx & 0xFFFF) << 8) | ((parent_level & 0x3) << 6) | (path6 & 0x3F)) & 0xFFFFFFFF
@@ -58,7 +45,7 @@ def _softplus_scalar(x: float) -> float:
 
 
 def _inv_softplus_scalar(y: float) -> float:
-    ys = max(y, 1e-6)
+    ys = max(y, 1e-37)
     return ys if ys > 20.0 else math.log(math.expm1(ys))
 
 
@@ -110,27 +97,11 @@ class FourArySplatHierarchy:
 
         Returns ``(child_pos (4,3), child_scale (4,3), child_quat (4,4), child_log_amp (4,))``.
         """
-        phi = 2.0 * math.pi * rand_f32(seed, STREAM_PHOTO_LOD, key32, 0)
-        c, s = math.cos(phi), math.sin(phi)
-        rot_tet = np.stack(
-            [
-                _ORTHO_TET[:, 0] * c - _ORTHO_TET[:, 1] * s,
-                _ORTHO_TET[:, 0] * s + _ORTHO_TET[:, 1] * c,
-                _ORTHO_TET[:, 2],
-            ],
-            axis=-1,
-        ).astype(np.float32)  # (4, 3)
-
-        eta = self.eta_spread
-        delta_local = rot_tet * parent_scale[None, :] * math.sqrt(eta)  # (4, 3)
-        # Rotate from parent local ellipsoid frame into 3D galaxy frame: delta_local @ R_q^T
-        delta_gal = (delta_local @ parent_rotmat.T).astype(np.float32)
-
         # Component-dependent sub-cluster brightness variance (0 for smooth bulge/halo)
         if parent_comp == int(SplatComponent.CLUMP):
-            c_var = 0.85
+            c_var = 0.65
         elif parent_comp in (int(SplatComponent.DISC), int(SplatComponent.RING)):
-            c_var = 0.40 if parent_cls == 1 else 0.15
+            c_var = 0.34 if parent_cls == 1 else 0.14
         else:
             c_var = 0.0
 
@@ -143,12 +114,30 @@ class FourArySplatHierarchy:
         )
         shares = raw_w / raw_w.sum()
 
-        # Recenter offsets so luminosity-weighted centroid equals parent_pos even when c_var > 0
-        mean_shift = (shares[:, None] * delta_gal.astype(np.float64)).sum(axis=0).astype(np.float32)
-        child_pos = parent_pos[None, :] + (delta_gal - mean_shift[None, :])
-        child_scale = (
-            (parent_scale * math.sqrt(1.0 - eta))[None, :].repeat(4, axis=0).astype(np.float32)
-        )
+        left, right = shares[0] + shares[1], shares[2] + shares[3]
+        offsets = np.empty((4, 3), dtype=np.float64)
+        for j, share in enumerate(shares):
+            is_left = j < 2
+            pair = left if is_left else right
+            between = math.sqrt(right / left) if is_left else -math.sqrt(left / right)
+            inner = math.sqrt(0.5 * shares[j ^ 1] / (share * pair))
+            if j & 1:
+                inner = -inner
+            offsets[j] = (between, inner, inner if is_left else -inner)
+
+        dust_arch = ((parent_flags >> 6) & 7) == 1
+        if dust_arch:
+            eta = np.array([0.42, 0.20, 0.20])
+        else:
+            phi = 2.0 * math.pi * rand_f32(seed, STREAM_PHOTO_LOD, key32, 0)
+            c, s = math.cos(phi), math.sin(phi)
+            offsets[:, :2] = offsets[:, :2] @ np.array([[c, s], [-s, c]])
+            eta = self.eta_spread
+        delta_local = offsets * parent_scale * np.sqrt(eta)
+        delta_gal = delta_local @ parent_rotmat.T
+        mean_shift = shares @ delta_gal
+        child_pos = (parent_pos + delta_gal - mean_shift).astype(np.float32)
+        child_scale = np.tile(parent_scale * np.sqrt(1.0 - eta), (4, 1)).astype(np.float32)
         child_quat = parent_quat[None, :].repeat(4, axis=0).astype(np.float32)
 
         l_parent = _softplus_scalar(parent_log_amp)

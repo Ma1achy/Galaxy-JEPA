@@ -1,5 +1,5 @@
 import { randF32 } from '../../rosse-core/rng';
-import { STREAM_PHOTO_DUST } from '../../rosse-core/streams';
+import { STREAM_PHOTO_DUST, STREAM_PHOTO_VARIATION } from '../../rosse-core/streams';
 import { evaluateDynamicalMerger, isDynamicalMergerEnabled } from '../sim/merger-sim';
 import { SplatArchetype, SplatComponent } from '../types';
 import {
@@ -76,6 +76,26 @@ export function emitFractalDustSubsystem(
   const dynMerger = isDynamicalMergerEnabled(p) ? evaluateDynamicalMerger(p) : null;
   const wEll = dynMerger ? 0.0 : ctx.wEllip * (1.0 - smoothstep01(0.0, 0.35, p.polarRing ?? 0));
 
+  // Precompute normalized CDF over collisional gas filaments so dust follows true 3D sticky-gas shock lanes!
+  let mergerGasCdf: Float64Array | null = null;
+  if (dynMerger && dynMerger.gasTracers.length > 0) {
+    const gt = dynMerger.gasTracers;
+    mergerGasCdf = new Float64Array(gt.length);
+    let acc = 0.0;
+    for (let k = 0; k < gt.length; k++) {
+      const tr = gt[k]!;
+      const stretchSuppress = tr.tidalStretch > 1.75 && !tr.isTdg && tr.shock < 0.08 ? 0.22 : 1.0;
+      const wG =
+        Math.max(0.08, tr.gasDens) *
+        (0.32 + 2.65 * tr.shock + (tr.inNuclearInflow ? 1.55 : 0.0) + (tr.isTdg ? 1.15 : 0.0)) *
+        stretchSuppress;
+      acc += Math.max(wG, 1e-5);
+      mergerGasCdf[k] = acc;
+    }
+    const inv = 1.0 / Math.max(acc, 1e-9);
+    for (let k = 0; k < gt.length; k++) mergerGasCdf[k] = mergerGasCdf[k]! * inv;
+  }
+
   /**
    * C1 Athanassoula (1992) leading-edge bar shock spine wrapping tangentially onto
    * the orthogonal x2 ILR nuclear ring (a_x2 = 0.17 * bLen, q_x2 = 0.76) at s -> 0
@@ -122,47 +142,56 @@ export function emitFractalDustSubsystem(
     let detail = 1.28;
 
     if (dynMerger) {
-      // KDK Dynamical Two-Galaxy Merger Dust: Dissipative gas streams + Braided Bowed Overlap Shock Curtain!
+      // KDK Collisional Sticky-Gas Shock Lanes & Self-Gravitating TDG Dust Filaments (zero hardcoded 2D parabola!):
       const sc = dynMerger.scaleFactor;
-      const ovShare = 0.38 * smoothstep01(0.0, 0.85, dynMerger.overlapStrength);
-      if (uRole < ovShare) {
-        const dx = dynMerger.core1[0] - dynMerger.core0[0];
-        const dy = dynMerger.core1[1] - dynMerger.core0[1];
-        const dz = dynMerger.core1[2] - dynMerger.core0[2];
-        const sep = Math.max(Math.hypot(dx, dy, dz), 0.25);
-        const px = -dy / sep;
-        const py = dx / sep;
-        const braidIdx = (i % 3) - 1;
-        const sArc = (u1 * 2.0 - 1.0) * Math.min(0.85, 0.42 * sep + 0.24);
-        const bow = 0.17 * (1.0 - sArc * sArc) + 0.045 * braidIdx * Math.sin(sArc * 4.2 + braidIdx);
-        x = dynMerger.overlapCentre[0] + px * sArc + (dx / sep) * (bow + g1 * 0.065);
-        y = dynMerger.overlapCentre[1] + py * sArc + (dy / sep) * (bow + g1 * 0.065);
-        z = dynMerger.overlapCentre[2] + (g2 * 0.055 + 0.025 * braidIdx) * sc;
-        q = quatFromTangentAndNormal(px - (dx / sep) * 0.34 * sArc, py - (dy / sep) * 0.34 * sArc, 0.12 * g2);
-        sx = (0.078 + 0.052 * u3) * densScale * sc;
-        sy = (0.028 + 0.020 * u2) * densScale * sc;
-        sz = 0.032 * sc;
-        tauV0 = (0.72 + 0.78 * u3) * dustStr * tauScale;
-        logUmin = 1.28;
-        gammaPdr = 0.48;
+      if (mergerGasCdf && dynMerger.gasTracers.length > 0) {
+        let lo = 0;
+        let hi = mergerGasCdf.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (mergerGasCdf[mid]! < uRole) lo = mid + 1;
+          else hi = mid;
+        }
+        const tr = dynMerger.gasTracers[lo]!;
+        const segOk = tr.segLen <= 0.36 * sc;
+        const uSeg = segOk ? u1 : 0.0;
+        const bx = segOk ? tr.x + uSeg * (tr.nextX - tr.x) : tr.x;
+        const by = segOk ? tr.y + uSeg * (tr.nextY - tr.y) : tr.y;
+        const bz = segOk ? tr.z + uSeg * (tr.nextZ - tr.z) : tr.z;
+        // Orthogonal transverse cross-filament vector `b = n x t` so lanes stay razor-narrow across the shock!
+        const cx = tr.ny * tr.tz - tr.nz * tr.ty;
+        const cy = tr.nz * tr.tx - tr.nx * tr.tz;
+        const cz = tr.nx * tr.ty - tr.ny * tr.tx;
+        const latJit = g1 * (tr.shock > 0.25 ? 0.014 : 0.020) * sc;
+        const vertJit = g2 * 0.013 * sc;
+        x = bx + cx * latJit + tr.nx * vertJit;
+        y = by + cy * latJit + tr.ny * vertJit;
+        z = bz + cz * latJit + tr.nz * vertJit;
+        q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, tr.nx, tr.ny, tr.nz);
+        const segAlong = segOk ? Math.min(Math.max(tr.segLen * 0.72, 0.046 * sc), 0.145 * sc) : 0.064 * sc;
+        sx = segAlong * (0.85 + 0.35 * u3) * densScale;
+        sy = (0.014 + 0.011 * u2) * densScale * sc;
+        sz = 0.015 * sc;
+        const shockBoost = 1.0 + 0.95 * Math.min(tr.shock, 1.45) + (tr.inNuclearInflow ? 0.45 : 0.0);
+        const stretchAtten = tr.tidalStretch > 1.7 && !tr.isTdg ? 0.52 : 1.0;
+        tauV0 = (0.48 + 0.64 * u3) * dustStr * tauScale * shockBoost * stretchAtten;
+        logUmin = 0.30 + 0.88 * Math.min(tr.shock, 1.35) + (tr.inNuclearInflow ? 0.30 : 0.0);
+        gammaPdr = 0.12 + 0.26 * Math.min(tr.shock, 1.25);
         detail = 1.38;
       } else {
-        const pool = dynMerger.gasTracers.length > 0 ? dynMerger.gasTracers : dynMerger.tracers;
+        const pool = dynMerger.tracers;
         const tr = pool[(i * 11 + (seed & 15)) % Math.max(pool.length, 1)]!;
-        const G = dynMerger.gals[tr.gal];
-        const spread = (tr.tidalStretch > 1.45 ? 0.030 : 0.019) * sc;
-        x = tr.x + g1 * spread;
-        y = tr.y + g2 * spread;
-        z = tr.z + (u2 - 0.5) * spread * 0.75;
-        q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, G.n[0], G.n[1], G.n[2]);
-        sx = (0.072 + 0.042 * u3) * densScale * sc;
-        sy = (0.022 + 0.015 * u2) * densScale * sc;
-        sz = 0.022 * sc;
-        const stretchAtten = tr.tidalStretch > 1.6 ? 0.58 : 1.0;
-        tauV0 = (0.34 + 0.44 * u3) * dustStr * tauScale * stretchAtten;
-        logUmin = tr.tidalStretch > 1.5 ? 0.25 : 0.68;
-        gammaPdr = 0.18;
-        detail = 1.34;
+        x = tr.x + g1 * 0.022 * sc;
+        y = tr.y + g2 * 0.022 * sc;
+        z = tr.z + (u2 - 0.5) * 0.018 * sc;
+        q = quatFromTangentAndNormal(tr.tx, tr.ty, tr.tz, tr.nx, tr.ny, tr.nz);
+        sx = (0.065 + 0.035 * u3) * densScale * sc;
+        sy = (0.018 + 0.012 * u2) * densScale * sc;
+        sz = 0.018 * sc;
+        tauV0 = (0.30 + 0.35 * u3) * dustStr * tauScale;
+        logUmin = 0.35;
+        gammaPdr = 0.12;
+        detail = 1.32;
       }
     } else if (uRole < wEll) {
       // Centaurus A (NGC 5128) Orthogonal (~78 deg Minor-Axis) Folded S-Warped Dust Ring/Disc!
@@ -247,58 +276,78 @@ export function emitFractalDustSubsystem(
         tauV0 = (0.34 + 0.38 * u3) * dustStr * tauScale;
         logUmin = 0.32;
       } else if (collFrac > 1e-4 && uSub < (cursor += collFrac)) {
-        // Cartwheel Collisional Ring: JWST MIRI Wagon-Wheel Hydrocarbon Spokes + Inner/Outer Shock Rims!
-        if (u1 < 0.48) {
-          const nSpokes = 9;
+        // Off-Centre Eccentric Cartwheel Collisional Ring: JWST MIRI Branching Wagon-Wheel Spokes + Inner/Outer Shock Rims!
+        const cxRim = 0.24;
+        const cyRim = -0.09;
+        const rRimBase = 2.34;
+        const qRim = 0.85;
+        const paRim = 0.34;
+        const cPa = Math.cos(paRim);
+        const sPa = Math.sin(paRim);
+        const rInner = 0.56;
+        if (u1 < 0.50) {
+          const nSpokes = 14;
           const spIdx = i % nSpokes;
-          const tSp = u2;
-          const r = 0.58 + 1.74 * tSp;
-          const phi0 = (2.0 * Math.PI * spIdx) / nSpokes + 0.14 * Math.sin(spIdx * 2.3);
-          const phi = phi0 + chi * 0.62 * Math.log(r / 0.58) + g1 * 0.026;
-          x = r * Math.cos(phi);
-          y = r * Math.sin(phi);
-          z = g2 * hzDust * 0.65;
-          const drDt = 1.74;
-          const dphiDt = (chi * 0.62 * 1.74) / r;
-          q = quatFromTangentAndNormal(
-            drDt * Math.cos(phi) - r * dphiDt * Math.sin(phi),
-            drDt * Math.sin(phi) + r * dphiDt * Math.cos(phi),
-            0,
-          );
-          sx = 0.084 * densScale;
-          sy = 0.022 * densScale;
-          sz = hzDust * 0.65;
-          tauV0 = (0.32 + 0.36 * u3) * dustStr * tauScale;
-          logUmin = 0.62;
-          gammaPdr = 0.22;
-        } else if (u1 < 0.76) {
-          // Inner nuclear dust ring (r ~ 0.58 h_R)
+          const jAng = (randF32(seed, STREAM_PHOTO_VARIATION, 710 + spIdx, 0) - 0.5) * 0.34;
+          const spCurv = 0.42 + 0.46 * randF32(seed, STREAM_PHOTO_VARIATION, 710 + spIdx, 1);
+          const frac = Math.pow(u2, 0.92);
+          const branchShift = frac > 0.45 && (i & 3) === 0 ? (frac - 0.45) * 0.26 * ((i & 4) ? 1 : -1) : 0.0;
+          const phiIn = (2.0 * Math.PI * spIdx) / nSpokes + jAng + branchShift;
+          const phiOut = phiIn + chi * spCurv * Math.log(1.0 + 2.8 * frac) + g1 * 0.020;
+          const pInX = rInner * Math.cos(phiIn);
+          const pInY = rInner * Math.sin(phiIn);
+          const lxOut = rRimBase * Math.cos(phiOut);
+          const lyOut = rRimBase * qRim * Math.sin(phiOut);
+          const pOutX = cxRim + cPa * lxOut - sPa * lyOut;
+          const pOutY = cyRim + sPa * lxOut + cPa * lyOut;
+          const bow = chi * 0.22 * Math.sin(Math.PI * frac);
+          const dxS = pOutX - pInX;
+          const dyS = pOutY - pInY;
+          const lenS = Math.max(Math.hypot(dxS, dyS), 0.2);
+          x = pInX + frac * dxS - (dyS / lenS) * bow;
+          y = pInY + frac * dyS + (dxS / lenS) * bow;
+          z = g2 * hzDust * 0.62;
+          const txS = dxS - (dyS / lenS) * bow * Math.PI * Math.cos(Math.PI * frac);
+          const tyS = dyS + (dxS / lenS) * bow * Math.PI * Math.cos(Math.PI * frac);
+          q = quatFromTangentAndNormal(txS, tyS, 0);
+          sx = 0.082 * densScale;
+          sy = 0.019 * densScale;
+          sz = hzDust * 0.62;
+          tauV0 = (0.36 + 0.40 * u3) * dustStr * tauScale;
+          logUmin = 0.58;
+          gammaPdr = 0.20;
+        } else if (u1 < 0.75) {
+          // Inner nuclear S0 dust ring (r ~ 0.56 h_R around primary nucleus)
           const phi = 2.0 * Math.PI * u2;
-          const r = 0.58 + g1 * 0.04;
+          const r = rInner * (1.0 + 0.08 * Math.cos(2.0 * phi - 0.4)) + g1 * 0.036;
           x = r * Math.cos(phi);
           y = r * Math.sin(phi);
           z = g2 * hzDust * 0.6;
           q = quatFromTangentAndNormal(-Math.sin(phi), Math.cos(phi), 0);
-          sx = 0.072 * densScale;
-          sy = 0.024 * densScale;
-          sz = hzDust * 0.62;
-          tauV0 = (0.44 + 0.42 * u3) * dustStr * tauScale;
-          logUmin = 0.78;
-          gammaPdr = 0.24;
+          sx = 0.070 * densScale;
+          sy = 0.022 * densScale;
+          sz = hzDust * 0.60;
+          tauV0 = (0.46 + 0.44 * u3) * dustStr * tauScale;
+          logUmin = 0.72;
+          gammaPdr = 0.22;
         } else {
-          // Compressed inner edge of expanding outer starburst ring (r ~ 2.31 h_R)
+          // Compressed inner shock edge of eccentric displaced outer starburst ring!
           const phi = 2.0 * Math.PI * u2;
-          const r = 2.31 + g1 * 0.035;
-          x = r * Math.cos(phi);
-          y = r * Math.sin(phi);
-          z = g2 * hzDust * 0.65;
-          q = quatFromTangentAndNormal(-Math.sin(phi), Math.cos(phi), 0);
-          sx = 0.088 * densScale;
-          sy = 0.025 * densScale;
-          sz = hzDust * 0.65;
-          tauV0 = (0.38 + 0.42 * u3) * dustStr * tauScale;
-          logUmin = 1.15;
-          gammaPdr = 0.42;
+          const rLoc = (rRimBase - 0.035) + g1 * 0.028 + 0.04 * Math.sin(3.0 * phi + 1.1);
+          const lx = rLoc * Math.cos(phi);
+          const ly = rLoc * qRim * Math.sin(phi);
+          x = cxRim + cPa * lx - sPa * ly;
+          y = cyRim + sPa * lx + cPa * ly;
+          z = g2 * hzDust * 0.62;
+          const dxT = -Math.sin(phi);
+          const dyT = qRim * Math.cos(phi);
+          q = quatFromTangentAndNormal(cPa * dxT - sPa * dyT, sPa * dxT + cPa * dyT, 0);
+          sx = 0.086 * densScale;
+          sy = 0.022 * densScale;
+          sz = hzDust * 0.62;
+          tauV0 = (0.42 + 0.48 * u3) * dustStr * tauScale;
+          logUmin = 1.08;
+          gammaPdr = 0.38;
         }
       } else if (mergerFrac > 1e-4 && uSub < (cursor += mergerFrac)) {
         const sep = Math.max(p.mergerSep ?? 0.5, 0.35);

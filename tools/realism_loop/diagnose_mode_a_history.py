@@ -87,7 +87,7 @@ try {
   });
 
   for (const job of spec.jobs) {
-    await page.evaluate(async (j) => {
+    const dataUrl = await page.evaluate(async (j) => {
       // Hide all UI overlays across every historical commit (works even before setGuiVisible existed)
       for (const el of document.querySelectorAll('body *')) {
         if (el.id !== 'viewport-root' && el.id !== 'galaxy-canvas' && !el.contains(document.getElementById('galaxy-canvas'))) {
@@ -99,17 +99,36 @@ try {
       v.setPreset('spiral');
       v.setSurveyPreset('hst_true_halpha');
       v.setObs({ distanceMpc: 100.0, redshiftZ: 0.023, viewSurveyMode: 'mode_a', presentMode: 1 });
+      const ren = window.__galaxyRenderer;
+      if (ren && typeof ren.waitForGpuIdle === 'function') {
+        await ren.waitForGpuIdle();
+      }
       v.setCameraMode(j.camera.mode === 'fly' ? 'fly' : 'orbit');
-      v.setCamera(j.camera);
-      // Allow 20 RAF frames after an instantaneous cold teleport so async worker octree streaming + 6-frame anti-pop fade settle completely
-      for (let k = 0; k < 20; k++) {
-        if (k === 19) v.setCamera(j.camera);
+      // Render 9 settled GPU frames so worker octree streaming + 6-frame anti-pop fade + auto-exposure converge
+      for (let k = 0; k < 9; k++) {
+        v.setCamera(j.camera);
+        if (ren && typeof ren.waitForGpuIdle === 'function') {
+          await ren.waitForGpuIdle();
+        }
         await new Promise((r) => requestAnimationFrame(r));
       }
+      if (ren && typeof ren.waitForGpuIdle === 'function') {
+        await ren.waitForGpuIdle();
+      }
+      // Capture `toDataURL` synchronously inside the 10th rAF task right after `tick()` submits to the WebGPU swapchain
+      // (W3C WebGPU §11.3 guarantees zero black swapchain-expiry frames regardless of GPU frame duration!)
+      v.setCamera(j.camera);
+      return await new Promise((resolve) => {
+        requestAnimationFrame(() => {
+          const c = document.getElementById('galaxy-canvas');
+          resolve(c.toDataURL('image/png'));
+        });
+      });
     }, job);
 
     fs.mkdirSync(path.dirname(job.pngOutPath), { recursive: true });
-    await page.locator('#galaxy-canvas').screenshot({ path: job.pngOutPath });
+    const b64 = String(dataUrl).replace(/^data:image\/png;base64,/, '');
+    fs.writeFileSync(job.pngOutPath, Buffer.from(b64, 'base64'));
   }
 } finally {
   await browser.close();

@@ -8,16 +8,9 @@
 @group(0) @binding(1) var<storage, read> tile_offsets: array<u32>;
 @group(0) @binding(2) var<storage, read> tile_cursors_ro: array<u32>;
 @group(0) @binding(3) var<storage, read_write> tile_caps: array<u32>;
-@group(0) @binding(4) var<storage, read_write> tile_entries: array<vec2<u32>>;
+@group(0) @binding(4) var<storage, read_write> tile_entries: array<u32>;
 
 var<workgroup> sh_packed: array<u32, 4096>;
-
-fn pack_depth_and_idx(depth13_in: u32, prim_idx: u32) -> u32 {
-  // `tile_entries[off + i].x` carries monotonic 13-bit per-tile ray-intersection depth [0..8190]
-  // (`encode_view_depth13`: 0.0039 h_R linear in Orbit, 0.18% continuous log2 in Fly; 0u for foreground stars).
-  let depth13 = min(depth13_in, 8190u);
-  return (depth13 << 19u) | (prim_idx & 0x7ffffu);
-}
 
 @compute @workgroup_size(256)
 fn main(
@@ -30,8 +23,9 @@ fn main(
   if (tid == 0u) {
     if (tile_id < num_tiles) {
       let off0 = tile_offsets[tile_id];
-      let cnt0 = min(tile_cursors_ro[tile_id], tile_caps[tile_id]);
-      tile_caps[tile_id] = cnt0;
+      let cap = tile_caps[tile_id];
+      let cnt0 = min(tile_cursors_ro[tile_id], cap);
+      tile_caps[tile_id] = cap | (cnt0 << TILE_CAPACITY_BITS);
       var np2: u32 = 2u;
       while (np2 < cnt0 && np2 < MAX_PRIMS_PER_TILE) {
         np2 = np2 << 1u;
@@ -58,8 +52,7 @@ fn main(
     let i = base + tid;
     if (i < n_pow2) {
       if (i < cnt) {
-        let e = tile_entries[off + i];
-        sh_packed[i] = pack_depth_and_idx(e.x, e.y);
+        sh_packed[i] = tile_entries[off + i];
       } else {
         sh_packed[i] = 0xffffffffu;
       }
@@ -97,8 +90,7 @@ fn main(
   for (var base: u32 = 0u; base < cnt; base = base + 256u) {
     let i = base + tid;
     if (i < cnt) {
-      let p = sh_packed[i];
-      tile_entries[off + i] = vec2<u32>(p >> 19u, p & 0x7ffffu);
+      tile_entries[off + i] = sh_packed[i];
     }
   }
 }
