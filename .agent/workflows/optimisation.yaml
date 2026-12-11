@@ -10,9 +10,8 @@ steps:
     after: [recover-context]
     skills: [research-literature, audit-physics]
     action: >-
-      Review morphology, transport, performance, and reliability. Select a measured
-      discrepancy and a comparison that can distinguish the proposed mechanism from
-      its strongest alternative.
+      Select the measured discrepancy with the highest expected benefit per unit
+      time. Start with relevant existing evidence. Research specific gaps as needed.
       Declare the relevant supervision scale and viewing geometry. For internal
       structures, select a split-screened resolved sightline or local environment.
   - id: establish-baseline
@@ -26,20 +25,24 @@ steps:
     after: [establish-baseline]
     skills: [run-experiment, profile-gpu]
     action: >-
-      Compare an isolated candidate with the baseline. For refinement, check
+      Run cheap matched DEV screens in a loop. Inspect relevant images and collect
+      the cheapest discriminating measurements. Record the result and immediately
+      rescreen or try a different hypothesis when it fails. Reuse compatible
+      captures and metrics. Send promising candidates to review-evidence. For refinement, check
       material and intrinsic spectral budgets separately from attenuated
       transport and rendering cost.
   - id: review-evidence
     after: [run-ablation]
     skills: [critique-render, audit-physics, audit-architecture]
     action: >-
-      Review the diff, outputs, and relevant gates independently. For refinement,
+      Expand coverage for a promising candidate and request only the relevant
+      independent reviews. Examine the diff, images and gates. For refinement,
       compare through the original optical observing operator and evaluate native
       detail against independent higher-resolution or multiwavelength references.
   - id: adjudicate
     after: [review-evidence]
     skills: [run-experiment]
-    action: Apply the frozen acceptance rules and record the evidence for the disposition.
+    action: Apply all applicable frozen acceptance gates before promotion. Record the decision and evidence.
   - id: check-milestone-cadence
     after: [adjudicate]
     skills: [run-experiment, recover-session]

@@ -1,13 +1,10 @@
 # Working on Rosse and Galaxy Splat
 
-For Rosse work, first read these in order.
+Start with the [frozen realism rules](docs/realism_goal.md), the [current research state](docs/realism_state.md), and the active experiment in [portable state](.agent/state/current.json). Read the concise local `.agent/CURRENT_TASK.md` when present for running jobs and exact next actions. Use the [master research programme](docs/research/MASTER_RESEARCH_PROGRAMME.md), [agent operations](.agent/README.md), and [experiment index](docs/research/EXPERIMENT_INDEX.md) for relevant context.
 
-1. [Frozen realism goal](docs/realism_goal.md) for acceptance, dataset governance, milestones and unattended operation.
-2. [Master research programme](docs/research/MASTER_RESEARCH_PROGRAMME.md) for the complete long-term scope.
-3. [Agent operations](.agent/README.md), [constitution](.agent/constitution.md), [role registry](.agent/registry.yaml) and [portable workflow state](.agent/state/current.json).
-4. [Current research state](docs/realism_state.md) for the accepted baseline, evidence and next target.
-5. The local `.agent/CURRENT_TASK.md` and `.agent/HANDOFF.md` for current work and recovery, when present in the shared workspace. Otherwise use the [experiment index](docs/research/EXPERIMENT_INDEX.md).
-6. The linked scientific, architecture, instrumentation and experimental methodology documents needed for the task.
+Use the [screening loop](.agent/skills/run-experiment/SKILL.md) for small trials. Reuse compatible evidence, test the cheapest discriminating change and record it once. Apply the applicable frozen tests and independent review before promotion, and follow the separate milestone schedule.
+
+Use native subagents for independent work when the harness supports them and the work justifies delegation. Aim for three to five active specialists when there are enough independent tasks. Point each agent to the applicable canonical role and skills, use a fresh context and scoped evidence when independence requires it, and continue implementation while they work. Keep GPU experiments exclusive and concurrent edits isolated. Record actual invocation evidence with the experiment.
 
 Preserve user changes and protect source datasets and HOLDOUT. Validate scientific and engineering changes under the frozen rules. Record substantive experiments, including negative results, before promotion. Update the state and local handoff, then continue the next authorised investigation. The Galaxy-JEPA research code has its own existing instructions.
 

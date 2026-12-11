@@ -22,6 +22,8 @@ DEV supports tuning, visual comparison and development feedback. Frozen HOLDOUT 
 
 ## Execution and independent review
 
+Use the [screening procedure](../../.agent/skills/run-experiment/SKILL.md) for preliminary DEV trials. A trial can use a few matched scenes, image inspection, focused measurements and a single entry in the experiment ledger. It leaves the accepted baseline and milestone count unchanged. Promote a promising trial to validation using the relevant steps below. Retain every applicable frozen acceptance requirement and the original milestone cadence.
+
 1. **Register the comparison.** Record baseline and candidate identities, affected stages, predicted effects and tolerances. Plan matched controls or toggles and identify tests guarding nearby scientific and engineering claims.
 2. **Acquire or stage evidence.** Observation and literature reviewers verify provenance and propose discriminating observations or reference calculations. Physics reviewers inspect equations, units, code, boundary conditions and analytical or numerical references. Record each physics verdict, its regime and its check. Independent population and optics reviewers examine the evidence appropriate to the experiment. [Physics checks](../../tools/realism_loop/physics_validator.py), [Monte Carlo reference](../../tools/realism_loop/mcrt_reference.py)
 3. **Render and review DEV.** Inspect captures for correct shape, mode, calibration, requested camera and nonempty content. Visual critics directly inspect available images and record the location, severity, frequency and possible cause of each difference. A fresh DEV feedback judge receives the prescribed blind batch and prompt. Store predictions and aggregate errors. Treat a recurring tell as a hypothesis to confirm with physical or quantitative evidence. Record each agent's role, evidence access, model and provider when exposed, prompt or protocol reference, and limitations. [DEV baseline runner](../../tools/realism_loop/run_dev_baseline.py), [Mode A detail metrics](../../tools/realism_loop/mode_a_detail_metrics.py)
@@ -32,7 +34,7 @@ Use the exact configuration and camera hash for performance comparisons. Report 
 
 ## Experiment record template
 
-Copy the table into the working experiment record. Use explicit units, sample denominators and artifact paths. Use “unmeasured” or “unavailable” for missing values. The state log can link the full record and retain the decision and deltas.
+Use this table for substantive scientific results, accepted changes and milestone evidence. Routine screens can use the compact ledger entry. Use explicit units, sample denominators and artifact paths. Use “unmeasured” or “unavailable” for missing values. The state log can link the full record and retain the decision and deltas.
 
 | Field | Entry to complete |
 | --- | --- |

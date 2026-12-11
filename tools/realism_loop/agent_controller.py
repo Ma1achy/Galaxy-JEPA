@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import tempfile
+from datetime import UTC, datetime
 from graphlib import TopologicalSorter
 from pathlib import Path
 from typing import Any
@@ -253,12 +254,78 @@ def write_state(path: Path, state: dict) -> None:
             temp_path.unlink(missing_ok=True)
 
 
+def record_screen(root: Path, source: Path) -> bool:
+    """Append a non-promoting DEV result to the existing experiment ledger."""
+    fields = {
+        "id", "track", "title", "hypothesis", "change", "config", "measurements",
+        "artifact_paths", "decision", "limitation",
+    }
+    trial = json.loads(source.read_text())
+    if not isinstance(trial, dict) or not fields <= trial.keys() <= fields | {"agent_runs"}:
+        required = ", ".join(sorted(fields))
+        raise ValueError(f"Screen record requires {required}; optional: agent_runs")
+    for key in fields - {"measurements", "artifact_paths"}:
+        if not isinstance(trial[key], str) or not trial[key].strip():
+            raise ValueError(f"Expected nonempty screen field: {key}")
+    if not re.fullmatch(r"EXP-[0-9]{4,}", trial["id"]):
+        raise ValueError("Expected an EXP identifier")
+    if trial["decision"] not in {"candidate", "diagnostic", "rejected", "revised", "blocked"}:
+        raise ValueError("A screen cannot accept or promote a renderer")
+    if not isinstance(trial["measurements"], dict):
+        raise ValueError("Expected measured values in a JSON object")
+    agent_runs = trial.get("agent_runs", [])
+    if not isinstance(agent_runs, list) or not all(isinstance(run, dict) for run in agent_runs):
+        raise ValueError("Expected agent_runs to be a list of invocation records")
+    artifacts = trial["artifact_paths"]
+    if not isinstance(artifacts, list) or not artifacts:
+        raise ValueError("Link at least one replay artifact or provenance record")
+    for artifact in artifacts:
+        path = Path(artifact)
+        if (
+            path.is_absolute() or ".." in path.parts
+            or not (root / path).resolve().is_relative_to(root)
+        ):
+            raise ValueError("Expected repository-relative artifact references")
+        if not (root / path).is_file():
+            raise ValueError(f"Missing screen artifact: {artifact}")
+
+    state = json.loads((root / ".agent/state/current.json").read_text())
+    date = datetime.now(UTC).date().isoformat()
+    row = {
+        "schema_version": 1,
+        **trial,
+        "date_utc": date,
+        "iteration": state["iteration"],
+        "accepted_baseline_commit": state["baseline_commit"],
+        "partition": "DEV",
+        "evaluation_stage": "screen",
+        "promotes_render_baseline": False,
+    }
+    encoded = json.dumps(row, separators=(",", ":"), allow_nan=False)
+    with (root / "docs/research/results.jsonl").open("a+") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        stream.seek(0)
+        previous = [entry for line in stream if line.strip()
+                    and (entry := json.loads(line)).get("id") == trial["id"]]
+        if previous:
+            same_date = {**row, "date_utc": previous[0].get("date_utc")}
+            if len(previous) == 1 and previous[0] == same_date:
+                return False
+            raise ValueError(f"Conflicting result already recorded: {trial['id']}")
+        stream.write(encoded + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--state", type=Path, help="Override the per-worktree local state file")
     command = parser.add_subparsers(dest="command", required=True)
     command.add_parser("check")
+    screen = command.add_parser("record-screen", help="Append a DEV trial to the results ledger")
+    screen.add_argument("record", type=Path)
     command.add_parser("sync", help="Refresh portable task definitions and keep compatible local progress")
     command.add_parser("next").add_argument("--capability", action="append")
     for name in ("claim", "finish"):
@@ -275,6 +342,10 @@ def main() -> None:
     portable = root / ".agent/state/current.json"
     path = args.state or portable.with_name("local.json")
     try:
+        if args.command == "record-screen":
+            added = record_screen(root, args.record)
+            print("Recorded DEV screen" if added else "DEV screen already recorded")
+            return
         roles, workflows, capabilities = load_registry(root)
         writable = args.command in {"claim", "finish", "reopen", "sync"}
         if path.resolve() == portable.resolve() and writable:

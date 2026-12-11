@@ -334,6 +334,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0328 | Reject off-support stellar shell fragments before expensive evaluation. | Exact 1080p parity in 20 pose/format pairs. Serialized timings are slower at all ten poses, so the candidate is rejected. | [Report](experiments/EXP-0328/README.md) |
 | EXP-0329 | Exchange dust optical depth while holding recorded source emission. | Held depth exchange isolates dust. Native fixed-projection shifts match one ring’s signs and reverse the other’s, so the joint hypothesis fails. | [Report](experiments/EXP-0329/README.md) |
 | EXP-0330 | Qualify an in-passband HST and MUSE narrowband control. | Public metadata identifies all three original optical products and covers the guarded DEV aperture. Actual registered masks and bounded acquisition remain open. | [Record](experiments/EXP-0330/README.md) |
+| EXP-0331 | Size-matched real-to-real LeJEPA half-splits. | Angular-size control improves all 462 splits but remains above matched real-to-real distance. | [Record](experiments/EXP-0331/README.md) |
+| EXP-0332 | Accepted untimed 1080p raster branch census. | Exact held output and ordered memberships. S5 pillars has 822M lane–source pairs and 178M Gaussian support misses. | [Record](experiments/EXP-0332/README.md) |
 
 ## Other negative or invalid results from the takeover
 

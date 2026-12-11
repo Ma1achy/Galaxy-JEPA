@@ -1,18 +1,18 @@
 """Portable task continuation and local ownership checks."""
-from concurrent.futures import ThreadPoolExecutor
-from copy import deepcopy
 import json
-from pathlib import Path
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from pathlib import Path
 
 import pytest
-
 from tools.realism_loop.agent_controller import (
     graph,
     load_registry,
     main,
     ready_tasks,
+    record_screen,
     sync_state,
     validate_recovery,
 )
@@ -275,3 +275,39 @@ def test_sync_cli_rejects_tracked_owner(task_state, tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="2"):
         main()
     assert not local.exists()
+
+def test_dev_screen_record_is_idempotent_and_cannot_promote(tmp_path):
+    state = tmp_path / ".agent/state/current.json"
+    state.parent.mkdir(parents=True)
+    state.write_text(json.dumps({"iteration": 17, "baseline_commit": "a" * 40}))
+    research = tmp_path / "docs/research"
+    research.mkdir(parents=True)
+    (research / "evidence.json").write_text("{}")
+    source = tmp_path / "trial.json"
+    trial = {
+        "id": "EXP-9999", "track": "transport", "title": "Held ray screen",
+        "hypothesis": "Reverse the flux sign", "change": "One measured change",
+        "config": "Fixed scene seed 1", "measurements": {"flux": 0.1},
+        "artifact_paths": ["docs/research/evidence.json"],
+        "decision": "rejected", "limitation": "One ray",
+    }
+    source.write_text(json.dumps(trial))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = pool.map(lambda _: record_screen(tmp_path, source), range(2))
+        assert sorted(outcomes) == [False, True]
+    ledger = research / "results.jsonl"
+    row = json.loads(ledger.read_text())
+    assert row["partition"] == "DEV" and row["evaluation_stage"] == "screen"
+    assert row["promotes_render_baseline"] is False
+    assert row["accepted_baseline_commit"] == "a" * 40 and row["iteration"] == 17
+
+    for change, message in [
+        ({"limitation": "A different record"}, "Conflicting result"),
+        ({"decision": "accepted"}, "cannot accept"),
+        ({"partition": "HOLDOUT"}, "Screen record requires"),
+        ({"artifact_paths": ["../external.png"]}, "repository-relative"),
+    ]:
+        source.write_text(json.dumps({**trial, **change}))
+        with pytest.raises(ValueError, match=message):
+            record_screen(tmp_path, source)
+    assert json.loads(ledger.read_text()) == row
