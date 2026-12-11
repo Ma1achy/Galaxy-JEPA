@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0120",
+  "experiment": "EXP-0121",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1187,13 +1187,14 @@
     {
       "id": "trace-negative-native-emission",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-native-nebular-continuum-separation"
       ],
       "action": "Identify the upstream source of negative raw F657N in the verified EXP-0118 pixels. Compare isolated contribution terms before the readback clamp with exact old output controls. Keep failed precision gates fixed.",
       "artifacts": [
-        "docs/research/experiments/EXP-0118.md"
+        "docs/research/experiments/EXP-0118.md",
+        "docs/research/experiments/EXP-0120.md"
       ]
     },
     {
@@ -1207,6 +1208,19 @@
       "artifacts": [
         "docs/research/experiments/EXP-0119.md",
         "docs/research/experiments/EXP-0084.md"
+      ]
+    },
+    {
+      "id": "test-nonnegative-hii-across-render-paths",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "trace-negative-native-emission"
+      ],
+      "action": "Reproduce the non-textured path failure directly in canonical WGSL. Compare positivity treatments while preserving opacity and valid samples, then validate current-source native rendering and frozen gates before accepting a repair.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0120.md",
+        "docs/research/experiments/EXP-0118.md"
       ]
     }
   ]
