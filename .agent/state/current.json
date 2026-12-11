@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0304",
+  "experiment": "EXP-0308",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3239,9 +3239,10 @@
         "compare-fixed-annuli-after-fine-area-integration"
       ],
       "action": "Test analytical antialiasing, opacity, point and extended sampling hypotheses before new GPU capture.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
-        "docs/research/experiments/EXP-0303/README.md"
+        "docs/research/experiments/EXP-0303/README.md",
+        "docs/research/experiments/EXP-0304/README.md"
       ]
     },
     {
@@ -3251,9 +3252,23 @@
         "screen-gas-placement-across-merger-phases"
       ],
       "action": "Use the prospectively selected unlensed synthetic seed and frozen primary geometry for an independent native dust control.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0301/README.md",
+        "docs/research/experiments/EXP-0305/README.md"
+      ]
+    },
+    {
+      "id": "scope-native-source-group-cross-scale-ledger",
+      "role": "gpu-performance",
+      "after": [
+        "attribute-cross-resolution-native-flux-difference",
+        "prepare-seed2207-held-native-collar"
+      ],
+      "action": "Inspect existing native observers and establish a bounded read-only source-group ledger for matched 448 and 1344 rays. Preserve stock per-pixel outputs, predeclare coverage and bytes, and isolate opacity sampling from source support.",
       "status": "pending",
       "artifacts": [
-        "docs/research/experiments/EXP-0301/README.md"
+        "docs/research/experiments/EXP-0304/NATIVE_PLAN.md"
       ]
     }
   ]

@@ -307,6 +307,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0301 | Cross-phase synthetic dust placement invariants. | All nine gas-bearing t0 hosts reduce inner radial locking. Later and dry packed controls agree exactly. [Report](experiments/EXP-0301/README.md) |
 | EXP-0302 | Resolved NGC 1097 comparison eligibility. | Guarded DEV metadata clears. Exact HST coverage remains unverified after a bounded metadata timeout. [Report](experiments/EXP-0302/README.md) |
 | EXP-0303 | Cross-resolution raster flux and annular effects. | Matched 3×3 flux integration preserves treatment directions. The fine raster is 6.2–8.2% brighter over the fixed aperture. [Report](experiments/EXP-0303/README.md) |
+| EXP-0304 | Cross-resolution flux stage attribution. | Gap survives both thinning masks. All active point sources pass the coarse peak gate. [Report](experiments/EXP-0304/README.md) |
+| EXP-0305 | Held seed-2207 native collar. | Both repeat pairs pass. Pressure masks the inner collar. All 360 third-ring directions support an optical-depth response. [Report](experiments/EXP-0305/README.md) |
+| EXP-0306 | NGC 1097 proposal exposure and TAP metadata check. | Proposal records identify relevant HST filters and exposures. The TAP query returned no catalogue rows. [Report](experiments/EXP-0306/README.md) |
+| EXP-0307 | Alternate NGC 1097 archive metadata routes. | The two bounded requests returned service errors. Valid common coverage remains unverified. [Report](experiments/EXP-0307/README.md) |
 
 ## Other negative or invalid results from the takeover
 

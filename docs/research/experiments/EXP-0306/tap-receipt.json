@@ -1,0 +1,19 @@
+{
+  "endpoint": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync",
+  "method": "POST",
+  "query": "ngc1097-query.adql",
+  "catalogue_metadata_requests_sent": 1,
+  "retry": false,
+  "max_response_bytes": 230000,
+  "max_total_time_s": 15,
+  "http_status": 400,
+  "elapsed_seconds": 0.584419,
+  "metadata_response_bytes": 584,
+  "raw_metadata_response_sha256": "1e5cc2197690b9d91768aa95a5e11c4dfe4548d543245c5fafc7d0e33aafe8b4",
+  "catalogue_rows": 0,
+  "QUERY_STATUS": "ERROR",
+  "diagnosis": "Live STScI translator rejected ADQL INTERSECTS.",
+  "science_object_requests": 0,
+  "science_object_header_bytes_read": 0,
+  "science_sample_bytes_read": 0
+}

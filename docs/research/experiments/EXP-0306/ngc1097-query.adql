@@ -1,0 +1,15 @@
+SELECT DISTINCT TOP 80
+       p.proposal_id, p.obsid, p.obs_id, p.target_name, p.filters,
+       p.instrument_name, p.calib_level, p.datarights, p.t_exptime,
+       o.obs_publisher_did, o.s_ra, o.s_dec, o.s_region, o.s_resolution,
+       o.s_xel1, o.s_xel2, o.access_format, o.access_estsize
+FROM dbo.obspointing AS p
+JOIN ivoa.obscore AS o
+  ON p.obs_id = o.obs_id AND p.obs_collection = o.obs_collection
+WHERE p.obs_collection = 'HST'
+  AND p.dataproduct_type = 'image'
+  AND p.proposal_id IN ('13413', '15654', '17457')
+  AND p.filters IN ('F547M', 'F555W', 'F657N', 'F814W')
+  AND p.calib_level >= 2
+  AND 1 = INTERSECTS(CIRCLE('ICRS', 41.579375, -30.274889, 0.009444444444), o.s_region)
+ORDER BY p.proposal_id, p.filters, p.obs_id

@@ -1,0 +1,202 @@
+{
+  "off": {
+    "macro_point_like": 0,
+    "dynamic_active_slots": 0,
+    "child_slots": 32768,
+    "child_positive_weights_from_matching_hash": 0,
+    "full_lod_weights_digest": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+    "camera_base_hardware_digest": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644",
+    "base_nonpoint_count": 0,
+    "base_foreground_flag_count": 0,
+    "base_provenance": [
+      0,
+      0,
+      26000,
+      0
+    ],
+    "base_point_like": 26000,
+    "base_would_pass_448_gate": 26000,
+    "base_would_pass_1344_gate": 26000,
+    "coarse_normalized_fine_gate_equivalent": true,
+    "point_cull_coarse_gate_ratio_min_p01_median_max": [
+      38.583969334006326,
+      42.623550112359524,
+      902.2575734081166,
+      253138.52878160344
+    ],
+    "point_cull_nearest_relative_to_coarse_gate": 37.583969334006326,
+    "point_cull_nearest_relative_to_fine_gate": 346.25572400605694,
+    "both_scales_angular_centres_in_view": 23253,
+    "promoted_by_threshold_at_any_position": 0,
+    "promoted_and_native_supports_hit_view_at_both": 0,
+    "promoted_and_centre_in_both_views": 0,
+    "would_pass_point_cull_and_viewport": {
+      "448": 23389,
+      "1344": 23302
+    },
+    "minimum_screen_border_distance_px": {
+      "448": 0.006938378390600519,
+      "1344": 0.04795922509149486
+    },
+    "pure_point_gate_input_flux_before_transfer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "all_four_arm_band_order": [
+      "F814W",
+      "F657N",
+      "F555W"
+    ]
+  },
+  "dust-only": {
+    "macro_point_like": 0,
+    "dynamic_active_slots": 0,
+    "child_slots": 32768,
+    "child_positive_weights_from_matching_hash": 0,
+    "full_lod_weights_digest": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+    "camera_base_hardware_digest": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644",
+    "base_nonpoint_count": 0,
+    "base_foreground_flag_count": 0,
+    "base_provenance": [
+      0,
+      0,
+      26000,
+      0
+    ],
+    "base_point_like": 26000,
+    "base_would_pass_448_gate": 26000,
+    "base_would_pass_1344_gate": 26000,
+    "coarse_normalized_fine_gate_equivalent": true,
+    "point_cull_coarse_gate_ratio_min_p01_median_max": [
+      38.583969334006326,
+      42.623550112359524,
+      902.2575734081166,
+      253138.52878160344
+    ],
+    "point_cull_nearest_relative_to_coarse_gate": 37.583969334006326,
+    "point_cull_nearest_relative_to_fine_gate": 346.25572400605694,
+    "both_scales_angular_centres_in_view": 23253,
+    "promoted_by_threshold_at_any_position": 0,
+    "promoted_and_native_supports_hit_view_at_both": 0,
+    "promoted_and_centre_in_both_views": 0,
+    "would_pass_point_cull_and_viewport": {
+      "448": 23389,
+      "1344": 23302
+    },
+    "minimum_screen_border_distance_px": {
+      "448": 0.006938378390600519,
+      "1344": 0.04795922509149486
+    },
+    "pure_point_gate_input_flux_before_transfer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "all_four_arm_band_order": [
+      "F814W",
+      "F657N",
+      "F555W"
+    ]
+  },
+  "emitters": {
+    "macro_point_like": 0,
+    "dynamic_active_slots": 0,
+    "child_slots": 32768,
+    "child_positive_weights_from_matching_hash": 0,
+    "full_lod_weights_digest": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+    "camera_base_hardware_digest": "2ae602386cf09a662635e35e1ed40e2135e38330a48aa2d4614e9ea4f879ea19",
+    "base_nonpoint_count": 0,
+    "base_foreground_flag_count": 0,
+    "base_provenance": [
+      0,
+      0,
+      26000,
+      0
+    ],
+    "base_point_like": 26000,
+    "base_would_pass_448_gate": 26000,
+    "base_would_pass_1344_gate": 26000,
+    "coarse_normalized_fine_gate_equivalent": true,
+    "point_cull_coarse_gate_ratio_min_p01_median_max": [
+      38.583969334006326,
+      42.623550112359524,
+      902.2575734081166,
+      253138.52878160344
+    ],
+    "point_cull_nearest_relative_to_coarse_gate": 37.583969334006326,
+    "point_cull_nearest_relative_to_fine_gate": 346.25572400605694,
+    "both_scales_angular_centres_in_view": 23252,
+    "promoted_by_threshold_at_any_position": 0,
+    "promoted_and_native_supports_hit_view_at_both": 0,
+    "promoted_and_centre_in_both_views": 0,
+    "would_pass_point_cull_and_viewport": {
+      "448": 23392,
+      "1344": 23300
+    },
+    "minimum_screen_border_distance_px": {
+      "448": 0.012486406558031238,
+      "1344": 0.04541833134248918
+    },
+    "pure_point_gate_input_flux_before_transfer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "all_four_arm_band_order": [
+      "F814W",
+      "F657N",
+      "F555W"
+    ]
+  },
+  "combined": {
+    "macro_point_like": 0,
+    "dynamic_active_slots": 0,
+    "child_slots": 32768,
+    "child_positive_weights_from_matching_hash": 0,
+    "full_lod_weights_digest": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+    "camera_base_hardware_digest": "2ae602386cf09a662635e35e1ed40e2135e38330a48aa2d4614e9ea4f879ea19",
+    "base_nonpoint_count": 0,
+    "base_foreground_flag_count": 0,
+    "base_provenance": [
+      0,
+      0,
+      26000,
+      0
+    ],
+    "base_point_like": 26000,
+    "base_would_pass_448_gate": 26000,
+    "base_would_pass_1344_gate": 26000,
+    "coarse_normalized_fine_gate_equivalent": true,
+    "point_cull_coarse_gate_ratio_min_p01_median_max": [
+      38.583969334006326,
+      42.623550112359524,
+      902.2575734081166,
+      253138.52878160344
+    ],
+    "point_cull_nearest_relative_to_coarse_gate": 37.583969334006326,
+    "point_cull_nearest_relative_to_fine_gate": 346.25572400605694,
+    "both_scales_angular_centres_in_view": 23252,
+    "promoted_by_threshold_at_any_position": 0,
+    "promoted_and_native_supports_hit_view_at_both": 0,
+    "promoted_and_centre_in_both_views": 0,
+    "would_pass_point_cull_and_viewport": {
+      "448": 23392,
+      "1344": 23300
+    },
+    "minimum_screen_border_distance_px": {
+      "448": 0.012486406558031238,
+      "1344": 0.04541833134248918
+    },
+    "pure_point_gate_input_flux_before_transfer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "all_four_arm_band_order": [
+      "F814W",
+      "F657N",
+      "F555W"
+    ]
+  }
+}

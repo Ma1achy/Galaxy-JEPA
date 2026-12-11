@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "experiment_id": "EXP-0307",
+  "partition": "DEV",
+  "metadata_requests": [
+    {
+      "method": "GET",
+      "url": "https://mast.stsci.edu/vo-sia/api/v0.1/query?MAXREC=24&COLLECTION=HST&CALIB=3&POS=CIRCLE%2041.579375%20-30.274889%200.0094444444",
+      "http_status": 500,
+      "query_status": "ERROR",
+      "elapsed_seconds": 0.473572,
+      "max_time_seconds": 18,
+      "max_bytes": 98304,
+      "response_bytes": 475,
+      "response_sha256": "4fdad54659791b7256f037c252b3c2a4f573b4bee54f464ed08d30e8a5bc7a8c"
+    },
+    {
+      "method": "GET",
+      "url": "https://archive.stsci.edu/cgi-bin/prop_form",
+      "http_status": 404,
+      "max_time_seconds": 15,
+      "max_bytes": 131072,
+      "response_bytes": 196,
+      "response_sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+    }
+  ],
+  "catalogue_rows": 0,
+  "qualified_product_ids": 0,
+  "science_object_requests": 0,
+  "science_bytes_transferred": 0
+}

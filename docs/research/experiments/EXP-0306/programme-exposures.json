@@ -1,0 +1,76 @@
+[
+  {
+    "proposal": "13413",
+    "visit": "01",
+    "hst_target": "NGC-1097",
+    "phase_II_target_icrs_deg": [
+      41.5654975,
+      -30.26557777777778
+    ],
+    "target_offset_from_frozen_nucleus_arcsec": 54.6380925391008,
+    "planned_relevant_exposures_total_seconds": {
+      "F657N": 1250,
+      "F547M": 816,
+      "F814W": 700
+    },
+    "status": "Phase II plan; original exposures and archive file IDs remain unconfirmed"
+  },
+  {
+    "proposal": "13413",
+    "visit": "02",
+    "hst_target": "NGC1097SOUTH",
+    "phase_II_target_icrs_deg": [
+      41.59360124999999,
+      -30.292933333333334
+    ],
+    "target_offset_from_frozen_nucleus_arcsec": 78.58533920617715,
+    "planned_relevant_exposures_total_seconds": {
+      "F657N": 1250,
+      "F547M": 816,
+      "F814W": 700
+    },
+    "status": "Phase II plan; same roll as visit 01; original file IDs remain unconfirmed"
+  },
+  {
+    "proposal": "15654",
+    "visit": "58",
+    "hst_target": "NGC-1097-N",
+    "phase_II_target_icrs_deg": [
+      41.56845916666666,
+      -30.260277777777777
+    ],
+    "target_offset_from_frozen_nucleus_arcsec": 62.59976201408142,
+    "planned_relevant_exposures_total_seconds": {
+      "F555W": 2294
+    },
+    "status": "Archive-status confirmed time window 2020-08-14T22:18:35Z to 2020-08-15T00:58:17Z; replaces failed 04"
+  },
+  {
+    "proposal": "17457",
+    "visit": "03",
+    "hst_target": "NGC-1097",
+    "phase_II_target_icrs_deg": [
+      41.595538749999996,
+      -30.29623888888889
+    ],
+    "target_offset_from_frozen_nucleus_arcsec": 91.82730861728041,
+    "planned_relevant_exposures_total_seconds": {
+      "F657N": 2228
+    },
+    "status": "Archive-status confirmed time window 2025-08-21T23:30:01Z to 2025-08-22T00:35:59Z"
+  },
+  {
+    "proposal": "17457",
+    "visit": "04",
+    "hst_target": "NGC-1097-N",
+    "phase_II_target_icrs_deg": [
+      41.56845916666666,
+      -30.260277777777777
+    ],
+    "target_offset_from_frozen_nucleus_arcsec": 62.59976201408142,
+    "planned_relevant_exposures_total_seconds": {
+      "F657N": 2228
+    },
+    "status": "Archive-status confirmed time window 2025-08-20T02:17:46Z to 2025-08-20T04:15:24Z"
+  }
+]

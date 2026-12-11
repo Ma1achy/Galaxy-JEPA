@@ -1,0 +1,61 @@
+{
+  "object": "synthetic 2207, host 0, stored step 0",
+  "selection": {
+    "detector_size": 448,
+    "tile_count": 784,
+    "foreground_each_bytes": 3211264,
+    "small_crop_plus_census_bytes": 340960,
+    "worst_screen_tile_words": 3211264
+  },
+  "crop": {
+    "x": 54,
+    "y": 243,
+    "width": 95,
+    "height": 107
+  },
+  "center_texel_index": [
+    100.80076808356698,
+    295.9857700815068
+  ],
+  "projection_matrix_px_per_rd": [
+    [
+      3.4022230873653156,
+      -32.8898530859427
+    ],
+    [
+      36.7517586048243,
+      5.633107811009611
+    ]
+  ],
+  "angles_count": 360,
+  "windows_center_inner_outer_rd": {
+    "collar": [
+      0.11037905514240265,
+      0.055189527571201324,
+      0.16556858271360397
+    ],
+    "first_ring": [
+      0.2207581102848053,
+      0.15673939511179924,
+      0.28477682545781136
+    ],
+    "first_inter_ring_midpoint": [
+      0.47683297097682953,
+      0.41281425580382347,
+      0.5408516861498356
+    ],
+    "second_ring": [
+      0.7329078316688538,
+      0.6688891164958477,
+      0.8069701120257378
+    ],
+    "third_ring_control": [
+      1.3254060745239258,
+      1.2513437941670418,
+      1.3994683548808098
+    ]
+  },
+  "geometry_power_first_ring_gap_minor_px": 16.84084994948763,
+  "geometry_power_collar_radius_minor_px": 3.629557974171967,
+  "geometry_power_narrowest_shoulder_distance_minor_px": 1.8147789870859834
+}
