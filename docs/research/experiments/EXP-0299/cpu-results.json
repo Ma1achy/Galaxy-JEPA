@@ -1,0 +1,196 @@
+{
+  "results": [
+    {
+      "time": 0,
+      "controls": {
+        "macro": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+        "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+        "base": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644"
+      },
+      "treatment": {
+        "macro": "42daabcf32f043cb4dc81e5fad06a46b9c358e50cbfb8f8c32d8ea2936561a49",
+        "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+        "base": "2ae602386cf09a662635e35e1ed40e2135e38330a48aa2d4614e9ea4f879ea19"
+      },
+      "dustTreatment": {
+        "macro": "b0b5dc478e6f02e9130db4b4f8c63dd5f6ca51b7950c79d631da7deae87c4ccd",
+        "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+        "base": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644"
+      },
+      "emitterTreatment": {
+        "macro": "3be9709423bb314c32fdac53b8b17c767ce8ac874fe2718d066e54bc4b0f6f85",
+        "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+        "base": "2ae602386cf09a662635e35e1ed40e2135e38330a48aa2d4614e9ea4f879ea19"
+      },
+      "macroOnly": {
+        "macro": "3be9709423bb314c32fdac53b8b17c767ce8ac874fe2718d066e54bc4b0f6f85",
+        "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+        "base": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644"
+      },
+      "cameraOnly": {
+        "macro": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+        "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+        "base": "2ae602386cf09a662635e35e1ed40e2135e38330a48aa2d4614e9ea4f879ea19"
+      },
+      "sourceRows": {
+        "macro": {
+          "moved": 540,
+          "movedByClass": {
+            "6": 540
+          },
+          "materialWordDifferences": 0,
+          "maxOffset": 0.2961313427117952
+        },
+        "camera": {
+          "moved": 9258,
+          "movedByClass": {
+            "4": 9258
+          },
+          "materialWordDifferences": 0,
+          "maxOffset": 0.32298372078661575
+        }
+      },
+      "macroArchetypes": {
+        "2": 223,
+        "3": 317
+      },
+      "anchorDiagnostics": {
+        "off": 562,
+        "macroOnly": 562,
+        "sameMacroAndOff": false,
+        "changedFields": {
+          "x": 539,
+          "y": 539,
+          "z": 539
+        }
+      },
+      "activeSlots": 72331,
+      "macroCount": 13563,
+      "baseCount": 26000,
+      "macro": {
+        "moved": 4733,
+        "movedByClass": {
+          "6": 540,
+          "7": 4193
+        },
+        "materialWordDifferences": 0,
+        "maxOffset": 0.3282510755750915
+      },
+      "baseStars": {
+        "moved": 9258,
+        "movedByClass": {
+          "4": 9258
+        },
+        "materialWordDifferences": 0,
+        "maxOffset": 0.32298372078661575
+      },
+      "dustOnly": {
+        "moved": 4193,
+        "movedByClass": {
+          "7": 4193
+        },
+        "materialWordDifferences": 0,
+        "maxOffset": 0.3282510755750915
+      },
+      "emitterOnly": {
+        "moved": 540,
+        "movedByClass": {
+          "6": 540
+        },
+        "materialWordDifferences": 0,
+        "maxOffset": 0.2961313427117952
+      },
+      "integrated": [
+        2570.51664337776,
+        27363.068815963485,
+        27363.068815963485
+      ]
+    },
+    {
+      "time": 10,
+      "controls": {
+        "macro": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+        "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+        "base": "165e60e24640340b7d9eda9628bb7bb05fd9195edf4ce8c978fb75b6dfd369d4"
+      },
+      "treatment": {
+        "macro": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+        "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+        "base": "165e60e24640340b7d9eda9628bb7bb05fd9195edf4ce8c978fb75b6dfd369d4"
+      },
+      "dustTreatment": {
+        "macro": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+        "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+        "base": "165e60e24640340b7d9eda9628bb7bb05fd9195edf4ce8c978fb75b6dfd369d4"
+      },
+      "emitterTreatment": {
+        "macro": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+        "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+        "base": "165e60e24640340b7d9eda9628bb7bb05fd9195edf4ce8c978fb75b6dfd369d4"
+      },
+      "macroOnly": {
+        "macro": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+        "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+        "base": "165e60e24640340b7d9eda9628bb7bb05fd9195edf4ce8c978fb75b6dfd369d4"
+      },
+      "cameraOnly": {
+        "macro": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+        "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+        "base": "165e60e24640340b7d9eda9628bb7bb05fd9195edf4ce8c978fb75b6dfd369d4"
+      },
+      "sourceRows": {
+        "macro": {
+          "moved": 0,
+          "movedByClass": {},
+          "materialWordDifferences": 0,
+          "maxOffset": 0
+        },
+        "camera": {
+          "moved": 0,
+          "movedByClass": {},
+          "materialWordDifferences": 0,
+          "maxOffset": 0
+        }
+      },
+      "macroArchetypes": {},
+      "anchorDiagnostics": {
+        "off": 1600,
+        "macroOnly": 1600,
+        "sameMacroAndOff": true,
+        "changedFields": {}
+      },
+      "activeSlots": 73624,
+      "macroCount": 14856,
+      "baseCount": 26000,
+      "macro": {
+        "moved": 0,
+        "movedByClass": {},
+        "materialWordDifferences": 0,
+        "maxOffset": 0
+      },
+      "baseStars": {
+        "moved": 0,
+        "movedByClass": {},
+        "materialWordDifferences": 0,
+        "maxOffset": 0
+      },
+      "dustOnly": {
+        "moved": 0,
+        "movedByClass": {},
+        "materialWordDifferences": 0,
+        "maxOffset": 0
+      },
+      "emitterOnly": {
+        "moved": 0,
+        "movedByClass": {},
+        "materialWordDifferences": 0,
+        "maxOffset": 0
+      },
+      "integrated": [
+        5919.696291603177,
+        97961.35726274106,
+        97961.35726274106
+      ]
+    }
+  ]
+}

@@ -300,6 +300,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 
 | EXP-0298 | Preregister resolution-scaled central-collar coverage. | CPU projection correction preserves the fixed physical aperture. Native coverage remains unmeasured. [Protocol](experiments/EXP-0298/README.md) |
 
+| EXP-0299 | Separate macro-emitter and camera-base positions under fixed dust. | Both deepen the outer trough. The linear image sum reproduces the joint local contrast. [Report](experiments/EXP-0299/README.md) |
+
 
 ## Other negative or invalid results from the takeover
 
