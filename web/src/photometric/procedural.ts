@@ -12,7 +12,11 @@ import {
   type GalaxyStructureContext,
 } from './subsystems/galaxy-field';
 import { emitHiiNebulaeSubsystem } from './subsystems/hii-nebulae';
-import { emitStarClustersSubsystem } from './subsystems/star-clusters';
+import {
+  emitStarClustersSubsystem,
+  type ObRootDonor,
+  type ObRootDonorCapture,
+} from './subsystems/star-clusters';
 import { SplatBufferWriter } from './subsystems/writer';
 import {
   RADIATIVE_SPLAT_3D_FLOATS,
@@ -537,7 +541,13 @@ export function fromVotesPhotometric(
   return fromVotesPhotometricFull(row, seed, intrinsicLum1e6LsunR, extras).params;
 }
 
+export interface ProceduralGenerationOptions {
+  /** Opt-in for canonical, camera-independent source catalogue generation. */
+  readonly obRootDonorSceneRevision?: string;
+}
+
 export interface GeneratedSplatBuffers {
+  readonly obRootDonors?: readonly ObRootDonor[];
   splats: Float32Array<ArrayBuffer>;
   residuals: Float32Array<ArrayBuffer>;
   count: number;
@@ -569,7 +579,17 @@ function unpackHalf2x16Bits(bits: number): [number, number] {
  * Generate compositional macro 3D radiative primitives (`diffuse stellar` + `H II Stromgren shells`
  * + `OB & globular clusters` + `AGN outflow` + `3DGRT fractal dust` + optional `foreground stars`).
  */
-export function generateProceduralSplats(params: ProceduralGalaxyParams): GeneratedSplatBuffers {
+export function generateProceduralSplats(
+  params: ProceduralGalaxyParams,
+  options?: ProceduralGenerationOptions,
+): GeneratedSplatBuffers {
+  const sceneRevision = options?.obRootDonorSceneRevision;
+  if (sceneRevision !== undefined && sceneRevision.trim() === '') {
+    throw new Error('OB root donor capture requires a nonempty canonical scene revision');
+  }
+  const donorCapture: ObRootDonorCapture | undefined = sceneRevision === undefined
+    ? undefined
+    : { sceneRevision, records: [] };
   const ctx = buildGalaxyStructureContext(params);
   const subj = params.subjectMode ?? 'galaxy';
   const seed = params.seed >>> 0;
@@ -639,6 +659,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
     }
     const cnt = writer.count;
     return {
+      ...(donorCapture ? { obRootDonors: donorCapture.records } : {}),
       splats: writer.buf.subarray(0, cnt * RADIATIVE_SPLAT_3D_FLOATS) as Float32Array<ArrayBuffer>,
       residuals: new Float32Array(new ArrayBuffer(cnt * SPLAT_RESIDUAL_FLOATS * 4)),
       count: cnt,
@@ -793,7 +814,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
       obLum1e6LsunR: macroStellarLum * (obLumShare / lumShareNorm),
       sfActivity,
       exactBudgetMode,
-    });
+    }, donorCapture);
   }
 
   // Compute global absorbed UV-NIR bolometric luminosity -> DL07 IR thermal dust re-emission
@@ -923,6 +944,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
   const residuals = new Float32Array(new ArrayBuffer(finalCount * SPLAT_RESIDUAL_FLOATS * 4));
 
   return {
+    ...(donorCapture ? { obRootDonors: donorCapture.records } : {}),
     splats,
     residuals,
     count: finalCount,

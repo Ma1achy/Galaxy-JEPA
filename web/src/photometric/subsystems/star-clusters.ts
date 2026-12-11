@@ -32,6 +32,30 @@ function ensureObScratch(n: number): Float32Array {
   return obF32;
 }
 
+export interface ObRootDonorId {
+  readonly family: 'ob-root';
+  /** Caller-owned revision of a canonical physical scene, independent of camera and LOD. */
+  readonly sceneRevision: string;
+  readonly modelSeed: number;
+  readonly candidateIndex: number;
+}
+
+export interface ObRootDonor {
+  readonly id: ObRootDonorId;
+  /** Macro record slot in this generation, for a local join only. */
+  readonly macroIndex: number;
+  readonly positionHr: readonly [number, number, number];
+  /** SSP population age in log10(year) at this scene snapshot, before binary16 packing. */
+  readonly logAgeYr: number;
+  readonly logZSolar: number;
+  readonly luminosity1e6LsunR: number;
+}
+
+export interface ObRootDonorCapture {
+  readonly sceneRevision: string;
+  readonly records: ObRootDonor[];
+}
+
 export interface StarClusterBudgets {
   nAgnMax: number;
   agnLum1e6LsunR: number;
@@ -58,6 +82,7 @@ export function emitStarClustersSubsystem(
   writer: SplatBufferWriter,
   ctx: GalaxyStructureContext,
   budgets: StarClusterBudgets,
+  donorCapture?: ObRootDonorCapture,
 ): void {
   const p = ctx.params;
   if (p.subjectMode === 'star' || p.subjectMode === 'artefact') return;
@@ -665,7 +690,7 @@ export function emitStarClustersSubsystem(
         });
       }
 
-      writer.emit({
+      const macroIndex = writer.emit({
         x: rx,
         y: ry,
         z: rz,
@@ -687,6 +712,16 @@ export function emitStarClustersSubsystem(
         archetype: SplatArchetype.STAR_CLUSTER,
         seedId: 80000 + i,
       });
+      if (donorCapture && macroIndex >= 0) {
+        donorCapture.records.push({
+          id: { family: 'ob-root', sceneRevision: donorCapture.sceneRevision, modelSeed: seed, candidateIndex: i },
+          macroIndex,
+          positionHr: [rx, ry, rz],
+          logAgeYr: rAge,
+          logZSolar: rLogZ,
+          luminosity1e6LsunR: lum,
+        });
+      }
     }
   }
 }
