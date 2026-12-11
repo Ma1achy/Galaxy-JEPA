@@ -1,0 +1,38 @@
+{
+  "seal_sha256": "6d744a71409b8d8fcd50411175db257f311db86521a1f4859c35f4fd959634a0",
+  "result_sha256": "bbeef13573b845c2d1a27227f4c864045d838960f9bdc5837549041b520032a8",
+  "planned_prefix_rays": 36,
+  "centres": {
+    "35": [
+      -64.28403461225076,
+      396.91492745105046
+    ],
+    "36": [
+      -332.2330221304208,
+      412.41124064441135
+    ],
+    "53": [
+      -332.2330221304208,
+      412.41124064441135
+    ],
+    "54": [
+      -64.28403461225076,
+      396.91492745105046
+    ]
+  },
+  "detector_nominal_held_unattenuated_sums": {
+    "50765": {
+      "centre_sample": 1006.701,
+      "square_area": 873.425
+    },
+    "61361": {
+      "centre_sample": 1156.268,
+      "square_area": 1025.785
+    }
+  },
+  "near_and_low_amplitude_controls": {
+    "q_fade_limit_equals": 0.0,
+    "positive_footprint_cutoff_width_px": 1.98997487421324,
+    "single_base_point_mode2_RGB_sum_cutoff_upper_bound": 0.00775509339111328
+  }
+}

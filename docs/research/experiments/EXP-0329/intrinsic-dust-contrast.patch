@@ -1,0 +1,44 @@
+--- a/web/src/shaders/photometric/splat-types.wgsl
++++ b/web/src/shaders/photometric/splat-types.wgsl
+@@ -230,6 +230,7 @@
+   phase: vec3<f32>,
+   detail: f32,
+   log2_diam_px: f32,
++  mach_boost: f32,
+ ) -> f32 {
+   if (detail <= 1e-4) {
+     return 1.0;
+@@ -295,10 +296,8 @@
+   }
+ 
+   let f_norm = f_comb * inverseSqrt(var_sum);
+-  // Exact log-normal mean-preserving (`E[exp(sig*Z - 0.5*sig^2)] === 1.0`) close-range Mach-number contrast boost
+-  // (Federrath+08 supersonic molecular filaments at S4/S5 close zoom; 0 change at S1-S2 where log2_diam_px < 5.3!)
+-  let close_mach = 1.0 + 0.58 * smoothstep(5.3, 7.6, log2_diam_px) + 0.24 * smoothstep(7.2, 9.2, log2_diam_px);
+-  let sig = 0.82 * close_mach * clamp(detail, 0.0, 1.38);
++  // Gaussian log-normal normalization precedes the empirical ridge term and clamp.
++  let sig = 0.82 * mach_boost * clamp(detail, 0.0, 1.38);
+   return clamp(exp(sig * f_norm - 0.5 * sig * sig) * ridge_mult, 0.02, 6.0);
+ }
+ 
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -424,7 +424,7 @@
+             var acc_m_tau = 1.0;
+             if (arch == ARCHETYPE_FRACTAL_DUST) {
+               let u_turb = vec3<f32>(u_loc.x, u_loc.y * aspect_yz.x, u_loc.z * aspect_yz.y);
+-              let fil = eval_dust_filament_3d_tex(t_turb3d, s_turb3d, u_turb, phase, detail, eff_log2_diam);
++              let fil = eval_dust_filament_3d_tex(t_turb3d, s_turb3d, u_turb, phase, detail, eff_log2_diam, 1.0);
+               acc_emit_tint = vec3<f32>(fil);
+               acc_m_tau = fil;
+             } else if (arch == ARCHETYPE_HII_NEBULA) {
+@@ -447,7 +447,8 @@
+               }
+             } else {
+               let u_agn = u_loc * vec3<f32>(1.8, 1.8, 0.65);
+-              let fil_agn = eval_dust_filament_3d_tex(t_turb3d, s_turb3d, u_agn, phase, detail, eff_log2_diam);
++              let close_mach = 1.0 + 0.58 * smoothstep(5.3, 7.6, eff_log2_diam) + 0.24 * smoothstep(7.2, 9.2, eff_log2_diam);
++              let fil_agn = eval_dust_filament_3d_tex(t_turb3d, s_turb3d, u_agn, phase, detail, eff_log2_diam, close_mach);
+               acc_emit_tint = vec3<f32>(fil_agn);
+               acc_m_tau = fil_agn;
+             }
