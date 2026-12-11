@@ -1,0 +1,19 @@
+{
+  "stock_scatter_sha256": "0845409ba72f1536582a9c24beb26ff441ed674a1dd9e842e20b039152236b21",
+  "stock_cull_sha256": "df2b489ba3d9a6d7d704f8b341b0bf04d40c8fb098467328fa58757f2c323d72",
+  "common_shader_sha256": "e70a290985207f02cb26e76b3d16cf1891cae45eae6dba408182acc51e7d24c7",
+  "collector_sha256": "7e829d45e8528001420857c582762d4b31f7172351cac772809e905a3554226f",
+  "target_frame": 9,
+  "target_tiles": [
+    4020,
+    4019
+  ],
+  "max_records_per_tile": 4096,
+  "readonly_stock_buffers": [
+    "obs",
+    "tile_bounds",
+    "tile_counts",
+    "tile_caps",
+    "base_splats"
+  ]
+}

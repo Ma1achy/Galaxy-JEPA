@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0088",
+  "experiment": "EXP-0095",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -855,49 +855,103 @@
     {
       "id": "validate-full-cap-webgpu-repair",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-overflow-repair-webgpu-witness"
       ],
       "action": "Test the exact isolated full-cap repair with scalable uniqueness validation and no production timing inference.",
       "artifacts": [
-        "docs/research/experiments/EXP-0082.md"
+        "docs/research/experiments/EXP-0082.md",
+        "docs/research/experiments/EXP-0088.md"
       ]
     },
     {
       "id": "find-matched-winding-analogue",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "resolve-m61-optical-continuum"
       ],
       "action": "Find another DEV-supported winded stellar disk with common physical radial coverage and measure phase slope independently.",
       "artifacts": [
-        "docs/research/experiments/EXP-0084.md"
+        "docs/research/experiments/EXP-0084.md",
+        "docs/research/experiments/EXP-0089.md"
       ]
     },
     {
       "id": "separate-compact-and-smooth-arm-structure",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-secondary-continuum-ridges"
       ],
       "action": "Measure recoverable compact peaks and smooth arm width on matched DEV maps independently.",
       "artifacts": [
-        "docs/research/experiments/EXP-0087.md"
+        "docs/research/experiments/EXP-0087.md",
+        "docs/research/experiments/EXP-0090.md"
       ]
     },
     {
       "id": "prototype-stable-ob-donor-sidecar",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-donor-receiver-ledger"
       ],
       "action": "Identify and test an opt-in stable, non-invasive OB root ledger without changing renderer inputs.",
       "artifacts": [
-        "docs/research/experiments/EXP-0085.md"
+        "docs/research/experiments/EXP-0085.md",
+        "docs/research/experiments/EXP-0091.md"
+      ]
+    },
+    {
+      "id": "trace-native-overflow-eligible-records",
+      "role": "gpu-performance",
+      "status": "done",
+      "after": [
+        "validate-full-cap-webgpu-repair"
+      ],
+      "action": "Compare a native stock conic and Q16 eligibility trace with inverse replay before integrating any repair writeback.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0077.md",
+        "docs/research/experiments/EXP-0088.md",
+        "docs/research/experiments/EXP-0092.md"
+      ]
+    },
+    {
+      "id": "test-canonical-ob-lookup-identity",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "prototype-stable-ob-donor-sidecar"
+      ],
+      "action": "Bind an offline canonical donor catalogue identity to generator version and physical allocation, with no transient scrub capture.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0091.md"
+      ]
+    },
+    {
+      "id": "attribute-excess-optical-peaks-by-component",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "separate-compact-and-smooth-arm-structure"
+      ],
+      "action": "Audit F814W compact residuals by packed emitter class, retaining native matched controls and exact source budgets.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0090.md"
+      ]
+    },
+    {
+      "id": "test-native-two-tile-repair-raster",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "trace-native-overflow-eligible-records"
+      ],
+      "action": "Apply deterministic selections to actual eligible lists in the private frozen raster replay, testing exact count, neighbour effects and restoration.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0092.md"
       ]
     }
   ]

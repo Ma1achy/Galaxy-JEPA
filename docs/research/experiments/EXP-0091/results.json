@@ -1,0 +1,603 @@
+{
+  "presets": [
+    {
+      "preset": "spiral",
+      "overrides": {},
+      "macro": {
+        "count": 8951,
+        "splats": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+        "residuals": "5027d692b5e4c8319d10f8c89fd61fe7523b8df57fef25db23054717134e805a",
+        "metadata": "0d7db0233dff8076d8715577cabad09b8c5e389617257db7ec26a3a807c54692"
+      },
+      "donorCount": 1001,
+      "donorIdHash": "4d498ed1270c51baf5acb29c486af1776c41d96b4328ea77a6ca1f81345cffec",
+      "donorRecordsHash": "4bd22923dacabee7575c0db165c4dafa012314f640b35269628bc4c756ba7121",
+      "donorLr": 2354.452827884309,
+      "camera": {
+        "baseCount": 26000,
+        "base": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+        "frames": [
+          {
+            "zoom": 1,
+            "hierarchyWeights": "1d448abdb741a1108c56a7abe1bfef6b1d8877a00a7bb541e570bb4e87bc650e",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 8951,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 140,
+              "culledBricks": 0
+            },
+            "dynamicCount": 0,
+            "dynamic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "dynamicWeights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "zoom": 8,
+            "hierarchyWeights": "bf1640c1b625b4e76e9b51ebb1069af870113d6db26157fbba781e4ab64ddb64",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 7671,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 120,
+              "culledBricks": 20
+            },
+            "dynamicCount": 1121,
+            "dynamic": "4dac759161c39d97b52f116f64fa932727670bfb42b45e6a908e595e9d72f017",
+            "dynamicWeights": "3176841b6b8ebdaf82ded5a27f0870e5ffae16915498b202d3a675d8a7e1f633"
+          },
+          {
+            "zoom": 14,
+            "hierarchyWeights": "e5ac56f0014b6b93bd5cbf49414255b7c63e55554ad82c5501ee1b203634ad35",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 6775,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 106,
+              "culledBricks": 34
+            },
+            "dynamicCount": 4159,
+            "dynamic": "3dc6440e06414e1d1c84f55dc718004cd79d8bd0276d9db66ef8796de14c7786",
+            "dynamicWeights": "9771ad6ecf37ea496f105e787f9bf21e1270f7e2f68aecfcb281fca82ce6ace5"
+          }
+        ]
+      },
+      "stress": {
+        "baseCount": 26000,
+        "base": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+        "frames": [
+          {
+            "zoom": 1,
+            "hierarchyWeights": "5def7bc0b2b7f0654f5bc8a1851bc6067fafb86215cd8980ac28cede39ff0e0e",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 24,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 0,
+            "dynamic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "dynamicWeights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "zoom": 8,
+            "hierarchyWeights": "dcc4969c82d9a4d012629907ac798488df9dbcbb22e2e027f7a5cf4a96cef3f4",
+            "cpuChildren": "a562e1ade25e6c80bb16e3e490dbfad1c0d3acaa871b0441f0cbe0a523bc4642",
+            "spawnTaskOrder": "802011c0ce44c49c9cd20041fd1416541c25e3f09ae6cebf51421d75ef51fdd7",
+            "spawnTasks": 504,
+            "hierarchyStats": {
+              "activeL0": 2,
+              "activeL1": 8,
+              "activeL2": 48,
+              "activeL3": 1536,
+              "residentBlocks": 504,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 504,
+              "spawnsThisFrame": 504,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 1121,
+            "dynamic": "4dac759161c39d97b52f116f64fa932727670bfb42b45e6a908e595e9d72f017",
+            "dynamicWeights": "3176841b6b8ebdaf82ded5a27f0870e5ffae16915498b202d3a675d8a7e1f633"
+          },
+          {
+            "zoom": 14,
+            "hierarchyWeights": "e3ab133093679108094a09d5c8950cec427b9cedb12ae99da1bcee2dce10cb47",
+            "cpuChildren": "a562e1ade25e6c80bb16e3e490dbfad1c0d3acaa871b0441f0cbe0a523bc4642",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 0,
+              "activeL1": 0,
+              "activeL2": 9,
+              "activeL3": 1536,
+              "residentBlocks": 504,
+              "maxBlocks": 2048,
+              "cacheHits": 504,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 4159,
+            "dynamic": "3dc6440e06414e1d1c84f55dc718004cd79d8bd0276d9db66ef8796de14c7786",
+            "dynamicWeights": "9771ad6ecf37ea496f105e787f9bf21e1270f7e2f68aecfcb281fca82ce6ace5"
+          }
+        ]
+      }
+    },
+    {
+      "preset": "barred",
+      "overrides": {},
+      "macro": {
+        "count": 9543,
+        "splats": "8d92880235c94812ddb2a46f8c062b4a61b11eb52d5acdacb77527a6c877563c",
+        "residuals": "46beef4bda826dd05ef9d7d7e365d0169763904f724a6da0a200b895cdd20451",
+        "metadata": "146bac9ecf0d4ea22272a01329c9204567d0fae7f36762ee0edbd658059c6a93"
+      },
+      "donorCount": 913,
+      "donorIdHash": "33da4da7082b77410ea74836232b166b703efc448c890165523275075f489090",
+      "donorRecordsHash": "97a842424fd48dff876bb5621baca744ce008aca6b2cc42e351ce8f4b05a63a6",
+      "donorLr": 2089.763825602783,
+      "camera": {
+        "baseCount": 26000,
+        "base": "b156d12fb08e40fdbe37bf4b32b6d1265684227a274138efca0975d2f117fecf",
+        "frames": [
+          {
+            "zoom": 1,
+            "hierarchyWeights": "de6b95908b72960cc012f02396b2f378cc67a958de6daeffe65efca299e6d858",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 9543,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 150,
+              "culledBricks": 0
+            },
+            "dynamicCount": 0,
+            "dynamic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "dynamicWeights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "zoom": 8,
+            "hierarchyWeights": "f37bc229b14e60bfd60924d5cf75ff6416a41c9724303c2da35de21dab34a38c",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 8519,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 134,
+              "culledBricks": 16
+            },
+            "dynamicCount": 1254,
+            "dynamic": "56e5329f6c07284353a3cfc9a8e8f212385b6df61e62b8057297a14ebb7a2ef0",
+            "dynamicWeights": "a8b8440616fdd53c919498df6749bfc696827b486ea6750ac19d3552a13b1e09"
+          },
+          {
+            "zoom": 14,
+            "hierarchyWeights": "c7b12b80fa682845fec8e31489bdd25d2026df0f8b622dcd07466f67547c9bbf",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 6599,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 104,
+              "culledBricks": 46
+            },
+            "dynamicCount": 7417,
+            "dynamic": "ef598bc61e7b26a6632d3312d65982a68f11a25d7ee368b2771144c2a6b1d631",
+            "dynamicWeights": "5ed1eb0940f9ff15ad9e0e9aa7f78cd148369b0b732552d962d58c8b748e1036"
+          }
+        ]
+      },
+      "stress": {
+        "baseCount": 26000,
+        "base": "b156d12fb08e40fdbe37bf4b32b6d1265684227a274138efca0975d2f117fecf",
+        "frames": [
+          {
+            "zoom": 1,
+            "hierarchyWeights": "5def7bc0b2b7f0654f5bc8a1851bc6067fafb86215cd8980ac28cede39ff0e0e",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 24,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 0,
+            "dynamic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "dynamicWeights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "zoom": 8,
+            "hierarchyWeights": "368279780a702b840ef2c20f07a6488f258f542b9e693f17449b42ec397f7b24",
+            "cpuChildren": "4aad57f19ddbb9b0d5169ca367275917aada1d428b7b14f0f52a51ef0c3b640a",
+            "spawnTaskOrder": "22b09ac289b8d4e65d0b3e6d33819eee9c89864235c52ae316bfaaba5c352e1d",
+            "spawnTasks": 504,
+            "hierarchyStats": {
+              "activeL0": 7,
+              "activeL1": 40,
+              "activeL2": 192,
+              "activeL3": 1536,
+              "residentBlocks": 504,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 504,
+              "spawnsThisFrame": 504,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 1254,
+            "dynamic": "56e5329f6c07284353a3cfc9a8e8f212385b6df61e62b8057297a14ebb7a2ef0",
+            "dynamicWeights": "a8b8440616fdd53c919498df6749bfc696827b486ea6750ac19d3552a13b1e09"
+          },
+          {
+            "zoom": 14,
+            "hierarchyWeights": "80a980962193bd93534c7f77f39bae63272d786b9e452a98a4e4d4bff69e3fb8",
+            "cpuChildren": "4aad57f19ddbb9b0d5169ca367275917aada1d428b7b14f0f52a51ef0c3b640a",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 0,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 1536,
+              "residentBlocks": 504,
+              "maxBlocks": 2048,
+              "cacheHits": 504,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 7417,
+            "dynamic": "ef598bc61e7b26a6632d3312d65982a68f11a25d7ee368b2771144c2a6b1d631",
+            "dynamicWeights": "5ed1eb0940f9ff15ad9e0e9aa7f78cd148369b0b732552d962d58c8b748e1036"
+          }
+        ]
+      }
+    },
+    {
+      "preset": "flocculent",
+      "overrides": {},
+      "macro": {
+        "count": 8847,
+        "splats": "e2e6feb4bef412310dac8f0a512e622a1a583bcae4c822461c00542894b06095",
+        "residuals": "924949a3b21fd37757fd34361afb610a54a0a40a300263740fe69f858d40fd09",
+        "metadata": "04f7503cf6919793438ab65531c195ac6d525826cbc4b5535af0f543e0e5311b"
+      },
+      "donorCount": 1035,
+      "donorIdHash": "cbeb8b07166efb0f2fcb157482ed6f1c1325f220c023822a5a32ce0359877ef0",
+      "donorRecordsHash": "3574cd4bbfc080b2c10edfd3ab067d3ac9f8fe83f181bf203d4e5251da9af3a8",
+      "donorLr": 2404.2699897794537,
+      "camera": {
+        "baseCount": 26000,
+        "base": "30386d108e4e4c7b4f5f8aa7f3b211ccb076d09dbaf73e982df151b7c9c2c609",
+        "frames": [
+          {
+            "zoom": 1,
+            "hierarchyWeights": "8d876b29811494d62646ac3a5284ff16ef5216fc384a59b50aeca7d9b3a0f0b4",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 8847,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 139,
+              "culledBricks": 0
+            },
+            "dynamicCount": 0,
+            "dynamic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "dynamicWeights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "zoom": 8,
+            "hierarchyWeights": "8d578d9184f9a9576e5f9cfa967cdb1920c65083203b86f77eef5013159cf175",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 7567,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 119,
+              "culledBricks": 20
+            },
+            "dynamicCount": 1743,
+            "dynamic": "3054d652daf4ed670ced51493fd630338766e42a5d73892f6fdf6c03496507c7",
+            "dynamicWeights": "05a991d5f1b975bdb306e24dfe87da633108b787ef724f6b611bd7c06da7cc60"
+          },
+          {
+            "zoom": 14,
+            "hierarchyWeights": "558f20f1b242a8bf9f93128677fe2d19742e319f9daacd4532bb93a14ecf445b",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 6543,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 103,
+              "culledBricks": 36
+            },
+            "dynamicCount": 8858,
+            "dynamic": "aa4b0c274b77544a269aa4c5c6ad49593303c0048eb558745fa64839185bb322",
+            "dynamicWeights": "254f4d67ec2d159f16c95162ade6e8001aa86bb0cadf6b774842eef7fbd40f33"
+          }
+        ]
+      },
+      "stress": {
+        "baseCount": 26000,
+        "base": "30386d108e4e4c7b4f5f8aa7f3b211ccb076d09dbaf73e982df151b7c9c2c609",
+        "frames": [
+          {
+            "zoom": 1,
+            "hierarchyWeights": "5def7bc0b2b7f0654f5bc8a1851bc6067fafb86215cd8980ac28cede39ff0e0e",
+            "cpuChildren": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 24,
+              "activeL1": 0,
+              "activeL2": 0,
+              "activeL3": 0,
+              "residentBlocks": 0,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 0,
+            "dynamic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "dynamicWeights": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "zoom": 8,
+            "hierarchyWeights": "684cf03b72ff30df80db27b96f70fc1eb4892045fb097fb867c398030a1f000d",
+            "cpuChildren": "f7264ab079592331c06cfcf8c016a423043400fd2540876c7c8dd17bc50bccf8",
+            "spawnTaskOrder": "f6e5cdf0d6b39a128e7a1197c55d6b6fa80ff4890caf02273cf91dd24ad68e85",
+            "spawnTasks": 504,
+            "hierarchyStats": {
+              "activeL0": 7,
+              "activeL1": 36,
+              "activeL2": 144,
+              "activeL3": 1536,
+              "residentBlocks": 504,
+              "maxBlocks": 2048,
+              "cacheHits": 0,
+              "cacheMisses": 504,
+              "spawnsThisFrame": 504,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 1743,
+            "dynamic": "3054d652daf4ed670ced51493fd630338766e42a5d73892f6fdf6c03496507c7",
+            "dynamicWeights": "05a991d5f1b975bdb306e24dfe87da633108b787ef724f6b611bd7c06da7cc60"
+          },
+          {
+            "zoom": 14,
+            "hierarchyWeights": "120e21ee282fec46047f40a737d09c66da528420ceff693c463423c541da124b",
+            "cpuChildren": "f7264ab079592331c06cfcf8c016a423043400fd2540876c7c8dd17bc50bccf8",
+            "spawnTaskOrder": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "spawnTasks": 0,
+            "hierarchyStats": {
+              "activeL0": 0,
+              "activeL1": 0,
+              "activeL2": 32,
+              "activeL3": 1536,
+              "residentBlocks": 504,
+              "maxBlocks": 2048,
+              "cacheHits": 504,
+              "cacheMisses": 0,
+              "spawnsThisFrame": 0,
+              "visibleBricks": 1,
+              "culledBricks": 0
+            },
+            "dynamicCount": 8858,
+            "dynamic": "aa4b0c274b77544a269aa4c5c6ad49593303c0048eb558745fa64839185bb322",
+            "dynamicWeights": "254f4d67ec2d159f16c95162ade6e8001aa86bb0cadf6b774842eef7fbd40f33"
+          }
+        ]
+      }
+    }
+  ],
+  "empty": [
+    {
+      "preset": "rosse_star_bright",
+      "overrides": {},
+      "macro": {
+        "count": 9,
+        "splats": "5927e517bed61303993b58f9a4c4421c9348bcef0928593ea8100c1f33e8ac0d",
+        "residuals": "1a0295f4bf5986c5f74eca9153a6a4cb10b073a01a76ba4a457fd862c78966a4",
+        "metadata": "353f4f829ed8877f0a26380e0f632c17b33e83277bdb07ef18dd5a65339396c3"
+      },
+      "donorCount": 0,
+      "donorIdHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "donorRecordsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "donorLr": 0,
+      "camera": null,
+      "stress": null
+    },
+    {
+      "preset": "spiral",
+      "overrides": {
+        "enableStarClusters": false
+      },
+      "macro": {
+        "count": 7950,
+        "splats": "58498367f54c35a885be2de58889b7ea3db8f9a2f97042d4fa23984ab6ef68ed",
+        "residuals": "2f55f3c572851127b2dc32a4db047ae4c03171bafe43b6a7b6168c29d6dc6a1b",
+        "metadata": "0d6fdb3f39ca5cad1a9a56fe2f4faaaeee32c46c440593ed8bf8188d370b9f85"
+      },
+      "donorCount": 0,
+      "donorIdHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "donorRecordsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "donorLr": 0,
+      "camera": null,
+      "stress": null
+    },
+    {
+      "preset": "spiral",
+      "overrides": {
+        "scaffoldOnly": true
+      },
+      "macro": {
+        "count": 7246,
+        "splats": "87586278415f3a8491e5d4708a0468bfa415e0f8da2e15e2e7aa9ad6648a5f77",
+        "residuals": "d980300fcc9cb2ff029995eb05b716c76b6e8796252591c4b86e23059d99f622",
+        "metadata": "7b1fc7ae37caae8e9ebfe24b76f3d46dd47aafb0d0b6698b54651c68592d28d1"
+      },
+      "donorCount": 0,
+      "donorIdHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "donorRecordsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "donorLr": 0,
+      "camera": null,
+      "stress": null
+    }
+  ],
+  "scrub": {
+    "preset": "spiral",
+    "overrides": {
+      "nStellar": 3200,
+      "nDustEmit": 1600
+    },
+    "macro": {
+      "count": 3267,
+      "splats": "5cc4a11fbd8b6e92fcadbce6c45860b38f5dd036f753be23727ad350acce1852",
+      "residuals": "d4d741a3fb489864f384786518dacd4c5b2cbc31cc8efebe39a3cebfe021e076",
+      "metadata": "7c11bf8d1e4e5ef54d91abd1a03c64786b6c66c7048a94f900cfc4be1676e06d"
+    },
+    "donorCount": 382,
+    "donorIdHash": "70260319064d37117b73767f50bae29f405dcedf757a7fc93235eb1851197b3b",
+    "donorRecordsHash": "e5ae45a8d15ca38e1f8e87ec741b688e5524ce9114fdb6787fc1143bc9b3589f",
+    "donorLr": 2354.452828904078,
+    "camera": null,
+    "stress": null,
+    "firstCanonicalDonor": {
+      "id": {
+        "family": "ob-root",
+        "sceneRevision": "exp0091:canonical:spiral",
+        "modelSeed": 628,
+        "candidateIndex": 0
+      },
+      "macroIndex": 3350,
+      "positionHr": [
+        -0.5531206130981445,
+        -1.097339153289795,
+        0.04250800237059593
+      ],
+      "logAgeYr": 7.113836288452148,
+      "logZSolar": -0.05517454817891121,
+      "luminosity1e6LsunR": 7.862398354537393
+    },
+    "firstScrubDonor": {
+      "id": {
+        "family": "ob-root",
+        "sceneRevision": "exp0091:canonical:spiral",
+        "modelSeed": 628,
+        "candidateIndex": 0
+      },
+      "macroIndex": 1285,
+      "positionHr": [
+        -0.5531206130981445,
+        -1.097339153289795,
+        0.04250800237059593
+      ],
+      "logAgeYr": 7.113836288452148,
+      "logZSolar": -0.05517454817891121,
+      "luminosity1e6LsunR": 20.793923151018635
+    }
+  }
+}

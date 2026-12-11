@@ -1,0 +1,142 @@
+diff -ru stock/src/photometric/procedural.ts prototype/src/photometric/procedural.ts
+--- stock/src/photometric/procedural.ts	2026-12-11 06:27:19
++++ prototype/src/photometric/procedural.ts	2026-12-11 06:27:51
+@@ -12,7 +12,11 @@
+   type GalaxyStructureContext,
+ } from './subsystems/galaxy-field';
+ import { emitHiiNebulaeSubsystem } from './subsystems/hii-nebulae';
+-import { emitStarClustersSubsystem } from './subsystems/star-clusters';
++import {
++  emitStarClustersSubsystem,
++  type ObRootDonor,
++  type ObRootDonorCapture,
++} from './subsystems/star-clusters';
+ import { SplatBufferWriter } from './subsystems/writer';
+ import {
+   RADIATIVE_SPLAT_3D_FLOATS,
+@@ -552,7 +556,13 @@
+   return fromVotesPhotometricFull(row, seed, intrinsicLum1e6LsunR, extras).params;
+ }
+
++export interface ProceduralGenerationOptions {
++  /** Opt-in for canonical, camera-independent source catalogue generation. */
++  readonly obRootDonorSceneRevision?: string;
++}
++
+ export interface GeneratedSplatBuffers {
++  readonly obRootDonors?: readonly ObRootDonor[];
+   splats: Float32Array<ArrayBuffer>;
+   residuals: Float32Array<ArrayBuffer>;
+   count: number;
+@@ -584,7 +594,17 @@
+  * Generate compositional macro 3D radiative primitives (`diffuse stellar` + `H II Stromgren shells`
+  * + `OB & globular clusters` + `AGN outflow` + `3DGRT fractal dust` + optional `foreground stars`).
+  */
+-export function generateProceduralSplats(params: ProceduralGalaxyParams): GeneratedSplatBuffers {
++export function generateProceduralSplats(
++  params: ProceduralGalaxyParams,
++  options?: ProceduralGenerationOptions,
++): GeneratedSplatBuffers {
++  const sceneRevision = options?.obRootDonorSceneRevision;
++  if (sceneRevision !== undefined && sceneRevision.trim() === '') {
++    throw new Error('OB root donor capture requires a nonempty canonical scene revision');
++  }
++  const donorCapture: ObRootDonorCapture | undefined = sceneRevision === undefined
++    ? undefined
++    : { sceneRevision, records: [] };
+   const ctx = buildGalaxyStructureContext(params);
+   const subj = params.subjectMode ?? 'galaxy';
+   const seed = params.seed >>> 0;
+@@ -654,6 +674,7 @@
+     }
+     const cnt = writer.count;
+     return {
++      ...(donorCapture ? { obRootDonors: donorCapture.records } : {}),
+       splats: writer.buf.subarray(0, cnt * RADIATIVE_SPLAT_3D_FLOATS) as Float32Array<ArrayBuffer>,
+       residuals: new Float32Array(new ArrayBuffer(cnt * SPLAT_RESIDUAL_FLOATS * 4)),
+       count: cnt,
+@@ -815,7 +836,7 @@
+       obLum1e6LsunR: macroStellarLum * (obLumShare / lumShareNorm),
+       sfActivity,
+       exactBudgetMode,
+-    });
++    }, donorCapture);
+   }
+
+   // Compute global absorbed UV-NIR bolometric luminosity -> DL07 IR thermal dust re-emission
+@@ -945,6 +966,7 @@
+   const residuals = new Float32Array(new ArrayBuffer(finalCount * SPLAT_RESIDUAL_FLOATS * 4));
+
+   return {
++    ...(donorCapture ? { obRootDonors: donorCapture.records } : {}),
+     splats,
+     residuals,
+     count: finalCount,
+diff -ru stock/src/photometric/subsystems/star-clusters.ts prototype/src/photometric/subsystems/star-clusters.ts
+--- stock/src/photometric/subsystems/star-clusters.ts	2026-12-11 06:27:19
++++ prototype/src/photometric/subsystems/star-clusters.ts	2026-12-11 06:27:51
+@@ -32,6 +32,30 @@
+   return obF32;
+ }
+
++export interface ObRootDonorId {
++  readonly family: 'ob-root';
++  /** Caller-owned revision of a canonical physical scene, independent of camera and LOD. */
++  readonly sceneRevision: string;
++  readonly modelSeed: number;
++  readonly candidateIndex: number;
++}
++
++export interface ObRootDonor {
++  readonly id: ObRootDonorId;
++  /** Macro record slot in this generation, for a local join only. */
++  readonly macroIndex: number;
++  readonly positionHr: readonly [number, number, number];
++  /** SSP population age in log10(year) at this scene snapshot, before binary16 packing. */
++  readonly logAgeYr: number;
++  readonly logZSolar: number;
++  readonly luminosity1e6LsunR: number;
++}
++
++export interface ObRootDonorCapture {
++  readonly sceneRevision: string;
++  readonly records: ObRootDonor[];
++}
++
+ export interface StarClusterBudgets {
+   nAgnMax: number;
+   agnLum1e6LsunR: number;
+@@ -58,6 +82,7 @@
+   writer: SplatBufferWriter,
+   ctx: GalaxyStructureContext,
+   budgets: StarClusterBudgets,
++  donorCapture?: ObRootDonorCapture,
+ ): void {
+   const p = ctx.params;
+   if (p.subjectMode === 'star' || p.subjectMode === 'artefact') return;
+@@ -711,7 +736,7 @@
+         });
+       }
+
+-      writer.emit({
++      const macroIndex = writer.emit({
+         x: rx,
+         y: ry,
+         z: rz,
+@@ -733,6 +758,16 @@
+         archetype: SplatArchetype.STAR_CLUSTER,
+         seedId: 80000 + i,
+       });
++      if (donorCapture && macroIndex >= 0) {
++        donorCapture.records.push({
++          id: { family: 'ob-root', sceneRevision: donorCapture.sceneRevision, modelSeed: seed, candidateIndex: i },
++          macroIndex,
++          positionHr: [rx, ry, rz],
++          logAgeYr: rAge,
++          logZSolar: rLogZ,
++          luminosity1e6LsunR: lum,
++        });
++      }
+     }
+   }
+ }

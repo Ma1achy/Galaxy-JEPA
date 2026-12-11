@@ -87,6 +87,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0085 | RQ-04. Owned stellar roots and world-space gas receivers. | A manufactured channel changes escape with fixed source budget. Per-source accounting and analytic shell agree to numerical precision. [Report](experiments/EXP-0085.md) |
 | EXP-0086 | RQ-05. Frozen cardinal-spike calibration history. | The old independent spike template clears the inherited threshold; Fourier and empirical optical diagnostics do not justify it for this hybrid probe. Gate remains open. [Report](experiments/EXP-0086.md) |
 | EXP-0087 | RQ-03. Continuum secondary ridge diagnostic. | The corrected cross-arm distance and masking controls do not support adding more branches. Counts include compact peaks and short arm shoulders. [Report](experiments/EXP-0087.md) |
+| EXP-0088 | RQ-09. Full-cap staged WebGPU selection. | All 42 checks match the CPU oracle, including cap 4,096 and fallback. Native eligibility and cost remain separate. [Report](experiments/EXP-0088.md) |
+| EXP-0089 | RQ-03. GZ2 optical winding control. | A split-approved nearby GZ2 spiral materially winds under geometry stress. Preserve its coarser comparison beam. [Report](experiments/EXP-0089.md) |
+| EXP-0090 | RQ-03. Matched arm peak density and smooth width. | Compact optical residual peaks are more abundant in two synthetic arm strata with similar injection recovery. Normal widths differ in opposite directions by radius. [Report](experiments/EXP-0090.md) |
+| EXP-0091 | RQ-04. Opt-in OB-root source catalogue. | Tested packed and CPU camera inputs are bitwise invariant with the sidecar. A caller-supplied revision can alias different scrub allocations. [Report](experiments/EXP-0091.md) |
+| EXP-0092 | RQ-09. Native two-tile stock eligible-record trace. | Four full traversal and inverse schedules match native eligible sets. Before-and-after stock outputs remain byte identical. [Report](experiments/EXP-0092.md) |
 
 ## Other negative or invalid results from the takeover
 
