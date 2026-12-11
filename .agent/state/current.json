@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0301",
+  "experiment": "EXP-0304",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3199,25 +3199,61 @@
     {
       "id": "screen-gas-placement-across-merger-phases",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "recover-fixed-native-collar-coverage"
       ],
       "action": "Preregister and test private CPU evidence across independently held earlier states and projection coverage.",
       "artifacts": [
-        "docs/research/experiments/EXP-0298/README.md"
+        "docs/research/experiments/EXP-0301/README.md"
       ]
     },
     {
       "id": "compare-published-resolved-merger-structure",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "recover-fixed-native-collar-coverage"
       ],
       "action": "Identify separately safe public metadata, observational operator limits, and independent reference candidates for annular morphology.",
       "artifacts": [
-        "docs/research/experiments/EXP-0298/README.md"
+        "docs/research/experiments/EXP-0302/README.md"
+      ]
+    },
+    {
+      "id": "compare-fixed-annuli-after-fine-area-integration",
+      "role": "astrophysics-critic",
+      "after": [
+        "recover-fixed-native-collar-coverage"
+      ],
+      "action": "Compare archived fixed geometry after exact aligned area sum and matching pressure mask.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0303/README.md"
+      ]
+    },
+    {
+      "id": "attribute-cross-resolution-native-flux-difference",
+      "role": "gpu-performance",
+      "after": [
+        "compare-fixed-annuli-after-fine-area-integration"
+      ],
+      "action": "Test analytical antialiasing, opacity, point and extended sampling hypotheses before new GPU capture.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0303/README.md"
+      ]
+    },
+    {
+      "id": "prepare-seed2207-held-native-collar",
+      "role": "implementation",
+      "after": [
+        "screen-gas-placement-across-merger-phases"
+      ],
+      "action": "Use the prospectively selected unlensed synthetic seed and frozen primary geometry for an independent native dust control.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0301/README.md"
       ]
     }
   ]

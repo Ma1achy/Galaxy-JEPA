@@ -1,0 +1,33 @@
+{
+  "service": "Mast.Caom.Filtered.Position",
+  "format": "json",
+  "pagesize": 100,
+  "page": 1,
+  "params": {
+    "position": "41.579375,-30.274889,0.0094444444",
+    "columns": "obsid,obs_id,obs_collection,target_name,proposal_id,filters,calib_level,dataRights,instrument_name,s_ra,s_dec,s_region,t_exptime",
+    "filters": [
+      {
+        "paramName": "obs_collection",
+        "values": [
+          "HST"
+        ]
+      },
+      {
+        "paramName": "proposal_id",
+        "values": [
+          "17457",
+          "15654"
+        ]
+      },
+      {
+        "paramName": "filters",
+        "values": [
+          "F555W",
+          "F814W",
+          "F657N"
+        ]
+      }
+    ]
+  }
+}

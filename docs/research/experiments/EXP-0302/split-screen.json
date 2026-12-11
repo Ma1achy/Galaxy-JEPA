@@ -1,0 +1,208 @@
+{
+  "science_bytes": 0,
+  "status": "nominal prescreen only; no archive HDU admitted",
+  "ngc1097_retained_by_repaired_dev_selector": true,
+  "candidates": {
+    "NGC 1097 nuclear comparison": {
+      "centre_icrs_deg": [
+        41.579375,
+        -30.274889
+      ],
+      "proposed_radius_arcsec": 24.0,
+      "guard_arcsec": 10.0,
+      "searched_alias_patterns": [
+        "ngc0*1097",
+        "(?:arp|apg)0*77(?![0-9])",
+        "(?:pgc|leda)0*(10488|10479)",
+        "eso0*4160*(19|20)"
+      ],
+      "independent_manifest_checks": {
+        "manifest.json": {
+          "manifest_sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+          "protected_rows_screened": 2151,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 47518.44252824813
+        },
+        "manifest_iter13_extended.json": {
+          "manifest_sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+          "protected_rows_screened": 129,
+          "protected_alias_count": 0,
+          "positive_alias_count": 5,
+          "positive_containing_cap_margins_arcsec": [
+            217.91276805885735,
+            217.91276805885735,
+            217.91276805885735,
+            217.91276805885735,
+            217.91276805885735
+          ],
+          "minimum_protected_sky_clearance_arcsec": 36459.18635295454
+        }
+      }
+    },
+    "NGC 3351 nuclear ring control": {
+      "centre_icrs_deg": [
+        160.9905,
+        11.7036
+      ],
+      "proposed_radius_arcsec": 26.0,
+      "guard_arcsec": 10.0,
+      "searched_alias_patterns": [
+        "ngc0*3351",
+        "(?:messier|m)0*95(?![0-9])",
+        "(?:pgc|leda)0*32007"
+      ],
+      "independent_manifest_checks": {
+        "manifest.json": {
+          "manifest_sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+          "protected_rows_screened": 2151,
+          "protected_alias_count": 2,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": -44.548245790491876
+        },
+        "manifest_iter13_extended.json": {
+          "manifest_sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+          "protected_rows_screened": 129,
+          "protected_alias_count": 0,
+          "positive_alias_count": 5,
+          "positive_containing_cap_margins_arcsec": [
+            180.0,
+            180.0,
+            180.0,
+            180.0,
+            180.0
+          ],
+          "minimum_protected_sky_clearance_arcsec": 2161.2396362088684
+        }
+      }
+    },
+    "NGC 922 collisional ring": {
+      "centre_icrs_deg": [
+        36.0807,
+        -24.7886
+      ],
+      "proposed_radius_arcsec": 60.0,
+      "guard_arcsec": 10.0,
+      "searched_alias_patterns": [
+        "ngc0*922(?![0-9])",
+        "(?:pgc|leda)0*9172",
+        "hipassj0224(?:24)?",
+        "2masxj022430022444441"
+      ],
+      "independent_manifest_checks": {
+        "manifest.json": {
+          "manifest_sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+          "protected_rows_screened": 2151,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 49868.475627803986
+        },
+        "manifest_iter13_extended.json": {
+          "manifest_sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+          "protected_rows_screened": 129,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 43043.57431205901
+        }
+      }
+    },
+    "Arp 284": {
+      "centre_icrs_deg": [
+        354.0587,
+        2.155
+      ],
+      "proposed_radius_arcsec": 50.0,
+      "guard_arcsec": 10.0,
+      "searched_alias_patterns": [
+        "(?:arp|apg)0*284",
+        "ngc0*771[45]",
+        "(?:pgc|leda)0*(71868|71872)"
+      ],
+      "independent_manifest_checks": {
+        "manifest.json": {
+          "manifest_sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+          "protected_rows_screened": 2151,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 5261.249099582037
+        },
+        "manifest_iter13_extended.json": {
+          "manifest_sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+          "protected_rows_screened": 129,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 45760.326961934385
+        }
+      }
+    },
+    "NGC 2207 / IC 2163": {
+      "centre_icrs_deg": [
+        94.0929,
+        -21.3727
+      ],
+      "proposed_radius_arcsec": 70.0,
+      "guard_arcsec": 10.0,
+      "searched_alias_patterns": [
+        "ngc0*2207",
+        "ic0*2163",
+        "(?:pgc|leda)0*(18749|18751)"
+      ],
+      "independent_manifest_checks": {
+        "manifest.json": {
+          "manifest_sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+          "protected_rows_screened": 2151,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 111924.76280417608
+        },
+        "manifest_iter13_extended.json": {
+          "manifest_sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+          "protected_rows_screened": 129,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 126239.87997861797
+        }
+      }
+    },
+    "Arp 256 South prior lock": {
+      "centre_icrs_deg": [
+        4.711308322721476,
+        -10.372470834230176
+      ],
+      "proposed_radius_arcsec": 20.0,
+      "guard_arcsec": 10.0,
+      "searched_alias_patterns": [
+        "(?:arp|apg)0*256",
+        "mcg0*20*10*5[12]"
+      ],
+      "independent_manifest_checks": {
+        "manifest.json": {
+          "manifest_sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+          "protected_rows_screened": 2151,
+          "protected_alias_count": 0,
+          "positive_alias_count": 1,
+          "positive_containing_cap_margins_arcsec": [
+            -8.367581611209062
+          ],
+          "minimum_protected_sky_clearance_arcsec": 33421.385586410724
+        },
+        "manifest_iter13_extended.json": {
+          "manifest_sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+          "protected_rows_screened": 129,
+          "protected_alias_count": 0,
+          "positive_alias_count": 0,
+          "positive_containing_cap_margins_arcsec": [],
+          "minimum_protected_sky_clearance_arcsec": 81453.10145704307
+        }
+      }
+    }
+  }
+}

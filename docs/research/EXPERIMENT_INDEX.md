@@ -304,6 +304,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 
 | EXP-0300 | Trace actual camera-base stars near the fixed outer radius. | The affected source positions trace one primary-host gas donor annulus. The thin reconstruction explains the shape of the native residual with incomplete flux closure. [Report](experiments/EXP-0300/README.md) |
 
+| EXP-0301 | Cross-phase synthetic dust placement invariants. | All nine gas-bearing t0 hosts reduce inner radial locking. Later and dry packed controls agree exactly. [Report](experiments/EXP-0301/README.md) |
+| EXP-0302 | Resolved NGC 1097 comparison eligibility. | Guarded DEV metadata clears. Exact HST coverage remains unverified after a bounded metadata timeout. [Report](experiments/EXP-0302/README.md) |
+| EXP-0303 | Cross-resolution raster flux and annular effects. | Matched 3×3 flux integration preserves treatment directions. The fine raster is 6.2–8.2% brighter over the fixed aperture. [Report](experiments/EXP-0303/README.md) |
 
 ## Other negative or invalid results from the takeover
 

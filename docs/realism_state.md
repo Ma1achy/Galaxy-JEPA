@@ -102,6 +102,8 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 
 ### Iteration 16 diagnostic checkpoint
 
+[EXP-0301](research/experiments/EXP-0301/README.md) confirms weaker initial dust locking across nine synthetic gas-bearing hosts and exact packed no-ops in later snapshots and dry controls. [EXP-0302](research/experiments/EXP-0302/README.md) clears the proposed NGC 1097 DEV aperture at the metadata level. Exact common archive coverage remains open. [EXP-0303](research/experiments/EXP-0303/README.md) preserves the midpoint and outer treatment directions after fine-grid flux integration. The 6.2–8.2% excess integrated raster flux remains a separate numerical investigation.
+
 [EXP-0298](research/experiments/EXP-0298/README.md) recovers all 404 collar directions at 1344² and validates exact native repeats. Dust relocation changes optical depth and transmittance, while emitter relocation leaves those words exact across the fixed crop. [EXP-0300](research/experiments/EXP-0300/README.md) traces the outer trough's point-source redistribution to one primary-host gas donor annulus in a held scene. The thin prediction captures the shape and overestimates absolute dimming. Held phase and orientation checks remain open.
 
 [EXP-0295](research/experiments/EXP-0295/README.md) measures signed flux redistribution in the native images and a corresponding direction in a fixed macro-only emission–absorption witness. [EXP-0296](research/experiments/EXP-0296/README.md) separates the dust-driven inner midpoint inversion from an emitter-sensitive outer trough. The fixed central collar remains masked under the native pressure control. These diagnostics do not promote a physical or rendering model.

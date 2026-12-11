@@ -1,0 +1,3031 @@
+[
+  {
+    "name": "Sketches, torn apart",
+    "seed": 2207,
+    "time": 0,
+    "phase": "first",
+    "stored_step": 0,
+    "camera_incl_deg": 30,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 4237
+    },
+    "ledger": [
+      13563,
+      2570.51664337776,
+      27403.797026038832,
+      27403.797026038832
+    ],
+    "macro_hashes": [
+      "1dd232a7625d4e0e392c27a2342189017ee7546f7e74c10a536181cf1f44e4c3",
+      "cc54685cafa48388b2995d1d5b6e753241c5ebeace7907f9c44f736c6b414ff0"
+    ],
+    "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 28.289195050026674,
+        "projected_disc_axis_ratio": 0.8805667423324988,
+        "min_inner_gap_minor_px": 16.84084972288183,
+        "projected_core_px": [
+          100.80076973457375,
+          295.98576910615844
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.229204738275371e-07,
+        "identification": [
+          "passes source geometry flags only"
+        ],
+        "all": {
+          "n": 2288,
+          "moved": 2109,
+          "median_displacement_rd": 0.13583793702813307,
+          "p90_displacement_rd": 0.2913891646195019,
+          "median_signed_radial_change_local_gap": 0.0948502266754419,
+          "off": {
+            "near_parent_fraction": 0.7819055944055944,
+            "phase_coherence_squared": 0.762410820514042
+          },
+          "on": {
+            "near_parent_fraction": 0.2718531468531469,
+            "phase_coherence_squared": 0.03153076402245718
+          }
+        },
+        "interior": {
+          "n": 1197,
+          "moved": 1111,
+          "median_displacement_rd": 0.16493145755125346,
+          "p90_displacement_rd": 0.3305398772638343,
+          "median_signed_radial_change_local_gap": -0.00042454907608890956,
+          "off": {
+            "near_parent_fraction": 0.8137009189640768,
+            "phase_coherence_squared": 0.7978075565831951
+          },
+          "on": {
+            "near_parent_fraction": 0.2623224728487886,
+            "phase_coherence_squared": 0.009703924923963185
+          }
+        },
+        "innermost": {
+          "n": 941,
+          "moved": 941,
+          "median_displacement_rd": 0.11989611690626961,
+          "p90_displacement_rd": 0.22823751348467944,
+          "median_signed_radial_change_local_gap": 0.23408394394716805,
+          "off": {
+            "near_parent_fraction": 0.722635494155154,
+            "phase_coherence_squared": 0.7038708555800365
+          },
+          "on": {
+            "near_parent_fraction": 0.22316684378320936,
+            "phase_coherence_squared": 0.25818340428261477
+          }
+        },
+        "inner_two": {
+          "n": 1101,
+          "moved": 1101,
+          "median_displacement_rd": 0.12565955236653792,
+          "p90_displacement_rd": 0.23263592333185518,
+          "median_signed_radial_change_local_gap": 0.22222867301120156,
+          "off": {
+            "near_parent_fraction": 0.7247956403269755,
+            "phase_coherence_squared": 0.702567072894728
+          },
+          "on": {
+            "near_parent_fraction": 0.2198001816530427,
+            "phase_coherence_squared": 0.18876165070162268
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 73.21482402248513,
+        "projected_disc_axis_ratio": 0.2887841019136343,
+        "min_inner_gap_minor_px": 5.373100763790079,
+        "projected_core_px": [
+          356.8687366280442,
+          144.7111193194348
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.4975461580266656e-07,
+        "identification": [
+          "passes source geometry flags only"
+        ],
+        "all": {
+          "n": 2312,
+          "moved": 2128,
+          "median_displacement_rd": 0.13756178338637481,
+          "p90_displacement_rd": 0.29843202940627633,
+          "median_signed_radial_change_local_gap": 0.10078715529253146,
+          "off": {
+            "near_parent_fraction": 0.7837370242214533,
+            "phase_coherence_squared": 0.7643066821499976
+          },
+          "on": {
+            "near_parent_fraction": 0.26211072664359863,
+            "phase_coherence_squared": 0.0427160405523651
+          }
+        },
+        "interior": {
+          "n": 1236,
+          "moved": 1139,
+          "median_displacement_rd": 0.16461133887532264,
+          "p90_displacement_rd": 0.3294667740661773,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.8033980582524272,
+            "phase_coherence_squared": 0.7861174598255843
+          },
+          "on": {
+            "near_parent_fraction": 0.255663430420712,
+            "phase_coherence_squared": 0.006504665147318624
+          }
+        },
+        "innermost": {
+          "n": 887,
+          "moved": 887,
+          "median_displacement_rd": 0.12381883862277578,
+          "p90_displacement_rd": 0.2283926113531884,
+          "median_signed_radial_change_local_gap": 0.2408651970740251,
+          "off": {
+            "near_parent_fraction": 0.7305524239007892,
+            "phase_coherence_squared": 0.7185632202203212
+          },
+          "on": {
+            "near_parent_fraction": 0.20856820744081173,
+            "phase_coherence_squared": 0.30130956068725817
+          }
+        },
+        "inner_two": {
+          "n": 1040,
+          "moved": 1040,
+          "median_displacement_rd": 0.12795229647484652,
+          "p90_displacement_rd": 0.23437361364811546,
+          "median_signed_radial_change_local_gap": 0.2237023277913013,
+          "off": {
+            "near_parent_fraction": 0.7326923076923076,
+            "phase_coherence_squared": 0.721166534303971
+          },
+          "on": {
+            "near_parent_fraction": 0.2076923076923077,
+            "phase_coherence_squared": 0.22608472733010374
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Sketches, torn apart",
+    "seed": 2207,
+    "time": 10,
+    "phase": "chosen",
+    "stored_step": 208,
+    "camera_incl_deg": 30,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      100386.26286847045,
+      100386.26286847045
+    ],
+    "macro_hashes": [
+      "c1aae40f56c8c9869410486de51509c4e08f6f57b561b41993a688258c14ac1a",
+      "c1aae40f56c8c9869410486de51509c4e08f6f57b561b41993a688258c14ac1a"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 28.289195050026674,
+        "projected_disc_axis_ratio": 0.8805667423324988,
+        "min_inner_gap_minor_px": 16.84084972288183,
+        "projected_core_px": [
+          213.67352749234186,
+          222.60714786148284
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.575,
+        "inner_neighbor_order_fraction": 0.5875,
+        "p90_parent_radius_drift_rd": 6.18495613063816,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 826,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.05811138014527845,
+            "phase_coherence_squared": 0.020837804783245043
+          },
+          "on": {
+            "near_parent_fraction": 0.05811138014527845,
+            "phase_coherence_squared": 0.020837804783245043
+          }
+        },
+        "interior": {
+          "n": 561,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.030303030303030304,
+            "phase_coherence_squared": 0.01173151301526877
+          },
+          "on": {
+            "near_parent_fraction": 0.030303030303030304,
+            "phase_coherence_squared": 0.01173151301526877
+          }
+        },
+        "innermost": {
+          "n": 208,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.14903846153846154,
+            "phase_coherence_squared": 0.007096742922711791
+          },
+          "on": {
+            "near_parent_fraction": 0.14903846153846154,
+            "phase_coherence_squared": 0.007096742922711791
+          }
+        },
+        "inner_two": {
+          "n": 284,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.16901408450704225,
+            "phase_coherence_squared": 0.03631210172129043
+          },
+          "on": {
+            "near_parent_fraction": 0.16901408450704225,
+            "phase_coherence_squared": 0.03631210172129043
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 73.21482402248513,
+        "projected_disc_axis_ratio": 0.2887841019136343,
+        "min_inner_gap_minor_px": 5.373100763790079,
+        "projected_core_px": [
+          234.18094837788928,
+          224.47049145490996
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.5611111111111111,
+        "inner_neighbor_order_fraction": 0.6375,
+        "p90_parent_radius_drift_rd": 7.505856074874342,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 3774,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.01483836777954425,
+            "phase_coherence_squared": 0.13729479960351107
+          },
+          "on": {
+            "near_parent_fraction": 0.01483836777954425,
+            "phase_coherence_squared": 0.13729479960351107
+          }
+        },
+        "interior": {
+          "n": 2238,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.01385165326184093,
+            "phase_coherence_squared": 0.032708451818800534
+          },
+          "on": {
+            "near_parent_fraction": 0.01385165326184093,
+            "phase_coherence_squared": 0.032708451818800534
+          }
+        },
+        "innermost": {
+          "n": 204,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.12254901960784313,
+            "phase_coherence_squared": 0.010030930858341532
+          },
+          "on": {
+            "near_parent_fraction": 0.12254901960784313,
+            "phase_coherence_squared": 0.010030930858341532
+          }
+        },
+        "inner_two": {
+          "n": 425,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.13176470588235295,
+            "phase_coherence_squared": 0.04444380282983512
+          },
+          "on": {
+            "near_parent_fraction": 0.13176470588235295,
+            "phase_coherence_squared": 0.04444380282983512
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Sketches, torn apart",
+    "seed": 2207,
+    "time": 24,
+    "phase": "last",
+    "stored_step": 487,
+    "camera_incl_deg": 30,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      99784.13083087838,
+      99784.13083087838
+    ],
+    "macro_hashes": [
+      "6f1530c9d677bcd8e6db8092a55a013d7c85059afe31240b1fdce93f9f96ade0",
+      "6f1530c9d677bcd8e6db8092a55a013d7c85059afe31240b1fdce93f9f96ade0"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 28.289195050026674,
+        "projected_disc_axis_ratio": 0.8805667423324988,
+        "min_inner_gap_minor_px": 16.84084972288183,
+        "projected_core_px": [
+          223.4843438656084,
+          223.49182383640283
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.46944444444444444,
+        "inner_neighbor_order_fraction": 0.3625,
+        "p90_parent_radius_drift_rd": 23.476894718226603,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 741,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.01349527665317139,
+            "phase_coherence_squared": 0.1615889736094721
+          },
+          "on": {
+            "near_parent_fraction": 0.01349527665317139,
+            "phase_coherence_squared": 0.1615889736094721
+          }
+        },
+        "interior": {
+          "n": 647,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0,
+            "phase_coherence_squared": 0.16158781969253622
+          },
+          "on": {
+            "near_parent_fraction": 0.0,
+            "phase_coherence_squared": 0.16158781969253622
+          }
+        },
+        "innermost": {
+          "n": 80,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.125,
+            "phase_coherence_squared": 0.22052250080614907
+          },
+          "on": {
+            "near_parent_fraction": 0.125,
+            "phase_coherence_squared": 0.22052250080614907
+          }
+        },
+        "inner_two": {
+          "n": 151,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.06622516556291391,
+            "phase_coherence_squared": 0.43669580490538057
+          },
+          "on": {
+            "near_parent_fraction": 0.06622516556291391,
+            "phase_coherence_squared": 0.43669580490538057
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 73.21482402248513,
+        "projected_disc_axis_ratio": 0.2887841019136343,
+        "min_inner_gap_minor_px": 5.373100763790079,
+        "projected_core_px": [
+          223.51701873646556,
+          223.50888755959247
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.5694444444444444,
+        "inner_neighbor_order_fraction": 0.4375,
+        "p90_parent_radius_drift_rd": 26.283824118414834,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 3859,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0064783622700181395,
+            "phase_coherence_squared": 0.12248190940121825
+          },
+          "on": {
+            "near_parent_fraction": 0.0064783622700181395,
+            "phase_coherence_squared": 0.12248190940121825
+          }
+        },
+        "interior": {
+          "n": 3771,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0005303632988597189,
+            "phase_coherence_squared": 0.12519245285184513
+          },
+          "on": {
+            "near_parent_fraction": 0.0005303632988597189,
+            "phase_coherence_squared": 0.12519245285184513
+          }
+        },
+        "innermost": {
+          "n": 86,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.26744186046511625,
+            "phase_coherence_squared": 0.12241394677206183
+          },
+          "on": {
+            "near_parent_fraction": 0.26744186046511625,
+            "phase_coherence_squared": 0.12241394677206183
+          }
+        },
+        "inner_two": {
+          "n": 665,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.03759398496240601,
+            "phase_coherence_squared": 0.39755224015684015
+          },
+          "on": {
+            "near_parent_fraction": 0.03759398496240601,
+            "phase_coherence_squared": 0.39755224015684015
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Layered: lensed merger",
+    "seed": 2936,
+    "time": 0,
+    "phase": "first",
+    "stored_step": 0,
+    "camera_incl_deg": 36,
+    "geometry": "unlensed projected positions only for this lensed preset",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 4180
+    },
+    "ledger": [
+      13563,
+      2570.51664337776,
+      28107.121414912195,
+      28107.121414912195
+    ],
+    "macro_hashes": [
+      "c8a4cad7224f6a4e01bc199b336b35c0defd816088861823460b6b31ce844d86",
+      "709ee038bb6831aad5581ca7a616e1372bc103a0240033ba6718784cdc63873d"
+    ],
+    "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 38.58220039232299,
+        "projected_disc_axis_ratio": 0.7817142502363932,
+        "min_inner_gap_minor_px": 14.58536065002138,
+        "projected_core_px": [
+          251.63006169239205,
+          352.41743549018594
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": null,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.3613365850726496e-07,
+        "identification": [
+          "lensed display not represented"
+        ],
+        "all": {
+          "n": 4600,
+          "moved": 4180,
+          "median_displacement_rd": 0.12962870415303412,
+          "p90_displacement_rd": 0.2837114946322731,
+          "median_signed_radial_change_local_gap": 0.09263862267113748,
+          "off": {
+            "near_parent_fraction": 0.783695652173913,
+            "phase_coherence_squared": 0.7659373619286352
+          },
+          "on": {
+            "near_parent_fraction": 0.2756521739130435,
+            "phase_coherence_squared": 0.047747357610778605
+          }
+        },
+        "interior": {
+          "n": 2485,
+          "moved": 2244,
+          "median_displacement_rd": 0.14616118419596022,
+          "p90_displacement_rd": 0.3196964671032242,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.806841046277666,
+            "phase_coherence_squared": 0.7885883871608528
+          },
+          "on": {
+            "near_parent_fraction": 0.28732394366197184,
+            "phase_coherence_squared": 0.0242245873361501
+          }
+        },
+        "innermost": {
+          "n": 1806,
+          "moved": 1806,
+          "median_displacement_rd": 0.1258932200069599,
+          "p90_displacement_rd": 0.22847026631677864,
+          "median_signed_radial_change_local_gap": 0.245771658164941,
+          "off": {
+            "near_parent_fraction": 0.7342192691029901,
+            "phase_coherence_squared": 0.7213856924866374
+          },
+          "on": {
+            "near_parent_fraction": 0.19490586932447398,
+            "phase_coherence_squared": 0.30523415331222736
+          }
+        },
+        "inner_two": {
+          "n": 2126,
+          "moved": 2126,
+          "median_displacement_rd": 0.12711749727140137,
+          "p90_displacement_rd": 0.23247464358733105,
+          "median_signed_radial_change_local_gap": 0.22483331895785869,
+          "off": {
+            "near_parent_fraction": 0.7271872060206962,
+            "phase_coherence_squared": 0.7150279537106742
+          },
+          "on": {
+            "near_parent_fraction": 0.20319849482596425,
+            "phase_coherence_squared": 0.21557301678975846
+          }
+        }
+      },
+      {
+        "host": 1,
+        "identification": [
+          "no gas tracers"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Layered: lensed merger",
+    "seed": 2936,
+    "time": 10,
+    "phase": "chosen",
+    "stored_step": 183,
+    "camera_incl_deg": 36,
+    "geometry": "unlensed projected positions only for this lensed preset",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      95219.15413884685,
+      95219.15413884685
+    ],
+    "macro_hashes": [
+      "1f0623643b6111b756b443814759e911619028988dd5ebc4f449c1ce9bb3aa72",
+      "1f0623643b6111b756b443814759e911619028988dd5ebc4f449c1ce9bb3aa72"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 38.58220039232299,
+        "projected_disc_axis_ratio": 0.7817142502363932,
+        "min_inner_gap_minor_px": 14.58536065002138,
+        "projected_core_px": [
+          230.09896157961762,
+          195.85559887907067
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": null,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.7055555555555556,
+        "inner_neighbor_order_fraction": 0.925,
+        "p90_parent_radius_drift_rd": 3.8467479626100034,
+        "identification": [
+          "lensed display not represented",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 4600,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.06065217391304348,
+            "phase_coherence_squared": 0.05601797157870414
+          },
+          "on": {
+            "near_parent_fraction": 0.06065217391304348,
+            "phase_coherence_squared": 0.05601797157870414
+          }
+        },
+        "interior": {
+          "n": 4269,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.05036308268915437,
+            "phase_coherence_squared": 0.05652971406704133
+          },
+          "on": {
+            "near_parent_fraction": 0.05036308268915437,
+            "phase_coherence_squared": 0.05652971406704133
+          }
+        },
+        "innermost": {
+          "n": 159,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.4025157232704403,
+            "phase_coherence_squared": 0.5796897475145351
+          },
+          "on": {
+            "near_parent_fraction": 0.4025157232704403,
+            "phase_coherence_squared": 0.5796897475145351
+          }
+        },
+        "inner_two": {
+          "n": 338,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.26627218934911245,
+            "phase_coherence_squared": 0.20936624539177476
+          },
+          "on": {
+            "near_parent_fraction": 0.26627218934911245,
+            "phase_coherence_squared": 0.20936624539177476
+          }
+        }
+      },
+      {
+        "host": 1,
+        "identification": [
+          "no gas tracers"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Layered: lensed merger",
+    "seed": 2936,
+    "time": 24,
+    "phase": "last",
+    "stored_step": 462,
+    "camera_incl_deg": 36,
+    "geometry": "unlensed projected positions only for this lensed preset",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      95914.97183377846,
+      95914.97183377846
+    ],
+    "macro_hashes": [
+      "46c61ec4746796c3b6cda85a5fb0fbfa20da8493f8fa4f032c58105907f93bd7",
+      "46c61ec4746796c3b6cda85a5fb0fbfa20da8493f8fa4f032c58105907f93bd7"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 38.58220039232299,
+        "projected_disc_axis_ratio": 0.7817142502363932,
+        "min_inner_gap_minor_px": 14.58536065002138,
+        "projected_core_px": [
+          220.16815091958065,
+          223.17255499092047
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": null,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.5694444444444444,
+        "inner_neighbor_order_fraction": 0.5375,
+        "p90_parent_radius_drift_rd": 17.81562792711973,
+        "identification": [
+          "lensed display not represented",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 4600,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.05782608695652174,
+            "phase_coherence_squared": 0.04071595920738799
+          },
+          "on": {
+            "near_parent_fraction": 0.05782608695652174,
+            "phase_coherence_squared": 0.04071595920738799
+          }
+        },
+        "interior": {
+          "n": 3591,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0,
+            "phase_coherence_squared": 0.05159073874350998
+          },
+          "on": {
+            "near_parent_fraction": 0.0,
+            "phase_coherence_squared": 0.05159073874350998
+          }
+        },
+        "innermost": {
+          "n": 530,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.5018867924528302,
+            "phase_coherence_squared": 0.39563767633376856
+          },
+          "on": {
+            "near_parent_fraction": 0.5018867924528302,
+            "phase_coherence_squared": 0.39563767633376856
+          }
+        },
+        "inner_two": {
+          "n": 907,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.2932745314222712,
+            "phase_coherence_squared": 0.4038670559886907
+          },
+          "on": {
+            "near_parent_fraction": 0.2932745314222712,
+            "phase_coherence_squared": 0.4038670559886907
+          }
+        }
+      },
+      {
+        "host": 1,
+        "identification": [
+          "no gas tracers"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Merger: long tails",
+    "seed": 41038,
+    "time": 0,
+    "phase": "first",
+    "stored_step": 0,
+    "camera_incl_deg": 26,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 4215
+    },
+    "ledger": [
+      13563,
+      2570.51664337776,
+      27445.9286410815,
+      27445.9286410815
+    ],
+    "macro_hashes": [
+      "36efe41806a999d219936574cf30d777325a9c59c35a2baa7dd629f03d2c1415",
+      "ecaca4cd281829bd24c347f6d3abfb72eb52f95a8c7e7b8ee279fdf29fb6bb6b"
+    ],
+    "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 15.014852590029168,
+        "projected_disc_axis_ratio": 0.9658587010547927,
+        "min_inner_gap_minor_px": 18.061569579748213,
+        "projected_core_px": [
+          220.60099693519302,
+          404.558845400915
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": false,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.4903272103647966e-07,
+        "identification": [
+          "first-three-ring ellipse leaves viewport"
+        ],
+        "all": {
+          "n": 2337,
+          "moved": 2136,
+          "median_displacement_rd": 0.13800316632023088,
+          "p90_displacement_rd": 0.28647926973564963,
+          "median_signed_radial_change_local_gap": 0.11036142398525339,
+          "off": {
+            "near_parent_fraction": 0.76936243046641,
+            "phase_coherence_squared": 0.7484138790949095
+          },
+          "on": {
+            "near_parent_fraction": 0.25203252032520324,
+            "phase_coherence_squared": 0.04314866615511893
+          }
+        },
+        "interior": {
+          "n": 1261,
+          "moved": 1154,
+          "median_displacement_rd": 0.16122026295695857,
+          "p90_displacement_rd": 0.3320373778529073,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.7938144329896907,
+            "phase_coherence_squared": 0.7758787978402819
+          },
+          "on": {
+            "near_parent_fraction": 0.24107850911974624,
+            "phase_coherence_squared": 0.009168183589507547
+          }
+        },
+        "innermost": {
+          "n": 936,
+          "moved": 936,
+          "median_displacement_rd": 0.12202853471791342,
+          "p90_displacement_rd": 0.22865128652168815,
+          "median_signed_radial_change_local_gap": 0.2373187765506669,
+          "off": {
+            "near_parent_fraction": 0.7158119658119658,
+            "phase_coherence_squared": 0.6978290265851553
+          },
+          "on": {
+            "near_parent_fraction": 0.20726495726495728,
+            "phase_coherence_squared": 0.28501803036846957
+          }
+        },
+        "inner_two": {
+          "n": 1114,
+          "moved": 1114,
+          "median_displacement_rd": 0.12680901179579823,
+          "p90_displacement_rd": 0.23035369062666908,
+          "median_signed_radial_change_local_gap": 0.2162749872317582,
+          "off": {
+            "near_parent_fraction": 0.7136445242369839,
+            "phase_coherence_squared": 0.6964648221084934
+          },
+          "on": {
+            "near_parent_fraction": 0.19658886894075403,
+            "phase_coherence_squared": 0.1849499023035383
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 83.60955996648887,
+        "projected_disc_axis_ratio": 0.11130311760455111,
+        "min_inner_gap_minor_px": 2.0535189599393036,
+        "projected_core_px": [
+          226.51980049552515,
+          34.89703201590069
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.4806058586411846e-07,
+        "identification": [
+          "axis ratio below quarter"
+        ],
+        "all": {
+          "n": 2263,
+          "moved": 2079,
+          "median_displacement_rd": 0.13453835616444831,
+          "p90_displacement_rd": 0.29214612160576303,
+          "median_signed_radial_change_local_gap": 0.11076725258730717,
+          "off": {
+            "near_parent_fraction": 0.7794962439239947,
+            "phase_coherence_squared": 0.7659866735359341
+          },
+          "on": {
+            "near_parent_fraction": 0.27220503756076003,
+            "phase_coherence_squared": 0.05582076726303265
+          }
+        },
+        "interior": {
+          "n": 1193,
+          "moved": 1092,
+          "median_displacement_rd": 0.16188988049252365,
+          "p90_displacement_rd": 0.3340425519451272,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.8021793797150042,
+            "phase_coherence_squared": 0.7892218448985744
+          },
+          "on": {
+            "near_parent_fraction": 0.26823134953897737,
+            "phase_coherence_squared": 0.009498201666786424
+          }
+        },
+        "innermost": {
+          "n": 924,
+          "moved": 924,
+          "median_displacement_rd": 0.12007792452848182,
+          "p90_displacement_rd": 0.2290489836665286,
+          "median_signed_radial_change_local_gap": 0.23268770625133772,
+          "off": {
+            "near_parent_fraction": 0.7380952380952381,
+            "phase_coherence_squared": 0.7276458299291896
+          },
+          "on": {
+            "near_parent_fraction": 0.22294372294372294,
+            "phase_coherence_squared": 0.32851773786998995
+          }
+        },
+        "inner_two": {
+          "n": 1086,
+          "moved": 1086,
+          "median_displacement_rd": 0.12238516135833769,
+          "p90_displacement_rd": 0.23035678357221917,
+          "median_signed_radial_change_local_gap": 0.2186570440824675,
+          "off": {
+            "near_parent_fraction": 0.7274401473296501,
+            "phase_coherence_squared": 0.7190453401261921
+          },
+          "on": {
+            "near_parent_fraction": 0.21731123388581952,
+            "phase_coherence_squared": 0.23847498032737396
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: long tails",
+    "seed": 41038,
+    "time": 10,
+    "phase": "chosen",
+    "stored_step": 247,
+    "camera_incl_deg": 26,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      99303.8483099597,
+      99303.8483099597
+    ],
+    "macro_hashes": [
+      "e33ef3534d7a37faca342019f0a18bac5c6fe97f400f54c464eda20dfbf0943a",
+      "e33ef3534d7a37faca342019f0a18bac5c6fe97f400f54c464eda20dfbf0943a"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 15.014852590029168,
+        "projected_disc_axis_ratio": 0.9658587010547927,
+        "min_inner_gap_minor_px": 18.061569579748213,
+        "projected_core_px": [
+          256.7640890500269,
+          251.5618348475168
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6361111111111111,
+        "inner_neighbor_order_fraction": 0.8375,
+        "p90_parent_radius_drift_rd": 7.025567997292351,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 675,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.08148148148148149,
+            "phase_coherence_squared": 0.01498773170206256
+          },
+          "on": {
+            "near_parent_fraction": 0.08148148148148149,
+            "phase_coherence_squared": 0.01498773170206256
+          }
+        },
+        "interior": {
+          "n": 323,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.018575851393188854,
+            "phase_coherence_squared": 0.019879261032526397
+          },
+          "on": {
+            "near_parent_fraction": 0.018575851393188854,
+            "phase_coherence_squared": 0.019879261032526397
+          }
+        },
+        "innermost": {
+          "n": 326,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.15030674846625766,
+            "phase_coherence_squared": 0.012086088676696525
+          },
+          "on": {
+            "near_parent_fraction": 0.15030674846625766,
+            "phase_coherence_squared": 0.012086088676696525
+          }
+        },
+        "inner_two": {
+          "n": 383,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.14360313315926893,
+            "phase_coherence_squared": 0.0040541594635985475
+          },
+          "on": {
+            "near_parent_fraction": 0.14360313315926893,
+            "phase_coherence_squared": 0.0040541594635985475
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 83.60955996648887,
+        "projected_disc_axis_ratio": 0.11130311760455111,
+        "min_inner_gap_minor_px": 2.0535189599393036,
+        "projected_core_px": [
+          188.84990723955534,
+          194.26892203383667
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6611111111111111,
+        "inner_neighbor_order_fraction": 0.9125,
+        "p90_parent_radius_drift_rd": 8.16287296165977,
+        "identification": [
+          "axis ratio below quarter",
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 3925,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.029044585987261146,
+            "phase_coherence_squared": 0.4375818346265881
+          },
+          "on": {
+            "near_parent_fraction": 0.029044585987261146,
+            "phase_coherence_squared": 0.4375818346265881
+          }
+        },
+        "interior": {
+          "n": 1647,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.007893139040680024,
+            "phase_coherence_squared": 0.2522812189004187
+          },
+          "on": {
+            "near_parent_fraction": 0.007893139040680024,
+            "phase_coherence_squared": 0.2522812189004187
+          }
+        },
+        "innermost": {
+          "n": 264,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.38257575757575757,
+            "phase_coherence_squared": 0.2660952867457791
+          },
+          "on": {
+            "near_parent_fraction": 0.38257575757575757,
+            "phase_coherence_squared": 0.2660952867457791
+          }
+        },
+        "inner_two": {
+          "n": 341,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.3313782991202346,
+            "phase_coherence_squared": 0.17481518911072014
+          },
+          "on": {
+            "near_parent_fraction": 0.3313782991202346,
+            "phase_coherence_squared": 0.17481518911072014
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: long tails",
+    "seed": 41038,
+    "time": 24,
+    "phase": "last",
+    "stored_step": 526,
+    "camera_incl_deg": 26,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      99420.7883100018,
+      99420.7883100018
+    ],
+    "macro_hashes": [
+      "96984611be47d247204e0f8fb5bd66ae6b7e5b47f76e6d16a7b23d9b2ff84d9c",
+      "96984611be47d247204e0f8fb5bd66ae6b7e5b47f76e6d16a7b23d9b2ff84d9c"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 15.014852590029168,
+        "projected_disc_axis_ratio": 0.9658587010547927,
+        "min_inner_gap_minor_px": 18.061569579748213,
+        "projected_core_px": [
+          223.52852559642506,
+          223.49402217420095
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.46944444444444444,
+        "inner_neighbor_order_fraction": 0.425,
+        "p90_parent_radius_drift_rd": 12.69640996389016,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 717,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.04184100418410042,
+            "phase_coherence_squared": 0.08356863910393891
+          },
+          "on": {
+            "near_parent_fraction": 0.04184100418410042,
+            "phase_coherence_squared": 0.08356863910393891
+          }
+        },
+        "interior": {
+          "n": 502,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0099601593625498,
+            "phase_coherence_squared": 0.30798527837554374
+          },
+          "on": {
+            "near_parent_fraction": 0.0099601593625498,
+            "phase_coherence_squared": 0.30798527837554374
+          }
+        },
+        "innermost": {
+          "n": 182,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.13736263736263737,
+            "phase_coherence_squared": 0.30482908830571087
+          },
+          "on": {
+            "near_parent_fraction": 0.13736263736263737,
+            "phase_coherence_squared": 0.30482908830571087
+          }
+        },
+        "inner_two": {
+          "n": 429,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.06993006993006994,
+            "phase_coherence_squared": 0.010881939601981819
+          },
+          "on": {
+            "near_parent_fraction": 0.06993006993006994,
+            "phase_coherence_squared": 0.010881939601981819
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 83.60955996648887,
+        "projected_disc_axis_ratio": 0.11130311760455111,
+        "min_inner_gap_minor_px": 2.0535189599393036,
+        "projected_core_px": [
+          223.47028658202106,
+          223.50622753038323
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6194444444444445,
+        "inner_neighbor_order_fraction": 0.7,
+        "p90_parent_radius_drift_rd": 25.188576586134793,
+        "identification": [
+          "axis ratio below quarter",
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 3883,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0007725985063095545,
+            "phase_coherence_squared": 0.021189616249376143
+          },
+          "on": {
+            "near_parent_fraction": 0.0007725985063095545,
+            "phase_coherence_squared": 0.021189616249376143
+          }
+        },
+        "interior": {
+          "n": 3666,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0,
+            "phase_coherence_squared": 0.011245273159320524
+          },
+          "on": {
+            "near_parent_fraction": 0.0,
+            "phase_coherence_squared": 0.011245273159320524
+          }
+        },
+        "innermost": {
+          "n": 176,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.017045454545454544,
+            "phase_coherence_squared": 0.7494923039236974
+          },
+          "on": {
+            "near_parent_fraction": 0.017045454545454544,
+            "phase_coherence_squared": 0.7494923039236974
+          }
+        },
+        "inner_two": {
+          "n": 695,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.004316546762589928,
+            "phase_coherence_squared": 0.7351989167374464
+          },
+          "on": {
+            "near_parent_fraction": 0.004316546762589928,
+            "phase_coherence_squared": 0.7351989167374464
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: minor, a stream",
+    "seed": 45194,
+    "time": 0,
+    "phase": "first",
+    "stored_step": 0,
+    "camera_incl_deg": 28,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 4424
+    },
+    "ledger": [
+      13563,
+      2570.51664337776,
+      27160.642372052673,
+      27160.642372052673
+    ],
+    "macro_hashes": [
+      "bfc43c93d618a65b352c380bff43b742ef892541bc6083fd9fb4cd027c51c0da",
+      "19002c4ad8e11437622e274b53e2914fb81081fc6def9a8110a1a91d63e28b2b"
+    ],
+    "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 32.00449026816061,
+        "projected_disc_axis_ratio": 0.848006563798674,
+        "min_inner_gap_minor_px": 16.294325713370377,
+        "projected_core_px": [
+          230.1328571781342,
+          242.4735337544401
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 2.506788740141986e-07,
+        "identification": [
+          "passes source geometry flags only"
+        ],
+        "all": {
+          "n": 2263,
+          "moved": 2087,
+          "median_displacement_rd": 0.13874721976121732,
+          "p90_displacement_rd": 0.3004746162766276,
+          "median_signed_radial_change_local_gap": 0.09670747848095784,
+          "off": {
+            "near_parent_fraction": 0.7688908528501989,
+            "phase_coherence_squared": 0.7579718746768612
+          },
+          "on": {
+            "near_parent_fraction": 0.25850640742377373,
+            "phase_coherence_squared": 0.03803892673352911
+          }
+        },
+        "interior": {
+          "n": 1260,
+          "moved": 1158,
+          "median_displacement_rd": 0.1727479124888705,
+          "p90_displacement_rd": 0.3385325832817281,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.7992063492063493,
+            "phase_coherence_squared": 0.7899035041852541
+          },
+          "on": {
+            "near_parent_fraction": 0.24126984126984127,
+            "phase_coherence_squared": 0.00734133831924066
+          }
+        },
+        "innermost": {
+          "n": 874,
+          "moved": 874,
+          "median_displacement_rd": 0.12123772648200656,
+          "p90_displacement_rd": 0.2318795164708186,
+          "median_signed_radial_change_local_gap": 0.23327112889363816,
+          "off": {
+            "near_parent_fraction": 0.7105263157894737,
+            "phase_coherence_squared": 0.701202549707202
+          },
+          "on": {
+            "near_parent_fraction": 0.2208237986270023,
+            "phase_coherence_squared": 0.26399274451478644
+          }
+        },
+        "inner_two": {
+          "n": 1027,
+          "moved": 1027,
+          "median_displacement_rd": 0.12534598312063386,
+          "p90_displacement_rd": 0.23530177337910393,
+          "median_signed_radial_change_local_gap": 0.21123512854105933,
+          "off": {
+            "near_parent_fraction": 0.7137293086660176,
+            "phase_coherence_squared": 0.7015912665398969
+          },
+          "on": {
+            "near_parent_fraction": 0.2103213242453749,
+            "phase_coherence_squared": 0.18062743589603542
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 78.2372557189775,
+        "projected_disc_axis_ratio": 0.20385951485691262,
+        "min_inner_gap_minor_px": 2.224375440701683,
+        "projected_core_px": [
+          186.65079477445087,
+          118.09148327931385
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.4772911194913547e-07,
+        "identification": [
+          "axis ratio below quarter"
+        ],
+        "all": {
+          "n": 2337,
+          "moved": 2337,
+          "median_displacement_rd": 0.16431821724893375,
+          "p90_displacement_rd": 0.32253637765315346,
+          "median_signed_radial_change_local_gap": 0.127660447303783,
+          "off": {
+            "near_parent_fraction": 0.5263157894736842,
+            "phase_coherence_squared": 0.4398241062644657
+          },
+          "on": {
+            "near_parent_fraction": 0.1904150620453573,
+            "phase_coherence_squared": 0.011174535934306696
+          }
+        },
+        "interior": {
+          "n": 1267,
+          "moved": 1267,
+          "median_displacement_rd": 0.18441778292449665,
+          "p90_displacement_rd": 0.3462825135699933,
+          "median_signed_radial_change_local_gap": 0.009019670062103635,
+          "off": {
+            "near_parent_fraction": 0.5438042620363063,
+            "phase_coherence_squared": 0.4694564097833359
+          },
+          "on": {
+            "near_parent_fraction": 0.19968429360694553,
+            "phase_coherence_squared": 0.0001311445451588922
+          }
+        },
+        "innermost": {
+          "n": 905,
+          "moved": 905,
+          "median_displacement_rd": 0.13836851106958703,
+          "p90_displacement_rd": 0.23305198446846792,
+          "median_signed_radial_change_local_gap": 0.2679465486488898,
+          "off": {
+            "near_parent_fraction": 0.4740331491712707,
+            "phase_coherence_squared": 0.3702627990302609
+          },
+          "on": {
+            "near_parent_fraction": 0.19116022099447513,
+            "phase_coherence_squared": 0.15692075250107704
+          }
+        },
+        "inner_two": {
+          "n": 1054,
+          "moved": 1054,
+          "median_displacement_rd": 0.1389092689947783,
+          "p90_displacement_rd": 0.23522038614714094,
+          "median_signed_radial_change_local_gap": 0.2470269826060636,
+          "off": {
+            "near_parent_fraction": 0.47248576850094876,
+            "phase_coherence_squared": 0.3608629225312799
+          },
+          "on": {
+            "near_parent_fraction": 0.18975332068311196,
+            "phase_coherence_squared": 0.11430279100176484
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: minor, a stream",
+    "seed": 45194,
+    "time": 10,
+    "phase": "chosen",
+    "stored_step": 119,
+    "camera_incl_deg": 28,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      97806.49410847278,
+      97806.49410847278
+    ],
+    "macro_hashes": [
+      "8d5ef0cc2c3e66c1eb2f6cf021c9a0fdc826178ff324c580f13500271fe64529",
+      "8d5ef0cc2c3e66c1eb2f6cf021c9a0fdc826178ff324c580f13500271fe64529"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 32.00449026816061,
+        "projected_disc_axis_ratio": 0.848006563798674,
+        "min_inner_gap_minor_px": 16.294325713370377,
+        "projected_core_px": [
+          228.92262756613218,
+          211.86800028951575
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.7055555555555556,
+        "inner_neighbor_order_fraction": 0.9625,
+        "p90_parent_radius_drift_rd": 3.0003217048452195,
+        "identification": [
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 983,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.08850457782299084,
+            "phase_coherence_squared": 0.03463785896465818
+          },
+          "on": {
+            "near_parent_fraction": 0.08850457782299084,
+            "phase_coherence_squared": 0.03463785896465818
+          }
+        },
+        "interior": {
+          "n": 745,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0738255033557047,
+            "phase_coherence_squared": 0.005538243436537517
+          },
+          "on": {
+            "near_parent_fraction": 0.0738255033557047,
+            "phase_coherence_squared": 0.005538243436537517
+          }
+        },
+        "innermost": {
+          "n": 161,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.19875776397515527,
+            "phase_coherence_squared": 0.792273242330179
+          },
+          "on": {
+            "near_parent_fraction": 0.19875776397515527,
+            "phase_coherence_squared": 0.792273242330179
+          }
+        },
+        "inner_two": {
+          "n": 251,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.18326693227091634,
+            "phase_coherence_squared": 0.27311331956102763
+          },
+          "on": {
+            "near_parent_fraction": 0.18326693227091634,
+            "phase_coherence_squared": 0.27311331956102763
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 78.2372557189775,
+        "projected_disc_axis_ratio": 0.20385951485691262,
+        "min_inner_gap_minor_px": 2.224375440701683,
+        "projected_core_px": [
+          193.37429129926562,
+          288.12222061380146
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.7,
+        "inner_neighbor_order_fraction": 0.8375,
+        "p90_parent_radius_drift_rd": 8.561085391524703,
+        "identification": [
+          "axis ratio below quarter",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 3617,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.018523638374343378,
+            "phase_coherence_squared": 0.03990168653287181
+          },
+          "on": {
+            "near_parent_fraction": 0.018523638374343378,
+            "phase_coherence_squared": 0.03990168653287181
+          }
+        },
+        "interior": {
+          "n": 3013,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0172585462993694,
+            "phase_coherence_squared": 0.03053031860676924
+          },
+          "on": {
+            "near_parent_fraction": 0.0172585462993694,
+            "phase_coherence_squared": 0.03053031860676924
+          }
+        },
+        "innermost": {
+          "n": 35,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.2857142857142857,
+            "phase_coherence_squared": 0.4158760953489069
+          },
+          "on": {
+            "near_parent_fraction": 0.2857142857142857,
+            "phase_coherence_squared": 0.4158760953489069
+          }
+        },
+        "inner_two": {
+          "n": 109,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.2018348623853211,
+            "phase_coherence_squared": 0.02585503804534454
+          },
+          "on": {
+            "near_parent_fraction": 0.2018348623853211,
+            "phase_coherence_squared": 0.02585503804534454
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: minor, a stream",
+    "seed": 45194,
+    "time": 24,
+    "phase": "last",
+    "stored_step": 398,
+    "camera_incl_deg": 28,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      99043.11449361958,
+      99043.11449361958
+    ],
+    "macro_hashes": [
+      "e2a0111bc0fd1ba6c59678323bc0e3f6fb91d092d3d51d35ed1526591f79447d",
+      "e2a0111bc0fd1ba6c59678323bc0e3f6fb91d092d3d51d35ed1526591f79447d"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 32.00449026816061,
+        "projected_disc_axis_ratio": 0.848006563798674,
+        "min_inner_gap_minor_px": 16.294325713370377,
+        "projected_core_px": [
+          229.12992930721367,
+          231.27633588465767
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6333333333333333,
+        "inner_neighbor_order_fraction": 0.8875,
+        "p90_parent_radius_drift_rd": 4.91630355047288,
+        "identification": [
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 410,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.08780487804878048,
+            "phase_coherence_squared": 0.19724621407963183
+          },
+          "on": {
+            "near_parent_fraction": 0.08780487804878048,
+            "phase_coherence_squared": 0.19724621407963183
+          }
+        },
+        "interior": {
+          "n": 147,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.05442176870748299,
+            "phase_coherence_squared": 0.008699995277245966
+          },
+          "on": {
+            "near_parent_fraction": 0.05442176870748299,
+            "phase_coherence_squared": 0.008699995277245966
+          }
+        },
+        "innermost": {
+          "n": 255,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.10980392156862745,
+            "phase_coherence_squared": 0.5837924579093046
+          },
+          "on": {
+            "near_parent_fraction": 0.10980392156862745,
+            "phase_coherence_squared": 0.5837924579093046
+          }
+        },
+        "inner_two": {
+          "n": 279,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.10752688172043011,
+            "phase_coherence_squared": 0.48715723052054644
+          },
+          "on": {
+            "near_parent_fraction": 0.10752688172043011,
+            "phase_coherence_squared": 0.48715723052054644
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 78.2372557189775,
+        "projected_disc_axis_ratio": 0.20385951485691262,
+        "min_inner_gap_minor_px": 2.224375440701683,
+        "projected_core_px": [
+          192.22261671722862,
+          180.29813619683725
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6083333333333333,
+        "inner_neighbor_order_fraction": 0.75,
+        "p90_parent_radius_drift_rd": 39.290205221650595,
+        "identification": [
+          "axis ratio below quarter",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 4190,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0026252983293556086,
+            "phase_coherence_squared": 0.6327835258141848
+          },
+          "on": {
+            "near_parent_fraction": 0.0026252983293556086,
+            "phase_coherence_squared": 0.6327835258141848
+          }
+        },
+        "interior": {
+          "n": 1018,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.007858546168958742,
+            "phase_coherence_squared": 0.207175566064106
+          },
+          "on": {
+            "near_parent_fraction": 0.007858546168958742,
+            "phase_coherence_squared": 0.207175566064106
+          }
+        },
+        "innermost": {
+          "n": 13,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.23076923076923078,
+            "phase_coherence_squared": 0.0009971601781288537
+          },
+          "on": {
+            "near_parent_fraction": 0.23076923076923078,
+            "phase_coherence_squared": 0.0009971601781288537
+          }
+        },
+        "inner_two": {
+          "n": 28,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.14285714285714285,
+            "phase_coherence_squared": 0.050384572741609665
+          },
+          "on": {
+            "near_parent_fraction": 0.14285714285714285,
+            "phase_coherence_squared": 0.050384572741609665
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: the Mice",
+    "seed": 4676,
+    "time": 0,
+    "phase": "first",
+    "stored_step": 0,
+    "camera_incl_deg": 74,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 4223
+    },
+    "ledger": [
+      13563,
+      2570.51664337776,
+      27534.53153794611,
+      27534.53153794611
+    ],
+    "macro_hashes": [
+      "c45aaab43084438d685263602628a8e62d81a06f34e2825672ebc3c928878c9e",
+      "6005181b46c137ace7faa0ba1d110cf4df5b3a024311c08ac6973200dd21ca97"
+    ],
+    "residual": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 73.18339479123749,
+        "projected_disc_axis_ratio": 0.28930923089416666,
+        "min_inner_gap_minor_px": 4.672894063878057,
+        "projected_core_px": [
+          185.55519232425692,
+          280.5152450355786
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.700246182347656e-07,
+        "identification": [
+          "passes source geometry flags only"
+        ],
+        "all": {
+          "n": 2348,
+          "moved": 2158,
+          "median_displacement_rd": 0.13769144035519526,
+          "p90_displacement_rd": 0.2942843811089681,
+          "median_signed_radial_change_local_gap": 0.09571622018639903,
+          "off": {
+            "near_parent_fraction": 0.7891822827938672,
+            "phase_coherence_squared": 0.7721438720304692
+          },
+          "on": {
+            "near_parent_fraction": 0.2644804088586031,
+            "phase_coherence_squared": 0.04262671515267384
+          }
+        },
+        "interior": {
+          "n": 1266,
+          "moved": 1164,
+          "median_displacement_rd": 0.1585146582428369,
+          "p90_displacement_rd": 0.3306067386656485,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.7946287519747235,
+            "phase_coherence_squared": 0.7774315505827059
+          },
+          "on": {
+            "near_parent_fraction": 0.25355450236966826,
+            "phase_coherence_squared": 0.008971717756986203
+          }
+        },
+        "innermost": {
+          "n": 912,
+          "moved": 912,
+          "median_displacement_rd": 0.12714537374901855,
+          "p90_displacement_rd": 0.22571579953902646,
+          "median_signed_radial_change_local_gap": 0.24768737945839292,
+          "off": {
+            "near_parent_fraction": 0.7653508771929824,
+            "phase_coherence_squared": 0.751542722854227
+          },
+          "on": {
+            "near_parent_fraction": 0.21929824561403508,
+            "phase_coherence_squared": 0.30175988015495464
+          }
+        },
+        "inner_two": {
+          "n": 1069,
+          "moved": 1069,
+          "median_displacement_rd": 0.13071140970957915,
+          "p90_displacement_rd": 0.23299956380882722,
+          "median_signed_radial_change_local_gap": 0.2303332283774792,
+          "off": {
+            "near_parent_fraction": 0.7614593077642656,
+            "phase_coherence_squared": 0.7417818152510098
+          },
+          "on": {
+            "near_parent_fraction": 0.21796071094480823,
+            "phase_coherence_squared": 0.21791140569799883
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 72.48458176571353,
+        "projected_disc_axis_ratio": 0.3009624328465246,
+        "min_inner_gap_minor_px": 4.729180772006586,
+        "projected_core_px": [
+          264.74435725898707,
+          161.5269052761623
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 1.0,
+        "inner_neighbor_order_fraction": 1.0,
+        "p90_parent_radius_drift_rd": 3.4783623057421666e-07,
+        "identification": [
+          "passes source geometry flags only"
+        ],
+        "all": {
+          "n": 2252,
+          "moved": 2065,
+          "median_displacement_rd": 0.14405539484661864,
+          "p90_displacement_rd": 0.301958280944111,
+          "median_signed_radial_change_local_gap": 0.08911443324314566,
+          "off": {
+            "near_parent_fraction": 0.7624333925399644,
+            "phase_coherence_squared": 0.7508730194060986
+          },
+          "on": {
+            "near_parent_fraction": 0.261101243339254,
+            "phase_coherence_squared": 0.029862573233839305
+          }
+        },
+        "interior": {
+          "n": 1195,
+          "moved": 1104,
+          "median_displacement_rd": 0.163925774125447,
+          "p90_displacement_rd": 0.3440371093072342,
+          "median_signed_radial_change_local_gap": -0.011626425430579403,
+          "off": {
+            "near_parent_fraction": 0.7782426778242678,
+            "phase_coherence_squared": 0.7687083797425189
+          },
+          "on": {
+            "near_parent_fraction": 0.27364016736401675,
+            "phase_coherence_squared": 0.0202610652996877
+          }
+        },
+        "innermost": {
+          "n": 885,
+          "moved": 885,
+          "median_displacement_rd": 0.14065320562016467,
+          "p90_displacement_rd": 0.23214348758996559,
+          "median_signed_radial_change_local_gap": 0.2726541534629121,
+          "off": {
+            "near_parent_fraction": 0.7197740112994351,
+            "phase_coherence_squared": 0.7088698353037761
+          },
+          "on": {
+            "near_parent_fraction": 0.17401129943502824,
+            "phase_coherence_squared": 0.2905545556789295
+          }
+        },
+        "inner_two": {
+          "n": 1029,
+          "moved": 1029,
+          "median_displacement_rd": 0.13986550712227164,
+          "p90_displacement_rd": 0.23474727907989137,
+          "median_signed_radial_change_local_gap": 0.2446381157347403,
+          "off": {
+            "near_parent_fraction": 0.7103984450923226,
+            "phase_coherence_squared": 0.7010359059339858
+          },
+          "on": {
+            "near_parent_fraction": 0.1827016520894072,
+            "phase_coherence_squared": 0.20269003045507766
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: the Mice",
+    "seed": 4676,
+    "time": 10,
+    "phase": "chosen",
+    "stored_step": 208,
+    "camera_incl_deg": 74,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      100877.61669794579,
+      100877.61669794579
+    ],
+    "macro_hashes": [
+      "55e4e9e3e6662b7fdaf7ce806bf3ee32791958eb9339c9e18034a9ffaf67b469",
+      "55e4e9e3e6662b7fdaf7ce806bf3ee32791958eb9339c9e18034a9ffaf67b469"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 73.18339479123749,
+        "projected_disc_axis_ratio": 0.28930923089416666,
+        "min_inner_gap_minor_px": 4.672894063878057,
+        "projected_core_px": [
+          210.66701337766995,
+          269.0876166951897
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6583333333333333,
+        "inner_neighbor_order_fraction": 0.8125,
+        "p90_parent_radius_drift_rd": 5.667627257398437,
+        "identification": [
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 576,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.1736111111111111,
+            "phase_coherence_squared": 0.0587291909847424
+          },
+          "on": {
+            "near_parent_fraction": 0.1736111111111111,
+            "phase_coherence_squared": 0.0587291909847424
+          }
+        },
+        "interior": {
+          "n": 283,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0812720848056537,
+            "phase_coherence_squared": 0.02346189617695193
+          },
+          "on": {
+            "near_parent_fraction": 0.0812720848056537,
+            "phase_coherence_squared": 0.02346189617695193
+          }
+        },
+        "innermost": {
+          "n": 245,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.3142857142857143,
+            "phase_coherence_squared": 0.09309917833414817
+          },
+          "on": {
+            "near_parent_fraction": 0.3142857142857143,
+            "phase_coherence_squared": 0.09309917833414817
+          }
+        },
+        "inner_two": {
+          "n": 319,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.26332288401253917,
+            "phase_coherence_squared": 0.060917535534680774
+          },
+          "on": {
+            "near_parent_fraction": 0.26332288401253917,
+            "phase_coherence_squared": 0.060917535534680774
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 72.48458176571353,
+        "projected_disc_axis_ratio": 0.3009624328465246,
+        "min_inner_gap_minor_px": 4.729180772006586,
+        "projected_core_px": [
+          237.44889850253267,
+          173.9482427226199
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": false,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.6916666666666667,
+        "inner_neighbor_order_fraction": 0.9625,
+        "p90_parent_radius_drift_rd": 6.362209788258029,
+        "identification": [
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 4024,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.018389662027833,
+            "phase_coherence_squared": 0.43553309173493104
+          },
+          "on": {
+            "near_parent_fraction": 0.018389662027833,
+            "phase_coherence_squared": 0.43553309173493104
+          }
+        },
+        "interior": {
+          "n": 1014,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.07100591715976332,
+            "phase_coherence_squared": 0.044703400816946355
+          },
+          "on": {
+            "near_parent_fraction": 0.07100591715976332,
+            "phase_coherence_squared": 0.044703400816946355
+          }
+        },
+        "innermost": {
+          "n": 8,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.25,
+            "phase_coherence_squared": 0.10289630755604888
+          },
+          "on": {
+            "near_parent_fraction": 0.25,
+            "phase_coherence_squared": 0.10289630755604888
+          }
+        },
+        "inner_two": {
+          "n": 70,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.11428571428571428,
+            "phase_coherence_squared": 0.014873112816214368
+          },
+          "on": {
+            "near_parent_fraction": 0.11428571428571428,
+            "phase_coherence_squared": 0.014873112816214368
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: the Mice",
+    "seed": 4676,
+    "time": 24,
+    "phase": "last",
+    "stored_step": 487,
+    "camera_incl_deg": 74,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 4600,
+      "gasFed": 4600,
+      "moved": 0
+    },
+    "ledger": [
+      14856,
+      5919.696291603177,
+      99595.214707934,
+      99595.214707934
+    ],
+    "macro_hashes": [
+      "712220010041ad47e96cd9b3c81c39059b4c648c464a969cb15d73ad7279c613",
+      "712220010041ad47e96cd9b3c81c39059b4c648c464a969cb15d73ad7279c613"
+    ],
+    "residual": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+    "hosts": [
+      {
+        "host": 0,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 73.18339479123749,
+        "projected_disc_axis_ratio": 0.28930923089416666,
+        "min_inner_gap_minor_px": 4.672894063878057,
+        "projected_core_px": [
+          223.3553100687368,
+          223.77501666873465
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.5583333333333333,
+        "inner_neighbor_order_fraction": 0.4625,
+        "p90_parent_radius_drift_rd": 21.413886483713082,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 2649,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.010570026425066062,
+            "phase_coherence_squared": 0.04805247169249859
+          },
+          "on": {
+            "near_parent_fraction": 0.010570026425066062,
+            "phase_coherence_squared": 0.04805247169249859
+          }
+        },
+        "interior": {
+          "n": 1454,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.0041265474552957355,
+            "phase_coherence_squared": 0.05835043229261188
+          },
+          "on": {
+            "near_parent_fraction": 0.0041265474552957355,
+            "phase_coherence_squared": 0.05835043229261188
+          }
+        },
+        "innermost": {
+          "n": 410,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.05365853658536585,
+            "phase_coherence_squared": 0.08706016161491933
+          },
+          "on": {
+            "near_parent_fraction": 0.05365853658536585,
+            "phase_coherence_squared": 0.08706016161491933
+          }
+        },
+        "inner_two": {
+          "n": 683,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.03953147877013177,
+            "phase_coherence_squared": 0.0877274811754041
+          },
+          "on": {
+            "near_parent_fraction": 0.03953147877013177,
+            "phase_coherence_squared": 0.0877274811754041
+          }
+        }
+      },
+      {
+        "host": 1,
+        "gas_count": 400,
+        "radii_initial_rd": [
+          0.2207581102848053,
+          0.7329078316688538,
+          1.3254060745239258,
+          1.9716304540634155,
+          2.660144567489624,
+          3.3842241764068604,
+          4.139342784881592,
+          4.9222025871276855,
+          5.730274677276611,
+          6.561542987823486
+        ],
+        "plane_angle_deg": 72.48458176571353,
+        "projected_disc_axis_ratio": 0.3009624328465246,
+        "min_inner_gap_minor_px": 4.729180772006586,
+        "projected_core_px": [
+          223.6572715112672,
+          223.20106859582577
+        ],
+        "inner_aperture_box_overlaps_other_gas_host": true,
+        "inner_aperture_in_viewport": true,
+        "neighbor_order_fraction": 0.5277777777777778,
+        "inner_neighbor_order_fraction": 0.5625,
+        "p90_parent_radius_drift_rd": 25.530772022872522,
+        "identification": [
+          "other host inner aperture boxes overlap",
+          "less than 95 percent of inner gas radial neighbors ordered",
+          "no observed source relocation"
+        ],
+        "all": {
+          "n": 1951,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.007175807278318811,
+            "phase_coherence_squared": 0.011575731411411437
+          },
+          "on": {
+            "near_parent_fraction": 0.007175807278318811,
+            "phase_coherence_squared": 0.011575731411411437
+          }
+        },
+        "interior": {
+          "n": 1574,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.005717916137229987,
+            "phase_coherence_squared": 0.07103746822629883
+          },
+          "on": {
+            "near_parent_fraction": 0.005717916137229987,
+            "phase_coherence_squared": 0.07103746822629883
+          }
+        },
+        "innermost": {
+          "n": 299,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.016722408026755852,
+            "phase_coherence_squared": 0.5675214750902657
+          },
+          "on": {
+            "near_parent_fraction": 0.016722408026755852,
+            "phase_coherence_squared": 0.5675214750902657
+          }
+        },
+        "inner_two": {
+          "n": 1007,
+          "moved": 0,
+          "median_displacement_rd": 0.0,
+          "p90_displacement_rd": 0.0,
+          "median_signed_radial_change_local_gap": 0.0,
+          "off": {
+            "near_parent_fraction": 0.013902681231380337,
+            "phase_coherence_squared": 0.09737986486528957
+          },
+          "on": {
+            "near_parent_fraction": 0.013902681231380337,
+            "phase_coherence_squared": 0.09737986486528957
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Merger: dry (two ellipticals)",
+    "seed": 6166,
+    "time": 0,
+    "phase": "first",
+    "stored_step": 0,
+    "camera_incl_deg": 38,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 0,
+      "gasFed": 0,
+      "moved": 0
+    },
+    "ledger": [
+      8844,
+      1026,
+      0,
+      0
+    ],
+    "macro_hashes": [
+      "73f418adbc08bca6ed9d21b7f60304b760c02d2f58eab19be2dfe4300b5e8d35",
+      "73f418adbc08bca6ed9d21b7f60304b760c02d2f58eab19be2dfe4300b5e8d35"
+    ],
+    "residual": "47e626167e62150d5270d8ed89f7f80cf48191f5460d2f210d95a51d7dd6a4ad",
+    "hosts": [
+      {
+        "host": 0,
+        "identification": [
+          "no gas tracers"
+        ]
+      },
+      {
+        "host": 1,
+        "identification": [
+          "no gas tracers"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Merger: dry (two ellipticals)",
+    "seed": 6166,
+    "time": 10,
+    "phase": "chosen",
+    "stored_step": 167,
+    "camera_incl_deg": 38,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 0,
+      "gasFed": 0,
+      "moved": 0
+    },
+    "ledger": [
+      8844,
+      1026,
+      0,
+      0
+    ],
+    "macro_hashes": [
+      "86e2a7a74425bd25edca4fa3f1f33ab4aed59cae2b928b947b1f6cf8b07eaee7",
+      "86e2a7a74425bd25edca4fa3f1f33ab4aed59cae2b928b947b1f6cf8b07eaee7"
+    ],
+    "residual": "47e626167e62150d5270d8ed89f7f80cf48191f5460d2f210d95a51d7dd6a4ad",
+    "hosts": [
+      {
+        "host": 0,
+        "identification": [
+          "no gas tracers"
+        ]
+      },
+      {
+        "host": 1,
+        "identification": [
+          "no gas tracers"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Merger: dry (two ellipticals)",
+    "seed": 6166,
+    "time": 24,
+    "phase": "last",
+    "stored_step": 446,
+    "camera_incl_deg": 38,
+    "geometry": "nominal literal projection",
+    "counts": {
+      "draftDust": 0,
+      "gasFed": 0,
+      "moved": 0
+    },
+    "ledger": [
+      8844,
+      1026,
+      0,
+      0
+    ],
+    "macro_hashes": [
+      "0b1985ce236b4fcd8ed2ea12922dbe67d0e428ac3e7be9436092cb2093e48c21",
+      "0b1985ce236b4fcd8ed2ea12922dbe67d0e428ac3e7be9436092cb2093e48c21"
+    ],
+    "residual": "47e626167e62150d5270d8ed89f7f80cf48191f5460d2f210d95a51d7dd6a4ad",
+    "hosts": [
+      {
+        "host": 0,
+        "identification": [
+          "no gas tracers"
+        ]
+      },
+      {
+        "host": 1,
+        "identification": [
+          "no gas tracers"
+        ]
+      }
+    ]
+  }
+]
