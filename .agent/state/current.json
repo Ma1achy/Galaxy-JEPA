@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0121",
+  "experiment": "EXP-0123",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1200,27 +1200,55 @@
     {
       "id": "compare-nebular-centroids-at-resolved-scale",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-resolved-nebular-association-catalogue"
       ],
       "action": "Compare independent matched-beam synthetic H II centroid spacing and arm/interarm correspondence with the bounded M61 DEV slice, using identical footprint and clearly stated tracer selection. Verify complete masks and MUSE coverage before region morphology comparisons.",
       "artifacts": [
         "docs/research/experiments/EXP-0119.md",
-        "docs/research/experiments/EXP-0084.md"
+        "docs/research/experiments/EXP-0084.md",
+        "docs/research/experiments/EXP-0122.md"
       ]
     },
     {
       "id": "test-nonnegative-hii-across-render-paths",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "trace-negative-native-emission"
       ],
       "action": "Reproduce the non-textured path failure directly in canonical WGSL. Compare positivity treatments while preserving opacity and valid samples, then validate current-source native rendering and frozen gates before accepting a repair.",
       "artifacts": [
         "docs/research/experiments/EXP-0120.md",
-        "docs/research/experiments/EXP-0118.md"
+        "docs/research/experiments/EXP-0118.md",
+        "docs/research/experiments/EXP-0121.md"
+      ]
+    },
+    {
+      "id": "validate-paired-hii-positivity-renderer",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "test-nonnegative-hii-across-render-paths"
+      ],
+      "action": "Compare immutable stock and two-mode H II positivity candidates in native and parity scenes. Require exact control replay, valid sample and opacity preservation, matched visual review, and independent performance and photometric validation before applying frozen acceptance gates.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0121.md",
+        "docs/research/experiments/EXP-0120.md"
+      ]
+    },
+    {
+      "id": "isolate-reasons-for-tight-hii-centre-arcs",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "compare-nebular-centroids-at-resolved-scale"
+      ],
+      "action": "Trace the short H II macro-centre arcs and beam-scale associations to shared spiral geometry, radial arm widths and birth-cloud sampling. Use controlled covariance and seed tests, then seek a matched detection operator before scoring observational morphology.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0122.md",
+        "docs/research/experiments/EXP-0119.md"
       ]
     }
   ]

@@ -120,6 +120,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0118 | Native continuum and nebular closure. | A scheduled child can be outside the view. Published F657N split misses the precision gate where signed foreground is clipped. [Report](experiments/EXP-0118.md) |
 | EXP-0119 | Bounded M61 nebular-centroid control. | Verified a 65″ DEV catalogue slice and measured 1,066 qualifying centroids, including 609 arm-labelled points. [Report](experiments/EXP-0119.md) |
 | EXP-0120 | Negative H II emission attribution. | Selected-ray trace ties signed radiance to H II emission. Two bounded probes preserve measured transfer and alter emitted flux. [Report](experiments/EXP-0120.md) |
+| EXP-0121 | Non-textured H II emission positivity. | An independent parity fixture reproduces negative gain and tests exact nonnegative sample preservation in WGSL. [Report](experiments/EXP-0121.md) |
+| EXP-0122 | H II centre geometry and survey eligibility. | Beam-scale neighbours identify a blending risk and a catalogue-versus-generator selection mismatch. [Report](experiments/EXP-0122.md) |
 
 ## Other negative or invalid results from the takeover
 
