@@ -1171,6 +1171,16 @@
         "docs/research/experiments/EXP-0115.md",
         "docs/research/experiments/EXP-0117.md"
       ]
+    },
+    {
+      "id": "screen-resolved-nebular-association-catalogue",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [],
+      "action": "Check object and sky-block eligibility for the published PHANGS MUSE/HST H-alpha masks, maps and association cross-matches. Identify one safe DEV footprint for testing young-source and H II region coupling.",
+      "artifacts": [
+        "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md"
+      ]
     }
   ]
 }

@@ -22,6 +22,12 @@ Record the component and environment, source and archive query, object and obser
 
 A Galactic image is an integrated sightline. For projected measurements record observer position assumptions, longitude, latitude, direction and solid angle, beam, sensitivity, confusion, foreground selection and relevant path extent. A claim about one local 3D structure requires independent distance information, a distance-resolved extinction or stellar sample, or justified spectroscopic or kinematic constraints. Record distance and velocity degeneracies and selection effects. Transfer constraints from a different environment only where the conditioning variables and support overlap. A local catalogue may also omit populations detectable in the image.
 
+## Candidate for the young-association and gas bridge
+
+Barnes et al. combine 10 pc HST Hα maps with MUSE measurements and cross-match stellar associations across several segmentation scales. The CDS metadata describes a primary sample of 5,177 nebulae in 19 galaxies. Sections 3.5–3.6 and 5.3 and Fig. 13 give a route to compare H II region size and attenuation-corrected Hα luminosity conditional on association mass. Retain unmatched nebulae and multiple-association flags as selection information. The 32 pc NUV association scale is a segmentation length. Measure nebular size and stellar structure separately. The published data also include masks and continuum-subtracted maps with a common physical resolution. [Publication](https://doi.org/10.1051/0004-6361/202555751) · [Catalogue metadata](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A%2BA/706/A95)
+
+Use one eligible resolved footprint initially. Cross-match its identifiers and parent sky coverage against the frozen partitions before opening object-level data. Document the instrument and sensitivity cuts, estimate uncertainty for the local comparison, and forward the simulated observation through equivalent sampling and continuum subtraction. Compare luminosity and size jointly and record tracer overlap as a separate observable. Keep the native source-term isolation in EXP-0118 separate from this observational model test. Catalogue and paper metadata have been reviewed. No products or catalogue rows have entered the evaluation.
+
 ## Internal-view experiment
 
 Use the [multiscale workflow](../../.agent/workflows/multiscale-evaluation.yaml) and [scale protocol](SCALE_DEPENDENT_VALIDATION.md).
