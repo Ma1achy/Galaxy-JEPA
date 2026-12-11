@@ -1,0 +1,23 @@
+{
+  "sings_HA_SUB": {
+    "path": "sings-originals/sings_HA_SUB.fits",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_HA_SUB_dr4.fits",
+    "size_bytes": 22734720,
+    "sha256": "84ce4128c7c7785d2b467929a30f43d2d5440fe7dccc2bc7c8ffae6b377d9147",
+    "primary_header_verified": true
+  },
+  "sings_R": {
+    "path": "sings-originals/sings_R.fits",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_R_dr4.fits",
+    "size_bytes": 22734720,
+    "sha256": "f6facddbaf9384ddf0cfcec9b56f15c37ab8c520c491db2567bfe986fb20145e",
+    "primary_header_verified": true
+  },
+  "sings_I": {
+    "path": "sings-originals/sings_I.fits",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_I_dr4.fits",
+    "size_bytes": 22734720,
+    "sha256": "af8ef2fd292ce7eddae714927433cf0993248dc1fd9136420a2cce4ac70eadb4",
+    "primary_header_verified": true
+  }
+}

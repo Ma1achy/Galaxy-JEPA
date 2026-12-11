@@ -16,3 +16,5 @@ This audit describes Iteration 16. The [scientific model audit](realism_science_
 Each accepted refactor requires independent review and the equivalence test appropriate to its boundary. Examples include packed-field parity, repeat-seed outputs, projection, per-band flux, view-stage identity and timestamp distributions. Document legitimate CPU/GPU formula mirrors and protect them with independent analytic cases. Include a broad audit of new branches, ownership, stale configuration, dependencies and scientific divergences at every milestone.
 
 The observer eye calculation now has a common shader definition. This consolidation preserves legacy perspective arithmetic. The distinct interactive and headless camera admission policies remain an open scientific issue.
+
+The Python observation stage exposes a separate [native ACS/WFC F814W expectation](research/experiments/EXP-0061.md) for linear optical and detector studies. It applies the optical PSF, exact detector area integration and charge redistribution in order, independently of the mixed HST survey forwarding and display stretch.

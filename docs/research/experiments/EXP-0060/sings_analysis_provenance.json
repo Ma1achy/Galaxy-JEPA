@@ -1,0 +1,661 @@
+{
+  "products": {
+    "sings_HA_SUB": {
+      "path": "sings-originals/sings_HA_SUB.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_HA_SUB_dr4.fits",
+      "size_bytes": 22734720,
+      "sha256": "84ce4128c7c7785d2b467929a30f43d2d5440fe7dccc2bc7c8ffae6b377d9147",
+      "primary_header_verified": true
+    },
+    "sings_R": {
+      "path": "sings-originals/sings_R.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_R_dr4.fits",
+      "size_bytes": 22734720,
+      "sha256": "f6facddbaf9384ddf0cfcec9b56f15c37ab8c520c491db2567bfe986fb20145e",
+      "primary_header_verified": true
+    },
+    "sings_I": {
+      "path": "sings-originals/sings_I.fits",
+      "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_I_dr4.fits",
+      "size_bytes": 22734720,
+      "sha256": "af8ef2fd292ce7eddae714927433cf0993248dc1fd9136420a2cce4ac70eadb4",
+      "primary_header_verified": true
+    }
+  },
+  "footprint_manifest": "m51_candidate_manifest.json",
+  "common_artifact": "m51_sings_dev_common.fits",
+  "common_artifact_sha256": "b0c3c8e76869c63c5accd9c32c0d8475b5f4d57ed0d9de4d69341081ddbd9b99",
+  "distance_ref": "https://arxiv.org/abs/1606.04120",
+  "distance_mpc": 8.58,
+  "deprojection_ref": "https://arxiv.org/abs/1401.3759",
+  "geometry": {
+    "pa_deg": 173,
+    "inclination_deg": 22,
+    "analysis_r_arcsec": [
+      35,
+      160
+    ],
+    "native_pixel_arcsec": 0.305,
+    "fraction_finite_and_companion_excluded": 1.0
+  },
+  "line_blend": "SINGS delivered continuum-subtracted KP1563 narrowband H\u03b1 + [N II]; relative morphology only. Native value unit DN/PIXEL/SEC.",
+  "line_psf_published_arcsec_round": 1.6,
+  "line_psf_and_relative_registration": "Not empirically derived from the star-subtracted input. Avoid reusing R/I stellar centroid shifts as line calibration.",
+  "diagnostics": {
+    "noise_by_band_blank_tiles": {
+      "HA_SUB": {
+        "n_tiles": 412,
+        "tile_mad_sigma_q16_50_84": [
+          0.0032698371338820784,
+          0.004162774414497455,
+          0.00523244219914275
+        ]
+      },
+      "R": {
+        "n_tiles": 412,
+        "tile_mad_sigma_q16_50_84": [
+          0.02260266483422583,
+          0.029376391771164863,
+          0.043051266608532146
+        ]
+      },
+      "I": {
+        "n_tiles": 412,
+        "tile_mad_sigma_q16_50_84": [
+          0.023970035790538087,
+          0.03035146163409784,
+          0.04293854288894937
+        ]
+      }
+    },
+    "n_candidates": 90,
+    "R_I_gaussian_fwhm_arcsec": {
+      "R": {
+        "n": 19,
+        "q16_50_84": [
+          1.0373524075090694,
+          1.596112448077254,
+          1.9720823549008069
+        ],
+        "source_bootstrap_median_95pct": [
+          1.0872230852806775,
+          1.9162365643873327
+        ]
+      },
+      "I": {
+        "n": 19,
+        "q16_50_84": [
+          1.0148793820037896,
+          1.5530907003183276,
+          1.7900949989552601
+        ],
+        "source_bootstrap_median_95pct": [
+          1.0571200022983562,
+          1.7388645800842304
+        ]
+      }
+    },
+    "I_minus_R": {
+      "west_arcsec": {
+        "n": 19,
+        "q16_50_84": [
+          -0.0485559662386243,
+          -0.006112241243703806,
+          0.04946562821084168
+        ],
+        "source_bootstrap_median_95pct": [
+          -0.025188027037079338,
+          0.029182198258612287
+        ]
+      },
+      "north_arcsec": {
+        "n": 19,
+        "q16_50_84": [
+          -0.09179783676093371,
+          -0.07778768618531899,
+          -0.05297518998640338
+        ],
+        "source_bootstrap_median_95pct": [
+          -0.08784197544129597,
+          -0.06114014140602663
+        ]
+      }
+    },
+    "fits": [
+      {
+        "seed_x_y": [
+          1250,
+          1152
+        ],
+        "bands": {
+          "R": {
+            "x": 1250.1708587468127,
+            "y": 1152.1465136966424,
+            "width_arcsec": 1.165568419448518,
+            "peak_mad": 1167.0363492269705,
+            "core_residual_frac": 0.03924944735051695,
+            "accepted": true
+          },
+          "I": {
+            "x": 1250.113425921752,
+            "y": 1151.741767583799,
+            "width_arcsec": 1.437743635384815,
+            "peak_mad": 551.6038151586274,
+            "core_residual_frac": 0.09075865059317408,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.05743282506068681,
+          -0.40474611284344064
+        ]
+      },
+      {
+        "seed_x_y": [
+          1081,
+          288
+        ],
+        "bands": {
+          "R": {
+            "x": 1081.3362686501325,
+            "y": 288.48980386479985,
+            "width_arcsec": 1.9947910309589045,
+            "peak_mad": 77.74242879431641,
+            "core_residual_frac": 0.02062944706586925,
+            "accepted": true
+          },
+          "I": {
+            "x": 1081.0938664821135,
+            "y": 288.1647970194245,
+            "width_arcsec": 1.8131921284157877,
+            "peak_mad": 143.39499936012507,
+            "core_residual_frac": 0.028549762390903663,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.24240216801899805,
+          -0.3250068453753556
+        ]
+      },
+      {
+        "seed_x_y": [
+          1221,
+          1332
+        ],
+        "bands": {
+          "R": {
+            "x": 1221.0300066672798,
+            "y": 1332.1898334921837,
+            "width_arcsec": 1.0872230852806775,
+            "peak_mad": 433.6644111797622,
+            "core_residual_frac": 0.011238003782612228,
+            "accepted": true
+          },
+          "I": {
+            "x": 1220.8666701763468,
+            "y": 1331.8943423509436,
+            "width_arcsec": 1.0571200022983562,
+            "peak_mad": 712.7646756687753,
+            "core_residual_frac": 0.011334198482703615,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.16333649093303393,
+          -0.29549114124006337
+        ]
+      },
+      {
+        "seed_x_y": [
+          279,
+          701
+        ],
+        "bands": {
+          "R": {
+            "x": 278.23702086926914,
+            "y": 701.4626378446208,
+            "width_arcsec": 1.8344011138647305,
+            "peak_mad": 99.65044796353615,
+            "core_residual_frac": 0.016651048041357523,
+            "accepted": true
+          },
+          "I": {
+            "x": 278.332700207822,
+            "y": 701.2469417525076,
+            "width_arcsec": 1.6323875962140781,
+            "peak_mad": 171.04113657867165,
+            "core_residual_frac": 0.02241132070472003,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.09567933855282718,
+          -0.21569609211314855
+        ]
+      },
+      {
+        "seed_x_y": [
+          545,
+          1224
+        ],
+        "bands": {
+          "R": {
+            "x": 545.4332245198481,
+            "y": 1224.6419991454534,
+            "width_arcsec": 1.44704839435081,
+            "peak_mad": 62.345130025162334,
+            "core_residual_frac": 0.04827852243461495,
+            "accepted": true
+          },
+          "I": {
+            "x": 545.5943954906401,
+            "y": 1224.4966911730373,
+            "width_arcsec": 1.3668990402510797,
+            "peak_mad": 66.75228884415864,
+            "core_residual_frac": 0.04115676358429895,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.16117097079199993,
+          -0.14530797241604887
+        ]
+      },
+      {
+        "seed_x_y": [
+          371,
+          399
+        ],
+        "bands": {
+          "R": {
+            "x": 370.43941101526315,
+            "y": 399.2690340762698,
+            "width_arcsec": 1.9162365643873327,
+            "peak_mad": 51.76209626202174,
+            "core_residual_frac": 0.01806554535769959,
+            "accepted": true
+          },
+          "I": {
+            "x": 370.4462521260359,
+            "y": 399.0991392098835,
+            "width_arcsec": 1.7388645800842304,
+            "peak_mad": 94.98915821437265,
+            "core_residual_frac": 0.02568848042391165,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.006841110772768388,
+          -0.1698948663863007
+        ]
+      },
+      {
+        "seed_x_y": [
+          931,
+          205
+        ],
+        "bands": {
+          "R": {
+            "x": 930.7502990073609,
+            "y": 205.0184781479475,
+            "width_arcsec": 2.020936597427033,
+            "peak_mad": 70.32038780940154,
+            "core_residual_frac": 0.021169065505449367,
+            "accepted": true
+          },
+          "I": {
+            "x": 930.5580255641154,
+            "y": 204.72077849735064,
+            "width_arcsec": 1.836889024222344,
+            "peak_mad": 103.34696932325356,
+            "core_residual_frac": 0.028277293328754092,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.19227344324553997,
+          -0.2976996505968543
+        ]
+      },
+      {
+        "seed_x_y": [
+          108,
+          528
+        ],
+        "bands": {
+          "R": {
+            "x": 107.64878391624477,
+            "y": 528.1633715366381,
+            "width_arcsec": 1.8325980804222353,
+            "peak_mad": 101.71669194692267,
+            "core_residual_frac": 0.016601115876271583,
+            "accepted": true
+          },
+          "I": {
+            "x": 107.81838336024119,
+            "y": 528.0201644894454,
+            "width_arcsec": 1.6385729266659357,
+            "peak_mad": 173.1072276403445,
+            "core_residual_frac": 0.023265382541253005,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.16959944399641813,
+          -0.1432070471927318
+        ]
+      },
+      {
+        "seed_x_y": [
+          897,
+          1301
+        ],
+        "bands": {
+          "R": {
+            "x": 896.8682539192155,
+            "y": 1301.1933018235502,
+            "width_arcsec": 1.0344832482678512,
+            "peak_mad": 47.85946873075068,
+            "core_residual_frac": 0.012433908068504085,
+            "accepted": true
+          },
+          "I": {
+            "x": 896.8136266667565,
+            "y": 1300.9345030343718,
+            "width_arcsec": 1.0147883844189824,
+            "peak_mad": 137.39709125146499,
+            "core_residual_frac": 0.015581266525207638,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.054627252458999465,
+          -0.2587987891783996
+        ]
+      },
+      {
+        "seed_x_y": [
+          1189,
+          1363
+        ],
+        "bands": {
+          "R": {
+            "x": 1188.9722143131935,
+            "y": 1363.1173318320436,
+            "width_arcsec": 1.6509883242308525,
+            "peak_mad": 39.52991333978302,
+            "core_residual_frac": 0.03695987937551387,
+            "accepted": true
+          },
+          "I": {
+            "x": 1188.88963061799,
+            "y": 1362.829325355187,
+            "width_arcsec": 1.6232871089128649,
+            "peak_mad": 42.798873848987235,
+            "core_residual_frac": 0.04315234515659793,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.08258369520353881,
+          -0.2880064768567081
+        ]
+      },
+      {
+        "seed_x_y": [
+          478,
+          1329
+        ],
+        "bands": {
+          "R": {
+            "x": 477.56716093154097,
+            "y": 1329.4180855650425,
+            "width_arcsec": 1.0241280966259327,
+            "peak_mad": 60.19754545551356,
+            "core_residual_frac": 0.013180657561463735,
+            "accepted": true
+          },
+          "I": {
+            "x": 477.82577950900344,
+            "y": 1329.2203572297333,
+            "width_arcsec": 1.014891790765354,
+            "peak_mad": 107.8260780595167,
+            "core_residual_frac": 0.013972620025657901,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.25861857746247097,
+          -0.19772833530919343
+        ]
+      },
+      {
+        "seed_x_y": [
+          1108,
+          1265
+        ],
+        "bands": {
+          "R": {
+            "x": 1107.809724328044,
+            "y": 1265.6700796560472,
+            "width_arcsec": 1.596112448077254,
+            "peak_mad": 43.97702858641283,
+            "core_residual_frac": 0.03975220294877379,
+            "accepted": true
+          },
+          "I": {
+            "x": 1107.7636541585039,
+            "y": 1265.3946315008584,
+            "width_arcsec": 1.5530907003183276,
+            "peak_mad": 37.69273593404963,
+            "core_residual_frac": 0.04154961314252859,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.04607016954014398,
+          -0.2754481551887693
+        ]
+      },
+      {
+        "seed_x_y": [
+          780,
+          1472
+        ],
+        "bands": {
+          "R": {
+            "x": 780.0861680280044,
+            "y": 1472.6793139478436,
+            "width_arcsec": 1.0377436564965083,
+            "peak_mad": 54.240349497591176,
+            "core_residual_frac": 0.014072879631606286,
+            "accepted": true
+          },
+          "I": {
+            "x": 780.1934375405907,
+            "y": 1472.4242723537934,
+            "width_arcsec": 1.0154053519788109,
+            "peak_mad": 47.70385798319694,
+            "core_residual_frac": 0.01421499210540072,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.10726951258629924,
+          -0.2550415940502262
+        ]
+      },
+      {
+        "seed_x_y": [
+          547,
+          171
+        ],
+        "bands": {
+          "R": {
+            "x": 546.7498250070807,
+            "y": 171.53858992391164,
+            "width_arcsec": 2.0371071174110047,
+            "peak_mad": 22.04409723881878,
+            "core_residual_frac": 0.025056691188534198,
+            "accepted": true
+          },
+          "I": {
+            "x": 546.6522684091884,
+            "y": 171.33813044389188,
+            "width_arcsec": 1.8196679890837102,
+            "peak_mad": 33.648872130864355,
+            "core_residual_frac": 0.027930006330872163,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.0975565978923214,
+          -0.20045948001975944
+        ]
+      },
+      {
+        "seed_x_y": [
+          291,
+          444
+        ],
+        "bands": {
+          "R": {
+            "x": 290.4670081533135,
+            "y": 444.6154002703678,
+            "width_arcsec": 1.9689857172565208,
+            "peak_mad": 26.530595644315245,
+            "core_residual_frac": 0.018416643083906805,
+            "accepted": true
+          },
+          "I": {
+            "x": 290.53535785035353,
+            "y": 444.3896282071558,
+            "width_arcsec": 1.786945390392461,
+            "peak_mad": 27.23618444125766,
+            "core_residual_frac": 0.021200834874361904,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.06834969704004834,
+          -0.22577206321199128
+        ]
+      },
+      {
+        "seed_x_y": [
+          391,
+          287
+        ],
+        "bands": {
+          "R": {
+            "x": 390.858330468989,
+            "y": 287.16983627928147,
+            "width_arcsec": 1.9243583156975672,
+            "peak_mad": 22.667656070310002,
+            "core_residual_frac": 0.020090280875638192,
+            "accepted": true
+          },
+          "I": {
+            "x": 390.8382903337637,
+            "y": 286.9956297298155,
+            "width_arcsec": 1.774528377758376,
+            "peak_mad": 25.803044406174898,
+            "core_residual_frac": 0.025677745873952183,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.020040135225258382,
+          -0.17420654946596414
+        ]
+      },
+      {
+        "seed_x_y": [
+          1012,
+          1404
+        ],
+        "bands": {
+          "R": {
+            "x": 1012.0552770393164,
+            "y": 1403.8418284740383,
+            "width_arcsec": 1.0300989008987882,
+            "peak_mad": 51.621028465288596,
+            "core_residual_frac": 0.017435528063232397,
+            "accepted": true
+          },
+          "I": {
+            "x": 1012.0492654031266,
+            "y": 1403.5792243512449,
+            "width_arcsec": 1.0145684015578011,
+            "peak_mad": 28.16017087359359,
+            "core_residual_frac": 0.02136868952238502,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.006011636189782621,
+          -0.26260412279339107
+        ]
+      },
+      {
+        "seed_x_y": [
+          1053,
+          1425
+        ],
+        "bands": {
+          "R": {
+            "x": 1053.1148433965345,
+            "y": 1424.7955512107117,
+            "width_arcsec": 1.3283075663949786,
+            "peak_mad": 25.46439536726031,
+            "core_residual_frac": 0.042909383766433315,
+            "accepted": true
+          },
+          "I": {
+            "x": 1052.9562075892675,
+            "y": 1424.4672560894091,
+            "width_arcsec": 1.2964011353557146,
+            "peak_mad": 29.94547275269085,
+            "core_residual_frac": 0.031595174409703775,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          -0.1586358072670464,
+          -0.32829512130251715
+        ]
+      },
+      {
+        "seed_x_y": [
+          621,
+          1372
+        ],
+        "bands": {
+          "R": {
+            "x": 620.7026666649359,
+            "y": 1372.485501020219,
+            "width_arcsec": 1.058436861576219,
+            "peak_mad": 23.950953018621146,
+            "core_residual_frac": 0.0367470151208099,
+            "accepted": true
+          },
+          "I": {
+            "x": 620.9035696859498,
+            "y": 1372.2476134503477,
+            "width_arcsec": 0.9710067173514817,
+            "peak_mad": 21.16594682290577,
+            "core_residual_frac": 0.04312657292959591,
+            "accepted": true
+          }
+        },
+        "i_minus_r_xy_pixels": [
+          0.20090302101391444,
+          -0.23788756987141824
+        ]
+      }
+    ],
+    "noise_limits": "MAD across detrended finite 32px outer tiles, after companion mask. This does not recover sky model, source shot noise, continuum-subtraction covariance or band calibration uncertainty.",
+    "registration_limits": "Local Gaussian cores after source cuts, no absolute Gaia ties. Common header WCS is provisional relative registration."
+  }
+}

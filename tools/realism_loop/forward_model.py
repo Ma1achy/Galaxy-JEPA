@@ -673,13 +673,14 @@ def _downsample_flux_conserving(img_hi: np.ndarray, out_px: int) -> np.ndarray:
 
 def _integrate_detector_image(
     image: np.ndarray, out_px: int, input_scale_arcsec: float, output_scale_arcsec: float,
-    *, preserve_congruent_response: bool = True,
+    *, preserve_congruent_response: bool = True, area_dtype: type = np.float32,
 ) -> np.ndarray:
     """Integrate cell flux onto a centred, axis-aligned detector footprint.
 
     Congruent fields keep the established calibrated sampling response. For
     different footprints, grids share their geometric centre. Areas outside the
     input have zero signal, and flux beyond the detector edge leaves the frame.
+    Exact area integration accumulates in float64 before casting to area_dtype.
     """
     if not math.isfinite(input_scale_arcsec) or input_scale_arcsec <= 0.0:
         raise ValueError("Input pixel scale must be finite and positive")
@@ -706,7 +707,7 @@ def _integrate_detector_image(
         integral = cumulative[index] + (boundaries - index)[:, None] * samples[np.minimum(index, size - 1)]
         return np.diff(integral, axis=0)
 
-    return integrate_axis(integrate_axis(image).T).T.astype(np.float32)
+    return integrate_axis(integrate_axis(image).T).T.astype(area_dtype, copy=False)
 
 
 def generate_correlated_sky_noise(

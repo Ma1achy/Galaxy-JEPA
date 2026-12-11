@@ -1,0 +1,22 @@
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -343,15 +343,17 @@
+           let o_tilde = sh_u00[k];
+           let d_tilde = sh_dhat_chord[k].xyz + fx_loc * sh_ux[k] + fy_loc * sh_uy[k];
+           dt_norm2 = max(dot(d_tilde, d_tilde), 1e-12);
+-          let inv_dt_norm = inverseSqrt(dt_norm2);
+           t_star = -dot(o_tilde, d_tilde) / dt_norm2;
+           u_loc = o_tilde + t_star * d_tilde;
+-          chord_len = sqrt_d_v_norm2 * inv_dt_norm;
+         }
+         let q_perp = dot(u_loc, u_loc);
+         let fq_k = sh_flux_qmax[k];
+         let q_max_k = fq_k.w;
+
+         if (q_perp <= q_max_k) {
++          if (!is_ortho) {
++            let inv_dt_norm = inverseSqrt(dt_norm2);
++            chord_len = sqrt_d_v_norm2 * inv_dt_norm;
++          }
+           let is_single_tile = (arch_word & (1u << 23u)) != 0u;
+           let log2_diam_px = f32((arch_word >> 24u) & 0xffu) * 0.0625;

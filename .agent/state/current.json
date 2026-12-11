@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0059",
+  "experiment": "EXP-0064",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -488,25 +488,85 @@
     {
       "id": "test-delayed-perspective-chord",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-s5-stage-eligibility"
       ],
       "action": "Move perspective chord work behind Gaussian support in an isolated shader. Compare exact linear and display output and alternating GPU timing.",
       "artifacts": [
-        "docs/research/experiments/EXP-0057.md"
+        "docs/research/experiments/EXP-0057.md",
+        "docs/research/experiments/EXP-0059.md"
       ]
     },
     {
       "id": "find-resolved-arm-coverage",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "trace-spiral-ridge-regularity"
       ],
       "action": "Identify calibrated tracer-matched, sufficiently broad resolved spiral-arm coverage and establish DEV eligibility before accessing targets.",
       "artifacts": [
-        "docs/research/experiments/EXP-0050.md"
+        "docs/research/experiments/EXP-0050.md",
+        "docs/research/experiments/EXP-0060.md"
+      ]
+    },
+    {
+      "id": "expose-native-acs-observation",
+      "role": "instrument-optics",
+      "status": "done",
+      "after": [
+        "check-acs-observation-stage-order"
+      ],
+      "action": "Provide a scoped native F814W optical and charge expectation with exact area and independent operator validation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0061.md"
+      ]
+    },
+    {
+      "id": "test-shared-peak-flux",
+      "role": "gpu-performance",
+      "status": "done",
+      "after": [
+        "measure-s5-stage-eligibility"
+      ],
+      "action": "Test the shared cached scalar maximum across all frozen S4/S5 and orthographic views.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0062.md"
+      ]
+    },
+    {
+      "id": "trace-projection-geometry-entry-points",
+      "role": "architecture-critic",
+      "status": "pending",
+      "after": [],
+      "action": "Compare display and linear camera geometry policies and the admission effects with a deterministic fixture.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0061.md"
+      ]
+    },
+    {
+      "id": "test-conservative-subtile-support",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "test-shared-peak-flux"
+      ],
+      "action": "Design a provable conservative Gaussian support bound and measure the potential gain by subtile granularity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0062.md"
+      ]
+    },
+    {
+      "id": "measure-m51-arm-tracer-width",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "find-resolved-arm-coverage"
+      ],
+      "action": "Measure DEV arm-normal profiles offset from independent continuum ridge tracks, with beam and sector sensitivity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0060.md"
       ]
     }
   ]

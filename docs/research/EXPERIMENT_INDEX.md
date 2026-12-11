@@ -60,8 +60,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0056 | RQ-03, RQ-06. Base-star radius clipping. | A deterministic truncated sampling candidate removes two artificial rings of points. Three matched native views show sparse point changes. The archived near-circular strands remain unresolved. |
 | EXP-0057 | RQ-07. Native raster stage counters. | Pixel- and foreground-exact sidecar counts partition the rejected and material workload. Pillars has 132.76 million analytic Gaussian misses. |
 | EXP-0058 | RQ-05. Optical support on wider detector fields. | Preserves known PSF wings before detector sampling, with eight bitwise-equal controls and independent tests. Engineering correction only. |
+| EXP-0060 | RQ-03, RQ-05. Coextensive M51 line and continuum maps. | DEV-only SINGS DR4 acquisition with full WCS footprint screening, native common crop, and relative continuum registration. |
+| EXP-0061 | RQ-05. Opt-in native ACS F814W expectation. | Separates native pixel and charge response from mixed survey profiles. Float64 output agrees with 40 independent operator cases. |
 
 ## Other negative or invalid results from the takeover
+
+- **EXP-0059** · RQ-07. Deferring perspective chord arithmetic preserves native pixels but provides no repeatable speed gain. [Experiment record](experiments/EXP-0059.md)
+- **EXP-0062** · RQ-07. Caching a primitive peak in existing shared storage preserves pixels but slows the worst case. [Experiment record](experiments/EXP-0062.md)
 
 - **EXP-0054** · RQ-07. Shared raster liveness vote preserved complete outputs bitwise but gave no repeatable speed-up. [Experiment record](experiments/EXP-0054.md)
 

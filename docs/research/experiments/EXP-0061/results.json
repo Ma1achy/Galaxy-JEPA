@@ -1,0 +1,19 @@
+{
+  "phase_count": 32,
+  "edge_count": 5,
+  "direct_float64_case_count": 40,
+  "direct_float64_max_l1": 5.4858450777355526e-15,
+  "direct_float64_max_pixel_error": 1.0061396160665481e-16,
+  "maximum_phase_l1": 3.2726512816952097e-08,
+  "maximum_phase_pixel_error": 7.392778639259134e-09,
+  "maximum_edge_l1": 1.9123960225616166e-08,
+  "maximum_fully_contained_flux_error": 1.6274547709471676e-08,
+  "physical_edge_flux": 0.691604072057502,
+  "same_source_as_interior_flux": 0.7072856413589514,
+  "pair": {
+    "input_total": 1.800000011920929,
+    "output_total": 1.7995287543571403,
+    "measured_x_separation_arcsec": 0.9,
+    "superposition_max_absolute": 3.725290298461914e-09
+  }
+}

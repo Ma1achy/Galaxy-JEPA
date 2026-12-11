@@ -1,0 +1,272 @@
+{
+  "state": "SINGS DR4 paired sources pass DEV object and full FITS sky-envelope screening, positive object already admitted. HST specificity assessed separately.",
+  "object": "M51 (NGC 5194 and NGC 5195; paired physical split unit)",
+  "alias_regex": [
+    "ngc0*519[45](?![0-9])",
+    "(messier|m)0*51(?![0-9])",
+    "whirlpool|questionmarkgalaxy|rossegalaxy|arp0*85|apg0*85",
+    "(leda|pgc)0*(47404|47413)",
+    "ugc0*849[34]|kpg0*379|holm0*526|vv0*(403|1ab|1a|1b)",
+    "mcg0*80250*1[24]|cgcg0*2460*0[89]"
+  ],
+  "alias_sources": [
+    "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=m51",
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NGC5195"
+  ],
+  "centre_icrs_deg": [
+    202.469575,
+    47.195258
+  ],
+  "annulus_radius_deg_in_sky_not_deprojected": [
+    0.009722222222222222,
+    0.044444444444444446
+  ],
+  "protected_minimum_required_margin_arcsec": 120,
+  "full_sings_envelope_radius_arcsec": 573.144248472396,
+  "products": {
+    "sings_HA_SUB": {
+      "product_url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_HA_SUB_dr4.fits",
+      "header_sha256": "7ca4b29670db67a509a659d1b8676b31a2563ba71538171c84cf8fccdfb6649e",
+      "shape_nx_ny": [
+        2013,
+        2822
+      ],
+      "bounds_icrs_vertices_deg": [
+        [
+          202.5987812613369,
+          47.0884680946917
+        ],
+        [
+          202.34829908444934,
+          47.088468121246656
+        ],
+        [
+          202.34773333791793,
+          47.32755326031275
+        ],
+        [
+          202.5993471177131,
+          47.32755323363782
+        ]
+      ],
+      "max_source_envelope_radius_arcsec": 573.144248472396,
+      "min_angular_distance_to_full_mosaic_boundary_arcsec": 297.2825138870631,
+      "angular_sampling_arcsec": [
+        0.3049999344,
+        0.3049999344
+      ],
+      "frame": "FK5",
+      "projection": [
+        "RA---TAN",
+        "DEC--TAN"
+      ],
+      "verified_science_bytes": false
+    },
+    "sings_R": {
+      "product_url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_R_dr4.fits",
+      "header_sha256": "c607c9f794625fc5d1b3e727a31261a1f8e9ee43ed3f348f58152db96c3f0d28",
+      "shape_nx_ny": [
+        2013,
+        2822
+      ],
+      "bounds_icrs_vertices_deg": [
+        [
+          202.5987812613369,
+          47.0884680946917
+        ],
+        [
+          202.34829908444934,
+          47.088468121246656
+        ],
+        [
+          202.34773333791793,
+          47.32755326031275
+        ],
+        [
+          202.5993471177131,
+          47.32755323363782
+        ]
+      ],
+      "max_source_envelope_radius_arcsec": 573.144248472396,
+      "min_angular_distance_to_full_mosaic_boundary_arcsec": 297.2825138870631,
+      "angular_sampling_arcsec": [
+        0.3049999344,
+        0.3049999344
+      ],
+      "frame": "FK5",
+      "projection": [
+        "RA---TAN",
+        "DEC--TAN"
+      ],
+      "verified_science_bytes": false
+    },
+    "sings_I": {
+      "product_url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_I_dr4.fits",
+      "header_sha256": "eec2dd9659cb9ecada3b00066c848f1f3e7c5dc06fdf19f093637515daed6873",
+      "shape_nx_ny": [
+        2013,
+        2822
+      ],
+      "bounds_icrs_vertices_deg": [
+        [
+          202.5987812613369,
+          47.0884680946917
+        ],
+        [
+          202.34829908444934,
+          47.088468121246656
+        ],
+        [
+          202.34773333791793,
+          47.32755326031275
+        ],
+        [
+          202.5993471177131,
+          47.32755323363782
+        ]
+      ],
+      "max_source_envelope_radius_arcsec": 573.144248472396,
+      "min_angular_distance_to_full_mosaic_boundary_arcsec": 297.2825138870631,
+      "angular_sampling_arcsec": [
+        0.3049999344,
+        0.3049999344
+      ],
+      "frame": "FK5",
+      "projection": [
+        "RA---TAN",
+        "DEC--TAN"
+      ],
+      "verified_science_bytes": false
+    },
+    "hst_h": {
+      "product_url": "https://archive.stsci.edu/pub/hlsp/m51/version1/h_m51_h_s05_drz_sci.fits",
+      "header_sha256": "8795d6d01ad2dd742904c7b330d370ba3975b7f5ec4515452d77289a489388b0",
+      "shape_nx_ny": [
+        8600,
+        12200
+      ],
+      "bounds_icrs_vertices_deg": [
+        [
+          202.54514080337455,
+          47.124566067748034
+        ],
+        [
+          202.35332559426067,
+          47.11488850981911
+        ],
+        [
+          202.37379718083804,
+          47.296815491942134
+        ],
+        [
+          202.55459289215057,
+          47.29783871388629
+        ]
+      ],
+      "max_source_envelope_radius_arcsec": 435.1154990506857,
+      "min_angular_distance_to_full_mosaic_boundary_arcsec": 205.67843157163176,
+      "angular_sampling_arcsec": [
+        0.05000259244431988,
+        0.0500015913066942
+      ],
+      "frame": "FK5",
+      "projection": [
+        "RA---TAN",
+        "DEC--TAN"
+      ],
+      "verified_science_bytes": false
+    },
+    "hst_v": {
+      "product_url": "https://archive.stsci.edu/pub/hlsp/m51/version1/h_m51_v_s05_drz_sci.fits",
+      "header_sha256": "46d032cb0c31b4264c5441c41db175d108406b16a6d32598aaf26f2e56c041f2",
+      "shape_nx_ny": [
+        8600,
+        12200
+      ],
+      "bounds_icrs_vertices_deg": [
+        [
+          202.54711645757888,
+          47.125703364453834
+        ],
+        [
+          202.35559817662414,
+          47.11508762652375
+        ],
+        [
+          202.37380689890264,
+          47.29683159006186
+        ],
+        [
+          202.5545981896113,
+          47.29783951470944
+        ]
+      ],
+      "max_source_envelope_radius_arcsec": 435.15148500196926,
+      "min_angular_distance_to_full_mosaic_boundary_arcsec": 206.05651706729614,
+      "angular_sampling_arcsec": [
+        0.05000256863988055,
+        0.05000157934984354
+      ],
+      "frame": "FK5",
+      "projection": [
+        "RA---TAN",
+        "DEC--TAN"
+      ],
+      "verified_science_bytes": false
+    },
+    "hst_i": {
+      "product_url": "https://archive.stsci.edu/pub/hlsp/m51/version1/h_m51_i_s05_drz_sci.fits",
+      "header_sha256": "cfb30f513bd819faeb0e945d1bf49dd822a8bc46f71b5ac76b8f8d9c7682888e",
+      "shape_nx_ny": [
+        8600,
+        12200
+      ],
+      "bounds_icrs_vertices_deg": [
+        [
+          202.54786294607672,
+          47.12643132064892
+        ],
+        [
+          202.35787678111055,
+          47.11652827898489
+        ],
+        [
+          202.37367652310152,
+          47.29685759293866
+        ],
+        [
+          202.55459082360505,
+          47.29783887308717
+        ]
+      ],
+      "max_source_envelope_radius_arcsec": 435.4021154043478,
+      "min_angular_distance_to_full_mosaic_boundary_arcsec": 206.149331396097,
+      "angular_sampling_arcsec": [
+        0.04999860053472576,
+        0.04999760598932991
+      ],
+      "frame": "FK5",
+      "projection": [
+        "RA---TAN",
+        "DEC--TAN"
+      ],
+      "verified_science_bytes": false
+    }
+  },
+  "split_checks": {
+    "manifest.json": {
+      "sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "positive_dev_object_or_alias_rows": 5,
+      "protected_alias_matches": 0,
+      "protected_metadata_rows_checked": 2151,
+      "min_angular_bounding_footprint_margin_arcsec": 5770.1730789448475
+    },
+    "manifest_iter13_extended.json": {
+      "sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "positive_dev_object_or_alias_rows": 5,
+      "protected_alias_matches": 0,
+      "protected_metadata_rows_checked": 129,
+      "min_angular_bounding_footprint_margin_arcsec": 38723.598661239324
+    }
+  }
+}
