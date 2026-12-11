@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0237",
+  "experiment": "EXP-0238",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2418,13 +2418,14 @@
     {
       "id": "replay-native-two-ridge-transfer",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "build-scene-space-ridge-controls"
       ],
       "action": "Use the pinned historical pure-emission and one-owner extinction fixture, verify exact no-dust and restoration, and measure finite same-source transport against fixed CPU controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0235/README.md"
+        "docs/research/experiments/EXP-0235/README.md",
+        "docs/research/experiments/EXP-0237/README.md"
       ]
     },
     {
@@ -2474,6 +2475,18 @@
       "action": "Preregister separate subpixel geometric inference and radiometric level uniqueness. Verify fresh held manufactured controls before considering admitted data.",
       "artifacts": [
         "docs/research/experiments/EXP-0236/README.md"
+      ]
+    },
+    {
+      "id": "test-exact-bounded-embedded-opacity",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "replay-native-two-ridge-transfer"
+      ],
+      "action": "Independently attribute the aligned control error and develop a bounded finite-column candidate with one dust owner, exact source bookkeeping and held manufactured depth widths.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0237/README.md"
       ]
     }
   ]

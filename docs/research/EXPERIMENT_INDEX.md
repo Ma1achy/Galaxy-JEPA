@@ -235,6 +235,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0234 | Chromatic and angular robustness of a ridge crossover. | The synthetic crossover passes 16 fixed-window rows face-on. All tilted rows abstain. The centre-order proxy produces additional unsupported classifications. [Report](experiments/EXP-0234/README.md) |
 | EXP-0235 | Aligned packed ridge and finite transfer parity gate. | The CPU historical proxy reproduces qualitative dominance yet fails the 1% finite-source gate on the fixed-order null. [Report](experiments/EXP-0235/README.md) |
 | EXP-0236 | Stratified manufactured contour-level uniqueness. | All three scores localize the positive geometries and reject the negatives. Every positive still fails the radiometric margin. [Report](experiments/EXP-0236/README.md) |
+| EXP-0237 | Pure-absorption, same-packed native ridge transfer. | Historical GPU repeats match the centre-order CPU reference. The fixed-order model misses the finite-source tolerance at the shared veil. [Report](experiments/EXP-0237/README.md) |
 
 ## Other negative or invalid results from the takeover
 
