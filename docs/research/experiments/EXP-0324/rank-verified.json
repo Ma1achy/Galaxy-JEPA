@@ -1,0 +1,837 @@
+{
+  "exact_controls_pass": true,
+  "archive_comparisons": [
+    {
+      "lane": "stock",
+      "frame": 33,
+      "exact_unpressured_pixels": 34304,
+      "pressure_union": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 34,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 35,
+      "exact_unpressured_pixels": 34304,
+      "pressure_union": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 36,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 37,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 38,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 51,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 52,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 53,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        65,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 54,
+      "exact_unpressured_pixels": 34304,
+      "pressure_union": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 55,
+      "exact_unpressured_pixels": 34560,
+      "pressure_union": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "stock",
+      "frame": 56,
+      "exact_unpressured_pixels": 34304,
+      "pressure_union": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 33,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        68,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 34,
+      "exact_unpressured_pixels": 35584,
+      "pressure_union": [
+        66,
+        69,
+        70,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 35,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 36,
+      "exact_unpressured_pixels": 36352,
+      "pressure_union": [
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 37,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 38,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        65,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 51,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        65,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 52,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 53,
+      "exact_unpressured_pixels": 36352,
+      "pressure_union": [
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 54,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 55,
+      "exact_unpressured_pixels": 35584,
+      "pressure_union": [
+        66,
+        69,
+        70,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer",
+      "frame": 56,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        68,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 33,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        68,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 34,
+      "exact_unpressured_pixels": 35584,
+      "pressure_union": [
+        66,
+        69,
+        70,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 35,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 36,
+      "exact_unpressured_pixels": 36352,
+      "pressure_union": [
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 37,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 38,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        65,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 51,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        65,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 52,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 53,
+      "exact_unpressured_pixels": 36352,
+      "pressure_union": [
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 54,
+      "exact_unpressured_pixels": 35328,
+      "pressure_union": [
+        65,
+        69,
+        70,
+        71,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 55,
+      "exact_unpressured_pixels": 35584,
+      "pressure_union": [
+        66,
+        69,
+        70,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    },
+    {
+      "lane": "observer-repeat",
+      "frame": 56,
+      "exact_unpressured_pixels": 35840,
+      "pressure_union": [
+        68,
+        69,
+        72,
+        74
+      ],
+      "exact_full_frame": {
+        "scene": false,
+        "foreground": false,
+        "transmission": false
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "frames": [
+        34,
+        55
+      ],
+      "pixel": [
+        192,
+        70
+      ],
+      "tile": 76,
+      "trace_exact": true,
+      "trace_sha256": "3e8962af93f6b0bea0c7fe399e1ce15d4b0e247a4ca7b148f4dbd3d8a9a170d9",
+      "roles": [
+        {
+          "role": "textured_foreground_absorber",
+          "rank": 859,
+          "slot": 5079,
+          "depth": 5780,
+          "archetype": 1,
+          "before": [
+            0.145972341299057,
+            0.038995593786239624,
+            0.015103118494153023,
+            3.0159006118774414
+          ],
+          "before_words": [
+            1041594822,
+            1025489368,
+            1014461202,
+            1078002820
+          ],
+          "detail": [
+            1.9140625,
+            0.7054402232170105,
+            0.05722369626164436,
+            0.5754992961883545
+          ],
+          "after": [
+            0.14073868095874786,
+            0.036667514592409134,
+            0.013948138803243637,
+            3.073124408721924
+          ],
+          "after_words": [
+            1041243597,
+            1024864429,
+            1013221052,
+            1078242834
+          ]
+        },
+        {
+          "role": "background_point",
+          "rank": 868,
+          "slot": 41817,
+          "depth": 5798,
+          "archetype": 4,
+          "before": [
+            0.13928860425949097,
+            0.03603282570838928,
+            0.013636910356581211,
+            3.089355945587158
+          ],
+          "before_words": [
+            1041146284,
+            1024694056,
+            1012886873,
+            1078310914
+          ],
+          "detail": [
+            0.8791417479515076,
+            0.7195603847503662,
+            1.0,
+            0.0
+          ],
+          "after": [
+            0.13928860425949097,
+            0.03603282570838928,
+            0.013636910356581211,
+            3.089355945587158
+          ],
+          "after_words": [
+            1041146284,
+            1024694056,
+            1012886873,
+            1078310914
+          ]
+        }
+      ]
+    },
+    {
+      "frames": [
+        33,
+        56
+      ],
+      "pixel": [
+        189,
+        70
+      ],
+      "tile": 75,
+      "trace_exact": true,
+      "trace_sha256": "0b2630fd1f4df61f56ed2057d2571b3a168695befbc9e08de225b7825117724a",
+      "roles": [
+        {
+          "role": "textured_foreground_absorber",
+          "rank": 717,
+          "slot": 5079,
+          "depth": 5815,
+          "archetype": 1,
+          "before": [
+            0.03239632397890091,
+            0.0030817219521850348,
+            0.0005683081108145416,
+            5.375186443328857
+          ],
+          "before_words": [
+            1023717890,
+            994703031,
+            974453379,
+            1085014407
+          ],
+          "detail": [
+            1.9091796875,
+            1.1395777463912964,
+            0.09793158620595932,
+            0.4480956792831421
+          ],
+          "after": [
+            0.030433939769864082,
+            0.0027735838666558266,
+            0.0004959694924764335,
+            5.473117828369141
+          ],
+          "after_words": [
+            1022972057,
+            993379588,
+            973210611,
+            1085219784
+          ]
+        },
+        {
+          "role": "background_point",
+          "rank": 743,
+          "slot": 41817,
+          "depth": 5832,
+          "archetype": 4,
+          "before": [
+            0.030406462028622627,
+            0.0027693631127476692,
+            0.0004949943395331502,
+            5.474533557891846
+          ],
+          "before_words": [
+            1022957305,
+            993361460,
+            973193858,
+            1085222753
+          ],
+          "detail": [
+            0.539516806602478,
+            0.9199305176734924,
+            1.0,
+            0.0
+          ],
+          "after": [
+            0.030406462028622627,
+            0.0027693631127476692,
+            0.0004949943395331502,
+            5.474533557891846
+          ],
+          "after_words": [
+            1022957305,
+            993361460,
+            973193858,
+            1085222753
+          ]
+        }
+      ]
+    }
+  ]
+}

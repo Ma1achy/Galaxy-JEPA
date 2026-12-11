@@ -13,3 +13,19 @@ python docs/research/experiments/EXP-0327/refine.py "$PWD" docs/research/experim
 ```
 
 The runtime candidate must share one sidecar between Python and TypeScript and preserve custom Python library behaviour. The native comparison needs matched physical scenes, fixed dust and camera, and line and continuum planes with PSF and detector processing accounted for separately.
+
+## First native attempt
+
+The [registered native comparison](NATIVE-PREREGISTRATION.md) stopped during its first stock frame before launching the candidate. The resident GPU LUT and viewer's cached LUT match. Comparison against the offline Node oracle found exactly one differing word among 1,324, in the metallicity-axis header. Chrome's word is positive zero and the Node oracle retained negative zero. The other 1,323 words match, including every emission and dust coefficient. Preserve the [failure receipt](native-first-failure.json). The next test requires an independently reproduced production-build LUT prediction before any native coefficient or image comparison.
+
+The preflight and stopped native frame are in the ignored iteration17 EXP-0327 archive. The original manifest SHA-256 is `4dfd1ce542294697c55edd6b88d4fb4c13b61da0e68fba960d5c69e26cef4677`.
+
+## Native synthetic comparison
+
+The [recovery preregistration](RECOVERY-PREREGISTRATION.md) regenerated all expected words using a separate Vite production build. It reproduces the stopped stock LUT exactly, including the positive zero. The original scenes, assets, verifier and exact gates remain in force. The [native verification](native-verified.json) passed all 12 registered control and candidate frames. The recovery manifest SHA-256 is `93cfbd2076d5cdb4904621ab0e1b2cf921b6cfa39458cd76521fba3135b49f76`.
+
+At z=0.023 the F657N raster flux sum falls **5.19%** in the F657N-only readback and **5.15%** in the mixed readback. The GPU changed only the preregistered F657N nebular LUT words. All frames were unthinned with paired tile counts exact. Standalone broadband observations, exact-knot observations at z=0.025, and same-arm repeats were byte-identical. Tile counts do not prove packed membership identity. The mixed F814W and F555W raster planes both change at 41 pixels, with relative L1 changes of 5.90e-7 and 1.62e-6. Mixed companion invariance is therefore not established.
+
+An independent visual critic in a new context inspected the actual [comparison sheet](native-comparison.png). Both F657N cases show compact negative residuals, strongest just left of the core and scattered along parts of the arcs. The critic saw no broad displacement in the nucleus, diffuse arms or background. The mixed F814W view has a tiny residual at its narrower display scale. The exact-knot image appears identical at its display scale and is byte-identical in the numeric checks. This is a labeled synthetic diagnostic with a paired visualization stretch. It provides no visual assessment of real versus synthetic imagery. Use `python plot_native.py /path/to/native-recovery /tmp/native-comparison.png` to regenerate the sheet.
+
+**Decision.** Advance this correction to observationally matched validation. These native results establish a change in the intended synthetic signal and delimit cross-band coupling. They do not establish actual HST photometry, unchanged FPS, or sufficiency for the frozen acceptance gates. The [NGC 1365 metadata record](../EXP-0330/README.md) identifies an in-passband candidate with independent spectral measurements once the bounded observations and full aperture can be verified.

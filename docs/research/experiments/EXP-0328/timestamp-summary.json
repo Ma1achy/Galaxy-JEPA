@@ -1,0 +1,110 @@
+{
+  "exact_pose_format_pairs": 20,
+  "shared_cross_pass_overlaps": 310,
+  "positive_ordered_serialized_passes": 320,
+  "raw_words_sha256": "f0ed956215b537ca8f481807148463b7c370370bb22eb610b49979a900764ea3",
+  "receipt_sha256": "a4fc7b8958be9e5448d3e996e42b3d9740705c26014bf1c0c769527da6e6a2b2",
+  "median_pose_delta_ms": 0.30622450000000034,
+  "poses": [
+    {
+      "pose": "s1_distant_face18",
+      "stock_ms": 8.244978249999999,
+      "candidate_ms": 8.28156125,
+      "median_paired_delta_ms": 0.06343574999999912,
+      "paired_delta_range_ms": [
+        -0.08239500000000177,
+        0.158393000000002
+      ]
+    },
+    {
+      "pose": "s2_inclined_incl56",
+      "stock_ms": 15.69981225,
+      "candidate_ms": 16.34061575,
+      "median_paired_delta_ms": 0.6469492500000014,
+      "paired_delta_range_ms": [
+        0.35880650000000003,
+        1.3532920000000015
+      ]
+    },
+    {
+      "pose": "s3_spiral_arm_segment",
+      "stock_ms": 13.436732500000002,
+      "candidate_ms": 13.81412275,
+      "median_paired_delta_ms": 0.3770044999999982,
+      "paired_delta_range_ms": [
+        0.13620650000000012,
+        0.9167559999999995
+      ]
+    },
+    {
+      "pose": "s4_concave_dust_filament",
+      "stock_ms": 7.3774394999999995,
+      "candidate_ms": 7.63220675,
+      "median_paired_delta_ms": 0.18559124999999987,
+      "paired_delta_range_ms": [
+        -0.3146829999999996,
+        1.0033804999999987
+      ]
+    },
+    {
+      "pose": "s5_along_spiral_arm_plane",
+      "stock_ms": 13.457628,
+      "candidate_ms": 13.66804125,
+      "median_paired_delta_ms": 0.18941349999999968,
+      "paired_delta_range_ms": [
+        -0.19949649999999863,
+        0.7399474999999995
+      ]
+    },
+    {
+      "pose": "s5_inside_arm_nebula_pillars",
+      "stock_ms": 12.74428475,
+      "candidate_ms": 13.1886425,
+      "median_paired_delta_ms": 0.3122872499999998,
+      "paired_delta_range_ms": [
+        0.1681430000000006,
+        0.5790115
+      ]
+    },
+    {
+      "pose": "s6_0",
+      "stock_ms": 8.10948025,
+      "candidate_ms": 8.165166750000001,
+      "median_paired_delta_ms": 0.06119674999999969,
+      "paired_delta_range_ms": [
+        -0.2427880000000009,
+        0.31016250000000056
+      ]
+    },
+    {
+      "pose": "s6_22",
+      "stock_ms": 14.89761625,
+      "candidate_ms": 15.210996999999999,
+      "median_paired_delta_ms": 0.3581922499999992,
+      "paired_delta_range_ms": [
+        -0.11545700000000103,
+        0.7348224999999999
+      ]
+    },
+    {
+      "pose": "s6_44",
+      "stock_ms": 13.88268425,
+      "candidate_ms": 14.18082575,
+      "median_paired_delta_ms": 0.3001617500000009,
+      "paired_delta_range_ms": [
+        0.06256150000000105,
+        0.5424080000000018
+      ]
+    },
+    {
+      "pose": "s6_67",
+      "stock_ms": 14.7763685,
+      "candidate_ms": 15.223028,
+      "median_paired_delta_ms": 0.46898324999999996,
+      "paired_delta_range_ms": [
+        0.4069520000000004,
+        0.6908654999999992
+      ]
+    }
+  ]
+}

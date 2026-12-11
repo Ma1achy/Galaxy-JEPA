@@ -3489,7 +3489,7 @@
         "isolate-research-batch-observation-inputs"
       ],
       "action": "Verify one shared F657N coefficient table in Python and WebGPU, then compare matched native linear scene outputs with continuum, dust, camera and broadband controls.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0326/README.md",
         "docs/research/experiments/EXP-0327/README.md"
@@ -3502,7 +3502,7 @@
         "witness-accepted-s6-transport-input-provenance"
       ],
       "action": "Trace the actual optical prefix and contribution of the witnessed point and textured absorber at frames 34 and 55 with unchanged stock outputs.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0324/README.md"
       ]
@@ -3517,6 +3517,80 @@
       "status": "pending",
       "artifacts": [
         "docs/research/experiments/EXP-0320/README.md"
+      ]
+    },
+    {
+      "id": "verify-compose-support-timing",
+      "role": "gpu-performance",
+      "after": [
+        "rebaseline-accepted-renderer-six-scales"
+      ],
+      "action": "Preserve raw GPU timestamps for a separately sealed diagnostic after exact held compose parity. Identify quantization or overlap before timing the candidate.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0328/README.md"
+      ]
+    },
+    {
+      "id": "test-held-one-or-nine-optical-sampling",
+      "role": "radiative-transfer",
+      "after": [
+        "test-detached-fast-diffuse-fused-accumulation"
+      ],
+      "action": "Use the verified held profiles to build a one-or-nine optical-only diagnostic with signed terms and independent cost scope. Preserve emitter order and investigate opaque paths separately.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0329/README.md"
+      ]
+    },
+    {
+      "id": "qualify-f657n-instrument-flux-control",
+      "role": "observation-acquisition",
+      "after": [
+        "test-f657n-dense-redshift-observations"
+      ],
+      "action": "Verify bounded HAP SCI, quality masks, spatial registration and full independent MUSE line aperture before testing real F657N flux.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0330/README.md"
+      ]
+    },
+    {
+      "id": "profile-held-raster-branch-costs",
+      "role": "gpu-performance",
+      "after": [
+        "verify-compose-support-timing"
+      ],
+      "action": "Pin accepted source ordered S2 and S5 memberships and foreground. Measure untimed native diffuse, dust, HII and Gaussian reject branch counts before choosing a performance candidate.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0318/README.md",
+        "docs/research/experiments/EXP-0328/README.md"
+      ]
+    },
+    {
+      "id": "isolate-texture-detail-under-matched-rays",
+      "role": "radiative-transfer",
+      "after": [
+        "test-held-one-or-nine-optical-sampling"
+      ],
+      "action": "Hold ray angle, support and emission fixed while isolating projected-size texture-detail decisions from optical sampling position in the two registered ring cohorts.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0329/README.md"
+      ]
+    },
+    {
+      "id": "localise-s6-pressure-free-flux-excursions",
+      "role": "radiative-transfer",
+      "after": [
+        "trace-s6-textured-point-absorber"
+      ],
+      "action": "Localise continuity excursions under the accepted actual S6 path. Select pressure-free pixels that dominate a repeated flux second difference and verify admission, texture, source ranks and calibrated transport separately.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0324/README.md",
+        "docs/research/experiments/EXP-0318/README.md"
       ]
     }
   ],

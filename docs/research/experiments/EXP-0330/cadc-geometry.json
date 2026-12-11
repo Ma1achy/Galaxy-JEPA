@@ -1,0 +1,202 @@
+{
+  "cadc_VOTable_sha256": "07840d1b1abea342ed00ba70552816cc2a87bc5b5cea01ed22f609c84c987831",
+  "catalogue_rows": 27,
+  "catalogue_footprint_only": true,
+  "science_samples_read": 0,
+  "products": [
+    {
+      "public_target_name": "NGC-1365-N",
+      "proposal": "17126",
+      "observation_id": "hst_17126_04_wfc3_uvis_f657n_if0404",
+      "plane_product_id": "hst_17126_04_wfc3_uvis_f657n_if0404-PRODUCT",
+      "filter": "F657N",
+      "release": "2023-07-21T04:58:12.000",
+      "total_exptime_s": 2392.0,
+      "nominal_polygon_icrs_deg": [
+        [
+          53.36895397996919,
+          -36.158465074496604
+        ],
+        [
+          53.38743410468783,
+          -36.11555865753722
+        ],
+        [
+          53.44260207669463,
+          -36.128353887736225
+        ],
+        [
+          53.4236990792569,
+          -36.17063052144411
+        ]
+      ],
+      "nominal_polygon_margin_after_aperture_plus_guard_arcsec": 62.100477032553826,
+      "full_product_vertex_max_distance_from_positive_parent_arcsec": 127.1290314677752,
+      "positive_parent_inscribed_radius_arcsec": 6.4008,
+      "pipeline_resolution_metadata": null
+    },
+    {
+      "public_target_name": "NGC-1365-N",
+      "proposal": "15654",
+      "observation_id": "hst_15654_09_wfc3_uvis_f555w_idxr09",
+      "plane_product_id": "hst_15654_09_wfc3_uvis_f555w_idxr09-PRODUCT",
+      "filter": "F555W",
+      "release": "2019-07-21T06:22:02.000",
+      "total_exptime_s": 664.0,
+      "nominal_polygon_icrs_deg": [
+        [
+          53.36718705640242,
+          -36.156624681924555
+        ],
+        [
+          53.38844634483535,
+          -36.114588299438346
+        ],
+        [
+          53.38986312837808,
+          -36.11486362700419
+        ],
+        [
+          53.44313818373323,
+          -36.12982617019245
+        ],
+        [
+          53.42146768060343,
+          -36.17122294692166
+        ]
+      ],
+      "nominal_polygon_margin_after_aperture_plus_guard_arcsec": 64.35978698883065,
+      "full_product_vertex_max_distance_from_positive_parent_arcsec": 126.9050307546497,
+      "positive_parent_inscribed_radius_arcsec": 6.4008,
+      "pipeline_resolution_metadata": null
+    },
+    {
+      "public_target_name": "NGC-1365-N",
+      "proposal": "15654",
+      "observation_id": "hst_15654_09_wfc3_uvis_f814w_idxr09",
+      "plane_product_id": "hst_15654_09_wfc3_uvis_f814w_idxr09-PRODUCT",
+      "filter": "F814W",
+      "release": "2019-07-21T05:26:09.000",
+      "total_exptime_s": 836.0,
+      "nominal_polygon_icrs_deg": [
+        [
+          53.44313820502744,
+          -36.129870192403594
+        ],
+        [
+          53.42146768060343,
+          -36.17122294692166
+        ],
+        [
+          53.36718705640242,
+          -36.156624681924555
+        ],
+        [
+          53.38844634483535,
+          -36.114588299438346
+        ],
+        [
+          53.39002660167159,
+          -36.11490766992052
+        ]
+      ],
+      "nominal_polygon_margin_after_aperture_plus_guard_arcsec": 64.35978698883065,
+      "full_product_vertex_max_distance_from_positive_parent_arcsec": 126.85761067876591,
+      "positive_parent_inscribed_radius_arcsec": 6.4008,
+      "pipeline_resolution_metadata": null
+    },
+    {
+      "public_target_name": "NGC-1365-N",
+      "proposal": "17126",
+      "observation_id": "if0404010",
+      "plane_product_id": "if0404010-PRODUCT",
+      "filter": "F657N",
+      "release": "2023-07-21T04:58:12.000",
+      "total_exptime_s": 2392.0,
+      "nominal_polygon_icrs_deg": [
+        [
+          53.36969512148992,
+          -36.158626505161465
+        ],
+        [
+          53.38832596319843,
+          -36.11585755446394
+        ],
+        [
+          53.41535168386635,
+          -36.12202253844874
+        ],
+        [
+          53.39673411513157,
+          -36.16479567419808
+        ]
+      ],
+      "nominal_polygon_margin_after_aperture_plus_guard_arcsec": 9.957560142750191,
+      "full_product_vertex_max_distance_from_positive_parent_arcsec": 113.37206351602534,
+      "positive_parent_inscribed_radius_arcsec": 6.4008,
+      "pipeline_resolution_metadata": null
+    },
+    {
+      "public_target_name": "NGC-1365-N",
+      "proposal": "15654",
+      "observation_id": "idxr09070",
+      "plane_product_id": "idxr09070-PRODUCT",
+      "filter": "F555W",
+      "release": "2019-07-21T06:22:02.000",
+      "total_exptime_s": 664.0,
+      "nominal_polygon_icrs_deg": [
+        [
+          53.3683346238986,
+          -36.15700201592167
+        ],
+        [
+          53.389711179854466,
+          -36.11507895228171
+        ],
+        [
+          53.41630034048068,
+          -36.12237778796824
+        ],
+        [
+          53.394936007493705,
+          -36.16430557608909
+        ]
+      ],
+      "nominal_polygon_margin_after_aperture_plus_guard_arcsec": 9.012119116922719,
+      "full_product_vertex_max_distance_from_positive_parent_arcsec": 113.43320360603683,
+      "positive_parent_inscribed_radius_arcsec": 6.4008,
+      "pipeline_resolution_metadata": null
+    },
+    {
+      "public_target_name": "NGC-1365-N",
+      "proposal": "15654",
+      "observation_id": "idxr09030",
+      "plane_product_id": "idxr09030-PRODUCT",
+      "filter": "F814W",
+      "release": "2019-07-21T05:26:09.000",
+      "total_exptime_s": 836.0,
+      "nominal_polygon_icrs_deg": [
+        [
+          53.3683346238986,
+          -36.15700201592167
+        ],
+        [
+          53.389711179854466,
+          -36.11507895228171
+        ],
+        [
+          53.41630034048068,
+          -36.12237778796824
+        ],
+        [
+          53.394936007493705,
+          -36.16430557608909
+        ]
+      ],
+      "nominal_polygon_margin_after_aperture_plus_guard_arcsec": 9.012119116922719,
+      "full_product_vertex_max_distance_from_positive_parent_arcsec": 113.43320360603683,
+      "positive_parent_inscribed_radius_arcsec": 6.4008,
+      "pipeline_resolution_metadata": null
+    }
+  ]
+}

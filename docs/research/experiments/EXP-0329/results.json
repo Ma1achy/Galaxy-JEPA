@@ -1,0 +1,1426 @@
+{
+  "capture_receipt_sha256": "24150f5740fa44238596958dd1bf787bf65c34228c9d4cbbb9f31b63cb9e8c7d",
+  "k_ext": [
+    0.6201599836349487,
+    0.8009600043296814,
+    1.0455199480056763
+  ],
+  "endpoint_and_hybrid_failures": [],
+  "footprints": [
+    {
+      "region": "first_ring",
+      "coarse_xy": [
+        201,
+        387
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.10284130275249481,
+      "coarse_tau": 1.8751797676086426,
+      "fine_mean_tau": 1.871734380722046,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "coarse_positive_only/fine_state_5": -0.0001590439092574848,
+        "positive_on_both": -0.0032863831935780277
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            7.19242125564551,
+            5.0814348492103,
+            4.1119529171570495
+          ],
+          "both_positive_only": [
+            7.4921653115459215,
+            5.367616274793489,
+            4.424872142925515
+          ],
+          "one_positive_only": [
+            7.192562576896862,
+            5.081540185194546,
+            4.112036045473787
+          ],
+          "fine": [
+            7.4922060018912395,
+            5.367636708059386,
+            4.424881282420388
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            7.892884055172361,
+            5.52254601358605,
+            4.444956229089176
+          ],
+          "both_positive_only": [
+            8.412790037898658,
+            5.99854805827789,
+            4.949690129622174
+          ],
+          "one_positive_only": [
+            7.893019229126044,
+            5.522644716849365,
+            4.445035816846734
+          ],
+          "fine": [
+            8.412828939448854,
+            5.998567233324314,
+            4.9496988579747185
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.2997847462457299,
+            0.2862018588490862,
+            0.3129283652633381
+          ],
+          "post_acceptance_depth": [
+            0.2996937404473945,
+            0.2861389742240146,
+            0.3128822313575328
+          ],
+          "accepted_update_support": [
+            9.100579833543065e-05,
+            6.288462507164638e-05,
+            4.6133905805323394e-05
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.5199448842764927,
+            0.4760212197382643,
+            0.5047426288855421
+          ],
+          "post_acceptance_depth": [
+            0.5198578465245531,
+            0.4759622805833943,
+            0.5046984708304909
+          ],
+          "accepted_update_support": [
+            8.703775193952268e-05,
+            5.89391548699858e-05,
+            4.415805505120218e-05
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        1.2204102940029564,
+        0.9171348677741156,
+        0.8377428584628639
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          7.19242125564551,
+          5.081434849210301,
+          4.1119529171570495
+        ],
+        "five_sample": [
+          7.461297879222712,
+          5.359200430421091,
+          4.434678018300235
+        ],
+        "nine_sample": [
+          7.4922060018912395,
+          5.367636708059386,
+          4.424881282420388
+        ],
+        "five_screen_tau_range": 2.6289072036743164,
+        "max_band_relative_five_minus_coarse": 0.07848462948022115,
+        "dust_threshold_eligible": true,
+        "escalated_to_nine": true,
+        "selected_samples": 9,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          -0.004125370106044318,
+          -0.00157169311135164,
+          0.002214011010593408
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          -0.04001288087514625,
+          -0.053319901180972185,
+          -0.0707201719753638
+        ]
+      }
+    },
+    {
+      "region": "first_ring",
+      "coarse_xy": [
+        221,
+        378
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.05327991768717766,
+      "coarse_tau": 1.6978758573532104,
+      "fine_mean_tau": 2.322465075386895,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "coarse_positive_only/fine_state_5": -9.246946622927983e-05,
+        "positive_on_both": 0.624681601189271
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            6.586895187713555,
+            5.055715375194511,
+            3.5660617127146015
+          ],
+          "both_positive_only": [
+            5.815925300473633,
+            4.285986272975219,
+            2.9957216259544444
+          ],
+          "one_positive_only": [
+            6.586931289311509,
+            5.055738006879262,
+            3.5660742867994637
+          ],
+          "fine": [
+            5.815930810559383,
+            4.285988269831189,
+            2.9957221546086457
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            6.0546448324626985,
+            5.004440584213357,
+            3.4463293874868084
+          ],
+          "both_positive_only": [
+            5.256018057171741,
+            4.011818438653085,
+            2.749603770425481
+          ],
+          "one_positive_only": [
+            6.0546819466152835,
+            5.004463832592065,
+            3.446342290635264
+          ],
+          "fine": [
+            5.256023721800868,
+            4.011820489921664,
+            2.7496043129145535
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            -0.7709643771541721,
+            -0.7697271053633221,
+            -0.5703395581059558
+          ],
+          "post_acceptance_depth": [
+            -0.7709851829960241,
+            -0.7697394196336829,
+            -0.5703461094754876
+          ],
+          "accepted_update_support": [
+            2.0805841852045148e-05,
+            1.231427036074706e-05,
+            6.551369531759832e-06
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            -0.7986211106618306,
+            -0.9926200942916923,
+            -0.6967250745722549
+          ],
+          "post_acceptance_depth": [
+            -0.7986425000526864,
+            -0.992632744115336,
+            -0.6967317973910188
+          ],
+          "accepted_update_support": [
+            2.138939085583047e-05,
+            1.2649823643684499e-05,
+            6.72281876390457e-06
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        -1.330874496036106,
+        -1.0438954035441084,
+        -0.8164577749040394
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          6.586895187713556,
+          5.055715375194511,
+          3.5660617127146015
+        ],
+        "five_sample": [
+          5.651004647285518,
+          4.1572057581953255,
+          2.9233439519613267
+        ],
+        "nine_sample": [
+          5.815930810559383,
+          4.285988269831189,
+          2.9957221546086457
+        ],
+        "five_screen_tau_range": 3.6351288557052612,
+        "max_band_relative_five_minus_coarse": 0.18023181103728494,
+        "dust_threshold_eligible": true,
+        "escalated_to_nine": true,
+        "selected_samples": 9,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          -0.02835765566096929,
+          -0.03004733180031217,
+          -0.02416051920435001
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          0.132560789023558,
+          0.17959151003314322,
+          0.19038466475555496
+        ]
+      }
+    },
+    {
+      "region": "first_ring",
+      "coarse_xy": [
+        241,
+        387
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.2421533614397049,
+      "coarse_tau": 1.7534726858139038,
+      "fine_mean_tau": 1.547193752394782,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "fine_positive_only/coarse_state_5": 0.0029058940902662775,
+        "positive_on_both": -0.20918487247480597
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            5.50737382201756,
+            3.848594289785587,
+            2.850284617184527
+          ],
+          "both_positive_only": [
+            5.522067745256594,
+            3.8382172635765297,
+            2.8120524387790975
+          ],
+          "one_positive_only": [
+            5.506529819768175,
+            3.848041344571316,
+            2.8499475596726995
+          ],
+          "fine": [
+            5.521271607134635,
+            3.837702379312167,
+            2.811743169091214
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            5.477745224081845,
+            3.822073993652147,
+            2.8206200614602848
+          ],
+          "both_positive_only": [
+            5.492975798850153,
+            3.812994436962272,
+            2.7850271043067676
+          ],
+          "one_positive_only": [
+            5.4769081854264625,
+            3.821523444600061,
+            2.820281838082354
+          ],
+          "fine": [
+            5.492186190761929,
+            3.8124818112397247,
+            2.7847168710239187
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.013897785117074513,
+            -0.010891910473419752,
+            -0.03854144809331306
+          ],
+          "post_acceptance_depth": [
+            0.01471785530274694,
+            -0.01035799573410312,
+            -0.038218284493457544
+          ],
+          "accepted_update_support": [
+            -0.000820070185672428,
+            -0.0005339147393166321,
+            -0.0003231635998555138
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.014440966680083989,
+            -0.009592182412422101,
+            -0.03590319043636603
+          ],
+          "post_acceptance_depth": [
+            0.015254290051887054,
+            -0.0090605950251057,
+            -0.03557896210597633
+          ],
+          "accepted_update_support": [
+            -0.0008133233718030652,
+            -0.0005315873873164012,
+            -0.00032422833038969756
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        -0.015186786651611328,
+        -0.036110930972629074,
+        -0.06556908289591457
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          5.50737382201756,
+          3.848594289785587,
+          2.8502846171845273
+        ],
+        "five_sample": [
+          5.368978729728884,
+          3.7116640642242333,
+          2.7010668589589812
+        ],
+        "nine_sample": [
+          5.521271607134635,
+          3.837702379312167,
+          2.811743169091214
+        ],
+        "five_screen_tau_range": 1.2391103506088257,
+        "max_band_relative_five_minus_coarse": 0.05235187999328339,
+        "dust_threshold_eligible": true,
+        "escalated_to_nine": true,
+        "selected_samples": 9,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          -0.02758293528051702,
+          -0.03284212860470012,
+          -0.03936216911589559
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          -0.00251713483885047,
+          0.0028381331840985316,
+          0.01370731456449862
+        ]
+      }
+    },
+    {
+      "region": "first_midpoint",
+      "coarse_xy": [
+        193,
+        381
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.9952616095542908,
+      "coarse_tau": 0.0012433314695954323,
+      "fine_mean_tau": 0.0026577308550865078,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "coarse_positive_only/fine_state_3": -3.76472695885847e-05,
+        "coarse_positive_only/fine_state_5": -0.00021344247700956961,
+        "positive_on_both": 0.0016654891191541941
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            5.578082034981529,
+            4.301165974673616,
+            3.695438670352608
+          ],
+          "both_positive_only": [
+            5.576771222493407,
+            4.300037082094778,
+            3.694460043156673
+          ],
+          "one_positive_only": [
+            5.578300487004511,
+            4.301357788030927,
+            3.695612800844958
+          ],
+          "fine": [
+            5.57698964778329,
+            4.3002288661258765,
+            3.694634141619508
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            5.567149027527151,
+            4.290621327971457,
+            3.6852554130096795
+          ],
+          "both_positive_only": [
+            5.565806418868844,
+            4.289463813601228,
+            3.6842485009184944
+          ],
+          "one_positive_only": [
+            5.567361047132697,
+            4.290806806159947,
+            3.6854226145289246
+          ],
+          "fine": [
+            5.566018411428453,
+            4.289649262122187,
+            3.6844156700372985
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            -0.0010923871982386757,
+            -0.0009371085477392072,
+            -0.0008045287330999962
+          ],
+          "post_acceptance_depth": [
+            -0.0013108258546714602,
+            -0.0011289072419442547,
+            -0.0009786432106924092
+          ],
+          "accepted_update_support": [
+            0.00021843865643278448,
+            0.00019179869420504758,
+            0.00017411447759241305
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            -0.001130616098698134,
+            -0.0009720658492700096,
+            -0.0008397429723809857
+          ],
+          "post_acceptance_depth": [
+            -0.0013426221812755657,
+            -0.0011575292039944785,
+            -0.0010069282914055844
+          ],
+          "accepted_update_support": [
+            0.0002120060825774317,
+            0.00018546335472446884,
+            0.00016718531902459866
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        -0.012063397301568024,
+        -0.011519908905029297,
+        -0.011023494932386413
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          5.578082034981529,
+          4.301165974673617,
+          3.695438670352608
+        ],
+        "five_sample": [
+          5.576867185295891,
+          4.3001222825672265,
+          3.6945392215386246
+        ],
+        "nine_sample": [
+          5.57698964778329,
+          4.3002288661258765,
+          3.694634141619508
+        ],
+        "five_screen_tau_range": 0.00765868928283453,
+        "max_band_relative_five_minus_coarse": 0.00024339432858115105,
+        "dust_threshold_eligible": false,
+        "escalated_to_nine": false,
+        "selected_samples": 1,
+        "relative_selected_error_vs_nine": [
+          0.00019587398708420975,
+          0.00021792062164922556,
+          0.00021775599484590336
+        ],
+        "relative_always_five_error_vs_nine": [
+          -2.1958528728548332e-05,
+          -2.4785554901414088e-05,
+          -2.5691334309407717e-05
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          0.00019587398708420975,
+          0.00021792062164922556,
+          0.00021775599484590336
+        ]
+      }
+    },
+    {
+      "region": "first_midpoint",
+      "coarse_xy": [
+        221,
+        367
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 1.0,
+      "coarse_tau": 0.0,
+      "fine_mean_tau": 0.0,
+      "mean_tau_exchange_by_actual_gate_state": {},
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            4.144741505399821,
+            3.0246149204203583,
+            2.2736196466181937
+          ],
+          "both_positive_only": [
+            4.144741505399821,
+            3.0246149204203583,
+            2.2736196466181937
+          ],
+          "one_positive_only": [
+            4.144741505399821,
+            3.0246149204203583,
+            2.2736196466181937
+          ],
+          "fine": [
+            4.144741505399821,
+            3.0246149204203583,
+            2.2736196466181937
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            4.142130412277812,
+            3.022730421294828,
+            2.2722303357975733
+          ],
+          "both_positive_only": [
+            4.142130412277812,
+            3.022730421294828,
+            2.2722303357975733
+          ],
+          "one_positive_only": [
+            4.142130412277812,
+            3.022730421294828,
+            2.2722303357975733
+          ],
+          "fine": [
+            4.142130412277812,
+            3.022730421294828,
+            2.2722303357975733
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "post_acceptance_depth": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_update_support": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "post_acceptance_depth": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_update_support": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        -0.002610736423068971,
+        -0.0018850167592368017,
+        -0.0013898213704428564
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          4.144741505399821,
+          3.0246149204203583,
+          2.2736196466181937
+        ],
+        "five_sample": [
+          4.144741505399821,
+          3.0246149204203583,
+          2.2736196466181937
+        ],
+        "nine_sample": [
+          4.144741505399821,
+          3.0246149204203583,
+          2.2736196466181937
+        ],
+        "five_screen_tau_range": 0.0,
+        "max_band_relative_five_minus_coarse": 0.0,
+        "dust_threshold_eligible": false,
+        "escalated_to_nine": false,
+        "selected_samples": 1,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "region": "first_midpoint",
+      "coarse_xy": [
+        249,
+        381
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.9971088767051697,
+      "coarse_tau": 0.0,
+      "fine_mean_tau": 0.001052566506485972,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "fine_positive_only/coarse_state_5": 0.001052566506485972
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            4.788711652926494,
+            3.6892569329785996,
+            3.1320468941386075
+          ],
+          "both_positive_only": [
+            4.788711652926494,
+            3.6892569329785996,
+            3.1320468941386075
+          ],
+          "one_positive_only": [
+            4.78654564518927,
+            3.6870231597084233,
+            3.1294180098871984
+          ],
+          "fine": [
+            4.78654564518927,
+            3.6870231597084233,
+            3.1294180098871984
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            4.767021594433939,
+            3.6713066072968257,
+            3.1149982170658053
+          ],
+          "both_positive_only": [
+            4.767021594433939,
+            3.6713066072968257,
+            3.1149982170658053
+          ],
+          "one_positive_only": [
+            4.764849361081179,
+            3.6690790933084507,
+            3.112401521577404
+          ],
+          "fine": [
+            4.764849361081179,
+            3.6690790933084507,
+            3.112401521577404
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            -0.002166007737224085,
+            -0.0022337732701762647,
+            -0.0026288842514090582
+          ],
+          "post_acceptance_depth": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_update_support": [
+            -0.002166007737224085,
+            -0.0022337732701762647,
+            -0.0026288842514090582
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            -0.002172233352760067,
+            -0.0022275139883749517,
+            -0.002596695488401135
+          ],
+          "post_acceptance_depth": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_update_support": [
+            -0.002172233352760067,
+            -0.0022275139883749517,
+            -0.002596695488401135
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        -0.023865222930908203,
+        -0.020176092783609878,
+        -0.019646406173706055
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          4.788711652926495,
+          3.6892569329785996,
+          3.1320468941386075
+        ],
+        "five_sample": [
+          4.786577130432487,
+          3.687055753269669,
+          3.1294565648304786
+        ],
+        "nine_sample": [
+          4.78654564518927,
+          3.6870231597084233,
+          3.1294180098871984
+        ],
+        "five_screen_tau_range": 0.004668595269322395,
+        "max_band_relative_five_minus_coarse": 0.0008270403974399191,
+        "dust_threshold_eligible": false,
+        "escalated_to_nine": false,
+        "selected_samples": 1,
+        "relative_selected_error_vs_nine": [
+          0.0004525200212813022,
+          0.0006058473661317917,
+          0.0008400553211821702
+        ],
+        "relative_always_five_error_vs_nine": [
+          6.5778633592891134e-06,
+          8.840074996463345e-06,
+          1.2320164055549065e-05
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          0.0004525200212813022,
+          0.0006058473661317917,
+          0.0008400553211821702
+        ]
+      }
+    },
+    {
+      "region": "seventh_ring",
+      "coarse_xy": [
+        88,
+        290
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.4698036313056946,
+      "coarse_tau": 0.775499165058136,
+      "fine_mean_tau": 0.4794889936844508,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "positive_on_both": -0.29601017033888233
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            0.05701903411459293,
+            0.03998799674412519,
+            0.027635232299339216
+          ],
+          "both_positive_only": [
+            0.06240595757027553,
+            0.04485206215931791,
+            0.032007229005036636
+          ],
+          "one_positive_only": [
+            0.05701903411459293,
+            0.03998799674412519,
+            0.027635232299339216
+          ],
+          "fine": [
+            0.06240595757027553,
+            0.04485206215931791,
+            0.032007229005036636
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            0.05701085603488868,
+            0.039981904701893264,
+            0.02763066576195286
+          ],
+          "both_positive_only": [
+            0.06235953285791731,
+            0.04481125377730421,
+            0.031971271534212184
+          ],
+          "one_positive_only": [
+            0.05701085603488868,
+            0.039981904701893264,
+            0.02763066576195286
+          ],
+          "fine": [
+            0.06235953285791731,
+            0.04481125377730421,
+            0.031971271534212184
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.0053869234556826046,
+            0.004864065415192721,
+            0.00437199670569742
+          ],
+          "post_acceptance_depth": [
+            0.0053869234556826046,
+            0.004864065415192721,
+            0.00437199670569742
+          ],
+          "accepted_update_support": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.005348676823028628,
+            0.004829349075410945,
+            0.004340605772259323
+          ],
+          "post_acceptance_depth": [
+            0.005348676823028628,
+            0.004829349075410945,
+            0.004340605772259323
+          ],
+          "accepted_update_support": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        0.005340511186255351,
+        0.004823245522048741,
+        0.00433604564103815
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          0.05701903411459293,
+          0.03998799674412519,
+          0.02763523229933922
+        ],
+        "five_sample": [
+          0.06188939916976362,
+          0.04439815862720455,
+          0.03160615009939898
+        ],
+        "nine_sample": [
+          0.06240595757027553,
+          0.04485206215931791,
+          0.032007229005036636
+        ],
+        "five_screen_tau_range": 0.9856419712305069,
+        "max_band_relative_five_minus_coarse": 0.14369040784776432,
+        "dust_threshold_eligible": true,
+        "escalated_to_nine": true,
+        "selected_samples": 9,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          -0.00827738922089638,
+          -0.010120014783290438,
+          -0.012530884993966231
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          -0.08632066016479875,
+          -0.10844686244113355,
+          -0.13659403958429023
+        ]
+      }
+    },
+    {
+      "region": "seventh_ring",
+      "coarse_xy": [
+        224,
+        225
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.7247126698493958,
+      "coarse_tau": 0.4597495496273041,
+      "fine_mean_tau": 0.3554192781448364,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "positive_on_both": -0.10433027396276076
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            0.025896525359342316,
+            0.01840208854472977,
+            0.013004032276017867
+          ],
+          "both_positive_only": [
+            0.0264495636728376,
+            0.018863909290011232,
+            0.01337951407854178
+          ],
+          "one_positive_only": [
+            0.025896525359342316,
+            0.01840208854472977,
+            0.013004032276017867
+          ],
+          "fine": [
+            0.0264495636728376,
+            0.018863909290011232,
+            0.01337951407854178
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            0.025925800949347856,
+            0.01842406863143726,
+            0.013020711484712552
+          ],
+          "both_positive_only": [
+            0.026474924565552796,
+            0.018882006503461522,
+            0.013392294070144684
+          ],
+          "one_positive_only": [
+            0.025925800949347856,
+            0.01842406863143726,
+            0.013020711484712552
+          ],
+          "fine": [
+            0.026474924565552796,
+            0.018882006503461522,
+            0.013392294070144684
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.000553038313495284,
+            0.0004618207452814632,
+            0.00037548180252391233
+          ],
+          "post_acceptance_depth": [
+            0.000553038313495284,
+            0.0004618207452814632,
+            0.00037548180252391233
+          ],
+          "accepted_update_support": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.0005491236162049398,
+            0.00045793787202426384,
+            0.0003715825854321321
+          ],
+          "post_acceptance_depth": [
+            0.0005491236162049398,
+            0.00045793787202426384,
+            0.0003715825854321321
+          ],
+          "accepted_update_support": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        0.0005783978849649429,
+        0.0004799148688713721,
+        0.000388261137737168
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          0.02589652535934232,
+          0.01840208854472977,
+          0.013004032276017869
+        ],
+        "five_sample": [
+          0.026419337974427252,
+          0.018834048297869995,
+          0.013349483062238024
+        ],
+        "nine_sample": [
+          0.0264495636728376,
+          0.018863909290011232,
+          0.01337951407854178
+        ],
+        "five_screen_tau_range": 0.3588331341743469,
+        "max_band_relative_five_minus_coarse": 0.02656489763234735,
+        "dust_threshold_eligible": true,
+        "escalated_to_nine": true,
+        "selected_samples": 9,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          -0.0011427673735649939,
+          -0.0015829694514619378,
+          -0.002244552091164441
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          -0.020909165849991834,
+          -0.02448170939445756,
+          -0.02806393418473341
+        ]
+      }
+    },
+    {
+      "region": "seventh_ring",
+      "coarse_xy": [
+        356,
+        290
+      ],
+      "all_native_prefixes_complete": true,
+      "minimum_max_terminal_transmission": 0.27471333742141724,
+      "coarse_tau": 2.0673751831054688,
+      "fine_mean_tau": 0.8037563363711039,
+      "mean_tau_exchange_by_actual_gate_state": {
+        "coarse_positive_only/fine_state_3": -4.614374483935535e-05,
+        "coarse_positive_only/fine_state_5": -0.00013843123451806605,
+        "positive_on_both": -1.2634341300537117
+      },
+      "equal_area_profiles": {
+        "coarse_emitter": {
+          "coarse": [
+            0.058916978840374966,
+            0.041209984801805224,
+            0.028543182944972652
+          ],
+          "both_positive_only": [
+            0.06591247253990923,
+            0.047180176585575974,
+            0.03390546757127639
+          ],
+          "one_positive_only": [
+            0.05891711945229586,
+            0.04121006886115994,
+            0.02854322624649495
+          ],
+          "fine": [
+            0.06591283524130725,
+            0.0471804632324357,
+            0.03390568339742062
+          ]
+        },
+        "fine_emitter": {
+          "coarse": [
+            0.05882413302780737,
+            0.04126369485370313,
+            0.028497941208640125
+          ],
+          "both_positive_only": [
+            0.06580787974366889,
+            0.04728703375620313,
+            0.033856650976762506
+          ],
+          "one_positive_only": [
+            0.05882427408660559,
+            0.041263779180129606,
+            0.028497984647691117
+          ],
+          "fine": [
+            0.06580824360502814,
+            0.04728732132189308,
+            0.03385686749724322
+          ]
+        }
+      },
+      "factorial_flux_deltas": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.006995856400932289,
+            0.005970478430630477,
+            0.005362500452447971
+          ],
+          "post_acceptance_depth": [
+            0.00699560474427283,
+            0.005970293077523257,
+            0.005362370888614704
+          ],
+          "accepted_update_support": [
+            2.516566594591707e-07,
+            1.8535310722031517e-07,
+            1.295638332662885e-07
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.006984110577220773,
+            0.006023626468189949,
+            0.005358926288603093
+          ],
+          "post_acceptance_depth": [
+            0.006983858117142038,
+            0.006023440522131735,
+            0.005358796308837241
+          ],
+          "accepted_update_support": [
+            2.524600787347231e-07,
+            1.8594605821417587e-07,
+            1.2997976585153725e-07
+          ]
+        }
+      },
+      "actual_fine_native_minus_coarse_rgb": [
+        0.006891259716616735,
+        0.006077328075965248,
+        0.005313684749934405
+      ],
+      "stencil": {
+        "controls": "fixed coarse recorded emitter",
+        "coarse_center": [
+          0.05891697884037497,
+          0.041209984801805224,
+          0.028543182944972656
+        ],
+        "five_sample": [
+          0.06546234826388743,
+          0.046679771373207585,
+          0.033412293104171265
+        ],
+        "nine_sample": [
+          0.06591283524130725,
+          0.0471804632324357,
+          0.03390568339742062
+        ],
+        "five_screen_tau_range": 0.5859377086162567,
+        "max_band_relative_five_minus_coarse": 0.17058749784793048,
+        "dust_threshold_eligible": true,
+        "escalated_to_nine": true,
+        "selected_samples": 9,
+        "relative_selected_error_vs_nine": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relative_always_five_error_vs_nine": [
+          -0.006834586553143864,
+          -0.010612270947011396,
+          -0.014551846292733723
+        ],
+        "relative_always_coarse_error_vs_nine": [
+          -0.1061379983931872,
+          -0.12654556614284962,
+          -0.15815933835021653
+        ]
+      }
+    },
+    {
+      "region": "collar_side",
+      "coarse_xy": [
+        217,
+        417
+      ],
+      "all_native_prefixes_complete": false,
+      "minimum_max_terminal_transmission": 0.0004236034583300352,
+      "excluded": "native opaque or without complete observed rank terms"
+    },
+    {
+      "region": "collar_side",
+      "coarse_xy": [
+        221,
+        417
+      ],
+      "all_native_prefixes_complete": false,
+      "minimum_max_terminal_transmission": 0.0011192517122253776,
+      "excluded": "native opaque or without complete observed rank terms"
+    },
+    {
+      "region": "collar_side",
+      "coarse_xy": [
+        225,
+        417
+      ],
+      "all_native_prefixes_complete": false,
+      "minimum_max_terminal_transmission": 0.0008998069097287953,
+      "excluded": "native opaque or without complete observed rank terms"
+    }
+  ],
+  "regions": {
+    "first_midpoint": {
+      "footprints": 3,
+      "flux_deltas_relative_to_coarse_depth_with_same_emitter": {
+        "coarse_emitter": {
+          "total_exchange": [
+            -0.00022453826504623752,
+            -0.0002878684456111684,
+            -0.0003772523122046764
+          ],
+          "post_acceptance_depth": [
+            -9.032992286549821e-05,
+            -0.00010248782251724618,
+            -0.00010753015023909544
+          ],
+          "accepted_update_support": [
+            -0.00013420834218073934,
+            -0.0001853806230939222,
+            -0.000269722161965581
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            -0.0002281556209453232,
+            -0.00029127713705663654,
+            -0.00037877591999154635
+          ],
+          "post_acceptance_depth": [
+            -9.274621867147119e-05,
+            -0.00010537689625120459,
+            -0.00011098705659808639
+          ],
+          "accepted_update_support": [
+            -0.000135409402273852,
+            -0.00018590024080543196,
+            -0.00026778886339346
+          ]
+        }
+      }
+    },
+    "first_ring": {
+      "footprints": 3,
+      "flux_deltas_relative_to_coarse_depth_with_same_emitter": {
+        "coarse_emitter": {
+          "total_exchange": [
+            -0.023709710660531416,
+            -0.0353515078504404,
+            -0.028110204126149074
+          ],
+          "post_acceptance_depth": [
+            -0.02367298800175795,
+            -0.035318709035660194,
+            -0.02808451352616028
+          ],
+          "accepted_update_support": [
+            -3.67226587734659e-05,
+            -3.2798814780207835e-05,
+            -2.5690599988792976e-05
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            -0.013602652821556477,
+            -0.03667076695455089,
+            -0.02127405178616689
+          ],
+          "post_acceptance_depth": [
+            -0.01356636523946349,
+            -0.03663870921767878,
+            -0.021248533688380138
+          ],
+          "accepted_update_support": [
+            -3.62875820929875e-05,
+            -3.2057736872110965e-05,
+            -2.5518097786751744e-05
+          ]
+        }
+      }
+    },
+    "seventh_ring": {
+      "footprints": 3,
+      "flux_deltas_relative_to_coarse_depth_with_same_emitter": {
+        "coarse_emitter": {
+          "total_exchange": [
+            0.09120486965722603,
+            0.11341723535758794,
+            0.14613502879756338
+          ],
+          "post_acceptance_depth": [
+            0.09120309533475777,
+            0.11341537438392546,
+            0.14613315601280497
+          ],
+          "accepted_update_support": [
+            1.7743224682440855e-06,
+            1.8609736624843633e-06,
+            1.8727847584203391e-06
+          ]
+        },
+        "fine_emitter": {
+          "total_exchange": [
+            0.09087076204470858,
+            0.11348400793709706,
+            0.14564300663070143
+          ],
+          "post_acceptance_depth": [
+            0.09086898115678665,
+            0.11348214231376756,
+            0.14564112693371012
+          ],
+          "accepted_update_support": [
+            1.780887921923081e-06,
+            1.8656233295092498e-06,
+            1.879696991309456e-06
+          ]
+        }
+      }
+    }
+  },
+  "stencil_pilot": {
+    "primary_footprints": 9,
+    "dust_eligible": 6,
+    "sample_histogram": {
+      "1": 3,
+      "9": 6
+    },
+    "fails_relative_error_gt_1pct": false,
+    "all_dust_eligible_escalated": true
+  }
+}

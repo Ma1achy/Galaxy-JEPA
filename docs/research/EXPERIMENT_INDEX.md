@@ -327,10 +327,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0321 | Source-level audit of capture, camera and bridge. | A CPU replay reproduces batch observation leakage and native/literal camera differences. Child opacity and phase contracts diverge. [Report](experiments/EXP-0321/README.md) |
 | EXP-0322 | Isolate state between independent headless observations. | Adopted for batch tools. Native linear replay of B alone and after A is byte-identical. | [Report](experiments/EXP-0322/README.md) |
 | EXP-0323 | Iteration 16 scientific disposition. | Aggregate renderer candidate remains unpromoted. The accepted baseline is Iteration 15, and Iteration 17 opens scoped transport, performance and batch work. [Report](experiments/EXP-0323/README.md) |
-| EXP-0324 | Accepted-source S6 transport provenance. | 36 native frames and six exact pressure-clean mirrored controls. Correct opacity decode nominates a textured pair and finds no qualified order reversal. [Record](experiments/EXP-0324/README.md) |
+| EXP-0324 | Accepted-source S6 transport provenance. | 36 native frames and six exact pressure-clean mirrored controls. Two exact native rank traces measure local textured absorption. No qualified order reversal in the held windows. [Record](experiments/EXP-0324/README.md) |
 | EXP-0325 | Manufactured private evaluator boundary. | Anonymous synthetic request, read restrictions, tamper rejection and replay checks pass. Live judge isolation remains unverified. [Report](experiments/EXP-0325/README.md) |
 | EXP-0326 | Audit redshift interpolation of F657N nebular coefficients. | Direct integration validates grid points but finds a 5.55× error between knots for the registered template. | [Report](experiments/EXP-0326/README.md) |
-| EXP-0327 | Refine the F657N redshift coefficients. | Prototype reduces maximum scaled held error to 0.29%. Runtime image validation remains open. | [Record](experiments/EXP-0327/README.md) |
+| EXP-0327 | Refine the F657N redshift coefficients. | Held coefficient error ≤0.29%. Twelve native frames pass with the predicted F657N change, exact standalone controls and small mixed companion changes. On-sky validation remains open. | [Record](experiments/EXP-0327/README.md) |
+| EXP-0328 | Reject off-support stellar shell fragments before expensive evaluation. | Exact 1080p parity in 20 pose/format pairs. Serialized timings are slower at all ten poses, so the candidate is rejected. | [Report](experiments/EXP-0328/README.md) |
+| EXP-0329 | Exchange dust optical depth while holding recorded source emission. | Held depth exchange isolates dust. Native fixed-projection shifts match one ring’s signs and reverse the other’s, so the joint hypothesis fails. | [Report](experiments/EXP-0329/README.md) |
+| EXP-0330 | Qualify an in-passband HST and MUSE narrowband control. | Public metadata identifies all three original optical products and covers the guarded DEV aperture. Actual registered masks and bounded acquisition remain open. | [Record](experiments/EXP-0330/README.md) |
 
 ## Other negative or invalid results from the takeover
 

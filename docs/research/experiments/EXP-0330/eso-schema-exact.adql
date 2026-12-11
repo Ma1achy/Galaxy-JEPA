@@ -1,0 +1,6 @@
+SELECT column_name, datatype, unit, ucd, description
+FROM TAP_SCHEMA.columns
+WHERE table_name IN ('safcat.PHANGS_DR1_NebCat', 'safcat.phangs_dr1_nebcat', 'SAFCAT.PHANGS_DR1_NEBCAT')
+  AND (column_name LIKE 'HA6562_%' OR column_name LIKE 'ha6562_%'
+    OR column_name LIKE 'NII65%' OR column_name LIKE 'nii65%')
+ORDER BY column_name
