@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0316",
+  "experiment": "EXP-0320",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3421,7 +3421,8 @@
       "action": "Wire the audited detached observer through held native inputs and verify exact stock terminal closure on the prospectively registered rays.",
       "status": "pending",
       "artifacts": [
-        "docs/research/experiments/EXP-0312/README.md"
+        "docs/research/experiments/EXP-0312/README.md",
+        "docs/research/experiments/EXP-0320/README.md"
       ]
     },
     {
@@ -3429,7 +3430,7 @@
       "role": "independent-code-review",
       "after": [],
       "action": "Reproduce the portable check and dependency queue from a clean checkout without previous conversation or local claims.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0316/README.md"
       ]
@@ -3442,6 +3443,16 @@
       "action": "Use the new explicit DEV seed scheme and an independently admitted cohort for historical-versus-current morphology comparisons.",
       "artifacts": [
         "docs/research/experiments/EXP-0319/README.md"
+      ]
+    },
+    {
+      "id": "isolate-research-batch-observation-inputs",
+      "role": "implementation",
+      "after": [],
+      "action": "Test B alone versus unrelated A followed by B and isolate research batch state without changing interactive patch semantics.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0321/README.md"
       ]
     }
   ],

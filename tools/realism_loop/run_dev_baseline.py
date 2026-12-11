@@ -14,9 +14,9 @@ process-salted category hash and retain their original result file.
 
 from __future__ import annotations
 
-from hashlib import sha256
 import json
 import math
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 import sys
@@ -54,7 +54,7 @@ BATCH_RENDER_SCRIPT = REPO_ROOT / "tools" / "realism_loop" / "webgpu_batch_rende
 
 def _dev_category_seed(stream: str, category: str, sample_index: int = 0) -> int:
     """SHA-256 over NUL-separated scheme, stream, category and sample index."""
-    token = f"{DEV_CATEGORY_SEED_SCHEME}\0{stream}\0{category}\0{sample_index}".encode("utf-8")
+    token = f"{DEV_CATEGORY_SEED_SCHEME}\0{stream}\0{category}\0{sample_index}".encode()
     return int.from_bytes(sha256(token).digest()[:4], "big")
 
 

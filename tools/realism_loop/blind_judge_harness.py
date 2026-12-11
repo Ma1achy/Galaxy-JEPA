@@ -706,7 +706,8 @@ def evaluate_ratchet_step(
         raise ValueError("Invalid milestone CNN accuracy or hard-constraint disposition")
     models = [js.get("judge_model") for js in judge_scores]
     if any(
-        not isinstance(model, str) or not model.strip() or model.strip() != model for model in models
+        not isinstance(model, str) or not model.strip() or model.strip() != model
+        for model in models
     ):
         raise ValueError("Invalid milestone judge model identifier")
     distinct_models = set(models)

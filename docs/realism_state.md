@@ -9,6 +9,8 @@ The current checkpoint also records the broader point-column and tile capacity c
 
 [EXP-0318](research/experiments/EXP-0318/README.md) finishes a fresh clean accepted-source S1–S6 run on Apple Metal-3. Zero of six full 1080p budgets pass, and S6 linear p95 second-difference remains 0.23417. Keep raster and compose optimisation active alongside unresolved transport. [EXP-0319](research/experiments/EXP-0319/README.md) removes process-salted DEV scene, detector and classifier seeds under a versioned schedule. Historical FID values remain a separate measurement record.
 
+A clean-context agent independently recovered the portable checkpoint and replayed the seed proof in [EXP-0316](research/experiments/EXP-0316/README.md). The new portable renderer job passed on GitHub. The separate Python workflow failed at lint on both compared revisions, so that hosted suite remains unverified. [EXP-0321](research/experiments/EXP-0321/README.md) independently identifies observation state inherited between batch jobs and a native-versus-literal projection mismatch in the continuity diagnostic. [EXP-0320](research/experiments/EXP-0320/README.md) now stages the detached observer against native stock transport.
+
 ## Setup checklist (do these before any tuning, in order)
 - [x] Research notes (one file per topic under docs/realism_research/)
 - [x] Reference library + manifest (DEV / HOLDOUT splits per category)

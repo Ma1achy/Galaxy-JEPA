@@ -9,7 +9,12 @@ import sys
 import pytest
 
 from tools.realism_loop.agent_controller import (
-    graph, load_registry, main, ready_tasks, sync_state, validate_recovery,
+    graph,
+    load_registry,
+    main,
+    ready_tasks,
+    sync_state,
+    validate_recovery,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,11 +55,16 @@ def test_live_registry_resolves_roles_and_workflows():
 def recoverable_checkpoint(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(
-        ["git", "-c", "commit.gpgsign=false", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-         "commit", "--allow-empty", "-qm", "fixture"],
+        [
+            "git", "-c", "commit.gpgsign=false", "-c", "user.name=Test",
+            "-c", "user.email=test@example.invalid",
+            "commit", "--allow-empty", "-qm", "fixture",
+        ],
         cwd=tmp_path, check=True,
     )
-    baseline = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
+    baseline = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True,
+    ).strip()
     docs = tmp_path / "docs/research"
     record = docs / "experiments/EXP-0123/README.md"
     record.parent.mkdir(parents=True)
@@ -67,7 +77,9 @@ def recoverable_checkpoint(tmp_path):
         "baseline_commit": baseline, "experiment": "EXP-0123",
         "metadata": {"experiment_status": "active"},
         "tasks": [{
-            "id": "previous", "status": "done", "artifacts": [record.relative_to(tmp_path).as_posix()],
+            "id": "previous",
+            "status": "done",
+            "artifacts": [record.relative_to(tmp_path).as_posix()],
         }],
     }
     return tmp_path, state, record

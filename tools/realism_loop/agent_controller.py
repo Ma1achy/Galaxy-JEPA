@@ -118,7 +118,10 @@ def validate_recovery(root: Path, state: dict) -> None:
 
     research = root / "docs/research"
     experiment = state["experiment"]
-    experiment_status = state.get("metadata", {}).get("experiment_status")
+    metadata = state.get("metadata", {})
+    if not isinstance(metadata, dict):
+        raise ValueError("Expected portable checkpoint metadata")
+    experiment_status = metadata.get("experiment_status")
     if experiment_status not in {"planned", "active", "blocked", "concluded"}:
         raise ValueError(f"Missing or invalid portable experiment status: {experiment}")
     directory = research / "experiments"
@@ -143,7 +146,8 @@ def validate_recovery(root: Path, state: dict) -> None:
         ]
         if len(results) != 1 or not results[0].get("decision"):
             raise ValueError(f"Expected a recorded disposition for {experiment}")
-    if experiment_status == "blocked" and not state["metadata"].get("experiment_blocker", "").strip():
+    blocker = metadata.get("experiment_blocker")
+    if experiment_status == "blocked" and (not isinstance(blocker, str) or not blocker.strip()):
         raise ValueError(f"Expected a portable blocker for {experiment}")
 
     for task in state["tasks"]:
