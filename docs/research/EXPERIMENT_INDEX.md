@@ -186,6 +186,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0184 | Extinction atlas reader depth coordinate correction. | True voxel centres fix the structured gradient and budget inflation. Correcting coordinates alone worsens sparse-ray transmission. [Report](experiments/EXP-0184/README.md) |
 | EXP-0185 | Labelled spiral ridge geometry and topology controls. | Manufactured pitch and weight controls separate. The unchanged branch gate misses one beam condition, and real track labels remain inconsistent. [Report](experiments/EXP-0185/README.md) |
 | EXP-0186 | Orion Bar template line ratio access screen. | Preregistered aperture and query gates passed. All primary archive connection attempts timed out before any rows were received. [Report](experiments/EXP-0186/README.md) |
+| EXP-0187 | Native fixed-atlas confirmation of voxel-centre alignment. | Exact GPU restoration and structured gradients pass, with a regression for five sparse midpoints on the authored cloud. [Report](experiments/EXP-0187/README.md) |
 
 ## Other negative or invalid results from the takeover
 

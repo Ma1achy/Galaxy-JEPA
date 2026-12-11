@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0187",
+  "experiment": "EXP-0188",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1874,13 +1874,14 @@
     {
       "id": "verify-native-extinction-coordinate-controls",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-voxel-centre-depth-mapping"
       ],
       "action": "Hold GPU-authored texels fixed. Compare stock and aligned coordinates with fixed-sparse and converged sampling independently, with native guard controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0184/README.md"
+        "docs/research/experiments/EXP-0184/README.md",
+        "docs/research/experiments/EXP-0187/README.md"
       ]
     },
     {
@@ -1905,6 +1906,19 @@
       "action": "Freeze labelled endpoint and tangent controls for 2D ribbon traces. Verify attachment, separation, occlusion abstention and both beams before using astronomical pixels.",
       "artifacts": [
         "docs/research/experiments/EXP-0185/README.md"
+      ]
+    },
+    {
+      "id": "size-analytic-fine-cloud-query",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "verify-native-extinction-coordinate-controls"
+      ],
+      "action": "Estimate qualified native thin-cloud and ray intersections. Validate a one-owner analytic fine transport model across relevant render queries without a global scan or duplicate opacity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0179/README.md",
+        "docs/research/experiments/EXP-0187/README.md"
       ]
     }
   ]
