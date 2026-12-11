@@ -44,6 +44,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0037 | Engineering. Reproducible viewer PNGs. | Browser capture includes scoped frame settings, checks for nonblank pixels and filters unknown imported state. The standard eight-scene browser parity fixture passes. |
 | EXP-0038 | RQ-03, RQ-05. NGC 300 arm-field H II spacing. | Positive DEV aperture enclosed by all seven coverage polygons. Thirteen H II peaks, median 7.88″, with boundary and line-selection sensitivity quantified. |
 | EXP-0039 | RQ-03, RQ-06. Intrinsic H II and young cluster placement. | Three seeds with unchanged packed source hashes, six annulus comparisons and an arm-conditioned null. H II close pairs extend beyond shared parent links. Rendered extraction and completeness need matching. |
+| EXP-0040 | RQ-04. Diffuse cutoff and opaque-ray stopping. | Restores Beer–Lambert in the manufactured cutoff case. Broad S5 lane structure persists and rescued diffuse flux is below 0.03% in both tested crops. Keep isolated. |
+| EXP-0041 | RQ-03, RQ-06. Synthetic Field D source extraction. | Same Gaussian maps yield median 1 or 2.5 detected peaks under two extractors. The point-count comparison remains selection-sensitive. |
+| EXP-0042 | RQ-04. Distributed source and absorber overlap. | 895 analytic CPU rays verify pure-extinction transmission and compare depth-order, emitter-centre and bounded quadrature approximations. |
+| EXP-0043 | RQ-05. Unequal angular footprint registration. | Corrects two mismatched fields and finite area loss, with unchanged six matched-footprint controls. Independent validation confirms the known cardinal PSF gate remains open. |
+| EXP-0044 | RQ-03, RQ-05. Bounded NGC 300 Field D Hα image. | Verified 0.20″ subcube, real Hα proxy and 0.701″ continuum PSF header estimate. Same-source aperture flux depends strongly on extraction. |
 
 ## Other negative or invalid results from the takeover
 

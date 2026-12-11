@@ -1,0 +1,153 @@
+{
+  "publication_sources": [
+    "https://arxiv.org/html/1806.04280",
+    "https://arxiv.org/html/2210.04786"
+  ],
+  "download": {
+    "endpoint": "https://dataportal.eso.org/dataPortal/soda/sync",
+    "ID": "ivo://eso.org/ID?ADP.2017-03-28T15:28:24.124",
+    "CIRCLE": "13.654650 -37.681180 0.004444444444",
+    "BAND": "6.555e-7 6.583e-7"
+  },
+  "source_sha256": "6914d7f00d3b0cb1c516ecba504732fca6cc9d93eaa9fab9a4c284fa6cc9ae2d",
+  "output_fits_sha256": "3a8d8605fb940705e15d6541086b2abf58b3c9972bc328e9f45298c022d59073",
+  "max_actual_pixel_outer_corner_arcsec": 22.758960688744907,
+  "spaxel_arcsec": 0.2,
+  "spectral_step_angstrom": 1.25,
+  "exptime_effective_s": 8920.43691118609,
+  "shape_zyx": [
+    23,
+    160,
+    160
+  ],
+  "qc_parent_plane_angstrom": 6976.299,
+  "qc_parent_geometric_fwhm_arcsec_min_q25_median_q75_max": [
+    0.6275212518257609,
+    0.6759007247018397,
+    0.7012404915892327,
+    0.7552985314883456,
+    1.053621025998912
+  ],
+  "qc_parent_axes_arcsec": [
+    [
+      0.6524129,
+      0.6035793
+    ],
+    [
+      0.6784667,
+      0.6190289
+    ],
+    [
+      0.7651946,
+      0.7270876
+    ],
+    [
+      0.6813167,
+      0.6704166
+    ],
+    [
+      1.087671,
+      1.020637
+    ],
+    [
+      0.7631121,
+      0.6819764
+    ],
+    [
+      0.6894581,
+      0.664096
+    ],
+    [
+      0.6346595,
+      0.6590987
+    ],
+    [
+      0.8477191,
+      0.7439142
+    ],
+    [
+      0.6678478,
+      0.7394354
+    ],
+    [
+      0.7020423,
+      0.8193513
+    ],
+    [
+      0.5990804,
+      1.193917
+    ],
+    [
+      0.6904237,
+      0.6620125
+    ],
+    [
+      0.8007603,
+      0.6114821
+    ]
+  ],
+  "line_plane_centres_air_angstrom": [
+    6565.049316406249,
+    6566.299316406249,
+    6567.54931640625,
+    6568.799316406249,
+    6570.049316406249
+  ],
+  "continuum_plane_centres_air_angstrom": [
+    6555.04931640625,
+    6556.299316406249,
+    6557.549316406249,
+    6558.79931640625,
+    6560.049316406249,
+    6573.799316406248,
+    6575.049316406249,
+    6576.29931640625,
+    6577.549316406249,
+    6578.799316406249,
+    6580.04931640625,
+    6581.299316406249,
+    6582.549316406249
+  ],
+  "valid_fraction": 1.0,
+  "source_aperture_radius_arcsec": 1.0,
+  "background_annulus_arcsec": [
+    1.5,
+    2.5
+  ],
+  "apertures": [
+    {
+      "catalogue_x_y_peak": [
+        100.0,
+        125.0
+      ],
+      "aperture_flux_erg_s_cm2": 1.269463281062836e-17,
+      "aperture_diagonal_inner_noise_only_erg_s_cm2": 6.331066809205013e-19,
+      "catalogue_dendrogram_halpha_erg_s_cm2": 2.3119391905063143e-17,
+      "aperture_spaxels": 79,
+      "background_spaxels": 314
+    },
+    {
+      "catalogue_x_y_peak": [
+        222.0,
+        97.0
+      ],
+      "aperture_flux_erg_s_cm2": 2.739691637198477e-16,
+      "aperture_diagonal_inner_noise_only_erg_s_cm2": 8.73577241688335e-19,
+      "catalogue_dendrogram_halpha_erg_s_cm2": 2.466866449343341e-15,
+      "aperture_spaxels": 79,
+      "background_spaxels": 314
+    },
+    {
+      "catalogue_x_y_peak": [
+        105.0,
+        188.0
+      ],
+      "aperture_flux_erg_s_cm2": 4.855817602797604e-17,
+      "aperture_diagonal_inner_noise_only_erg_s_cm2": 7.963345289510493e-19,
+      "catalogue_dendrogram_halpha_erg_s_cm2": 1.1100799382436352e-15,
+      "aperture_spaxels": 79,
+      "background_spaxels": 314
+    }
+  ],
+  "proxy_limitations": "A finite observed band-sum. Local baseline and annulus are not the published segmentation, pPXF extraction, deblending, extinction correction or completeness selection. Aperture uncertainties omit resampling covariance, annulus error and continuum-fit systematics. Use profile and overlap only on this DEV patch."
+}

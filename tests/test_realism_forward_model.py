@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 import sys
 
@@ -126,3 +127,52 @@ def test_clean_png_encoder_strips_100_percent_of_metadata_chunks() -> None:
     rgb_expected = survey_cutout_to_rgb_u8(fake_cutout, survey_id="sdss_dr17")
     decoded = np.asarray(Image.open(io.BytesIO(png_bytes)))
     assert np.array_equal(decoded, rgb_expected)
+
+
+@pytest.mark.parametrize("input_scale", [0.03, 0.08])
+def test_mode_b_preserves_angular_source_separation(monkeypatch, input_scale: float) -> None:
+    from realism_loop import forward_model
+
+    survey_id = "hst_archival"
+    profile = SURVEY_PROFILES[survey_id]
+    monkeypatch.setitem(
+        SURVEY_PROFILES, survey_id,
+        replace(profile, sky_pedestal=(0.0,) * len(profile.band_ids), ccd_full_well=None),
+    )
+    monkeypatch.setattr(
+        forward_model, "generate_correlated_sky_noise",
+        lambda **kwargs: np.zeros(kwargs["shape"], dtype=np.float32),
+    )
+
+    size = 321
+    offset = round(2.4 / input_scale)
+    source = np.zeros((len(profile.band_ids), size, size), dtype=np.float32)
+    source[:, size // 2, [size // 2 - offset, size // 2 + offset]] = [0.4, 0.6]
+    observed = apply_mode_b_forward_model(source, input_scale, survey_id)[2]
+    angle = (np.arange(profile.cutout_px) + 0.5 - profile.cutout_px / 2) * profile.pixel_scale_arcsec
+    projection = observed.sum(axis=0, dtype=np.float64)
+    left, right = [np.average(angle[mask], weights=projection[mask]) for mask in (angle < 0, angle > 0)]
+    assert right - left == pytest.approx(4.8, abs=0.015)
+
+
+def test_detector_integration_preserves_shared_pixel_area() -> None:
+    from realism_loop.forward_model import _downsample_flux_conserving, _integrate_detector_image
+
+    equal_footprint = np.arange(64, dtype=np.float32).reshape(8, 8)
+    expected = equal_footprint.reshape(4, 2, 4, 2).sum(axis=(1, 3))
+    np.testing.assert_array_equal(_integrate_detector_image(equal_footprint, 4, 0.025, 0.05), expected)
+
+    fractional_scale = np.arange(36, dtype=np.float32).reshape(6, 6)
+    np.testing.assert_array_equal(
+        _integrate_detector_image(fractional_scale, 4, 0.1, 0.15),
+        _downsample_flux_conserving(fractional_scale, 4),
+    )
+
+    source_at_edge = np.zeros((8, 6), dtype=np.float32)
+    source_at_edge[3, 5] = 1
+    clipped = _integrate_detector_image(source_at_edge, 5, 1, 1)
+    assert clipped.sum() == 0.5
+    assert clipped[2:, -1].sum() == 0.25
+
+    more_detector_area = _integrate_detector_image(np.ones((3, 3), dtype=np.float32), 5, 1, 1)
+    np.testing.assert_array_equal(more_detector_area, np.pad(np.ones((3, 3), dtype=np.float32), 1))

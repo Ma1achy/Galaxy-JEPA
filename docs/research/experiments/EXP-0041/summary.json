@@ -1,0 +1,2314 @@
+{
+  "input_sha256": "fd7256c56ca022c3329a67a351eff037ab2fcb5209da94b70a67265124c729e8",
+  "distance_pc": 1880000.0,
+  "hR_pc": 1375.3684210526314,
+  "arcsec_per_hR": 150.89898983333157,
+  "field_radius_hR": 1.3447575090648844,
+  "aperture_radius_arcsec": 25.0,
+  "summary": {
+    "baseline_centroids|all_phases|0.6|0.03|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        22.749065914889783,
+        33.5645569810769,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        225.49055676471238,
+        332.7323740101523,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.6|0.03|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.5,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        24
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        1.0770329614269003,
+        9.012256522843016,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        11.33699509870391,
+        94.68793174643862,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.6|0.1|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        22,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        16.64331697709324,
+        32.95929937990892,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        166.55602637314925,
+        317.6915686677106,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.6|0.1|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.5,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        23
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        1.0770329614269003,
+        9.069067774790787,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        11.33699509870391,
+        94.98803215489238,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.6|0.3|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        9
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.432361670424819,
+        18.965231345807517,
+        35.69481755101152
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        67.7439878536605,
+        194.32197544831337,
+        365.6218165424423
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.6|0.3|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        27,
+        19
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        1.0770329614269003,
+        7.4404300950953095,
+        24.298148077579903
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        11.33699509870391,
+        73.28385960982396,
+        242.97134499356386
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.5,
+        5.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.8|0.03|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        22.749065914889783,
+        33.49633698108822,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        225.49055676471238,
+        332.2359874280305,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.8|0.03|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.5,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        23
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.386342439892261,
+        9.069067774790787,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        50.44531177164747,
+        94.98803215489238,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.8|0.1|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        22,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        16.64331697709324,
+        32.89107937992024,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        166.55602637314925,
+        317.1951820855888,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.8|0.1|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.5,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        22
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.386342439892261,
+        9.262041245641276,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        50.44531177164747,
+        96.96404322351007,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.8|0.3|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        9
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.432361670424819,
+        18.965231345807517,
+        35.69481755101152
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        67.7439878536605,
+        194.32197544831337,
+        365.6218165424423
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_centroids|all_phases|0.8|0.3|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        27,
+        18
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.386342439892261,
+        8.030602814933253,
+        24.298148077579903
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        50.44531177164747,
+        84.13594588235817,
+        242.97134499356386
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.5,
+        5.0
+      ]
+    },
+    "baseline_centroids|all_phases|1.2|0.03|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        22.749065914889783,
+        33.49633698108822,
+        43.35204724116268
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        225.49055676471238,
+        332.2359874280305,
+        467.4677933108688
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|all_phases|1.2|0.03|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.5,
+        6.0
+      ],
+      "count_nonempty_or_ge_2": [
+        29,
+        23
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119285,
+        9.45696707927277,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        49.02707431550622,
+        98.94005429212777,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ]
+    },
+    "baseline_centroids|all_phases|1.2|0.1|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        16.752313273097542,
+        30.56795707926848,
+        43.35204724116268
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        167.20564212487773,
+        292.79742189028565,
+        467.4677933108688
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|all_phases|1.2|0.1|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.5,
+        6.0
+      ],
+      "count_nonempty_or_ge_2": [
+        28,
+        21
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119285,
+        9.45696707927277,
+        35.214201680572
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        49.02707431550622,
+        98.94005429212777,
+        341.5929422808919
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.5,
+        4.0
+      ]
+    },
+    "baseline_centroids|all_phases|1.2|0.3|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        21,
+        9
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.432361670424819,
+        18.69545399288287,
+        35.69481755101152
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        67.7439878536605,
+        191.78835877911166,
+        365.6218165424423
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_centroids|all_phases|1.2|0.3|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        32.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        6.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        18
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119285,
+        8.839211993532913,
+        24.298148077579903
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        49.02707431550622,
+        96.90561396300821,
+        242.97134499356386
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.6|0.03|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        13,
+        3
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        30.704397079245833,
+        43.10406013358835,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        293.79019505452925,
+        450.99186681777513,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.6|0.03|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        17,
+        13
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.5343136195018525,
+        9.455014716491766,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        51.89635941331608,
+        94.98803215489238,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.6|0.1|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        14,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        20.334207631476573,
+        35.214201680572,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        197.8872993027696,
+        341.5929422808919,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.6|0.1|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        17,
+        12
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.5343136195018525,
+        9.66714297233727,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        51.89635941331608,
+        99.9244518491719,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.6|0.3|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        12,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.432361670424819,
+        18.965231345807517,
+        30.704397079245833
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        67.7439878536605,
+        194.32197544831337,
+        293.79019505452925
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.6|0.3|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        14,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.5343136195018525,
+        8.254748934943049,
+        18.965231345807517
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        51.89635941331608,
+        84.13594588235817,
+        194.32197544831337
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.8|0.03|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        13,
+        3
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        30.56795707926848,
+        43.10406013358835,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        292.79742189028565,
+        450.99186681777513,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.8|0.03|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        17,
+        13
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.386342439892261,
+        9.455014716491766,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        50.44531177164747,
+        94.98803215489238,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.8|0.1|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        14,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        20.615528128088304,
+        35.214201680572,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        200.55493620684123,
+        341.5929422808919,
+        465.15192009984787
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.8|0.1|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        17,
+        12
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.386342439892261,
+        9.66714297233727,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        50.44531177164747,
+        99.9244518491719,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.8|0.3|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        12,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.432361670424819,
+        18.965231345807517,
+        30.56795707926848
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        67.7439878536605,
+        194.32197544831337,
+        292.79742189028565
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|0.8|0.3|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        14,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.386342439892261,
+        8.254748934943049,
+        18.965231345807517
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        50.44531177164747,
+        84.13594588235817,
+        194.32197544831337
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|1.2|0.03|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        13,
+        3
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        30.56795707926848,
+        43.17406628984581,
+        43.35204724116268
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        292.79742189028565,
+        450.99186681777513,
+        467.4677933108688
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|1.2|0.03|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        17,
+        13
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119285,
+        9.45696707927277,
+        43.17406628984581
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        49.02707431550622,
+        94.87117363388865,
+        450.99186681777513
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|1.2|0.1|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        13,
+        4
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        20.615528128088304,
+        32.89107937992024,
+        43.35204724116268
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        200.55493620684123,
+        317.1951820855888,
+        467.4677933108688
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|1.2|0.1|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        16,
+        11
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119285,
+        9.45696707927277,
+        35.214201680572
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        49.02707431550622,
+        94.87117363388865,
+        341.5929422808919
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|1.2|0.3|connected_islands": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        12,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.432361670424819,
+        18.69545399288287,
+        30.56795707926848
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        67.7439878536605,
+        191.78835877911166,
+        292.79742189028565
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_centroids|synthetic_bright_avoidance|1.2|0.3|local_peaks": {
+      "n_fields": 17,
+      "truth_count_min_median_max": [
+        1.0,
+        4.0,
+        27.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        14,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119285,
+        8.249039273694969,
+        18.69545399288287
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        49.02707431550622,
+        84.0775166218563,
+        191.78835877911166
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.6|0.03|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.791170738539858,
+        19.642056737027556,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        72.35400671520472,
+        198.50583982445573,
+        407.3694861539933
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.6|0.03|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        3.0,
+        8.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        25
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        9.925516456195732,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        98.05087205881884,
+        407.3694861539933
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        6.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.6|0.1|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.791170738539858,
+        15.370100845472681,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        74.06879499025275,
+        154.16313510713948,
+        406.84395313342833
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.6|0.1|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        3.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        24
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        9.355934755395626,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        92.53346823157096,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        6.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.6|0.3|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        24,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        13.043005788544296,
+        22.989098492460737,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        128.81804597160033,
+        261.983121222126,
+        406.84395313342833
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.6|0.3|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.5,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        20
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.74594445782591,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        85.8535144747226,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        6.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.8|0.03|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.791170738539858,
+        19.642056737027556,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        72.35400671520472,
+        198.50583982445573,
+        407.3694861539933
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.8|0.03|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        3.0,
+        8.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        25
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        10.192153844992728,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        104.94731547042659,
+        407.3694861539933
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        6.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.8|0.1|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.791170738539858,
+        15.370100845472681,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        74.06879499025275,
+        154.16313510713948,
+        406.84395313342833
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.8|0.1|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        3.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        30,
+        24
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        10.05883515059423,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        101.49909376462271,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.8|0.3|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        24,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        13.043005788544296,
+        22.989098492460737,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        128.81804597160033,
+        261.983121222126,
+        406.84395313342833
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|0.8|0.3|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.5,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        20
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        9.821478039325587,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        95.98168993737484,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|1.2|0.03|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        8
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.791170738539858,
+        19.642056737027556,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        72.61248507377496,
+        198.50583982445573,
+        407.3694861539933
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|1.2|0.03|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        3.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        29,
+        25
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.044749683231337,
+        10.192153844992728,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        37.79907144207112,
+        105.3546603228437,
+        407.3694861539933
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|1.2|0.1|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        25,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.7201036262475125,
+        12.781127345232704,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        91.24587741871666,
+        132.12658893158414,
+        406.84395313342833
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|1.2|0.1|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        3.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        28,
+        23
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.044749683231337,
+        9.925516456195732,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        37.79907144207112,
+        98.05087205881884,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|1.2|0.3|connected_islands": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        24,
+        6
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        13.043005788544296,
+        29.709095236706467,
+        37.66218262395317
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        128.8180459716003,
+        321.78044050506037,
+        406.84395313342833
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "one_spine_conditioned_realization|all_phases|1.2|0.3|local_peaks": {
+      "n_fields": 30,
+      "truth_count_min_median_max": [
+        1.0,
+        8.0,
+        36.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        26,
+        20
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.044749683231337,
+        9.856505263823593,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        37.79907144207112,
+        96.36256068553097,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.6|0.03|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        10,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.835202996254027,
+        8.513678420623377,
+        10.192153844992728
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        72.35400671520472,
+        91.22202473561674,
+        110.09004275602878
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.6|0.03|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        8.0
+      ],
+      "count_nonempty_or_ge_2": [
+        11,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.705535861056303,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        87.01606440432309,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        6.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.6|0.1|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        10,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.912016177940994,
+        9.052085011466861,
+        10.192153844992728
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        93.47604506965142,
+        101.7830439128401,
+        110.09004275602878
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.6|0.1|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        11,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.705535861056303,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        87.01606440432309,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.6|0.3|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        7,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        13.043005788544296,
+        14.749503866561833,
+        16.45600194457937
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        128.81804597160033,
+        153.1747191882229,
+        177.53139240484546
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.6|0.3|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        7,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.705535861056303,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        87.01606440432309,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.8|0.03|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        10,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.835202996254027,
+        9.902198632876404,
+        12.969194269498782
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        72.35400671520472,
+        102.95445847215478,
+        133.55491022910485
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.8|0.03|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        8.0
+      ],
+      "count_nonempty_or_ge_2": [
+        11,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.705535861056303,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        87.01606440432309,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        6.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.8|0.1|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        10,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.912016177940994,
+        9.052085011466861,
+        10.192153844992728
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        93.47604506965142,
+        101.7830439128401,
+        110.09004275602878
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.8|0.1|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        1.0,
+        2.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        11,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.705535861056303,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        87.01606440432309,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.8|0.3|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        7,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        13.043005788544296,
+        14.749503866561833,
+        16.45600194457937
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        128.81804597160033,
+        153.1747191882229,
+        177.53139240484546
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|0.8|0.3|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        7,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.242640687119286,
+        8.705535861056303,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        39.69680191148473,
+        87.01606440432309,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|1.2|0.03|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "count_nonempty_or_ge_2": [
+        10,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        6.90796641566822,
+        9.938580342583501,
+        12.969194269498782
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        72.61248507377496,
+        103.0836976514399,
+        133.55491022910485
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|1.2|0.03|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        7.0
+      ],
+      "count_nonempty_or_ge_2": [
+        10,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.044749683231337,
+        8.609564196054258,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        37.79907144207112,
+        86.09815893444095,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|1.2|0.1|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        5.0
+      ],
+      "count_nonempty_or_ge_2": [
+        9,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        7.7201036262475125,
+        8.95612873562012,
+        10.192153844992728
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        91.24587741871666,
+        100.66796008737272,
+        110.09004275602878
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|1.2|0.1|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        2.0,
+        6.0
+      ],
+      "count_nonempty_or_ge_2": [
+        9,
+        7
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.044749683231337,
+        8.609564196054258,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        37.79907144207112,
+        86.09815893444095,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|1.2|0.3|connected_islands": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count_nonempty_or_ge_2": [
+        7,
+        2
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        13.043005788544296,
+        14.749503866561833,
+        16.45600194457937
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        128.8180459716003,
+        153.17471918822287,
+        177.53139240484546
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "one_spine_conditioned_realization|synthetic_bright_avoidance|1.2|0.3|local_peaks": {
+      "n_fields": 11,
+      "truth_count_min_median_max": [
+        1.0,
+        5.0,
+        14.0
+      ],
+      "peak_count_min_median_max": [
+        0.0,
+        1.0,
+        4.0
+      ],
+      "count_nonempty_or_ge_2": [
+        7,
+        5
+      ],
+      "nonmissing_peak_nn_min_median_max_arcsec": [
+        4.044749683231337,
+        8.609564196054258,
+        38.141840542899864
+      ],
+      "nonmissing_peak_nn_min_median_max_deprojected_pc": [
+        37.79907144207112,
+        86.09815893444095,
+        401.3845220017352
+      ],
+      "uncensored_above_beam_floor_count_min_median_max": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    }
+  }
+}

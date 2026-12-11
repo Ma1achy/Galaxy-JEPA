@@ -1,0 +1,94 @@
+{
+  "native_profile": "hst_archival",
+  "expected_sep_arcsec": 4.8,
+  "partial_pixel_flux": 0.5,
+  "cases": {
+    "wider_input": {
+      "input_px": 321,
+      "input_scale_arcsec": 0.08,
+      "legacy": {
+        "centroids_arcsec": [
+          -1.2233774633592471,
+          1.1651637794230607
+        ],
+        "separation_arcsec": 2.388541242782308,
+        "x_rms_arcsec": [
+          0.08118194518890837,
+          0.08261817925973707
+        ],
+        "in_frame_flux": 1.0000000053862632
+      },
+      "candidate": {
+        "centroids_arcsec": [
+          -2.464719334241744,
+          2.3352806653000315
+        ],
+        "separation_arcsec": 4.799999999541775,
+        "x_rms_arcsec": [
+          0.15907524447525226,
+          0.15907524320052915
+        ],
+        "in_frame_flux": 1.0000000314891522
+      },
+      "identical": false
+    },
+    "narrower_input": {
+      "input_px": 321,
+      "input_scale_arcsec": 0.03,
+      "legacy": {
+        "centroids_arcsec": [
+          -3.187591150880806,
+          3.1866028434357014
+        ],
+        "separation_arcsec": 6.374193994316507,
+        "x_rms_arcsec": [
+          0.19695661202689096,
+          0.19711374718376443
+        ],
+        "in_frame_flux": 1.000000050668151
+      },
+      "candidate": {
+        "centroids_arcsec": [
+          -2.400300232825807,
+          2.399699767369868
+        ],
+        "separation_arcsec": 4.800000000195675,
+        "x_rms_arcsec": [
+          0.14747592509517146,
+          0.1474759253991643
+        ],
+        "in_frame_flux": 1.0000000178670254
+      },
+      "identical": false
+    },
+    "matched_2x": {
+      "input_px": 512,
+      "input_scale_arcsec": 0.025,
+      "legacy": {
+        "centroids_arcsec": [
+          -2.3875412020057643,
+          2.412458797967501
+        ],
+        "separation_arcsec": 4.799999999973265,
+        "x_rms_arcsec": [
+          0.14674917233399906,
+          0.14674917155216397
+        ],
+        "in_frame_flux": 1.0000000343758915
+      },
+      "candidate": {
+        "centroids_arcsec": [
+          -2.3875412020057643,
+          2.412458797967501
+        ],
+        "separation_arcsec": 4.799999999973265,
+        "x_rms_arcsec": [
+          0.14674917233399906,
+          0.14674917155216397
+        ],
+        "in_frame_flux": 1.0000000343758915
+      },
+      "identical": true
+    }
+  }
+}

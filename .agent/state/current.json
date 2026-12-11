@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0039",
+  "experiment": "EXP-0044",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -299,7 +299,7 @@
     {
       "id": "compare-arm-width-and-association-clustering",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-spiral-arm-regularity"
       ],
@@ -309,7 +309,9 @@
         "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
         "docs/research/experiments/EXP-0035.md",
         "docs/research/experiments/EXP-0038.md",
-        "docs/research/experiments/EXP-0039.md"
+        "docs/research/experiments/EXP-0039.md",
+        "docs/research/experiments/EXP-0041.md",
+        "docs/research/experiments/EXP-0044.md"
       ]
     },
     {
@@ -328,13 +330,38 @@
     {
       "id": "audit-pre-attenuation-admission",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "isolate-diffuse-star-density-projection"
       ],
       "action": "Record unattenuated diffuse emission before transmission-dependent admission and early termination with identical observer paths. Compare selection, same-admitted attenuation, and width/texture by band against EXP-0036.",
       "artifacts": [
-        "docs/research/experiments/EXP-0036.md"
+        "docs/research/experiments/EXP-0036.md",
+        "docs/research/experiments/EXP-0040.md"
+      ]
+    },
+    {
+      "id": "validate-overlapping-emission-gpu",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "audit-pre-attenuation-admission"
+      ],
+      "action": "Reproject packed diffuse emitter plus dust in a test-only compute fixture. Compare conditional finite attenuation and visible absolute flux with the one-ray numerical control before promising a transport representation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0042.md"
+      ]
+    },
+    {
+      "id": "measure-field-d-source-recovery",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "compare-arm-width-and-association-clustering"
+      ],
+      "action": "Use the approved bounded real Halpha proxy for source-extraction and injection/recovery under empirically bracketing PSF widths. Report conditional completeness and masked comparisons before adjusting H II priors.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0044.md"
       ]
     }
   ]

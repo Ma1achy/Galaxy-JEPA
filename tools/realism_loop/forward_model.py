@@ -651,7 +651,7 @@ def build_instrument_psf_kernel(
 
 
 def _downsample_flux_conserving(img_hi: np.ndarray, out_px: int) -> np.ndarray:
-    """Resample 2D high-res image onto (out_px, out_px) conserving integrated total flux."""
+    """Resample 2D high-res image onto (out_px, out_px) on the same angular footprint, conserving integrated flux."""
     h_in, w_in = img_hi.shape
     if h_in == out_px and w_in == out_px:
         return img_hi.copy()
@@ -669,6 +669,43 @@ def _downsample_flux_conserving(img_hi: np.ndarray, out_px: int) -> np.ndarray:
     if abs(total_before) > 1e-12 and abs(total_after) > 1e-12:
         out *= total_before / total_after
     return out.astype(np.float32)
+
+
+def _integrate_detector_image(
+    image: np.ndarray, out_px: int, input_scale_arcsec: float, output_scale_arcsec: float,
+) -> np.ndarray:
+    """Integrate cell flux onto a centred, axis-aligned detector footprint.
+
+    Congruent fields keep the established calibrated sampling response. For
+    different footprints, grids share their geometric centre. Areas outside the
+    input have zero signal, and flux beyond the detector edge leaves the frame.
+    """
+    if not math.isfinite(input_scale_arcsec) or input_scale_arcsec <= 0.0:
+        raise ValueError("Input pixel scale must be finite and positive")
+    if not math.isfinite(output_scale_arcsec) or output_scale_arcsec <= 0.0:
+        raise ValueError("Output pixel scale must be finite and positive")
+
+    step = output_scale_arcsec / input_scale_arcsec
+    if not math.isfinite(step) or step <= 0.0:
+        raise ValueError("Detector pixel width on the input grid must be finite and positive")
+    height, width = image.shape
+    output_span = out_px * step
+    if math.isclose(height, output_span) and math.isclose(width, output_span):
+        # Congruent fields use the established calibrated sampling response.
+        return _downsample_flux_conserving(image, out_px)
+
+    def integrate_axis(samples: np.ndarray) -> np.ndarray:
+        size = samples.shape[0]
+        boundaries = np.clip((np.arange(out_px + 1) - out_px / 2) * step + size / 2, 0.0, size)
+        index = boundaries.astype(np.intp)
+        cumulative = np.concatenate(
+            (np.zeros_like(samples[:1], dtype=np.float64), np.cumsum(samples, axis=0, dtype=np.float64)),
+            axis=0,
+        )
+        integral = cumulative[index] + (boundaries - index)[:, None] * samples[np.minimum(index, size - 1)]
+        return np.diff(integral, axis=0)
+
+    return integrate_axis(integrate_axis(image).T).T.astype(np.float32)
 
 
 def generate_correlated_sky_noise(
@@ -753,17 +790,21 @@ def apply_mode_b_forward_model(
     """Pass a clean high-resolution Mode A linear render (C_in, H_hi, W_hi) in nMgy/px through
     a survey's Mode B forward model without modifying the input array.
 
-    Returns calibrated ``(C_survey, cutout_px, cutout_px)`` float32 cutout in the survey's native space.
+    Returns a calibrated ``(C_survey, cutout_px, cutout_px)`` float32 cutout at the survey's native
+    angular sampling. The grids are centred and axis-aligned. Source emission outside the
+    input footprint is zero and flux outside the detector footprint is excluded.
     """
     if survey_id not in SURVEY_PROFILES:
         raise KeyError(f"Unknown survey_id {survey_id!r}; known: {sorted(SURVEY_PROFILES)}")
+    if not math.isfinite(mode_a_pixel_scale_arcsec) or mode_a_pixel_scale_arcsec <= 0.0:
+        raise ValueError("Mode A pixel scale must be finite and positive")
     prof = SURVEY_PROFILES[survey_id]
     bands_db = registry_bands if registry_bands is not None else load_band_specs()
     gen = rng if isinstance(rng, np.random.Generator) else np.random.default_rng(rng)
 
     src = np.asarray(mode_a_chw, dtype=np.float32)
-    if src.ndim != 3:
-        raise ValueError(f"Expected 3D (C, H, W) Mode A array, got shape {src.shape}")
+    if src.ndim != 3 or not src.size:
+        raise ValueError(f"Expected a nonempty (C, H, W) Mode A array, got shape {src.shape}")
 
     n_bands = len(prof.band_ids)
     out_planes: list[np.ndarray] = []
@@ -783,8 +824,13 @@ def apply_mode_b_forward_model(
         blurred_hi = fftconvolve(np.maximum(src_plane, 0.0), psf_hi.astype(np.float64), mode="same")
         blurred_hi = np.maximum(blurred_hi, 0.0)
 
-        # 2. Flux-conserving WCS resampling onto the survey's pixel grid
-        resampled_nmgy = _downsample_flux_conserving(blurred_hi.astype(np.float32), prof.cutout_px)
+        # 2. Integrate onto the centred native grid at its actual angular sampling.
+        resampled_nmgy = _integrate_detector_image(
+            blurred_hi.astype(np.float32),
+            prof.cutout_px,
+            mode_a_pixel_scale_arcsec,
+            prof.pixel_scale_arcsec,
+        )
 
         # 3. Survey zero-point unit conversion + sky pedestal
         unit_scale = prof.nmgy_to_survey_unit[b_idx]
