@@ -1,0 +1,29 @@
+{
+  "receipt_sha256": "2077a41cb599b853865381ff140158fc7f556e715c2081a6e92ba58f3a60a261",
+  "windows": [
+    {
+      "centre": 15,
+      "strict_pixels": 36096,
+      "signed_total_residual": 108.72798581261397,
+      "absolute_total_residual": 1640.2609116214928,
+      "fraction_absolute_residual_in_top_100": 0.853848686222679,
+      "largest_pixel_xy": [
+        178,
+        12
+      ],
+      "largest_pixel_signed": -83.12032070988789
+    },
+    {
+      "centre": 33,
+      "strict_pixels": 34304,
+      "signed_total_residual": 260.666794192628,
+      "absolute_total_residual": 2852.0534281042637,
+      "fraction_absolute_residual_in_top_100": 0.445996115652193,
+      "largest_pixel_xy": [
+        25,
+        104
+      ],
+      "largest_pixel_signed": -68.53486871533096
+    }
+  ]
+}
