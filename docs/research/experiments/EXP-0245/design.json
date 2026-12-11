@@ -1,0 +1,32 @@
+{
+  "state": "preregistered manufactured CPU prefix stress test before calibration and held evaluation",
+  "source_context": "EXP-0241 one-veil aligned finite attenuation diagnostic; fresh synthetic cases only",
+  "scene_grid": {"fine_sample":0.05,"side":129,"detector_sample":0.10,"nominal_detector_psf_fwhm":0.30,
+                 "emitter_x_min":-1.75,"emitter_x_max":1.75,"emitter_x_step":0.05,
+                 "projected_sigma_x":0.055,"projected_sigma_y":0.105,"x_envelope_sigma":0.85,
+                 "ridge_y":[-0.30,0.30],"ridge_depth_half_range":0.65,"depth_bend_scale_x":0.19,
+                 "observer_world_z":[-4,4],"fixed_cuts_x":[0.0,0.5],"chart_centre_x":0.25},
+  "axes_convention": "orthographic x,y. Veil rotation is active R_y(ay) R_x(ax); test both z views. Lateral offsets relative to x=0.25. tau is infinite column at this veil centre.",
+  "screen_rows_fields": ["x","y","z","sx","sy","sz","rotation_x_rad","rotation_y_rad","central_infinite_tau"],
+  "calibration": [
+    {"id":"soft_pair","emitter_depth_sigma":0.035,"veils":[[0.0,0.0,-0.08,1.5,1.15,0.13,0.08,0.12,0.66],[0.1,0.07,0.19,1.3,1.05,0.11,-0.11,-0.16,0.78]]},
+    {"id":"oblique_pair","emitter_depth_sigma":0.05,"veils":[[-0.10,0.15,-0.13,1.3,0.95,0.18,-0.21,0.27,0.85],[0.12,-0.10,0.16,1.15,1.15,0.13,0.24,-0.22,0.75]]}
+  ],
+  "held": [
+    {"id":"separated_diffuse_pair","emitter_depth_sigma":0.055,"veils":[[-0.04,0.04,-0.30,1.45,1.05,0.16,0.17,0.15,0.52],[0.12,0.0,0.29,1.25,0.95,0.20,-0.12,-0.18,0.47]]},
+    {"id":"compact_thick_pair","emitter_depth_sigma":0.16,"veils":[[0.05,-0.06,-0.085,1.35,0.85,0.064,0.09,0.17,1.85],[-0.08,0.07,0.10,1.15,1.02,0.074,-0.15,-0.20,1.6]]},
+    {"id":"crowded_triple","emitter_depth_sigma":0.087,"veils":[[0.06,0.09,-0.18,1.30,0.94,0.105,0.25,0.25,1.0],[-0.12,0.01,0.0,1.2,1.15,0.12,-0.11,-0.22,0.92],[0.10,-0.10,0.17,1.23,0.95,0.15,-0.23,0.18,0.9]]},
+    {"id":"competing_oblique_widths","emitter_depth_sigma":0.075,"veils":[[-0.14,0.08,-0.22,1.30,0.92,0.078,0.34,0.38,0.83],[0.19,0.02,0.22,1.34,1.35,0.24,-0.29,-0.32,1.03]]}
+  ],
+  "candidate": {"owner_trigger_multipliers":[1.0,1.5,2.0,2.5,3.0,4.0],"minimum_effective_pair_score":0.008,
+                "maximum_corrected_owner_terms_per_emitter":2,"maximum_corrected_fraction_of_emitters":0.22,
+                "score":"at emitter centroid conservative depth eligibility using projected covariance slope, then rank |mean column fraction - legacy prefix bit| times local full tau, with stable owner ID ties",
+                "cube":"rank once across both eye signs by maximum score. Replace eligible prefix terms individually, keep distal terms 0/full according to centre order. No additive duplication.",
+                "five":"five Gauss-Hermite emission-depth nodes with shared z across all corrected owner terms before exp of the summed prefix",
+                "one":"same selected owner terms and budget, conditional mean of each column before exp of summed prefix",
+                "calibration_rule":"smallest trigger multiplier within 0.0001 absolute relative L1 of minimum worst calibration five-node error, then freeze before held"},
+  "controls": {"legacy":"contributing opaque owners sorted by site depth key, equal key opacity first; optical owner count remains exact",
+               "tie_only":"average whole-column attenuation factor for exactly tied rows only","exact":"joint quadrature 160 nodes over all finite columns sharing each emission depth; 96-node convergence check; source and screen budgets and zero-opacity panels matched"},
+  "fixed_detector_roi": {"world_x":[-0.25,0.75],"world_y":[-1.3,1.3],"max_relative_L1":0.01},
+  "no_observed_data":true,"no_gpu":true
+}

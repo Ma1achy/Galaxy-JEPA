@@ -1,0 +1,421 @@
+{
+  "boundary_synthetic_checks": {
+    "tile_count_exact": {
+      "host_encode": true,
+      "bounded_demand": [
+        256,
+        512,
+        256
+      ],
+      "exact_demand": [
+        256,
+        512,
+        256
+      ],
+      "fallback": 0,
+      "collector_groups": 1,
+      "select_groups": 256,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "tile_count_plus_one": {
+      "host_encode": true,
+      "bounded_demand": [
+        257,
+        514,
+        257
+      ],
+      "exact_demand": [
+        257,
+        514,
+        257
+      ],
+      "fallback": 1,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "record_count_exact": {
+      "host_encode": true,
+      "bounded_demand": [
+        256,
+        1048576,
+        1048320
+      ],
+      "exact_demand": [
+        256,
+        1048576,
+        1048320
+      ],
+      "fallback": 0,
+      "collector_groups": 64,
+      "select_groups": 256,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "record_count_plus_one": {
+      "host_encode": true,
+      "bounded_demand": [
+        256,
+        1048577,
+        1048320
+      ],
+      "exact_demand": [
+        256,
+        1048577,
+        1048320
+      ],
+      "fallback": 1,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "staged_exact_independent_small_capacity": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        9,
+        8
+      ],
+      "exact_demand": [
+        1,
+        9,
+        8
+      ],
+      "fallback": 0,
+      "collector_groups": 1,
+      "select_groups": 1,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "staged_plus_one_independent_small_capacity": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        10,
+        9
+      ],
+      "exact_demand": [
+        1,
+        10,
+        9
+      ],
+      "fallback": 1,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "per_tile_capacity_exact": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        4097,
+        4096
+      ],
+      "exact_demand": [
+        1,
+        4097,
+        4096
+      ],
+      "fallback": 0,
+      "collector_groups": 65,
+      "select_groups": 1,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "per_tile_capacity_plus_one": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        4098,
+        4097
+      ],
+      "exact_demand": [
+        1,
+        4098,
+        4097
+      ],
+      "fallback": 1,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "active_slots_exact": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        2,
+        1
+      ],
+      "exact_demand": [
+        1,
+        2,
+        1
+      ],
+      "fallback": 0,
+      "collector_groups": 8192,
+      "select_groups": 1,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "active_slots_plus_one": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        2,
+        1
+      ],
+      "exact_demand": [
+        1,
+        2,
+        1
+      ],
+      "fallback": 1,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "screen_count_exact": {
+      "host_encode": true,
+      "bounded_demand": [
+        0,
+        0,
+        0
+      ],
+      "exact_demand": [
+        0,
+        0,
+        0
+      ],
+      "fallback": 0,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "screen_count_plus_one": {
+      "host_encode": false
+    },
+    "native_end_inclusive": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        5,
+        4
+      ],
+      "exact_demand": [
+        1,
+        5,
+        4
+      ],
+      "fallback": 0,
+      "collector_groups": 1,
+      "select_groups": 1,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "native_end_overrun": {
+      "host_encode": true,
+      "bounded_demand": [
+        1,
+        5,
+        4
+      ],
+      "exact_demand": [
+        1,
+        5,
+        4
+      ],
+      "fallback": 1,
+      "collector_groups": 0,
+      "select_groups": 0,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": false
+    },
+    "nonmonotone_offsets_outside_prefix_invariant": {
+      "host_encode": true,
+      "bounded_demand": [
+        2,
+        8,
+        6
+      ],
+      "exact_demand": [
+        2,
+        8,
+        6
+      ],
+      "fallback": 0,
+      "collector_groups": 1,
+      "select_groups": 2,
+      "initial_commit_groups": 0,
+      "raw_interval_overlap": true
+    }
+  },
+  "recorded_EXP0228_not_integrated_coverage": {
+    "none-packed-valid": {
+      "legacy_frame_frame_header": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pressure_tiles": 0,
+      "eligible_records": 0,
+      "staged_words": 0,
+      "would_fit_candidate_pool_counters": true,
+      "tiles_remaining": 256,
+      "records_remaining": 1048576,
+      "words_remaining": 1048576,
+      "stock_restored_exactly": true,
+      "accepted_distinct_from_stock": false,
+      "prior_fixture_commit_groups": 0
+    },
+    "normal-packed-valid": {
+      "legacy_frame_frame_header": [
+        523,
+        1,
+        1,
+        0,
+        31,
+        1,
+        1,
+        0,
+        31,
+        1,
+        1,
+        0,
+        0,
+        31,
+        127236,
+        126976
+      ],
+      "pressure_tiles": 31,
+      "eligible_records": 127236,
+      "staged_words": 126976,
+      "would_fit_candidate_pool_counters": true,
+      "tiles_remaining": 225,
+      "records_remaining": 921340,
+      "words_remaining": 921600,
+      "stock_restored_exactly": true,
+      "accepted_distinct_from_stock": true,
+      "prior_fixture_commit_groups": 31
+    },
+    "settled-packed-valid": {
+      "legacy_frame_frame_header": [
+        523,
+        1,
+        1,
+        0,
+        210,
+        1,
+        1,
+        0,
+        210,
+        1,
+        1,
+        0,
+        0,
+        210,
+        865158,
+        860160
+      ],
+      "pressure_tiles": 210,
+      "eligible_records": 865158,
+      "staged_words": 860160,
+      "would_fit_candidate_pool_counters": true,
+      "tiles_remaining": 46,
+      "records_remaining": 183418,
+      "words_remaining": 188416,
+      "stock_restored_exactly": true,
+      "accepted_distinct_from_stock": true,
+      "prior_fixture_commit_groups": 210
+    },
+    "normal-packed-malformed": {
+      "legacy_frame_frame_header": [
+        523,
+        1,
+        1,
+        0,
+        31,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        31,
+        127236,
+        126976
+      ],
+      "pressure_tiles": 31,
+      "eligible_records": 127236,
+      "staged_words": 126976,
+      "would_fit_candidate_pool_counters": true,
+      "tiles_remaining": 225,
+      "records_remaining": 921340,
+      "words_remaining": 921600,
+      "stock_restored_exactly": true,
+      "accepted_distinct_from_stock": false,
+      "prior_fixture_commit_groups": 0
+    },
+    "normal-packed-short-capacity": {
+      "legacy_frame_frame_header": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        31,
+        127236,
+        126976
+      ],
+      "pressure_tiles": 31,
+      "eligible_records": 127236,
+      "staged_words": 126976,
+      "would_fit_candidate_pool_counters": true,
+      "tiles_remaining": 225,
+      "records_remaining": 921340,
+      "words_remaining": 921600,
+      "stock_restored_exactly": true,
+      "accepted_distinct_from_stock": false,
+      "prior_fixture_commit_groups": 0
+    }
+  },
+  "archived_clean_rows_checked": 135377,
+  "max_archived_record_fields": [
+    4448,
+    19091,
+    65530,
+    0
+  ],
+  "candidate_full_fixed_scratch_bytes": 12860496,
+  "nominal_budget_words_together_unattainable": 256,
+  "notes": "Source prefix produced offsets are monotone; only synthetic malformed distant nonmonotonicity violates the local guard."
+}

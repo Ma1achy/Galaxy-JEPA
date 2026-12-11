@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0245",
+  "experiment": "EXP-0250",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2497,25 +2497,25 @@
     {
       "id": "quantify-overflow-production-fallback",
       "role": "architecture-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "prepare-opt-in-production-overflow"
       ],
       "action": "Audit attempted versus applied repairs, fixed capacity and whole-frame fallback coverage before frozen benchmarks. Independently review the pinned code and lifecycle.",
       "artifacts": [
-        "docs/research/experiments/EXP-0238/README.md"
+        "docs/research/experiments/EXP-0243/REVIEW.md"
       ]
     },
     {
       "id": "test-multiveil-oblique-prefix",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-exact-bounded-embedded-opacity"
       ],
       "action": "Preregister independent multi-owner opacity and oblique emitter controls, compare bounded one- and five-node prefix budgets with converged finite columns, then select the appropriate native experiment.",
       "artifacts": [
-        "docs/research/experiments/EXP-0241/README.md"
+        "docs/research/experiments/EXP-0245/README.md"
       ]
     },
     {
@@ -2533,25 +2533,73 @@
     {
       "id": "validate-multibeam-stellar-attribution",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-resolved-compact-source-evidence"
       ],
       "action": "On new manufactured injections test fixed 52/104 pc support, aperture growth and marked pair counts. Preserve observational abstention when blends and hierarchical sources are indistinguishable.",
       "artifacts": [
-        "docs/research/experiments/EXP-0242/README.md"
+        "docs/research/experiments/EXP-0246/README.md"
       ]
     },
     {
       "id": "time-exact-short-tile-sort-native",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "prepare-opt-in-production-overflow"
       ],
       "action": "Check the pinned ABI and exact outputs under mixed short and remaining tile cohorts. Time matched alternating native stages with router costs in full. Preserve stock sort and avoid assuming benefit on dense views.",
       "artifacts": [
-        "docs/research/experiments/EXP-0244/README.md"
+        "docs/research/experiments/EXP-0247/README.md"
+      ]
+    },
+    {
+      "id": "test-opacity-overlap-budget",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "test-multiveil-oblique-prefix"
+      ],
+      "action": "Preregister an ROI-independent score and report exact prefix accuracy, opacity ownership and operation budget on new multi-veil scenes.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0245/README.md"
+      ]
+    },
+    {
+      "id": "expose-overflow-validation-debug-status",
+      "role": "architecture-critic",
+      "status": "pending",
+      "after": [
+        "quantify-overflow-production-fallback"
+      ],
+      "action": "Isolate an opt-in status for applied, rejected and empty repair with no forced waits or readback in default mode. Begin with exact host and ownership checks.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0243/REVIEW.md"
+      ]
+    },
+    {
+      "id": "integrate-opt-in-short-sort-native",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "time-exact-short-tile-sort-native"
+      ],
+      "action": "Isolate the live renderer wide-ABI option and test unchanged sorted/raster outputs, resize, ability to disable, dense workloads and full-frame behavior.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0247/README.md"
+      ]
+    },
+    {
+      "id": "validate-resolved-source-resolution",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "validate-multibeam-stellar-attribution"
+      ],
+      "action": "Find already admitted calibrated inputs supporting smaller physical beams, or separate 13/26/52 pc resolution and observable equivalence using new manufactured controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0246/README.md"
       ]
     }
   ]

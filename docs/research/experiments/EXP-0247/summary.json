@@ -1,0 +1,145 @@
+{
+  "s4-hii": {
+    "jobs": 8160,
+    "short": 7851,
+    "stock_ms": {
+      "median": 1.3814795000000002,
+      "minimum": 1.119333,
+      "maximum": 1.768292
+    },
+    "routed_total_ms": {
+      "median": 0.501625,
+      "minimum": 0.402375,
+      "maximum": 0.595708
+    },
+    "routed_minus_stock_AB_BA_ms": {
+      "median": -0.886625,
+      "minimum": -1.179042,
+      "maximum": -0.715666
+    },
+    "percent": -63.68929108249526,
+    "components": {
+      "router": {
+        "median": 0.0034584999999999998,
+        "minimum": 0.002917,
+        "maximum": 0.009083
+      },
+      "short": {
+        "median": 0.409771,
+        "minimum": 0.327458,
+        "maximum": 0.485042
+      },
+      "large": {
+        "median": 0.085979,
+        "minimum": 0.071416,
+        "maximum": 0.104792
+      }
+    }
+  },
+  "s4-dust": {
+    "jobs": 8160,
+    "short": 1443,
+    "stock_ms": {
+      "median": 1.4987085,
+      "minimum": 1.498208,
+      "maximum": 1.502166
+    },
+    "routed_total_ms": {
+      "median": 1.387146,
+      "minimum": 1.383709,
+      "maximum": 1.389125
+    },
+    "routed_minus_stock_AB_BA_ms": {
+      "median": -0.1132915,
+      "minimum": -0.116041,
+      "maximum": -0.109667
+    },
+    "percent": -7.443909205826216,
+    "components": {
+      "router": {
+        "median": 0.0038125,
+        "minimum": 0.002917,
+        "maximum": 0.008042
+      },
+      "short": {
+        "median": 0.0723335,
+        "minimum": 0.071792,
+        "maximum": 0.076
+      },
+      "large": {
+        "median": 1.3081464999999999,
+        "minimum": 1.304166,
+        "maximum": 1.312917
+      }
+    }
+  },
+  "s5-pole": {
+    "jobs": 8160,
+    "short": 7264,
+    "stock_ms": {
+      "median": 1.196229,
+      "minimum": 1.192667,
+      "maximum": 1.227167
+    },
+    "routed_total_ms": {
+      "median": 0.5084795,
+      "minimum": 0.501208,
+      "maximum": 0.513917
+    },
+    "routed_minus_stock_AB_BA_ms": {
+      "median": -0.687229,
+      "minimum": -0.725959,
+      "maximum": -0.682291
+    },
+    "percent": -57.49313049591676,
+    "components": {
+      "router": {
+        "median": 0.0032500000000000003,
+        "minimum": 0.002917,
+        "maximum": 0.0075
+      },
+      "short": {
+        "median": 0.321125,
+        "minimum": 0.320875,
+        "maximum": 0.325833
+      },
+      "large": {
+        "median": 0.180292,
+        "minimum": 0.176333,
+        "maximum": 0.185375
+      }
+    }
+  },
+  "s5-pillars": {
+    "jobs": 8160,
+    "short": 0,
+    "stock_ms": {
+      "median": 2.6635834999999997,
+      "minimum": 2.661583,
+      "maximum": 2.713166
+    },
+    "routed_total_ms": {
+      "median": 2.6821875,
+      "minimum": 2.675625,
+      "maximum": 2.707541
+    },
+    "routed_minus_stock_AB_BA_ms": {
+      "median": 0.018791500000000003,
+      "minimum": -0.037249,
+      "maximum": 0.044084
+    },
+    "percent": 0.6984575478861554,
+    "components": {
+      "router": {
+        "median": 0.00325,
+        "minimum": 0.003,
+        "maximum": 0.003959
+      },
+      "large": {
+        "median": 2.674771,
+        "minimum": 2.667875,
+        "maximum": 2.69975
+      }
+    }
+  }
+}

@@ -1,0 +1,2137 @@
+{
+  "protocol_sha256": "702df5d0a17d211dcab5bca953c224aacf783903c6d57f0f8b37a222153151f5",
+  "source_sha256": "c6087f479b81ebcbe129ebde8acf9e3dcc0d73bc20bba1ec86bf19775e34e349",
+  "num_stamps": {
+    "train": 1024,
+    "calibration": 1280,
+    "held": 2048
+  },
+  "bounded_invariants": {
+    "native_fraction_error": 6.407097075111778e-13,
+    "coarse_fraction_error": 2.494451312173851e-10,
+    "centroid_error_pc": 1.4456432905123567e-10,
+    "analytic_covariance_pair_max_Frobenius_pc2": 9.646648066153113e-13,
+    "identical_maps_and_ownership_pair_feature_count": 544
+  },
+  "blank_background": {
+    "held_fine_sigma_p10_p50_p90": [
+      2.2264621608781785,
+      2.4235326948530327,
+      2.6494913630691133
+    ],
+    "held_coarse_sigma_p10_p50_p90": [
+      0.1579045441582778,
+      0.22512680200336085,
+      0.33574517218084743
+    ]
+  },
+  "oversampling": {
+    "fine_FWHM_pc": 52,
+    "coarse_FWHM_pc": 104,
+    "pixel_pc": 12.69
+  },
+  "held_ground_truth": {
+    "single": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        0,
+        0,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        975.2618476409392,
+        975.2618476409392,
+        975.2618476409392
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        1002.1011976409375,
+        1002.1011976409386,
+        1002.1011976409395
+      ]
+    },
+    "smooth_diffuse": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        0,
+        0,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        3626.086037980006,
+        5279.985573228087,
+        7756.474213882024
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        3651.851813979999,
+        5305.75134922807,
+        7782.239989881686
+      ]
+    },
+    "association": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        2375,
+        322,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        1949.0999112645566,
+        2831.210647818662,
+        4268.020119642856
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        1975.9392612645574,
+        2858.049997818659,
+        4294.859469642855
+      ]
+    },
+    "same_covariance_diffuse": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        0,
+        0,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        1949.0999112645566,
+        2831.210647818662,
+        4268.020119642857
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        1974.8656872645543,
+        2856.976423818659,
+        4293.7858956428445
+      ]
+    },
+    "blend": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        147,
+        27,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        1234.3961100360027,
+        1994.6608091750827,
+        3548.0521501844814
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        1261.2354600360015,
+        2021.5001591750824,
+        3574.891500184479
+      ]
+    },
+    "point_leakage": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        0,
+        0,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        2105.608476108975,
+        3121.8706546448548,
+        4656.864468946671
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        2132.0065671689067,
+        3148.1781578884757,
+        4683.1155246565395
+      ]
+    },
+    "same_photons_owned": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        0,
+        0,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        2105.608476108975,
+        3121.8706546448548,
+        4656.864468946671
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        2132.0065671689067,
+        3148.1781578884757,
+        4683.1155246565395
+      ]
+    },
+    "blank": {
+      "ground_pairs_52_to_104_104_to_208_208_to_416_pc": [
+        0,
+        0,
+        0
+      ],
+      "continuous_trace_covariance_pc2_q10_q50_q90": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampled_trace_covariance_pc2_q10_q50_q90": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "held_conditions": [
+    {
+      "nominal_flux": 160.0,
+      "crowded": false,
+      "detection_threshold": 289.12962741420733,
+      "blank_pair_aperture_correlation": 0.812539803417311,
+      "scorers": {
+        "aperture": {
+          "training_detected": 8,
+          "calibration_detected_by_class": {
+            "single point": 0,
+            "diffuse": 1,
+            "association": 0,
+            "blend": 2,
+            "compact/diffuse mixture": 0
+          },
+          "case_counts": {
+            "single": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 3,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 3,
+              "not_detected": 61,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 2,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 2,
+              "not_detected": 62,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 2,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 2,
+              "not_detected": 62,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "multibeam joint": {
+          "training_detected": 8,
+          "calibration_detected_by_class": {
+            "single point": 0,
+            "diffuse": 1,
+            "association": 0,
+            "blend": 2,
+            "compact/diffuse mixture": 0
+          },
+          "case_counts": {
+            "single": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 3,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 3,
+              "not_detected": 61,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 2,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 2,
+              "not_detected": 62,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 2,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 2,
+              "not_detected": 62,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "with pair marks": {
+          "training_detected": 8,
+          "calibration_detected_by_class": {
+            "single point": 0,
+            "diffuse": 1,
+            "association": 0,
+            "blend": 2,
+            "compact/diffuse mixture": 0
+          },
+          "case_counts": {
+            "single": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 3,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 3,
+              "not_detected": 61,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 1,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 1,
+              "not_detected": 63,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 2,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 2,
+              "not_detected": 62,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 2,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 2,
+              "not_detected": 62,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        }
+      }
+    },
+    {
+      "nominal_flux": 160.0,
+      "crowded": true,
+      "detection_threshold": 440.41402409525307,
+      "blank_pair_aperture_correlation": 0.9348049570319058,
+      "scorers": {
+        "aperture": {
+          "training_detected": 30,
+          "calibration_detected_by_class": {
+            "single point": 3,
+            "diffuse": 8,
+            "association": 1,
+            "blend": 2,
+            "compact/diffuse mixture": 4
+          },
+          "case_counts": {
+            "single": {
+              "detected": 9,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 9,
+              "detected_empty": 0,
+              "not_detected": 55,
+              "contains_true": 9,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 8,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 8,
+              "detected_empty": 0,
+              "not_detected": 56,
+              "contains_true": 8,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 9,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 9,
+              "detected_empty": 0,
+              "not_detected": 55,
+              "contains_true": 9,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 12,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 12,
+              "detected_empty": 0,
+              "not_detected": 52,
+              "contains_true": 12,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 11,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 11,
+              "detected_empty": 0,
+              "not_detected": 53,
+              "contains_true": 11,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 6,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 6,
+              "detected_empty": 0,
+              "not_detected": 58,
+              "contains_true": 6,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 6,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 6,
+              "detected_empty": 0,
+              "not_detected": 58,
+              "contains_true": 6,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "multibeam joint": {
+          "training_detected": 30,
+          "calibration_detected_by_class": {
+            "single point": 3,
+            "diffuse": 8,
+            "association": 1,
+            "blend": 2,
+            "compact/diffuse mixture": 4
+          },
+          "case_counts": {
+            "single": {
+              "detected": 9,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 9,
+              "detected_empty": 0,
+              "not_detected": 55,
+              "contains_true": 9,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 8,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 8,
+              "detected_empty": 0,
+              "not_detected": 56,
+              "contains_true": 8,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 9,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 9,
+              "detected_empty": 0,
+              "not_detected": 55,
+              "contains_true": 9,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 12,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 12,
+              "detected_empty": 0,
+              "not_detected": 52,
+              "contains_true": 12,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 11,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 11,
+              "detected_empty": 0,
+              "not_detected": 53,
+              "contains_true": 11,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 6,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 6,
+              "detected_empty": 0,
+              "not_detected": 58,
+              "contains_true": 6,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 6,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 6,
+              "detected_empty": 0,
+              "not_detected": 58,
+              "contains_true": 6,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "with pair marks": {
+          "training_detected": 30,
+          "calibration_detected_by_class": {
+            "single point": 3,
+            "diffuse": 8,
+            "association": 1,
+            "blend": 2,
+            "compact/diffuse mixture": 4
+          },
+          "case_counts": {
+            "single": {
+              "detected": 9,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 9,
+              "detected_empty": 0,
+              "not_detected": 55,
+              "contains_true": 9,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 8,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 8,
+              "detected_empty": 0,
+              "not_detected": 56,
+              "contains_true": 8,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 9,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 9,
+              "detected_empty": 0,
+              "not_detected": 55,
+              "contains_true": 9,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 12,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 12,
+              "detected_empty": 0,
+              "not_detected": 52,
+              "contains_true": 12,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 11,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 11,
+              "detected_empty": 0,
+              "not_detected": 53,
+              "contains_true": 11,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 6,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 6,
+              "detected_empty": 0,
+              "not_detected": 58,
+              "contains_true": 6,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 6,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 6,
+              "detected_empty": 0,
+              "not_detected": 58,
+              "contains_true": 6,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        }
+      }
+    },
+    {
+      "nominal_flux": 1600.0,
+      "crowded": false,
+      "detection_threshold": 271.3144846575202,
+      "blank_pair_aperture_correlation": 0.7137260460453514,
+      "scorers": {
+        "aperture": {
+          "training_detected": 224,
+          "calibration_detected_by_class": {
+            "single point": 40,
+            "diffuse": 80,
+            "association": 40,
+            "blend": 40,
+            "compact/diffuse mixture": 80
+          },
+          "case_counts": {
+            "single": {
+              "detected": 64,
+              "unique_and_correct": 20,
+              "unique_and_wrong": 1,
+              "compatible_multiple": 42,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 62,
+              "n": 64,
+              "correct_interval": [
+                0.21231066539482285,
+                0.43392335702747803
+              ],
+              "wrong_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 27,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 27,
+              "detected_empty": 10,
+              "not_detected": 0,
+              "contains_true": 54,
+              "n": 64,
+              "correct_interval": [
+                0.3086978247434577,
+                0.5438996845991676
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 1,
+              "compatible_multiple": 62,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 59,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 2,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 62,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 64,
+              "n": 64,
+              "correct_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 1,
+              "compatible_multiple": 62,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 59,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ]
+            },
+            "point_leakage": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 6,
+              "compatible_multiple": 57,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 57,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 6,
+              "compatible_multiple": 57,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 57,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "multibeam joint": {
+          "training_detected": 224,
+          "calibration_detected_by_class": {
+            "single point": 40,
+            "diffuse": 80,
+            "association": 40,
+            "blend": 40,
+            "compact/diffuse mixture": 80
+          },
+          "case_counts": {
+            "single": {
+              "detected": 64,
+              "unique_and_correct": 59,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 59,
+              "n": 64,
+              "correct_interval": [
+                0.8298046264583742,
+                0.9661688230914488
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 28,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 28,
+              "detected_empty": 8,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.3229400970440336,
+                0.5591379104300667
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 1,
+              "compatible_multiple": 63,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 62,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 64,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 64,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 64,
+              "unique_and_correct": 1,
+              "unique_and_wrong": 6,
+              "compatible_multiple": 54,
+              "detected_empty": 3,
+              "not_detected": 0,
+              "contains_true": 54,
+              "n": 64,
+              "correct_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ],
+              "wrong_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ]
+            },
+            "point_leakage": {
+              "detected": 64,
+              "unique_and_correct": 1,
+              "unique_and_wrong": 3,
+              "compatible_multiple": 59,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 60,
+              "n": 64,
+              "correct_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ],
+              "wrong_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 64,
+              "unique_and_correct": 1,
+              "unique_and_wrong": 3,
+              "compatible_multiple": 59,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 60,
+              "n": 64,
+              "correct_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ],
+              "wrong_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "with pair marks": {
+          "training_detected": 224,
+          "calibration_detected_by_class": {
+            "single point": 40,
+            "diffuse": 80,
+            "association": 40,
+            "blend": 40,
+            "compact/diffuse mixture": 80
+          },
+          "case_counts": {
+            "single": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 4,
+              "compatible_multiple": 55,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 55,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.024571201396618614,
+                0.14997485092208349
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 18,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 43,
+              "detected_empty": 3,
+              "not_detected": 0,
+              "contains_true": 61,
+              "n": 64,
+              "correct_interval": [
+                0.18593372333728053,
+                0.40133930282207053
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 2,
+              "compatible_multiple": 52,
+              "detected_empty": 10,
+              "not_detected": 0,
+              "contains_true": 46,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 1,
+              "unique_and_wrong": 3,
+              "compatible_multiple": 57,
+              "detected_empty": 3,
+              "not_detected": 0,
+              "contains_true": 58,
+              "n": 64,
+              "correct_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ],
+              "wrong_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ]
+            },
+            "blend": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 5,
+              "compatible_multiple": 54,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 47,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0338311769085512,
+                0.1701953735416258
+              ]
+            },
+            "point_leakage": {
+              "detected": 64,
+              "unique_and_correct": 6,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 54,
+              "detected_empty": 4,
+              "not_detected": 0,
+              "contains_true": 60,
+              "n": 64,
+              "correct_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 64,
+              "unique_and_correct": 6,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 54,
+              "detected_empty": 4,
+              "not_detected": 0,
+              "contains_true": 60,
+              "n": 64,
+              "correct_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        }
+      }
+    },
+    {
+      "nominal_flux": 1600.0,
+      "crowded": true,
+      "detection_threshold": 682.3630163658231,
+      "blank_pair_aperture_correlation": 0.9560678079278507,
+      "scorers": {
+        "aperture": {
+          "training_detected": 224,
+          "calibration_detected_by_class": {
+            "single point": 40,
+            "diffuse": 80,
+            "association": 40,
+            "blend": 40,
+            "compact/diffuse mixture": 80
+          },
+          "case_counts": {
+            "single": {
+              "detected": 64,
+              "unique_and_correct": 32,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 25,
+              "detected_empty": 7,
+              "not_detected": 0,
+              "contains_true": 57,
+              "n": 64,
+              "correct_interval": [
+                0.3810209474394732,
+                0.6189790525605268
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 24,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 31,
+              "detected_empty": 9,
+              "not_detected": 0,
+              "contains_true": 55,
+              "n": 64,
+              "correct_interval": [
+                0.266659801788249,
+                0.49749621315995163
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 64,
+              "unique_and_correct": 2,
+              "unique_and_wrong": 1,
+              "compatible_multiple": 61,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 57,
+              "n": 64,
+              "correct_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ],
+              "wrong_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 5,
+              "unique_and_wrong": 3,
+              "compatible_multiple": 56,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 58,
+              "n": 64,
+              "correct_interval": [
+                0.0338311769085512,
+                0.1701953735416258
+              ],
+              "wrong_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ]
+            },
+            "blend": {
+              "detected": 64,
+              "unique_and_correct": 2,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 60,
+              "detected_empty": 2,
+              "not_detected": 0,
+              "contains_true": 62,
+              "n": 64,
+              "correct_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 64,
+              "unique_and_correct": 7,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 55,
+              "detected_empty": 2,
+              "not_detected": 0,
+              "contains_true": 61,
+              "n": 64,
+              "correct_interval": [
+                0.054001133444168986,
+                0.20898641326895787
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 64,
+              "unique_and_correct": 7,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 55,
+              "detected_empty": 2,
+              "not_detected": 0,
+              "contains_true": 61,
+              "n": 64,
+              "correct_interval": [
+                0.054001133444168986,
+                0.20898641326895787
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "multibeam joint": {
+          "training_detected": 224,
+          "calibration_detected_by_class": {
+            "single point": 40,
+            "diffuse": 80,
+            "association": 40,
+            "blend": 40,
+            "compact/diffuse mixture": 80
+          },
+          "case_counts": {
+            "single": {
+              "detected": 64,
+              "unique_and_correct": 8,
+              "unique_and_wrong": 3,
+              "compatible_multiple": 50,
+              "detected_empty": 3,
+              "not_detected": 0,
+              "contains_true": 58,
+              "n": 64,
+              "correct_interval": [
+                0.06472242663330569,
+                0.22774561821129607
+              ],
+              "wrong_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 23,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 31,
+              "detected_empty": 10,
+              "not_detected": 0,
+              "contains_true": 54,
+              "n": 64,
+              "correct_interval": [
+                0.25288402291452006,
+                0.48179149390220566
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 6,
+              "compatible_multiple": 56,
+              "detected_empty": 2,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 2,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 62,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "blend": {
+              "detected": 64,
+              "unique_and_correct": 7,
+              "unique_and_wrong": 1,
+              "compatible_multiple": 55,
+              "detected_empty": 1,
+              "not_detected": 0,
+              "contains_true": 60,
+              "n": 64,
+              "correct_interval": [
+                0.054001133444168986,
+                0.20898641326895787
+              ],
+              "wrong_interval": [
+                0.002763541923337609,
+                0.08334101600093971
+              ]
+            },
+            "point_leakage": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 6,
+              "compatible_multiple": 58,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 6,
+              "compatible_multiple": 58,
+              "detected_empty": 0,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.043678252585199265,
+                0.1898287959964527
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        },
+        "with pair marks": {
+          "training_detected": 224,
+          "calibration_detected_by_class": {
+            "single point": 40,
+            "diffuse": 80,
+            "association": 40,
+            "blend": 40,
+            "compact/diffuse mixture": 80
+          },
+          "case_counts": {
+            "single": {
+              "detected": 64,
+              "unique_and_correct": 8,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 50,
+              "detected_empty": 6,
+              "not_detected": 0,
+              "contains_true": 58,
+              "n": 64,
+              "correct_interval": [
+                0.06472242663330569,
+                0.22774561821129607
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "smooth_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 12,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 47,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 59,
+              "n": 64,
+              "correct_interval": [
+                0.11064643172948965,
+                0.29974360564101177
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "association": {
+              "detected": 64,
+              "unique_and_correct": 2,
+              "unique_and_wrong": 2,
+              "compatible_multiple": 55,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 55,
+              "n": 64,
+              "correct_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ],
+              "wrong_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ]
+            },
+            "same_covariance_diffuse": {
+              "detected": 64,
+              "unique_and_correct": 3,
+              "unique_and_wrong": 3,
+              "compatible_multiple": 55,
+              "detected_empty": 3,
+              "not_detected": 0,
+              "contains_true": 57,
+              "n": 64,
+              "correct_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ],
+              "wrong_interval": [
+                0.01606901678629341,
+                0.12899653740093375
+              ]
+            },
+            "blend": {
+              "detected": 64,
+              "unique_and_correct": 4,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 57,
+              "detected_empty": 3,
+              "not_detected": 0,
+              "contains_true": 58,
+              "n": 64,
+              "correct_interval": [
+                0.024571201396618614,
+                0.14997485092208349
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            },
+            "point_leakage": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 2,
+              "compatible_multiple": 57,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ]
+            },
+            "same_photons_owned": {
+              "detected": 64,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 2,
+              "compatible_multiple": 57,
+              "detected_empty": 5,
+              "not_detected": 0,
+              "contains_true": 56,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.008612138346172138,
+                0.1069729177095801
+              ]
+            },
+            "blank": {
+              "detected": 0,
+              "unique_and_correct": 0,
+              "unique_and_wrong": 0,
+              "compatible_multiple": 0,
+              "detected_empty": 0,
+              "not_detected": 64,
+              "contains_true": 0,
+              "n": 64,
+              "correct_interval": [
+                0.0,
+                0.05662405979280239
+              ],
+              "wrong_interval": [
+                0.0,
+                0.05662405979280239
+              ]
+            }
+          },
+          "critical_pairwise_qualified": {
+            "single vs smooth_diffuse": false,
+            "association vs same_covariance_diffuse": false,
+            "association vs blend": false
+          }
+        }
+      }
+    }
+  ]
+}

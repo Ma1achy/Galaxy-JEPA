@@ -1,0 +1,912 @@
+{
+  "exact": true,
+  "parity": {
+    "bounds": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "stock-a": {
+          "counts": [
+            "51a34725e6947e17b0e20a5d92f4ee2bca278c91074b5f4644cae65dea468cf8",
+            "2cb5ad63095f3f769c49fd3a1f4b45277b52025aabbc53410f37f8ba8b8db6b2"
+          ],
+          "route": null
+        },
+        "stock-b": {
+          "counts": [
+            "51a34725e6947e17b0e20a5d92f4ee2bca278c91074b5f4644cae65dea468cf8",
+            "2cb5ad63095f3f769c49fd3a1f4b45277b52025aabbc53410f37f8ba8b8db6b2"
+          ],
+          "route": null
+        },
+        "merged": {
+          "counts": [
+            "51a34725e6947e17b0e20a5d92f4ee2bca278c91074b5f4644cae65dea468cf8",
+            "2cb5ad63095f3f769c49fd3a1f4b45277b52025aabbc53410f37f8ba8b8db6b2"
+          ],
+          "route": {
+            "small": 42,
+            "large": 117,
+            "tailWords": 7
+          }
+        },
+        "restored": {
+          "counts": [
+            "51a34725e6947e17b0e20a5d92f4ee2bca278c91074b5f4644cae65dea468cf8",
+            "2cb5ad63095f3f769c49fd3a1f4b45277b52025aabbc53410f37f8ba8b8db6b2"
+          ],
+          "route": null
+        }
+      },
+      "times": []
+    },
+    "s4-hii": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "stock-a": {
+          "counts": [
+            "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+            "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda"
+          ],
+          "route": null
+        },
+        "stock-b": {
+          "counts": [
+            "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+            "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda"
+          ],
+          "route": null
+        },
+        "merged": {
+          "counts": [
+            "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+            "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda"
+          ],
+          "route": {
+            "small": 7851,
+            "large": 309,
+            "tailWords": 7
+          }
+        },
+        "restored": {
+          "counts": [
+            "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+            "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda"
+          ],
+          "route": null
+        }
+      },
+      "times": []
+    },
+    "s4-dust": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "stock-a": {
+          "counts": [
+            "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+            "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55"
+          ],
+          "route": null
+        },
+        "stock-b": {
+          "counts": [
+            "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+            "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55"
+          ],
+          "route": null
+        },
+        "merged": {
+          "counts": [
+            "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+            "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55"
+          ],
+          "route": {
+            "small": 1443,
+            "large": 6717,
+            "tailWords": 7
+          }
+        },
+        "restored": {
+          "counts": [
+            "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+            "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55"
+          ],
+          "route": null
+        }
+      },
+      "times": []
+    },
+    "s5-pole": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "stock-a": {
+          "counts": [
+            "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+            "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2"
+          ],
+          "route": null
+        },
+        "stock-b": {
+          "counts": [
+            "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+            "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2"
+          ],
+          "route": null
+        },
+        "merged": {
+          "counts": [
+            "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+            "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2"
+          ],
+          "route": {
+            "small": 7264,
+            "large": 896,
+            "tailWords": 7
+          }
+        },
+        "restored": {
+          "counts": [
+            "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+            "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2"
+          ],
+          "route": null
+        }
+      },
+      "times": []
+    },
+    "s5-pillars": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "stock-a": {
+          "counts": [
+            "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+            "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098"
+          ],
+          "route": null
+        },
+        "stock-b": {
+          "counts": [
+            "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+            "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098"
+          ],
+          "route": null
+        },
+        "merged": {
+          "counts": [
+            "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+            "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098"
+          ],
+          "route": {
+            "small": 0,
+            "large": 8160,
+            "tailWords": 7
+          }
+        },
+        "restored": {
+          "counts": [
+            "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+            "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098"
+          ],
+          "route": null
+        }
+      },
+      "times": []
+    }
+  },
+  "timing": {
+    "s4-hii": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "merged-after": {
+          "counts": [
+            "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+            "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda"
+          ],
+          "route": {
+            "small": 7851,
+            "large": 309,
+            "tailWords": 7
+          }
+        },
+        "restore-after": {
+          "counts": [
+            "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+            "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda"
+          ],
+          "route": null
+        }
+      },
+      "times": [
+        {
+          "merged": false,
+          "total": 1768292,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 589250,
+          "router": 4042,
+          "short": 483875,
+          "large": 100708
+        },
+        {
+          "merged": true,
+          "total": 595708,
+          "router": 9083,
+          "short": 480917,
+          "large": 104792
+        },
+        {
+          "merged": false,
+          "total": 1664333,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1668125,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 578041,
+          "router": 3875,
+          "short": 485042,
+          "large": 88458
+        },
+        {
+          "merged": true,
+          "total": 522500,
+          "router": 3500,
+          "short": 426084,
+          "large": 92292
+        },
+        {
+          "merged": false,
+          "total": 1461083,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1457375,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 522042,
+          "router": 3417,
+          "short": 426125,
+          "large": 91917
+        },
+        {
+          "merged": true,
+          "total": 481208,
+          "router": 3708,
+          "short": 393458,
+          "large": 83500
+        },
+        {
+          "merged": false,
+          "total": 1305333,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1305209,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 468167,
+          "router": 3167,
+          "short": 381625,
+          "large": 82708
+        },
+        {
+          "merged": true,
+          "total": 467667,
+          "router": 3333,
+          "short": 380791,
+          "large": 82959
+        },
+        {
+          "merged": false,
+          "total": 1305584,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1183791,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 402375,
+          "router": 2917,
+          "short": 327458,
+          "large": 71416
+        },
+        {
+          "merged": true,
+          "total": 403667,
+          "router": 3000,
+          "short": 328000,
+          "large": 71833
+        },
+        {
+          "merged": false,
+          "total": 1119333,
+          "router": null,
+          "short": null,
+          "large": null
+        }
+      ]
+    },
+    "s4-dust": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "merged-after": {
+          "counts": [
+            "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+            "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55"
+          ],
+          "route": {
+            "small": 1443,
+            "large": 6717,
+            "tailWords": 7
+          }
+        },
+        "restore-after": {
+          "counts": [
+            "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+            "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55"
+          ],
+          "route": null
+        }
+      },
+      "times": [
+        {
+          "merged": false,
+          "total": 1502166,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 1388375,
+          "router": 3041,
+          "short": 71792,
+          "large": 1312917
+        },
+        {
+          "merged": true,
+          "total": 1383833,
+          "router": 6750,
+          "short": 72292,
+          "large": 1304166
+        },
+        {
+          "merged": false,
+          "total": 1498417,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1498917,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 1386125,
+          "router": 4333,
+          "short": 72917,
+          "large": 1308209
+        },
+        {
+          "merged": true,
+          "total": 1383709,
+          "router": 3084,
+          "short": 72292,
+          "large": 1307667
+        },
+        {
+          "merged": false,
+          "total": 1499750,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1498625,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 1384500,
+          "router": 3000,
+          "short": 73084,
+          "large": 1307750
+        },
+        {
+          "merged": true,
+          "total": 1388209,
+          "router": 6459,
+          "short": 72334,
+          "large": 1308792
+        },
+        {
+          "merged": false,
+          "total": 1498625,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1498208,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 1384209,
+          "router": 3292,
+          "short": 72125,
+          "large": 1308084
+        },
+        {
+          "merged": true,
+          "total": 1388167,
+          "router": 2917,
+          "short": 76000,
+          "large": 1308667
+        },
+        {
+          "merged": false,
+          "total": 1498208,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1498792,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 1389125,
+          "router": 8042,
+          "short": 72709,
+          "large": 1307708
+        },
+        {
+          "merged": true,
+          "total": 1389000,
+          "router": 6917,
+          "short": 72333,
+          "large": 1308916
+        },
+        {
+          "merged": false,
+          "total": 1501458,
+          "router": null,
+          "short": null,
+          "large": null
+        }
+      ]
+    },
+    "s5-pole": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "merged-after": {
+          "counts": [
+            "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+            "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2"
+          ],
+          "route": {
+            "small": 7264,
+            "large": 896,
+            "tailWords": 7
+          }
+        },
+        "restore-after": {
+          "counts": [
+            "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+            "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2"
+          ],
+          "route": null
+        }
+      },
+      "times": [
+        {
+          "merged": false,
+          "total": 1196208,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 513917,
+          "router": 6834,
+          "short": 321125,
+          "large": 185375
+        },
+        {
+          "merged": true,
+          "total": 501208,
+          "router": 3000,
+          "short": 321000,
+          "large": 176500
+        },
+        {
+          "merged": false,
+          "total": 1227167,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1196375,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 509458,
+          "router": 7208,
+          "short": 321083,
+          "large": 180542
+        },
+        {
+          "merged": true,
+          "total": 505083,
+          "router": 3333,
+          "short": 321167,
+          "large": 179958
+        },
+        {
+          "merged": false,
+          "total": 1196708,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1192667,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 505875,
+          "router": 3000,
+          "short": 321250,
+          "large": 181125
+        },
+        {
+          "merged": true,
+          "total": 505250,
+          "router": 3083,
+          "short": 325209,
+          "large": 176333
+        },
+        {
+          "merged": false,
+          "total": 1196250,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1196833,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 509292,
+          "router": 2917,
+          "short": 325833,
+          "large": 180042
+        },
+        {
+          "merged": true,
+          "total": 510167,
+          "router": 6209,
+          "short": 321125,
+          "large": 182250
+        },
+        {
+          "merged": false,
+          "total": 1194042,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 1195500,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 507792,
+          "router": 3167,
+          "short": 320875,
+          "large": 183084
+        },
+        {
+          "merged": true,
+          "total": 509167,
+          "router": 7500,
+          "short": 321084,
+          "large": 179792
+        },
+        {
+          "merged": false,
+          "total": 1192750,
+          "router": null,
+          "short": null,
+          "large": null
+        }
+      ]
+    },
+    "s5-pillars": {
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "tsSupported": true
+      },
+      "captures": {
+        "merged-after": {
+          "counts": [
+            "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+            "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098"
+          ],
+          "route": {
+            "small": 0,
+            "large": 8160,
+            "tailWords": 7
+          }
+        },
+        "restore-after": {
+          "counts": [
+            "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+            "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098"
+          ],
+          "route": null
+        }
+      },
+      "times": [
+        {
+          "merged": false,
+          "total": 2662666,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 2685000,
+          "router": 3250,
+          "short": null,
+          "large": 2677666
+        },
+        {
+          "merged": true,
+          "total": 2707209,
+          "router": 3959,
+          "short": null,
+          "large": 2698875
+        },
+        {
+          "merged": false,
+          "total": 2663125,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 2713166,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 2675917,
+          "router": 3375,
+          "short": null,
+          "large": 2668417
+        },
+        {
+          "merged": true,
+          "total": 2675833,
+          "router": 3333,
+          "short": null,
+          "large": 2668291
+        },
+        {
+          "merged": false,
+          "total": 2671375,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 2661833,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 2682750,
+          "router": 3250,
+          "short": null,
+          "large": 2675375
+        },
+        {
+          "merged": true,
+          "total": 2675625,
+          "router": 3542,
+          "short": null,
+          "large": 2667875
+        },
+        {
+          "merged": false,
+          "total": 2661625,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 2670250,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 2681625,
+          "router": 3250,
+          "short": null,
+          "large": 2674167
+        },
+        {
+          "merged": true,
+          "total": 2707541,
+          "router": 3250,
+          "short": null,
+          "large": 2699750
+        },
+        {
+          "merged": false,
+          "total": 2670000,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": false,
+          "total": 2661583,
+          "router": null,
+          "short": null,
+          "large": null
+        },
+        {
+          "merged": true,
+          "total": 2684209,
+          "router": 3000,
+          "short": null,
+          "large": 2677042
+        },
+        {
+          "merged": true,
+          "total": 2680708,
+          "router": 3208,
+          "short": null,
+          "large": 2673041
+        },
+        {
+          "merged": false,
+          "total": 2664042,
+          "router": null,
+          "short": null,
+          "large": null
+        }
+      ]
+    }
+  },
+  "fixtureSha": "3dc666e2a2adaafd913d94e4978cfafd99b48269532a0f7b2529a34f06ba38b5"
+}

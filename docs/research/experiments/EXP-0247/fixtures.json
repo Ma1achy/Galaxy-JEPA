@@ -1,0 +1,145 @@
+{
+  "bounds": {
+    "n": 159,
+    "allocated": 185396,
+    "entries": 185873,
+    "short": 42,
+    "retained": 183303,
+    "zero": 5,
+    "one": 6,
+    "underfilled": 47,
+    "overflow": 94,
+    "afterEntriesSha": "51a34725e6947e17b0e20a5d92f4ee2bca278c91074b5f4644cae65dea468cf8",
+    "afterCapsSha": "2cb5ad63095f3f769c49fd3a1f4b45277b52025aabbc53410f37f8ba8b8db6b2",
+    "paths": {
+      "entries": {
+        "path": "bounds-entries.bin",
+        "sha256": "8f77cbf575abce2917478a661478b374a3220e54b851524fdeafac1dc8c8e086"
+      },
+      "arrays": {
+        "path": "bounds-arrays.bin",
+        "sha256": "70b66fd99321c3cb85c819656778dac99516a24f744fe58bf629b230cd93fa2d"
+      }
+    },
+    "historical": {
+      "archivedTileCount": 33,
+      "archivedStockInputSha": "b8733c08dcfd467d201661422edf5a821e7e571ecbbb0b2f41964928e40b4aa0"
+    }
+  },
+  "s4-hii": {
+    "n": 8160,
+    "allocated": 735392,
+    "entries": 759872,
+    "short": 7851,
+    "retained": 735392,
+    "zero": 0,
+    "one": 0,
+    "underfilled": 0,
+    "overflow": 0,
+    "afterEntriesSha": "b1cf5da78e3a3f99a2cb4e2c53f018f07ebc0f8d2fba0e5e8c73da9398f07810",
+    "afterCapsSha": "a9118cff3ed3b15d2737ff58178c3fea12ff07ed117099b4de9392b5ab3cddda",
+    "paths": {
+      "entries": {
+        "path": "s4-hii-entries.bin",
+        "sha256": "9313df767441f366409f263b61bed2de62b553d04000e7adbcc2f4a525fbb00d"
+      },
+      "arrays": {
+        "path": "s4-hii-arrays.bin",
+        "sha256": "e28b9de9f9c336f3432f03149046a94b61ebb8181edbd843a47c899b96c01afc"
+      }
+    },
+    "historical": {
+      "id": "s4_hii_starforming_complex",
+      "archiveCapSha": "764d25926b2f5851aaad410134bfd9735255acff49f83597a6831a816aed6887",
+      "archiveCaps": "s4_hii_starforming_complex.0.tile-u32.bin",
+      "keys": "manufactured fixed legal keys"
+    }
+  },
+  "s4-dust": {
+    "n": 8160,
+    "allocated": 1283037,
+    "entries": 1307517,
+    "short": 1443,
+    "retained": 1283037,
+    "zero": 0,
+    "one": 0,
+    "underfilled": 0,
+    "overflow": 0,
+    "afterEntriesSha": "ca786972028b27a4d2f94dd51bd617b77a5bb3fd5902d1801dc4ee782d8dedef",
+    "afterCapsSha": "cbb8c59c3a3e354e01de205c8178a7ca215249f18ec653f6c02b884679fdcf55",
+    "paths": {
+      "entries": {
+        "path": "s4-dust-entries.bin",
+        "sha256": "5193af72a30031b707fd9ae7bd68eb734e640924810174f1ca2d5ce9e97e7db0"
+      },
+      "arrays": {
+        "path": "s4-dust-arrays.bin",
+        "sha256": "cbff023f1581cfa51b59745493617e470c9e23742a0b6135fb201e8e25e51f40"
+      }
+    },
+    "historical": {
+      "id": "s4_concave_dust_filament",
+      "archiveCapSha": "8d6354a5a64c50ca35f4d57b94e72dfec9b7c5bb19ea554b9fa6b8e54f03740e",
+      "archiveCaps": "s4_concave_dust_filament.0.tile-u32.bin",
+      "keys": "manufactured fixed legal keys"
+    }
+  },
+  "s5-pole": {
+    "n": 8160,
+    "allocated": 939978,
+    "entries": 964458,
+    "short": 7264,
+    "retained": 939978,
+    "zero": 0,
+    "one": 0,
+    "underfilled": 0,
+    "overflow": 0,
+    "afterEntriesSha": "324ecb5aa6006c837e0faaeeed596a30bea4f9335c7fc198c7898dc5a5be6131",
+    "afterCapsSha": "a219875defb5772558ec1956d907131447d4d84bd43efd9bef9540aea9b0d8d2",
+    "paths": {
+      "entries": {
+        "path": "s5-pole-entries.bin",
+        "sha256": "27715c06654504357ce0df1c252fb5e74da9b40acb98689752cda5fa02558c4f"
+      },
+      "arrays": {
+        "path": "s5-pole-arrays.bin",
+        "sha256": "be4509186f9726754a302b3882807f9620606b67824b4f75dda3a789be5aa17a"
+      }
+    },
+    "historical": {
+      "id": "s5_out_of_galactic_plane_pole",
+      "archiveCapSha": "57eaf2d972503571c21f6fb12294afce45c73f5025595c55192c370508b01343",
+      "archiveCaps": "s5_out_of_galactic_plane_pole.0.tile-u32.bin",
+      "keys": "manufactured fixed legal keys"
+    }
+  },
+  "s5-pillars": {
+    "n": 8160,
+    "allocated": 3413372,
+    "entries": 3437852,
+    "short": 0,
+    "retained": 3413372,
+    "zero": 0,
+    "one": 0,
+    "underfilled": 0,
+    "overflow": 0,
+    "afterEntriesSha": "ce03fe01d241b1d37cb9942878e952f68423bfdc31662faa1c39a06f0247b8f4",
+    "afterCapsSha": "bf20816e8a027c3df5baf80edda0f4a94f1f1cf8e1abc754f6495e78e5a4f098",
+    "paths": {
+      "entries": {
+        "path": "s5-pillars-entries.bin",
+        "sha256": "a62790f10c50a0ec473442ddd8164d67efc795f3eef4b68ef8790e0d032a3cdf"
+      },
+      "arrays": {
+        "path": "s5-pillars-arrays.bin",
+        "sha256": "d2b289001721a18ee72ff42b14864eb5f8964b2f066f2727601b973ea363904d"
+      }
+    },
+    "historical": {
+      "id": "s5_inside_arm_nebula_pillars",
+      "archiveCapSha": "8d5a7e549d62048a924b112b871da991d5aee6836b58ccbbd1aab554fb80e632",
+      "archiveCaps": "s5_inside_arm_nebula_pillars.0.tile-u32.bin",
+      "keys": "manufactured fixed legal keys"
+    }
+  }
+}

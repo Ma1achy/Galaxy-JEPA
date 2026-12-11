@@ -241,7 +241,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0240 | Fresh manufactured subpixel contour and level uniqueness. | The geometry score chooses flat backgrounds and misses coverage. The PAWS data stay unopened. [Report](experiments/EXP-0240/README.md) |
 | EXP-0241 | Bounded partial-column transfer for embedded emitters. | The locked one-veil correction passes all 16 CPU cases. Multi-owner, oblique and native cost tests remain open. [Report](experiments/EXP-0241/README.md) |
 | EXP-0242 | Resolved optical compactness and clustering audit. | Existing controls distinguish base camera points and young-root light. Current observation products lack a calibrated joint size and clustering distribution for associations. [Report](experiments/EXP-0242/README.md) |
+| EXP-0243 | Independent audit of native overflow bounds and lifecycle. | Exact pinned bytes and host bounds replay. Applied status and broader live coverage still need explicit tests. [Report](experiments/EXP-0243/REVIEW.md) |
 | EXP-0244 | Short-list workgroup sorting census. | Both archived ABIs pass CPU ordering and guard checks. The modeled dispatch opportunity is scene-dependent and native timings remain open. [Report](experiments/EXP-0244/README.md) |
+| EXP-0245 | Budgeted multi-veil finite-prefix stress. | One and five nodes fail across the full held suite. Exact integration isolates the contribution of omitted opacity terms. [Report](experiments/EXP-0245/README.md) |
+| EXP-0246 | Matched multibeam stellar structure and ownership controls. | Identifies isolated bright points. No frozen comparison distinguishes hierarchical associations reliably and ownership-equivalent images remain exact. [Report](experiments/EXP-0246/README.md) |
+| EXP-0247 | Exact native short-sort cohorts and stage timings. | Native split sort preserves all full-buffer outputs. Sparse archived capacity profiles improve stage timing and dense timing is effectively neutral. [Report](experiments/EXP-0247/README.md) |
 
 ## Other negative or invalid results from the takeover
 
