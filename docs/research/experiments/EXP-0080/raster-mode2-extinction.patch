@@ -1,0 +1,12 @@
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -182,8 +182,8 @@
+     dot(obs.inv_cam_r2.xyz, d_v_hat),
+   ));
+
+-  let k_ext = obs.k_ext_flags.xyz;
+   let present_mode = obs.counts_pad.z;
++  let k_ext = select(obs.k_ext_flags.xyz, vec3<f32>(obs.k_ext_flags.x, 0.0, obs.k_ext_flags.z), present_mode == 2u);
+   let is_full_scene = present_mode >= 1u;
+   let debug_mode = select(0u, obs.counts_pad.w, present_mode == 1u);
+   let is_scatter_debug = debug_mode == 6u;

@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0077",
+  "experiment": "EXP-0083",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -718,37 +718,90 @@
     {
       "id": "measure-stock-overflow-cursors",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "deterministic-pressure-repair"
       ],
       "action": "Capture exact post-scatter cursors and pool demands from the frozen isolated motion path before a repair pass is designed.",
       "artifacts": [
-        "docs/research/experiments/EXP-0074.md"
+        "docs/research/experiments/EXP-0074.md",
+        "docs/research/experiments/EXP-0077.md"
       ]
     },
     {
       "id": "audit-ionizing-source-ownership",
       "role": "gas-dynamics",
-      "status": "pending",
+      "status": "done",
       "after": [
         "derive-ionizing-source-lookup"
       ],
       "action": "Identify one young source family that can own Q(H), and check whether compact, diffuse and camera records share stable source ancestry before assigning a photon budget.",
       "artifacts": [
-        "docs/research/experiments/EXP-0075.md"
+        "docs/research/experiments/EXP-0075.md",
+        "docs/research/experiments/EXP-0078.md"
       ]
     },
     {
       "id": "attribute-arm-coherence-by-source",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "diagnose-annular-arm-coherence"
       ],
       "action": "Evaluate component-isolated intrinsic continuum fields and packed source samples with the matched winding diagnostic. Preserve the historical images and derive new paired comparison settings independently.",
       "artifacts": [
-        "docs/research/experiments/EXP-0076.md"
+        "docs/research/experiments/EXP-0076.md",
+        "docs/research/experiments/EXP-0079.md"
+      ]
+    },
+    {
+      "id": "ablate-raster-extinction-for-spiral-winding",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "diagnose-annular-arm-coherence"
+      ],
+      "action": "Measure paired F814W windings and band coupling after a scoped raster-only extinction ablation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0080.md"
+      ]
+    },
+    {
+      "id": "verify-second-resolved-spiral-analogue",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [
+        "diagnose-annular-arm-coherence"
+      ],
+      "action": "Quantify phase and annular witness support in a split-verified bounded NGC 300 continuum crop.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0076.md",
+        "docs/research/experiments/EXP-0081.md"
+      ]
+    },
+    {
+      "id": "test-overflow-repair-webgpu-witness",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "measure-stock-overflow-cursors"
+      ],
+      "action": "Validate deterministic selected membership and safe fallback in an isolated WebGPU manufactured candidate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0077.md"
+      ]
+    },
+    {
+      "id": "try-finite-young-disc-coherence",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "attribute-arm-coherence-by-source",
+        "ablate-raster-extinction-for-spiral-winding"
+      ],
+      "action": "Test local age-dependent coherence against the control with conserved band budgets, paired geometry and fresh seeds before native rendering.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0079.md"
       ]
     }
   ]

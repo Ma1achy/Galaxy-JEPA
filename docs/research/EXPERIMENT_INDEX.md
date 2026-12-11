@@ -76,6 +76,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0074 | RQ-09. Stable overflow-only tile selection. | CPU fixtures retain the exact quota across arrival permutations and preserve storage when cursor is within capacity. GPU replay and sparse timing remain open. [Report](experiments/EXP-0074.md) |
 | EXP-0075 | RQ-04. Verified FSPS continuum Q(H) per optical luminosity. | The exact archived library reproduces 110 frozen r-band mass-to-light values and supports a native-grid ionizing source lookup. Physical source ownership remains open. [Report](experiments/EXP-0075.md) |
 | EXP-0076 | RQ-03. Resolved winding coherence and radial confinement. | Three synthetic continuum fields show more regular winding than M51 in common radial support. None of six synthetic planes meets the annular witness. [Report](experiments/EXP-0076.md) |
+| EXP-0077 | RQ-09. Native S6 post-scatter cursor telemetry. | True overflow on 46 of 90 frames, up to seven tiles per frame. Stock membership differs under pressure. [Report](experiments/EXP-0077.md) |
+| EXP-0078 | RQ-04. Ionizing source ownership and physical refinement. | Nearby H II and OB records do not establish donor lineage; the trial packed-root luminosity closes across five hierarchy zooms. [Report](experiments/EXP-0078.md) |
+| EXP-0079 | RQ-03. Source-stage winding and bounded age-advection. | The packed diffuse-disc source retains high intrinsic coherence. Bounded organised drift moves phase with negligible change in coherence. [Report](experiments/EXP-0079.md) |
+| EXP-0080 | RQ-03, RQ-04. Paired native F814W raster extinction control. | Removing raster extinction brightens matched scenes by 22–23% and produces little change in winding, supporting a source-stage contributor. [Report](experiments/EXP-0080.md) |
+| EXP-0081 | RQ-03. Bounded NGC 300 continuum and winding support. | Nominal local winding is measurable. Mask and beam sensitivity limits annulus detection and prevents a matched physical-scale ranking against M51. [Report](experiments/EXP-0081.md) |
 
 ## Other negative or invalid results from the takeover
 

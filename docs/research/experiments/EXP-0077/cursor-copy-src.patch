@@ -1,0 +1,11 @@
+--- a/web/src/photometric/renderer.ts
++++ b/web/src/photometric/renderer.ts
+@@ -939,7 +939,7 @@
+         });
+         this.tileCursorsBuf = this.device.createBuffer({
+           size: capTiles * 4,
+-          usage: GPUBufferUsage.STORAGE,
++          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
+         });
+         this.allocatedTiles = capTiles;
+         changed = true;

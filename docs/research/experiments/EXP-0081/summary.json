@@ -1,0 +1,881 @@
+{
+  "source_fits_sha256": "a563f75eed5e5b9aa46478da3bffd15db6129a640f103caa03faa52c7d669c8d",
+  "measurements": {
+    "primary_2p5": {
+      "n_reliable_phase_bins": 66,
+      "n_local_pitch_bins": 61,
+      "n_radial_excess_bins": 41,
+      "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+        -1.04205702599271,
+        1.0827263607406543,
+        3.4408533653722477
+      ],
+      "cross_validated_main_run": [
+        {
+          "n_test_bins": 14,
+          "pitch_deg": 80.47601208059636,
+          "coherence": 0.8603889437452388
+        },
+        {
+          "n_test_bins": 13,
+          "pitch_deg": 84.50484434595577,
+          "coherence": 0.7249830447721725
+        }
+      ],
+      "candidate_sector_aligned_radial_ridges": [
+        {
+          "radius_arcsec": 72.5,
+          "excess_over_scale": 0.06771089751240839,
+          "matching_sectors": 2,
+          "eligible_sectors": 5,
+          "annular_witness": false
+        },
+        {
+          "radius_arcsec": 57.5,
+          "excess_over_scale": 0.05704750768441528,
+          "matching_sectors": 1,
+          "eligible_sectors": 5,
+          "annular_witness": false
+        }
+      ],
+      "ring_window_sensitivity": {
+        "control_peak_increment": 0.15,
+        "control_sigma_arcsec": 5,
+        "n_radius_probes": 32,
+        "n_recovered": 20,
+        "probes": [
+          {
+            "radius_arcsec": 45.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 50.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 55.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 60.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 65.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 70.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 75.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 80.0,
+            "matching_sectors": 4,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 85.0,
+            "matching_sectors": 4,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 90.0,
+            "matching_sectors": 4,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 95.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 100.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 105.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 110.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 115.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 120.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 125.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 130.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 135.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 140.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 145.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 150.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 155.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 160.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 165.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 170.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 175.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 180.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 185.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 190.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 195.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 200.0,
+            "matching_sectors": 5,
+            "recovered": true
+          }
+        ]
+      },
+      "sampled_radial_bins": 71
+    },
+    "narrow_1p6": {
+      "n_reliable_phase_bins": 69,
+      "n_local_pitch_bins": 65,
+      "n_radial_excess_bins": 58,
+      "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+        -1.4117636871585462,
+        1.0362651648864871,
+        3.255624056848016
+      ],
+      "cross_validated_main_run": [
+        {
+          "n_test_bins": 36,
+          "pitch_deg": 53.65197226397188,
+          "coherence": 0.8354758603025056
+        },
+        {
+          "n_test_bins": 33,
+          "pitch_deg": 58.584757415123654,
+          "coherence": 0.8838287229876503
+        }
+      ],
+      "candidate_sector_aligned_radial_ridges": [
+        {
+          "radius_arcsec": 57.5,
+          "excess_over_scale": 0.0855699136950211,
+          "matching_sectors": 0,
+          "eligible_sectors": 5,
+          "annular_witness": false
+        },
+        {
+          "radius_arcsec": 72.5,
+          "excess_over_scale": 0.07296737491775704,
+          "matching_sectors": 2,
+          "eligible_sectors": 5,
+          "annular_witness": false
+        },
+        {
+          "radius_arcsec": 47.5,
+          "excess_over_scale": 0.04218680506235957,
+          "matching_sectors": 1,
+          "eligible_sectors": 6,
+          "annular_witness": false
+        },
+        {
+          "radius_arcsec": 67.5,
+          "excess_over_scale": 0.023723526979218687,
+          "matching_sectors": 1,
+          "eligible_sectors": 5,
+          "annular_witness": false
+        },
+        {
+          "radius_arcsec": 192.5,
+          "excess_over_scale": 0.021870191106174584,
+          "matching_sectors": 3,
+          "eligible_sectors": 5,
+          "annular_witness": false
+        }
+      ],
+      "ring_window_sensitivity": {
+        "control_peak_increment": 0.15,
+        "control_sigma_arcsec": 5,
+        "n_radius_probes": 32,
+        "n_recovered": 27,
+        "probes": [
+          {
+            "radius_arcsec": 45.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 50.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 55.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 60.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 65.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 70.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 75.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 80.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 85.0,
+            "matching_sectors": 4,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 90.0,
+            "matching_sectors": 4,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 95.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 100.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 105.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 110.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 115.0,
+            "matching_sectors": 4,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 120.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 125.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 130.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 135.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 140.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 145.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 150.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 155.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 160.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 165.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 170.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 175.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 180.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 185.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 190.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 195.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 200.0,
+            "matching_sectors": 5,
+            "recovered": true
+          }
+        ]
+      },
+      "sampled_radial_bins": 71
+    },
+    "coarser_4": {
+      "n_reliable_phase_bins": 49,
+      "n_local_pitch_bins": 40,
+      "n_radial_excess_bins": 15,
+      "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+        -0.777224489829378,
+        1.8021052365266,
+        3.706834318575473
+      ],
+      "cross_validated_main_run": [
+        {
+          "n_test_bins": 11,
+          "pitch_deg": 42.2169183799734,
+          "coherence": 0.9717694308338345
+        },
+        {
+          "n_test_bins": 11,
+          "pitch_deg": 26.03411150211705,
+          "coherence": 0.9406265710968825
+        }
+      ],
+      "candidate_sector_aligned_radial_ridges": [],
+      "ring_window_sensitivity": {
+        "control_peak_increment": 0.15,
+        "control_sigma_arcsec": 5,
+        "n_radius_probes": 32,
+        "n_recovered": 6,
+        "probes": [
+          {
+            "radius_arcsec": 45.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 50.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 55.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 60.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 65.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 70.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 75.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 80.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 85.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 90.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 95.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 100.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 105.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 110.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 115.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 120.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 125.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 130.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 135.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 140.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 145.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 150.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 155.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 160.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 165.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 170.0,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 175.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 180.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 185.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 190.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 195.0,
+            "matching_sectors": 5,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 200.0,
+            "matching_sectors": 5,
+            "recovered": true
+          }
+        ]
+      },
+      "sampled_radial_bins": 71
+    },
+    "m51_equal_sky_beam_physical": {
+      "n_reliable_phase_bins": 3,
+      "n_local_pitch_bins": 0,
+      "n_radial_excess_bins": 0,
+      "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": null,
+      "cross_validated_main_run": [],
+      "candidate_sector_aligned_radial_ridges": [],
+      "ring_window_sensitivity": {
+        "control_peak_increment": 0.15,
+        "control_sigma_arcsec": 11.409574468085106,
+        "n_radius_probes": 8,
+        "n_recovered": 0,
+        "probes": [
+          {
+            "radius_arcsec": 80.63829787234042,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 92.04787234042553,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 103.45744680851062,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 114.86702127659572,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 126.27659574468083,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 137.68617021276594,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 149.09574468085106,
+            "matching_sectors": 0,
+            "recovered": false
+          },
+          {
+            "radius_arcsec": 160.50531914893614,
+            "matching_sectors": 0,
+            "recovered": false
+          }
+        ]
+      },
+      "sampled_radial_bins": 16
+    },
+    "permissive_mask_2p5": {
+      "n_reliable_phase_bins": 71,
+      "n_local_pitch_bins": 68,
+      "n_radial_excess_bins": 71,
+      "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+        -0.10460374486687948,
+        0.739153062568992,
+        2.3660777804597193
+      ],
+      "cross_validated_main_run": [
+        {
+          "n_test_bins": 36,
+          "pitch_deg": 59.59715042711342,
+          "coherence": 0.9601445052493144
+        },
+        {
+          "n_test_bins": 35,
+          "pitch_deg": 60.11285036067683,
+          "coherence": 0.9727237446970239
+        }
+      ],
+      "candidate_sector_aligned_radial_ridges": [],
+      "ring_window_sensitivity": {
+        "control_peak_increment": 0.15,
+        "control_sigma_arcsec": 5,
+        "n_radius_probes": 32,
+        "n_recovered": 32,
+        "probes": [
+          {
+            "radius_arcsec": 45.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 50.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 55.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 60.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 65.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 70.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 75.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 80.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 85.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 90.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 95.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 100.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 105.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 110.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 115.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 120.0,
+            "matching_sectors": 8,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 125.0,
+            "matching_sectors": 8,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 130.0,
+            "matching_sectors": 8,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 135.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 140.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 145.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 150.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 155.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 160.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 165.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 170.0,
+            "matching_sectors": 6,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 175.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 180.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 185.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 190.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 195.0,
+            "matching_sectors": 7,
+            "recovered": true
+          },
+          {
+            "radius_arcsec": 200.0,
+            "matching_sectors": 7,
+            "recovered": true
+          }
+        ]
+      },
+      "sampled_radial_bins": 71
+    }
+  }
+}

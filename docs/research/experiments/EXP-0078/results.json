@@ -1,0 +1,413 @@
+[
+  {
+    "seed": 628,
+    "root_catalogue": {
+      "packedSha": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "baseSha": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+      "countSfHubs": 306,
+      "cameraBaseLr": 4398000947.08015
+    },
+    "clazz": {
+      "diffuseDisc": {
+        "count": 2200,
+        "Lr_solar": 11995288063.527908,
+        "Q_H_per_s": 2.309017898636981e+51,
+        "SSP_equivalent_initial_mass_Msun": 15274781457.798973,
+        "packed_Q_per_s": 2.316252604010482e+51,
+        "packed_max_abs_rel_per_source_Q_delta": 0.13377348107961828,
+        "max_legacy_f_neb": 0.22,
+        "count_with_hub": 0,
+        "hub_fraction_Q": 0.0
+      },
+      "macroHii": {
+        "count": 704,
+        "Lr_solar": 746929866.3892922,
+        "Q_H_per_s": 1.2810963094306423e+54,
+        "SSP_equivalent_initial_mass_Msun": 24274280.030731305,
+        "packed_Q_per_s": 1.281139344119133e+54,
+        "packed_max_abs_rel_per_source_Q_delta": 0.015892805224132722,
+        "max_legacy_f_neb": 0.96,
+        "count_with_hub": 534,
+        "hub_fraction_Q": 0.7366347024488794
+      },
+      "macroOb": {
+        "count": 1001,
+        "Lr_solar": 2354452827.8843117,
+        "Q_H_per_s": 2.916563074332601e+53,
+        "SSP_equivalent_initial_mass_Msun": 125452616.29337937,
+        "packed_Q_per_s": 2.918491263735795e+53,
+        "packed_max_abs_rel_per_source_Q_delta": 0.04893196664680466,
+        "max_legacy_f_neb": 0.16,
+        "count_with_hub": 687,
+        "hub_fraction_Q": 0.7869858719189387
+      },
+      "otherOptical": {
+        "count": 446,
+        "Lr_solar": 4505328289.548546,
+        "Q_H_per_s": 8.657769148040376e+50,
+        "SSP_equivalent_initial_mass_Msun": 26712076670.50139,
+        "packed_Q_per_s": 8.663829522598216e+50,
+        "packed_max_abs_rel_per_source_Q_delta": 0.04720321361617552,
+        "max_legacy_f_neb": 0,
+        "count_with_hub": 0,
+        "hub_fraction_Q": 0.0
+      }
+    },
+    "match": {
+      "same_hub_any_distance_count": 467,
+      "same_hub_any_distance_HII_optical_share": 0.6405077771862618,
+      "any_nearest": {
+        "0.05 h_R": {
+          "count": 602,
+          "HII_optical_share": 0.7675347000284088
+        },
+        "0.1 h_R": {
+          "count": 685,
+          "HII_optical_share": 0.9666949969838631
+        },
+        "0.25 h_R": {
+          "count": 699,
+          "HII_optical_share": 0.9972451871134221
+        }
+      },
+      "same_hub_nearest": {
+        "0.05 h_R": {
+          "count": 254,
+          "HII_optical_share": 0.3323194295262114
+        },
+        "0.1 h_R": {
+          "count": 385,
+          "HII_optical_share": 0.5073298707925883
+        },
+        "0.25 h_R": {
+          "count": 451,
+          "HII_optical_share": 0.6267575833606783
+        }
+      },
+      "same_hub_HII_multiple_candidates_within_0.10_count": 256,
+      "median_abs_log10_age_diff_nearest_same_hub": 0.35544681549072266,
+      "p95_abs_log10_age_diff_nearest_same_hub": 0.9572388648986815
+    },
+    "dose": {
+      "first_24_authoritative_OB_Q_total": 3.673451555755884e+51,
+      "transport_closure_relative": 0.0,
+      "HII_added_as_independent_source_over_OB_only_Q": 4.392486213327638
+    },
+    "lod": [
+      {
+        "zoom": 0.5,
+        "nBase": 24,
+        "alive": 24,
+        "aliveChild": 0,
+        "entireRootZero": 0,
+        "maxRelative": 0
+      },
+      {
+        "zoom": 1,
+        "nBase": 24,
+        "alive": 24,
+        "aliveChild": 0,
+        "entireRootZero": 0,
+        "maxRelative": 0
+      },
+      {
+        "zoom": 2,
+        "nBase": 24,
+        "alive": 1164,
+        "aliveChild": 1140,
+        "entireRootZero": 0,
+        "maxRelative": 3.879100551884562e-08
+      },
+      {
+        "zoom": 4,
+        "nBase": 24,
+        "alive": 1809,
+        "aliveChild": 1804,
+        "entireRootZero": 0,
+        "maxRelative": 8.352952685086734e-08
+      },
+      {
+        "zoom": 10,
+        "nBase": 24,
+        "alive": 1568,
+        "aliveChild": 1568,
+        "entireRootZero": 0,
+        "maxRelative": 7.951741076706043e-08
+      }
+    ]
+  },
+  {
+    "seed": 7,
+    "root_catalogue": {
+      "packedSha": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed",
+      "baseSha": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff",
+      "countSfHubs": 306,
+      "cameraBaseLr": 4398000947.08015
+    },
+    "clazz": {
+      "diffuseDisc": {
+        "count": 2200,
+        "Lr_solar": 11995288063.52793,
+        "Q_H_per_s": 1.811600176442861e+51,
+        "SSP_equivalent_initial_mass_Msun": 15147746291.376934,
+        "packed_Q_per_s": 1.8113855254642264e+51,
+        "packed_max_abs_rel_per_source_Q_delta": 0.1501578680292972,
+        "max_legacy_f_neb": 0.22,
+        "count_with_hub": 0,
+        "hub_fraction_Q": 0.0
+      },
+      "macroHii": {
+        "count": 704,
+        "Lr_solar": 746929863.7115345,
+        "Q_H_per_s": 1.2381249877465954e+54,
+        "SSP_equivalent_initial_mass_Msun": 23891624.12974097,
+        "packed_Q_per_s": 1.2379540357759017e+54,
+        "packed_max_abs_rel_per_source_Q_delta": 0.015857664702752405,
+        "max_legacy_f_neb": 0.96,
+        "count_with_hub": 530,
+        "hub_fraction_Q": 0.8056443647551124
+      },
+      "macroOb": {
+        "count": 1001,
+        "Lr_solar": 2354452838.095106,
+        "Q_H_per_s": 4.032199779207225e+53,
+        "SSP_equivalent_initial_mass_Msun": 115938927.1645081,
+        "packed_Q_per_s": 4.033068785147018e+53,
+        "packed_max_abs_rel_per_source_Q_delta": 0.0532245439884107,
+        "max_legacy_f_neb": 0.16,
+        "count_with_hub": 721,
+        "hub_fraction_Q": 0.8693412469753617
+      },
+      "otherOptical": {
+        "count": 446,
+        "Lr_solar": 4505328289.0602665,
+        "Q_H_per_s": 8.793106825106506e+50,
+        "SSP_equivalent_initial_mass_Msun": 26382710565.628227,
+        "packed_Q_per_s": 8.782744251742242e+50,
+        "packed_max_abs_rel_per_source_Q_delta": 0.06140848709704527,
+        "max_legacy_f_neb": 0,
+        "count_with_hub": 0,
+        "hub_fraction_Q": 0.0
+      }
+    },
+    "match": {
+      "same_hub_any_distance_count": 486,
+      "same_hub_any_distance_HII_optical_share": 0.7739980032483339,
+      "any_nearest": {
+        "0.05 h_R": {
+          "count": 594,
+          "HII_optical_share": 0.8788240167468879
+        },
+        "0.1 h_R": {
+          "count": 685,
+          "HII_optical_share": 0.9699825915489341
+        },
+        "0.25 h_R": {
+          "count": 703,
+          "HII_optical_share": 0.9991638603230877
+        }
+      },
+      "same_hub_nearest": {
+        "0.05 h_R": {
+          "count": 275,
+          "HII_optical_share": 0.43534020669935264
+        },
+        "0.1 h_R": {
+          "count": 403,
+          "HII_optical_share": 0.6487277433545175
+        },
+        "0.25 h_R": {
+          "count": 453,
+          "HII_optical_share": 0.726514062928382
+        }
+      },
+      "same_hub_HII_multiple_candidates_within_0.10_count": 276,
+      "median_abs_log10_age_diff_nearest_same_hub": 0.3466057777404785,
+      "p95_abs_log10_age_diff_nearest_same_hub": 1.0918114185333252
+    },
+    "dose": {
+      "first_24_authoritative_OB_Q_total": 1.4102128942581093e+52,
+      "transport_closure_relative": 0.0,
+      "HII_added_as_independent_source_over_OB_only_Q": 3.0705943543055905
+    },
+    "lod": [
+      {
+        "zoom": 0.5,
+        "nBase": 24,
+        "alive": 24,
+        "aliveChild": 0,
+        "entireRootZero": 0,
+        "maxRelative": 0
+      },
+      {
+        "zoom": 1,
+        "nBase": 24,
+        "alive": 24,
+        "aliveChild": 0,
+        "entireRootZero": 0,
+        "maxRelative": 0
+      },
+      {
+        "zoom": 2,
+        "nBase": 24,
+        "alive": 652,
+        "aliveChild": 628,
+        "entireRootZero": 0,
+        "maxRelative": 3.0861092570333426e-08
+      },
+      {
+        "zoom": 4,
+        "nBase": 24,
+        "alive": 1708,
+        "aliveChild": 1696,
+        "entireRootZero": 0,
+        "maxRelative": 7.762887987983191e-08
+      },
+      {
+        "zoom": 10,
+        "nBase": 24,
+        "alive": 1568,
+        "aliveChild": 1568,
+        "entireRootZero": 0,
+        "maxRelative": 7.390148493158222e-08
+      }
+    ]
+  },
+  {
+    "seed": 941,
+    "root_catalogue": {
+      "packedSha": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f",
+      "baseSha": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e",
+      "countSfHubs": 306,
+      "cameraBaseLr": 4398000947.08015
+    },
+    "clazz": {
+      "diffuseDisc": {
+        "count": 2200,
+        "Lr_solar": 11995288063.527924,
+        "Q_H_per_s": 1.5034700284346517e+51,
+        "SSP_equivalent_initial_mass_Msun": 15546940022.521912,
+        "packed_Q_per_s": 1.5034543107451633e+51,
+        "packed_max_abs_rel_per_source_Q_delta": 0.20922615126959565,
+        "max_legacy_f_neb": 0.22,
+        "count_with_hub": 0,
+        "hub_fraction_Q": 0.0
+      },
+      "macroHii": {
+        "count": 704,
+        "Lr_solar": 746929863.2511169,
+        "Q_H_per_s": 1.2419769394299905e+54,
+        "SSP_equivalent_initial_mass_Msun": 23790765.626203872,
+        "packed_Q_per_s": 1.2419668626979314e+54,
+        "packed_max_abs_rel_per_source_Q_delta": 0.016021716086881854,
+        "max_legacy_f_neb": 0.96,
+        "count_with_hub": 541,
+        "hub_fraction_Q": 0.7542721837939395
+      },
+      "macroOb": {
+        "count": 1001,
+        "Lr_solar": 2354452837.897458,
+        "Q_H_per_s": 4.060985340282896e+53,
+        "SSP_equivalent_initial_mass_Msun": 119997782.21418402,
+        "packed_Q_per_s": 4.070253829459036e+53,
+        "packed_max_abs_rel_per_source_Q_delta": 0.05171769555569461,
+        "max_legacy_f_neb": 0.16,
+        "count_with_hub": 685,
+        "hub_fraction_Q": 0.723055212585263
+      },
+      "otherOptical": {
+        "count": 446,
+        "Lr_solar": 4505328287.162983,
+        "Q_H_per_s": 8.722075131057296e+50,
+        "SSP_equivalent_initial_mass_Msun": 26665452254.106754,
+        "packed_Q_per_s": 8.72511346611527e+50,
+        "packed_max_abs_rel_per_source_Q_delta": 0.07401862762925715,
+        "max_legacy_f_neb": 0,
+        "count_with_hub": 0,
+        "hub_fraction_Q": 0.0
+      }
+    },
+    "match": {
+      "same_hub_any_distance_count": 483,
+      "same_hub_any_distance_HII_optical_share": 0.686005270192046,
+      "any_nearest": {
+        "0.05 h_R": {
+          "count": 581,
+          "HII_optical_share": 0.8256132445863503
+        },
+        "0.1 h_R": {
+          "count": 677,
+          "HII_optical_share": 0.9607217416193999
+        },
+        "0.25 h_R": {
+          "count": 701,
+          "HII_optical_share": 0.9987926606970374
+        }
+      },
+      "same_hub_nearest": {
+        "0.05 h_R": {
+          "count": 257,
+          "HII_optical_share": 0.36618076210290695
+        },
+        "0.1 h_R": {
+          "count": 391,
+          "HII_optical_share": 0.5702771726310872
+        },
+        "0.25 h_R": {
+          "count": 457,
+          "HII_optical_share": 0.660203278540409
+        }
+      },
+      "same_hub_HII_multiple_candidates_within_0.10_count": 298,
+      "median_abs_log10_age_diff_nearest_same_hub": 0.32163572311401367,
+      "p95_abs_log10_age_diff_nearest_same_hub": 1.0333743095397945
+    },
+    "dose": {
+      "first_24_authoritative_OB_Q_total": 6.415779314452918e+51,
+      "transport_closure_relative": 0.0,
+      "HII_added_as_independent_source_over_OB_only_Q": 3.0583142645461314
+    },
+    "lod": [
+      {
+        "zoom": 0.5,
+        "nBase": 24,
+        "alive": 24,
+        "aliveChild": 0,
+        "entireRootZero": 0,
+        "maxRelative": 0
+      },
+      {
+        "zoom": 1,
+        "nBase": 24,
+        "alive": 24,
+        "aliveChild": 0,
+        "entireRootZero": 0,
+        "maxRelative": 0
+      },
+      {
+        "zoom": 2,
+        "nBase": 24,
+        "alive": 892,
+        "aliveChild": 868,
+        "entireRootZero": 0,
+        "maxRelative": 6.612887581969318e-08
+      },
+      {
+        "zoom": 4,
+        "nBase": 24,
+        "alive": 1413,
+        "aliveChild": 1400,
+        "entireRootZero": 0,
+        "maxRelative": 7.117675804302337e-08
+      },
+      {
+        "zoom": 10,
+        "nBase": 24,
+        "alive": 1616,
+        "aliveChild": 1616,
+        "entireRootZero": 0,
+        "maxRelative": 7.474662921946873e-08
+      }
+    ]
+  }
+]

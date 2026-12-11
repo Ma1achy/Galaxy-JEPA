@@ -1,0 +1,3128 @@
+{
+  "input_sha256": {
+    "source-input.json.gz": "d462686d9fc007b48204987ad19e996044707b5ffe411852dfa461525f3d97a3",
+    "diagnostics_0076.json": "3796464f96264f34f3596d840f35ec4796a471e5114326de666a4aa591ce2742",
+    "prior-packed-sha256.json": "bccbb229c38f77746c287b0d3c5d3477d6532ef1d84036aa202990930cc52768"
+  },
+  "analysis_gaussian_fwhm_arcsec": 2.5,
+  "manufactured_gaussian_control": {
+    "assigned_flux": 1.7,
+    "integrated_flux": 1.6999937029986023,
+    "centroid_error_max": 3.3402181021102706e-08
+  },
+  "seeds": {
+    "7": {
+      "packed_matches_exp0039": true,
+      "packed_macro_sha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed",
+      "macro_count": 8951,
+      "parent_rendered_nebular": {
+        "n_reliable_phase_bins": 35,
+        "n_local_pitch_bins": 34,
+        "local_pitch_deg_q10_q50_q90": [
+          -6.023115371449444,
+          14.625646461088333,
+          40.20640595355697
+        ],
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          -8.415457010528469,
+          1.9111590483565635,
+          4.803064762983669
+        ],
+        "phase_m2_over_angular_rms_q10_q50_q90": [
+          0.2744449169058711,
+          0.311246436124841,
+          0.36917857841766527
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 17.18996600045203,
+            "coherence": 0.9282012422169692
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 18.925211066222165,
+            "coherence": 0.801100996931459
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.21790592579312956,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 85.0,
+            "excess_over_scale": 0.04680265218296248,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 130.0,
+            "excess_over_scale": 0.02758614071444996,
+            "matching_sectors": 0,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "parent_rendered_continuum": {
+        "n_reliable_phase_bins": 35,
+        "n_local_pitch_bins": 34,
+        "local_pitch_deg_q10_q50_q90": [
+          12.536416985773945,
+          15.992163489223575,
+          19.873845840202815
+        ],
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          2.7673911564203784,
+          3.4892234178721138,
+          4.502686276925159
+        ],
+        "phase_m2_over_angular_rms_q10_q50_q90": [
+          0.5529308746637415,
+          0.6616184571716552,
+          0.8047526739430327
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 16.026716759815823,
+            "coherence": 0.9880815987148428
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 16.04892378417665,
+            "coherence": 0.983217033319947
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 120.0,
+            "excess_over_scale": 0.028010125238776874,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.02769377020903338,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "retained_group_counts": {
+        "hii": 704,
+        "mature_disc": 1486,
+        "younger_disc": 714
+      },
+      "sum_intrinsic_spectral_weights": {
+        "mature_disc_f814w": 8870.938697519388,
+        "younger_disc_f814w": 6249.407724306106,
+        "diffuse_neb_f657n": 2.8844764905389844,
+        "hii_f657n": 16584.484604257217
+      },
+      "angles": {
+        "unconvolved_response": {
+          "old_potential": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.8658963330652214,
+                3.1305974925723223,
+                3.3892916298854736
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.36105731827437,
+                  "coherence": 0.9987461266238933
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.209718501986607,
+                  "coherence": 0.9991576469614372
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.9828189294423653,
+                3.1028174210868458,
+                3.4416745656680328
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.500284220162058,
+                  "coherence": 0.9981880179756576
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.297369160714606,
+                  "coherence": 0.9991056418874827
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "young_ridge": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.7911835519468635,
+                2.9820373141346996,
+                3.3696730397132773
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.276482375454876,
+                  "coherence": 0.9974526627254425
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.092622321154717,
+                  "coherence": 0.998581757360848
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.328579508177945,
+                3.241526401970805,
+                4.443044981819114
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.09383294163031,
+                  "coherence": 0.975307118011657
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.474399048215766,
+                  "coherence": 0.9847227791499079
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 82.5,
+                  "excess_over_scale": 0.0914908660001012,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 140.0,
+                  "excess_over_scale": 0.03629518502213915,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 112.5,
+                  "excess_over_scale": 0.03148711453178273,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "young_ridge_plus_spurs": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.803335956330117,
+                3.2994105353327976,
+                3.5288927598241635
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.063294938245477,
+                  "coherence": 0.9973613298821841
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.828999972731904,
+                  "coherence": 0.9972981850485533
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.676683857080328,
+                3.2581750891046477,
+                4.632617822250026
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.103180399261205,
+                  "coherence": 0.9757674449942997
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.540691791831474,
+                  "coherence": 0.9904421601437343
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 82.5,
+                  "excess_over_scale": 0.0835848340013176,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 135.0,
+                  "excess_over_scale": 0.029014544683752707,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 112.5,
+                  "excess_over_scale": 0.025675830134594235,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 140.0,
+                  "excess_over_scale": 0.02373222259214156,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "young_shock_phase": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.6453155468163723,
+                2.929016903127884,
+                3.3586447405721014
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.557861391596884,
+                  "coherence": 0.9966985201603616
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.33084463093422,
+                  "coherence": 0.9980849924826354
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.1387791492289367,
+                3.2449330358593587,
+                4.489148619969778
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.004693476695753,
+                  "coherence": 0.9864544569293825
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.398841802825743,
+                  "coherence": 0.9817205492871522
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.09529038911283903,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.0391181660955441,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 135.0,
+                  "excess_over_scale": 0.03416421921425294,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        },
+        "packed_gaussians_0deg": {
+          "mature_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.3293260614284295,
+                2.9355561091092515,
+                5.589118353163558
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.060953426294036,
+                  "coherence": 0.97394792648988
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.26301176186508,
+                  "coherence": 0.970767065107793
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.1186961784644036,
+                3.15066960431695,
+                5.444558842222391
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.118854189600427,
+                  "coherence": 0.976673673624434
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.279978125039792,
+                  "coherence": 0.9734059651396973
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "younger_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.679065570492857,
+                3.215694274885082,
+                3.7190267401267514
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.98077566647681,
+                  "coherence": 0.9925844005508722
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.72926118807794,
+                  "coherence": 0.9957725569446942
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.1174500872971382,
+                3.300154974527616,
+                4.317588054317633
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.120929564038477,
+                  "coherence": 0.9989593283080327
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.066235394599808,
+                  "coherence": 0.9988118502361074
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "diffuse_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.2528605928849287,
+                1.9603524576861329,
+                2.9655279931497485
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 30.156288787165646,
+                  "coherence": 0.9800834173909456
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 32.13758218910514,
+                  "coherence": 0.9754404563369393
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.027071698580876553,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.5535486111307899,
+                2.443114937636908,
+                6.128649746461148
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 20.05359902763047,
+                  "coherence": 0.8500442693132358
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 20.89451653134111,
+                  "coherence": 0.8397268900367627
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 110.0,
+                  "excess_over_scale": 0.04475265592258,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "hii_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -6.223907946748045,
+                2.1134951146837646,
+                4.923183374075946
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.72861538630371,
+                  "coherence": 0.8799611023588587
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.97840017948634,
+                  "coherence": 0.7687788175715069
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.18431596658699437,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.15147043316496392,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -6.231548286752407,
+                -2.6406530635886094,
+                0.7516497495900161
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 10,
+                  "pitch_deg": -40.21898183175911,
+                  "coherence": 0.7432189887873819
+                },
+                {
+                  "n_test_bins": 9,
+                  "pitch_deg": -17.787916740458666,
+                  "coherence": 0.7854166692306603
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.27884829035453496,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.20756152637832434,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 135.0,
+                  "excess_over_scale": 0.049443685671258765,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "all_diffuse_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.178423668629861,
+                3.5088483790661944,
+                3.805457764550849
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.57856638176492,
+                  "coherence": 0.991474265758253
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.277180209167458,
+                  "coherence": 0.9922490281705817
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.5705262594107614,
+                3.2369777648093008,
+                5.770127504253699
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.44264359432722,
+                  "coherence": 0.9906358317861957
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.39845638689715,
+                  "coherence": 0.990051947008146
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "selected_macro_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -6.223918201022166,
+                2.1135518590307183,
+                4.922641920948785
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.728649924102452,
+                  "coherence": 0.8799730699861934
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.974816084739683,
+                  "coherence": 0.7689140483853694
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.1843155951194031,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.15146895868562238,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -6.23175134967051,
+                -2.640652087960069,
+                0.751781378580102
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 10,
+                  "pitch_deg": -40.22121847450963,
+                  "coherence": 0.7432265621925959
+                },
+                {
+                  "n_test_bins": 9,
+                  "pitch_deg": -17.789126103447195,
+                  "coherence": 0.7854020584503085
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.27884654031774586,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.2075670320094598,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 135.0,
+                  "excess_over_scale": 0.04944349937191749,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        },
+        "packed_gaussians_22deg": {
+          "mature_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.396262465358042,
+                3.0302363131468844,
+                5.477131950720028
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 14.848324634798423,
+                  "coherence": 0.9765074134199714
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.046114102507724,
+                  "coherence": 0.974146024992979
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                1.8363460882547717,
+                3.2721240812510937,
+                5.441963955176182
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 14.967517192303971,
+                  "coherence": 0.9793331220695017
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.03414244487563,
+                  "coherence": 0.9765901378543529
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "younger_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.6221426395159755,
+                3.204043179613305,
+                3.699845374131071
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.996433419482756,
+                  "coherence": 0.9930626008440454
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.788816633294935,
+                  "coherence": 0.995572664382199
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.019128914888288,
+                3.2878968643616617,
+                3.970430201258898
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.199203952968237,
+                  "coherence": 0.9991933003478737
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.172208320044202,
+                  "coherence": 0.999021227418114
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "diffuse_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.25064785650221305,
+                1.984273743908755,
+                2.9043121703036814
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 29.796332483766587,
+                  "coherence": 0.9821639135521606
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 32.238345720419595,
+                  "coherence": 0.9769963407703688
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.025490406407428258,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.5191963602461862,
+                2.155248803410949,
+                6.118783512538933
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 20.711598824527833,
+                  "coherence": 0.8480851558654691
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 22.123352149465724,
+                  "coherence": 0.8304120642290344
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.04343021490844878,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "hii_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -5.277150423530356,
+                2.0035047531154317,
+                4.9350401864860505
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.07720397187774,
+                  "coherence": 0.9121528035842859
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 19.63975777255618,
+                  "coherence": 0.7235516032286682
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.19539166787684273,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.13545496593525838,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -6.226148462836376,
+                -2.237683412921327,
+                0.7628340719520481
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 11,
+                  "pitch_deg": -45.49172814548903,
+                  "coherence": 0.6702805851688709
+                },
+                {
+                  "n_test_bins": 9,
+                  "pitch_deg": -18.09372406149896,
+                  "coherence": 0.8059167680714866
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.2697527167167425,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.22616507520993986,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 135.0,
+                  "excess_over_scale": 0.04029442272388425,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "all_diffuse_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.084581647255531,
+                3.4629721582294017,
+                3.809370317761252
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.965686576074777,
+                  "coherence": 0.991037688473032
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.65015789011511,
+                  "coherence": 0.992080036245379
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.44680806671874,
+                3.3227209501390425,
+                5.691179416465266
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.360863395680536,
+                  "coherence": 0.9904234985469177
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.500070935029203,
+                  "coherence": 0.990483439093381
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "selected_macro_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -5.277168627746082,
+                2.003938069250974,
+                4.934363209483186
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.07710802208822,
+                  "coherence": 0.9121654687501133
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 19.645370529218333,
+                  "coherence": 0.7233954371783393
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.1953903475683544,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.13545338816925462,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -6.225908059340604,
+                -2.237698638758898,
+                0.762847358416904
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 11,
+                  "pitch_deg": -45.49142587910563,
+                  "coherence": 0.6703070616032093
+                },
+                {
+                  "n_test_bins": 9,
+                  "pitch_deg": -18.09443705978247,
+                  "coherence": 0.8059020172111314
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.26975038964573433,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.22617041202769647,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 135.0,
+                  "excess_over_scale": 0.04029422407278439,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "628": {
+      "packed_matches_exp0039": true,
+      "packed_macro_sha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "macro_count": 8951,
+      "parent_rendered_nebular": {
+        "n_reliable_phase_bins": 35,
+        "n_local_pitch_bins": 34,
+        "local_pitch_deg_q10_q50_q90": [
+          9.748070201038203,
+          15.792453500127497,
+          22.81769654080919
+        ],
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          2.0349228373632293,
+          3.3881019777350305,
+          5.5284967423810345
+        ],
+        "phase_m2_over_angular_rms_q10_q50_q90": [
+          0.29507615051682956,
+          0.36676849191635646,
+          0.4686612073897079
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.489815691007031,
+            "coherence": 0.956453868578786
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 16.112027776482034,
+            "coherence": 0.9619527591972019
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 90.0,
+            "excess_over_scale": 0.32518344807918,
+            "matching_sectors": 0,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 107.5,
+            "excess_over_scale": 0.15380245980965018,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 125.0,
+            "excess_over_scale": 0.02760084187964222,
+            "matching_sectors": 0,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "parent_rendered_continuum": {
+        "n_reliable_phase_bins": 35,
+        "n_local_pitch_bins": 34,
+        "local_pitch_deg_q10_q50_q90": [
+          12.922332724135012,
+          16.6398394321481,
+          18.083798402278425
+        ],
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          3.0627387655943523,
+          3.345950424635331,
+          4.36232384843902
+        ],
+        "phase_m2_over_angular_rms_q10_q50_q90": [
+          0.518819087086461,
+          0.6338386494728818,
+          0.711231693145897
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.549737283405182,
+            "coherence": 0.9878651955140849
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.558393466925503,
+            "coherence": 0.9923885761964591
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 87.5,
+            "excess_over_scale": 0.05753301230488658,
+            "matching_sectors": 3,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 82.5,
+            "excess_over_scale": 0.026482324807223345,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 95.0,
+            "excess_over_scale": 0.02207164253464329,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "retained_group_counts": {
+        "hii": 704,
+        "mature_disc": 1531,
+        "younger_disc": 669
+      },
+      "sum_intrinsic_spectral_weights": {
+        "mature_disc_f814w": 9032.6219922213,
+        "younger_disc_f814w": 6116.895310475162,
+        "diffuse_neb_f657n": 4.797835135719148,
+        "hii_f657n": 17190.987733696955
+      },
+      "angles": {
+        "unconvolved_response": {
+          "old_potential": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.221848115845975,
+                3.310344428944366,
+                3.36751456342653
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.717843103782744,
+                  "coherence": 0.9999452689194889
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.733579180084384,
+                  "coherence": 0.9999426307105934
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.184475030807279,
+                3.2967413815373403,
+                3.37779934194414
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.71092191859798,
+                  "coherence": 0.9998555133371427
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.768748899090987,
+                  "coherence": 0.999910472013152
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "young_ridge": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.0949453123823427,
+                3.201926999682334,
+                3.2567032922334582
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.331191631676294,
+                  "coherence": 0.9999099023190408
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.29982705704984,
+                  "coherence": 0.9999091008542877
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.300672268204211,
+                3.339593813391202,
+                4.597286674080864
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.057890767156028,
+                  "coherence": 0.986720579045106
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.084726847817098,
+                  "coherence": 0.9863351989586139
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 132.5,
+                  "excess_over_scale": 0.05800337861358126,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 97.5,
+                  "excess_over_scale": 0.047441976853784165,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.046512606821676704,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.041969669496904234,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "young_ridge_plus_spurs": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.032141786954098,
+                3.2931642488246764,
+                3.4302337035871666
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.838547614970405,
+                  "coherence": 0.9996263925698856
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.783370818103798,
+                  "coherence": 0.9996048134131935
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.541284886148478,
+                3.5191401320160005,
+                4.154723808301037
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.65701904104671,
+                  "coherence": 0.991654501517347
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.471863673476896,
+                  "coherence": 0.992259034069762
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 132.5,
+                  "excess_over_scale": 0.05720302563235993,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.049011964402619186,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.02969816641504239,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "young_shock_phase": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.9634864323350265,
+                3.161842310297101,
+                3.2423550087552875
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.550111536531876,
+                  "coherence": 0.9997374599768182
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.49238149017808,
+                  "coherence": 0.9997224103662771
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.2112606895058247,
+                3.5553258800289687,
+                4.560320055286049
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.056908035274773,
+                  "coherence": 0.9847227715645908
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.686806748947692,
+                  "coherence": 0.9867740550660413
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.06396485757331304,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 97.5,
+                  "excess_over_scale": 0.04674973743868427,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 77.5,
+                  "excess_over_scale": 0.04034142901811661,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        },
+        "packed_gaussians_0deg": {
+          "mature_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.3051305841960135,
+                3.038586785704876,
+                4.999150321598811
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.330172080324266,
+                  "coherence": 0.978330416373132
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.560874412915286,
+                  "coherence": 0.9808224836135656
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.8002926240701624,
+                3.617672197087698,
+                5.028395856870031
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 14.704298712546114,
+                  "coherence": 0.9728298402370694
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.019761267808914,
+                  "coherence": 0.9776719098934014
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "younger_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.808995282255705,
+                3.212515525721553,
+                3.5008803893310287
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.98851037833121,
+                  "coherence": 0.9980991356817875
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.978515593936343,
+                  "coherence": 0.9988323483176881
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.71506204162986,
+                3.1688343650246606,
+                3.494706073441562
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.024101428163966,
+                  "coherence": 0.9968079168325032
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.111278162611978,
+                  "coherence": 0.9972943765011585
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "diffuse_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.5922431791794892,
+                1.7319131471647673,
+                3.711500885662814
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 21.806092176319833,
+                  "coherence": 0.988051984733275
+                },
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 21.937489481763766,
+                  "coherence": 0.9868156945542214
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -0.1194407491745565,
+                2.243964475106021,
+                4.297920599950676
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 25.382511919555732,
+                  "coherence": 0.9695949680476519
+                },
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 25.555837060978337,
+                  "coherence": 0.9680452184434749
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 137.5,
+                  "excess_over_scale": 0.06250846811925061,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "hii_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                1.8191882596052535,
+                3.4036614968749546,
+                5.725574598181968
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.838400074241198,
+                  "coherence": 0.9532121186859529
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.930919316540866,
+                  "coherence": 0.9535105678315282
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 90.0,
+                  "excess_over_scale": 0.34116105564693766,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.12530950221051418,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.05084741708676934,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -11.1284169897671,
+                2.0917776403603887,
+                4.078949409397418
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 27.663778572372244,
+                  "coherence": 0.6142932692622495
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 28.37768089921683,
+                  "coherence": 0.7495593679393081
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 97.5,
+                  "excess_over_scale": 0.6543851661482275,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.15414207427252086,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.11470814312248985,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 117.5,
+                  "excess_over_scale": 0.03790108458902652,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "all_diffuse_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.832226747442953,
+                3.1684460713745506,
+                3.4981279065997937
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.515163555186398,
+                  "coherence": 0.9990157002721867
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.642923242783173,
+                  "coherence": 0.9990379467451942
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.7550829239017554,
+                2.9020807998170675,
+                3.3186745230594923
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.17839456769381,
+                  "coherence": 0.9988852622850053
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.257296238153028,
+                  "coherence": 0.9984835068119076
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "selected_macro_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                1.819535697432575,
+                3.4033011058779117,
+                5.724644387419819
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.83876897460336,
+                  "coherence": 0.9532189168850361
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.930812135343675,
+                  "coherence": 0.9535191867373795
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 90.0,
+                  "excess_over_scale": 0.34115498912550013,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.12530793265937307,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.05084470393607262,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -11.129148727672511,
+                2.091812517842519,
+                4.0798587805716595
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 27.663662913000188,
+                  "coherence": 0.6143112063240179
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 28.37706292450548,
+                  "coherence": 0.7495429621007046
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 97.5,
+                  "excess_over_scale": 0.6543774932197486,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.1541385141954151,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.11470599442402085,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 117.5,
+                  "excess_over_scale": 0.03789774572712703,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        },
+        "packed_gaussians_22deg": {
+          "mature_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.3896286961504623,
+                3.232842595018794,
+                5.028002746279581
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.241923483189993,
+                  "coherence": 0.9794688062400002
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 15.480685126399326,
+                  "coherence": 0.9829540793900864
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.830848867630801,
+                3.6627754392903373,
+                5.673324782658071
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 14.57283704619937,
+                  "coherence": 0.9582817881875993
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 14.889213314158527,
+                  "coherence": 0.9659283354036341
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "younger_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.8135055789490813,
+                3.262956998115217,
+                3.466634026338227
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.92960747419486,
+                  "coherence": 0.9979155095592204
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.970034494579462,
+                  "coherence": 0.9987595285733682
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.7617153661320306,
+                3.21372731284747,
+                3.482017869589126
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.96848108494066,
+                  "coherence": 0.9975689202388544
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.065868671575974,
+                  "coherence": 0.9978617352334127
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "diffuse_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.6248273817230502,
+                1.7803737643595148,
+                3.551193976144172
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 22.016626567995278,
+                  "coherence": 0.9891487243681779
+                },
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 22.170218936479824,
+                  "coherence": 0.9879764759028467
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -0.13682864280615434,
+                2.1090371317088894,
+                4.334940675233844
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 26.587515366202528,
+                  "coherence": 0.9652007167397049
+                },
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 26.188694563027372,
+                  "coherence": 0.965841934656865
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 140.0,
+                  "excess_over_scale": 0.06288489431868054,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "hii_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.1579132336043716,
+                3.2789516432918884,
+                5.712113350569792
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.760147192325144,
+                  "coherence": 0.9496463142143978
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.783702621212704,
+                  "coherence": 0.9576572240886582
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 90.0,
+                  "excess_over_scale": 0.31202794585581867,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.135933262823709,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.030432981364016905,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -11.189879623260621,
+                2.06279949973492,
+                4.024764672571185
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 27.80360144082731,
+                  "coherence": 0.6135391184676259
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 25.446182725659,
+                  "coherence": 0.7545834132908368
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 97.5,
+                  "excess_over_scale": 0.6739475108294094,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.12888226738753294,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.10502525768705617,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 117.5,
+                  "excess_over_scale": 0.034539000827635204,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "all_diffuse_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.8961227746578637,
+                3.104488050484786,
+                3.4342139193221533
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.69447402824923,
+                  "coherence": 0.9988318607820319
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.752694468992765,
+                  "coherence": 0.9987799178841252
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.61974771884265,
+                2.9003077781418165,
+                3.416906948649127
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.340084229197053,
+                  "coherence": 0.9975005876047817
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 18.44464063386847,
+                  "coherence": 0.9969968393603929
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "selected_macro_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.1581616316259957,
+                3.278957457621409,
+                5.7120891592498
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 15.760997133775906,
+                  "coherence": 0.9496510674135086
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.77732598432084,
+                  "coherence": 0.9577486829441518
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 90.0,
+                  "excess_over_scale": 0.3120270803213719,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 107.5,
+                  "excess_over_scale": 0.13593334455226574,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.03043107724984628,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                -11.190586686857152,
+                2.062841130413843,
+                4.024763211151221
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 27.803482350638017,
+                  "coherence": 0.6135536927615742
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 25.445760090541288,
+                  "coherence": 0.7545743001999416
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 97.5,
+                  "excess_over_scale": 0.6739240650489818,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 125.0,
+                  "excess_over_scale": 0.1288759831743683,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.10502085909225921,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 117.5,
+                  "excess_over_scale": 0.034535098791894446,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "941": {
+      "packed_matches_exp0039": true,
+      "packed_macro_sha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f",
+      "macro_count": 8951,
+      "parent_rendered_nebular": {
+        "n_reliable_phase_bins": 35,
+        "n_local_pitch_bins": 34,
+        "local_pitch_deg_q10_q50_q90": [
+          13.313779707611433,
+          17.303336517037568,
+          19.706225014908227
+        ],
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          2.793180156815656,
+          3.210083054414847,
+          4.225782460905722
+        ],
+        "phase_m2_over_angular_rms_q10_q50_q90": [
+          0.28241965091069426,
+          0.36112376702436,
+          0.464075729644335
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 16.62403548520898,
+            "coherence": 0.9803608727091833
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 16.12517552442316,
+            "coherence": 0.9887717003264057
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.5746139380213419,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 85.0,
+            "excess_over_scale": 0.12965019498503763,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "parent_rendered_continuum": {
+        "n_reliable_phase_bins": 35,
+        "n_local_pitch_bins": 34,
+        "local_pitch_deg_q10_q50_q90": [
+          13.89965272923484,
+          15.124524785401313,
+          17.947809580029645
+        ],
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          3.0876648117475245,
+          3.699907115640947,
+          4.041069230223174
+        ],
+        "phase_m2_over_angular_rms_q10_q50_q90": [
+          0.5741772639288758,
+          0.6393262593218888,
+          0.7606448289701243
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.575642690343257,
+            "coherence": 0.995124017062454
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.326852068651366,
+            "coherence": 0.9962283753671886
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.10756734605221736,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 87.5,
+            "excess_over_scale": 0.020358688551092463,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "retained_group_counts": {
+        "hii": 704,
+        "mature_disc": 1538,
+        "younger_disc": 662
+      },
+      "sum_intrinsic_spectral_weights": {
+        "mature_disc_f814w": 9067.566033608255,
+        "younger_disc_f814w": 6066.839264740624,
+        "diffuse_neb_f657n": 1.2962915153573995,
+        "hii_f657n": 16652.489315525865
+      },
+      "angles": {
+        "unconvolved_response": {
+          "old_potential": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.1186106920663073,
+                3.1837591085254253,
+                3.2075678582489893
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.402432607538614,
+                  "coherence": 0.9999829609679572
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.413556760095364,
+                  "coherence": 0.9999788145237756
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                3.058835639025176,
+                3.164420762614716,
+                3.2177792815213553
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.441963241375813,
+                  "coherence": 0.9999559024731592
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.43966536603114,
+                  "coherence": 0.9999454742254295
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "young_ridge": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.838370060743122,
+                3.1567714814864196,
+                3.207001387250212
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.493562510442274,
+                  "coherence": 0.9997869367920258
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.54710180771483,
+                  "coherence": 0.9997352689275397
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.8053689384598526,
+                3.071749138628305,
+                3.5163857397050067
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.53573798240079,
+                  "coherence": 0.9983092801877617
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.465758753636862,
+                  "coherence": 0.9987165042309769
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.023616362206306436,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "young_ridge_plus_spurs": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.921418881266184,
+                3.238717711463795,
+                3.387689880057824
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.033785158678455,
+                  "coherence": 0.9994441229039321
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.97864949105764,
+                  "coherence": 0.9992877589668183
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.71358313276709,
+                3.1843588757047074,
+                3.7164506846957366
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.832096981937045,
+                  "coherence": 0.9966922702763213
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.856639495810107,
+                  "coherence": 0.9970862969386552
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.023221286669368277,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "young_shock_phase": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.698063432678822,
+                3.1344233316653494,
+                3.1672384701514638
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.638053063960392,
+                  "coherence": 0.9995322899142689
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.69383222330539,
+                  "coherence": 0.9994448816765572
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.789087136148062,
+                3.0000453636012567,
+                3.473212011126924
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 18.018211999501748,
+                  "coherence": 0.9979491369257403
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.775583489090078,
+                  "coherence": 0.9981465078775793
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 80.0,
+                  "excess_over_scale": 0.02399935651051968,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        },
+        "packed_gaussians_0deg": {
+          "mature_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.530301189720069,
+                2.98188472745604,
+                4.26767967032487
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.5642385382598,
+                  "coherence": 0.9903045113592847
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.65253597816492,
+                  "coherence": 0.9894985014250497
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.2789627382867255,
+                2.3876910269586356,
+                4.677510953059934
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.88035083941688,
+                  "coherence": 0.980564224513094
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.15005901069937,
+                  "coherence": 0.9790786730567032
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "younger_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.9910934665758573,
+                3.123938771882843,
+                3.556162787900827
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.604420369809976,
+                  "coherence": 0.9996129118230224
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.68407432361058,
+                  "coherence": 0.9997167747472359
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.5237417372209596,
+                3.159177978253518,
+                3.796008747136026
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.437325913009715,
+                  "coherence": 0.996896632592165
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.55278792433294,
+                  "coherence": 0.9964252068424624
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "diffuse_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.362701448787475,
+                1.6587063560322968,
+                4.369678781577092
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 26.929445117968296,
+                  "coherence": 0.9305053769651098
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 29.371938218345583,
+                  "coherence": 0.9165903452367586
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 110.0,
+                  "excess_over_scale": 0.024000881571261422,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.39921977707225215,
+                1.2584349561662695,
+                5.333158503507773
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 34.56829543258411,
+                  "coherence": 0.9102000822546333
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 36.79815229356487,
+                  "coherence": 0.9023873897906144
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 115.0,
+                  "excess_over_scale": 0.03372910477991347,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "hii_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.570673559208776,
+                3.279752068436326,
+                4.14663043612437
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.754719766866522,
+                  "coherence": 0.986185505121338
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.436844085087156,
+                  "coherence": 0.9900107833140832
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.6478706037446362,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.1365433236479649,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.4705106346854804,
+                1.8334263876767216,
+                6.131580495724966
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 12,
+                  "pitch_deg": 19.5110828048057,
+                  "coherence": 0.8905355232932136
+                },
+                {
+                  "n_test_bins": 11,
+                  "pitch_deg": 14.91062469890889,
+                  "coherence": 0.9800692118696624
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 2.8006323867878526,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.20329000687860796,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "all_diffuse_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.8528854369839745,
+                3.2623484956953934,
+                3.810701093687863
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.177367366436034,
+                  "coherence": 0.9960673450668409
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.31604693197086,
+                  "coherence": 0.9972074647896246
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.7748819866913847,
+                3.3172780053991495,
+                5.043875759233838
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.034940041075235,
+                  "coherence": 0.9967257160140373
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.969448839761043,
+                  "coherence": 0.996795443357034
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "selected_macro_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.570751234196368,
+                3.2798783143034878,
+                4.146719336664588
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.754415744822253,
+                  "coherence": 0.986186708852504
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.430009391851126,
+                  "coherence": 0.990003653780473
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.647801790559161,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 85.0,
+                  "excess_over_scale": 0.1365273332431642,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.4718368201342351,
+                1.8333813322341654,
+                6.131589017593002
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 12,
+                  "pitch_deg": 19.510858049192574,
+                  "coherence": 0.8905396560944581
+                },
+                {
+                  "n_test_bins": 11,
+                  "pitch_deg": 14.910354867508065,
+                  "coherence": 0.98006597702839
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 2.800613679697451,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.20328637162190036,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        },
+        "packed_gaussians_22deg": {
+          "mature_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.5637563527498073,
+                2.980662554774833,
+                4.060306941219007
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.809105483859206,
+                  "coherence": 0.9930314863301759
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.8457929628939,
+                  "coherence": 0.9927050994053305
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.1702629995750287,
+                2.496804914542577,
+                4.521650637808606
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.228392642659703,
+                  "coherence": 0.9822388750107367
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.53167328435344,
+                  "coherence": 0.9824251654596525
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "younger_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.962508992371911,
+                3.150423271062138,
+                3.562910183988397
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.61214366906353,
+                  "coherence": 0.9995452157919306
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.6646279018785,
+                  "coherence": 0.9996459676457425
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.493143582578449,
+                3.1551355034568664,
+                3.770245620443678
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.466737059749363,
+                  "coherence": 0.9964868872094105
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.55352331415684,
+                  "coherence": 0.9960333137901745
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "diffuse_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.36465408474586414,
+                1.6920265385975903,
+                4.372209304551707
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 26.596987854283952,
+                  "coherence": 0.9317513080120569
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 28.93926671863237,
+                  "coherence": 0.9183593752302748
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 110.0,
+                  "excess_over_scale": 0.022645677759961014,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.4277981746177003,
+                1.2642924188241529,
+                5.277045870983044
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 16,
+                  "pitch_deg": 34.69088522342131,
+                  "coherence": 0.9113712471807219
+                },
+                {
+                  "n_test_bins": 15,
+                  "pitch_deg": 36.57225685796325,
+                  "coherence": 0.905175740425577
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 115.0,
+                  "excess_over_scale": 0.032582653709389495,
+                  "matching_sectors": 0,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "hii_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.7859311716715554,
+                3.247433975989579,
+                4.16234838841377
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.789680642704667,
+                  "coherence": 0.9844760956335612
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.519458419825238,
+                  "coherence": 0.9900615384831931
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.5605778322037878,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.11973148956019773,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.44622813975595443,
+                1.9811164616437773,
+                6.328197332952186
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 12,
+                  "pitch_deg": 20.04259174441182,
+                  "coherence": 0.8779001609065474
+                },
+                {
+                  "n_test_bins": 11,
+                  "pitch_deg": 14.072268224697817,
+                  "coherence": 0.9824313422028071
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 2.369661055216343,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.2751804323908865,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          },
+          "all_diffuse_disc_f814w": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.9340391655934903,
+                3.1689248612535987,
+                3.841542861927831
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 17.285509812316583,
+                  "coherence": 0.9976617726400565
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 17.432812825195324,
+                  "coherence": 0.9983109991395436
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.6728405427364823,
+                3.3712482818880427,
+                4.53428447539616
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.723191198697272,
+                  "coherence": 0.9976352151084825
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.63188498151724,
+                  "coherence": 0.997403270096049
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": []
+            }
+          },
+          "selected_macro_neb_f657n": {
+            "nominal": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                2.7858974069612725,
+                3.2480107519666017,
+                4.162367153740845
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 18,
+                  "pitch_deg": 16.789421735587585,
+                  "coherence": 0.9844774518110495
+                },
+                {
+                  "n_test_bins": 17,
+                  "pitch_deg": 16.519382712531343,
+                  "coherence": 0.9900624912968672
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 0.5605783221087943,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.11973017763359985,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 8,
+                  "annular_witness": false
+                }
+              ]
+            },
+            "masked": {
+              "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+                0.4462313341007539,
+                1.9808227288021283,
+                6.328230350341306
+              ],
+              "cross_validated_main_run": [
+                {
+                  "n_test_bins": 12,
+                  "pitch_deg": 20.04291639398591,
+                  "coherence": 0.8778992750695814
+                },
+                {
+                  "n_test_bins": 11,
+                  "pitch_deg": 14.072061187024913,
+                  "coherence": 0.9824260174668153
+                }
+              ],
+              "candidate_sector_aligned_radial_ridges": [
+                {
+                  "radius_arcsec": 102.5,
+                  "excess_over_scale": 2.369661089987141,
+                  "matching_sectors": 1,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                },
+                {
+                  "radius_arcsec": 87.5,
+                  "excess_over_scale": 0.27517808960865614,
+                  "matching_sectors": 2,
+                  "eligible_sectors": 6,
+                  "annular_witness": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

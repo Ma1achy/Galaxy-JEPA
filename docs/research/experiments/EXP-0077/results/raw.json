@@ -1,0 +1,3397 @@
+{
+  "schema": 1,
+  "host": {
+    "chip": "Apple M3 Pro",
+    "os": "27.0.0"
+  },
+  "browser": "158.0.8127.108",
+  "seed": 628,
+  "width": 1920,
+  "height": 1080,
+  "checkpointSha256": "170385278b81c6d31974d9b3db6faa030e5f043079909579e298dae290baa37f",
+  "frozenCheckpointId": "3df7b051fb5649b1b356936fc6136b1da1ec37cd87ebad756ac02f2e18bd6aa2",
+  "cameras": [
+    {
+      "index": 0,
+      "phase": "inbound_S1_to_S5",
+      "distance": 30.79367
+    },
+    {
+      "index": 1,
+      "phase": "inbound_S1_to_S5",
+      "distance": 30.78029
+    },
+    {
+      "index": 2,
+      "phase": "inbound_S1_to_S5",
+      "distance": 30.69055
+    },
+    {
+      "index": 3,
+      "phase": "inbound_S1_to_S5",
+      "distance": 30.45968
+    },
+    {
+      "index": 4,
+      "phase": "inbound_S1_to_S5",
+      "distance": 30.03793
+    },
+    {
+      "index": 5,
+      "phase": "inbound_S1_to_S5",
+      "distance": 29.39356
+    },
+    {
+      "index": 6,
+      "phase": "inbound_S1_to_S5",
+      "distance": 28.51479
+    },
+    {
+      "index": 7,
+      "phase": "inbound_S1_to_S5",
+      "distance": 27.40997
+    },
+    {
+      "index": 8,
+      "phase": "inbound_S1_to_S5",
+      "distance": 26.10526
+    },
+    {
+      "index": 9,
+      "phase": "inbound_S1_to_S5",
+      "distance": 24.64016
+    },
+    {
+      "index": 10,
+      "phase": "inbound_S1_to_S5",
+      "distance": 23.06176
+    },
+    {
+      "index": 11,
+      "phase": "inbound_S1_to_S5",
+      "distance": 21.41864
+    },
+    {
+      "index": 12,
+      "phase": "inbound_S1_to_S5",
+      "distance": 19.75592
+    },
+    {
+      "index": 13,
+      "phase": "inbound_S1_to_S5",
+      "distance": 18.11186
+    },
+    {
+      "index": 14,
+      "phase": "inbound_S1_to_S5",
+      "distance": 16.51653
+    },
+    {
+      "index": 15,
+      "phase": "inbound_S1_to_S5",
+      "distance": 14.99188
+    },
+    {
+      "index": 16,
+      "phase": "inbound_S1_to_S5",
+      "distance": 13.55295
+    },
+    {
+      "index": 17,
+      "phase": "inbound_S1_to_S5",
+      "distance": 12.20927
+    },
+    {
+      "index": 18,
+      "phase": "inbound_S1_to_S5",
+      "distance": 10.96624
+    },
+    {
+      "index": 19,
+      "phase": "inbound_S1_to_S5",
+      "distance": 9.82613
+    },
+    {
+      "index": 20,
+      "phase": "inbound_S1_to_S5",
+      "distance": 8.7888
+    },
+    {
+      "index": 21,
+      "phase": "inbound_S1_to_S5",
+      "distance": 7.85218
+    },
+    {
+      "index": 22,
+      "phase": "inbound_S1_to_S5",
+      "distance": 7.01263
+    },
+    {
+      "index": 23,
+      "phase": "inbound_S1_to_S5",
+      "distance": 6.26527
+    },
+    {
+      "index": 24,
+      "phase": "inbound_S1_to_S5",
+      "distance": 5.60426
+    },
+    {
+      "index": 25,
+      "phase": "inbound_S1_to_S5",
+      "distance": 5.02317
+    },
+    {
+      "index": 26,
+      "phase": "inbound_S1_to_S5",
+      "distance": 4.5152
+    },
+    {
+      "index": 27,
+      "phase": "inbound_S1_to_S5",
+      "distance": 4.07351
+    },
+    {
+      "index": 28,
+      "phase": "inbound_S1_to_S5",
+      "distance": 3.69141
+    },
+    {
+      "index": 29,
+      "phase": "inbound_S1_to_S5",
+      "distance": 3.36251
+    },
+    {
+      "index": 30,
+      "phase": "inbound_S1_to_S5",
+      "distance": 3.08086
+    },
+    {
+      "index": 31,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.84103
+    },
+    {
+      "index": 32,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.63811
+    },
+    {
+      "index": 33,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.46773
+    },
+    {
+      "index": 34,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.32603
+    },
+    {
+      "index": 35,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.20962
+    },
+    {
+      "index": 36,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.11551
+    },
+    {
+      "index": 37,
+      "phase": "inbound_S1_to_S5",
+      "distance": 2.04106
+    },
+    {
+      "index": 38,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.98388
+    },
+    {
+      "index": 39,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.94176
+    },
+    {
+      "index": 40,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.9126
+    },
+    {
+      "index": 41,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.89424
+    },
+    {
+      "index": 42,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.88442
+    },
+    {
+      "index": 43,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.88065
+    },
+    {
+      "index": 44,
+      "phase": "inbound_S1_to_S5",
+      "distance": 1.88009
+    },
+    {
+      "index": 45,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.88009
+    },
+    {
+      "index": 46,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.88065
+    },
+    {
+      "index": 47,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.88442
+    },
+    {
+      "index": 48,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.89424
+    },
+    {
+      "index": 49,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.9126
+    },
+    {
+      "index": 50,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.94176
+    },
+    {
+      "index": 51,
+      "phase": "outbound_S5_to_S1",
+      "distance": 1.98388
+    },
+    {
+      "index": 52,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.04106
+    },
+    {
+      "index": 53,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.11551
+    },
+    {
+      "index": 54,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.20962
+    },
+    {
+      "index": 55,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.32603
+    },
+    {
+      "index": 56,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.46773
+    },
+    {
+      "index": 57,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.63811
+    },
+    {
+      "index": 58,
+      "phase": "outbound_S5_to_S1",
+      "distance": 2.84103
+    },
+    {
+      "index": 59,
+      "phase": "outbound_S5_to_S1",
+      "distance": 3.08086
+    },
+    {
+      "index": 60,
+      "phase": "outbound_S5_to_S1",
+      "distance": 3.36251
+    },
+    {
+      "index": 61,
+      "phase": "outbound_S5_to_S1",
+      "distance": 3.69141
+    },
+    {
+      "index": 62,
+      "phase": "outbound_S5_to_S1",
+      "distance": 4.07351
+    },
+    {
+      "index": 63,
+      "phase": "outbound_S5_to_S1",
+      "distance": 4.5152
+    },
+    {
+      "index": 64,
+      "phase": "outbound_S5_to_S1",
+      "distance": 5.02317
+    },
+    {
+      "index": 65,
+      "phase": "outbound_S5_to_S1",
+      "distance": 5.60426
+    },
+    {
+      "index": 66,
+      "phase": "outbound_S5_to_S1",
+      "distance": 6.26527
+    },
+    {
+      "index": 67,
+      "phase": "outbound_S5_to_S1",
+      "distance": 7.01263
+    },
+    {
+      "index": 68,
+      "phase": "outbound_S5_to_S1",
+      "distance": 7.85218
+    },
+    {
+      "index": 69,
+      "phase": "outbound_S5_to_S1",
+      "distance": 8.7888
+    },
+    {
+      "index": 70,
+      "phase": "outbound_S5_to_S1",
+      "distance": 9.82613
+    },
+    {
+      "index": 71,
+      "phase": "outbound_S5_to_S1",
+      "distance": 10.96624
+    },
+    {
+      "index": 72,
+      "phase": "outbound_S5_to_S1",
+      "distance": 12.20927
+    },
+    {
+      "index": 73,
+      "phase": "outbound_S5_to_S1",
+      "distance": 13.55295
+    },
+    {
+      "index": 74,
+      "phase": "outbound_S5_to_S1",
+      "distance": 14.99188
+    },
+    {
+      "index": 75,
+      "phase": "outbound_S5_to_S1",
+      "distance": 16.51653
+    },
+    {
+      "index": 76,
+      "phase": "outbound_S5_to_S1",
+      "distance": 18.11186
+    },
+    {
+      "index": 77,
+      "phase": "outbound_S5_to_S1",
+      "distance": 19.75592
+    },
+    {
+      "index": 78,
+      "phase": "outbound_S5_to_S1",
+      "distance": 21.41864
+    },
+    {
+      "index": 79,
+      "phase": "outbound_S5_to_S1",
+      "distance": 23.06176
+    },
+    {
+      "index": 80,
+      "phase": "outbound_S5_to_S1",
+      "distance": 24.64016
+    },
+    {
+      "index": 81,
+      "phase": "outbound_S5_to_S1",
+      "distance": 26.10526
+    },
+    {
+      "index": 82,
+      "phase": "outbound_S5_to_S1",
+      "distance": 27.40997
+    },
+    {
+      "index": 83,
+      "phase": "outbound_S5_to_S1",
+      "distance": 28.51479
+    },
+    {
+      "index": 84,
+      "phase": "outbound_S5_to_S1",
+      "distance": 29.39356
+    },
+    {
+      "index": 85,
+      "phase": "outbound_S5_to_S1",
+      "distance": 30.03793
+    },
+    {
+      "index": 86,
+      "phase": "outbound_S5_to_S1",
+      "distance": 30.45968
+    },
+    {
+      "index": 87,
+      "phase": "outbound_S5_to_S1",
+      "distance": 30.69055
+    },
+    {
+      "index": 88,
+      "phase": "outbound_S5_to_S1",
+      "distance": 30.78029
+    },
+    {
+      "index": 89,
+      "phase": "outbound_S5_to_S1",
+      "distance": 30.79367
+    }
+  ],
+  "sourceHead": "917c61c76d4cb01c8e000795d95f598beb455276",
+  "keep": [
+    0,
+    15,
+    22,
+    43,
+    44,
+    45,
+    46,
+    68,
+    74,
+    89
+  ],
+  "errors": [],
+  "variants": {
+    "stock-A1": {
+      "results": [
+        {
+          "index": 0,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "bd21e1b080e1f31183779fc8eabb4df3100e067f2a9052b5cb7382cd6ee380ef",
+          "fgEmissionSha256": "0e299fab7955c5c8c5ecfb46e37a4cda0d2d3f08e4599ead966b5920b1973b6d",
+          "fgTransmissionSha256": "546bd1a0befd8a3bfcdfe38abe6cd40d374b4d4cb73a8c6ab1df3da62242ed52",
+          "nativeSha256": "01af71233059dcb21f2e323b89a19b51ebf13f0e9601521794bd4be3b77dce5b",
+          "sorted": {
+            "total": 63782,
+            "prefixWords": 63841,
+            "artifact": {
+              "file": "stock-A1.00.sorted.u32",
+              "bytes": 255128,
+              "decodedBytes": 255128,
+              "sha256": "1f7d4a2f579016c5c659818108c6454dd6fd7e362d7cb3f729d14448ae1b8fd0"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 2,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 3,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 4,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 5,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 6,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 7,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 8,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 9,
+          "activeSplatCount": 34975,
+          "submittedSlots": 67743
+        },
+        {
+          "index": 10,
+          "activeSplatCount": 34991,
+          "submittedSlots": 67759
+        },
+        {
+          "index": 11,
+          "activeSplatCount": 34994,
+          "submittedSlots": 67762
+        },
+        {
+          "index": 12,
+          "activeSplatCount": 34998,
+          "submittedSlots": 67766
+        },
+        {
+          "index": 13,
+          "activeSplatCount": 35011,
+          "submittedSlots": 67779
+        },
+        {
+          "index": 14,
+          "activeSplatCount": 35026,
+          "submittedSlots": 67794
+        },
+        {
+          "index": 15,
+          "activeSplatCount": 35058,
+          "submittedSlots": 67826,
+          "sharedTileMetadataSha256": "f8539f494494737ee4ca0988b662ea7c02fef966bae7bca9615e34edd42eb6d1",
+          "fgEmissionSha256": "3c5bf7eeae97a493913d233c8276efef21abf33aa47e35050892ee73aacdb35b",
+          "fgTransmissionSha256": "634004346567323c8df8c34cf755a509bb835029187ee0a993c2b55db2bac6d6",
+          "nativeSha256": "c8ad9e5d4925c39c0116cfd2293289ce9bfb91a0baef75f6bb7a8f871e2a5d93",
+          "sorted": {
+            "total": 100141,
+            "prefixWords": 100161,
+            "artifact": {
+              "file": "stock-A1.15.sorted.u32",
+              "bytes": 400564,
+              "decodedBytes": 400564,
+              "sha256": "d6860c318dc2aaa3adfc4213174619c50ccd9d53338a84a7f64059f897b85096"
+            }
+          }
+        },
+        {
+          "index": 16,
+          "activeSplatCount": 35116,
+          "submittedSlots": 67884
+        },
+        {
+          "index": 17,
+          "activeSplatCount": 35325,
+          "submittedSlots": 68093
+        },
+        {
+          "index": 18,
+          "activeSplatCount": 35930,
+          "submittedSlots": 68698
+        },
+        {
+          "index": 19,
+          "activeSplatCount": 35971,
+          "submittedSlots": 68739
+        },
+        {
+          "index": 20,
+          "activeSplatCount": 35894,
+          "submittedSlots": 68662
+        },
+        {
+          "index": 21,
+          "activeSplatCount": 36446,
+          "submittedSlots": 69214
+        },
+        {
+          "index": 22,
+          "activeSplatCount": 36624,
+          "submittedSlots": 69392,
+          "sharedTileMetadataSha256": "814b77b0e08ed973594bef35a18a3b48b43ac234be698f6603be710d1de81bfa",
+          "fgEmissionSha256": "8178a8c0b5e418b9043ae556d15ca8f885a8d34ddf970845a6637a952e1a0938",
+          "fgTransmissionSha256": "ed871f2761a3bbd7639311030afbc5cac4eba75609edfd070bef8631c4ba45f5",
+          "nativeSha256": "65a5e9245ba38808ffcfed130f1a1c0fc4881fee261f556617ca3222fe1b8824",
+          "sorted": {
+            "total": 194741,
+            "prefixWords": 194742,
+            "artifact": {
+              "file": "stock-A1.22.sorted.u32",
+              "bytes": 778964,
+              "decodedBytes": 778964,
+              "sha256": "dff0d6addae700efbba67b76ff393ffb31162f275c6a00be96f790e217815d6b"
+            }
+          }
+        },
+        {
+          "index": 23,
+          "activeSplatCount": 36774,
+          "submittedSlots": 69542
+        },
+        {
+          "index": 24,
+          "activeSplatCount": 36807,
+          "submittedSlots": 69575
+        },
+        {
+          "index": 25,
+          "activeSplatCount": 36698,
+          "submittedSlots": 69466
+        },
+        {
+          "index": 26,
+          "activeSplatCount": 38740,
+          "submittedSlots": 71508
+        },
+        {
+          "index": 27,
+          "activeSplatCount": 38403,
+          "submittedSlots": 71171
+        },
+        {
+          "index": 28,
+          "activeSplatCount": 37271,
+          "submittedSlots": 70039
+        },
+        {
+          "index": 29,
+          "activeSplatCount": 36452,
+          "submittedSlots": 69220
+        },
+        {
+          "index": 30,
+          "activeSplatCount": 37007,
+          "submittedSlots": 69775
+        },
+        {
+          "index": 31,
+          "activeSplatCount": 37797,
+          "submittedSlots": 70565
+        },
+        {
+          "index": 32,
+          "activeSplatCount": 38675,
+          "submittedSlots": 71443
+        },
+        {
+          "index": 33,
+          "activeSplatCount": 39134,
+          "submittedSlots": 71902
+        },
+        {
+          "index": 34,
+          "activeSplatCount": 41134,
+          "submittedSlots": 73902
+        },
+        {
+          "index": 35,
+          "activeSplatCount": 41270,
+          "submittedSlots": 74038
+        },
+        {
+          "index": 36,
+          "activeSplatCount": 41950,
+          "submittedSlots": 74718
+        },
+        {
+          "index": 37,
+          "activeSplatCount": 41930,
+          "submittedSlots": 74698
+        },
+        {
+          "index": 38,
+          "activeSplatCount": 41741,
+          "submittedSlots": 74573
+        },
+        {
+          "index": 39,
+          "activeSplatCount": 40592,
+          "submittedSlots": 73424
+        },
+        {
+          "index": 40,
+          "activeSplatCount": 39975,
+          "submittedSlots": 72807
+        },
+        {
+          "index": 41,
+          "activeSplatCount": 39822,
+          "submittedSlots": 72654
+        },
+        {
+          "index": 42,
+          "activeSplatCount": 39359,
+          "submittedSlots": 72191
+        },
+        {
+          "index": 43,
+          "activeSplatCount": 39366,
+          "submittedSlots": 72198,
+          "sharedTileMetadataSha256": "cfedc5dd1854781c083ef24657b1b61790bbbc2299d58b5615160b909bb8f3a0",
+          "fgEmissionSha256": "f490ecf777cbfd465d13dd022375b35939eed8b000c576fce26f6858e54bb430",
+          "fgTransmissionSha256": "46e4b8b8bf4c8002c3ca843f8ad798e7ccdd3e3c28c38b95649e3d9f7a9ee8c6",
+          "nativeSha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "sorted": {
+            "total": 2219551,
+            "prefixWords": 2219551,
+            "artifact": {
+              "file": "stock-A1.43.sorted.u32",
+              "bytes": 8878204,
+              "decodedBytes": 8878204,
+              "sha256": "8c04d95dc30e83786a5eed4359f0866c5fcb5315178635b72afd654a0c6c5e72"
+            }
+          }
+        },
+        {
+          "index": 44,
+          "activeSplatCount": 39389,
+          "submittedSlots": 72221,
+          "sharedTileMetadataSha256": "12c21d19acaaef3ef1bad4492d47417007ecfd8dbac3c52b03323f6561a16dc9",
+          "fgEmissionSha256": "8ad0ada30aa4fa2100ae87a979e6983ede298f6fa4ae7a8178d84899373c8295",
+          "fgTransmissionSha256": "58c94e66fb95def69f99e698e7232edb5d2ee779afe68da99f6dbbf59a2cdcf4",
+          "nativeSha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "sorted": {
+            "total": 2254953,
+            "prefixWords": 2254953,
+            "artifact": {
+              "file": "stock-A1.44.sorted.u32",
+              "bytes": 9019812,
+              "decodedBytes": 9019812,
+              "sha256": "d04623ca2042d0b2be3ec4da797dec75230cad5bb5045d1e24a78efb3d4ece90"
+            }
+          }
+        },
+        {
+          "index": 45,
+          "activeSplatCount": 39389,
+          "submittedSlots": 72221,
+          "sharedTileMetadataSha256": "12c21d19acaaef3ef1bad4492d47417007ecfd8dbac3c52b03323f6561a16dc9",
+          "fgEmissionSha256": "8ad0ada30aa4fa2100ae87a979e6983ede298f6fa4ae7a8178d84899373c8295",
+          "fgTransmissionSha256": "58c94e66fb95def69f99e698e7232edb5d2ee779afe68da99f6dbbf59a2cdcf4",
+          "nativeSha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "sorted": {
+            "total": 2254953,
+            "prefixWords": 2254953,
+            "artifact": {
+              "file": "stock-A1.45.sorted.u32",
+              "bytes": 9019812,
+              "decodedBytes": 9019812,
+              "sha256": "d04623ca2042d0b2be3ec4da797dec75230cad5bb5045d1e24a78efb3d4ece90"
+            }
+          }
+        },
+        {
+          "index": 46,
+          "activeSplatCount": 39366,
+          "submittedSlots": 72198,
+          "sharedTileMetadataSha256": "cfedc5dd1854781c083ef24657b1b61790bbbc2299d58b5615160b909bb8f3a0",
+          "fgEmissionSha256": "f490ecf777cbfd465d13dd022375b35939eed8b000c576fce26f6858e54bb430",
+          "fgTransmissionSha256": "46e4b8b8bf4c8002c3ca843f8ad798e7ccdd3e3c28c38b95649e3d9f7a9ee8c6",
+          "nativeSha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "sorted": {
+            "total": 2219551,
+            "prefixWords": 2219551,
+            "artifact": {
+              "file": "stock-A1.46.sorted.u32",
+              "bytes": 8878204,
+              "decodedBytes": 8878204,
+              "sha256": "8c04d95dc30e83786a5eed4359f0866c5fcb5315178635b72afd654a0c6c5e72"
+            }
+          }
+        },
+        {
+          "index": 47,
+          "activeSplatCount": 39359,
+          "submittedSlots": 72191
+        },
+        {
+          "index": 48,
+          "activeSplatCount": 39822,
+          "submittedSlots": 72654
+        },
+        {
+          "index": 49,
+          "activeSplatCount": 39975,
+          "submittedSlots": 72807
+        },
+        {
+          "index": 50,
+          "activeSplatCount": 40592,
+          "submittedSlots": 73424
+        },
+        {
+          "index": 51,
+          "activeSplatCount": 41741,
+          "submittedSlots": 74573
+        },
+        {
+          "index": 52,
+          "activeSplatCount": 41930,
+          "submittedSlots": 74698
+        },
+        {
+          "index": 53,
+          "activeSplatCount": 41950,
+          "submittedSlots": 74718
+        },
+        {
+          "index": 54,
+          "activeSplatCount": 41270,
+          "submittedSlots": 74038
+        },
+        {
+          "index": 55,
+          "activeSplatCount": 41134,
+          "submittedSlots": 73902
+        },
+        {
+          "index": 56,
+          "activeSplatCount": 39134,
+          "submittedSlots": 71902
+        },
+        {
+          "index": 57,
+          "activeSplatCount": 38675,
+          "submittedSlots": 71443
+        },
+        {
+          "index": 58,
+          "activeSplatCount": 37797,
+          "submittedSlots": 70565
+        },
+        {
+          "index": 59,
+          "activeSplatCount": 37007,
+          "submittedSlots": 69775
+        },
+        {
+          "index": 60,
+          "activeSplatCount": 36452,
+          "submittedSlots": 69220
+        },
+        {
+          "index": 61,
+          "activeSplatCount": 37271,
+          "submittedSlots": 70039
+        },
+        {
+          "index": 62,
+          "activeSplatCount": 38403,
+          "submittedSlots": 71171
+        },
+        {
+          "index": 63,
+          "activeSplatCount": 38740,
+          "submittedSlots": 71508
+        },
+        {
+          "index": 64,
+          "activeSplatCount": 36698,
+          "submittedSlots": 69466
+        },
+        {
+          "index": 65,
+          "activeSplatCount": 36807,
+          "submittedSlots": 69575
+        },
+        {
+          "index": 66,
+          "activeSplatCount": 36774,
+          "submittedSlots": 69542
+        },
+        {
+          "index": 67,
+          "activeSplatCount": 36624,
+          "submittedSlots": 69392
+        },
+        {
+          "index": 68,
+          "activeSplatCount": 36446,
+          "submittedSlots": 69214,
+          "sharedTileMetadataSha256": "8a5ca822aceb58309591e7f72e2f774c8026de8d692ffa2f272c3f0807a5e900",
+          "fgEmissionSha256": "83a0195e601456203f2e653a50a98c01434fb5dd5ef92e30d8b22dbc395a19ab",
+          "fgTransmissionSha256": "eda79d4139d1ed5e9cd721a5003e48ad78fc613cb49004adf082a13e4e6fd610",
+          "nativeSha256": "074c68f0b407b28cf55b75b93e2394dbfd59702ffaa5806189856a549716282c",
+          "sorted": {
+            "total": 172226,
+            "prefixWords": 172237,
+            "artifact": {
+              "file": "stock-A1.68.sorted.u32",
+              "bytes": 688904,
+              "decodedBytes": 688904,
+              "sha256": "08dfcac65ad9df16b4110f892f1199f1d88c35d36c69ae697f3f0fa94077aa7b"
+            }
+          }
+        },
+        {
+          "index": 69,
+          "activeSplatCount": 35894,
+          "submittedSlots": 68662
+        },
+        {
+          "index": 70,
+          "activeSplatCount": 35971,
+          "submittedSlots": 68739
+        },
+        {
+          "index": 71,
+          "activeSplatCount": 35930,
+          "submittedSlots": 68698
+        },
+        {
+          "index": 72,
+          "activeSplatCount": 35325,
+          "submittedSlots": 68093
+        },
+        {
+          "index": 73,
+          "activeSplatCount": 35116,
+          "submittedSlots": 67884
+        },
+        {
+          "index": 74,
+          "activeSplatCount": 35058,
+          "submittedSlots": 67826,
+          "sharedTileMetadataSha256": "f8539f494494737ee4ca0988b662ea7c02fef966bae7bca9615e34edd42eb6d1",
+          "fgEmissionSha256": "3c5bf7eeae97a493913d233c8276efef21abf33aa47e35050892ee73aacdb35b",
+          "fgTransmissionSha256": "634004346567323c8df8c34cf755a509bb835029187ee0a993c2b55db2bac6d6",
+          "nativeSha256": "c8ad9e5d4925c39c0116cfd2293289ce9bfb91a0baef75f6bb7a8f871e2a5d93",
+          "sorted": {
+            "total": 100141,
+            "prefixWords": 100161,
+            "artifact": {
+              "file": "stock-A1.74.sorted.u32",
+              "bytes": 400564,
+              "decodedBytes": 400564,
+              "sha256": "d6860c318dc2aaa3adfc4213174619c50ccd9d53338a84a7f64059f897b85096"
+            }
+          }
+        },
+        {
+          "index": 75,
+          "activeSplatCount": 35026,
+          "submittedSlots": 67794
+        },
+        {
+          "index": 76,
+          "activeSplatCount": 35011,
+          "submittedSlots": 67779
+        },
+        {
+          "index": 77,
+          "activeSplatCount": 34998,
+          "submittedSlots": 67766
+        },
+        {
+          "index": 78,
+          "activeSplatCount": 34994,
+          "submittedSlots": 67762
+        },
+        {
+          "index": 79,
+          "activeSplatCount": 34991,
+          "submittedSlots": 67759
+        },
+        {
+          "index": 80,
+          "activeSplatCount": 34975,
+          "submittedSlots": 67743
+        },
+        {
+          "index": 81,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 82,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 83,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 84,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 85,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 86,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 87,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 88,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 89,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "bd21e1b080e1f31183779fc8eabb4df3100e067f2a9052b5cb7382cd6ee380ef",
+          "fgEmissionSha256": "23a29f677004a3fbeebb1e9e36ef9b4a42042a81453be3d5504a536fae00e59e",
+          "fgTransmissionSha256": "7d87e54264a6636789bf9355849c5379e3a2ba93d7452377ff7cf49ebc80eb47",
+          "nativeSha256": "ec0675673582efcedc41b08931f617869cdab461f86e1cf146e92dadbb02994a",
+          "sorted": {
+            "total": 63782,
+            "prefixWords": 63841,
+            "artifact": {
+              "file": "stock-A1.89.sorted.u32",
+              "bytes": 255128,
+              "decodedBytes": 255128,
+              "sha256": "47a308748b669ff80a5ae30092d37a1773a4ab2311cfb15879d7cbfe3c59a8b1"
+            }
+          }
+        }
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frozenParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableDiffuseStellar": true,
+        "enableFractalDust": true,
+        "enableHiiNebulae": true,
+        "enableStarClusters": true,
+        "enableCameraStars": true,
+        "bpPseudobulge": 0,
+        "warpStrength": 0,
+        "warpAngleDeg": 20,
+        "lopsidedM1": 0,
+        "quenchRadius": 0,
+        "agnStrength": 0,
+        "agnConeDeg": 30,
+        "clumpVdi": 0,
+        "tidalShells": 0,
+        "streamStrength": 0,
+        "mergerSep": 0,
+        "mergerAngleDeg": 36,
+        "mergerMassRatio": 0.75,
+        "collisionalRing": 0,
+        "polarRing": 0,
+        "polarTiltDeg": 84,
+        "ramPressure": 0,
+        "ramAngleDeg": 32,
+        "gcSwarm": 0,
+        "winding": 1,
+        "prolate": false,
+        "boxyA4": 0,
+        "isophoteTwistDeg": 0,
+        "coreBreak": 0,
+        "jetStrength": 0,
+        "jetTiltDeg": 22,
+        "shellTime": 72,
+        "shellAxisDeg": 25,
+        "outerTail": 0,
+        "companions": 0,
+        "ovStar": 0,
+        "mergerActive": false,
+        "mStage": 1.2,
+        "mPeri": 1,
+        "mTilt": 22,
+        "mTime": 10
+      },
+      "observation": {
+        "surveyPreset": "hst_true_halpha",
+        "bandIds": [
+          "hst.acs.f814w",
+          "hst.wfc3.f555w",
+          "hst.wfc3.f438w"
+        ],
+        "bandWavelengthsUm": [
+          0.8057,
+          0.5308,
+          0.4326
+        ],
+        "bandLabels": [
+          "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+          "HST WFC3 F555W V (0.53 µm)",
+          "HST WFC3 F438W B + Hβ (0.43 µm)"
+        ],
+        "distanceMpc": 100,
+        "redshiftZ": 0.023,
+        "displayPsfSigmaPx": 0.52,
+        "exposureScale": 0.2,
+        "enableDust": true,
+        "presentMode": 1,
+        "viewSurveyMode": "mode_a",
+        "provenanceFilter": -1,
+        "displayGainMult": 1,
+        "halphaNarrowbandWeight": 1.95,
+        "shaderDebugMode": 0,
+        "enableDeepField": true,
+        "deepFieldDensity": 0.35,
+        "enableMilkyWayStars": true,
+        "spikeMode": "hst_4vane",
+        "spikeStrength": 0.9,
+        "enableLensing": false,
+        "einsteinRadius": 1.5,
+        "lensAxisRatioQ": 0.82,
+        "lensCoreRadius": 0.004,
+        "lensPaDeg": 18,
+        "shearGamma": 0.03,
+        "shearPhiDeg": 25,
+        "enableLensedSource": true,
+        "sourceOffsetX": 0.02,
+        "sourceOffsetY": 0.015,
+        "sourceScale": 0.14,
+        "sourceRedshiftZ": 1.85,
+        "lensMode": "single",
+        "lensLock": true,
+        "cirrusStrength": 0.14,
+        "artefactMode": "none",
+        "starRings": 0,
+        "ccdBleed": 0,
+        "luptonQ": 9.2,
+        "volumetricScattering": 1,
+        "godRayStrength": 0.85,
+        "dustAlbedo": 0.65,
+        "hgAnisotropyG": 0.65,
+        "multiScatterBoost": 1,
+        "tonemapMode": "lupton_asinh",
+        "autoExposure": false,
+        "meteringMode": "centre_weighted",
+        "adaptationTimeSec": 0.85,
+        "preferHdrDisplay": false,
+        "motionBlurStrength": 0,
+        "enableDetectorNoise": false,
+        "enableSaturationBleed": false
+      },
+      "format": "bgra8unorm",
+      "tiles": [
+        120,
+        68
+      ],
+      "maxTilePairs": 33554432,
+      "cursorReadback": false
+    },
+    "cursor": {
+      "results": [
+        {
+          "index": 0,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "bd21e1b080e1f31183779fc8eabb4df3100e067f2a9052b5cb7382cd6ee380ef",
+          "cursorArrays": {
+            "file": "cursor.00.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "eede337b393feb036a4693a9560281d8a550d878f62e446dafd1cd00234d3305"
+          },
+          "fgEmissionSha256": "b9929830a81893c8a1eef310d1074e420ff97e665e2d03cda6147e3ef1f6e1d6",
+          "fgTransmissionSha256": "bf6f0636b0a734ee662af99929fbe9a21e05ddae3a25c3cfc85c5da4edf8f73d",
+          "nativeSha256": "ad0c39efd2c8ac2013ebf1c2edb0c5495ecd32a92348f90d69e91355d3265966",
+          "nativeAfterCursorCopySha256": "ad0c39efd2c8ac2013ebf1c2edb0c5495ecd32a92348f90d69e91355d3265966",
+          "nativeBytes": {
+            "file": "cursor.00.native.raw.gz",
+            "bytes": 284857,
+            "decodedBytes": 8294400,
+            "sha256": "ad0c39efd2c8ac2013ebf1c2edb0c5495ecd32a92348f90d69e91355d3265966"
+          },
+          "sorted": {
+            "total": 63782,
+            "prefixWords": 63841,
+            "artifact": {
+              "file": "cursor.00.sorted.u32",
+              "bytes": 255128,
+              "decodedBytes": 255128,
+              "sha256": "010880811a1fcdca2dfecfc0ee43b7ffe2cc80ccc9ee981c658ddd83e320fa0b"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "902c575d1e3b1008fa4ace587bda8080c5bd628b5e599c1f6b3343b160650871",
+          "cursorArrays": {
+            "file": "cursor.01.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "d17630de860426b29505507a2b57f01dd218053812a366d8e6945e266d2a8fd5"
+          }
+        },
+        {
+          "index": 2,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "a98d1874ea3cf9c0c965e59e92deca71584737083a53616578f990c17b3bd8f5",
+          "cursorArrays": {
+            "file": "cursor.02.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "b14b9c8da52980cdb0cfd0c2e633b472268996f351805bbee7f255fd18b7784b"
+          }
+        },
+        {
+          "index": 3,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "9b7f9ecec65cc2e52afe39f51e89dcefcd22596652d8c0def2351cbd1c520f1f",
+          "cursorArrays": {
+            "file": "cursor.03.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "be9820698532218777351c463217753b946c5d15f6e02a0006138bd345d51a83"
+          }
+        },
+        {
+          "index": 4,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "fcdf8b82fd3189da93974c1ebf96c9a0d4f1f1f48aaef0c4ce07e4dd6aa914a2",
+          "cursorArrays": {
+            "file": "cursor.04.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "e71e52e0058d0e3c416a7e9b8a52072759b7de93583d6c81aa31f2eef2c6d9c6"
+          }
+        },
+        {
+          "index": 5,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "1caf0892e1930e67351de8522d309af22459e5d745d111114975eb2108a539b5",
+          "cursorArrays": {
+            "file": "cursor.05.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "947d1cdeb1704ac36ee71e235cdd573429e6db39a23e0851fe4e87827062105e"
+          }
+        },
+        {
+          "index": 6,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "8811982570184ad1cccd60a50df840297684f4d0c695ccb19b15c49ae07eaeb7",
+          "cursorArrays": {
+            "file": "cursor.06.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ade7e5f747c35132cbd5093a815585bc76d06a38b278a92e569bb7a7792dd09f"
+          }
+        },
+        {
+          "index": 7,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742,
+          "sharedTileMetadataSha256": "d518e136ecbda1fd2258c78cdc957ee21b2ba1c10ee027eb2ca8c6e2d49eb301",
+          "cursorArrays": {
+            "file": "cursor.07.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bc8a3cd9d2ea01a0d2418830ef50f686dd08b4e48c07ed5eca940a9940255c7b"
+          }
+        },
+        {
+          "index": 8,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742,
+          "sharedTileMetadataSha256": "178477792b25beb96ac0d39e710eade8dfa217165068a3ea9b33fa4911533a7a",
+          "cursorArrays": {
+            "file": "cursor.08.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "7a7381efef8673b851bfe6adbbf24e564738088c3821f1498009fffaae7ce211"
+          }
+        },
+        {
+          "index": 9,
+          "activeSplatCount": 34975,
+          "submittedSlots": 67743,
+          "sharedTileMetadataSha256": "70777bc1d5fe9ff89990175948202bf240fd82291d77f710358b7e6e2c08a62c",
+          "cursorArrays": {
+            "file": "cursor.09.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ea6b74f299f2fb0278e47d382108c67522f44d743cd60882a369193fbfe61af8"
+          }
+        },
+        {
+          "index": 10,
+          "activeSplatCount": 34991,
+          "submittedSlots": 67759,
+          "sharedTileMetadataSha256": "b7d33bdbcbb01e9e394ad35812994b2d368c3e339ba98b412595008d63ce46cc",
+          "cursorArrays": {
+            "file": "cursor.10.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "80620c7be78bc5746b449355e23995a668fad4c934831e923a954f922a3d3e4e"
+          }
+        },
+        {
+          "index": 11,
+          "activeSplatCount": 34994,
+          "submittedSlots": 67762,
+          "sharedTileMetadataSha256": "a85c59e39c9fa10552b0a194fda915372070dd3c40df646955ee3e32b04b8742",
+          "cursorArrays": {
+            "file": "cursor.11.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "522bce7db0d00244b970dc629cf62dc57d9b4721f6bb8a2d86a29cfa9655d130"
+          }
+        },
+        {
+          "index": 12,
+          "activeSplatCount": 34998,
+          "submittedSlots": 67766,
+          "sharedTileMetadataSha256": "cb18c79838dc5e191309b40cb159a6389ad003ceaf1866127bd52fdcb317f73c",
+          "cursorArrays": {
+            "file": "cursor.12.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "704117f2aea4c7371cc682cd979933858ff0e7f689e5c6f787e6fb8b158fc65a"
+          }
+        },
+        {
+          "index": 13,
+          "activeSplatCount": 35011,
+          "submittedSlots": 67779,
+          "sharedTileMetadataSha256": "b937f03c8aa4fd989c9783c49258ddb1a93903e6b133077a95b6a6b7cb7ca3fb",
+          "cursorArrays": {
+            "file": "cursor.13.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "2f152416c8e8f89aa529550c22a14a3fb4b8189da2429746c50c621241b8753a"
+          }
+        },
+        {
+          "index": 14,
+          "activeSplatCount": 35026,
+          "submittedSlots": 67794,
+          "sharedTileMetadataSha256": "67d237a23e7fd4592196a1b837470a3d7a78334efb2281db8ce4dca34f5b2755",
+          "cursorArrays": {
+            "file": "cursor.14.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "119568e4422730ece644e3a24ef75995d7c3e308ba56854cbe877241122db931"
+          }
+        },
+        {
+          "index": 15,
+          "activeSplatCount": 35058,
+          "submittedSlots": 67826,
+          "sharedTileMetadataSha256": "f8539f494494737ee4ca0988b662ea7c02fef966bae7bca9615e34edd42eb6d1",
+          "cursorArrays": {
+            "file": "cursor.15.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "6b97a81a0596c5c4b19e1de53165c27cd345b5f71da26edecc0a7203e67a180a"
+          },
+          "fgEmissionSha256": "3c5bf7eeae97a493913d233c8276efef21abf33aa47e35050892ee73aacdb35b",
+          "fgTransmissionSha256": "634004346567323c8df8c34cf755a509bb835029187ee0a993c2b55db2bac6d6",
+          "nativeSha256": "c8ad9e5d4925c39c0116cfd2293289ce9bfb91a0baef75f6bb7a8f871e2a5d93",
+          "nativeAfterCursorCopySha256": "c8ad9e5d4925c39c0116cfd2293289ce9bfb91a0baef75f6bb7a8f871e2a5d93",
+          "nativeBytes": {
+            "file": "cursor.15.native.raw.gz",
+            "bytes": 349059,
+            "decodedBytes": 8294400,
+            "sha256": "c8ad9e5d4925c39c0116cfd2293289ce9bfb91a0baef75f6bb7a8f871e2a5d93"
+          },
+          "sorted": {
+            "total": 100141,
+            "prefixWords": 100161,
+            "artifact": {
+              "file": "cursor.15.sorted.u32",
+              "bytes": 400564,
+              "decodedBytes": 400564,
+              "sha256": "d6860c318dc2aaa3adfc4213174619c50ccd9d53338a84a7f64059f897b85096"
+            }
+          }
+        },
+        {
+          "index": 16,
+          "activeSplatCount": 35116,
+          "submittedSlots": 67884,
+          "sharedTileMetadataSha256": "414e239758ae91a1cd612c6c7a9a7fd89307cc281cd83a32bbebdb0ba77d3218",
+          "cursorArrays": {
+            "file": "cursor.16.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "e1b8de624623c2b58f4fc4b6f45990798b2e47fb6eca15fe95076dfadc778582"
+          }
+        },
+        {
+          "index": 17,
+          "activeSplatCount": 35325,
+          "submittedSlots": 68093,
+          "sharedTileMetadataSha256": "e3f2bb661200a6cfb9f27ca89834a6cf5b01abc83413952e1b653c90aafe683f",
+          "cursorArrays": {
+            "file": "cursor.17.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "22853dc19ee7249528b6837634e1a9d804bdeb69ae21005604b97b64b982110f"
+          }
+        },
+        {
+          "index": 18,
+          "activeSplatCount": 35930,
+          "submittedSlots": 68698,
+          "sharedTileMetadataSha256": "2428e4d3d41c748d318383966f6949bb6df71d1470ce403e5931bbc2087e0a85",
+          "cursorArrays": {
+            "file": "cursor.18.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "3f82e86ea96beec7c951192a88f155ad54721ecef168f45e51be3783011078c8"
+          }
+        },
+        {
+          "index": 19,
+          "activeSplatCount": 35971,
+          "submittedSlots": 68739,
+          "sharedTileMetadataSha256": "a478200a24b0f64b66203d9eb071a8229b8c4cbf7b2cda82fd56b2c502f10f4d",
+          "cursorArrays": {
+            "file": "cursor.19.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bca080203f3ae28f0c3b14c59b1cab4cbcf7b542ba2465abec9447f7bd169539"
+          }
+        },
+        {
+          "index": 20,
+          "activeSplatCount": 35894,
+          "submittedSlots": 68662,
+          "sharedTileMetadataSha256": "0a8594ddea95f1320791bdcdba5ceed197e6e934b10c7687beed418e04589999",
+          "cursorArrays": {
+            "file": "cursor.20.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "6929acf0616625bf9ed8f9556be68f9cb0bf82049d047ee88c80237420b85a9a"
+          }
+        },
+        {
+          "index": 21,
+          "activeSplatCount": 36446,
+          "submittedSlots": 69214,
+          "sharedTileMetadataSha256": "8a5ca822aceb58309591e7f72e2f774c8026de8d692ffa2f272c3f0807a5e900",
+          "cursorArrays": {
+            "file": "cursor.21.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "d9ca44ae49d4dd097b58cdb5d04b1f3683a8a98be978cf99653ee0758f16ed68"
+          }
+        },
+        {
+          "index": 22,
+          "activeSplatCount": 36624,
+          "submittedSlots": 69392,
+          "sharedTileMetadataSha256": "814b77b0e08ed973594bef35a18a3b48b43ac234be698f6603be710d1de81bfa",
+          "cursorArrays": {
+            "file": "cursor.22.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "aa7b68f2feb2be5c418976cd668f84aacca7f27baa01c01ac2af0e39bfb415b4"
+          },
+          "fgEmissionSha256": "8178a8c0b5e418b9043ae556d15ca8f885a8d34ddf970845a6637a952e1a0938",
+          "fgTransmissionSha256": "ed871f2761a3bbd7639311030afbc5cac4eba75609edfd070bef8631c4ba45f5",
+          "nativeSha256": "65a5e9245ba38808ffcfed130f1a1c0fc4881fee261f556617ca3222fe1b8824",
+          "nativeAfterCursorCopySha256": "65a5e9245ba38808ffcfed130f1a1c0fc4881fee261f556617ca3222fe1b8824",
+          "nativeBytes": {
+            "file": "cursor.22.native.raw.gz",
+            "bytes": 604354,
+            "decodedBytes": 8294400,
+            "sha256": "65a5e9245ba38808ffcfed130f1a1c0fc4881fee261f556617ca3222fe1b8824"
+          },
+          "sorted": {
+            "total": 194741,
+            "prefixWords": 194742,
+            "artifact": {
+              "file": "cursor.22.sorted.u32",
+              "bytes": 778964,
+              "decodedBytes": 778964,
+              "sha256": "dff0d6addae700efbba67b76ff393ffb31162f275c6a00be96f790e217815d6b"
+            }
+          }
+        },
+        {
+          "index": 23,
+          "activeSplatCount": 36774,
+          "submittedSlots": 69542,
+          "sharedTileMetadataSha256": "78cbb7a4612cec495ba714ca14f9f63ef4b2e4d4eaceccdddb2325bc17b29179",
+          "cursorArrays": {
+            "file": "cursor.23.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "4a8a581514515e51853ecb0cfdbd0858976f967ace342231d72e2f1d631152c3"
+          }
+        },
+        {
+          "index": 24,
+          "activeSplatCount": 36807,
+          "submittedSlots": 69575,
+          "sharedTileMetadataSha256": "fbed77499dbce3a49f064a90d4df2caffeec9219d498eee3c45591077a559f30",
+          "cursorArrays": {
+            "file": "cursor.24.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "35cd46d5483fa25087e10cb3d99beafcb5ae86417a65efc489d0f483f23239d3"
+          }
+        },
+        {
+          "index": 25,
+          "activeSplatCount": 36698,
+          "submittedSlots": 69466,
+          "sharedTileMetadataSha256": "265dff88227315223733d3f8726a69676c3414123ced065daffb1a113c8542bc",
+          "cursorArrays": {
+            "file": "cursor.25.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ea3ae32b1dbd847aff87b7dd34f46db3e26a3eadb3b95e3481305b5d5dc5a2f1"
+          }
+        },
+        {
+          "index": 26,
+          "activeSplatCount": 38740,
+          "submittedSlots": 71508,
+          "sharedTileMetadataSha256": "4c0e03389a320f1015f710378616f4949f2a3119cd8287da069f5c36bfe386d8",
+          "cursorArrays": {
+            "file": "cursor.26.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ce8b04ec6b93bdda770e79d5860752c16fc5f20834ae2f6752764bd1be52632e"
+          }
+        },
+        {
+          "index": 27,
+          "activeSplatCount": 38403,
+          "submittedSlots": 71171,
+          "sharedTileMetadataSha256": "1de0cf1822ec1f502aeca122903c84d5fd91be221038593a67b32918fd40f177",
+          "cursorArrays": {
+            "file": "cursor.27.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "89cea088dcbcfb4515eda1b113c678d9ef870f2ce6730b2b18af60859bc02476"
+          }
+        },
+        {
+          "index": 28,
+          "activeSplatCount": 37271,
+          "submittedSlots": 70039,
+          "sharedTileMetadataSha256": "fb9b647dc14c7acf82c44d4f696d4317f32e01f7a58626ccad9e6deba61af338",
+          "cursorArrays": {
+            "file": "cursor.28.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ac1ca4ab25001c0faf1fb65a3959e7deb36dedc22543367a97a4cf77189bdfb3"
+          }
+        },
+        {
+          "index": 29,
+          "activeSplatCount": 36452,
+          "submittedSlots": 69220,
+          "sharedTileMetadataSha256": "c40f45a81b232b634ce6f5f82b5543206b2a0482a24ab0c5282f10380ad07249",
+          "cursorArrays": {
+            "file": "cursor.29.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "839f391675921477ec069c2e8240569bfc2a58c7c2951678d1e41d4d0e627b2d"
+          }
+        },
+        {
+          "index": 30,
+          "activeSplatCount": 37007,
+          "submittedSlots": 69775,
+          "sharedTileMetadataSha256": "b8d31214d67a4e7b25007225a5e8256f1ead0a89f85f394778ad25cfff7b73b8",
+          "cursorArrays": {
+            "file": "cursor.30.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bce4c1ae9f737625d62bb08ed910b1b71068a04e2f38e38f7995a672880cc8f2"
+          }
+        },
+        {
+          "index": 31,
+          "activeSplatCount": 37797,
+          "submittedSlots": 70565,
+          "sharedTileMetadataSha256": "fc47fafdae3371ee4194eedc547b48d1cf448713c270725ccab987335c0f4377",
+          "cursorArrays": {
+            "file": "cursor.31.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "10b878b64460a1ba7ed89b67bd8020cd00d0ec99f4f66f894c74a37462f0f553"
+          }
+        },
+        {
+          "index": 32,
+          "activeSplatCount": 38675,
+          "submittedSlots": 71443,
+          "sharedTileMetadataSha256": "ec27f745132d61f56c808bb62f15b4ac8ee4bc90a425283970e5ef468c81e28a",
+          "cursorArrays": {
+            "file": "cursor.32.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "a12cddb8bc4c3e61a050aa02593e9fe7374b79a3e7201c75749fd64dabe534e1"
+          }
+        },
+        {
+          "index": 33,
+          "activeSplatCount": 39134,
+          "submittedSlots": 71902,
+          "sharedTileMetadataSha256": "11fe11c45210468c59fdf036f87872c91be601dcbff63e47b980a8cb87dbf661",
+          "cursorArrays": {
+            "file": "cursor.33.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "19b3e98fc112e68dab4f1f2483951ce0320d4aee9f9d97a325565a9d487b39c4"
+          }
+        },
+        {
+          "index": 34,
+          "activeSplatCount": 41134,
+          "submittedSlots": 73902,
+          "sharedTileMetadataSha256": "b552142a1d1a88dded58802928977d168f2eb13957bc22a750a5b1a44c76d67e",
+          "cursorArrays": {
+            "file": "cursor.34.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "e49e06d871e4fdf413a90252b94e84d3da10d0cb4cab9c74523cf019770acd37"
+          }
+        },
+        {
+          "index": 35,
+          "activeSplatCount": 41270,
+          "submittedSlots": 74038,
+          "sharedTileMetadataSha256": "a578205db9a0ac00e0c7bf9178344d77035b07546403cff5fc36547276422187",
+          "cursorArrays": {
+            "file": "cursor.35.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "888ca80830f5c3a5e4f9136bb967a6f4c3249faa13c402b1a787d545fd59507e"
+          }
+        },
+        {
+          "index": 36,
+          "activeSplatCount": 41950,
+          "submittedSlots": 74718,
+          "sharedTileMetadataSha256": "fd8b613448beaf43996f575eb75eb7f833bb6bb337b6be76e3d706743fadeac6",
+          "cursorArrays": {
+            "file": "cursor.36.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "784d2a6a457c8914c103c467f75ec67c8061c1208026153adb849d6af99a272f"
+          }
+        },
+        {
+          "index": 37,
+          "activeSplatCount": 41930,
+          "submittedSlots": 74698,
+          "sharedTileMetadataSha256": "7c9f99db680dea684e8cd3d611916739f5abc898f57734514ebcb4ff1d873ba4",
+          "cursorArrays": {
+            "file": "cursor.37.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "89fb3fef2e74749e56d373328a6a154e1808dbf510c3347d7029a84f58523249"
+          }
+        },
+        {
+          "index": 38,
+          "activeSplatCount": 41741,
+          "submittedSlots": 74573,
+          "sharedTileMetadataSha256": "762cb44bd2b83714751d5e9385cdceb21e8852e7ffa31a867f21c36e10e49d09",
+          "cursorArrays": {
+            "file": "cursor.38.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "b0323bc102ac928e08795181460690abf964b4ebb011f5b0ced1f9196a09b179"
+          }
+        },
+        {
+          "index": 39,
+          "activeSplatCount": 40592,
+          "submittedSlots": 73424,
+          "sharedTileMetadataSha256": "0d12205579a21f68fc13354a8da7d252c3803491157daf35a02a1be92b6d9a2a",
+          "cursorArrays": {
+            "file": "cursor.39.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "62da2a8e31cd18fe7a8936b39919a646c6bd422d509b55be3e175e302152e908"
+          }
+        },
+        {
+          "index": 40,
+          "activeSplatCount": 39975,
+          "submittedSlots": 72807,
+          "sharedTileMetadataSha256": "20e17f54e38ae28290f97f6eb2ec480b334241200049ea65d2fb0f1ced194d2f",
+          "cursorArrays": {
+            "file": "cursor.40.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bbcc9b1d680795159ea7776dfa948c46a76fd3cdcf14a2f74c6f709067202c63"
+          }
+        },
+        {
+          "index": 41,
+          "activeSplatCount": 39822,
+          "submittedSlots": 72654,
+          "sharedTileMetadataSha256": "a7f7b8060bf049c0424ad926963048a661e76c757366822a66a1c23253eed37b",
+          "cursorArrays": {
+            "file": "cursor.41.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "606164acb77c28575279c02eefa4727900486d524430fa6a9e80cbc03d45968c"
+          }
+        },
+        {
+          "index": 42,
+          "activeSplatCount": 39359,
+          "submittedSlots": 72191,
+          "sharedTileMetadataSha256": "1365dd7634294ac431e141dbcc0582a63e7539e6e0fd7a26346173b8f28112aa",
+          "cursorArrays": {
+            "file": "cursor.42.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "5fc813c46459d48efd2a6698441d250fce12c77074d97eecc3ef64ce6eed258f"
+          }
+        },
+        {
+          "index": 43,
+          "activeSplatCount": 39366,
+          "submittedSlots": 72198,
+          "sharedTileMetadataSha256": "cfedc5dd1854781c083ef24657b1b61790bbbc2299d58b5615160b909bb8f3a0",
+          "cursorArrays": {
+            "file": "cursor.43.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "3d5aadecc1c996f94b4436934ea06a96f4402837a31682dcf7012e4ca893e5b6"
+          },
+          "fgEmissionSha256": "f490ecf777cbfd465d13dd022375b35939eed8b000c576fce26f6858e54bb430",
+          "fgTransmissionSha256": "46e4b8b8bf4c8002c3ca843f8ad798e7ccdd3e3c28c38b95649e3d9f7a9ee8c6",
+          "nativeSha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "nativeAfterCursorCopySha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "nativeBytes": {
+            "file": "cursor.43.native.raw.gz",
+            "bytes": 2367077,
+            "decodedBytes": 8294400,
+            "sha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e"
+          },
+          "sorted": {
+            "total": 2219551,
+            "prefixWords": 2219551,
+            "artifact": {
+              "file": "cursor.43.sorted.u32",
+              "bytes": 8878204,
+              "decodedBytes": 8878204,
+              "sha256": "8c04d95dc30e83786a5eed4359f0866c5fcb5315178635b72afd654a0c6c5e72"
+            }
+          }
+        },
+        {
+          "index": 44,
+          "activeSplatCount": 39389,
+          "submittedSlots": 72221,
+          "sharedTileMetadataSha256": "12c21d19acaaef3ef1bad4492d47417007ecfd8dbac3c52b03323f6561a16dc9",
+          "cursorArrays": {
+            "file": "cursor.44.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "d39e4d6a044df5f2279452f90778fd60445c073cb7121e4f104a3c2f1ff68781"
+          },
+          "fgEmissionSha256": "8ad0ada30aa4fa2100ae87a979e6983ede298f6fa4ae7a8178d84899373c8295",
+          "fgTransmissionSha256": "58c94e66fb95def69f99e698e7232edb5d2ee779afe68da99f6dbbf59a2cdcf4",
+          "nativeSha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "nativeAfterCursorCopySha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "nativeBytes": {
+            "file": "cursor.44.native.raw.gz",
+            "bytes": 2358486,
+            "decodedBytes": 8294400,
+            "sha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f"
+          },
+          "sorted": {
+            "total": 2254953,
+            "prefixWords": 2254953,
+            "artifact": {
+              "file": "cursor.44.sorted.u32",
+              "bytes": 9019812,
+              "decodedBytes": 9019812,
+              "sha256": "d04623ca2042d0b2be3ec4da797dec75230cad5bb5045d1e24a78efb3d4ece90"
+            }
+          }
+        },
+        {
+          "index": 45,
+          "activeSplatCount": 39389,
+          "submittedSlots": 72221,
+          "sharedTileMetadataSha256": "12c21d19acaaef3ef1bad4492d47417007ecfd8dbac3c52b03323f6561a16dc9",
+          "cursorArrays": {
+            "file": "cursor.45.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "d39e4d6a044df5f2279452f90778fd60445c073cb7121e4f104a3c2f1ff68781"
+          },
+          "fgEmissionSha256": "8ad0ada30aa4fa2100ae87a979e6983ede298f6fa4ae7a8178d84899373c8295",
+          "fgTransmissionSha256": "58c94e66fb95def69f99e698e7232edb5d2ee779afe68da99f6dbbf59a2cdcf4",
+          "nativeSha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "nativeAfterCursorCopySha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "nativeBytes": {
+            "file": "cursor.45.native.raw.gz",
+            "bytes": 2358486,
+            "decodedBytes": 8294400,
+            "sha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f"
+          },
+          "sorted": {
+            "total": 2254953,
+            "prefixWords": 2254953,
+            "artifact": {
+              "file": "cursor.45.sorted.u32",
+              "bytes": 9019812,
+              "decodedBytes": 9019812,
+              "sha256": "d04623ca2042d0b2be3ec4da797dec75230cad5bb5045d1e24a78efb3d4ece90"
+            }
+          }
+        },
+        {
+          "index": 46,
+          "activeSplatCount": 39366,
+          "submittedSlots": 72198,
+          "sharedTileMetadataSha256": "cfedc5dd1854781c083ef24657b1b61790bbbc2299d58b5615160b909bb8f3a0",
+          "cursorArrays": {
+            "file": "cursor.46.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "3d5aadecc1c996f94b4436934ea06a96f4402837a31682dcf7012e4ca893e5b6"
+          },
+          "fgEmissionSha256": "f490ecf777cbfd465d13dd022375b35939eed8b000c576fce26f6858e54bb430",
+          "fgTransmissionSha256": "46e4b8b8bf4c8002c3ca843f8ad798e7ccdd3e3c28c38b95649e3d9f7a9ee8c6",
+          "nativeSha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "nativeAfterCursorCopySha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "nativeBytes": {
+            "file": "cursor.46.native.raw.gz",
+            "bytes": 2367077,
+            "decodedBytes": 8294400,
+            "sha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e"
+          },
+          "sorted": {
+            "total": 2219551,
+            "prefixWords": 2219551,
+            "artifact": {
+              "file": "cursor.46.sorted.u32",
+              "bytes": 8878204,
+              "decodedBytes": 8878204,
+              "sha256": "8c04d95dc30e83786a5eed4359f0866c5fcb5315178635b72afd654a0c6c5e72"
+            }
+          }
+        },
+        {
+          "index": 47,
+          "activeSplatCount": 39359,
+          "submittedSlots": 72191,
+          "sharedTileMetadataSha256": "1365dd7634294ac431e141dbcc0582a63e7539e6e0fd7a26346173b8f28112aa",
+          "cursorArrays": {
+            "file": "cursor.47.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "5fc813c46459d48efd2a6698441d250fce12c77074d97eecc3ef64ce6eed258f"
+          }
+        },
+        {
+          "index": 48,
+          "activeSplatCount": 39822,
+          "submittedSlots": 72654,
+          "sharedTileMetadataSha256": "a7f7b8060bf049c0424ad926963048a661e76c757366822a66a1c23253eed37b",
+          "cursorArrays": {
+            "file": "cursor.48.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "606164acb77c28575279c02eefa4727900486d524430fa6a9e80cbc03d45968c"
+          }
+        },
+        {
+          "index": 49,
+          "activeSplatCount": 39975,
+          "submittedSlots": 72807,
+          "sharedTileMetadataSha256": "20e17f54e38ae28290f97f6eb2ec480b334241200049ea65d2fb0f1ced194d2f",
+          "cursorArrays": {
+            "file": "cursor.49.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bbcc9b1d680795159ea7776dfa948c46a76fd3cdcf14a2f74c6f709067202c63"
+          }
+        },
+        {
+          "index": 50,
+          "activeSplatCount": 40592,
+          "submittedSlots": 73424,
+          "sharedTileMetadataSha256": "0d12205579a21f68fc13354a8da7d252c3803491157daf35a02a1be92b6d9a2a",
+          "cursorArrays": {
+            "file": "cursor.50.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "62da2a8e31cd18fe7a8936b39919a646c6bd422d509b55be3e175e302152e908"
+          }
+        },
+        {
+          "index": 51,
+          "activeSplatCount": 41741,
+          "submittedSlots": 74573,
+          "sharedTileMetadataSha256": "762cb44bd2b83714751d5e9385cdceb21e8852e7ffa31a867f21c36e10e49d09",
+          "cursorArrays": {
+            "file": "cursor.51.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "b0323bc102ac928e08795181460690abf964b4ebb011f5b0ced1f9196a09b179"
+          }
+        },
+        {
+          "index": 52,
+          "activeSplatCount": 41930,
+          "submittedSlots": 74698,
+          "sharedTileMetadataSha256": "7c9f99db680dea684e8cd3d611916739f5abc898f57734514ebcb4ff1d873ba4",
+          "cursorArrays": {
+            "file": "cursor.52.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "89fb3fef2e74749e56d373328a6a154e1808dbf510c3347d7029a84f58523249"
+          }
+        },
+        {
+          "index": 53,
+          "activeSplatCount": 41950,
+          "submittedSlots": 74718,
+          "sharedTileMetadataSha256": "fd8b613448beaf43996f575eb75eb7f833bb6bb337b6be76e3d706743fadeac6",
+          "cursorArrays": {
+            "file": "cursor.53.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "784d2a6a457c8914c103c467f75ec67c8061c1208026153adb849d6af99a272f"
+          }
+        },
+        {
+          "index": 54,
+          "activeSplatCount": 41270,
+          "submittedSlots": 74038,
+          "sharedTileMetadataSha256": "a578205db9a0ac00e0c7bf9178344d77035b07546403cff5fc36547276422187",
+          "cursorArrays": {
+            "file": "cursor.54.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "888ca80830f5c3a5e4f9136bb967a6f4c3249faa13c402b1a787d545fd59507e"
+          }
+        },
+        {
+          "index": 55,
+          "activeSplatCount": 41134,
+          "submittedSlots": 73902,
+          "sharedTileMetadataSha256": "b552142a1d1a88dded58802928977d168f2eb13957bc22a750a5b1a44c76d67e",
+          "cursorArrays": {
+            "file": "cursor.55.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "e49e06d871e4fdf413a90252b94e84d3da10d0cb4cab9c74523cf019770acd37"
+          }
+        },
+        {
+          "index": 56,
+          "activeSplatCount": 39134,
+          "submittedSlots": 71902,
+          "sharedTileMetadataSha256": "11fe11c45210468c59fdf036f87872c91be601dcbff63e47b980a8cb87dbf661",
+          "cursorArrays": {
+            "file": "cursor.56.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "19b3e98fc112e68dab4f1f2483951ce0320d4aee9f9d97a325565a9d487b39c4"
+          }
+        },
+        {
+          "index": 57,
+          "activeSplatCount": 38675,
+          "submittedSlots": 71443,
+          "sharedTileMetadataSha256": "ec27f745132d61f56c808bb62f15b4ac8ee4bc90a425283970e5ef468c81e28a",
+          "cursorArrays": {
+            "file": "cursor.57.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "a12cddb8bc4c3e61a050aa02593e9fe7374b79a3e7201c75749fd64dabe534e1"
+          }
+        },
+        {
+          "index": 58,
+          "activeSplatCount": 37797,
+          "submittedSlots": 70565,
+          "sharedTileMetadataSha256": "fc47fafdae3371ee4194eedc547b48d1cf448713c270725ccab987335c0f4377",
+          "cursorArrays": {
+            "file": "cursor.58.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "10b878b64460a1ba7ed89b67bd8020cd00d0ec99f4f66f894c74a37462f0f553"
+          }
+        },
+        {
+          "index": 59,
+          "activeSplatCount": 37007,
+          "submittedSlots": 69775,
+          "sharedTileMetadataSha256": "b8d31214d67a4e7b25007225a5e8256f1ead0a89f85f394778ad25cfff7b73b8",
+          "cursorArrays": {
+            "file": "cursor.59.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bce4c1ae9f737625d62bb08ed910b1b71068a04e2f38e38f7995a672880cc8f2"
+          }
+        },
+        {
+          "index": 60,
+          "activeSplatCount": 36452,
+          "submittedSlots": 69220,
+          "sharedTileMetadataSha256": "c40f45a81b232b634ce6f5f82b5543206b2a0482a24ab0c5282f10380ad07249",
+          "cursorArrays": {
+            "file": "cursor.60.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "839f391675921477ec069c2e8240569bfc2a58c7c2951678d1e41d4d0e627b2d"
+          }
+        },
+        {
+          "index": 61,
+          "activeSplatCount": 37271,
+          "submittedSlots": 70039,
+          "sharedTileMetadataSha256": "fb9b647dc14c7acf82c44d4f696d4317f32e01f7a58626ccad9e6deba61af338",
+          "cursorArrays": {
+            "file": "cursor.61.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ac1ca4ab25001c0faf1fb65a3959e7deb36dedc22543367a97a4cf77189bdfb3"
+          }
+        },
+        {
+          "index": 62,
+          "activeSplatCount": 38403,
+          "submittedSlots": 71171,
+          "sharedTileMetadataSha256": "1de0cf1822ec1f502aeca122903c84d5fd91be221038593a67b32918fd40f177",
+          "cursorArrays": {
+            "file": "cursor.62.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "89cea088dcbcfb4515eda1b113c678d9ef870f2ce6730b2b18af60859bc02476"
+          }
+        },
+        {
+          "index": 63,
+          "activeSplatCount": 38740,
+          "submittedSlots": 71508,
+          "sharedTileMetadataSha256": "4c0e03389a320f1015f710378616f4949f2a3119cd8287da069f5c36bfe386d8",
+          "cursorArrays": {
+            "file": "cursor.63.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ce8b04ec6b93bdda770e79d5860752c16fc5f20834ae2f6752764bd1be52632e"
+          }
+        },
+        {
+          "index": 64,
+          "activeSplatCount": 36698,
+          "submittedSlots": 69466,
+          "sharedTileMetadataSha256": "265dff88227315223733d3f8726a69676c3414123ced065daffb1a113c8542bc",
+          "cursorArrays": {
+            "file": "cursor.64.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ea3ae32b1dbd847aff87b7dd34f46db3e26a3eadb3b95e3481305b5d5dc5a2f1"
+          }
+        },
+        {
+          "index": 65,
+          "activeSplatCount": 36807,
+          "submittedSlots": 69575,
+          "sharedTileMetadataSha256": "fbed77499dbce3a49f064a90d4df2caffeec9219d498eee3c45591077a559f30",
+          "cursorArrays": {
+            "file": "cursor.65.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "35cd46d5483fa25087e10cb3d99beafcb5ae86417a65efc489d0f483f23239d3"
+          }
+        },
+        {
+          "index": 66,
+          "activeSplatCount": 36774,
+          "submittedSlots": 69542,
+          "sharedTileMetadataSha256": "78cbb7a4612cec495ba714ca14f9f63ef4b2e4d4eaceccdddb2325bc17b29179",
+          "cursorArrays": {
+            "file": "cursor.66.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "4a8a581514515e51853ecb0cfdbd0858976f967ace342231d72e2f1d631152c3"
+          }
+        },
+        {
+          "index": 67,
+          "activeSplatCount": 36624,
+          "submittedSlots": 69392,
+          "sharedTileMetadataSha256": "814b77b0e08ed973594bef35a18a3b48b43ac234be698f6603be710d1de81bfa",
+          "cursorArrays": {
+            "file": "cursor.67.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "aa7b68f2feb2be5c418976cd668f84aacca7f27baa01c01ac2af0e39bfb415b4"
+          }
+        },
+        {
+          "index": 68,
+          "activeSplatCount": 36446,
+          "submittedSlots": 69214,
+          "sharedTileMetadataSha256": "8a5ca822aceb58309591e7f72e2f774c8026de8d692ffa2f272c3f0807a5e900",
+          "cursorArrays": {
+            "file": "cursor.68.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "d9ca44ae49d4dd097b58cdb5d04b1f3683a8a98be978cf99653ee0758f16ed68"
+          },
+          "fgEmissionSha256": "83a0195e601456203f2e653a50a98c01434fb5dd5ef92e30d8b22dbc395a19ab",
+          "fgTransmissionSha256": "eda79d4139d1ed5e9cd721a5003e48ad78fc613cb49004adf082a13e4e6fd610",
+          "nativeSha256": "074c68f0b407b28cf55b75b93e2394dbfd59702ffaa5806189856a549716282c",
+          "nativeAfterCursorCopySha256": "074c68f0b407b28cf55b75b93e2394dbfd59702ffaa5806189856a549716282c",
+          "nativeBytes": {
+            "file": "cursor.68.native.raw.gz",
+            "bytes": 530615,
+            "decodedBytes": 8294400,
+            "sha256": "074c68f0b407b28cf55b75b93e2394dbfd59702ffaa5806189856a549716282c"
+          },
+          "sorted": {
+            "total": 172226,
+            "prefixWords": 172237,
+            "artifact": {
+              "file": "cursor.68.sorted.u32",
+              "bytes": 688904,
+              "decodedBytes": 688904,
+              "sha256": "08dfcac65ad9df16b4110f892f1199f1d88c35d36c69ae697f3f0fa94077aa7b"
+            }
+          }
+        },
+        {
+          "index": 69,
+          "activeSplatCount": 35894,
+          "submittedSlots": 68662,
+          "sharedTileMetadataSha256": "0a8594ddea95f1320791bdcdba5ceed197e6e934b10c7687beed418e04589999",
+          "cursorArrays": {
+            "file": "cursor.69.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "6929acf0616625bf9ed8f9556be68f9cb0bf82049d047ee88c80237420b85a9a"
+          }
+        },
+        {
+          "index": 70,
+          "activeSplatCount": 35971,
+          "submittedSlots": 68739,
+          "sharedTileMetadataSha256": "a478200a24b0f64b66203d9eb071a8229b8c4cbf7b2cda82fd56b2c502f10f4d",
+          "cursorArrays": {
+            "file": "cursor.70.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bca080203f3ae28f0c3b14c59b1cab4cbcf7b542ba2465abec9447f7bd169539"
+          }
+        },
+        {
+          "index": 71,
+          "activeSplatCount": 35930,
+          "submittedSlots": 68698,
+          "sharedTileMetadataSha256": "2428e4d3d41c748d318383966f6949bb6df71d1470ce403e5931bbc2087e0a85",
+          "cursorArrays": {
+            "file": "cursor.71.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "3f82e86ea96beec7c951192a88f155ad54721ecef168f45e51be3783011078c8"
+          }
+        },
+        {
+          "index": 72,
+          "activeSplatCount": 35325,
+          "submittedSlots": 68093,
+          "sharedTileMetadataSha256": "e3f2bb661200a6cfb9f27ca89834a6cf5b01abc83413952e1b653c90aafe683f",
+          "cursorArrays": {
+            "file": "cursor.72.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "22853dc19ee7249528b6837634e1a9d804bdeb69ae21005604b97b64b982110f"
+          }
+        },
+        {
+          "index": 73,
+          "activeSplatCount": 35116,
+          "submittedSlots": 67884,
+          "sharedTileMetadataSha256": "414e239758ae91a1cd612c6c7a9a7fd89307cc281cd83a32bbebdb0ba77d3218",
+          "cursorArrays": {
+            "file": "cursor.73.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "e1b8de624623c2b58f4fc4b6f45990798b2e47fb6eca15fe95076dfadc778582"
+          }
+        },
+        {
+          "index": 74,
+          "activeSplatCount": 35058,
+          "submittedSlots": 67826,
+          "sharedTileMetadataSha256": "f8539f494494737ee4ca0988b662ea7c02fef966bae7bca9615e34edd42eb6d1",
+          "cursorArrays": {
+            "file": "cursor.74.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "6b97a81a0596c5c4b19e1de53165c27cd345b5f71da26edecc0a7203e67a180a"
+          },
+          "fgEmissionSha256": "5ef392107094d157918a0b11f079e403b508e16a3bcaf81cfb8e1d4870c7d123",
+          "fgTransmissionSha256": "116b612996cca05fcc26f11d2da22f4b6d30ae6dbfaf58b1e6127f30c217b221",
+          "nativeSha256": "89d89f8db87573cc8b65f5527955ba91e709d1845e22e982895fd3eb8fe3c1a6",
+          "nativeAfterCursorCopySha256": "89d89f8db87573cc8b65f5527955ba91e709d1845e22e982895fd3eb8fe3c1a6",
+          "nativeBytes": {
+            "file": "cursor.74.native.raw.gz",
+            "bytes": 349060,
+            "decodedBytes": 8294400,
+            "sha256": "89d89f8db87573cc8b65f5527955ba91e709d1845e22e982895fd3eb8fe3c1a6"
+          },
+          "sorted": {
+            "total": 100141,
+            "prefixWords": 100161,
+            "artifact": {
+              "file": "cursor.74.sorted.u32",
+              "bytes": 400564,
+              "decodedBytes": 400564,
+              "sha256": "d82b1cb57049e11e0328d0cce7072af22e02dc7c054598460246336425eb7520"
+            }
+          }
+        },
+        {
+          "index": 75,
+          "activeSplatCount": 35026,
+          "submittedSlots": 67794,
+          "sharedTileMetadataSha256": "67d237a23e7fd4592196a1b837470a3d7a78334efb2281db8ce4dca34f5b2755",
+          "cursorArrays": {
+            "file": "cursor.75.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "119568e4422730ece644e3a24ef75995d7c3e308ba56854cbe877241122db931"
+          }
+        },
+        {
+          "index": 76,
+          "activeSplatCount": 35011,
+          "submittedSlots": 67779,
+          "sharedTileMetadataSha256": "b937f03c8aa4fd989c9783c49258ddb1a93903e6b133077a95b6a6b7cb7ca3fb",
+          "cursorArrays": {
+            "file": "cursor.76.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "2f152416c8e8f89aa529550c22a14a3fb4b8189da2429746c50c621241b8753a"
+          }
+        },
+        {
+          "index": 77,
+          "activeSplatCount": 34998,
+          "submittedSlots": 67766,
+          "sharedTileMetadataSha256": "cb18c79838dc5e191309b40cb159a6389ad003ceaf1866127bd52fdcb317f73c",
+          "cursorArrays": {
+            "file": "cursor.77.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "704117f2aea4c7371cc682cd979933858ff0e7f689e5c6f787e6fb8b158fc65a"
+          }
+        },
+        {
+          "index": 78,
+          "activeSplatCount": 34994,
+          "submittedSlots": 67762,
+          "sharedTileMetadataSha256": "a85c59e39c9fa10552b0a194fda915372070dd3c40df646955ee3e32b04b8742",
+          "cursorArrays": {
+            "file": "cursor.78.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "522bce7db0d00244b970dc629cf62dc57d9b4721f6bb8a2d86a29cfa9655d130"
+          }
+        },
+        {
+          "index": 79,
+          "activeSplatCount": 34991,
+          "submittedSlots": 67759,
+          "sharedTileMetadataSha256": "b7d33bdbcbb01e9e394ad35812994b2d368c3e339ba98b412595008d63ce46cc",
+          "cursorArrays": {
+            "file": "cursor.79.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "80620c7be78bc5746b449355e23995a668fad4c934831e923a954f922a3d3e4e"
+          }
+        },
+        {
+          "index": 80,
+          "activeSplatCount": 34975,
+          "submittedSlots": 67743,
+          "sharedTileMetadataSha256": "70777bc1d5fe9ff89990175948202bf240fd82291d77f710358b7e6e2c08a62c",
+          "cursorArrays": {
+            "file": "cursor.80.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ea6b74f299f2fb0278e47d382108c67522f44d743cd60882a369193fbfe61af8"
+          }
+        },
+        {
+          "index": 81,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742,
+          "sharedTileMetadataSha256": "178477792b25beb96ac0d39e710eade8dfa217165068a3ea9b33fa4911533a7a",
+          "cursorArrays": {
+            "file": "cursor.81.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "7a7381efef8673b851bfe6adbbf24e564738088c3821f1498009fffaae7ce211"
+          }
+        },
+        {
+          "index": 82,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742,
+          "sharedTileMetadataSha256": "d518e136ecbda1fd2258c78cdc957ee21b2ba1c10ee027eb2ca8c6e2d49eb301",
+          "cursorArrays": {
+            "file": "cursor.82.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "bc8a3cd9d2ea01a0d2418830ef50f686dd08b4e48c07ed5eca940a9940255c7b"
+          }
+        },
+        {
+          "index": 83,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "8811982570184ad1cccd60a50df840297684f4d0c695ccb19b15c49ae07eaeb7",
+          "cursorArrays": {
+            "file": "cursor.83.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "ade7e5f747c35132cbd5093a815585bc76d06a38b278a92e569bb7a7792dd09f"
+          }
+        },
+        {
+          "index": 84,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "1caf0892e1930e67351de8522d309af22459e5d745d111114975eb2108a539b5",
+          "cursorArrays": {
+            "file": "cursor.84.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "947d1cdeb1704ac36ee71e235cdd573429e6db39a23e0851fe4e87827062105e"
+          }
+        },
+        {
+          "index": 85,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "fcdf8b82fd3189da93974c1ebf96c9a0d4f1f1f48aaef0c4ce07e4dd6aa914a2",
+          "cursorArrays": {
+            "file": "cursor.85.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "e71e52e0058d0e3c416a7e9b8a52072759b7de93583d6c81aa31f2eef2c6d9c6"
+          }
+        },
+        {
+          "index": 86,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "9b7f9ecec65cc2e52afe39f51e89dcefcd22596652d8c0def2351cbd1c520f1f",
+          "cursorArrays": {
+            "file": "cursor.86.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "be9820698532218777351c463217753b946c5d15f6e02a0006138bd345d51a83"
+          }
+        },
+        {
+          "index": 87,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "a98d1874ea3cf9c0c965e59e92deca71584737083a53616578f990c17b3bd8f5",
+          "cursorArrays": {
+            "file": "cursor.87.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "b14b9c8da52980cdb0cfd0c2e633b472268996f351805bbee7f255fd18b7784b"
+          }
+        },
+        {
+          "index": 88,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "902c575d1e3b1008fa4ace587bda8080c5bd628b5e599c1f6b3343b160650871",
+          "cursorArrays": {
+            "file": "cursor.88.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "d17630de860426b29505507a2b57f01dd218053812a366d8e6945e266d2a8fd5"
+          }
+        },
+        {
+          "index": 89,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "bd21e1b080e1f31183779fc8eabb4df3100e067f2a9052b5cb7382cd6ee380ef",
+          "cursorArrays": {
+            "file": "cursor.89.tile-arrays.u32",
+            "bytes": 163200,
+            "decodedBytes": 163200,
+            "sha256": "eede337b393feb036a4693a9560281d8a550d878f62e446dafd1cd00234d3305"
+          },
+          "fgEmissionSha256": "d098b57e340791108792e97fd100469225aeacb4a4c17aee7475f9ed1fe6d931",
+          "fgTransmissionSha256": "a1c537e0e3c6d5ef477fdd25fa04d54c08d7f0913990d67fb6123dadc56e7d8e",
+          "nativeSha256": "543bf609f9ff26b63a5924d425b0cdebff80553bddaffa5694599875378fc435",
+          "nativeAfterCursorCopySha256": "543bf609f9ff26b63a5924d425b0cdebff80553bddaffa5694599875378fc435",
+          "nativeBytes": {
+            "file": "cursor.89.native.raw.gz",
+            "bytes": 284857,
+            "decodedBytes": 8294400,
+            "sha256": "543bf609f9ff26b63a5924d425b0cdebff80553bddaffa5694599875378fc435"
+          },
+          "sorted": {
+            "total": 63782,
+            "prefixWords": 63841,
+            "artifact": {
+              "file": "cursor.89.sorted.u32",
+              "bytes": 255128,
+              "decodedBytes": 255128,
+              "sha256": "e69ea845d3429bacd1a35192b5e9eb4a8ac7ecb765cdb4a228b807c401c0934e"
+            }
+          }
+        }
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frozenParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableDiffuseStellar": true,
+        "enableFractalDust": true,
+        "enableHiiNebulae": true,
+        "enableStarClusters": true,
+        "enableCameraStars": true,
+        "bpPseudobulge": 0,
+        "warpStrength": 0,
+        "warpAngleDeg": 20,
+        "lopsidedM1": 0,
+        "quenchRadius": 0,
+        "agnStrength": 0,
+        "agnConeDeg": 30,
+        "clumpVdi": 0,
+        "tidalShells": 0,
+        "streamStrength": 0,
+        "mergerSep": 0,
+        "mergerAngleDeg": 36,
+        "mergerMassRatio": 0.75,
+        "collisionalRing": 0,
+        "polarRing": 0,
+        "polarTiltDeg": 84,
+        "ramPressure": 0,
+        "ramAngleDeg": 32,
+        "gcSwarm": 0,
+        "winding": 1,
+        "prolate": false,
+        "boxyA4": 0,
+        "isophoteTwistDeg": 0,
+        "coreBreak": 0,
+        "jetStrength": 0,
+        "jetTiltDeg": 22,
+        "shellTime": 72,
+        "shellAxisDeg": 25,
+        "outerTail": 0,
+        "companions": 0,
+        "ovStar": 0,
+        "mergerActive": false,
+        "mStage": 1.2,
+        "mPeri": 1,
+        "mTilt": 22,
+        "mTime": 10
+      },
+      "observation": {
+        "surveyPreset": "hst_true_halpha",
+        "bandIds": [
+          "hst.acs.f814w",
+          "hst.wfc3.f555w",
+          "hst.wfc3.f438w"
+        ],
+        "bandWavelengthsUm": [
+          0.8057,
+          0.5308,
+          0.4326
+        ],
+        "bandLabels": [
+          "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+          "HST WFC3 F555W V (0.53 µm)",
+          "HST WFC3 F438W B + Hβ (0.43 µm)"
+        ],
+        "distanceMpc": 100,
+        "redshiftZ": 0.023,
+        "displayPsfSigmaPx": 0.52,
+        "exposureScale": 0.2,
+        "enableDust": true,
+        "presentMode": 1,
+        "viewSurveyMode": "mode_a",
+        "provenanceFilter": -1,
+        "displayGainMult": 1,
+        "halphaNarrowbandWeight": 1.95,
+        "shaderDebugMode": 0,
+        "enableDeepField": true,
+        "deepFieldDensity": 0.35,
+        "enableMilkyWayStars": true,
+        "spikeMode": "hst_4vane",
+        "spikeStrength": 0.9,
+        "enableLensing": false,
+        "einsteinRadius": 1.5,
+        "lensAxisRatioQ": 0.82,
+        "lensCoreRadius": 0.004,
+        "lensPaDeg": 18,
+        "shearGamma": 0.03,
+        "shearPhiDeg": 25,
+        "enableLensedSource": true,
+        "sourceOffsetX": 0.02,
+        "sourceOffsetY": 0.015,
+        "sourceScale": 0.14,
+        "sourceRedshiftZ": 1.85,
+        "lensMode": "single",
+        "lensLock": true,
+        "cirrusStrength": 0.14,
+        "artefactMode": "none",
+        "starRings": 0,
+        "ccdBleed": 0,
+        "luptonQ": 9.2,
+        "volumetricScattering": 1,
+        "godRayStrength": 0.85,
+        "dustAlbedo": 0.65,
+        "hgAnisotropyG": 0.65,
+        "multiScatterBoost": 1,
+        "tonemapMode": "lupton_asinh",
+        "autoExposure": false,
+        "meteringMode": "centre_weighted",
+        "adaptationTimeSec": 0.85,
+        "preferHdrDisplay": false,
+        "motionBlurStrength": 0,
+        "enableDetectorNoise": false,
+        "enableSaturationBleed": false
+      },
+      "format": "bgra8unorm",
+      "tiles": [
+        120,
+        68
+      ],
+      "maxTilePairs": 33554432,
+      "cursorReadback": true
+    },
+    "stock-A2": {
+      "results": [
+        {
+          "index": 0,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "bd21e1b080e1f31183779fc8eabb4df3100e067f2a9052b5cb7382cd6ee380ef",
+          "fgEmissionSha256": "19248348cf09ba097b501c99098370f95e48eeee378c55f66dc4e077a7926a44",
+          "fgTransmissionSha256": "659a27a73a6ede294e0a6be3e5860c45ead04d99026a7cbaee96f4bdf87ff32b",
+          "nativeSha256": "e8879514ce26bf5dd9ee8af8543520e9605a1f43df7312e01994f0e8fb8f1ba7",
+          "sorted": {
+            "total": 63782,
+            "prefixWords": 63841,
+            "artifact": {
+              "file": "stock-A2.00.sorted.u32",
+              "bytes": 255128,
+              "decodedBytes": 255128,
+              "sha256": "4398577f0cea4bd30396171eda88714f0017312ae0624bbdb5b1a2b9ace3c262"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 2,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 3,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 4,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 5,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 6,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 7,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 8,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 9,
+          "activeSplatCount": 34975,
+          "submittedSlots": 67743
+        },
+        {
+          "index": 10,
+          "activeSplatCount": 34991,
+          "submittedSlots": 67759
+        },
+        {
+          "index": 11,
+          "activeSplatCount": 34994,
+          "submittedSlots": 67762
+        },
+        {
+          "index": 12,
+          "activeSplatCount": 34998,
+          "submittedSlots": 67766
+        },
+        {
+          "index": 13,
+          "activeSplatCount": 35011,
+          "submittedSlots": 67779
+        },
+        {
+          "index": 14,
+          "activeSplatCount": 35026,
+          "submittedSlots": 67794
+        },
+        {
+          "index": 15,
+          "activeSplatCount": 35058,
+          "submittedSlots": 67826,
+          "sharedTileMetadataSha256": "f8539f494494737ee4ca0988b662ea7c02fef966bae7bca9615e34edd42eb6d1",
+          "fgEmissionSha256": "5ef392107094d157918a0b11f079e403b508e16a3bcaf81cfb8e1d4870c7d123",
+          "fgTransmissionSha256": "116b612996cca05fcc26f11d2da22f4b6d30ae6dbfaf58b1e6127f30c217b221",
+          "nativeSha256": "89d89f8db87573cc8b65f5527955ba91e709d1845e22e982895fd3eb8fe3c1a6",
+          "sorted": {
+            "total": 100141,
+            "prefixWords": 100161,
+            "artifact": {
+              "file": "stock-A2.15.sorted.u32",
+              "bytes": 400564,
+              "decodedBytes": 400564,
+              "sha256": "d82b1cb57049e11e0328d0cce7072af22e02dc7c054598460246336425eb7520"
+            }
+          }
+        },
+        {
+          "index": 16,
+          "activeSplatCount": 35116,
+          "submittedSlots": 67884
+        },
+        {
+          "index": 17,
+          "activeSplatCount": 35325,
+          "submittedSlots": 68093
+        },
+        {
+          "index": 18,
+          "activeSplatCount": 35930,
+          "submittedSlots": 68698
+        },
+        {
+          "index": 19,
+          "activeSplatCount": 35971,
+          "submittedSlots": 68739
+        },
+        {
+          "index": 20,
+          "activeSplatCount": 35894,
+          "submittedSlots": 68662
+        },
+        {
+          "index": 21,
+          "activeSplatCount": 36446,
+          "submittedSlots": 69214
+        },
+        {
+          "index": 22,
+          "activeSplatCount": 36624,
+          "submittedSlots": 69392,
+          "sharedTileMetadataSha256": "814b77b0e08ed973594bef35a18a3b48b43ac234be698f6603be710d1de81bfa",
+          "fgEmissionSha256": "8178a8c0b5e418b9043ae556d15ca8f885a8d34ddf970845a6637a952e1a0938",
+          "fgTransmissionSha256": "ed871f2761a3bbd7639311030afbc5cac4eba75609edfd070bef8631c4ba45f5",
+          "nativeSha256": "65a5e9245ba38808ffcfed130f1a1c0fc4881fee261f556617ca3222fe1b8824",
+          "sorted": {
+            "total": 194741,
+            "prefixWords": 194742,
+            "artifact": {
+              "file": "stock-A2.22.sorted.u32",
+              "bytes": 778964,
+              "decodedBytes": 778964,
+              "sha256": "dff0d6addae700efbba67b76ff393ffb31162f275c6a00be96f790e217815d6b"
+            }
+          }
+        },
+        {
+          "index": 23,
+          "activeSplatCount": 36774,
+          "submittedSlots": 69542
+        },
+        {
+          "index": 24,
+          "activeSplatCount": 36807,
+          "submittedSlots": 69575
+        },
+        {
+          "index": 25,
+          "activeSplatCount": 36698,
+          "submittedSlots": 69466
+        },
+        {
+          "index": 26,
+          "activeSplatCount": 38740,
+          "submittedSlots": 71508
+        },
+        {
+          "index": 27,
+          "activeSplatCount": 38403,
+          "submittedSlots": 71171
+        },
+        {
+          "index": 28,
+          "activeSplatCount": 37271,
+          "submittedSlots": 70039
+        },
+        {
+          "index": 29,
+          "activeSplatCount": 36452,
+          "submittedSlots": 69220
+        },
+        {
+          "index": 30,
+          "activeSplatCount": 37007,
+          "submittedSlots": 69775
+        },
+        {
+          "index": 31,
+          "activeSplatCount": 37797,
+          "submittedSlots": 70565
+        },
+        {
+          "index": 32,
+          "activeSplatCount": 38675,
+          "submittedSlots": 71443
+        },
+        {
+          "index": 33,
+          "activeSplatCount": 39134,
+          "submittedSlots": 71902
+        },
+        {
+          "index": 34,
+          "activeSplatCount": 41134,
+          "submittedSlots": 73902
+        },
+        {
+          "index": 35,
+          "activeSplatCount": 41270,
+          "submittedSlots": 74038
+        },
+        {
+          "index": 36,
+          "activeSplatCount": 41950,
+          "submittedSlots": 74718
+        },
+        {
+          "index": 37,
+          "activeSplatCount": 41930,
+          "submittedSlots": 74698
+        },
+        {
+          "index": 38,
+          "activeSplatCount": 41741,
+          "submittedSlots": 74573
+        },
+        {
+          "index": 39,
+          "activeSplatCount": 40592,
+          "submittedSlots": 73424
+        },
+        {
+          "index": 40,
+          "activeSplatCount": 39975,
+          "submittedSlots": 72807
+        },
+        {
+          "index": 41,
+          "activeSplatCount": 39822,
+          "submittedSlots": 72654
+        },
+        {
+          "index": 42,
+          "activeSplatCount": 39359,
+          "submittedSlots": 72191
+        },
+        {
+          "index": 43,
+          "activeSplatCount": 39366,
+          "submittedSlots": 72198,
+          "sharedTileMetadataSha256": "cfedc5dd1854781c083ef24657b1b61790bbbc2299d58b5615160b909bb8f3a0",
+          "fgEmissionSha256": "f490ecf777cbfd465d13dd022375b35939eed8b000c576fce26f6858e54bb430",
+          "fgTransmissionSha256": "46e4b8b8bf4c8002c3ca843f8ad798e7ccdd3e3c28c38b95649e3d9f7a9ee8c6",
+          "nativeSha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "sorted": {
+            "total": 2219551,
+            "prefixWords": 2219551,
+            "artifact": {
+              "file": "stock-A2.43.sorted.u32",
+              "bytes": 8878204,
+              "decodedBytes": 8878204,
+              "sha256": "8c04d95dc30e83786a5eed4359f0866c5fcb5315178635b72afd654a0c6c5e72"
+            }
+          }
+        },
+        {
+          "index": 44,
+          "activeSplatCount": 39389,
+          "submittedSlots": 72221,
+          "sharedTileMetadataSha256": "12c21d19acaaef3ef1bad4492d47417007ecfd8dbac3c52b03323f6561a16dc9",
+          "fgEmissionSha256": "8ad0ada30aa4fa2100ae87a979e6983ede298f6fa4ae7a8178d84899373c8295",
+          "fgTransmissionSha256": "58c94e66fb95def69f99e698e7232edb5d2ee779afe68da99f6dbbf59a2cdcf4",
+          "nativeSha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "sorted": {
+            "total": 2254953,
+            "prefixWords": 2254953,
+            "artifact": {
+              "file": "stock-A2.44.sorted.u32",
+              "bytes": 9019812,
+              "decodedBytes": 9019812,
+              "sha256": "d04623ca2042d0b2be3ec4da797dec75230cad5bb5045d1e24a78efb3d4ece90"
+            }
+          }
+        },
+        {
+          "index": 45,
+          "activeSplatCount": 39389,
+          "submittedSlots": 72221,
+          "sharedTileMetadataSha256": "12c21d19acaaef3ef1bad4492d47417007ecfd8dbac3c52b03323f6561a16dc9",
+          "fgEmissionSha256": "8ad0ada30aa4fa2100ae87a979e6983ede298f6fa4ae7a8178d84899373c8295",
+          "fgTransmissionSha256": "58c94e66fb95def69f99e698e7232edb5d2ee779afe68da99f6dbbf59a2cdcf4",
+          "nativeSha256": "87f26cc481b875fc441b2ab448faf54990592cbc049aeac9b90acb95924adf9f",
+          "sorted": {
+            "total": 2254953,
+            "prefixWords": 2254953,
+            "artifact": {
+              "file": "stock-A2.45.sorted.u32",
+              "bytes": 9019812,
+              "decodedBytes": 9019812,
+              "sha256": "d04623ca2042d0b2be3ec4da797dec75230cad5bb5045d1e24a78efb3d4ece90"
+            }
+          }
+        },
+        {
+          "index": 46,
+          "activeSplatCount": 39366,
+          "submittedSlots": 72198,
+          "sharedTileMetadataSha256": "cfedc5dd1854781c083ef24657b1b61790bbbc2299d58b5615160b909bb8f3a0",
+          "fgEmissionSha256": "f490ecf777cbfd465d13dd022375b35939eed8b000c576fce26f6858e54bb430",
+          "fgTransmissionSha256": "46e4b8b8bf4c8002c3ca843f8ad798e7ccdd3e3c28c38b95649e3d9f7a9ee8c6",
+          "nativeSha256": "ca2f1b4237f68cda5fa791cb8f046f9da65bb4c2e83c12ba64d02db6c86f975e",
+          "sorted": {
+            "total": 2219551,
+            "prefixWords": 2219551,
+            "artifact": {
+              "file": "stock-A2.46.sorted.u32",
+              "bytes": 8878204,
+              "decodedBytes": 8878204,
+              "sha256": "8c04d95dc30e83786a5eed4359f0866c5fcb5315178635b72afd654a0c6c5e72"
+            }
+          }
+        },
+        {
+          "index": 47,
+          "activeSplatCount": 39359,
+          "submittedSlots": 72191
+        },
+        {
+          "index": 48,
+          "activeSplatCount": 39822,
+          "submittedSlots": 72654
+        },
+        {
+          "index": 49,
+          "activeSplatCount": 39975,
+          "submittedSlots": 72807
+        },
+        {
+          "index": 50,
+          "activeSplatCount": 40592,
+          "submittedSlots": 73424
+        },
+        {
+          "index": 51,
+          "activeSplatCount": 41741,
+          "submittedSlots": 74573
+        },
+        {
+          "index": 52,
+          "activeSplatCount": 41930,
+          "submittedSlots": 74698
+        },
+        {
+          "index": 53,
+          "activeSplatCount": 41950,
+          "submittedSlots": 74718
+        },
+        {
+          "index": 54,
+          "activeSplatCount": 41270,
+          "submittedSlots": 74038
+        },
+        {
+          "index": 55,
+          "activeSplatCount": 41134,
+          "submittedSlots": 73902
+        },
+        {
+          "index": 56,
+          "activeSplatCount": 39134,
+          "submittedSlots": 71902
+        },
+        {
+          "index": 57,
+          "activeSplatCount": 38675,
+          "submittedSlots": 71443
+        },
+        {
+          "index": 58,
+          "activeSplatCount": 37797,
+          "submittedSlots": 70565
+        },
+        {
+          "index": 59,
+          "activeSplatCount": 37007,
+          "submittedSlots": 69775
+        },
+        {
+          "index": 60,
+          "activeSplatCount": 36452,
+          "submittedSlots": 69220
+        },
+        {
+          "index": 61,
+          "activeSplatCount": 37271,
+          "submittedSlots": 70039
+        },
+        {
+          "index": 62,
+          "activeSplatCount": 38403,
+          "submittedSlots": 71171
+        },
+        {
+          "index": 63,
+          "activeSplatCount": 38740,
+          "submittedSlots": 71508
+        },
+        {
+          "index": 64,
+          "activeSplatCount": 36698,
+          "submittedSlots": 69466
+        },
+        {
+          "index": 65,
+          "activeSplatCount": 36807,
+          "submittedSlots": 69575
+        },
+        {
+          "index": 66,
+          "activeSplatCount": 36774,
+          "submittedSlots": 69542
+        },
+        {
+          "index": 67,
+          "activeSplatCount": 36624,
+          "submittedSlots": 69392
+        },
+        {
+          "index": 68,
+          "activeSplatCount": 36446,
+          "submittedSlots": 69214,
+          "sharedTileMetadataSha256": "8a5ca822aceb58309591e7f72e2f774c8026de8d692ffa2f272c3f0807a5e900",
+          "fgEmissionSha256": "83a0195e601456203f2e653a50a98c01434fb5dd5ef92e30d8b22dbc395a19ab",
+          "fgTransmissionSha256": "eda79d4139d1ed5e9cd721a5003e48ad78fc613cb49004adf082a13e4e6fd610",
+          "nativeSha256": "074c68f0b407b28cf55b75b93e2394dbfd59702ffaa5806189856a549716282c",
+          "sorted": {
+            "total": 172226,
+            "prefixWords": 172237,
+            "artifact": {
+              "file": "stock-A2.68.sorted.u32",
+              "bytes": 688904,
+              "decodedBytes": 688904,
+              "sha256": "08dfcac65ad9df16b4110f892f1199f1d88c35d36c69ae697f3f0fa94077aa7b"
+            }
+          }
+        },
+        {
+          "index": 69,
+          "activeSplatCount": 35894,
+          "submittedSlots": 68662
+        },
+        {
+          "index": 70,
+          "activeSplatCount": 35971,
+          "submittedSlots": 68739
+        },
+        {
+          "index": 71,
+          "activeSplatCount": 35930,
+          "submittedSlots": 68698
+        },
+        {
+          "index": 72,
+          "activeSplatCount": 35325,
+          "submittedSlots": 68093
+        },
+        {
+          "index": 73,
+          "activeSplatCount": 35116,
+          "submittedSlots": 67884
+        },
+        {
+          "index": 74,
+          "activeSplatCount": 35058,
+          "submittedSlots": 67826,
+          "sharedTileMetadataSha256": "f8539f494494737ee4ca0988b662ea7c02fef966bae7bca9615e34edd42eb6d1",
+          "fgEmissionSha256": "5ef392107094d157918a0b11f079e403b508e16a3bcaf81cfb8e1d4870c7d123",
+          "fgTransmissionSha256": "116b612996cca05fcc26f11d2da22f4b6d30ae6dbfaf58b1e6127f30c217b221",
+          "nativeSha256": "89d89f8db87573cc8b65f5527955ba91e709d1845e22e982895fd3eb8fe3c1a6",
+          "sorted": {
+            "total": 100141,
+            "prefixWords": 100161,
+            "artifact": {
+              "file": "stock-A2.74.sorted.u32",
+              "bytes": 400564,
+              "decodedBytes": 400564,
+              "sha256": "d82b1cb57049e11e0328d0cce7072af22e02dc7c054598460246336425eb7520"
+            }
+          }
+        },
+        {
+          "index": 75,
+          "activeSplatCount": 35026,
+          "submittedSlots": 67794
+        },
+        {
+          "index": 76,
+          "activeSplatCount": 35011,
+          "submittedSlots": 67779
+        },
+        {
+          "index": 77,
+          "activeSplatCount": 34998,
+          "submittedSlots": 67766
+        },
+        {
+          "index": 78,
+          "activeSplatCount": 34994,
+          "submittedSlots": 67762
+        },
+        {
+          "index": 79,
+          "activeSplatCount": 34991,
+          "submittedSlots": 67759
+        },
+        {
+          "index": 80,
+          "activeSplatCount": 34975,
+          "submittedSlots": 67743
+        },
+        {
+          "index": 81,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 82,
+          "activeSplatCount": 34974,
+          "submittedSlots": 67742
+        },
+        {
+          "index": 83,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 84,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 85,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 86,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 87,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 88,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741
+        },
+        {
+          "index": 89,
+          "activeSplatCount": 34973,
+          "submittedSlots": 67741,
+          "sharedTileMetadataSha256": "bd21e1b080e1f31183779fc8eabb4df3100e067f2a9052b5cb7382cd6ee380ef",
+          "fgEmissionSha256": "cf962e94dcacb1f201774dcb53442f64bb96d6f6101e28d192f7f959cf56fc17",
+          "fgTransmissionSha256": "82e75ccd495e91d5c214484341db831d35d1973ebb7716485350c97216cb9923",
+          "nativeSha256": "546a3683418e1ecb55d25fae81970b380a19e455ac5fefffd03da46e17a6fd65",
+          "sorted": {
+            "total": 63782,
+            "prefixWords": 63841,
+            "artifact": {
+              "file": "stock-A2.89.sorted.u32",
+              "bytes": 255128,
+              "decodedBytes": 255128,
+              "sha256": "0b5372c216975488e5dd8af66f75b2bfa1b790955fac551554fffc13d6fd6673"
+            }
+          }
+        }
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frozenParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableDiffuseStellar": true,
+        "enableFractalDust": true,
+        "enableHiiNebulae": true,
+        "enableStarClusters": true,
+        "enableCameraStars": true,
+        "bpPseudobulge": 0,
+        "warpStrength": 0,
+        "warpAngleDeg": 20,
+        "lopsidedM1": 0,
+        "quenchRadius": 0,
+        "agnStrength": 0,
+        "agnConeDeg": 30,
+        "clumpVdi": 0,
+        "tidalShells": 0,
+        "streamStrength": 0,
+        "mergerSep": 0,
+        "mergerAngleDeg": 36,
+        "mergerMassRatio": 0.75,
+        "collisionalRing": 0,
+        "polarRing": 0,
+        "polarTiltDeg": 84,
+        "ramPressure": 0,
+        "ramAngleDeg": 32,
+        "gcSwarm": 0,
+        "winding": 1,
+        "prolate": false,
+        "boxyA4": 0,
+        "isophoteTwistDeg": 0,
+        "coreBreak": 0,
+        "jetStrength": 0,
+        "jetTiltDeg": 22,
+        "shellTime": 72,
+        "shellAxisDeg": 25,
+        "outerTail": 0,
+        "companions": 0,
+        "ovStar": 0,
+        "mergerActive": false,
+        "mStage": 1.2,
+        "mPeri": 1,
+        "mTilt": 22,
+        "mTime": 10
+      },
+      "observation": {
+        "surveyPreset": "hst_true_halpha",
+        "bandIds": [
+          "hst.acs.f814w",
+          "hst.wfc3.f555w",
+          "hst.wfc3.f438w"
+        ],
+        "bandWavelengthsUm": [
+          0.8057,
+          0.5308,
+          0.4326
+        ],
+        "bandLabels": [
+          "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+          "HST WFC3 F555W V (0.53 µm)",
+          "HST WFC3 F438W B + Hβ (0.43 µm)"
+        ],
+        "distanceMpc": 100,
+        "redshiftZ": 0.023,
+        "displayPsfSigmaPx": 0.52,
+        "exposureScale": 0.2,
+        "enableDust": true,
+        "presentMode": 1,
+        "viewSurveyMode": "mode_a",
+        "provenanceFilter": -1,
+        "displayGainMult": 1,
+        "halphaNarrowbandWeight": 1.95,
+        "shaderDebugMode": 0,
+        "enableDeepField": true,
+        "deepFieldDensity": 0.35,
+        "enableMilkyWayStars": true,
+        "spikeMode": "hst_4vane",
+        "spikeStrength": 0.9,
+        "enableLensing": false,
+        "einsteinRadius": 1.5,
+        "lensAxisRatioQ": 0.82,
+        "lensCoreRadius": 0.004,
+        "lensPaDeg": 18,
+        "shearGamma": 0.03,
+        "shearPhiDeg": 25,
+        "enableLensedSource": true,
+        "sourceOffsetX": 0.02,
+        "sourceOffsetY": 0.015,
+        "sourceScale": 0.14,
+        "sourceRedshiftZ": 1.85,
+        "lensMode": "single",
+        "lensLock": true,
+        "cirrusStrength": 0.14,
+        "artefactMode": "none",
+        "starRings": 0,
+        "ccdBleed": 0,
+        "luptonQ": 9.2,
+        "volumetricScattering": 1,
+        "godRayStrength": 0.85,
+        "dustAlbedo": 0.65,
+        "hgAnisotropyG": 0.65,
+        "multiScatterBoost": 1,
+        "tonemapMode": "lupton_asinh",
+        "autoExposure": false,
+        "meteringMode": "centre_weighted",
+        "adaptationTimeSec": 0.85,
+        "preferHdrDisplay": false,
+        "motionBlurStrength": 0,
+        "enableDetectorNoise": false,
+        "enableSaturationBleed": false
+      },
+      "format": "bgra8unorm",
+      "tiles": [
+        120,
+        68
+      ],
+      "maxTilePairs": 33554432,
+      "cursorReadback": false
+    }
+  }
+}

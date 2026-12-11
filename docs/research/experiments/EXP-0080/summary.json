@@ -1,0 +1,281 @@
+{
+  "validation": [
+    {
+      "seed": 7,
+      "control_triplicate_bitwise_equal": true,
+      "probe_unmodified_pair_bitwise_equal": true,
+      "control_vs_archived_mixed_channel_F814W_relative_l1": 0.002932339000344445,
+      "probe_companion_relative_l1": 0.000503689494910277,
+      "transport_ablation_relative_integrated_flux_delta": 0.23404026341216366,
+      "transport_ablation_relative_l1": 0.23404078198072106,
+      "control_morphology": {
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          2.7653561354734215,
+          3.4848355807803295,
+          4.504998457972641
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 16.04341193575369,
+            "coherence": 0.9882213834918653
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 16.057522101117318,
+            "coherence": 0.9834419966406082
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 120.0,
+            "excess_over_scale": 0.028000451976153598,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.027663714784558507,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "transport_ablation_morphology": {
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          2.781460082395636,
+          3.506651824457253,
+          4.405853856042204
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.97555518599933,
+            "coherence": 0.9900094167275223
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.97656352244518,
+            "coherence": 0.9864017577374209
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.025313343103590628,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 120.0,
+            "excess_over_scale": 0.02360054801501883,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      }
+    },
+    {
+      "seed": 628,
+      "control_triplicate_bitwise_equal": true,
+      "probe_unmodified_pair_bitwise_equal": true,
+      "control_vs_archived_mixed_channel_F814W_relative_l1": 0.0030444551171410913,
+      "probe_companion_relative_l1": 0.0005303802540655616,
+      "transport_ablation_relative_integrated_flux_delta": 0.21911223397619173,
+      "transport_ablation_relative_l1": 0.2191123435049395,
+      "control_morphology": {
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          3.055768387847848,
+          3.345974844070917,
+          4.360725415306094
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.561816108466715,
+            "coherence": 0.987785555884077
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.56630078252131,
+            "coherence": 0.9923353454314273
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 87.5,
+            "excess_over_scale": 0.057485460914979886,
+            "matching_sectors": 3,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 82.5,
+            "excess_over_scale": 0.026380837307098136,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 95.0,
+            "excess_over_scale": 0.02202978735543505,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "transport_ablation_morphology": {
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          3.0656784156110617,
+          3.3144285506099176,
+          4.326096496067493
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.607874999364874,
+            "coherence": 0.9890818106979177
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.527464748323615,
+            "coherence": 0.9933573469622649
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 87.5,
+            "excess_over_scale": 0.04662231484653818,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      }
+    },
+    {
+      "seed": 941,
+      "control_triplicate_bitwise_equal": true,
+      "probe_unmodified_pair_bitwise_equal": true,
+      "control_vs_archived_mixed_channel_F814W_relative_l1": 0.003346086941611276,
+      "probe_companion_relative_l1": 0.0006485653408148773,
+      "transport_ablation_relative_integrated_flux_delta": 0.23083395119846828,
+      "transport_ablation_relative_l1": 0.23083399947506336,
+      "control_morphology": {
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          3.087715208279351,
+          3.6942063522132096,
+          4.040415628540509
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.581388530518137,
+            "coherence": 0.9951588701164161
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.337078052911604,
+            "coherence": 0.9962442343256759
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.10753547341047129,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 87.5,
+            "excess_over_scale": 0.020353485923228814,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      },
+      "transport_ablation_morphology": {
+        "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+          3.1493605003537466,
+          3.672197800270052,
+          4.018191344368326
+        ],
+        "cross_validated_main_run": [
+          {
+            "n_test_bins": 18,
+            "pitch_deg": 15.62669373134504,
+            "coherence": 0.9961259459807299
+          },
+          {
+            "n_test_bins": 17,
+            "pitch_deg": 15.34174602532355,
+            "coherence": 0.9963121576266828
+          }
+        ],
+        "candidate_sector_aligned_radial_ridges": [
+          {
+            "radius_arcsec": 102.5,
+            "excess_over_scale": 0.09449446101675953,
+            "matching_sectors": 1,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          },
+          {
+            "radius_arcsec": 87.5,
+            "excess_over_scale": 0.02776545431239954,
+            "matching_sectors": 2,
+            "eligible_sectors": 8,
+            "annular_witness": false
+          }
+        ]
+      }
+    }
+  ],
+  "capture_manifest": {
+    "side": 1280,
+    "camera": {
+      "mode": "orbit",
+      "inclDeg": 22,
+      "azDeg": 0,
+      "paDeg": 0,
+      "winding": 1,
+      "zoom": 1,
+      "width": 1280,
+      "height": 1280,
+      "baseScale256": 58.32701158731756,
+      "persp": 0,
+      "panGal": [
+        0,
+        0,
+        0
+      ],
+      "autoPersp": false
+    },
+    "sceneArcsecPerHr": 88.94869267065927,
+    "scenePixelArcsec": 0.305,
+    "filters": [
+      "hst.acs.f814w",
+      "hst.acs.f814w",
+      "hst.acs.f814w"
+    ],
+    "captures": {
+      "control": {
+        "7": "c554fdf7c2c12552ba6f5cb71e3fc4829720ae331173d6ee2ae43e13aeeb3bab",
+        "628": "41e5fcea82bff76b7b53f3444e754d2a74602f20a79c2cdb3508d10824db6422",
+        "941": "02c4e3234b3be2f90ec55cfd094cb65a43db389d326a5e917dbf7ec4c952434a"
+      },
+      "probe": {
+        "7": "ad037736c7748f8c8ff6072968cdf6a4754cdca5a10dae1b5c6a185dd869c05c",
+        "628": "1741a2a562d259c186b28500b9f9b1729204d42dec6b0e2eeab64fbfb1c3eb9e",
+        "941": "d26fe979c8582599ce13c130d6b882313ba14a9f85ba1a1adf6eb504fbba9c5f"
+      }
+    }
+  }
+}
