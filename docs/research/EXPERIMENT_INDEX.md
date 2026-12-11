@@ -311,6 +311,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0305 | Held seed-2207 native collar. | Both repeat pairs pass. Pressure masks the inner collar. All 360 third-ring directions support an optical-depth response. [Report](experiments/EXP-0305/README.md) |
 | EXP-0306 | NGC 1097 proposal exposure and TAP metadata check. | Proposal records identify relevant HST filters and exposures. The TAP query returned no catalogue rows. [Report](experiments/EXP-0306/README.md) |
 | EXP-0307 | Alternate NGC 1097 archive metadata routes. | The two bounded requests returned service errors. Valid common coverage remains unverified. [Report](experiments/EXP-0307/README.md) |
+| EXP-0308 | Detached observer preflight for signed source terms. | Fixed rays and private trace capacity verify on archived captures. Native source terms remain unmeasured. [Report](experiments/EXP-0308/README.md) |
+| EXP-0309 | Temporal loss of dust placement tied to initial donor rings. | On the held wet history, the intervention becomes persistently small at stored step 56 and exactly inert from step 112. [Report](experiments/EXP-0309/README.md) |
+| EXP-0310 | Seed 2207 native resolution-only guard. | A resolution-dependent procedural point cohort breaks the fixed-LOD gate on the first fine frame. [Report](experiments/EXP-0310/README.md) |
+| EXP-0311 | Catalogue footprint for a resolved collisional-ring control. | One exact MUSE cube is identified. The proposed circular aperture fails the catalogue footprint check. [Report](experiments/EXP-0311/README.md) |
 
 ## Other negative or invalid results from the takeover
 

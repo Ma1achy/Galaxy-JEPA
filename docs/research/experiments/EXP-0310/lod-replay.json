@@ -1,0 +1,1716 @@
+{
+  "controlLow": {
+    "size": 448,
+    "steps": [
+      {
+        "warm": 0,
+        "hierarchyTaskCount": 0,
+        "hierarchyStats": {
+          "activeL0": 13563,
+          "activeL1": 0,
+          "activeL2": 0,
+          "activeL3": 0,
+          "residentBlocks": 0,
+          "maxBlocks": 8192,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "spawnsThisFrame": 0,
+          "visibleBricks": 212,
+          "culledBricks": 0
+        },
+        "starfieldStats": {
+          "baseStarCount": 26000,
+          "dynamicPrimCount": 79,
+          "activeOctreeLevels": 2,
+          "cachedCells": 161,
+          "cellHits": 0,
+          "cellMisses": 161,
+          "splatsChanged": true,
+          "weightsUnchanged": false,
+          "budgetExhausted": false,
+          "fadingIn": false
+        },
+        "totalSlots": 72410,
+        "weightsHash": "bf99f0d51278c49c004e0a49b44549c68a54d8bf3325aa9cc7739b5677dc69cd"
+      }
+    ],
+    "total": 72410,
+    "childOffset": 13563,
+    "baseOffset": 46331,
+    "dynamicOffset": 72331,
+    "staticHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+    "macro": {
+      "length": 13563,
+      "nonzero": 13563,
+      "sha256": "ba98f36bdf235d517409e2b6e58aee5d7bc5095a0f5bdcff22b7096ddea85c52"
+    },
+    "children": {
+      "length": 32768,
+      "nonzero": 0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "base": {
+      "length": 26000,
+      "nonzero": 26000,
+      "sha256": "19b08b00b16c894c91ae6ecbbfc9c3e8047c224c70ad1cb3c6068d133c77538c"
+    },
+    "dynamic": {
+      "length": 79,
+      "nonzero": 18,
+      "sha256": "5af96947b40f8729d2d04b323c4551187278770a80cf8bffbb85623cd16dfae2"
+    },
+    "rows": [
+      {
+        "seedId": 1426042045,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 1,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1426042046,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 1,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 254414568,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3421640924,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.8821440935134888,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1084902701,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.9997317790985107,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 930355482,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 930355483,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.20421428978443146,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3885837138,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.09956663846969604,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3885837139,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3885837140,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 472906538,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.10542526841163635,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3730734520,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.3454492688179016,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3565674547,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3565674548,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.9364616274833679,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3940843852,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696466,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696467,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696468,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696469,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.1384468376636505,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696470,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696471,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 156202642,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 722284183,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 275996842,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 275996843,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.10240504145622253,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2816057520,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369435,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369436,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369437,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369438,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369439,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3511270436,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1721085637,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1721085638,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 480380872,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 480380873,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3637270280,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.6444781422615051,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1420440326,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2235433563,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2235433564,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2098355799,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2098355800,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 40371922,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 617519601,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 617519602,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4046675056,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1723786911,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.002720582764595747,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1410014593,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1410014594,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.0002330177667317912,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3750731219,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2315729190,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4127483863,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2338677307,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2338677308,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 850584330,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.0038210866041481495,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 850584331,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.0048507265746593475,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2011705125,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2011705126,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3979068989,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.0051204245537519455,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3979068990,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1205296192,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3242133422,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4237498822,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4237498823,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.000360423291567713,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1159419033,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1159419034,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2682216909,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2682216910,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1425902189,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1425902190,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1425902191,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3356812456,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3356812457,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2305724266,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2305724267,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3984137933,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3553827127,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3553827128,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 824188131,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      }
+    ],
+    "dynamicPayloadSha256": "82f9170431092f226c1b1955ea7b7da6505eec208436b0ebb92a5c44abfad7f8",
+    "dynamicCap": 76000
+  },
+  "partialHigh": {
+    "size": 1344,
+    "steps": [
+      {
+        "warm": 0,
+        "hierarchyTaskCount": 0,
+        "hierarchyStats": {
+          "activeL0": 13563,
+          "activeL1": 0,
+          "activeL2": 0,
+          "activeL3": 0,
+          "residentBlocks": 0,
+          "maxBlocks": 8192,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "spawnsThisFrame": 0,
+          "visibleBricks": 212,
+          "culledBricks": 0
+        },
+        "starfieldStats": {
+          "baseStarCount": 26000,
+          "dynamicPrimCount": 92,
+          "activeOctreeLevels": 3,
+          "cachedCells": 245,
+          "cellHits": 0,
+          "cellMisses": 245,
+          "splatsChanged": true,
+          "weightsUnchanged": false,
+          "budgetExhausted": false,
+          "fadingIn": false
+        },
+        "totalSlots": 72423,
+        "weightsHash": "69edba2a275910987f306b96215fd8998c854f4156a390255e9306f94cfd4456"
+      }
+    ],
+    "total": 72423,
+    "childOffset": 13563,
+    "baseOffset": 46331,
+    "dynamicOffset": 72331,
+    "staticHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+    "macro": {
+      "length": 13563,
+      "nonzero": 13563,
+      "sha256": "ba98f36bdf235d517409e2b6e58aee5d7bc5095a0f5bdcff22b7096ddea85c52"
+    },
+    "children": {
+      "length": 32768,
+      "nonzero": 0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "base": {
+      "length": 26000,
+      "nonzero": 26000,
+      "sha256": "19b08b00b16c894c91ae6ecbbfc9c3e8047c224c70ad1cb3c6068d133c77538c"
+    },
+    "dynamic": {
+      "length": 92,
+      "nonzero": 20,
+      "sha256": "1ea41c1d4da661f09369c6c9d1d2825df5de1640859a7d7bcd8cd875957a1574"
+    },
+    "rows": [
+      {
+        "seedId": 1426042045,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 1,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1426042046,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 1,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 254414568,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3421640924,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.8821440935134888,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1084902701,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 1,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 930355482,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 930355483,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.20421428978443146,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3885837138,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.09956663846969604,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3885837139,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3885837140,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 472906538,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.11475078761577606,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3730734520,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.3454492688179016,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3565674547,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3565674548,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.9364616274833679,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3940843852,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696466,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696467,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696468,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696469,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.1384468376636505,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696470,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2227696471,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 156202642,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 722284183,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 275996842,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 275996843,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.10676366835832596,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2816057520,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369435,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369436,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369437,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369438,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2882369439,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3511270436,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1721085637,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1721085638,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 480380872,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 480380873,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3637270280,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.6492382884025574,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1420440326,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2235433563,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2235433564,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2098355799,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2098355800,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 40371922,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 617519601,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 617519602,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4046675056,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 1,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1723786911,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.6475303173065186,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1410014593,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1410014594,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.009302137419581413,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3750731219,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2315729190,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4127483863,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2338677307,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2338677308,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 850584330,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.20309044420719147,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 850584331,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.321044385433197,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2011705125,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2011705126,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3979068989,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.2393023669719696,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3979068990,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1205296192,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3242133422,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4237498822,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4237498823,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.12483803182840347,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1159419033,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1159419034,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2682216909,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2682216910,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1425902189,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1425902190,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1425902191,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3356812456,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3356812457,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2305724266,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2305724267,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3984137933,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3553827127,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3553827128,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 824188131,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 2,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3188161717,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.16379855573177338,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 980698727,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2198525637,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1370296283,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 854387605,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0.07972905784845352,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 994388371,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4133601561,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 989512363,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 3216752780,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1534749777,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 4052478911,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 1835120980,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      },
+      {
+        "seedId": 2594380621,
+        "component": "DISC",
+        "archetype": "POINT_STAR",
+        "provenance": "PROCEDURAL_SUB_PSF_LOD",
+        "weight": 0,
+        "producerDetailTag": 3,
+        "youngAnchorId": -1
+      }
+    ],
+    "dynamicPayloadSha256": "61504d8e7c06b40f9ec5c42a047647aaa97f1cca0667795149ff3f5e6c226ab1",
+    "dynamicCap": 76000
+  },
+  "sharedIds": 79,
+  "changedSharedWeights": 10,
+  "fineOnlyIds": 13,
+  "coarseOnlyIds": 0,
+  "groupCoarse": {
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/1/no young owner": {
+      "count": 46,
+      "positive": 12
+    },
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/2/no young owner": {
+      "count": 33,
+      "positive": 6
+    }
+  },
+  "groupFine": {
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/1/no young owner": {
+      "count": 46,
+      "positive": 12
+    },
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/2/no young owner": {
+      "count": 33,
+      "positive": 6
+    },
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/3/no young owner": {
+      "count": 13,
+      "positive": 2
+    }
+  },
+  "groupChangedWeights": {
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/1/no young owner": {
+      "count": 4,
+      "positive": 4
+    },
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/2/no young owner": {
+      "count": 6,
+      "positive": 6
+    }
+  },
+  "groupFineOnly": {
+    "PROCEDURAL_SUB_PSF_LOD/DISC/POINT_STAR/3/no young owner": {
+      "count": 13,
+      "positive": 2
+    }
+  },
+  "dynamicFullBytesMatch": false
+}

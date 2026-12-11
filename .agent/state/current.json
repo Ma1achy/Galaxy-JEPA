@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0308",
+  "experiment": "EXP-0312",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3266,9 +3266,82 @@
         "prepare-seed2207-held-native-collar"
       ],
       "action": "Inspect existing native observers and establish a bounded read-only source-group ledger for matched 448 and 1344 rays. Preserve stock per-pixel outputs, predeclare coverage and bytes, and isolate opacity sampling from source support.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0304/NATIVE_PLAN.md",
+        "docs/research/experiments/EXP-0308/README.md"
+      ]
+    },
+    {
+      "id": "bound-seed2207-dust-placement-in-saved-trajectory",
+      "role": "astrophysics-critic",
+      "after": [
+        "prepare-seed2207-held-native-collar"
+      ],
+      "action": "Replay exact saved wet states and dry controls to bound when the donor placement intervention becomes inert.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0309/README.md"
+      ]
+    },
+    {
+      "id": "test-seed2207-native-fine-collar",
+      "role": "implementation",
+      "after": [
+        "prepare-seed2207-held-native-collar"
+      ],
+      "action": "Repeat native physics at 1344\u00b2 with the same rays and enforce cross-size LOD equality.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0310/README.md"
+      ]
+    },
+    {
+      "id": "qualify-resolved-collisional-ring-product-metadata",
+      "role": "observation-acquisition",
+      "after": [
+        "screen-gas-placement-across-merger-phases"
+      ],
+      "action": "Locate a resolved physical collisional ring comparator and screen the exact archive footprint.",
+      "status": "done",
+      "artifacts": [
+        "docs/research/experiments/EXP-0311/README.md"
+      ]
+    },
+    {
+      "id": "stage-detached-native-source-term-core",
+      "role": "gpu-performance",
+      "after": [
+        "scope-native-source-group-cross-scale-ledger"
+      ],
+      "action": "Validate the private observer core and readback schema in isolation with exact original stock transport arithmetic.",
       "status": "pending",
       "artifacts": [
-        "docs/research/experiments/EXP-0304/NATIVE_PLAN.md"
+        "docs/research/experiments/EXP-0308/README.md"
+      ]
+    },
+    {
+      "id": "check-published-physical-ring-landmark-coverage",
+      "role": "observation-acquisition",
+      "after": [
+        "qualify-resolved-collisional-ring-product-metadata"
+      ],
+      "action": "Check published measured H II positions against the exact MUSE polygon and retain independent calibrated-pixel eligibility.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0311/README.md"
+      ]
+    },
+    {
+      "id": "plan-held-dynamic-starfield-grid-comparison",
+      "role": "implementation",
+      "after": [
+        "test-seed2207-native-fine-collar"
+      ],
+      "action": "Plan a fixed dynamic point-source ledger for detector-only comparison and an independent stock per-grid policy check.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0310/README.md"
       ]
     }
   ]

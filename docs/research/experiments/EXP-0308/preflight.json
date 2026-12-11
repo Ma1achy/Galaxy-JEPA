@@ -1,0 +1,3362 @@
+{
+  "cohort": [
+    {
+      "region": "first_ring",
+      "theta_index": 408,
+      "radius_eq_coarse_px": 26.760504343487323,
+      "low_xy": [
+        201,
+        387
+      ],
+      "low": {
+        "xy": [
+          201,
+          387
+        ],
+        "tile": 684,
+        "offset": 180515,
+        "kept": 1907,
+        "cursor": 1907,
+        "cap": 1907,
+        "multi": 1597,
+        "single": 310,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1088825413,
+            1084398360,
+            1082365219,
+            1072694756
+          ],
+          "transmission_overdraw_u32": [
+            1050675662,
+            1046743709,
+            1041246546,
+            1143996416
+          ]
+        },
+        "archive_linear_export_u32": [
+          1075203724,
+          1070883350,
+          1068227819
+        ],
+        "trace_row_first": 0
+      },
+      "fine": [
+        {
+          "xy": [
+            603,
+            1161
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043079512,
+            1039991407,
+            1037636570
+          ],
+          "trace_row_first": 0
+        },
+        {
+          "xy": [
+            604,
+            1161
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1047107749,
+            1042924906,
+            1041140217
+          ],
+          "trace_row_first": 991
+        },
+        {
+          "xy": [
+            605,
+            1161
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1048097793,
+            1043671075,
+            1041718795
+          ],
+          "trace_row_first": 1982
+        },
+        {
+          "xy": [
+            603,
+            1162
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1046234214,
+            1042160125,
+            1040403335
+          ],
+          "trace_row_first": 2973
+        },
+        {
+          "xy": [
+            604,
+            1162
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1046820892,
+            1042674781,
+            1040869683
+          ],
+          "trace_row_first": 3964
+        },
+        {
+          "xy": [
+            605,
+            1162
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1047864483,
+            1043447379,
+            1041498087
+          ],
+          "trace_row_first": 4955
+        },
+        {
+          "xy": [
+            603,
+            1163
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1064477592,
+            1059693108,
+            1057648825
+          ],
+          "trace_row_first": 5946
+        },
+        {
+          "xy": [
+            604,
+            1163
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1049001237,
+            1044082693,
+            1041577558
+          ],
+          "trace_row_first": 6937
+        },
+        {
+          "xy": [
+            605,
+            1163
+          ],
+          "tile": 6085,
+          "offset": 1032311,
+          "kept": 991,
+          "cursor": 991,
+          "cap": 991,
+          "multi": 960,
+          "single": 31,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1046503875,
+            1042318676,
+            1040442541
+          ],
+          "trace_row_first": 7928
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "first_ring",
+      "theta_index": 509,
+      "radius_eq_coarse_px": 26.760504343487323,
+      "low_xy": [
+        221,
+        378
+      ],
+      "low": {
+        "xy": [
+          221,
+          378
+        ],
+        "tile": 657,
+        "offset": 168858,
+        "kept": 1453,
+        "cursor": 1453,
+        "cap": 1453,
+        "multi": 1188,
+        "single": 265,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1087555548,
+            1084344428,
+            1080310365,
+            1071207423
+          ],
+          "transmission_overdraw_u32": [
+            1051894705,
+            1048800090,
+            1043170771,
+            1143504896
+          ]
+        },
+        "archive_linear_export_u32": [
+          1074374424,
+          1070812908,
+          1066732543
+        ],
+        "trace_row_first": 1907
+      },
+      "fine": [
+        {
+          "xy": [
+            663,
+            1134
+          ],
+          "tile": 5921,
+          "offset": 983131,
+          "kept": 924,
+          "cursor": 924,
+          "cap": 924,
+          "multi": 888,
+          "single": 36,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1044947785,
+            1042642170,
+            1037220771
+          ],
+          "trace_row_first": 8919
+        },
+        {
+          "xy": [
+            664,
+            1134
+          ],
+          "tile": 5921,
+          "offset": 983131,
+          "kept": 924,
+          "cursor": 924,
+          "cap": 924,
+          "multi": 888,
+          "single": 36,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1047785603,
+            1044268170,
+            1040954498
+          ],
+          "trace_row_first": 9843
+        },
+        {
+          "xy": [
+            665,
+            1134
+          ],
+          "tile": 5921,
+          "offset": 983131,
+          "kept": 924,
+          "cursor": 924,
+          "cap": 924,
+          "multi": 888,
+          "single": 36,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1047100617,
+            1043681244,
+            1040374656
+          ],
+          "trace_row_first": 10767
+        },
+        {
+          "xy": [
+            663,
+            1135
+          ],
+          "tile": 5921,
+          "offset": 983131,
+          "kept": 924,
+          "cursor": 924,
+          "cap": 924,
+          "multi": 888,
+          "single": 36,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1046076468,
+            1043744680,
+            1038969531
+          ],
+          "trace_row_first": 11691
+        },
+        {
+          "xy": [
+            664,
+            1135
+          ],
+          "tile": 5921,
+          "offset": 983131,
+          "kept": 924,
+          "cursor": 924,
+          "cap": 924,
+          "multi": 888,
+          "single": 36,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045145661,
+            1041574510,
+            1037105490
+          ],
+          "trace_row_first": 12615
+        },
+        {
+          "xy": [
+            665,
+            1135
+          ],
+          "tile": 5921,
+          "offset": 983131,
+          "kept": 924,
+          "cursor": 924,
+          "cap": 924,
+          "multi": 888,
+          "single": 36,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1042376031,
+            1037461487,
+            1032757081
+          ],
+          "trace_row_first": 13539
+        },
+        {
+          "xy": [
+            663,
+            1136
+          ],
+          "tile": 6005,
+          "offset": 1009043,
+          "kept": 1057,
+          "cursor": 1057,
+          "cap": 1057,
+          "multi": 1006,
+          "single": 51,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041036555,
+            1037159954,
+            1032286604
+          ],
+          "trace_row_first": 14463
+        },
+        {
+          "xy": [
+            664,
+            1136
+          ],
+          "tile": 6005,
+          "offset": 1009043,
+          "kept": 1057,
+          "cursor": 1057,
+          "cap": 1057,
+          "multi": 1006,
+          "single": 51,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043212208,
+            1040445343,
+            1035195084
+          ],
+          "trace_row_first": 15520
+        },
+        {
+          "xy": [
+            665,
+            1136
+          ],
+          "tile": 6005,
+          "offset": 1009043,
+          "kept": 1057,
+          "cursor": 1057,
+          "cap": 1057,
+          "multi": 1006,
+          "single": 51,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043683866,
+            1040246238,
+            1035378205
+          ],
+          "trace_row_first": 16577
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "first_ring",
+      "theta_index": 609,
+      "radius_eq_coarse_px": 26.760504343487323,
+      "low_xy": [
+        241,
+        387
+      ],
+      "low": {
+        "xy": [
+          241,
+          387
+        ],
+        "tile": 687,
+        "offset": 188615,
+        "kept": 1373,
+        "cursor": 1373,
+        "cap": 1373,
+        "multi": 1201,
+        "single": 172,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1085291622,
+            1081495380,
+            1077308176,
+            1071673803
+          ],
+          "transmission_overdraw_u32": [
+            1051497931,
+            1048273954,
+            1042528587,
+            1142816768
+          ]
+        },
+        "archive_linear_export_u32": [
+          1072050060,
+          1067506430,
+          1064190643
+        ],
+        "trace_row_first": 3360
+      },
+      "fine": [
+        {
+          "xy": [
+            723,
+            1161
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1048109413,
+            1043530289,
+            1040815518
+          ],
+          "trace_row_first": 17634
+        },
+        {
+          "xy": [
+            724,
+            1161
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1046370110,
+            1042058563,
+            1038729672
+          ],
+          "trace_row_first": 18573
+        },
+        {
+          "xy": [
+            725,
+            1161
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1044346629,
+            1040383171,
+            1035667399
+          ],
+          "trace_row_first": 19512
+        },
+        {
+          "xy": [
+            723,
+            1162
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1046414842,
+            1042079031,
+            1038649937
+          ],
+          "trace_row_first": 20451
+        },
+        {
+          "xy": [
+            724,
+            1162
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045587233,
+            1041434475,
+            1037586749
+          ],
+          "trace_row_first": 21390
+        },
+        {
+          "xy": [
+            725,
+            1162
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1044252258,
+            1040384561,
+            1035835461
+          ],
+          "trace_row_first": 22329
+        },
+        {
+          "xy": [
+            723,
+            1163
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1042806095,
+            1037971983,
+            1033378144
+          ],
+          "trace_row_first": 23268
+        },
+        {
+          "xy": [
+            724,
+            1163
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1044882068,
+            1040799106,
+            1036336499
+          ],
+          "trace_row_first": 24207
+        },
+        {
+          "xy": [
+            725,
+            1163
+          ],
+          "tile": 6093,
+          "offset": 1042156,
+          "kept": 939,
+          "cursor": 939,
+          "cap": 939,
+          "multi": 916,
+          "single": 23,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043771224,
+            1039779492,
+            1035107570
+          ],
+          "trace_row_first": 25146
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "first_midpoint",
+      "theta_index": 408,
+      "radius_eq_coarse_px": 37.577383649209494,
+      "low_xy": [
+        193,
+        381
+      ],
+      "low": {
+        "xy": [
+          193,
+          381
+        ],
+        "tile": 656,
+        "offset": 167649,
+        "kept": 1209,
+        "cursor": 1209,
+        "cap": 1209,
+        "multi": 1021,
+        "single": 188,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1085439911,
+            1082762028,
+            1080853009,
+            983758664
+          ],
+          "transmission_overdraw_u32": [
+            1065340284,
+            1065336516,
+            1065331421,
+            1141358592
+          ]
+        },
+        "archive_linear_export_u32": [
+          1072243743,
+          1068746100,
+          1067086923
+        ],
+        "trace_row_first": 4733
+      },
+      "fine": [
+        {
+          "xy": [
+            579,
+            1143
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1044993846,
+            1041943400,
+            1040456785
+          ],
+          "trace_row_first": 26085
+        },
+        {
+          "xy": [
+            580,
+            1143
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045115224,
+            1042039865,
+            1040552046
+          ],
+          "trace_row_first": 26912
+        },
+        {
+          "xy": [
+            581,
+            1143
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045232819,
+            1042133156,
+            1040641944
+          ],
+          "trace_row_first": 27739
+        },
+        {
+          "xy": [
+            579,
+            1144
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045219709,
+            1042138132,
+            1040665456
+          ],
+          "trace_row_first": 28566
+        },
+        {
+          "xy": [
+            580,
+            1144
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045352300,
+            1042245324,
+            1040771365
+          ],
+          "trace_row_first": 29393
+        },
+        {
+          "xy": [
+            581,
+            1144
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045469517,
+            1042335272,
+            1040860214
+          ],
+          "trace_row_first": 30220
+        },
+        {
+          "xy": [
+            579,
+            1145
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045453529,
+            1042340040,
+            1040883013
+          ],
+          "trace_row_first": 31047
+        },
+        {
+          "xy": [
+            580,
+            1145
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045592428,
+            1042452328,
+            1040994612
+          ],
+          "trace_row_first": 31874
+        },
+        {
+          "xy": [
+            581,
+            1145
+          ],
+          "tile": 6000,
+          "offset": 1004338,
+          "kept": 827,
+          "cursor": 827,
+          "cap": 827,
+          "multi": 809,
+          "single": 18,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1045728412,
+            1042561031,
+            1041100574
+          ],
+          "trace_row_first": 32701
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "first_midpoint",
+      "theta_index": 509,
+      "radius_eq_coarse_px": 37.577383649209494,
+      "low_xy": [
+        221,
+        367
+      ],
+      "low": {
+        "xy": [
+          221,
+          367
+        ],
+        "tile": 629,
+        "offset": 157836,
+        "kept": 965,
+        "cursor": 965,
+        "cap": 965,
+        "multi": 891,
+        "single": 74,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1082433976,
+            1078039371,
+            1074889470,
+            0
+          ],
+          "transmission_overdraw_u32": [
+            1065353216,
+            1065353216,
+            1065353216,
+            1140293632
+          ]
+        },
+        "archive_linear_export_u32": [
+          1068317624,
+          1065145673,
+          1061031516
+        ],
+        "trace_row_first": 5942
+      },
+      "fine": [
+        {
+          "xy": [
+            663,
+            1101
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041781513,
+            1037973480,
+            1034340233
+          ],
+          "trace_row_first": 33528
+        },
+        {
+          "xy": [
+            664,
+            1101
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041721292,
+            1037887518,
+            1034279422
+          ],
+          "trace_row_first": 34266
+        },
+        {
+          "xy": [
+            665,
+            1101
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041646809,
+            1037778804,
+            1034198294
+          ],
+          "trace_row_first": 35004
+        },
+        {
+          "xy": [
+            663,
+            1102
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041946301,
+            1038218669,
+            1034538404
+          ],
+          "trace_row_first": 35742
+        },
+        {
+          "xy": [
+            664,
+            1102
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041887231,
+            1038134799,
+            1034479585
+          ],
+          "trace_row_first": 36480
+        },
+        {
+          "xy": [
+            665,
+            1102
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041816900,
+            1038032919,
+            1034404554
+          ],
+          "trace_row_first": 37218
+        },
+        {
+          "xy": [
+            663,
+            1103
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1042113074,
+            1038466507,
+            1034738621
+          ],
+          "trace_row_first": 37956
+        },
+        {
+          "xy": [
+            664,
+            1103
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1042053446,
+            1038382502,
+            1034680508
+          ],
+          "trace_row_first": 38694
+        },
+        {
+          "xy": [
+            665,
+            1103
+          ],
+          "tile": 5753,
+          "offset": 935514,
+          "kept": 738,
+          "cursor": 738,
+          "cap": 738,
+          "multi": 727,
+          "single": 11,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1041989400,
+            1038291150,
+            1034615178
+          ],
+          "trace_row_first": 39432
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "first_midpoint",
+      "theta_index": 609,
+      "radius_eq_coarse_px": 37.577383649209494,
+      "low_xy": [
+        249,
+        381
+      ],
+      "low": {
+        "xy": [
+          249,
+          381
+        ],
+        "tile": 659,
+        "offset": 171638,
+        "kept": 1168,
+        "cursor": 1168,
+        "cap": 1168,
+        "multi": 1034,
+        "single": 134,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1083784485,
+            1080827075,
+            1078489977,
+            0
+          ],
+          "transmission_overdraw_u32": [
+            1065353216,
+            1065353216,
+            1065353216,
+            1140686848
+          ]
+        },
+        "archive_linear_export_u32": [
+          1070081554,
+          1067069986,
+          1065543718
+        ],
+        "trace_row_first": 6907
+      },
+      "fine": [
+        {
+          "xy": [
+            747,
+            1143
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043609757,
+            1040900306,
+            1038849552
+          ],
+          "trace_row_first": 40170
+        },
+        {
+          "xy": [
+            748,
+            1143
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043340170,
+            1040699725,
+            1038551433
+          ],
+          "trace_row_first": 40999
+        },
+        {
+          "xy": [
+            749,
+            1143
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043241149,
+            1040647665,
+            1038555511
+          ],
+          "trace_row_first": 41828
+        },
+        {
+          "xy": [
+            747,
+            1144
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043450494,
+            1040746369,
+            1038494829
+          ],
+          "trace_row_first": 42657
+        },
+        {
+          "xy": [
+            748,
+            1144
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043348777,
+            1040695674,
+            1038510484
+          ],
+          "trace_row_first": 43486
+        },
+        {
+          "xy": [
+            749,
+            1144
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043247693,
+            1040643567,
+            1038519837
+          ],
+          "trace_row_first": 44315
+        },
+        {
+          "xy": [
+            747,
+            1145
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043793768,
+            1040960961,
+            1038725681
+          ],
+          "trace_row_first": 45144
+        },
+        {
+          "xy": [
+            748,
+            1145
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043330876,
+            1040667704,
+            1038422252
+          ],
+          "trace_row_first": 45973
+        },
+        {
+          "xy": [
+            749,
+            1145
+          ],
+          "tile": 6010,
+          "offset": 1013822,
+          "kept": 829,
+          "cursor": 829,
+          "cap": 829,
+          "multi": 823,
+          "single": 6,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            1043238973,
+            1040627985,
+            1038466726
+          ],
+          "trace_row_first": 46802
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "seventh_ring",
+      "theta_index": 408,
+      "radius_eq_coarse_px": 179.72332525842228,
+      "low_xy": [
+        88,
+        290
+      ],
+      "low": {
+        "xy": [
+          88,
+          290
+        ],
+        "tile": 509,
+        "offset": 127198,
+        "kept": 111,
+        "cursor": 111,
+        "cap": 111,
+        "multi": 110,
+        "single": 1,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1030327495,
+            1025755766,
+            1021469509,
+            1061586717
+          ],
+          "transmission_overdraw_u32": [
+            1058947772,
+            1057590892,
+            1055102412,
+            1111490560
+          ]
+        },
+        "archive_linear_export_u32": [
+          1016628668,
+          1012264530,
+          1007933528
+        ],
+        "trace_row_first": 8075
+      },
+      "fine": [
+        {
+          "xy": [
+            264,
+            870
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            990418007,
+            985588917,
+            981676048
+          ],
+          "trace_row_first": 47631
+        },
+        {
+          "xy": [
+            265,
+            870
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            990108511,
+            985063294,
+            980996534
+          ],
+          "trace_row_first": 47702
+        },
+        {
+          "xy": [
+            266,
+            870
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991646729,
+            987888040,
+            983803179
+          ],
+          "trace_row_first": 47773
+        },
+        {
+          "xy": [
+            264,
+            871
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991301174,
+            987178740,
+            983093118
+          ],
+          "trace_row_first": 47844
+        },
+        {
+          "xy": [
+            265,
+            871
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991470036,
+            987552407,
+            983491285
+          ],
+          "trace_row_first": 47915
+        },
+        {
+          "xy": [
+            266,
+            871
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991657887,
+            987963032,
+            983926512
+          ],
+          "trace_row_first": 47986
+        },
+        {
+          "xy": [
+            264,
+            872
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991689737,
+            987907010,
+            983773812
+          ],
+          "trace_row_first": 48057
+        },
+        {
+          "xy": [
+            265,
+            872
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991890571,
+            988350727,
+            984249745
+          ],
+          "trace_row_first": 48128
+        },
+        {
+          "xy": [
+            266,
+            872
+          ],
+          "tile": 4552,
+          "offset": 724248,
+          "kept": 71,
+          "cursor": 71,
+          "cap": 71,
+          "multi": 71,
+          "single": 0,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            990476970,
+            985904611,
+            982136692
+          ],
+          "trace_row_first": 48199
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "seventh_ring",
+      "theta_index": 509,
+      "radius_eq_coarse_px": 179.72332525842228,
+      "low_xy": [
+        224,
+        225
+      ],
+      "low": {
+        "xy": [
+          224,
+          225
+        ],
+        "tile": 406,
+        "offset": 115863,
+        "kept": 128,
+        "cursor": 128,
+        "cap": 128,
+        "multi": 117,
+        "single": 11,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1020536051,
+            1016512508,
+            1012207326,
+            1055614027
+          ],
+          "transmission_overdraw_u32": [
+            1061191211,
+            1060185002,
+            1058950432,
+            1114374144
+          ]
+        },
+        "archive_linear_export_u32": [
+          1007323922,
+          1002759644,
+          998974422
+        ],
+        "trace_row_first": 8186
+      },
+      "fine": [
+        {
+          "xy": [
+            672,
+            675
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            981992926,
+            977484311,
+            973813778
+          ],
+          "trace_row_first": 48270
+        },
+        {
+          "xy": [
+            673,
+            675
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            981802275,
+            977185128,
+            973587738
+          ],
+          "trace_row_first": 48370
+        },
+        {
+          "xy": [
+            674,
+            675
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            981101407,
+            976326378,
+            972701178
+          ],
+          "trace_row_first": 48470
+        },
+        {
+          "xy": [
+            672,
+            676
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            981214075,
+            976480001,
+            973048645
+          ],
+          "trace_row_first": 48570
+        },
+        {
+          "xy": [
+            673,
+            676
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            981072464,
+            976370573,
+            972876142
+          ],
+          "trace_row_first": 48670
+        },
+        {
+          "xy": [
+            674,
+            676
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            981295072,
+            976552785,
+            973113015
+          ],
+          "trace_row_first": 48770
+        },
+        {
+          "xy": [
+            672,
+            677
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            980791539,
+            976170114,
+            972583676
+          ],
+          "trace_row_first": 48870
+        },
+        {
+          "xy": [
+            673,
+            677
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            980231622,
+            975723745,
+            971890015
+          ],
+          "trace_row_first": 48970
+        },
+        {
+          "xy": [
+            674,
+            677
+          ],
+          "tile": 3570,
+          "offset": 652305,
+          "kept": 100,
+          "cursor": 100,
+          "cap": 100,
+          "multi": 96,
+          "single": 4,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            980364757,
+            975839645,
+            972073606
+          ],
+          "trace_row_first": 49070
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "seventh_ring",
+      "theta_index": 609,
+      "radius_eq_coarse_px": 179.72332525842228,
+      "low_xy": [
+        356,
+        290
+      ],
+      "low": {
+        "xy": [
+          356,
+          290
+        ],
+        "tile": 526,
+        "offset": 131159,
+        "kept": 139,
+        "cursor": 139,
+        "cap": 139,
+        "multi": 126,
+        "single": 13,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1030836974,
+            1026083790,
+            1021956961,
+            1074024416
+          ],
+          "transmission_overdraw_u32": [
+            1049497174,
+            1044611414,
+            1038865925,
+            1113849856
+          ]
+        },
+        "archive_linear_export_u32": [
+          1016961389,
+          1012692970,
+          1008251864
+        ],
+        "trace_row_first": 8314
+      },
+      "fine": [
+        {
+          "xy": [
+            1068,
+            870
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991847988,
+            988101839,
+            983888146
+          ],
+          "trace_row_first": 49170
+        },
+        {
+          "xy": [
+            1069,
+            870
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991518148,
+            987773986,
+            983454971
+          ],
+          "trace_row_first": 49248
+        },
+        {
+          "xy": [
+            1070,
+            870
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            990900784,
+            986178804,
+            982091379
+          ],
+          "trace_row_first": 49326
+        },
+        {
+          "xy": [
+            1068,
+            871
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991361994,
+            987204364,
+            983113397
+          ],
+          "trace_row_first": 49404
+        },
+        {
+          "xy": [
+            1069,
+            871
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            992008500,
+            988302190,
+            984145820
+          ],
+          "trace_row_first": 49482
+        },
+        {
+          "xy": [
+            1070,
+            871
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            992279823,
+            988804895,
+            984471391
+          ],
+          "trace_row_first": 49560
+        },
+        {
+          "xy": [
+            1068,
+            872
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991773046,
+            988078601,
+            983764106
+          ],
+          "trace_row_first": 49638
+        },
+        {
+          "xy": [
+            1069,
+            872
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991946651,
+            988066051,
+            983974426
+          ],
+          "trace_row_first": 49716
+        },
+        {
+          "xy": [
+            1070,
+            872
+          ],
+          "tile": 4602,
+          "offset": 731389,
+          "kept": 78,
+          "cursor": 78,
+          "cap": 78,
+          "multi": 76,
+          "single": 2,
+          "archive_raw_terminal": null,
+          "archive_linear_export_u32": [
+            991859286,
+            987831110,
+            983767434
+          ],
+          "trace_row_first": 49794
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "collar_side",
+      "core_column_offset": -4,
+      "low_xy": [
+        217,
+        417
+      ],
+      "low": {
+        "xy": [
+          217,
+          417
+        ],
+        "tile": 741,
+        "offset": 218672,
+        "kept": 2353,
+        "cursor": 2353,
+        "cap": 2353,
+        "multi": 1899,
+        "single": 454,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1084244570,
+            1079219862,
+            1073252220,
+            1093156358
+          ],
+          "transmission_overdraw_u32": [
+            985723686,
+            963026042,
+            931985912,
+            1143504896
+          ]
+        },
+        "archive_linear_export_u32": [
+          1070682481,
+          1066020377,
+          1059212809
+        ],
+        "trace_row_first": 8453
+      },
+      "fine": [
+        {
+          "xy": [
+            651,
+            1251
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1083194873,
+              1077411990,
+              1072169404,
+              1094623292
+            ],
+            "transmission_overdraw_u32": [
+              975310906,
+              949381276,
+              914529429,
+              1140965376
+            ]
+          },
+          "archive_linear_export_u32": [
+            1042773753,
+            1037410385,
+            1032236543
+          ],
+          "trace_row_first": 49872
+        },
+        {
+          "xy": [
+            652,
+            1251
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1083245793,
+              1077794063,
+              1072557230,
+              1095262507
+            ],
+            "transmission_overdraw_u32": [
+              970856216,
+              943233977,
+              906631990,
+              1141506048
+            ]
+          },
+          "archive_linear_export_u32": [
+            1042832871,
+            1037853971,
+            1032461676
+          ],
+          "trace_row_first": 51507
+        },
+        {
+          "xy": [
+            653,
+            1251
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1083619166,
+              1078122289,
+              1072931274,
+              1093410379
+            ],
+            "transmission_overdraw_u32": [
+              983959750,
+              960360495,
+              928701888,
+              1141751808
+            ]
+          },
+          "archive_linear_export_u32": [
+            1043266356,
+            1038235041,
+            1032678808
+          ],
+          "trace_row_first": 53142
+        },
+        {
+          "xy": [
+            651,
+            1252
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1083605936,
+              1077921455,
+              1072704886,
+              1093504562
+            ],
+            "transmission_overdraw_u32": [
+              983370210,
+              959496426,
+              927416193,
+              1141604352
+            ]
+          },
+          "archive_linear_export_u32": [
+            1043250996,
+            1038001873,
+            1032547390
+          ],
+          "trace_row_first": 54777
+        },
+        {
+          "xy": [
+            652,
+            1252
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084710864,
+              1079619379,
+              1073907378,
+              1093327748
+            ],
+            "transmission_overdraw_u32": [
+              984504732,
+              961171502,
+              929933697,
+              1143717888
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044533815,
+            1039973159,
+            1033341539
+          ],
+          "trace_row_first": 56412
+        },
+        {
+          "xy": [
+            653,
+            1252
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085817505,
+              1080594696,
+              1074636925,
+              1093375965
+            ],
+            "transmission_overdraw_u32": [
+              984183477,
+              960692047,
+              929202588,
+              1143521280
+            ]
+          },
+          "archive_linear_export_u32": [
+            1045818622,
+            1040646446,
+            1034188541
+          ],
+          "trace_row_first": 58047
+        },
+        {
+          "xy": [
+            651,
+            1253
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084623555,
+              1079064921,
+              1073485681,
+              1090873819
+            ],
+            "transmission_overdraw_u32": [
+              1002049705,
+              983879792,
+              959157222,
+              1146912768
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044432449,
+            1039329435,
+            1033000640
+          ],
+          "trace_row_first": 59682
+        },
+        {
+          "xy": [
+            652,
+            1253
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1087304262,
+              1082396736,
+              1075727845,
+              1088700753
+            ],
+            "transmission_overdraw_u32": [
+              1011119744,
+              995649095,
+              974602708,
+              1148846080
+            ]
+          },
+          "archive_linear_export_u32": [
+            1047544744,
+            1041847117,
+            1035455097
+          ],
+          "trace_row_first": 61317
+        },
+        {
+          "xy": [
+            653,
+            1253
+          ],
+          "tile": 6592,
+          "offset": 1241602,
+          "kept": 1635,
+          "cursor": 1635,
+          "cap": 1635,
+          "multi": 1594,
+          "single": 41,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1086126901,
+              1080699294,
+              1074572421,
+              1091797993
+            ],
+            "transmission_overdraw_u32": [
+              995585902,
+              975353954,
+              948473165,
+              1147207680
+            ]
+          },
+          "archive_linear_export_u32": [
+            1046177831,
+            1040707165,
+            1034113652
+          ],
+          "trace_row_first": 62952
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "collar_side",
+      "core_column_offset": 0,
+      "low_xy": [
+        221,
+        417
+      ],
+      "low": {
+        "xy": [
+          221,
+          417
+        ],
+        "tile": 741,
+        "offset": 218672,
+        "kept": 2353,
+        "cursor": 2353,
+        "cap": 2353,
+        "multi": 1899,
+        "single": 454,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1084104693,
+            1078563658,
+            1073309023,
+            1093313510
+          ],
+          "transmission_overdraw_u32": [
+            984601367,
+            961316500,
+            930156396,
+            1142554624
+          ]
+        },
+        "archive_linear_export_u32": [
+          1070499785,
+          1065591836,
+          1059249904
+        ],
+        "trace_row_first": 10806
+      },
+      "fine": [
+        {
+          "xy": [
+            663,
+            1251
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084441416,
+              1078911347,
+              1073699589,
+              1093515500
+            ],
+            "transmission_overdraw_u32": [
+              983303857,
+              959400073,
+              927274604,
+              1142521856
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044220986,
+            1039151136,
+            1033124814
+          ],
+          "trace_row_first": 64587
+        },
+        {
+          "xy": [
+            664,
+            1251
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084837784,
+              1079836760,
+              1074389317,
+              1093378607
+            ],
+            "transmission_overdraw_u32": [
+              984166157,
+              960666283,
+              929163542,
+              1142063104
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044681169,
+            1040206465,
+            1033901069
+          ],
+          "trace_row_first": 66364
+        },
+        {
+          "xy": [
+            665,
+            1251
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085399826,
+              1080374270,
+              1074741295,
+              1093145400
+            ],
+            "transmission_overdraw_u32": [
+              985805892,
+              963153059,
+              932087402,
+              1142767616
+            ]
+          },
+          "archive_linear_export_u32": [
+            1045333698,
+            1040518489,
+            1034309715
+          ],
+          "trace_row_first": 68141
+        },
+        {
+          "xy": [
+            663,
+            1252
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084112904,
+              1078522956,
+              1073362469,
+              1093619681
+            ],
+            "transmission_overdraw_u32": [
+              982692827,
+              958521320,
+              926000190,
+              1142669312
+            ]
+          },
+          "archive_linear_export_u32": [
+            1043839585,
+            1038700214,
+            1032929116
+          ],
+          "trace_row_first": 69918
+        },
+        {
+          "xy": [
+            664,
+            1252
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084543285,
+              1079125193,
+              1073991390,
+              1093141031
+            ],
+            "transmission_overdraw_u32": [
+              985838812,
+              963203982,
+              932128166,
+              1143275520
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044339256,
+            1039399410,
+            1033439077
+          ],
+          "trace_row_first": 71695
+        },
+        {
+          "xy": [
+            665,
+            1252
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085164870,
+              1079986715,
+              1074444826,
+              1093339860
+            ],
+            "transmission_overdraw_u32": [
+              984423172,
+              961049406,
+              929746727,
+              1143554048
+            ]
+          },
+          "archive_linear_export_u32": [
+            1045060915,
+            1040293514,
+            1033965515
+          ],
+          "trace_row_first": 73472
+        },
+        {
+          "xy": [
+            663,
+            1253
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084301770,
+              1078741050,
+              1073722911,
+              1092958738
+            ],
+            "transmission_overdraw_u32": [
+              987291428,
+              965089260,
+              933998118,
+              1145503744
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044058858,
+            1038953421,
+            1033138352
+          ],
+          "trace_row_first": 75249
+        },
+        {
+          "xy": [
+            664,
+            1253
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1084465681,
+              1078770114,
+              1073504081,
+              1092364848
+            ],
+            "transmission_overdraw_u32": [
+              991564255,
+              970133940,
+              941306009,
+              1147338752
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044249158,
+            1038987164,
+            1033011321
+          ],
+          "trace_row_first": 77026
+        },
+        {
+          "xy": [
+            665,
+            1253
+          ],
+          "tile": 6593,
+          "offset": 1243237,
+          "kept": 1777,
+          "cursor": 1777,
+          "cap": 1777,
+          "multi": 1709,
+          "single": 68,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085040394,
+              1079459387,
+              1074085849,
+              1092313276
+            ],
+            "transmission_overdraw_u32": [
+              991876965,
+              970689725,
+              941842661,
+              1147322368
+            ]
+          },
+          "archive_linear_export_u32": [
+            1044916398,
+            1039787409,
+            1033548743
+          ],
+          "trace_row_first": 78803
+        }
+      ],
+      "strict_common_supported": true
+    },
+    {
+      "region": "collar_side",
+      "core_column_offset": 4,
+      "low_xy": [
+        225,
+        417
+      ],
+      "low": {
+        "xy": [
+          225,
+          417
+        ],
+        "tile": 742,
+        "offset": 221025,
+        "kept": 2167,
+        "cursor": 2167,
+        "cap": 2167,
+        "multi": 1770,
+        "single": 397,
+        "archive_raw_terminal": {
+          "emission_tau_u32": [
+            1085995571,
+            1081849892,
+            1074844977,
+            1092309461
+          ],
+          "transmission_overdraw_u32": [
+            991900492,
+            970731710,
+            941883488,
+            1147076608
+          ]
+        },
+        "archive_linear_export_u32": [
+          1072969503,
+          1067737948,
+          1060973403
+        ],
+        "trace_row_first": 13159
+      },
+      "fine": [
+        {
+          "xy": [
+            675,
+            1251
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085606780,
+              1081655434,
+              1074649713,
+              1093988673
+            ],
+            "transmission_overdraw_u32": [
+              980148485,
+              955529962,
+              922086123,
+              1143390208
+            ]
+          },
+          "archive_linear_export_u32": [
+            1045573971,
+            1041262203,
+            1034203388
+          ],
+          "trace_row_first": 80580
+        },
+        {
+          "xy": [
+            676,
+            1251
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085573672,
+              1080775563,
+              1074358624,
+              1092651421
+            ],
+            "transmission_overdraw_u32": [
+              989990079,
+              967414457,
+              938032323,
+              1146912768
+            ]
+          },
+          "archive_linear_export_u32": [
+            1045535533,
+            1040751439,
+            1033865434
+          ],
+          "trace_row_first": 82264
+        },
+        {
+          "xy": [
+            677,
+            1251
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1086967623,
+              1083573731,
+              1075640924,
+              1091399575
+            ],
+            "transmission_overdraw_u32": [
+              998790903,
+              979147363,
+              952837952,
+              1146994688
+            ]
+          },
+          "archive_linear_export_u32": [
+            1047153907,
+            1043213606,
+            1035354182
+          ],
+          "trace_row_first": 83948
+        },
+        {
+          "xy": [
+            675,
+            1252
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1085656742,
+              1081192657,
+              1074674345,
+              1093122166
+            ],
+            "transmission_overdraw_u32": [
+              985981961,
+              963425929,
+              932306294,
+              1145536512
+            ]
+          },
+          "archive_linear_export_u32": [
+            1045631977,
+            1040993562,
+            1034231986
+          ],
+          "trace_row_first": 85632
+        },
+        {
+          "xy": [
+            676,
+            1252
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1086224554,
+              1081608136,
+              1074822253,
+              1091391073
+            ],
+            "transmission_overdraw_u32": [
+              998835941,
+              979241564,
+              952951286,
+              1146830848
+            ]
+          },
+          "archive_linear_export_u32": [
+            1046291205,
+            1041234747,
+            1034403707
+          ],
+          "trace_row_first": 87316
+        },
+        {
+          "xy": [
+            677,
+            1252
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1089157488,
+              1083547898,
+              1077376197,
+              1090807892
+            ],
+            "transmission_overdraw_u32": [
+              1002534577,
+              984437670,
+              959921226,
+              1146748928
+            ]
+          },
+          "archive_linear_export_u32": [
+            1049136168,
+            1043183614,
+            1037368830
+          ],
+          "trace_row_first": 89000
+        },
+        {
+          "xy": [
+            675,
+            1253
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1086063322,
+              1080622850,
+              1074690643,
+              1090372899
+            ],
+            "transmission_overdraw_u32": [
+              1005560854,
+              988054972,
+              964914863,
+              1147961344
+            ]
+          },
+          "archive_linear_export_u32": [
+            1046104015,
+            1040662789,
+            1034250908
+          ],
+          "trace_row_first": 90684
+        },
+        {
+          "xy": [
+            676,
+            1253
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1087165722,
+              1082692390,
+              1075203048,
+              1085347988
+            ],
+            "transmission_overdraw_u32": [
+              1023696921,
+              1011002730,
+              994651426,
+              1148239872
+            ]
+          },
+          "archive_linear_export_u32": [
+            1047383899,
+            1042190371,
+            1034845809
+          ],
+          "trace_row_first": 92368
+        },
+        {
+          "xy": [
+            677,
+            1253
+          ],
+          "tile": 6594,
+          "offset": 1245014,
+          "kept": 1684,
+          "cursor": 1684,
+          "cap": 1684,
+          "multi": 1614,
+          "single": 70,
+          "archive_raw_terminal": {
+            "emission_tau_u32": [
+              1086522309,
+              1081893902,
+              1074933617,
+              1088109152
+            ],
+            "transmission_overdraw_u32": [
+              1013581274,
+              998744358,
+              978003214,
+              1147977728
+            ]
+          },
+          "archive_linear_export_u32": [
+            1046636898,
+            1041400634,
+            1034533000
+          ],
+          "trace_row_first": 94052
+        }
+      ],
+      "strict_common_supported": true
+    }
+  ],
+  "off_manifests": {
+    "448": {
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "baseHash": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "metaHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "rasterSha256": "9cff86bdf434a6049bc52e3579a6ba530ab40550675d6d2a1d6c9782f91011ea"
+    },
+    "1344": {
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "baseHash": "d528bfdb359b9ab0d9a74d5f2d63ac72122ebaacd401caa87f65cd9531dc3644",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "obsHash": "b432dab79978cdd2cbdd5b59c260544b7f7a38c04457c43899ad32ff532b4d26",
+      "metaHash": "04f17da00be6be675295118feadc1f41965c8db2952843e48a314382dfc4da5f",
+      "rasterSha256": "4ea2b5e6373946aac1034fc7c1f681cd40188a0e39310f79383f4a9c9fa628d7"
+    }
+  },
+  "strict_tile_exclusions_by_resolution": {
+    "448": [
+      41,
+      69,
+      70,
+      71,
+      685,
+      713,
+      714
+    ],
+    "1344": [
+      545,
+      546
+    ]
+  },
+  "bounds_by_resolution": {
+    "448": {
+      "rays": 12,
+      "tiles": 11,
+      "spans": [
+        {
+          "tile": 406,
+          "start_word": 115863,
+          "retained_words": 128
+        },
+        {
+          "tile": 509,
+          "start_word": 127198,
+          "retained_words": 111
+        },
+        {
+          "tile": 526,
+          "start_word": 131159,
+          "retained_words": 139
+        },
+        {
+          "tile": 629,
+          "start_word": 157836,
+          "retained_words": 965
+        },
+        {
+          "tile": 656,
+          "start_word": 167649,
+          "retained_words": 1209
+        },
+        {
+          "tile": 657,
+          "start_word": 168858,
+          "retained_words": 1453
+        },
+        {
+          "tile": 659,
+          "start_word": 171638,
+          "retained_words": 1168
+        },
+        {
+          "tile": 684,
+          "start_word": 180515,
+          "retained_words": 1907
+        },
+        {
+          "tile": 687,
+          "start_word": 188615,
+          "retained_words": 1373
+        },
+        {
+          "tile": 741,
+          "start_word": 218672,
+          "retained_words": 2353
+        },
+        {
+          "tile": 742,
+          "start_word": 221025,
+          "retained_words": 2167
+        }
+      ],
+      "largest_ray_retained": 2353,
+      "trace_rows": 15326,
+      "trace_bytes_64": 980864,
+      "fully_executed_workgroup_entry_lane_upper_bound": 3321088,
+      "sorted_retained_word_copy_bytes": 51892,
+      "pair_of_terminal_vec4s_bytes": 384,
+      "worst_projected_copies_by_unique_slot_upper_bound_bytes": 1037840,
+      "worst_packed_geometry_copies_by_unique_slot_upper_bound_bytes": 207568
+    },
+    "1344": {
+      "rays": 108,
+      "tiles": 13,
+      "spans": [
+        {
+          "tile": 3570,
+          "start_word": 652305,
+          "retained_words": 100
+        },
+        {
+          "tile": 4552,
+          "start_word": 724248,
+          "retained_words": 71
+        },
+        {
+          "tile": 4602,
+          "start_word": 731389,
+          "retained_words": 78
+        },
+        {
+          "tile": 5753,
+          "start_word": 935514,
+          "retained_words": 738
+        },
+        {
+          "tile": 5921,
+          "start_word": 983131,
+          "retained_words": 924
+        },
+        {
+          "tile": 6000,
+          "start_word": 1004338,
+          "retained_words": 827
+        },
+        {
+          "tile": 6005,
+          "start_word": 1009043,
+          "retained_words": 1057
+        },
+        {
+          "tile": 6010,
+          "start_word": 1013822,
+          "retained_words": 829
+        },
+        {
+          "tile": 6085,
+          "start_word": 1032311,
+          "retained_words": 991
+        },
+        {
+          "tile": 6093,
+          "start_word": 1042156,
+          "retained_words": 939
+        },
+        {
+          "tile": 6592,
+          "start_word": 1241602,
+          "retained_words": 1635
+        },
+        {
+          "tile": 6593,
+          "start_word": 1243237,
+          "retained_words": 1777
+        },
+        {
+          "tile": 6594,
+          "start_word": 1245014,
+          "retained_words": 1684
+        }
+      ],
+      "largest_ray_retained": 1777,
+      "trace_rows": 95736,
+      "trace_bytes_64": 6127104,
+      "fully_executed_workgroup_entry_lane_upper_bound": 2982400,
+      "sorted_retained_word_copy_bytes": 46600,
+      "pair_of_terminal_vec4s_bytes": 3456,
+      "worst_projected_copies_by_unique_slot_upper_bound_bytes": 932000,
+      "worst_packed_geometry_copies_by_unique_slot_upper_bound_bytes": 186400
+    }
+  },
+  "archived_off_low_selected_words": {
+    "archived_preflight_census_sha256": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+    "native_bounds_sha256": "273f007f764e0addd9e769cfc58b159d9a199f6d94c86802247100dfcab1a50a",
+    "archived_selected_tiles": {
+      "406": {
+        "retained": 128,
+        "sorted_u32_sha256": "a022aaa5d3214dfc59492c83f28a2310bc097173dcc96323e7dee2683d424f04"
+      },
+      "509": {
+        "retained": 111,
+        "sorted_u32_sha256": "e15542e2d5ab18237bd91cbe8775c1040ebfe1a3371bda5c763bb45752128dc1"
+      },
+      "526": {
+        "retained": 139,
+        "sorted_u32_sha256": "2c3b1a74a1f3f647e5bab3cc4a7a0a02657452a4743e274a13e8e620129b6d8b"
+      },
+      "629": {
+        "retained": 965,
+        "sorted_u32_sha256": "a2f6b0c307bd30f092ad1fc46e968c901bc9b333333980b773337514519fe242"
+      },
+      "656": {
+        "retained": 1209,
+        "sorted_u32_sha256": "241cfee71a9eed1fa6ef0feadd4370d9e331a3c728e9ea0a85eef19a25702e04"
+      },
+      "657": {
+        "retained": 1453,
+        "sorted_u32_sha256": "6d5ac15813352eb1bc5b5d2be5350a6238ec42b0f40e882060ce0431842a8d5f"
+      },
+      "659": {
+        "retained": 1168,
+        "sorted_u32_sha256": "c503e45a185cc101a246eec040fcf1d46c424b0bb51292462051844c8fe7bc51"
+      },
+      "684": {
+        "retained": 1907,
+        "sorted_u32_sha256": "068f18cd3298cb172b3e84820fb63d115303ec53047e832151f417ad6aabcb4c"
+      },
+      "687": {
+        "retained": 1373,
+        "sorted_u32_sha256": "69e239b8b23d128f9d8c5015d904e34d004b5ed9e2e6b3c69d7af5a3eabb5bdc"
+      },
+      "741": {
+        "retained": 2353,
+        "sorted_u32_sha256": "02ee66fe0063fd3d62689ab08a79d2a14e13896c7fcc210ccec77aa992beac4c"
+      },
+      "742": {
+        "retained": 2167,
+        "sorted_u32_sha256": "c17f80805051aad83ec1af980fbac67b40bcef3dca4f7de970290c8659852e1c"
+      }
+    },
+    "distinct_slots": 5479,
+    "unverified_cross_experiment_base_hash": "EXP-0269 manifest does not directly record baseHash"
+  },
+  "cohort_only_archived_summed_export": {
+    "first_ring": {
+      "coarse": [
+        6.297693729400635,
+        4.5667724609375,
+        3.4378132224082947
+      ],
+      "fine": [
+        6.256664425134659,
+        4.513589672744274,
+        3.423352889716625
+      ],
+      "fine_vs_coarse": [
+        -0.006514972945481869,
+        -0.011645596238510232,
+        -0.004206258966430862
+      ]
+    },
+    "first_midpoint": {
+      "coarse": [
+        4.73846161365509,
+        3.5967476963996887,
+        2.9717901945114136
+      ],
+      "fine": [
+        4.725877031683922,
+        3.5857822597026825,
+        2.9613214880228043
+      ],
+      "fine_vs_coarse": [
+        -0.002655837062160179,
+        -0.003048708895534298,
+        -0.003522693663887822
+      ]
+    },
+    "seventh_ring": {
+      "coarse": [
+        0.046312663704156876,
+        0.03252247907221317,
+        0.02259018551558256
+      ],
+      "fine": [
+        0.05049557436723262,
+        0.0362385546322912,
+        0.025867894873954356
+      ],
+      "fine_vs_coarse": [
+        0.09031893932501879,
+        0.11426175574828785,
+        0.14509439756972567
+      ]
+    },
+    "collar_side": {
+      "coarse": [
+        5.15674889087677,
+        3.39225971698761,
+        2.009160280227661
+      ],
+      "fine": [
+        5.405724540352821,
+        3.495226114988327,
+        2.1038509905338287
+      ],
+      "fine_vs_coarse": [
+        0.04828151510664688,
+        0.030353335708668338,
+        0.047129495460381116
+      ]
+    }
+  },
+  "guard_scope": "Sizes derived from exact archived census. Fine retained word identity requires native observation."
+}

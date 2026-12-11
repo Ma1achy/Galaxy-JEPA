@@ -1,0 +1,8 @@
+b2d4a21147137717f3df9416d964140032adc8959d32caa01838d65c8e6f99c8  web/src/shaders/photometric/tile-radiative-raster.wgsl
+e70a290985207f02cb26e76b3d16cf1891cae45eae6dba408182acc51e7d24c7  web/src/shaders/photometric/splat-types.wgsl
+df2b489ba3d9a6d7d704f8b341b0bf04d40c8fb098467328fa58757f2c323d72  web/src/shaders/photometric/tile-cull-count.wgsl
+fe89639133c6070b2af4391478462a3a3ecb2bbe29231c7d45aad7c89a3d7847  web/src/shaders/photometric/tile-sort.wgsl
+1d2cc8b2eb2374ba26e07e3607e835679e9a5a4b4d2a47c8c40d986da7042bc4  web/src/shaders/photometric/tile-prefix-scatter.wgsl
+af2abd74c6d779ffd3677677d21a741ced794fd1b0b5e96b9115f804e64f421e  web/src/shaders/photometric/inherited-tile-overlap.wgsl
+37b88c0498ee526e0e081783b83022f544c2b1705cf704c0bead5f36ee36e60a  web/src/shaders/photometric/inherited-overflow-observer.wgsl
+58732c686421eb21f362be5fa76f07c1deecd78338abcf6782be726df9f9fe32  web/src/photometric/renderer.ts
