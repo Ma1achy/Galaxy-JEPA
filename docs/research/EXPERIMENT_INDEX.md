@@ -114,6 +114,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0112 | Native selected-source association handoff. | Two continuum roots recover their close-view signal under fixed admission and transport. Diagnostic. [Report](experiments/EXP-0112.md) |
 | EXP-0113 | Explicit young association macro slots. | Validated engineering checkpoint. [Report](experiments/EXP-0113.md) |
 | EXP-0114 | Exact active prefix cache invalidation. | Validated engineering checkpoint. [Report](experiments/EXP-0114.md) |
+| EXP-0116 | Native child tile admission. | Seven owned close-view children are present in all tiles within their point bounds. All prior raster hashes match. [Report](experiments/EXP-0116.md) |
 
 ## Other negative or invalid results from the takeover
 
