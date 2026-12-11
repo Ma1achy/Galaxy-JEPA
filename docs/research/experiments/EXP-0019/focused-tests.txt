@@ -1,0 +1,10 @@
+RUN  v3.2.7 candidate/web
+
+ ✓ tests/unit/merger-bound-centre.test.ts (4 tests) 1093ms
+   ✓ Bound merger diffuse stellar centre correction > only moves pre-encounter diffuse disc centres for seed 4038  584ms
+   ✓ Bound merger diffuse stellar centre correction > only moves pre-encounter diffuse disc centres for seed 73  498ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:45:11
+   Duration  1.42s (transform 149ms, setup 0ms, collect 183ms, tests 1.09s, environment 0ms, prepare 30ms)

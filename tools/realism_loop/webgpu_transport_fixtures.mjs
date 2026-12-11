@@ -24,6 +24,7 @@ try {
   const report = await page.evaluate(async () => {
     const { SplatBufferWriter } = await import('/src/photometric/subsystems/writer.ts');
     const { compileBandLut } = await import('/src/photometric/spectra.ts');
+    const { SplatArchetype, SplatComponent } = await import('/src/photometric/types.ts');
     const { defaultCamera } = await import('/src/rosse-core/camera.ts');
     const r = window.__galaxyRenderer;
     const bands = {
@@ -73,6 +74,35 @@ try {
       }
     }
 
+    // Resolve the observer-side fraction of the same fixed cloud as a point source
+    // crosses it in depth. Its projected position is stationary for every measurement.
+    const dustSigmaZ = .09;
+    const depthObs = obsFor(bands.mono, true);
+    const fuvK = compileBandLut(depthObs).kExt[0];
+    const depthCloud = {
+      sx: .55, sy: .55, sz: dustSigmaZ, lum1e6Lsun: 0,
+      archetype: SplatArchetype.FRACTAL_DUST, component: SplatComponent.DUST_EMISSION,
+      tauV0: 2 / fuvK, isDustExtinction: true, seedId: 720,
+    };
+    const point = {
+      sx: .001, sy: .001, sz: .001, lum1e6Lsun: 400,
+      archetype: SplatArchetype.POINT_STAR, component: SplatComponent.DISC,
+    };
+    const total = frame => frame.reduce((sum, value) => sum + value, 0);
+    const clearFlux = total(await capture([point], depthObs, screenCamera));
+    if (!(clearFlux > 0)) throw new Error('Cloud crossing control point is dark');
+    const depthCrossing = [];
+    for (const offsetSigma of [-4, -2, -1, -.25, -.05, 0, .05, .25, 1, 2, 4]) {
+      const star = { ...point, z: offsetSigma * dustSigmaZ };
+      const forward = await capture([depthCloud, star], depthObs, screenCamera);
+      const reversed = await capture([star, depthCloud], depthObs, screenCamera);
+      depthCrossing.push({
+        offsetSigma,
+        forward: total(forward) / clearFlux,
+        reversed: total(reversed) / clearFlux,
+      });
+    }
+
     const spec = { width: 128, scale: 200, sigmaHr: .10, targetPeak: .005, calibrationLum: 4e4 };
     const diffuseCamera = cameraFor(spec.width, spec.scale);
     const scalePx = spec.scale * spec.width / 256;
@@ -105,11 +135,12 @@ try {
         });
       }
     }
-    return { version: 1, screen, diffuse };
+    return { version: 1, screen, diffuse, depthCrossing };
   });
   assert.deepEqual(errors, []);
   assert(report.screen.every(row => Number.isFinite(row.central) && row.central >= 0));
   assert(report.diffuse.every(row => Number.isFinite(row.mass) && row.mass > 0));
+  assert(report.depthCrossing.every(row => Number.isFinite(row.forward) && Number.isFinite(row.reversed)));
   fs.writeFileSync(outputPath, JSON.stringify(report, null, 2) + '\n');
 } finally {
   await browser.close();

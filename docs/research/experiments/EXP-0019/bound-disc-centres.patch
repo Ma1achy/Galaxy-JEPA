@@ -1,0 +1,280 @@
+diff --git a/web/src/photometric/sim/merger-sim.ts b/web/src/photometric/sim/merger-sim.ts
+index 48903e5..8c56b90 100644
+--- a/web/src/photometric/sim/merger-sim.ts
++++ b/web/src/photometric/sim/merger-sim.ts
+@@ -1,6 +1,6 @@
+ import { randF32 } from '../../rosse-core/rng';
+ import { STREAM_PHOTO_VARIATION } from '../../rosse-core/streams';
+-import { boxMullerF32 } from '../subsystems/galaxy-field';
++import { boxMullerF32, smoothstep01 } from '../subsystems/galaxy-field';
+ import type { MergerGalaxyType, ProceduralGalaxyParams } from '../types';
+
+ const MERGER_DT = 0.028;
+@@ -128,6 +128,15 @@ export interface SampledSheetPoint {
+   tidalStretch: number;
+   causticBoost: number;
+   torn: boolean;
++  /** Optional position-only change for the diffuse stellar emitter. */
++  centreOffset?: [number, number, number];
++}
++
++export interface MergerSheetCentreFrame {
++  core: [number, number, number];
++  e1: [number, number, number];
++  e2: [number, number, number];
++  approachWeight: number;
+ }
+
+ export interface EvaluatedMergerState {
+@@ -140,6 +149,8 @@ export interface EvaluatedMergerState {
+   sep: number;
+   unframedSep: number;
+   scaleFactor: number;
++  /** Centre-correction taper on approach to the simulated first pericentre. */
++  boundDiscApproachWeight: number;
+   gals: [MergerGalFrame, MergerGalFrame];
+   sheets: MergerLagrangianSheet[];
+   tracers: MergerTracerSample[];
+@@ -182,6 +193,8 @@ interface CachedMergerSim {
+   gasMeta: GalGasMeta[];
+   nSnapsChosen: number;
+   nSnapsFuture: number;
++  snapSteps: number[];
++  firstPericentreStep: number | null;
+   coreSnaps: Float32Array;
+   posSnaps: Float32Array;
+   tanSnaps: Float32Array;
+@@ -369,6 +382,7 @@ export function sampleMergerLagrangianSheet(
+   u: number,
+   v: number,
+   scaleFactor: number,
++  centreFrame?: MergerSheetCentreFrame,
+ ): SampledSheetPoint {
+   const nR = sheet.nR;
+   const nPhi = sheet.nPhi;
+@@ -433,6 +447,44 @@ export function sampleMergerLagrangianSheet(
+     const x = x00 * b00 + x10 * b10 + x01 * b01 + x11 * b11;
+     const y = y00 * b00 + y10 * b10 + y01 * b01 + y11 * b11;
+     const z = z00 * b00 + z10 * b10 + z01 * b01 + z11 * b11;
++    let centreOffset: [number, number, number] | undefined;
++
++    if (centreFrame && centreFrame.approachWeight > 0 && stretch < 1.45) {
++      const { core, e1, e2 } = centreFrame;
++      const dx = x - core[0];
++      const dy = y - core[1];
++      const dz = z - core[2];
++      const px = dx * e1[0] + dy * e1[1] + dz * e1[2];
++      const py = dx * e2[0] + dy * e2[1] + dz * e2[2];
++      const radius = Math.hypot(px, py);
++      const radiusAt = (vx: number, vy: number, vz: number) => {
++        const xx = vx - core[0];
++        const yy = vy - core[1];
++        const zz = vz - core[2];
++        return Math.hypot(
++          xx * e1[0] + yy * e1[1] + zz * e1[2],
++          xx * e2[0] + yy * e2[1] + zz * e2[2],
++        );
++      };
++      const expected = b00 * radiusAt(x00, y00, z00) + b10 * radiusAt(x10, y10, z10) +
++        b01 * radiusAt(x01, y01, z01) + b11 * radiusAt(x11, y11, z11);
++
++      // Test whether the chord is cutting inward. Keep its angle and height,
++      // and leave the material draw, spectrum, covariance and taper unchanged.
++      const deficit = 1.0 - radius / Math.max(expected, 1e-8);
++      const tearFraction = Math.max(lenR, lenP, lenDiag / 1.48) / tearLimit;
++      const correctionWeight = centreFrame.approachWeight * smoothstep01(0.05, 0.15, deficit) *
++        (1.0 - smoothstep01(1.2, 1.45, stretch)) * (1.0 - smoothstep01(0.85, 1.0, tearFraction)) *
++        smoothstep01(0.001 * scaleFactor, 0.01 * scaleFactor, radius);
++      const scale = correctionWeight * (expected - radius) / Math.max(radius, 1e-8);
++      if (scale > 0) {
++        centreOffset = [
++          scale * (px * e1[0] + py * e2[0]),
++          scale * (px * e1[1] + py * e2[1]),
++          scale * (px * e1[2] + py * e2[2]),
++        ];
++      }
++    }
+
+     // Local bilinear Jacobian vectors `e_u = dx/du` (radial), `e_v = dx/dv` (azimuthal streamline)
+     const eux = (1.0 - v) * (x10 - x00) + v * (x11 - x01);
+@@ -492,6 +544,7 @@ export function sampleMergerLagrangianSheet(
+       tidalStretch: stretch,
+       causticBoost,
+       torn: false,
++      centreOffset,
+     };
+   }
+
+@@ -1476,6 +1529,8 @@ function buildMergerSim(p: ProceduralGalaxyParams): CachedMergerSim {
+     gasMeta,
+     nSnapsChosen,
+     nSnapsFuture,
++    snapSteps,
++    firstPericentreStep: firstPeriStep <= totalSteps ? firstPeriStep : null,
+     coreSnaps,
+     posSnaps,
+     tanSnaps,
+@@ -1803,6 +1858,9 @@ export function evaluateDynamicalMerger(p: ProceduralGalaxyParams): EvaluatedMer
+         ];
+   // Physical causal overlap strength driven strictly by collisional shock dissipation (0.0 during pre-pericentre infall!)
+   const overlapStrength = clamp((shockSfrMultiplier - 1.02) / 3.2, 0.0, 1.0);
++  const sampledStep = sim.snapSteps[s0]! * b0 + sim.snapSteps[s1]! * alpha;
++  const boundDiscApproachWeight = sim.firstPericentreStep === null ? 0 :
++    1.0 - smoothstep01(0.55, 0.90, sampledStep / Math.max(sim.firstPericentreStep, 1));
+
+   return {
+     core0: c0,
+@@ -1812,6 +1870,7 @@ export function evaluateDynamicalMerger(p: ProceduralGalaxyParams): EvaluatedMer
+     sep,
+     unframedSep,
+     scaleFactor: sc,
++    boundDiscApproachWeight,
+     gals: sim.gals,
+     sheets,
+     tracers,
+diff --git a/web/src/photometric/subsystems/diffuse-stellar.ts b/web/src/photometric/subsystems/diffuse-stellar.ts
+index d1645ac..0794de2 100644
+--- a/web/src/photometric/subsystems/diffuse-stellar.ts
++++ b/web/src/photometric/subsystems/diffuse-stellar.ts
+@@ -5,6 +5,7 @@ import {
+   isDynamicalMergerEnabled,
+   sampleMergerLagrangianSheet,
+   type MergerLagrangianSheet,
++  type MergerSheetCentreFrame,
+ } from '../sim/merger-sim';
+ import { SplatArchetype, SplatComponent } from '../types';
+ import {
+@@ -587,6 +588,13 @@ export function emitDiffuseStellarSubsystem(
+       const ovStr = mState.overlapStrength;
+       const knotsCont = Math.min(Math.max(p.knots, 0.0), 1.2);
+       const densScale = Math.pow(Math.max(nStream, 512) / 14000, -0.22);
++      const centreFrames: MergerSheetCentreFrame[] | undefined =
++        p.mergerBoundDiscCentreCorrection === true && mState.boundDiscApproachWeight > 0
++          ? mState.gals.map((gal, i) => ({
++              core: i === 0 ? mState.core0 : mState.core1,
++              e1: gal.e1, e2: gal.e2, approachWeight: mState.boundDiscApproachWeight,
++            }))
++          : undefined;
+
+       // Two-pass exact flux normalization over caustic/torn weights so 100.00% of `lumStreamTot` is conserved!
+       const streamRec = new Float32Array(nStream * 14);
+@@ -607,7 +615,7 @@ export function emitDiffuseStellarSubsystem(
+         const uPop = randF32(seed, STREAM_PHOTO_STELLAR, id, 6);
+
+         const qIdx = pickQuadByCdf(sh, uQuad);
+-        const pt = sampleMergerLagrangianSheet(sh, qIdx, uLoc, vLoc, sc);
++        const pt = sampleMergerLagrangianSheet(sh, qIdx, uLoc, vLoc, sc, centreFrames?.[sh.gal]);
+         const G = mState.gals[sh.gal];
+         const isTidal = pt.tidalStretch > 1.45;
+         const zJit = gZ * (isTidal ? 0.007 : 0.009) * sc;
+@@ -645,9 +653,10 @@ export function emitDiffuseStellarSubsystem(
+         wStreamSum += wLum;
+
+         const o = i * 14;
+-        streamRec[o + 0] = pt.x + pt.nx * zJit;
+-        streamRec[o + 1] = pt.y + pt.ny * zJit;
+-        streamRec[o + 2] = pt.z + pt.nz * zJit;
++        // Only render centres move. Population and caustic weights use original geometry.
++        streamRec[o + 0] = pt.x + pt.nx * zJit + (pt.centreOffset?.[0] ?? 0);
++        streamRec[o + 1] = pt.y + pt.ny * zJit + (pt.centreOffset?.[1] ?? 0);
++        streamRec[o + 2] = pt.z + pt.nz * zJit + (pt.centreOffset?.[2] ?? 0);
+         streamRec[o + 3] = sx;
+         streamRec[o + 4] = sy;
+         streamRec[o + 5] = sz;
+diff --git a/web/src/photometric/types.ts b/web/src/photometric/types.ts
+index d8fd911..53747ed 100644
+--- a/web/src/photometric/types.ts
++++ b/web/src/photometric/types.ts
+@@ -255,6 +255,8 @@ export interface ProceduralGalaxyParams {
+   // --- Dynamical Two-Galaxy KDK Merger Physics (ported from Rosse src/sim/merger.ts) ---
+   /** Enable full two-galaxy dynamical KDK merger simulation (overrides static companion when > 0). */
+   mergerActive?: boolean;
++  /** DEV-only centre correction for weakly perturbed diffuse stellar sheets before first pericentre. */
++  mergerBoundDiscCentreCorrection?: boolean;
+   /** Dynamical merger stage in [-1.5, 6.0] (-1 = first approach, 0.9 = Mice, 2.6 = Long Tails, 4.5 = Coalescing). */
+   mStage?: number;
+   /** Interactive timeline playback scrub coordinate in [0, 30] (modulates orbital evolution / quasar delay). */
+diff --git a/web/tests/unit/merger-bound-centre.test.ts b/web/tests/unit/merger-bound-centre.test.ts
+new file mode 100644
+index 0000000..a241830
+--- /dev/null
++++ b/web/tests/unit/merger-bound-centre.test.ts
+@@ -0,0 +1,78 @@
++import { strict as assert } from 'node:assert';
++import { describe, it } from 'vitest';
++import { generateProceduralSplats, PRESETS } from '../../src/photometric/procedural';
++import {
++  evaluateDynamicalMerger,
++  sampleMergerLagrangianSheet,
++  type MergerLagrangianSheet,
++  type MergerSheetCentreFrame,
++} from '../../src/photometric/sim/merger-sim';
++import { RADIATIVE_SPLAT_3D_FLOATS as STRIDE, SplatArchetype, SplatComponent } from '../../src/photometric/types';
++
++function asWords(a: Float32Array): Uint32Array {
++  return new Uint32Array(a.buffer, a.byteOffset, a.length);
++}
++
++describe('Bound merger diffuse stellar centre correction', () => {
++  it.each([PRESETS.antennae_merger.seed, 73])('only moves pre-encounter diffuse disc centres for seed %i', (seed) => {
++    for (const mTime of [0, 1, 10]) {
++      const params = { ...PRESETS.antennae_merger, seed, mTime };
++      const control = generateProceduralSplats(params);
++      const candidate = generateProceduralSplats({ ...params, mergerBoundDiscCentreCorrection: true });
++      assert.equal(control.count, candidate.count);
++      assert.equal(control.resolvedStarLum1e6LsunR, candidate.resolvedStarLum1e6LsunR);
++      assert.equal(control.absorbedBol1e6Lsun, candidate.absorbedBol1e6Lsun);
++      const base = asWords(control.splats);
++      const test = asWords(candidate.splats);
++      let changed = 0;
++      for (let o = 0; o < base.length; o += STRIDE) {
++        if (test[o] !== base[o] || test[o + 1] !== base[o + 1] || test[o + 2] !== base[o + 2]) {
++          changed++;
++          assert.equal((base[o + 3]! >>> 20) & 7, SplatArchetype.DIFFUSE_STELLAR);
++          assert.equal((base[o + 3]! >>> 8) & 15, SplatComponent.DISC);
++        }
++        for (let i = 3; i < STRIDE; i++) assert.equal(test[o + i], base[o + i]);
++      }
++      if (mTime === 1) assert(changed > 100);
++      else assert.equal(changed, 0);
++    }
++  });
++
++  it('tapers before the legacy full-quad fallback', () => {
++    const sheet: MergerLagrangianSheet = {
++      gal: 0,
++      nR: 2,
++      nPhi: 2,
++      pos: new Float32Array([1, 0, 0, 1, 0.1, 0, -1, 1, 0, -1, 1.1, 0]),
++      tan: new Float32Array([0,1,0, 0,1,0, 0,1,0, 0,1,0]),
++      r0Norm: new Float32Array([1, 1, 1.4, 1.4]),
++      armWeight: new Float32Array(4).fill(0.4),
++      quadLumWeight: new Float32Array([1, 1]),
++      quadCdf: new Float32Array([0.5, 1]),
++      tidalStretch: new Float32Array(4).fill(1),
++      initQuadArea: new Float32Array([1, 1]),
++    };
++    const frame: MergerSheetCentreFrame = { core: [0, 0, 0], e1: [1, 0, 0], e2: [0, 1, 0], approachWeight: 1 };
++    const gateScale = Math.hypot(2, 1) / 1.95;
++    const correction = (scale: number) => {
++      const control = sampleMergerLagrangianSheet(sheet, 0, 0.5, 0.5, scale);
++      const candidate = sampleMergerLagrangianSheet(sheet, 0, 0.5, 0.5, scale, frame);
++      assert.deepEqual([candidate.x, candidate.y, candidate.z], [control.x, control.y, control.z]);
++      return Math.hypot(...(candidate.centreOffset ?? [0, 0, 0]));
++    };
++    assert(correction(gateScale * 1.2) > 0.2);
++    assert(correction(gateScale * (1 + 1e-5)) < 1e-7);
++    assert.equal(correction(gateScale * (1 - 1e-5)), 0);
++  });
++
++  it('fades before first contact on the snapshot clock', () => {
++    const weights = [0, 1, 3, 4, 5, 6, 7, 10].map((mTime) =>
++      evaluateDynamicalMerger({ ...PRESETS.antennae_merger, mTime }).boundDiscApproachWeight,
++    );
++    assert.equal(weights[0], 1);
++    assert.equal(weights[1], 1);
++    assert.equal(weights.at(-1), 0);
++    assert(weights.some((w) => w > 0 && w < 1));
++    for (let i = 1; i < weights.length; i++) assert(weights[i]! <= weights[i - 1]!);
++  });
++});

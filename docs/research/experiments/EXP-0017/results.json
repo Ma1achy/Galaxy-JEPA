@@ -1,0 +1,266 @@
+{
+  "emission": {
+    "clear_exact_nmgy": 56.02337852951774,
+    "screen_exact_center_nmgy": 38.5320004802337,
+    "cases": [
+      {
+        "case": "clear/old/dual",
+        "direct_nmgy": 0.0,
+        "image_sum": 0.0,
+        "unattenuated_nmgy": 0.0,
+        "scattered_nmgy": 0.0,
+        "wall_ms": 0.23637479171156883
+      },
+      {
+        "case": "clear/new/dual",
+        "direct_nmgy": 56.02338,
+        "image_sum": 56.02337837219238,
+        "unattenuated_nmgy": 56.02338,
+        "scattered_nmgy": 0.0,
+        "wall_ms": 14.92470782250166
+      },
+      {
+        "case": "clear/new/emit_only",
+        "direct_nmgy": 56.02338,
+        "image_sum": 56.02337837219238,
+        "unattenuated_nmgy": 56.02338,
+        "scattered_nmgy": 0.0,
+        "wall_ms": 12.974834069609642
+      },
+      {
+        "case": "clear/new/opacity_only",
+        "direct_nmgy": 0.0,
+        "image_sum": 0.0,
+        "unattenuated_nmgy": 0.0,
+        "scattered_nmgy": 0.0,
+        "wall_ms": 0.11791661381721497
+      },
+      {
+        "case": "clear/new/foreground",
+        "direct_nmgy": 0.0,
+        "image_sum": 0.0,
+        "unattenuated_nmgy": 0.0,
+        "scattered_nmgy": 0.0,
+        "wall_ms": 0.1028343103826046
+      },
+      {
+        "case": "screen/new/dual",
+        "direct_nmgy": 38.53192,
+        "image_sum": 38.531922340393066,
+        "unattenuated_nmgy": 56.02338,
+        "scattered_nmgy": 0.0,
+        "wall_ms": 12.768625281751156
+      }
+    ]
+  },
+  "orientation": {
+    "exact_integrated_opacity": 1.2214512237157116,
+    "ray_count": 2048,
+    "rotations": [
+      {
+        "angle_y_deg": 0.0,
+        "exact_half_chord_tau_v": [
+          3.8571428571428568,
+          1.2857142857142856,
+          0.9999999999999999
+        ],
+        "variants": [
+          {
+            "label": "old_default",
+            "build_ms": 0.34170784056186676,
+            "integrated_opacity": 1.2214512253357697,
+            "half_chord_tau_v": [
+              1.6482158304784786,
+              1.6482158304784786,
+              0.582662053355439
+            ],
+            "rays_ms": 3.7143337540328503,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.421843515482818,
+              "sdss.g": 0.12396678001793059,
+              "jwst.nircam.f200w": 0.03929639394010767
+            }
+          },
+          {
+            "label": "rotated_80",
+            "build_ms": 0.44237496331334114,
+            "integrated_opacity": 1.2214512243844227,
+            "half_chord_tau_v": [
+              3.6024303443626042,
+              1.1480211268747966,
+              0.9395536912507271
+            ],
+            "rays_ms": 3.5119173116981983,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.5515042035270117,
+              "sdss.g": 0.2057597928530314,
+              "jwst.nircam.f200w": 0.07092043165766433
+            }
+          },
+          {
+            "label": "rotated_160",
+            "build_ms": 2.6173749938607216,
+            "integrated_opacity": 1.221451222380569,
+            "half_chord_tau_v": [
+              3.801167439806489,
+              1.2790672324983798,
+              0.9882557119001756
+            ],
+            "rays_ms": 14.71179211512208,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.5514728837005992,
+              "sdss.g": 0.2049876104915785,
+              "jwst.nircam.f200w": 0.0703213234895334
+            }
+          }
+        ],
+        "exact_heat_fraction_off_axis": {
+          "galex.fuv": 0.5517942315342765,
+          "sdss.g": 0.20540085691079416,
+          "jwst.nircam.f200w": 0.07053489517765618
+        },
+        "exact_heat_fraction_off_axis_32mu": {
+          "galex.fuv": 0.5517942315341867,
+          "sdss.g": 0.20540085678780928,
+          "jwst.nircam.f200w": 0.07053489607178406
+        }
+      },
+      {
+        "angle_y_deg": 45.0,
+        "exact_half_chord_tau_v": [
+          1.3689543417211631,
+          1.2857142857142856,
+          1.3689543417211634
+        ],
+        "variants": [
+          {
+            "label": "old_default",
+            "build_ms": 0.3902497701346874,
+            "integrated_opacity": 1.2214512253357697,
+            "half_chord_tau_v": [
+              1.6482158304784786,
+              1.6482158304784786,
+              0.582662053355439
+            ],
+            "rays_ms": 3.692333120852709,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.421843515482818,
+              "sdss.g": 0.12396678001793059,
+              "jwst.nircam.f200w": 0.03929639394010767
+            }
+          },
+          {
+            "label": "rotated_80",
+            "build_ms": 0.4998338408768177,
+            "integrated_opacity": 1.2214512248658154,
+            "half_chord_tau_v": [
+              1.0873106739064267,
+              1.0873962906504198,
+              1.0453708851861168
+            ],
+            "rays_ms": 3.5751252435147762,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.16264968354385778,
+              "sdss.g": 0.05893212694700143,
+              "jwst.nircam.f200w": 0.021548390593970474
+            }
+          },
+          {
+            "label": "rotated_160",
+            "build_ms": 3.8135419599711895,
+            "integrated_opacity": 1.2214512253685803,
+            "half_chord_tau_v": [
+              1.2945677835332907,
+              1.2640623296174458,
+              1.2255479024011013
+            ],
+            "rays_ms": 13.350333087146282,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.16072076589666237,
+              "sdss.g": 0.05823545100890136,
+              "jwst.nircam.f200w": 0.021181879745770602
+            }
+          }
+        ],
+        "exact_heat_fraction_off_axis": {
+          "galex.fuv": 0.16027537330257835,
+          "sdss.g": 0.05809830568483489,
+          "jwst.nircam.f200w": 0.021142473911418557
+        },
+        "exact_heat_fraction_off_axis_32mu": {
+          "galex.fuv": 0.16027687933333185,
+          "sdss.g": 0.05809826135265932,
+          "jwst.nircam.f200w": 0.021142472937958297
+        }
+      },
+      {
+        "angle_y_deg": 90.0,
+        "exact_half_chord_tau_v": [
+          0.9999999999999999,
+          1.2857142857142856,
+          3.8571428571428568
+        ],
+        "variants": [
+          {
+            "label": "old_default",
+            "build_ms": 0.4002498462796211,
+            "integrated_opacity": 1.2214512253357697,
+            "half_chord_tau_v": [
+              1.6482158304784786,
+              1.6482158304784786,
+              0.582662053355439
+            ],
+            "rays_ms": 3.9616250433027744,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.421843515482818,
+              "sdss.g": 0.12396678001793059,
+              "jwst.nircam.f200w": 0.03929639394010767
+            }
+          },
+          {
+            "label": "rotated_80",
+            "build_ms": 0.38954196497797966,
+            "integrated_opacity": 1.2214512242285114,
+            "half_chord_tau_v": [
+              0.8938375571819547,
+              1.1206278110920642,
+              3.4339162555607885
+            ],
+            "rays_ms": 3.8282079622149467,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.10845819567375717,
+              "sdss.g": 0.041744336668208745,
+              "jwst.nircam.f200w": 0.015435742869443287
+            }
+          },
+          {
+            "label": "rotated_160",
+            "build_ms": 1.6597500070929527,
+            "integrated_opacity": 1.2214512240794568,
+            "half_chord_tau_v": [
+              1.015155821959483,
+              1.2970052113567863,
+              3.749815003573895
+            ],
+            "rays_ms": 13.22162477299571,
+            "heat_fraction_off_axis": {
+              "galex.fuv": 0.10674721308025958,
+              "sdss.g": 0.041025964716127274,
+              "jwst.nircam.f200w": 0.015044474022876834
+            }
+          }
+        ],
+        "exact_heat_fraction_off_axis": {
+          "galex.fuv": 0.10704487775535465,
+          "sdss.g": 0.040842221957780395,
+          "jwst.nircam.f200w": 0.014854634849916355
+        },
+        "exact_heat_fraction_off_axis_32mu": {
+          "galex.fuv": 0.10704488384589703,
+          "sdss.g": 0.040842221945477375,
+          "jwst.nircam.f200w": 0.014854634838394528
+        }
+      }
+    ]
+  }
+}

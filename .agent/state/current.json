@@ -2,9 +2,9 @@
   "version": 1,
   "iteration": 16,
   "workflow": "optimisation",
-  "step": "review-evidence",
+  "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0014",
+  "experiment": "EXP-0018",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -64,9 +64,9 @@
     {
       "id": "verify-linear-gaussian-support",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [],
-      "action": "Verify analytic dust-free Gaussian flux and radial moments against the actual GPU raster. Separate support, normalization and opaque rejection, and compare absolute photometry before promotion.",
+      "action": "Isolate support, normalization and opaque rejection. Record the validated fixture and continue absolute photometry separately from this diagnostic.",
       "artifacts": [
         "docs/research/EXPERIMENT_INDEX.md",
         "tools/realism_loop/gaussian_transport_reference.py"
@@ -83,6 +83,56 @@
       "artifacts": [
         "docs/research/SCALE_DEPENDENT_VALIDATION.md",
         "docs/research/EXPERIMENT_INDEX.md"
+      ]
+    },
+    {
+      "id": "record-s6-transport-attribution",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "verify-linear-gaussian-support"
+      ],
+      "action": "Attribute S6 readback jumps by stage, then isolate the point\u2013cloud depth discontinuity with a manufactured optical-depth control.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0018.md",
+        "tools/realism_loop/webgpu_transport_fixtures.mjs"
+      ]
+    },
+    {
+      "id": "test-point-cloud-finite-transfer",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "record-s6-transport-attribution"
+      ],
+      "action": "Prototype a physically bounded partial dust column for point sources. Compare depth crossing through a fixed cloud, finite detector coverage and the S6 path against independent analytic checks and matched hardware timings. Preserve the frozen benchmark.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0018.md",
+        "tools/realism_loop/gaussian_transport_reference.py"
+      ]
+    },
+    {
+      "id": "review-stellar-merger-centres",
+      "role": "high-resolution-multiscale-critic",
+      "status": "done",
+      "after": [
+        "review-merger-evidence"
+      ],
+      "action": "Inspect the actual 1080p Antennae epochs 0, 1, 3 and 10 with only stellar centres changed, and record paired packed and visual evidence.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0019.md"
+      ]
+    },
+    {
+      "id": "compare-combined-merger-refinement",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "review-stellar-merger-centres"
+      ],
+      "action": "Run the position-only experiment on both arms of the tested gas-sheet substrate. Audit rapid stellar motion and gas\u2013star alignment near first pericentre, then distinguish outer footprint sparsity from dynamical tidal light.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0019.md"
       ]
     }
   ]
