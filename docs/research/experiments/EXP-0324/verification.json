@@ -1,0 +1,886 @@
+{
+  "eligible_for_stock_pair_search": true,
+  "checks": [
+    {
+      "frame": 33,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34304,
+        "excluded_tiles": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35840,
+        "excluded_tiles": [
+          68,
+          69,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 14916
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 114,
+        "point_slots": 8383,
+        "opacity_slots": 4268,
+        "nonemitting_projected_opacity_slots": 3062,
+        "opacity_archetypes": {
+          "0": 145,
+          "1": 3062,
+          "2": 593,
+          "3": 447,
+          "5": 21
+        }
+      }
+    },
+    {
+      "frame": 34,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35584,
+        "excluded_tiles": [
+          66,
+          69,
+          70,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 14482
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 125,
+        "point_slots": 7715,
+        "opacity_slots": 4476,
+        "nonemitting_projected_opacity_slots": 3042,
+        "opacity_archetypes": {
+          "0": 146,
+          "1": 3020,
+          "2": 866,
+          "3": 411,
+          "5": 33
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34304,
+        "excluded_tiles": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35328,
+        "excluded_tiles": [
+          65,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 11691
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 118,
+        "point_slots": 6186,
+        "opacity_slots": 3341,
+        "nonemitting_projected_opacity_slots": 2241,
+        "opacity_archetypes": {
+          "0": 148,
+          "1": 2241,
+          "2": 578,
+          "3": 331,
+          "5": 43
+        }
+      }
+    },
+    {
+      "frame": 36,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 36352,
+        "excluded_tiles": [
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 16753
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 126,
+        "point_slots": 9759,
+        "opacity_slots": 4709,
+        "nonemitting_projected_opacity_slots": 3235,
+        "opacity_archetypes": {
+          "0": 158,
+          "1": 3235,
+          "2": 767,
+          "3": 495,
+          "5": 54
+        }
+      }
+    },
+    {
+      "frame": 37,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35328,
+        "excluded_tiles": [
+          65,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 11793
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 123,
+        "point_slots": 6212,
+        "opacity_slots": 3403,
+        "nonemitting_projected_opacity_slots": 2267,
+        "opacity_archetypes": {
+          "0": 156,
+          "1": 2267,
+          "2": 600,
+          "3": 315,
+          "5": 65
+        }
+      }
+    },
+    {
+      "frame": 38,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35840,
+        "excluded_tiles": [
+          65,
+          69,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 15480
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 126,
+        "point_slots": 8706,
+        "opacity_slots": 4503,
+        "nonemitting_projected_opacity_slots": 3121,
+        "opacity_archetypes": {
+          "0": 158,
+          "1": 3121,
+          "2": 711,
+          "3": 454,
+          "5": 59
+        }
+      }
+    },
+    {
+      "frame": 51,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35840,
+        "excluded_tiles": [
+          65,
+          69,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 15480
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 126,
+        "point_slots": 8706,
+        "opacity_slots": 4503,
+        "nonemitting_projected_opacity_slots": 3121,
+        "opacity_archetypes": {
+          "0": 158,
+          "1": 3121,
+          "2": 711,
+          "3": 454,
+          "5": 59
+        }
+      }
+    },
+    {
+      "frame": 52,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35328,
+        "excluded_tiles": [
+          65,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 11793
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 123,
+        "point_slots": 6212,
+        "opacity_slots": 3403,
+        "nonemitting_projected_opacity_slots": 2267,
+        "opacity_archetypes": {
+          "0": 156,
+          "1": 2267,
+          "2": 600,
+          "3": 315,
+          "5": 65
+        }
+      }
+    },
+    {
+      "frame": 53,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          65,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 36352,
+        "excluded_tiles": [
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 16753
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 126,
+        "point_slots": 9759,
+        "opacity_slots": 4709,
+        "nonemitting_projected_opacity_slots": 3235,
+        "opacity_archetypes": {
+          "0": 158,
+          "1": 3235,
+          "2": 767,
+          "3": 495,
+          "5": 54
+        }
+      }
+    },
+    {
+      "frame": 54,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34304,
+        "excluded_tiles": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35328,
+        "excluded_tiles": [
+          65,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 11691
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 118,
+        "point_slots": 6186,
+        "opacity_slots": 3341,
+        "nonemitting_projected_opacity_slots": 2241,
+        "opacity_archetypes": {
+          "0": 148,
+          "1": 2241,
+          "2": 578,
+          "3": 331,
+          "5": 43
+        }
+      }
+    },
+    {
+      "frame": 55,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34560,
+        "excluded_tiles": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35584,
+        "excluded_tiles": [
+          66,
+          69,
+          70,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 14482
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 125,
+        "point_slots": 7715,
+        "opacity_slots": 4476,
+        "nonemitting_projected_opacity_slots": 3042,
+        "opacity_archetypes": {
+          "0": 146,
+          "1": 3020,
+          "2": 866,
+          "3": 411,
+          "5": 33
+        }
+      }
+    },
+    {
+      "frame": 56,
+      "plain_vs_observer": {
+        "unmasked_pixels": 34304,
+        "excluded_tiles": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true
+      },
+      "observer_aa": {
+        "unmasked_pixels": 35840,
+        "excluded_tiles": [
+          68,
+          69,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 14916
+      },
+      "potential_same_tile_source_candidates": {
+        "co_resident_tiles": 114,
+        "point_slots": 8383,
+        "opacity_slots": 4268,
+        "nonemitting_projected_opacity_slots": 3062,
+        "opacity_archetypes": {
+          "0": 145,
+          "1": 3062,
+          "2": 593,
+          "3": 447,
+          "5": 21
+        }
+      }
+    }
+  ],
+  "mirror_history": [
+    {
+      "inbound": 33,
+      "outbound": 56,
+      "history_control": {
+        "unmasked_pixels": 35840,
+        "excluded_tiles": [
+          68,
+          69,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 14916
+      }
+    },
+    {
+      "inbound": 34,
+      "outbound": 55,
+      "history_control": {
+        "unmasked_pixels": 35584,
+        "excluded_tiles": [
+          66,
+          69,
+          70,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 14482
+      }
+    },
+    {
+      "inbound": 35,
+      "outbound": 54,
+      "history_control": {
+        "unmasked_pixels": 35328,
+        "excluded_tiles": [
+          65,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 11691
+      }
+    },
+    {
+      "inbound": 36,
+      "outbound": 53,
+      "history_control": {
+        "unmasked_pixels": 36352,
+        "excluded_tiles": [
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 16753
+      }
+    },
+    {
+      "inbound": 37,
+      "outbound": 52,
+      "history_control": {
+        "unmasked_pixels": 35328,
+        "excluded_tiles": [
+          65,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 11793
+      }
+    },
+    {
+      "inbound": 38,
+      "outbound": 51,
+      "history_control": {
+        "unmasked_pixels": 35840,
+        "excluded_tiles": [
+          65,
+          69,
+          72,
+          74
+        ],
+        "uniform_exact": true,
+        "lut_exact": true,
+        "counts_and_caps_exact": true,
+        "images_exact": true,
+        "cursor_and_offsets_exact": true,
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 15480
+      }
+    }
+  ],
+  "scope": "stock_37d8abb_mode2_linear_scene_on_frozen_literal_camera_with_resident_post_raster_observation",
+  "note": "Mirror comparison is history evidence, not a camera-change intervention. The capture traces resident records and sorting, not per-source optical-depth evaluations."
+}

@@ -1,0 +1,70 @@
+{
+  "source_packet_sha256": "dc5844ba1fc14131f7051f50a327ee3e891e6a0fd22258de9b2ae3e51fd77b2b",
+  "stock_candidate_sources_manifest_sha256": "7a63d0c9342283e80d0b2997b95e5e9e492f39f1792f89b13f4b9e8b2855d445",
+  "stock_native_shaders_manifest_sha256": "5a767a852572ac8e126aca0a8774cbfee85419de76efa3e092a6abb4987f8844",
+  "files_changed_against_source_packet": [
+    "README.md",
+    "detached.resolved.wgsl",
+    "native-plan.json",
+    "test-analysis.log",
+    "test-checks.log"
+  ],
+  "files_identical_against_source_packet": [
+    "PREREGISTRATION.md",
+    "abi.py",
+    "analyse.py",
+    "bounded.py",
+    "browser-observer.js",
+    "candidate-sources.sha256",
+    "checks.mjs",
+    "compile.log",
+    "evidence/1344/off.f32",
+    "evidence/1344/off.u32",
+    "evidence/1344/result.json",
+    "evidence/448/off.f32",
+    "evidence/448/off.u32",
+    "evidence/448/result.json",
+    "evidence/fixture.json",
+    "evidence/preflight.json",
+    "generate.py",
+    "launch.sh",
+    "native-shaders.sha256",
+    "noise-copy.wgsl",
+    "plans/plan-1344.json",
+    "plans/plan-1344.u32",
+    "plans/plan-448.json",
+    "plans/plan-448.u32",
+    "preregister.sha256",
+    "project-copy.wgsl",
+    "runner.mjs",
+    "server.py",
+    "source-copy.wgsl",
+    "test_abi.py",
+    "test_analysis.py",
+    "test_checks.mjs",
+    "web/dist/assets/index-CFSm2SYf.css",
+    "web/dist/assets/index-w02GGozB.js",
+    "web/dist/assets/index-w02GGozB.js.map",
+    "web/dist/assets/lod-worker-QdFInCBC.js",
+    "web/dist/assets/lod-worker-QdFInCBC.js.map",
+    "web/dist/index.html",
+    "witness.wgsl"
+  ],
+  "single_wgsl_line_change": {
+    "line_1based": 1199,
+    "from": "accum_rgb = accum_rgb + trans_rgb * (flux_k * (chord_emit * g_s));",
+    "to": "accum_rgb = fma(trans_rgb * flux_k, vec3<f32>(chord_emit * g_s), accum_rgb);"
+  },
+  "registered_rays_unchanged": [
+    12,
+    108
+  ],
+  "changed_gate_code": [],
+  "new_and_explicitly_sealed_files": [
+    "FOLLOWUP.md",
+    "followup-preregister.sha256",
+    "generate_followup.py",
+    "change-audit.json"
+  ],
+  "staged_wgsl_sha256": "4c3bee96ea20404da417582408db51df55253543161ccf626b61f1b0ceb60855"
+}

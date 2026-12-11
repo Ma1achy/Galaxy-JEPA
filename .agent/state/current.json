@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "run-ablation",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0320",
+  "experiment": "EXP-0327",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3421,7 +3421,7 @@
         "stage-detached-native-source-term-core"
       ],
       "action": "Wire the audited detached observer through held native inputs and verify exact stock terminal closure on the prospectively registered rays.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0312/README.md",
         "docs/research/experiments/EXP-0320/README.md"
@@ -3452,9 +3452,10 @@
       "role": "implementation",
       "after": [],
       "action": "Test B alone versus unrelated A followed by B and isolate research batch state without changing interactive patch semantics.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
-        "docs/research/experiments/EXP-0321/README.md"
+        "docs/research/experiments/EXP-0321/README.md",
+        "docs/research/experiments/EXP-0322/README.md"
       ]
     },
     {
@@ -3467,6 +3468,31 @@
       "status": "pending",
       "artifacts": [
         "docs/research/experiments/EXP-0324/README.md"
+      ]
+    },
+    {
+      "id": "test-detached-fast-diffuse-fused-accumulation",
+      "role": "gpu-performance",
+      "after": [
+        "trace-held-native-signed-transport-terms"
+      ],
+      "action": "Verify the one-line detached FMA follow-up at 448\u00b2 and 1344\u00b2 against unchanged stock and exact gates.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0320/README.md"
+      ]
+    },
+    {
+      "id": "test-f657n-dense-redshift-observations",
+      "role": "radiative-transfer",
+      "after": [
+        "isolate-research-batch-observation-inputs"
+      ],
+      "action": "Verify one shared F657N coefficient table in Python and WebGPU, then compare matched native linear scene outputs with continuum, dust, camera and broadband controls.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0326/README.md",
+        "docs/research/experiments/EXP-0327/README.md"
       ]
     }
   ],

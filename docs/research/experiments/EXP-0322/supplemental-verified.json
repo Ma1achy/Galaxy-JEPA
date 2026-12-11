@@ -1,0 +1,73 @@
+{
+  "status": "native B exact under supplemental favicon reconciliation",
+  "priorStrictRun": "rejected at native CLI console-error gate before numerical checks",
+  "scopedException": {
+    "serverFavicon404s": 2,
+    "serverSuccessfulRequests": {
+      "/": 4,
+      "/assets/index-CFSm2SYf.css": 3,
+      "/assets/index-DV1WQjiK.js": 3,
+      "/assets/lod-worker-BrrgribQ.js": 3
+    },
+    "reportsWithSingleGenericResourceError": 2,
+    "consoleResourceMessage": "[error] Failed to load resource: the server responded with a status of 404 (File not found)"
+  },
+  "verifierSha256": "eab7796f67de4385c49a183685e5bbefd5cf6d0471c9efb5044248b784f450fa",
+  "serverLogSha256": "0323f6e20a2e8640d0228b8d30c37df2e199ee2fe44b018803b605eb3570d2c4",
+  "originalReports": [
+    {
+      "trial": "alone",
+      "sha256": "200fcd85cec7e5bf15a7a87e19a2dd8891c19af26a6f5a4ac4490029c31addf3"
+    },
+    {
+      "trial": "after",
+      "sha256": "5b3e6b1012c1e2ee93f32b594a6d836051df267ff42148592551b7642f9a6caf"
+    }
+  ],
+  "originalNumericAndStateGates": {
+    "status": "exact independent native B replay",
+    "browser": "158.0.8127.108",
+    "bJobSha256": "e69dae0401b8c4a3dfd9ae8e57f949940ab12d3262053d0898f2a3a604ec44f6",
+    "frames": {
+      "a": {
+        "sha256": "9185a65e5c922f1307f9173c728c3b10af2c7655ae92a5b3d6cddc518380ba72",
+        "words": 196608,
+        "censusSha256": "5ff756ef8df9ea2d0ab1c153e2d8368d4d0006f70e55393729736108a1bdf6bb",
+        "totalRetainedPairs": 44350,
+        "macroHash": "9a4bb346f477d7920179a6af094f78321ade8f5c33363448b4be18919269c088",
+        "obsHash": "b5e5a5677e4759fd833a30e50dba85aad65d6a003171d836dd12abe81be28dd6",
+        "weightsHash": "2a80edb4b7bc973f98cf9f35b2f0532d067f870fe594d392fbe4ce21e8a6aa1f",
+        "distanceMpc": 40,
+        "enableDust": false,
+        "persp": 0.14,
+        "contextReadyMs": 707.615709
+      },
+      "b1": {
+        "sha256": "0820f0735dfe974338591232d296d64d8eec9e7040afd2e0e06890335e85fc50",
+        "words": 196608,
+        "censusSha256": "4495044847b5daf48373fe90a06edbdc248a09649d08c2a303422e5cd61601a8",
+        "totalRetainedPairs": 13467,
+        "macroHash": "cbe3b6ad5da6399e212cb67f745d5635f51ddf1ef350bd9c134dffb13eadfbad",
+        "obsHash": "ea10710f4015e1f5c1b091b8e4fe1cb0a1140e3a68e320df686f584faa52fc01",
+        "weightsHash": "e11604c64ef621f68247ba1854ed29fdd8dfb829a7a4194c289676510a309d6e",
+        "distanceMpc": 100,
+        "enableDust": true,
+        "persp": 0,
+        "contextReadyMs": 1334.9066659999999
+      },
+      "b2": {
+        "sha256": "0820f0735dfe974338591232d296d64d8eec9e7040afd2e0e06890335e85fc50",
+        "words": 196608,
+        "censusSha256": "4495044847b5daf48373fe90a06edbdc248a09649d08c2a303422e5cd61601a8",
+        "totalRetainedPairs": 13467,
+        "macroHash": "cbe3b6ad5da6399e212cb67f745d5635f51ddf1ef350bd9c134dffb13eadfbad",
+        "obsHash": "ea10710f4015e1f5c1b091b8e4fe1cb0a1140e3a68e320df686f584faa52fc01",
+        "weightsHash": "e11604c64ef621f68247ba1854ed29fdd8dfb829a7a4194c289676510a309d6e",
+        "distanceMpc": 100,
+        "enableDust": true,
+        "persp": 0,
+        "contextReadyMs": 627.553042
+      }
+    }
+  }
+}

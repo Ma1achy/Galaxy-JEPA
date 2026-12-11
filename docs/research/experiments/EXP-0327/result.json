@@ -1,0 +1,17 @@
+{
+  "band": "hst.wfc3.f657n",
+  "range_z": [
+    0.0,
+    0.05
+  ],
+  "calibration_redshifts": 2001,
+  "held_midpoints": 2000,
+  "rows_per_redshift": 110,
+  "knots": 58,
+  "sidecar_bytes": 38905,
+  "old_max_abs_held_error": 24.86001881542162,
+  "new_max_abs_held_error": 0.14257405011740332,
+  "new_max_scaled_held_error": 0.00288579068282665,
+  "new_max_scaled_calibration_error": 0.002885653587236872,
+  "all_original_overlap_knots_bitwise_equal": true
+}
