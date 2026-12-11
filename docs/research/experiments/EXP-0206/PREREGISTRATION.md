@@ -1,0 +1,7 @@
+# EXP-0206 · Active LOD scene repeat divergence
+
+Repeat the earlier unmodified 640×640 low-root-count stock camera and its four-read warmup order (raster, raster, scene, scene). Keep the failed EXP-0202 scene A/A control immutable. Its six complete differing 16×16 tiles motivate examining raster and reduction ordering within the same scene frame. Earlier separately rendered raster output was warmed for fewer frames and cannot establish an identical scene-frame raster.
+
+Use a private, pinned readback copy that changes only COPY_SRC access for selected output allocations. Observe and hash the exact same frame's foreground radiance/transmittance, tile counts/caps/offsets/cursors, sorted primitive membership, and raw and filtered half-resolution god-ray outputs. The shader logic remains the pinned stock product. With fixed geometry, check fresh baseline stock repeats before interpreting either ablation. One ablation sets only godRayStrength to zero. A separate rewarming arm performs eight additional upstream raster frames before the fixed sequence and records whether native hierarchy activity actually settles. Compare within each case; do not substitute a different case as evidence of an exact stock repeat.
+
+Record the first differing observable and whether its spatial footprint or retained source membership accounts for the divergent scene. Preserve exact A/A failure in any failing arm. No scientific or performance claim, and no tracked changes.

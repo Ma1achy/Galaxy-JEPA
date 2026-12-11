@@ -1,0 +1,415 @@
+{
+  "state": "metadata only; no image arrays opened",
+  "region": {
+    "centre_icrs_deg": [
+      83.83513332782775,
+      -5.419444028874735
+    ],
+    "width_height_arcsec": [
+      8.0,
+      26.0
+    ],
+    "long_axis_pa_deg": 158.184786647019,
+    "psf_guard_arcsec": 0.9,
+    "guarded_corners_icrs_deg": [
+      [
+        83.83496135405322,
+        -5.4153536143355225
+      ],
+      [
+        83.8324227427502,
+        -5.416365225191645
+      ],
+      [
+        83.83530530393183,
+        -5.423534443365414
+      ],
+      [
+        83.83784394054186,
+        -5.422522820500624
+      ]
+    ],
+    "guarded_corners_proof": {
+      "parent_margin_arcsec": 125.58593278401068,
+      "protection_clearance_arcsec": {
+        "manifest.json": 108365.75925438372,
+        "manifest_iter13_extended.json": 124892.56987292759
+      },
+      "corners_icrs_deg": [
+        [
+          83.83496135405322,
+          -5.4153536143355225
+        ],
+        [
+          83.8324227427502,
+          -5.416365225191645
+        ],
+        [
+          83.83530530393183,
+          -5.423534443365414
+        ],
+        [
+          83.83784394054186,
+          -5.422522820500624
+        ]
+      ]
+    }
+  },
+  "bands": {
+    "F212N": {
+      "array_shape_yx": [
+        5086,
+        10599
+      ],
+      "sampling_arcsec": 0.031228742559448977,
+      "guarded_strip_minimum_nominal_polygon_clearance_arcsec": 25.039832652152093,
+      "native_bbox_inclusive_xyxy": [
+        8772,
+        3356,
+        9716,
+        3904
+      ],
+      "bbox_proof": {
+        "parent_margin_arcsec": 123.00137987073015,
+        "protection_clearance_arcsec": {
+          "manifest.json": 108363.43601515837,
+          "manifest_iter13_extended.json": 124890.24129101288
+        },
+        "corners_icrs_deg": [
+          [
+            83.83709533561074,
+            -5.415125807809683
+          ],
+          [
+            83.83793046862341,
+            -5.423281080091175
+          ],
+          [
+            83.8331713361387,
+            -5.423764068386541
+          ],
+          [
+            83.83233626632257,
+            -5.415608789736511
+          ]
+        ]
+      },
+      "whole_row_slab_proof": {
+        "parent_margin_arcsec": 64.16350110575573,
+        "protection_clearance_arcsec": {
+          "manifest.json": 108092.0723646462,
+          "manifest_iter13_extended.json": 124811.08066068684
+        },
+        "corners_icrs_deg": [
+          [
+            83.82934424964196,
+            -5.339424099537338
+          ],
+          [
+            83.83870994632,
+            -5.43089266510416
+          ],
+          [
+            83.83395075485218,
+            -5.431375659343548
+          ],
+          [
+            83.82458576699446,
+            -5.3399070223515235
+          ]
+        ]
+      },
+      "allow_whole_rows_geometrically": true,
+      "strict_bbox_rows": 549,
+      "strict_bbox_bytes_all_four_extensions": 8300880,
+      "contiguous_whole_rows_bytes": 93101616
+    },
+    "F210M": {
+      "array_shape_yx": [
+        5087,
+        10599
+      ],
+      "sampling_arcsec": 0.0312295184366634,
+      "guarded_strip_minimum_nominal_polygon_clearance_arcsec": 25.019858366791777,
+      "native_bbox_inclusive_xyxy": [
+        8772,
+        3356,
+        9716,
+        3905
+      ],
+      "bbox_proof": {
+        "parent_margin_arcsec": 123.00839860077048,
+        "protection_clearance_arcsec": {
+          "manifest.json": 108363.42069666814,
+          "manifest_iter13_extended.json": 124890.22581030325
+        },
+        "corners_icrs_deg": [
+          [
+            83.83709547110499,
+            -5.415123354808889
+          ],
+          [
+            83.83793063336856,
+            -5.423278828844321
+          ],
+          [
+            83.83316271421407,
+            -5.423762713815424
+          ],
+          [
+            83.83232761526521,
+            -5.415607233399503
+          ]
+        ]
+      },
+      "whole_row_slab_proof": {
+        "parent_margin_arcsec": 64.1481450693235,
+        "protection_clearance_arcsec": {
+          "manifest.json": 108092.0573572289,
+          "manifest_iter13_extended.json": 124811.07015995182
+        },
+        "corners_icrs_deg": [
+          [
+            83.82934411367646,
+            -5.339419773739589
+          ],
+          [
+            83.83871013836718,
+            -5.430890602160704
+          ],
+          [
+            83.83394216011928,
+            -5.431374493087005
+          ],
+          [
+            83.82457684557438,
+            -5.339903593106467
+          ]
+        ]
+      },
+      "allow_whole_rows_geometrically": true,
+      "strict_bbox_rows": 550,
+      "strict_bbox_bytes_all_four_extensions": 8316000,
+      "contiguous_whole_rows_bytes": 93271200
+    },
+    "F770W": {
+      "array_shape_yx": [
+        376,
+        389
+      ],
+      "sampling_arcsec": 0.10988026048668707,
+      "guarded_strip_minimum_nominal_polygon_clearance_arcsec": 0.4105597473619387,
+      "native_bbox_inclusive_xyxy": [
+        116,
+        76,
+        385,
+        266
+      ],
+      "bbox_proof": {
+        "parent_margin_arcsec": 121.71928939042962,
+        "protection_clearance_arcsec": {
+          "manifest.json": 108362.35188558568,
+          "manifest_iter13_extended.json": 124889.12019537979
+        },
+        "corners_icrs_deg": [
+          [
+            83.83828789045494,
+            -5.415500149894374
+          ],
+          [
+            83.83782402245582,
+            -5.423728220650493
+          ],
+          [
+            83.83197725099065,
+            -5.42340151363561
+          ],
+          [
+            83.83244119837029,
+            -5.415173447321654
+          ]
+        ]
+      },
+      "whole_row_slab_proof": {
+        "parent_margin_arcsec": 121.43044645034402,
+        "protection_clearance_arcsec": {
+          "manifest.json": 108350.51961683825,
+          "manifest_iter13_extended.json": 124887.74334811777
+        },
+        "corners_icrs_deg": [
+          [
+            83.83848717801109,
+            -5.411965126805192
+          ],
+          [
+            83.83781886829595,
+            -5.423819643656187
+          ],
+          [
+            83.83197209594877,
+            -5.423492936591945
+          ],
+          [
+            83.83264052003021,
+            -5.411638426140917
+          ]
+        ]
+      },
+      "allow_whole_rows_geometrically": true,
+      "strict_bbox_rows": 191,
+      "strict_bbox_bytes_all_four_extensions": 825120,
+      "contiguous_whole_rows_bytes": 1188784
+    }
+  },
+  "bbox_row_requests": 5160,
+  "bbox_payload_bytes": 17442000,
+  "all_three_whole_row_slabs_geometrically_eligible": true,
+  "whole_row_requests": [
+    {
+      "band": "F212N",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f212n_i2d.fits",
+      "etag": "\"6abac7fe-59fca900\"",
+      "file_bytes": 1509730560,
+      "start": 142312656,
+      "end_inclusive": 165588059,
+      "payload_bytes": 23275404,
+      "http_range": "bytes=142312656-165588059",
+      "expected_content_range": "bytes 142312656-165588059/1509730560"
+    },
+    {
+      "band": "F212N",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f212n_i2d.fits",
+      "etag": "\"6abac7fe-59fca900\"",
+      "file_bytes": 1509730560,
+      "start": 357944016,
+      "end_inclusive": 381219419,
+      "payload_bytes": 23275404,
+      "http_range": "bytes=357944016-381219419",
+      "expected_content_range": "bytes 357944016-381219419/1509730560"
+    },
+    {
+      "band": "F212N",
+      "extension": "WHT",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f212n_i2d.fits",
+      "etag": "\"6abac7fe-59fca900\"",
+      "file_bytes": 1509730560,
+      "start": 789206736,
+      "end_inclusive": 812482139,
+      "payload_bytes": 23275404,
+      "http_range": "bytes=789206736-812482139",
+      "expected_content_range": "bytes 789206736-812482139/1509730560"
+    },
+    {
+      "band": "F212N",
+      "extension": "CON",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f212n_i2d.fits",
+      "etag": "\"6abac7fe-59fca900\"",
+      "file_bytes": 1509730560,
+      "start": 573575376,
+      "end_inclusive": 596850779,
+      "payload_bytes": 23275404,
+      "http_range": "bytes=573575376-596850779",
+      "expected_content_range": "bytes 573575376-596850779/1509730560"
+    },
+    {
+      "band": "F210M",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f210m_i2d.fits",
+      "etag": "\"6abac82d-5a00f780\"",
+      "file_bytes": 1510012800,
+      "start": 142312656,
+      "end_inclusive": 165630455,
+      "payload_bytes": 23317800,
+      "http_range": "bytes=142312656-165630455",
+      "expected_content_range": "bytes 142312656-165630455/1510012800"
+    },
+    {
+      "band": "F210M",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f210m_i2d.fits",
+      "etag": "\"6abac82d-5a00f780\"",
+      "file_bytes": 1510012800,
+      "start": 357984336,
+      "end_inclusive": 381302135,
+      "payload_bytes": 23317800,
+      "http_range": "bytes=357984336-381302135",
+      "expected_content_range": "bytes 357984336-381302135/1510012800"
+    },
+    {
+      "band": "F210M",
+      "extension": "WHT",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f210m_i2d.fits",
+      "etag": "\"6abac82d-5a00f780\"",
+      "file_bytes": 1510012800,
+      "start": 789327696,
+      "end_inclusive": 812645495,
+      "payload_bytes": 23317800,
+      "http_range": "bytes=789327696-812645495",
+      "expected_content_range": "bytes 789327696-812645495/1510012800"
+    },
+    {
+      "band": "F210M",
+      "extension": "CON",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o001_t011_nircam_clear-f210m_i2d.fits",
+      "etag": "\"6abac82d-5a00f780\"",
+      "file_bytes": 1510012800,
+      "start": 573656016,
+      "end_inclusive": 596973815,
+      "payload_bytes": 23317800,
+      "http_range": "bytes=573656016-596973815",
+      "expected_content_range": "bytes 573656016-596973815/1510012800"
+    },
+    {
+      "band": "F770W",
+      "extension": "SCI",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o015_t012_miri_f770w-sub128_i2d.fits",
+      "etag": "\"6aba9561-43b840\"",
+      "file_bytes": 4438080,
+      "start": 149936,
+      "end_inclusive": 447131,
+      "payload_bytes": 297196,
+      "http_range": "bytes=149936-447131",
+      "expected_content_range": "bytes 149936-447131/4438080"
+    },
+    {
+      "band": "F770W",
+      "extension": "ERR",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o015_t012_miri_f770w-sub128_i2d.fits",
+      "etag": "\"6aba9561-43b840\"",
+      "file_bytes": 4438080,
+      "start": 740336,
+      "end_inclusive": 1037531,
+      "payload_bytes": 297196,
+      "http_range": "bytes=740336-1037531",
+      "expected_content_range": "bytes 740336-1037531/4438080"
+    },
+    {
+      "band": "F770W",
+      "extension": "WHT",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o015_t012_miri_f770w-sub128_i2d.fits",
+      "etag": "\"6aba9561-43b840\"",
+      "file_bytes": 4438080,
+      "start": 1921136,
+      "end_inclusive": 2218331,
+      "payload_bytes": 297196,
+      "http_range": "bytes=1921136-2218331",
+      "expected_content_range": "bytes 1921136-2218331/4438080"
+    },
+    {
+      "band": "F770W",
+      "extension": "CON",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01288-o015_t012_miri_f770w-sub128_i2d.fits",
+      "etag": "\"6aba9561-43b840\"",
+      "file_bytes": 4438080,
+      "start": 1330736,
+      "end_inclusive": 1627931,
+      "payload_bytes": 297196,
+      "http_range": "bytes=1330736-1627931",
+      "expected_content_range": "bytes 1330736-1627931/4438080"
+    }
+  ],
+  "whole_row_payload_bytes": 187561600,
+  "whole_rows_additional_spatial_payload_bytes": 170119600
+}

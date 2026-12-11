@@ -204,6 +204,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0202 | Isolated repair for faint LOD amplitude conversion. | Paired local conversion preserves very faint packed luminosity and removes false native emission in fixed tests. Exact full-scene stock repeatability fails before the candidate test. [Report](experiments/EXP-0202/README.md) |
 | EXP-0203 | Orion Bar line-profile identifiability. | A published [Fe II] component improves Brγ fits. Structured residuals and calibration uncertainty leave extinction unestablished. [Report](experiments/EXP-0203/README.md) |
 | EXP-0204 | Faint LOD exposure at default and low root budgets. | No root offers in 90 centred default poses. Four below-cutoff split offers occur across 18 supplementary low-budget poses. [Report](experiments/EXP-0204/README.md) |
+| EXP-0205 | Orion Bar common imaging footprint and exact byte plans. | Three imaging headers support a nominal common strip. Two bounded transfer plans remain metadata only. [Report](experiments/EXP-0205/README.md) |
+| EXP-0206 | Stock native tile overflow and exact scene repeatability. | In repeated stock views, changed retained tile lists exactly locate changed foreground and composed tiles. Turning off god rays preserves the failure. [Report](experiments/EXP-0206/README.md) |
+| EXP-0207 | Exact native finite-opacity candidate kernel timing. | Covariance CSR queries preserve exact masks and accelerate fixed prebuilt workloads on Apple Metal. Production cost remains open. [Report](experiments/EXP-0207/README.md) |
 
 ## Other negative or invalid results from the takeover
 
