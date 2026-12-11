@@ -1,0 +1,141 @@
+{
+  "manifest_sha256": "a007cb0700bfebf21e07af0f1ab758e21236ac5a2ef2d582047bbed3341ab738",
+  "windows": [
+    {
+      "centre": 35,
+      "observed_strict_signed_raster_curvature": -4162.044910487952,
+      "two_point_correction_interval": [
+        -434.72552630699084,
+        -16.453414655681456
+      ],
+      "two_point_counterfactual_curvature": [
+        -4596.770436794943,
+        -4178.498325143633
+      ],
+      "terms": [
+        {
+          "slot": 50765,
+          "pose": 34,
+          "pixels": 0,
+          "correction": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 50765,
+          "pose": 35,
+          "pixels": 5,
+          "correction": [
+            148.30288391300127,
+            170.73787642352045
+          ]
+        },
+        {
+          "slot": 50765,
+          "pose": 36,
+          "pixels": 0,
+          "correction": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 61361,
+          "pose": 34,
+          "pixels": 0,
+          "correction": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 61361,
+          "pose": 35,
+          "pixels": 0,
+          "correction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slot": 61361,
+          "pose": 36,
+          "pixels": 5,
+          "correction": [
+            -583.0284102199921,
+            -187.1912910792019
+          ]
+        }
+      ]
+    },
+    {
+      "centre": 36,
+      "observed_strict_signed_raster_curvature": 1258.002078056801,
+      "two_point_correction_interval": [
+        289.0136439466436,
+        1091.9053784834837
+      ],
+      "two_point_counterfactual_curvature": [
+        1547.0157220034448,
+        2349.907456540285
+      ],
+      "terms": [
+        {
+          "slot": 50765,
+          "pose": 35,
+          "pixels": 5,
+          "correction": [
+            -85.36893821176022,
+            -74.15144195650063
+          ]
+        },
+        {
+          "slot": 50765,
+          "pose": 36,
+          "pixels": 0,
+          "correction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "slot": 50765,
+          "pose": 37,
+          "pixels": 0,
+          "correction": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 61361,
+          "pose": 35,
+          "pixels": 0,
+          "correction": [
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 61361,
+          "pose": 36,
+          "pixels": 5,
+          "correction": [
+            374.3825821584038,
+            1166.0568204399842
+          ]
+        },
+        {
+          "slot": 61361,
+          "pose": 37,
+          "pixels": 0,
+          "correction": [
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    }
+  ]
+}
