@@ -1,0 +1,38 @@
+{
+  "fixed_rays": 404,
+  "excluded_tiles": [
+    545
+  ],
+  "contrast_check": {
+    "F814W": {
+      "actual_combined": -0.26345206593424053,
+      "linear_intensity_prediction": -0.2682688374909239,
+      "actual_minus_linear_prediction": 0.0048167715566833635,
+      "unclamped_nonpositive_prediction_count": 0,
+      "relative_l1_unclamped_prediction": 0.09451380582918459,
+      "central_ring_median_log_change": 0.1551220674603604,
+      "inner_shoulder_median_log_change": 0.5742730871316115,
+      "outer_shoulder_median_log_change": -0.050852000170314327
+    },
+    "F657N": {
+      "actual_combined": -0.2988260767492006,
+      "linear_intensity_prediction": -0.301969350983857,
+      "actual_minus_linear_prediction": 0.0031432742346564346,
+      "unclamped_nonpositive_prediction_count": 12,
+      "relative_l1_unclamped_prediction": 0.2832849302243607,
+      "central_ring_median_log_change": 0.08076896582000866,
+      "inner_shoulder_median_log_change": 0.5242641348336087,
+      "outer_shoulder_median_log_change": -0.04630847239034056
+    },
+    "F555W": {
+      "actual_combined": -0.2710136707573185,
+      "linear_intensity_prediction": -0.2927250962333736,
+      "actual_minus_linear_prediction": 0.02171142547605509,
+      "unclamped_nonpositive_prediction_count": 6,
+      "relative_l1_unclamped_prediction": 0.13590476468342252,
+      "central_ring_median_log_change": 0.123267378744034,
+      "inner_shoulder_median_log_change": 0.5172116356077229,
+      "outer_shoulder_median_log_change": -0.07192208596693013
+    }
+  }
+}

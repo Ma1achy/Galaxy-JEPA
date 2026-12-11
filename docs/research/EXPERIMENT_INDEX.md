@@ -298,9 +298,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0296 | Native dust and emitter position factorial. | Dust drives the midpoint inversion and emitter relocation deepens the outer trough. The fixed central collar remains masked. [Report](experiments/EXP-0296/README.md) |
 | EXP-0297 | Qualify a small exact ALMA North route. | Offline tests pass. Automatic review blocks the transfer pending direct user authorisation. [Report](experiments/EXP-0297/README.md) |
 
-| EXP-0298 | Preregister resolution-scaled central-collar coverage. | CPU projection correction preserves the fixed physical aperture. Native coverage remains unmeasured. [Protocol](experiments/EXP-0298/README.md) |
+| EXP-0298 | Measure the central collar at fixed physical scale and 1344² sampling. | Eight native frames preserve all 404 directions with exact repeats. Dust changes collar transport, and relocating emitters changes light. [Results](experiments/EXP-0298/README.md) |
 
 | EXP-0299 | Separate macro-emitter and camera-base positions under fixed dust. | Both deepen the outer trough. The linear image sum reproduces the joint local contrast. [Report](experiments/EXP-0299/README.md) |
+
+| EXP-0300 | Trace actual camera-base stars near the fixed outer radius. | The affected source positions trace one primary-host gas donor annulus. The thin reconstruction explains the shape of the native residual with incomplete flux closure. [Report](experiments/EXP-0300/README.md) |
 
 
 ## Other negative or invalid results from the takeover

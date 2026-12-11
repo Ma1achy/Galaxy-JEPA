@@ -102,6 +102,8 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 
 ### Iteration 16 diagnostic checkpoint
 
+[EXP-0298](research/experiments/EXP-0298/README.md) recovers all 404 collar directions at 1344² and validates exact native repeats. Dust relocation changes optical depth and transmittance, while emitter relocation leaves those words exact across the fixed crop. [EXP-0300](research/experiments/EXP-0300/README.md) traces the outer trough's point-source redistribution to one primary-host gas donor annulus in a held scene. The thin prediction captures the shape and overestimates absolute dimming. Held phase and orientation checks remain open.
+
 [EXP-0295](research/experiments/EXP-0295/README.md) measures signed flux redistribution in the native images and a corresponding direction in a fixed macro-only emission–absorption witness. [EXP-0296](research/experiments/EXP-0296/README.md) separates the dust-driven inner midpoint inversion from an emitter-sensitive outer trough. The fixed central collar remains masked under the native pressure control. These diagnostics do not promote a physical or rendering model.
 
 [EXP-0294](research/experiments/EXP-0294/README.md) weakens native dark arcs by moving only gas-derived dust. Fixed intrinsic budgets coexist with 6–8% lower measured flux outside tile pressure. A central collar and inter-ring phase reversal persist. [EXP-0290](research/experiments/EXP-0290/EXECUTION.md) stages but rejects the ESO cutout on the fixed spatial gate. [EXP-0293](research/experiments/EXP-0293/README.md) identifies qualified nominal DEV ALMA footprints. Scientific admission and renderer acceptance remain pending.

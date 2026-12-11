@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0298",
+  "experiment": "EXP-0301",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3163,7 +3163,7 @@
     {
       "id": "recover-fixed-native-collar-coverage",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "render-held-gas-sheet-emitter-factorial"
       ],
@@ -3182,6 +3182,42 @@
       "action": "Isolate gas-linked emitter macro and camera-base positions under fixed dust with exact controls.",
       "artifacts": [
         "docs/research/experiments/EXP-0299/README.md"
+      ]
+    },
+    {
+      "id": "trace-packed-camera-star-outer-trough-carrier",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "separate-native-macro-and-point-source-positions"
+      ],
+      "action": "Trace exact relocated camera-base cohort at fixed outer window. Compare position and luminosity weights to native reference with transfer limits.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0300/README.md"
+      ]
+    },
+    {
+      "id": "screen-gas-placement-across-merger-phases",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "recover-fixed-native-collar-coverage"
+      ],
+      "action": "Preregister and test private CPU evidence across independently held earlier states and projection coverage.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0298/README.md"
+      ]
+    },
+    {
+      "id": "compare-published-resolved-merger-structure",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "recover-fixed-native-collar-coverage"
+      ],
+      "action": "Identify separately safe public metadata, observational operator limits, and independent reference candidates for annular morphology.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0298/README.md"
       ]
     }
   ]
