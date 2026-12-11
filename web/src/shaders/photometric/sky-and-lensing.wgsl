@@ -1297,6 +1297,12 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     return vec4<f32>(i_fg, 1.0);
   }
 
+  if (obs.counts_pad.z == 2u && obs.counts_pad.w == 1u) {
+    let min_wh = max(min(obs.screen_cfg.x, obs.screen_cfg.y), 1.0);
+    let px_area_scale = (256.0 / min_wh) * (256.0 / min_wh);
+    return vec4<f32>(i_fg * px_area_scale, tau_v);
+  }
+
   let debug_mode = obs.counts_pad.w;
   if (debug_mode == 1u) {
     return vec4<f32>(colormap_inferno(1.0 - exp(-tau_v * 0.55)), 1.0);

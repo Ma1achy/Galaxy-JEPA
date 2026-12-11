@@ -280,6 +280,9 @@ export interface ParityFixtureInput {
   obs: ObsState;
 }
 
+/** The raster stage reads tiled transport before extra scattering and sky composition. */
+export type LinearSceneStage = 'raster' | 'scene';
+
 export class PhotometricGalaxyRenderer {
   private canvas: HTMLCanvasElement;
   private device: GPUDevice | null = null;
@@ -1209,6 +1212,7 @@ export class PhotometricGalaxyRenderer {
     tilesY: number,
     numTiles: number,
     showCritCaustics = false,
+    linearStage: LinearSceneStage = 'scene',
   ): void {
     if (!this.device || !this.obsBuf || !this.bandLutBuf || !this.skyExtraBuf || !this.volUniformBuf) {
       return;
@@ -1288,7 +1292,8 @@ export class PhotometricGalaxyRenderer {
     u32[60] = activeSlots >>> 0;
     u32[61] = params.seed >>> 0;
     u32[62] = obs.presentMode >>> 0;
-    u32[63] = dbgMode >>> 0;
+    // The last word selects display debug output or the mode-2 readback stage.
+    u32[63] = obs.presentMode === 2 && linearStage === 'raster' ? 1 : dbgMode >>> 0;
 
     this.device.queue.writeBuffer(this.obsBuf, 0, this.obsBytes);
     this.updateCameraOpticsAndAutoExposure(effCamera, obs, compiledLut.displayGain);
@@ -2538,7 +2543,11 @@ export class PhotometricGalaxyRenderer {
     params: ProceduralGalaxyParams,
     camera: CameraState,
     obs: ObsState,
+    stage: LinearSceneStage = 'scene',
   ): Promise<Float32Array> {
+    if (stage !== 'scene' && stage !== 'raster') {
+      throw new RangeError(`Unknown linear readback stage: ${stage}`);
+    }
     if (
       !this.device ||
       !this.lodPipe ||
@@ -2669,17 +2678,19 @@ export class PhotometricGalaxyRenderer {
       tilesY,
       numTiles,
       false,
+      stage,
     );
     this.ensureBindGroups();
 
+    const needsExtraScattering = stage === 'scene' && (obs.godRayStrength ?? 0.85) > 1e-3;
     const volWanted =
       params.subjectMode !== 'star' &&
       params.subjectMode !== 'artefact' &&
-      ((obs.volumetricScattering ?? 1.0) > 1e-3 || (obs.godRayStrength ?? 0.85) > 1e-3);
+      ((obs.volumetricScattering ?? 1.0) > 1e-3 || needsExtraScattering);
     const godRaysWanted =
       params.subjectMode !== 'star' &&
       params.subjectMode !== 'artefact' &&
-      (obs.godRayStrength ?? 0.85) > 1e-3;
+      needsExtraScattering;
 
     const linTex = this.device.createTexture({
       size: [w, h, 1],

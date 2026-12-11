@@ -10,11 +10,13 @@
  *         "id": "spiral_01",
  *         "preset": "Grand-Design Sc (M51 / NGC 628)",
  *         "params": { ... },
+ *         "sceneConditioning": { "version": 1, "intrinsic": { "arms": 4 } },
  *         "camera": { ... },
  *         "obs": { ... },
  *         "linearOutPath": "/abs/path/to/mode_a_linear.bin",
  *         "linearWidth": 512,
  *         "linearHeight": 512,
+ *         "linearStage": "raster",
  *         "bandIds": ["sdss.g", "sdss.r", "sdss.i"],
  *         "pngOutPath": "/abs/path/to/mode_a_display.png"
  *       }
@@ -79,6 +81,7 @@ async function main() {
         if (j.preset) v.setPreset(j.preset);
         if (j.surveyPreset) v.setSurveyPreset(j.surveyPreset);
         if (j.params) v.setParams(j.params);
+        if (j.sceneConditioning !== undefined) v.applySceneConditioning(j.sceneConditioning);
         if (j.obs) v.setObs(j.obs);
         if (j.cameraMode) v.setCameraMode(j.cameraMode);
         if (j.camera) v.setCamera(j.camera);
@@ -95,6 +98,7 @@ async function main() {
             height: j.linearHeight ?? 512,
             bandIds: j.bandIds,
             bandWavelengthsUm: j.bandWavelengthsUm,
+            stage: j.linearStage,
           });
         }
         // Re-render display frame cleanly if screenshot requested

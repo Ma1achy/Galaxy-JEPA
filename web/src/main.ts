@@ -15,6 +15,7 @@ import {
   type CameraState,
   type FlyInputState,
 } from './rosse-core/camera';
+import { parseSceneConditioning } from './photometric/scene-conditioning';
 import { anyVectorOverlayActive, renderDebugOverlay } from './photometric/debug-overlay';
 import {
   decodeStateFromHash,
@@ -41,6 +42,7 @@ import {
   type CpuStageTimingsMs,
   type FrameTelemetry,
   type GpuPassTimingsMs,
+  type LinearSceneStage,
 } from './photometric/renderer';
 import {
   isDynamicalMergerEnabled,
@@ -63,6 +65,14 @@ import type {
   SurveyPresetId,
   ViewSurveyModeId,
 } from './photometric/types';
+
+interface LinearSceneReadbackOptions {
+  width?: number;
+  height?: number;
+  bandIds?: [string, string, string];
+  bandWavelengthsUm?: [number, number, number];
+  stage?: LinearSceneStage;
+}
 
 export interface GalaxyViewerApi {
   getState: () => {
@@ -96,6 +106,7 @@ export interface GalaxyViewerApi {
   surpriseMe: () => void;
   setGuiVisible: (visible: boolean) => void;
   setParams: (patch: Partial<ProceduralGalaxyParams>) => void;
+  applySceneConditioning: (input: unknown) => void;
   setObs: (patch: Partial<ObsState>) => void;
   setCamera: (patch: Partial<CameraState>) => void;
   setCameraMode: (mode: CameraControlMode) => void;
@@ -105,8 +116,8 @@ export interface GalaxyViewerApi {
   setDebugOverlay: (patch: Partial<DebugOverlayConfig>) => void;
   stepFly: (input: Partial<FlyInputState>, dtSec: number) => void;
   flyToTarget3D: (targetPos: [number, number, number], opts?: { standoffHr?: number; durationSec?: number }) => void;
-  renderSceneLinear: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<number[]>;
-  renderSceneLinearB64: (opts?: { width?: number; height?: number; bandIds?: [string, string, string]; bandWavelengthsUm?: [number, number, number] }) => Promise<{ shape: [number, number, number]; b64: string }>;
+  renderSceneLinear: (opts?: LinearSceneReadbackOptions) => Promise<number[]>;
+  renderSceneLinearB64: (opts?: LinearSceneReadbackOptions) => Promise<{ shape: [number, number, number]; b64: string }>;
   readAutoExposureState: () => Promise<[number, number, number, number]>;
   benchmarkCameraSequence: (
     cameras: CameraState[],
@@ -1819,6 +1830,33 @@ async function boot(): Promise<void> {
     dragging = false;
   });
 
+  const applyParamPatch = (patch: Partial<ProceduralGalaxyParams>): void => {
+    Object.assign(params, patch);
+    syncTimelineUi();
+    gui.controllersRecursive().forEach((c) => c.updateDisplay());
+    markModelDirty();
+  };
+
+  const readLinearScene = async (options?: LinearSceneReadbackOptions) => {
+    const prevScripted = scriptedRafActive;
+    scriptedRafActive = true;
+    try {
+      const width = Math.max(32, Math.floor(options?.width ?? camera.width));
+      const height = Math.max(32, Math.floor(options?.height ?? camera.height));
+      const camSnap = { ...camera, width, height };
+      const obsSnap: ObsState = {
+        ...obs,
+        ...(options?.bandIds ? { bandIds: options.bandIds, surveyPreset: 'custom_bands' } : {}),
+        ...(options?.bandWavelengthsUm ? { bandWavelengthsUm: options.bandWavelengthsUm } : {}),
+      };
+      const planar = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap, options?.stage);
+      return { planar, width, height };
+    } finally {
+      scriptedRafActive = prevScripted;
+      markDirty();
+    }
+  };
+
   window.__galaxyViewer = {
     getState: () => ({
       params,
@@ -1958,11 +1996,13 @@ async function boot(): Promise<void> {
     setPreset: (id) => applyPreset(id),
     surpriseMe: () => runSurprise(),
     setGuiVisible: (visible) => setAllGuiVisible(visible),
-    setParams: (patch) => {
-      Object.assign(params, patch);
-      syncTimelineUi();
-      gui.controllersRecursive().forEach((c) => c.updateDisplay());
-      markModelDirty();
+    setParams: applyParamPatch,
+    applySceneConditioning: (input) => {
+      const patch = parseSceneConditioning(input);
+      const keys = Object.keys(patch) as Array<keyof typeof patch>;
+      if (keys.some(key => patch[key] !== params[key])) {
+        applyParamPatch(patch);
+      }
     },
     setObs: (patch) => {
       Object.assign(obs, patch);
@@ -2017,57 +2057,16 @@ async function boot(): Promise<void> {
       gui.controllersRecursive().forEach((c) => c.updateDisplay());
       markDirty();
     },
-    renderSceneLinear: async (opts) => {
-      const prevScripted = scriptedRafActive;
-      scriptedRafActive = true;
-      try {
-        const w = opts?.width ?? camera.width;
-        const h = opts?.height ?? camera.height;
-        const camSnap: CameraState = {
-          ...camera,
-          width: w,
-          height: h,
-        };
-        const obsSnap: ObsState = {
-          ...obs,
-          ...(opts?.bandIds ? { bandIds: opts.bandIds, surveyPreset: 'custom_bands' } : {}),
-          ...(opts?.bandWavelengthsUm ? { bandWavelengthsUm: opts.bandWavelengthsUm } : {}),
-        };
-        const f32 = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap);
-        return Array.from(f32);
-      } finally {
-        scriptedRafActive = prevScripted;
-        markDirty();
+    renderSceneLinear: async (options) => Array.from((await readLinearScene(options)).planar),
+    renderSceneLinearB64: async (options) => {
+      const { planar, width, height } = await readLinearScene(options);
+      const bytes = new Uint8Array(planar.buffer, planar.byteOffset, planar.byteLength);
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
       }
-    },
-    renderSceneLinearB64: async (opts) => {
-      const prevScripted = scriptedRafActive;
-      scriptedRafActive = true;
-      try {
-        const w = Math.max(32, Math.floor(opts?.width ?? camera.width));
-        const h = Math.max(32, Math.floor(opts?.height ?? camera.height));
-        const camSnap: CameraState = {
-          ...camera,
-          width: w,
-          height: h,
-        };
-        const obsSnap: ObsState = {
-          ...obs,
-          ...(opts?.bandIds ? { bandIds: opts.bandIds, surveyPreset: 'custom_bands' as const } : {}),
-          ...(opts?.bandWavelengthsUm ? { bandWavelengthsUm: opts.bandWavelengthsUm } : {}),
-        };
-        const f32 = await renderer.renderSceneLinearReadback(params, camSnap, obsSnap);
-        const u8 = new Uint8Array(f32.buffer, f32.byteOffset, f32.byteLength);
-        let bin = '';
-        const chunk = 0x8000;
-        for (let i = 0; i < u8.length; i += chunk) {
-          bin += String.fromCharCode(...u8.subarray(i, i + chunk));
-        }
-        return { shape: [3, h, w], b64: btoa(bin) };
-      } finally {
-        scriptedRafActive = prevScripted;
-        markDirty();
-      }
+      return { shape: [3, height, width], b64: btoa(bin) };
     },
     readAutoExposureState: () => renderer.readAutoExposureState(),
     benchmarkCameraSequence: async (cameras, opts) => {

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { FourArySplatHierarchy } from '../../web/src/photometric/lod-cache';
 import { PRESETS, generateProceduralSplats, type CorePresetId } from '../../web/src/photometric/procedural';
+import { parseSceneConditioning } from '../../web/src/photometric/scene-conditioning';
 import { compileBandLut } from '../../web/src/photometric/spectra';
 import { spiralArmAngleAtR } from '../../web/src/photometric/subsystems/galaxy-field';
 import { defaultCamera } from '../../web/src/rosse-core/camera';
@@ -13,6 +14,7 @@ import {
 interface ExportRequest {
   preset?: CorePresetId;
   paramsPatch?: Partial<ProceduralGalaxyParams>;
+  sceneConditioning?: unknown;
   bandIds?: [string, string, string];
   outBinPath: string;
   outMetaPath: string;
@@ -37,6 +39,7 @@ function main(): void {
   const params: ProceduralGalaxyParams = {
     ...base,
     ...(req.paramsPatch ?? {}),
+    ...(req.sceneConditioning === undefined ? {} : parseSceneConditioning(req.sceneConditioning)),
   };
 
   const gen = generateProceduralSplats(params);
