@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0111",
+  "experiment": "EXP-0112",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -94,7 +94,7 @@
       "after": [
         "verify-linear-gaussian-support"
       ],
-      "action": "Attribute S6 readback jumps by stage, then isolate the point\u2013cloud depth discontinuity with a manufactured optical-depth control.",
+      "action": "Attribute S6 readback jumps by stage, then isolate the point–cloud depth discontinuity with a manufactured optical-depth control.",
       "artifacts": [
         "docs/research/experiments/EXP-0018.md",
         "tools/realism_loop/webgpu_transport_fixtures.mjs"
@@ -1003,7 +1003,7 @@
         "measure-native-point-source-attribution",
         "validate-compact-luminosity-envelope"
       ],
-      "action": "Measure paired F814W peak and arm responses for a centroid-preserving redistribution of 25% or 50% of young camera-source light with 20\u201345 pc added dispersion. Retain the exact null and test cluster scale, side corridors and recovery risk. Use the thin proxy to screen for a native test.",
+      "action": "Measure paired F814W peak and arm responses for a centroid-preserving redistribution of 25% or 50% of young camera-source light with 20–45 pc added dispersion. Retain the exact null and test cluster scale, side corridors and recovery risk. Use the thin proxy to screen for a native test.",
       "artifacts": [
         "docs/research/experiments/EXP-0098.md",
         "docs/research/experiments/EXP-0099.md",
@@ -1117,13 +1117,28 @@
     {
       "id": "preserve-young-root-ownership-for-worker-cells",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-native-young-association-handoff"
       ],
       "action": "Prototype validated worker-safe source ownership for generated camera-octree stars and cache blocks. Preserve stock output bytes and isolate provenance before integrating spectral source debits.",
       "artifacts": [
         "docs/research/experiments/EXP-0109.md",
+        "docs/research/experiments/EXP-0110.md",
+        "docs/research/experiments/EXP-0111.md",
+        "docs/research/experiments/EXP-0113.md",
+        "docs/research/experiments/EXP-0114.md"
+      ]
+    },
+    {
+      "id": "validate-native-association-debit",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "preserve-young-root-ownership-for-worker-cells"
+      ],
+      "action": "Archive the native two-donor debit probe and independently verify transfer closure, zoom consistency, and detector-stage comparisons before a renderer handoff.",
+      "artifacts": [
         "docs/research/experiments/EXP-0110.md"
       ]
     }

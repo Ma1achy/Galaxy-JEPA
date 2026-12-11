@@ -445,8 +445,16 @@ function ensureBaseStarScratch(n: number): Float32Array {
   return baseStarF32;
 }
 
+export interface PrefetchedStarfieldCell {
+  key53: number;
+  buffer: ArrayBuffer;
+  /** Indices into the same modelKey's frozen anchors. -1 marks no young-cluster owner. */
+  sourceAnchors?: ArrayBuffer;
+}
+
 interface CachedCellEntry {
   block: Float32Array;
+  sourceAnchors?: Int32Array;
   stamp: number;
 }
 
@@ -466,13 +474,17 @@ export class CameraStarfieldRefiner {
   private refineTick = 0;
   private readonly cellDeferredKeys = new Set<number>();
   private readonly cellBornTick = new Map<number, number>();
-  private prevCopiedKeys = new Float64Array(0);
+  private prevCopiedCells = new Float64Array(0);
   private prevCopiedCount = -1;
   private lastDebugBoxes: OctreeCellDebugBox[] = [];
   private lastPoseKey = '';
   private lastMemoStats: CameraStarfieldStats | null = null;
   private lastMemoSplatsRef: Float32Array | null = null;
   private lastMemoWeightsRef: Float32Array | null = null;
+  private lastMemoSourceAnchorsRef: Int32Array | undefined;
+  private readonly youngAnchorIds = new Map<ClusterNebulaAnchor, number>();
+
+  constructor(private readonly trackYoungAnchors = false) {}
 
   /** Lightweight worker-side model setup (zero 24,000 baseStars synthesis!). */
   setWorkerContext(modelKey: string, ctx: GalaxyStructureContext): void {
@@ -494,14 +506,21 @@ export class CameraStarfieldRefiner {
   /** Ingest zero-copy prefetched octree cell blocks computed off-thread by `lod-worker.ts`. */
   ingestPrefetchedCells(
     modelKey: string,
-    entries: ReadonlyArray<{ key53: number; buffer: ArrayBuffer }>,
+    entries: readonly PrefetchedStarfieldCell[],
   ): number {
     if (modelKey !== this.modelKey || entries.length === 0) return 0;
     let added = 0;
     for (let i = 0; i < entries.length; i++) {
       const e = entries[i]!;
       if (!this.cellCache.has(e.key53)) {
-        this.insertCache(e.key53, new Float32Array(e.buffer));
+        let sourceAnchors: Int32Array | undefined;
+        if (this.trackYoungAnchors && e.buffer.byteLength !== 0) {
+          const n = e.buffer.byteLength / (RADIATIVE_SPLAT_3D_FLOATS * Float32Array.BYTES_PER_ELEMENT);
+          if (!Number.isInteger(n) || e.sourceAnchors?.byteLength !== n * Int32Array.BYTES_PER_ELEMENT) continue;
+          sourceAnchors = new Int32Array(e.sourceAnchors);
+          if (sourceAnchors.some(id => id !== -1 && this.ctx?.anchors[id]?.kind !== 1)) continue;
+        }
+        this.insertCache(e.key53, new Float32Array(e.buffer), sourceAnchors);
         if (this.cellDeferredKeys.has(e.key53)) {
           this.cellDeferredKeys.delete(e.key53);
           this.cellBornTick.set(e.key53, this.refineTick + 1);
@@ -523,8 +542,8 @@ export class CameraStarfieldRefiner {
     poses: readonly CameraState[],
     knownKeys: ReadonlySet<number>,
     maxNewCells = 36,
-  ): Array<{ key53: number; buffer: ArrayBuffer }> {
-    const out: Array<{ key53: number; buffer: ArrayBuffer }> = [];
+  ): PrefetchedStarfieldCell[] {
+    const out: PrefetchedStarfieldCell[] = [];
     if (!this.ctx || poses.length === 0) return out;
     const seen = new Set<number>(knownKeys);
 
@@ -632,10 +651,11 @@ export class CameraStarfieldRefiner {
             const key53 = encodeCellKey53(lt.level, ix, iy, iz);
             if (seen.has(key53)) continue;
             seen.add(key53);
-            const { block } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
+            const { block, sourceAnchors } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
             const copy = new Float32Array(new ArrayBuffer(block.byteLength));
             copy.set(block);
-            out.push({ key53, buffer: copy.buffer });
+            out.push({ key53, buffer: copy.buffer,
+              ...(sourceAnchors ? { sourceAnchors: sourceAnchors.slice().buffer } : {}) });
           }
         }
       }
@@ -658,9 +678,11 @@ export class CameraStarfieldRefiner {
 
   private buildAnchorSpatialGrid(anchors: readonly ClusterNebulaAnchor[]): void {
     this.anchorBuckets.clear();
+    this.youngAnchorIds.clear();
     const inv = this.anchorGridInv;
     for (let i = 0; i < anchors.length; i++) {
       const a = anchors[i]!;
+      if (this.trackYoungAnchors && a.kind === 1) this.youngAnchorIds.set(a, i);
       const reach = Math.max(a.radius * 3.5, 0.04);
       const x0 = Math.floor((a.x - reach) * inv);
       const x1 = Math.floor((a.x + reach) * inv);
@@ -1111,12 +1133,12 @@ export class CameraStarfieldRefiner {
     iy: number,
     iz: number,
     cellSize: number,
-  ): { block: Float32Array; hit: boolean } {
+  ): { block: Float32Array; sourceAnchors?: Int32Array; hit: boolean } {
     const key53 = encodeCellKey53(level, ix, iy, iz);
     const existing = this.cellCache.get(key53);
     if (existing) {
       existing.stamp = ++this.cacheStamp;
-      return { block: existing.block, hit: true };
+      return { block: existing.block, sourceAnchors: existing.sourceAnchors, hit: true };
     }
 
     const ctx = this.ctx!;
@@ -1172,6 +1194,7 @@ export class CameraStarfieldRefiner {
     }
 
     const writer = new SplatBufferWriter(totalCap);
+    const sourceAnchors = this.trackYoungAnchors ? new Int32Array(totalCap).fill(-1) : undefined;
     const levelLumScale = (p.intrinsicLum1e6LsunR / 18000) * 0.042 * Math.pow(3.35, -level);
     const dispLvl = Math.min(level, 7);
 
@@ -1179,6 +1202,7 @@ export class CameraStarfieldRefiner {
     let anchorEmitted = 0;
     for (let aIdx = 0; aIdx < nAnchors && anchorEmitted < anchorTargetStars; aIdx++) {
       const anc = nearby[aIdx]!;
+      const owner = sourceAnchors ? this.youngAnchorIds.get(anc) ?? -1 : -1;
       const perAnc = Math.ceil(anchorTargetStars / nAnchors);
       for (let s = 0; s < perAnc && anchorEmitted < anchorTargetStars; s++) {
         const [h0, h1, h2, h3] = pcg4d(seed ^ cellHash, STREAM_OCTREE_BASE + 60 + level, aIdx * 32 + s, 0);
@@ -1238,6 +1262,7 @@ export class CameraStarfieldRefiner {
 
         const physCeil = anc.kind === 0 ? 0.0022 : maxPhysicalStarLum1e6LsunR(age);
         const lum = Math.min(levelLumScale * lumMult * 1.35, physCeil);
+        if (sourceAnchors) sourceAnchors[writer.count] = owner;
         writer.emit({
           x: sx,
           y: sy,
@@ -1271,6 +1296,7 @@ export class CameraStarfieldRefiner {
           const angBin = 2.0 * Math.PI * u32ToF01(h5 ^ h2);
           const qRatio = 0.25 + 0.65 * u32ToF01(h3 ^ h5);
           const compAge = Math.min(10.0, age + (anc.kind === 0 ? 0.05 : 0.65 * (1.0 - qRatio)));
+          if (sourceAnchors) sourceAnchors[writer.count] = owner;
           writer.emit({
             x: sx + sepBin * Math.cos(angBin),
             y: sy + sepBin * Math.sin(angBin),
@@ -1551,11 +1577,12 @@ export class CameraStarfieldRefiner {
     }
 
     const block = writer.buf.slice(0, writer.count * RADIATIVE_SPLAT_3D_FLOATS);
-    this.insertCache(key53, block);
-    return { block, hit: false };
+    const owners = sourceAnchors?.slice(0, writer.count);
+    this.insertCache(key53, block, owners);
+    return { block, sourceAnchors: owners, hit: false };
   }
 
-  private insertCache(key53: number, block: Float32Array): void {
+  private insertCache(key53: number, block: Float32Array, sourceAnchors?: Int32Array): void {
     if (this.cellCache.size >= this.maxCachedCells) {
       // Evict oldest among first 8 probed Map entries (O(1) zero-allocation approximate LRU)
       let victimKey = -1;
@@ -1570,14 +1597,14 @@ export class CameraStarfieldRefiner {
       }
       if (victimKey >= 0) this.cellCache.delete(victimKey);
     }
-    this.cellCache.set(key53, { block, stamp: ++this.cacheStamp });
+    this.cellCache.set(key53, { block, sourceAnchors, stamp: ++this.cacheStamp });
   }
 
   getDebugOctreeBoxes(): readonly OctreeCellDebugBox[] {
     return this.lastDebugBoxes;
   }
 
-  private curCopiedKeys = new Float64Array(1024);
+  private curCopiedCells = new Float64Array(1024);
 
   /**
    * Gather active dynamic Level 1..15 camera-centred clipmap octree primitives into `outSplats` & `outWeights`
@@ -1592,7 +1619,12 @@ export class CameraStarfieldRefiner {
     maxDynamicSlots: number,
     collectDebug = false,
     maxSyncGenBudgetMs = 0,
+    outSourceAnchors?: Int32Array,
   ): CameraStarfieldStats {
+    // Ownership is zero-based in outSplats, regardless of weightStartIdx. Only the active prefix is defined.
+    if (outSourceAnchors && (!this.trackYoungAnchors || outSourceAnchors.length < maxDynamicSlots)) {
+      throw new Error('Young-source ownership requires opt-in and one output slot per dynamic primitive');
+    }
     this.lastDebugBoxes = [];
     if (
       !this.ctx ||
@@ -1624,7 +1656,8 @@ export class CameraStarfieldRefiner {
       poseKey === this.lastPoseKey &&
       this.lastMemoStats !== null &&
       this.lastMemoSplatsRef === outSplats &&
-      this.lastMemoWeightsRef === outWeights
+      this.lastMemoWeightsRef === outWeights &&
+      this.lastMemoSourceAnchorsRef === outSourceAnchors
     ) {
       return {
         ...this.lastMemoStats,
@@ -1848,7 +1881,7 @@ export class CameraStarfieldRefiner {
               continue;
             }
           }
-          const { block, hit } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
+          const { block, sourceAnchors, hit } = this.getOrGenerateOctreeCell(lt.level, ix, iy, iz, cs);
           if (hit) hits++;
           else {
             misses++;
@@ -1874,6 +1907,10 @@ export class CameraStarfieldRefiner {
           if (nPrims <= 0) continue;
 
           const countToCopy = Math.min(nPrims, slotCap - written);
+          if (outSourceAnchors) {
+            if (!sourceAnchors) throw new Error('Missing young-anchor ownership for cached block');
+            outSourceAnchors.set(sourceAnchors.subarray(0, countToCopy), written);
+          }
           outSplats.set(
             block.subarray(0, countToCopy * RADIATIVE_SPLAT_3D_FLOATS),
             written * RADIATIVE_SPLAT_3D_FLOATS,
@@ -1909,12 +1946,16 @@ export class CameraStarfieldRefiner {
             if (wPrim > maxWInCell) maxWInCell = wPrim;
           }
 
-          if (copiedCellCount >= this.curCopiedKeys.length) {
-            const next = new Float64Array(this.curCopiedKeys.length * 2);
-            next.set(this.curCopiedKeys);
-            this.curCopiedKeys = next;
+          const signatureIndex = copiedCellCount * 2;
+          if (signatureIndex >= this.curCopiedCells.length) {
+            const next = new Float64Array(this.curCopiedCells.length * 2);
+            next.set(this.curCopiedCells);
+            this.curCopiedCells = next;
           }
-          this.curCopiedKeys[copiedCellCount++] = key53 * 64 + countToCopy;
+          // Keep the cell key and copied count exact at every octree level.
+          this.curCopiedCells[signatureIndex] = key53;
+          this.curCopiedCells[signatureIndex + 1] = countToCopy;
+          copiedCellCount++;
           written += countToCopy;
 
           if (collectDebug && maxWInCell > 1e-4) {
@@ -1936,19 +1977,20 @@ export class CameraStarfieldRefiner {
 
     // Compare ordered copied-cell signature against previous frame to skip redundant 2.94 MB GPU splat uploads!
     let splatsChanged = copiedCellCount !== this.prevCopiedCount;
+    const signatureLength = copiedCellCount * 2;
     if (!splatsChanged) {
-      for (let k = 0; k < copiedCellCount; k++) {
-        if (this.curCopiedKeys[k] !== this.prevCopiedKeys[k]) {
+      for (let k = 0; k < signatureLength; k++) {
+        if (this.curCopiedCells[k] !== this.prevCopiedCells[k]) {
           splatsChanged = true;
           break;
         }
       }
     }
     if (splatsChanged) {
-      if (this.prevCopiedKeys.length < copiedCellCount) {
-        this.prevCopiedKeys = new Float64Array(Math.max(copiedCellCount, 1024));
+      if (this.prevCopiedCells.length < signatureLength) {
+        this.prevCopiedCells = new Float64Array(Math.max(signatureLength, 1024));
       }
-      this.prevCopiedKeys.set(this.curCopiedKeys.subarray(0, copiedCellCount));
+      this.prevCopiedCells.set(this.curCopiedCells.subarray(0, signatureLength));
       this.prevCopiedCount = copiedCellCount;
     }
 
@@ -1974,6 +2016,7 @@ export class CameraStarfieldRefiner {
       };
       this.lastMemoSplatsRef = outSplats;
       this.lastMemoWeightsRef = outWeights;
+      this.lastMemoSourceAnchorsRef = outSourceAnchors;
     } else {
       this.lastPoseKey = '';
       this.lastMemoStats = null;

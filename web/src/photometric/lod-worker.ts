@@ -6,13 +6,14 @@
 
 import type { CameraState } from '../rosse-core/camera';
 import type { GalaxyStructureContext } from './subsystems/galaxy-field';
-import { CameraStarfieldRefiner } from './subsystems/camera-starfield';
+import { CameraStarfieldRefiner, type PrefetchedStarfieldCell } from './subsystems/camera-starfield';
 
 export type LodWorkerRequest =
   | {
       type: 'setContext';
       modelKey: string;
       ctx: GalaxyStructureContext;
+      trackYoungAnchors?: boolean;
     }
   | {
       type: 'prefetch';
@@ -25,16 +26,22 @@ export type LodWorkerRequest =
 export interface LodWorkerResponse {
   type: 'prefetchedCells';
   modelKey: string;
-  entries: Array<{ key53: number; buffer: ArrayBuffer }>;
+  entries: PrefetchedStarfieldCell[];
 }
 
-const workerRefiner = new CameraStarfieldRefiner();
+let trackYoungAnchors = false;
+let workerRefiner = new CameraStarfieldRefiner();
 
 self.onmessage = (ev: MessageEvent<LodWorkerRequest>): void => {
   const msg = ev.data;
   if (!msg) return;
 
   if (msg.type === 'setContext') {
+    const requested = msg.trackYoungAnchors === true;
+    if (requested !== trackYoungAnchors) {
+      trackYoungAnchors = requested;
+      workerRefiner = new CameraStarfieldRefiner(trackYoungAnchors);
+    }
     workerRefiner.setWorkerContext(msg.modelKey, msg.ctx);
     return;
   }
@@ -53,7 +60,7 @@ self.onmessage = (ev: MessageEvent<LodWorkerRequest>): void => {
         modelKey: msg.modelKey,
         entries,
       };
-      const transfer = entries.map((e) => e.buffer);
+      const transfer = entries.flatMap(e => e.sourceAnchors ? [e.buffer, e.sourceAnchors] : [e.buffer]);
       (self as unknown as { postMessage: (m: LodWorkerResponse, t: Transferable[]) => void }).postMessage(
         resp,
         transfer,

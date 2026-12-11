@@ -676,20 +676,6 @@ export function emitStarClustersSubsystem(
       const rLogZ = scratch[o + 6] ?? 0.0;
       const aspectOb = scratch[o + 8] ?? 1.22;
 
-      // Register Young OB / Super-Star Cluster anchor (`kind = 1`) for EFF fractal & binary trapezia resolution!
-      if (ctx.anchors.length < 1600 && entrance > 0.35) {
-        ctx.anchors.push({
-          x: rx,
-          y: ry,
-          z: rz,
-          radius: Math.max(rSz * 6.5, 0.022),
-          lum1e6Lsun: lum,
-          logAge: rAge,
-          logZ: rLogZ,
-          kind: 1,
-        });
-      }
-
       const macroIndex = writer.emit({
         x: rx,
         y: ry,
@@ -712,6 +698,20 @@ export function emitStarClustersSubsystem(
         archetype: SplatArchetype.STAR_CLUSTER,
         seedId: 80000 + i,
       });
+      // Keep the spatial anchor even if the macro writer is full.
+      if (ctx.anchors.length < 1600 && entrance > 0.35) {
+        ctx.anchors.push({
+          x: rx,
+          y: ry,
+          z: rz,
+          radius: Math.max(rSz * 6.5, 0.022),
+          lum1e6Lsun: lum,
+          logAge: rAge,
+          logZ: rLogZ,
+          kind: 1,
+          ...(macroIndex >= 0 ? { macroRootSlot: macroIndex } : {}),
+        });
+      }
       if (donorCapture && macroIndex >= 0) {
         donorCapture.records.push({
           id: { family: 'ob-root', sceneRevision: donorCapture.sceneRevision, modelSeed: seed, candidateIndex: i },

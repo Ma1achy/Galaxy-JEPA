@@ -86,6 +86,8 @@ export interface ClusterNebulaAnchor {
   logZ: number;
   /** 0 = Globular Cluster (King/Plummer), 1 = Young OB / SSC (EFF + binaries), 2 = Giant H II Rosette. */
   kind: 0 | 1 | 2;
+  /** Slot of this young anchor's emitted macro donor in the same generated model. */
+  macroRootSlot?: number;
 }
 
 export const BAR_TIP_Y = 0.28;
