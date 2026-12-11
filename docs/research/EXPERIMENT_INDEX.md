@@ -227,7 +227,14 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0226 | Compact clean overflow admission record. | Two words preserve every selected native replay membership and reduce estimated scratch roughly in half. Native integration remains pending. [Report](experiments/EXP-0226/README.md) |
 | EXP-0225 | Published PAWS vector custody and held astrometry. | Exact author outlines are available. Separate Fig. 3 sky registration remains uncertain at about one native beam. [Report](experiments/EXP-0225/README.md) |
 | EXP-0227 | Identifiability limits in manufactured two-ridge profiles. | At 0.15 arcsec few cases recover the injected parameters. Curved continua and correlated noise can produce false splits. The observed DF2 rejection remains. [Report](experiments/EXP-0227/README.md) |
+| EXP-0228 | Native compact deterministic overflow replay. | Wide and packed records match across valid native workloads and preserve stock state on rejected inputs. Fixed snapshot timing excludes whole-frame costs. [Report](experiments/EXP-0228/README.md) |
 | EXP-0229 | Held finite-ray validation of sparse material quadrature. | Two material evaluations miss both preregistered thresholds. Four and eight reduce held error but still miss the accuracy gate. [Report](experiments/EXP-0229/README.md) |
+| EXP-0230 | Directional material prefix cache under camera motion. | The under-budget cache misses the held error limit at nominal pose. Exact directional reuse also misses the limit after modest motion. [Report](experiments/EXP-0230/README.md) |
+| EXP-0231 | Manufactured curved emitting sheets and finite dust veil. | Depth ordering alone reverses which projected ridge is brightest across all eight matched face-on controls. [Report](experiments/EXP-0231/README.md) |
+| EXP-0232 | Held PAWS contour calibration diagnostic. | Geometric localization passes six manufactured positives, but level uniqueness passes none. The observed contour ladder remains provisional. [Report](experiments/EXP-0232/README.md) |
+| EXP-0234 | Chromatic and angular robustness of a ridge crossover. | The synthetic crossover passes 16 fixed-window rows face-on. All tilted rows abstain. The centre-order proxy produces additional unsupported classifications. [Report](experiments/EXP-0234/README.md) |
+| EXP-0235 | Aligned packed ridge and finite transfer parity gate. | The CPU historical proxy reproduces qualitative dominance yet fails the 1% finite-source gate on the fixed-order null. [Report](experiments/EXP-0235/README.md) |
+| EXP-0236 | Stratified manufactured contour-level uniqueness. | All three scores localize the positive geometries and reject the negatives. Every positive still fails the radiometric margin. [Report](experiments/EXP-0236/README.md) |
 
 ## Other negative or invalid results from the takeover
 

@@ -1,0 +1,154 @@
+[
+  {
+    "case": "clean",
+    "seed": 2601,
+    "sensitivity_only": [
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.0741464146324211,
+        "worst_curve": "held_east-4",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.02890824578239453
+      },
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.009434040328366927,
+        "worst_curve": "held_east-4",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.0023670058459850196
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.12633787864815849,
+        "worst_curve": "held_west-4",
+        "n_above_0_08": 13,
+        "median_relative_q75": 0.08407135254114753
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.13086937902948417,
+        "worst_curve": "held_east-0",
+        "n_above_0_08": 15,
+        "median_relative_q75": 0.09112218293498224
+      }
+    ]
+  },
+  {
+    "case": "winged_noise",
+    "seed": 2602,
+    "sensitivity_only": [
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.07391737206038038,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.029305779912841015
+      },
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.024643206695624826,
+        "worst_curve": "fit-5",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.009500094557608094
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.09639433233373225,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 2,
+        "median_relative_q75": 0.06011844317378631
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.07847612478849694,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.05952458332601196
+      }
+    ]
+  },
+  {
+    "case": "grid_edge",
+    "seed": 2603,
+    "sensitivity_only": [
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.0631846321543274,
+        "worst_curve": "fit-1",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.030517675262671348
+      },
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.014779755975749502,
+        "worst_curve": "held_west-5",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.0020262212651733337
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.12749219715081625,
+        "worst_curve": "held_east-5",
+        "n_above_0_08": 8,
+        "median_relative_q75": 0.07684803896982534
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.125262156466304,
+        "worst_curve": "held_east-6",
+        "n_above_0_08": 13,
+        "median_relative_q75": 0.08097018839681788
+      }
+    ]
+  },
+  {
+    "case": "shared_levels",
+    "seed": 2604,
+    "sensitivity_only": [
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.06523446574073535,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.02714450648712134
+      },
+      {
+        "position_source": "exact_manufactured",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.010359706184130886,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.0018713507123718999
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 1,
+        "worst_relative_q75": 0.06852078473936885,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.033949724788389694
+      },
+      {
+        "position_source": "nearest_grid_winner",
+        "interpolation_order": 3,
+        "worst_relative_q75": 0.04314739430676,
+        "worst_curve": "fit-3",
+        "n_above_0_08": 0,
+        "median_relative_q75": 0.026026162763311902
+      }
+    ]
+  }
+]

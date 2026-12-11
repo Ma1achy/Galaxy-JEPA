@@ -1,0 +1,1294 @@
+{
+  "full_report_sha256": {
+    "synthetic-report.json": "311a2a7ba06b874d4e5fb5b8eabc4ac1074212f4c49a24d77726f61101d0a7ea",
+    "observation-diagnostic.json": "5444da00e5ea23471dee987c151280d7620e2774f6fd6b9158c4f84dca7293e2"
+  },
+  "synthetic": {
+    "frozen_known_positive_successes": 0,
+    "known_positive_cases": 6,
+    "false_unique_negatives": 0,
+    "known_negative_cases": 3,
+    "eligible_for_observational_claim": false,
+    "protocol_hashes": {
+      "protocol.md": "b239fcdd760391bebd7072defdbc9a35b30a011bb52f1fb7ea2b6bb7e7eb847b",
+      "synthetic-controls.md": "3d425a17a7cab1f45649df163854a415ed164d82a97ff4fdeff1163ff8ff6881",
+      "solve.py": "1cb1569980fb461c6fed5884b99dc397ec8f7b86c70d1385eeb5e6882862c9b0"
+    },
+    "outcomes": [
+      {
+        "case": "clean",
+        "seed": 21,
+        "noise_sd_intensity": 0.0,
+        "truth_east_north_arcsec": [
+          1.2,
+          -0.075
+        ],
+        "known_positive": true,
+        "position_error_arcsec": 0.0,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            1.2,
+            -0.075
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.0035965760715512846,
+          "best_rival_east_north_arcsec": [
+            1.2,
+            -0.075
+          ],
+          "best_rival_base_K_km_s": 25.0,
+          "rival_gap_arcsec": 0.0,
+          "position_only_rival_gap_arcsec": 0.2555598749181651,
+          "position_only_rival_east_north_arcsec": [
+            1.6,
+            0.15
+          ],
+          "level_only_rival_gap_arcsec": 0.0,
+          "level_only_rival_base_K_km_s": 25.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0035965760715512846,
+                "p90": 0.004610690373762271,
+                "minimum": 0.0026905741035893006,
+                "maximum": 0.004755742292267577
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.01757155248615483,
+                "p90": 0.42904881819426216,
+                "minimum": -0.06212133039556367,
+                "maximum": 0.5877389064570977
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.5916451177188868,
+                "p90": 2.4261519978346926,
+                "minimum": 0.33198738565842234,
+                "maximum": 2.7723977951598044
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.003418496485904467,
+                "p90": 0.00430148059851489,
+                "minimum": 0.0024732298085524333,
+                "maximum": 0.004407461965316593
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.07607229218865097,
+                "p90": 0.32502039711106934,
+                "minimum": -0.09103365129425534,
+                "maximum": 0.3947261861511038
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0812342031329862,
+                "p90": 2.4495280259712082,
+                "minimum": 0.3647164335688373,
+                "maximum": 3.4604695552571485
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0033297663472523754,
+                "p90": 0.0051268549132362975,
+                "minimum": 0.002348090425727095,
+                "maximum": 0.0053570733934541
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.03362341460280671,
+                "p90": 0.14855218222181257,
+                "minimum": -0.18909677382623258,
+                "maximum": 0.26858833396260984
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.016118200624284,
+                "p90": 1.922047067362815,
+                "minimum": 0.26305404142692623,
+                "maximum": 2.8902446892576137
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "off_grid",
+        "seed": 22,
+        "noise_sd_intensity": 0.0,
+        "truth_east_north_arcsec": [
+          -0.84,
+          0.062
+        ],
+        "known_positive": true,
+        "position_error_arcsec": 0.04205948168962611,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            -0.8,
+            0.075
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.028835055579744192,
+          "best_rival_east_north_arcsec": [
+            -0.8,
+            0.075
+          ],
+          "best_rival_base_K_km_s": 24.0,
+          "rival_gap_arcsec": 0.00020248029925415065,
+          "position_only_rival_gap_arcsec": 0.22027414002543608,
+          "position_only_rival_east_north_arcsec": [
+            -1.2,
+            -0.15
+          ],
+          "level_only_rival_gap_arcsec": 0.00020248029925415065,
+          "level_only_rival_base_K_km_s": 24.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.028835055579744192,
+                "p90": 0.031453881658279274,
+                "minimum": 0.0242783363102186,
+                "maximum": 0.03249852790921408
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.05918822867367268,
+                "p90": 0.6529319372633322,
+                "minimum": -0.18412108475421363,
+                "maximum": 1.3941962303130424
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 4.307753025806935,
+                "p90": 13.482519203285538,
+                "minimum": 1.7605222085578074,
+                "maximum": 18.76948670817258
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.03019817619671343,
+                "p90": 0.03160670649057121,
+                "minimum": 0.025782807389580425,
+                "maximum": 0.03257136330333674
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.04584469532449553,
+                "p90": 0.3815793890045569,
+                "minimum": -0.29548048606803334,
+                "maximum": 0.6506428872210037
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 6.976527056679899,
+                "p90": 16.614881597481485,
+                "minimum": 2.3317742370089114,
+                "maximum": 17.579773327754324
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.028697337297787104,
+                "p90": 0.030433076120072493,
+                "minimum": 0.027264789358919447,
+                "maximum": 0.03062572190556369
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.1724602391665595,
+                "p90": 0.41568687689491457,
+                "minimum": -0.34985150173529433,
+                "maximum": 0.4247618358558487
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 5.21458506845044,
+                "p90": 10.563985751879931,
+                "minimum": 2.012040901227021,
+                "maximum": 14.7791649395067
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "boundary",
+        "seed": 23,
+        "noise_sd_intensity": 0.0,
+        "truth_east_north_arcsec": [
+          4.8,
+          0.075
+        ],
+        "known_positive": true,
+        "position_error_arcsec": 0.0,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            4.8,
+            0.075
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.004010897694588636,
+          "best_rival_east_north_arcsec": [
+            4.8,
+            0.075
+          ],
+          "best_rival_base_K_km_s": 25.0,
+          "rival_gap_arcsec": 0.0,
+          "position_only_rival_gap_arcsec": 0.2557016187913793,
+          "position_only_rival_east_north_arcsec": [
+            4.4,
+            -0.15
+          ],
+          "level_only_rival_gap_arcsec": 0.0,
+          "level_only_rival_base_K_km_s": 25.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.004010897694588636,
+                "p90": 0.004798265282702675,
+                "minimum": 0.0032804854068769185,
+                "maximum": 0.005224679564618589
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.010900645465000025,
+                "p90": 0.4734871559707643,
+                "minimum": -0.05198612114730938,
+                "maximum": 0.6908928473037363
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.6311497226252918,
+                "p90": 2.5738202283877873,
+                "minimum": 0.34220226073554727,
+                "maximum": 3.1844102461382278
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0034642967427958183,
+                "p90": 0.004432318794711971,
+                "minimum": 0.002751380550881208,
+                "maximum": 0.0044352436115561115
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.04184744007937269,
+                "p90": 0.20087537347944914,
+                "minimum": -0.13787755045341576,
+                "maximum": 0.33662160028280397
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.9326146522506278,
+                "p90": 2.479956177663036,
+                "minimum": 0.35939081695314634,
+                "maximum": 3.472573618602425
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0035321345548145673,
+                "p90": 0.004653796018527516,
+                "minimum": 0.0029383768426128696,
+                "maximum": 0.004850821449922902
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.039092718872005605,
+                "p90": 0.10838332512426097,
+                "minimum": -0.2133869795842891,
+                "maximum": 0.17444913256014516
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0237451688672756,
+                "p90": 1.7907042577252659,
+                "minimum": 0.263054041426928,
+                "maximum": 2.8218356415260217
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "moderate_noise",
+        "seed": 60,
+        "noise_sd_intensity": 0.35,
+        "truth_east_north_arcsec": [
+          0.8,
+          -0.15
+        ],
+        "known_positive": true,
+        "position_error_arcsec": 0.0,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            0.8,
+            -0.15
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.0046058254591955375,
+          "best_rival_east_north_arcsec": [
+            0.8,
+            -0.15
+          ],
+          "best_rival_base_K_km_s": 25.0,
+          "rival_gap_arcsec": 0.0,
+          "position_only_rival_gap_arcsec": 0.2587746633730925,
+          "position_only_rival_east_north_arcsec": [
+            1.2,
+            0.075
+          ],
+          "level_only_rival_gap_arcsec": 0.0,
+          "level_only_rival_base_K_km_s": 25.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0046058254591955375,
+                "p90": 0.008876767704279939,
+                "minimum": 0.004210634020129432,
+                "maximum": 0.009652310611387438
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": -0.06554240729587235,
+                "p90": 0.07077994029200312,
+                "minimum": -0.11881013753704828,
+                "maximum": 0.0709100341649318
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.9381022647076094,
+                "p90": 2.669966901616087,
+                "minimum": 0.7234511551261846,
+                "maximum": 3.151097381144723
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0046140686845806776,
+                "p90": 0.006765729718024225,
+                "minimum": 0.002810904978670208,
+                "maximum": 0.007085539213409107
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.023370949727254953,
+                "p90": 0.2730930408701667,
+                "minimum": -0.1729930210316475,
+                "maximum": 0.2847796883356075
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.1671243576984125,
+                "p90": 2.254753765243601,
+                "minimum": 0.5869682981335238,
+                "maximum": 2.6342439921876064
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0046653382297188505,
+                "p90": 0.009186335519436083,
+                "minimum": 0.002889632011539971,
+                "maximum": 0.009297068958840863
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.11783742312323664,
+                "p90": 0.20468458498110317,
+                "minimum": -0.20955092408960496,
+                "maximum": 0.23608844618140878
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0966283500493574,
+                "p90": 1.559903088044715,
+                "minimum": 0.6943993518176317,
+                "maximum": 2.143499150758558
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "moderate_noise",
+        "seed": 61,
+        "noise_sd_intensity": 0.35,
+        "truth_east_north_arcsec": [
+          0.8,
+          -0.15
+        ],
+        "known_positive": true,
+        "position_error_arcsec": 0.0,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            0.8,
+            -0.15
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.004773059592498552,
+          "best_rival_east_north_arcsec": [
+            0.8,
+            -0.15
+          ],
+          "best_rival_base_K_km_s": 25.0,
+          "rival_gap_arcsec": 0.0,
+          "position_only_rival_gap_arcsec": 0.25699273503763465,
+          "position_only_rival_east_north_arcsec": [
+            1.2,
+            0.075
+          ],
+          "level_only_rival_gap_arcsec": 0.0,
+          "level_only_rival_base_K_km_s": 25.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.004773059592498552,
+                "p90": 0.006159028802906102,
+                "minimum": 0.0035838837911791863,
+                "maximum": 0.006752850045899795
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": -0.02690091521403204,
+                "p90": 0.019934716256335257,
+                "minimum": -0.09139546975848845,
+                "maximum": 0.032119385897502184
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.8477951665079111,
+                "p90": 2.806747956312033,
+                "minimum": 0.5704502186088991,
+                "maximum": 3.404807592939946
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.004403562676001192,
+                "p90": 0.006234804157327737,
+                "minimum": 0.0031027479115121595,
+                "maximum": 0.007853676493837992
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.016086063367374948,
+                "p90": 0.21350879142472626,
+                "minimum": -0.14030133002938783,
+                "maximum": 0.4069169670171604
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.2064285722640307,
+                "p90": 1.9872694582723343,
+                "minimum": 0.5987094358496989,
+                "maximum": 2.3603171273910277
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0048177173701989375,
+                "p90": 0.006930947024666286,
+                "minimum": 0.002290262042497198,
+                "maximum": 0.007002913582861952
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": -0.01835479058609124,
+                "p90": 0.16735637625196065,
+                "minimum": -0.2635533429105692,
+                "maximum": 0.22265607808251353
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.217503127687987,
+                "p90": 1.6221605055886956,
+                "minimum": 0.5848691351252242,
+                "maximum": 2.1295433685277345
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "moderate_noise",
+        "seed": 62,
+        "noise_sd_intensity": 0.35,
+        "truth_east_north_arcsec": [
+          0.8,
+          -0.15
+        ],
+        "known_positive": true,
+        "position_error_arcsec": 0.0,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            0.8,
+            -0.15
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.004982084438550922,
+          "best_rival_east_north_arcsec": [
+            0.8,
+            -0.15
+          ],
+          "best_rival_base_K_km_s": 25.0,
+          "rival_gap_arcsec": 0.0,
+          "position_only_rival_gap_arcsec": 0.2581396584424304,
+          "position_only_rival_east_north_arcsec": [
+            1.2,
+            0.075
+          ],
+          "level_only_rival_gap_arcsec": 0.0,
+          "level_only_rival_base_K_km_s": 25.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.004982084438550922,
+                "p90": 0.0062344891347243985,
+                "minimum": 0.0035486949106480325,
+                "maximum": 0.0065174885809304185
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": -0.06746580728388984,
+                "p90": 0.09766201739223458,
+                "minimum": -0.1784003264694043,
+                "maximum": 0.15366789241490153
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.7935691752021121,
+                "p90": 2.803169005495656,
+                "minimum": 0.4442510298033522,
+                "maximum": 3.4336470222754087
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.004014352164415012,
+                "p90": 0.007578148927886349,
+                "minimum": 0.0023260504430478468,
+                "maximum": 0.009469468834043173
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.015731585090009048,
+                "p90": 0.19921287399971138,
+                "minimum": -0.15030199079972562,
+                "maximum": 0.257797975699809
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.5189894121627603,
+                "p90": 2.2215177846687997,
+                "minimum": 0.6749691760591574,
+                "maximum": 2.719308009950609
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.00448132589590146,
+                "p90": 0.005778311664926705,
+                "minimum": 0.0029677358845379338,
+                "maximum": 0.007120995179361821
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.03661405011737262,
+                "p90": 0.10601213913930715,
+                "minimum": -0.32883350703665215,
+                "maximum": 0.13250832881197816
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.079240483105039,
+                "p90": 1.6915067194676727,
+                "minimum": 0.5126931897007676,
+                "maximum": 2.3753592077300425
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "duplicate",
+        "seed": 63,
+        "noise_sd_intensity": 0.0,
+        "truth_east_north_arcsec": [
+          0.0,
+          0.0
+        ],
+        "known_positive": false,
+        "position_error_arcsec": null,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            -3.3,
+            0.0
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.0035574436781856717,
+          "best_rival_east_north_arcsec": [
+            3.3,
+            0.0
+          ],
+          "best_rival_base_K_km_s": 6.25,
+          "rival_gap_arcsec": 0.0,
+          "position_only_rival_gap_arcsec": 0.0,
+          "position_only_rival_east_north_arcsec": [
+            3.3,
+            0.0
+          ],
+          "level_only_rival_gap_arcsec": 0.0008502743491237068,
+          "level_only_rival_base_K_km_s": 25.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.0035574436781856717,
+                "p90": 0.004916801274990973,
+                "minimum": 0.0023910442364556226,
+                "maximum": 0.0056804261465133645
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.0022012082442639525,
+                "p90": 0.8568056281281369,
+                "minimum": -0.024485731432755564,
+                "maximum": 1.4586027268810113
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.4734870380549907,
+                "p90": 2.519518247461928,
+                "minimum": 0.3767774940050117,
+                "maximum": 3.7505279303161956
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.003660679716273439,
+                "p90": 0.004415384372237791,
+                "minimum": 0.0023246872201751418,
+                "maximum": 0.004877136922730103
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.053561917051871966,
+                "p90": 0.3406498406699627,
+                "minimum": -0.06602207425265405,
+                "maximum": 0.45862499891995867
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0570323769138241,
+                "p90": 2.2490056175859796,
+                "minimum": 0.37825661313280357,
+                "maximum": 3.0287074556854066
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 1,
+                "50.0": 2,
+                "100.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.00439823935167538,
+                "p90": 0.005562708288087407,
+                "minimum": 0.002739833806149946,
+                "maximum": 0.006442547145601551
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.04652917002141699,
+                "p90": 0.24832953008865893,
+                "minimum": -0.13594213906034724,
+                "maximum": 0.35164424657494386
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0316824967929676,
+                "p90": 2.051843991236594,
+                "minimum": 0.21153716751743978,
+                "maximum": 2.9523251004193156
+              },
+              "selected_levels_K_km_s": {
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 2,
+                "100.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "zero_point",
+        "seed": 64,
+        "noise_sd_intensity": 0.0,
+        "truth_east_north_arcsec": [
+          1.2,
+          -0.075
+        ],
+        "known_positive": false,
+        "position_error_arcsec": 0.0,
+        "result": {
+          "status": "registration_ambiguous",
+          "winning_east_north_arcsec": [
+            1.2,
+            -0.075
+          ],
+          "winning_base_level_K_km_s": 15.625,
+          "fit_score_arcsec": 0.05430131178861054,
+          "best_rival_east_north_arcsec": [
+            1.2,
+            -0.075
+          ],
+          "best_rival_base_K_km_s": 16.85210535433724,
+          "rival_gap_arcsec": 0.026671743874269224,
+          "position_only_rival_gap_arcsec": 0.19921222746763007,
+          "position_only_rival_east_north_arcsec": [
+            0.8,
+            0.15
+          ],
+          "level_only_rival_gap_arcsec": 0.026671743874269224,
+          "level_only_rival_base_K_km_s": 16.85210535433724,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": true,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.05430131178861054,
+                "p90": 0.12853207603743658,
+                "minimum": 0.008727781613593378,
+                "maximum": 0.13643498687953481
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.4471882936033662,
+                "p90": 3.525748356153133,
+                "minimum": -17.712261093542907,
+                "maximum": 3.545052885976178
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 0.5916451177188904,
+                "p90": 2.4261519978346757,
+                "minimum": 0.3319873856584188,
+                "maximum": 2.772397795159762
+              },
+              "selected_levels_K_km_s": {
+                "15.625": 2,
+                "31.25": 2,
+                "62.5": 2,
+                "125.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.07423253230650692,
+                "p90": 0.11982770841113508,
+                "minimum": 0.007605466269291705,
+                "maximum": 0.12576854423601108
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": -5.845703384795559,
+                "p90": 3.659477669361513,
+                "minimum": -18.021450128915625,
+                "maximum": 3.672085735120806
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0812342031329791,
+                "p90": 2.449528025971205,
+                "minimum": 0.36471643356883376,
+                "maximum": 3.4604695552571627
+              },
+              "selected_levels_K_km_s": {
+                "15.625": 2,
+                "31.25": 1,
+                "62.5": 2,
+                "125.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.06369967112540936,
+                "p90": 0.12934115476404176,
+                "minimum": 0.00849836758091761,
+                "maximum": 0.14442700289002858
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 0.5185280810612785,
+                "p90": 3.6108111363104856,
+                "minimum": -18.41828892089957,
+                "maximum": 3.6140927188720067
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 1.0161182006242804,
+                "p90": 1.9220470673627992,
+                "minimum": 0.2630540414269298,
+                "maximum": 2.8902446892575853
+              },
+              "selected_levels_K_km_s": {
+                "15.625": 2,
+                "31.25": 2,
+                "62.5": 2,
+                "125.0": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "case": "geometry_null",
+        "seed": 65,
+        "noise_sd_intensity": 0.0,
+        "truth_east_north_arcsec": [
+          1.2,
+          -0.075
+        ],
+        "known_positive": false,
+        "position_error_arcsec": 0.22499999999999998,
+        "result": {
+          "status": "held_intensity_failure",
+          "winning_east_north_arcsec": [
+            1.2,
+            0.15
+          ],
+          "winning_base_level_K_km_s": 6.25,
+          "fit_score_arcsec": 0.17899966570601633,
+          "best_rival_east_north_arcsec": [
+            1.2,
+            0.15
+          ],
+          "best_rival_base_K_km_s": 8.0,
+          "rival_gap_arcsec": 0.021247410776030595,
+          "position_only_rival_gap_arcsec": 0.031650226349808186,
+          "position_only_rival_east_north_arcsec": [
+            1.6,
+            -0.075
+          ],
+          "level_only_rival_gap_arcsec": 0.021247410776030595,
+          "level_only_rival_base_K_km_s": 8.0,
+          "criteria": {
+            "held_sample_size": true,
+            "held_accuracy": false,
+            "distinct_levels": 4,
+            "train_uniqueness_margin": false
+          },
+          "partitions": {
+            "fit": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.17899966570601633,
+                "p90": 0.2115126203668694,
+                "minimum": 0.15033519857298872,
+                "maximum": 0.2240276382621785
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 5.252587647043237,
+                "p90": 11.655902728702532,
+                "minimum": 2.384847425291137,
+                "maximum": 15.067473417617219
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 39.72677378374133,
+                "p90": 128.2326667722234,
+                "minimum": 18.708739077817995,
+                "maximum": 190.80361332668699
+              },
+              "selected_levels_K_km_s": {
+                "6.25": 2,
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 1
+              }
+            },
+            "held_east": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.18230412424248327,
+                "p90": 0.20415733769750963,
+                "minimum": 0.15456447022529168,
+                "maximum": 0.2197833753442648
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 10.220004056830959,
+                "p90": 20.697197047457312,
+                "minimum": 1.932056009130723,
+                "maximum": 21.84225236259533
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 77.98407461882735,
+                "p90": 166.49136422512757,
+                "minimum": 21.909371885475412,
+                "maximum": 172.60465156176605
+              },
+              "selected_levels_K_km_s": {
+                "6.25": 2,
+                "12.5": 1,
+                "25.0": 2,
+                "50.0": 2
+              }
+            },
+            "held_west": {
+              "full_count": 7,
+              "usable": 7,
+              "raw_position_error_equiv_arcsec": {
+                "median": 0.17984769399944817,
+                "p90": 0.20311988079629573,
+                "minimum": 0.14902645859404318,
+                "maximum": 0.2175296129275418
+              },
+              "raw_signed_intensity_residual_K_km_s": {
+                "median": 4.488636724628417,
+                "p90": 14.979167054102643,
+                "minimum": 2.1464404867118594,
+                "maximum": 20.10859523047462
+              },
+              "point_intensity_p90_to_p10_K_km_s": {
+                "median": 47.57671570564368,
+                "p90": 108.19172813575943,
+                "minimum": 20.731387653577386,
+                "maximum": 161.65398736949743
+              },
+              "selected_levels_K_km_s": {
+                "6.25": 2,
+                "12.5": 2,
+                "25.0": 2,
+                "50.0": 1
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "observation": {
+    "disposition": "diagnostic_only_control_failed",
+    "method_verdict_before_synthetic_requirement": "registration_ambiguous",
+    "counts": {
+      "omitted_shapes": {
+        "open_small_or_boundary": 87,
+        "outside_shape_extent": 1,
+        "sector_guard_or_crosses_boundary": 10
+      },
+      "sampled_shapes": 63,
+      "selected_source_words": 98787,
+      "selected_bytes_source_float32": 395148,
+      "selected_finite_words": 98787
+    },
+    "source_policy": {
+      "data_hash": "358f7d5f41f46c80d163689cadd28916f2dd94974cff5fd999814f92fb09f8b7",
+      "header_hash": "4c1f0e51c7627f8ea8685acfa866c4978b66f48ef28dda106a36da9428e76fe2",
+      "crop_xy_half_open": [
+        262,
+        378,
+        709,
+        599
+      ],
+      "cube_opened": false,
+      "zero_values_interpreted_as_absence": false,
+      "source_axis_transform": "FK5 published R.A./Dec converted to archived ARC WCS",
+      "observational_topology_scored": false
+    },
+    "searched_local_pixel_extrema": {
+      "xy_min": [
+        73.88828032951022,
+        53.89646999211618
+      ],
+      "xy_max": [
+        382.2301797670316,
+        161.64856558046165
+      ]
+    },
+    "all_scores": {
+      "status": "registration_ambiguous",
+      "winning_east_north_arcsec": [
+        -0.0,
+        0.0
+      ],
+      "winning_base_level_K_km_s": 15.625,
+      "fit_score_arcsec": 0.005849860244659268,
+      "best_rival_east_north_arcsec": [
+        -0.0,
+        0.0
+      ],
+      "best_rival_base_K_km_s": 16.85210535433724,
+      "rival_gap_arcsec": 0.07902319509596653,
+      "position_only_rival_gap_arcsec": 0.22898482582684168,
+      "position_only_rival_east_north_arcsec": [
+        -0.5,
+        0.0
+      ],
+      "level_only_rival_gap_arcsec": 0.07902319509596653,
+      "level_only_rival_base_K_km_s": 16.85210535433724,
+      "criteria": {
+        "held_sample_size": true,
+        "held_accuracy": true,
+        "distinct_levels": 3,
+        "train_uniqueness_margin": false
+      },
+      "partitions": {
+        "fit": {
+          "full_count": 37,
+          "usable": 37,
+          "raw_position_error_equiv_arcsec": {
+            "median": 0.005849860244659268,
+            "p90": 0.010040381327711075,
+            "minimum": 0.0040459518358668956,
+            "maximum": 0.013603901909072739
+          },
+          "raw_signed_intensity_residual_K_km_s": {
+            "median": 0.02902365057847689,
+            "p90": 0.14195586597860696,
+            "minimum": -0.27844985082469975,
+            "maximum": 0.23742209490308852
+          },
+          "point_intensity_p90_to_p10_K_km_s": {
+            "median": 1.1458238779016199,
+            "p90": 1.6148940683802733,
+            "minimum": 0.5087333136346253,
+            "maximum": 3.214224790681584
+          },
+          "selected_levels_K_km_s": {
+            "31.25": 17,
+            "62.5": 15,
+            "125.0": 5
+          }
+        },
+        "held_east": {
+          "full_count": 17,
+          "usable": 17,
+          "raw_position_error_equiv_arcsec": {
+            "median": 0.006065579534529719,
+            "p90": 0.008199418734610456,
+            "minimum": 0.003878354331522311,
+            "maximum": 0.01446714010219799
+          },
+          "raw_signed_intensity_residual_K_km_s": {
+            "median": 0.04557192055123771,
+            "p90": 0.22216784430419806,
+            "minimum": -0.047435440140908725,
+            "maximum": 0.240176566643175
+          },
+          "point_intensity_p90_to_p10_K_km_s": {
+            "median": 1.0704070715868959,
+            "p90": 1.6335570529158552,
+            "minimum": 0.36847221026654253,
+            "maximum": 2.177330338487092
+          },
+          "selected_levels_K_km_s": {
+            "31.25": 10,
+            "62.5": 6,
+            "125.0": 1
+          }
+        },
+        "held_west": {
+          "full_count": 9,
+          "usable": 9,
+          "raw_position_error_equiv_arcsec": {
+            "median": 0.004361304327505748,
+            "p90": 0.009175012902015897,
+            "minimum": 0.0023411560837166825,
+            "maximum": 0.010768910365652966
+          },
+          "raw_signed_intensity_residual_K_km_s": {
+            "median": -0.0059906256840225325,
+            "p90": 0.09735783128295844,
+            "minimum": -0.06371613317751468,
+            "maximum": 0.15338564051018544
+          },
+          "point_intensity_p90_to_p10_K_km_s": {
+            "median": 0.7482130847290414,
+            "p90": 2.9971808400893387,
+            "minimum": 0.42055589000516846,
+            "maximum": 5.830810517938836
+          },
+          "selected_levels_K_km_s": {
+            "31.25": 7,
+            "62.5": 2
+          }
+        }
+      }
+    }
+  }
+}

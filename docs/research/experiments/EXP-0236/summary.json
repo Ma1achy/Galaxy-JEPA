@@ -1,0 +1,1969 @@
+{
+  "hashes": {
+    "preregistration": "7137736d21c9d6ce50cb8431bc4257bcd8e557c3077aecad1ed4cc9c80d64e4b",
+    "solver": "cefebea10b621ba04985d0d38deb452751987665ae502ad70fb3473ac9873e9b"
+  },
+  "selected_quantile": null,
+  "trials": {
+    "0.9": [
+      {
+        "case": "clean",
+        "seed": 2601,
+        "true_position": [
+          1.63,
+          -0.061
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          50.0,
+          100.0,
+          50.0,
+          12.5,
+          25.0,
+          25.0,
+          100.0,
+          100.0,
+          50.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          25.0,
+          50.0,
+          25.0,
+          12.5,
+          100.0,
+          100.0,
+          50.0
+        ],
+        "positive": true,
+        "position_error": 0.03310589071449352,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            1.6,
+            -0.075
+          ],
+          "base": 6.25,
+          "score": 0.03961192963268294,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                2.0,
+                0.15
+              ],
+              "base": 8.0,
+              "score": 0.5554628380181945,
+              "gap": 0.5158509083855116
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.6,
+                -0.075
+              ],
+              "base": 13.5,
+              "score": 0.06478348626915083,
+              "gap": 0.02517155663646789
+            }
+          ]
+        }
+      },
+      {
+        "case": "winged_noise",
+        "seed": 2602,
+        "true_position": [
+          -0.92,
+          0.083
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          31.25,
+          125.0,
+          31.25,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          15.625,
+          31.25,
+          62.5,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          62.5,
+          31.25,
+          125.0
+        ],
+        "positive": true,
+        "position_error": 0.021540659228538036,
+        "all_assignments_correct": false,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -0.9,
+            0.075
+          ],
+          "base": 8.0,
+          "score": 0.03562218226504917,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            8.0,
+            16.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.3,
+                -0.15
+              ],
+              "base": 10.0,
+              "score": 0.6174471916156696,
+              "gap": 0.5818250093506204
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -0.9,
+                0.075
+              ],
+              "base": 15.625,
+              "score": 0.0366707422295325,
+              "gap": 0.001048559964483331
+            }
+          ]
+        }
+      },
+      {
+        "case": "grid_edge",
+        "seed": 2603,
+        "true_position": [
+          4.77,
+          -0.149
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          25.0,
+          100.0,
+          50.0,
+          25.0,
+          12.5,
+          50.0,
+          100.0,
+          50.0,
+          50.0,
+          12.5,
+          25.0,
+          25.0,
+          100.0,
+          100.0,
+          50.0,
+          50.0,
+          25.0,
+          25.0,
+          100.0,
+          12.5,
+          100.0
+        ],
+        "positive": true,
+        "position_error": 0.030016662039607518,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            4.8,
+            -0.15
+          ],
+          "base": 6.25,
+          "score": 0.04503490834614525,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                4.4,
+                0.075
+              ],
+              "base": 8.0,
+              "score": 0.6538113354898974,
+              "gap": 0.6087764271437522
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                4.8,
+                -0.15
+              ],
+              "base": 13.5,
+              "score": 0.064115842278899,
+              "gap": 0.019080933932753744
+            }
+          ]
+        }
+      },
+      {
+        "case": "shared_levels",
+        "seed": 2604,
+        "true_position": [
+          -1.31,
+          0.0
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          100.0,
+          50.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          100.0,
+          100.0,
+          25.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "positive": true,
+        "position_error": 0.010000000000000009,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -1.3,
+            0.0
+          ],
+          "base": 6.25,
+          "score": 0.029133422710807332,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": true,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5,
+            25.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.8,
+                0.075
+              ],
+              "base": 13.5,
+              "score": 0.6240449504068052,
+              "gap": 0.5949115276959979
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.3,
+                0.0
+              ],
+              "base": 24.0,
+              "score": 0.040213667058662965,
+              "gap": 0.011080244347855633
+            }
+          ]
+        }
+      },
+      {
+        "case": "duplicate",
+        "seed": 2605,
+        "true_position": [
+          0.0,
+          0.0
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          12.5,
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          50.0,
+          100.0,
+          100.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          50.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": true,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -3.8,
+            0.0
+          ],
+          "base": 6.25,
+          "score": 0.020483809880784715,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": true,
+            "held_radial_accuracy": true,
+            "spatial_margin": false,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                3.8,
+                0.0
+              ],
+              "base": 6.25,
+              "score": 0.020645607555846626,
+              "gap": 0.00016179767506191087
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -3.8,
+                0.0
+              ],
+              "base": 13.5,
+              "score": 0.03956746761890315,
+              "gap": 0.01908365773811844
+            }
+          ]
+        }
+      },
+      {
+        "case": "wrong_family",
+        "seed": 2606,
+        "true_position": [
+          0.65,
+          0.075
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          25.0,
+          25.0,
+          100.0,
+          50.0,
+          17.0,
+          50.0,
+          100.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          17.0,
+          100.0,
+          50.0,
+          50.0,
+          12.5,
+          25.0,
+          100.0,
+          25.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.7,
+            0.075
+          ],
+          "base": 13.5,
+          "score": 0.1029387127148204,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            13.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.3,
+                -0.15
+              ],
+              "base": 13.5,
+              "score": 0.603586519388719,
+              "gap": 0.5006478066738986
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.7,
+                0.075
+              ],
+              "base": 6.25,
+              "score": 0.10846487790538685,
+              "gap": 0.005526165190566451
+            }
+          ]
+        }
+      },
+      {
+        "case": "geometry_null",
+        "seed": 2607,
+        "true_position": [
+          0.6,
+          -0.075
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          62.5,
+          31.25,
+          31.25,
+          125.0,
+          125.0,
+          62.5,
+          15.625,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          31.25,
+          125.0,
+          62.5,
+          62.5,
+          31.25,
+          15.625,
+          31.25,
+          125.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.6,
+            0.0
+          ],
+          "base": 11.49425287356322,
+          "score": 0.4692798144558441,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": false,
+            "spatial_margin": true,
+            "radiometric_margin": true
+          },
+          "equivalent_fit_bases": [
+            11.49425287356322,
+            11.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.1,
+                0.15
+              ],
+              "base": 11.49425287356322,
+              "score": 1.8204117705861167,
+              "gap": 1.3511319561302726
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.6,
+                0.0
+              ],
+              "base": 12.396951065259582,
+              "score": 0.517229038073048,
+              "gap": 0.047949223617203884
+            }
+          ]
+        }
+      },
+      {
+        "case": "minority_geometry_null",
+        "seed": 2608,
+        "true_position": [
+          0.84,
+          0.02
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          125.0,
+          125.0,
+          62.5,
+          62.5,
+          15.625,
+          31.25,
+          31.25,
+          62.5,
+          31.25,
+          15.625,
+          125.0,
+          62.5,
+          31.25,
+          125.0,
+          125.0,
+          62.5,
+          31.25,
+          15.625,
+          31.25,
+          125.0,
+          62.5
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": true,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.8,
+            0.0
+          ],
+          "base": 15.625,
+          "score": 0.05466668205350917,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": false,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            15.625
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.3,
+                0.075
+              ],
+              "base": 10.0,
+              "score": 0.6019832856370655,
+              "gap": 0.5473166035835563
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.8,
+                0.0
+              ],
+              "base": 8.0,
+              "score": 0.05629475781718396,
+              "gap": 0.0016280757636747897
+            }
+          ]
+        }
+      }
+    ],
+    "0.75": [
+      {
+        "case": "clean",
+        "seed": 2601,
+        "true_position": [
+          1.63,
+          -0.061
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          50.0,
+          100.0,
+          50.0,
+          12.5,
+          25.0,
+          25.0,
+          100.0,
+          100.0,
+          50.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          25.0,
+          50.0,
+          25.0,
+          12.5,
+          100.0,
+          100.0,
+          50.0
+        ],
+        "positive": true,
+        "position_error": 0.03310589071449352,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            1.6,
+            -0.075
+          ],
+          "base": 6.25,
+          "score": 0.03340466496529751,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                2.0,
+                0.15
+              ],
+              "base": 8.0,
+              "score": 0.415676238704715,
+              "gap": 0.38227157373941745
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.6,
+                -0.075
+              ],
+              "base": 13.5,
+              "score": 0.05547405760794146,
+              "gap": 0.022069392642643952
+            }
+          ]
+        }
+      },
+      {
+        "case": "winged_noise",
+        "seed": 2602,
+        "true_position": [
+          -0.92,
+          0.083
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          31.25,
+          125.0,
+          31.25,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          15.625,
+          31.25,
+          62.5,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          62.5,
+          31.25,
+          125.0
+        ],
+        "positive": true,
+        "position_error": 0.021540659228538036,
+        "all_assignments_correct": false,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -0.9,
+            0.075
+          ],
+          "base": 8.0,
+          "score": 0.028027419929911347,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            8.0,
+            16.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.4,
+                0.15
+              ],
+              "base": 8.0,
+              "score": 0.4880905444062839,
+              "gap": 0.46006312447637254
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -0.9,
+                0.075
+              ],
+              "base": 15.625,
+              "score": 0.03003301716608607,
+              "gap": 0.0020055972361747235
+            }
+          ]
+        }
+      },
+      {
+        "case": "grid_edge",
+        "seed": 2603,
+        "true_position": [
+          4.77,
+          -0.149
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          25.0,
+          100.0,
+          50.0,
+          25.0,
+          12.5,
+          50.0,
+          100.0,
+          50.0,
+          50.0,
+          12.5,
+          25.0,
+          25.0,
+          100.0,
+          100.0,
+          50.0,
+          50.0,
+          25.0,
+          25.0,
+          100.0,
+          12.5,
+          100.0
+        ],
+        "positive": true,
+        "position_error": 0.030016662039607518,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            4.8,
+            -0.15
+          ],
+          "base": 6.25,
+          "score": 0.032511510744113535,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                4.4,
+                0.075
+              ],
+              "base": 6.25,
+              "score": 0.4894853589044324,
+              "gap": 0.4569738481603189
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                4.8,
+                -0.15
+              ],
+              "base": 13.5,
+              "score": 0.05390638115154128,
+              "gap": 0.021394870407427748
+            }
+          ]
+        }
+      },
+      {
+        "case": "shared_levels",
+        "seed": 2604,
+        "true_position": [
+          -1.31,
+          0.0
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          100.0,
+          50.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          100.0,
+          100.0,
+          25.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "positive": true,
+        "position_error": 0.010000000000000009,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -1.3,
+            0.0
+          ],
+          "base": 6.25,
+          "score": 0.019885352923385072,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": true,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5,
+            25.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -0.8,
+                0.0
+              ],
+              "base": 11.49425287356322,
+              "score": 0.4876151835862724,
+              "gap": 0.46772983066288737
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.3,
+                0.0
+              ],
+              "base": 24.0,
+              "score": 0.03242373910304613,
+              "gap": 0.012538386179661055
+            }
+          ]
+        }
+      },
+      {
+        "case": "duplicate",
+        "seed": 2605,
+        "true_position": [
+          0.0,
+          0.0
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          12.5,
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          50.0,
+          100.0,
+          100.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          50.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": true,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            3.8,
+            0.0
+          ],
+          "base": 6.25,
+          "score": 0.015098508571418676,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": true,
+            "held_radial_accuracy": true,
+            "spatial_margin": false,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -3.8,
+                0.0
+              ],
+              "base": 6.25,
+              "score": 0.015246114279730156,
+              "gap": 0.00014760570831147922
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                3.8,
+                0.0
+              ],
+              "base": 13.5,
+              "score": 0.032598140460735885,
+              "gap": 0.01749963188931721
+            }
+          ]
+        }
+      },
+      {
+        "case": "wrong_family",
+        "seed": 2606,
+        "true_position": [
+          0.65,
+          0.075
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          25.0,
+          25.0,
+          100.0,
+          50.0,
+          17.0,
+          50.0,
+          100.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          17.0,
+          100.0,
+          50.0,
+          50.0,
+          12.5,
+          25.0,
+          100.0,
+          25.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.7,
+            0.075
+          ],
+          "base": 13.5,
+          "score": 0.09323044560580046,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            13.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.3,
+                -0.15
+              ],
+              "base": 8.0,
+              "score": 0.42448267047500354,
+              "gap": 0.3312522248692031
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.7,
+                0.075
+              ],
+              "base": 6.25,
+              "score": 0.10178707008745065,
+              "gap": 0.00855662448165019
+            }
+          ]
+        }
+      },
+      {
+        "case": "geometry_null",
+        "seed": 2607,
+        "true_position": [
+          0.6,
+          -0.075
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          62.5,
+          31.25,
+          31.25,
+          125.0,
+          125.0,
+          62.5,
+          15.625,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          31.25,
+          125.0,
+          62.5,
+          62.5,
+          31.25,
+          15.625,
+          31.25,
+          125.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.6,
+            -0.075
+          ],
+          "base": 13.5,
+          "score": 0.34240888292377636,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": false,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            13.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.2,
+                0.15
+              ],
+              "base": 8.0,
+              "score": 0.6397692166158913,
+              "gap": 0.2973603336921149
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.6,
+                -0.075
+              ],
+              "base": 6.25,
+              "score": 0.35893272150748196,
+              "gap": 0.016523838583705597
+            }
+          ]
+        }
+      },
+      {
+        "case": "minority_geometry_null",
+        "seed": 2608,
+        "true_position": [
+          0.84,
+          0.02
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          125.0,
+          125.0,
+          62.5,
+          62.5,
+          15.625,
+          31.25,
+          31.25,
+          62.5,
+          31.25,
+          15.625,
+          125.0,
+          62.5,
+          31.25,
+          125.0,
+          125.0,
+          62.5,
+          31.25,
+          15.625,
+          31.25,
+          125.0,
+          62.5
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.8,
+            0.0
+          ],
+          "base": 8.0,
+          "score": 0.04652785054959936,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": false,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            8.0,
+            16.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.3,
+                0.0
+              ],
+              "base": 8.0,
+              "score": 0.38172269324605335,
+              "gap": 0.335194842696454
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.8,
+                0.0
+              ],
+              "base": 15.625,
+              "score": 0.04744794282536678,
+              "gap": 0.0009200922757674201
+            }
+          ]
+        }
+      }
+    ],
+    "0.5": [
+      {
+        "case": "clean",
+        "seed": 2601,
+        "true_position": [
+          1.63,
+          -0.061
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          50.0,
+          100.0,
+          50.0,
+          12.5,
+          25.0,
+          25.0,
+          100.0,
+          100.0,
+          50.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          25.0,
+          50.0,
+          25.0,
+          12.5,
+          100.0,
+          100.0,
+          50.0
+        ],
+        "positive": true,
+        "position_error": 0.03310589071449352,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            1.6,
+            -0.075
+          ],
+          "base": 6.25,
+          "score": 0.02340523840130221,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                2.0,
+                0.15
+              ],
+              "base": 13.5,
+              "score": 0.27248322775761114,
+              "gap": 0.24907798935630893
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.6,
+                -0.075
+              ],
+              "base": 13.5,
+              "score": 0.03434994213218752,
+              "gap": 0.01094470373088531
+            }
+          ]
+        }
+      },
+      {
+        "case": "winged_noise",
+        "seed": 2602,
+        "true_position": [
+          -0.92,
+          0.083
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          31.25,
+          125.0,
+          31.25,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          15.625,
+          31.25,
+          62.5,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          62.5,
+          31.25,
+          125.0
+        ],
+        "positive": true,
+        "position_error": 0.021540659228538036,
+        "all_assignments_correct": false,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -0.9,
+            0.075
+          ],
+          "base": 8.0,
+          "score": 0.016536947067168843,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            8.0,
+            16.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.3,
+                -0.15
+              ],
+              "base": 13.5,
+              "score": 0.33855758574904676,
+              "gap": 0.3220206386818779
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -0.9,
+                0.075
+              ],
+              "base": 15.625,
+              "score": 0.020054569278105453,
+              "gap": 0.00351762221093661
+            }
+          ]
+        }
+      },
+      {
+        "case": "grid_edge",
+        "seed": 2603,
+        "true_position": [
+          4.77,
+          -0.149
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          25.0,
+          100.0,
+          50.0,
+          25.0,
+          12.5,
+          50.0,
+          100.0,
+          50.0,
+          50.0,
+          12.5,
+          25.0,
+          25.0,
+          100.0,
+          100.0,
+          50.0,
+          50.0,
+          25.0,
+          25.0,
+          100.0,
+          12.5,
+          100.0
+        ],
+        "positive": true,
+        "position_error": 0.030016662039607518,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            4.8,
+            -0.15
+          ],
+          "base": 12.396951065259582,
+          "score": 0.0210455968459788,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                4.4,
+                0.075
+              ],
+              "base": 6.25,
+              "score": 0.33554785242221385,
+              "gap": 0.31450225557623507
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                4.8,
+                -0.15
+              ],
+              "base": 13.5,
+              "score": 0.03142393452838714,
+              "gap": 0.01037833768240834
+            }
+          ]
+        }
+      },
+      {
+        "case": "shared_levels",
+        "seed": 2604,
+        "true_position": [
+          -1.31,
+          0.0
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          100.0,
+          50.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          100.0,
+          100.0,
+          25.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "positive": true,
+        "position_error": 0.010000000000000009,
+        "all_assignments_correct": true,
+        "pass": false,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -1.3,
+            0.0
+          ],
+          "base": 6.25,
+          "score": 0.012221790692028778,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": true,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5,
+            25.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.8,
+                0.075
+              ],
+              "base": 12.396951065259582,
+              "score": 0.3268652878010352,
+              "gap": 0.3146434971090064
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -1.3,
+                0.0
+              ],
+              "base": 24.0,
+              "score": 0.02503084445271581,
+              "gap": 0.012809053760687032
+            }
+          ]
+        }
+      },
+      {
+        "case": "duplicate",
+        "seed": 2605,
+        "true_position": [
+          0.0,
+          0.0
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          12.5,
+          50.0,
+          25.0,
+          100.0,
+          100.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          50.0,
+          100.0,
+          100.0,
+          25.0,
+          12.5,
+          50.0,
+          25.0,
+          50.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": true,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            -3.8,
+            0.0
+          ],
+          "base": 6.25,
+          "score": 0.010386447470839154,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": true,
+            "held_radial_accuracy": true,
+            "spatial_margin": false,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            6.25,
+            12.396951065259582,
+            12.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                3.8,
+                0.0
+              ],
+              "base": 6.25,
+              "score": 0.010586618513078397,
+              "gap": 0.00020017104223924234
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                -3.8,
+                0.0
+              ],
+              "base": 13.5,
+              "score": 0.028084816198748207,
+              "gap": 0.01769836872790905
+            }
+          ]
+        }
+      },
+      {
+        "case": "wrong_family",
+        "seed": 2606,
+        "true_position": [
+          0.65,
+          0.075
+        ],
+        "true_base": 12.5,
+        "true_levels": [
+          100.0,
+          25.0,
+          25.0,
+          100.0,
+          50.0,
+          17.0,
+          50.0,
+          100.0,
+          50.0,
+          100.0,
+          25.0,
+          25.0,
+          50.0,
+          17.0,
+          100.0,
+          50.0,
+          50.0,
+          12.5,
+          25.0,
+          100.0,
+          25.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.6,
+            0.075
+          ],
+          "base": 13.5,
+          "score": 0.0640998932293391,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            13.5
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.0,
+                -0.15
+              ],
+              "base": 8.0,
+              "score": 0.29374691309730605,
+              "gap": 0.22964701986796696
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.6,
+                0.075
+              ],
+              "base": 6.25,
+              "score": 0.07867244567891422,
+              "gap": 0.01457255244957513
+            }
+          ]
+        }
+      },
+      {
+        "case": "geometry_null",
+        "seed": 2607,
+        "true_position": [
+          0.6,
+          -0.075
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          62.5,
+          31.25,
+          31.25,
+          125.0,
+          125.0,
+          62.5,
+          15.625,
+          125.0,
+          62.5,
+          15.625,
+          62.5,
+          125.0,
+          31.25,
+          31.25,
+          125.0,
+          62.5,
+          62.5,
+          31.25,
+          15.625,
+          31.25,
+          125.0
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.4,
+            0.075
+          ],
+          "base": 10.0,
+          "score": 0.21332534183832141,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": false,
+            "spatial_margin": false,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            10.0
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.9,
+                0.0
+              ],
+              "base": 10.0,
+              "score": 0.2210759182172653,
+              "gap": 0.007750576378943885
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.4,
+                0.075
+              ],
+              "base": 12.396951065259582,
+              "score": 0.24313441686753046,
+              "gap": 0.029809075029209042
+            }
+          ]
+        }
+      },
+      {
+        "case": "minority_geometry_null",
+        "seed": 2608,
+        "true_position": [
+          0.84,
+          0.02
+        ],
+        "true_base": 15.625,
+        "true_levels": [
+          125.0,
+          125.0,
+          62.5,
+          62.5,
+          15.625,
+          31.25,
+          31.25,
+          62.5,
+          31.25,
+          15.625,
+          125.0,
+          62.5,
+          31.25,
+          125.0,
+          125.0,
+          62.5,
+          31.25,
+          15.625,
+          31.25,
+          125.0,
+          62.5
+        ],
+        "positive": false,
+        "position_error": null,
+        "all_assignments_correct": false,
+        "pass": true,
+        "result": {
+          "status": "abstain",
+          "east_north_arcsec": [
+            0.8,
+            0.0
+          ],
+          "base": 16.85210535433724,
+          "score": 0.03406633444365688,
+          "criteria": {
+            "finite_all_shapes": true,
+            "held_support": true,
+            "distinct_fit_levels": true,
+            "grade_every_shape": false,
+            "held_radial_accuracy": true,
+            "spatial_margin": true,
+            "radiometric_margin": false
+          },
+          "equivalent_fit_bases": [
+            16.85210535433724
+          ],
+          "held_distinguishes_fit_equivalence": [],
+          "spatial_alternatives": [
+            {
+              "east_north_arcsec": [
+                1.3,
+                0.075
+              ],
+              "base": 8.0,
+              "score": 0.3011065383003467,
+              "gap": 0.26704020385668986
+            }
+          ],
+          "level_alternatives": [
+            {
+              "east_north_arcsec": [
+                0.8,
+                0.0
+              ],
+              "base": 15.625,
+              "score": 0.03491980927235504,
+              "gap": 0.0008534748286981586
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "reserved_status": "unopened_development_gate_failed",
+  "observational_status": "unopened_development_gate_failed"
+}

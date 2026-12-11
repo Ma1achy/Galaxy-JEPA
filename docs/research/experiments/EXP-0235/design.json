@@ -1,0 +1,12 @@
+{
+  "state": "locked aligned CPU transfer and uploaded-buffer specification, no device launch",
+  "baseline_experiment": "EXP-0231 exact face-on nominal screen comparison with same depth-order/null, metadata and owned synthetic scene only",
+  "scope": {"eye_scene_z": -4, "requested_common_psf_fwhm_arcsec":0.30, "detector_phase_xy_arcsec":[0,0], "infinite_veil_tau":1.15, "zero_opacity_control":true, "orthographic_linear":true},
+  "historical_source_revision_short": "3f2a2d7",
+  "historical_channel_policy": "linear parity present_mode=0, archetype 0 Gaussian diagnostic for both pure emitters and zero-RGB absorber; no textures, scatter, source recoloring, same material and unit k in RGB; no physical H II identity claim",
+  "packing": {"role_ids":{"veil":0,"emission_start":1}, "projected_record_stride":80, "tile_entry_stride":8, "viewport_size_xy":[401,401], "native_pixel_spacing_arcsec":0.025, "radius_sigma":8.0, "tile_size_px":16, "tile_capacity":4096, "emitter_x_kernel_sigma_arcsec":0.025, "emitter_z_sigma_scene_units":0.0125, "emitter_depth_quadrature_points":5},
+  "camera": {"mode":"orthographic orbit", "world_to_view_rotation_diagonal":[1,-1,-1], "axis_warning":"flip native y on readback; fixed x zero is the EXP-0231 world reference"},
+  "ownership": "one shared screen owner packed once, no 3D extinction atlas or per-sheet copy; every source node emitter has kappa=0, separate IDs and z-only changes between crossover and fixed-order; clear changes only screen opacity halfword",
+  "acceptance": {"min_abs_log_ratio":0.22314355131420976,"analytic_exact_to_packed_same_source_normalized_l1_ceiling":0.025,"historical_to_same_packed_finite_source_l1_ceiling":0.01,"positive_cut_pixel_support_required":true,"fixed_sky_cut_profiles_must_preserve_sign_swap_vs_null":true,"unculled_fixed_tile_membership":true},
+  "notes": "CPU baseline criteria concern a predeclared isolated alignment witness; launch only after separate native authorization; EXP-0234 off-axis/shared-material sensitivity outside scope"
+}

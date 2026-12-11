@@ -1,0 +1,7 @@
+{
+  "observed_width_and_offset_gate_unchanged": true,
+  "exp0224_decision_sha256": "27fe4697ffc3ddd4ef9a2258253f8512401ef1bc213692b59ee258a381f75457",
+  "exp0227_context_sha256": "5700eba5aaa2212e40c0ed9e5cc0b8e0cd2bd0abaee3652340dbe51c87d14cef",
+  "observed_profiles_read_or_fit_in_exp0231": false,
+  "observed_decision": "unsupported: DF2 does not have two valid single-ridge cuts"
+}

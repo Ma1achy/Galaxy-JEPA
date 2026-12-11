@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0228",
+  "experiment": "EXP-0237",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2349,14 +2349,15 @@
     {
       "id": "verify-native-sparse-tile-selector",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "design-production-overflow-selection"
       ],
       "action": "Exercise isolated compiled clean stock sparse passes, one-failure global fallback, actual 31/210 pressure inputs and parity between 20-byte and 8-byte stream layouts before timing.",
       "artifacts": [
         "docs/research/experiments/EXP-0222/README.md",
-        "docs/research/experiments/EXP-0226/README.md"
+        "docs/research/experiments/EXP-0226/README.md",
+        "docs/research/experiments/EXP-0228/README.md"
       ]
     },
     {
@@ -2376,37 +2377,103 @@
     {
       "id": "test-bounded-finite-dust-cache",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-budgeted-native-texture-rays"
       ],
       "action": "Evaluate a budget-compatible cached material description on held owners and fixed finite segments. Retain orientation, native material and phase provenance.",
       "artifacts": [
-        "docs/research/experiments/EXP-0229/README.md"
+        "docs/research/experiments/EXP-0229/README.md",
+        "docs/research/experiments/EXP-0230/README.md"
       ]
     },
     {
       "id": "build-scene-space-ridge-controls",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-competing-resolved-ridge-models"
       ],
       "action": "Use existing physical components and instrument transfer to test an explicit scene-space geometry against a same-envelope null and fixed adjacent cuts.",
       "artifacts": [
-        "docs/research/experiments/EXP-0227/README.md"
+        "docs/research/experiments/EXP-0227/README.md",
+        "docs/research/experiments/EXP-0231/README.md",
+        "docs/research/experiments/EXP-0234/README.md",
+        "docs/research/experiments/EXP-0235/README.md"
       ]
     },
     {
       "id": "test-held-paws-contour-registration",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "register-independent-paws-vector-anchors"
       ],
       "action": "Test whether fixed published contours can be registered within a native beam using predeclared intensity levels, held detached shapes and the existing admitted crop.",
       "artifacts": [
-        "docs/research/experiments/EXP-0225/README.md"
+        "docs/research/experiments/EXP-0225/README.md",
+        "docs/research/experiments/EXP-0232/README.md"
+      ]
+    },
+    {
+      "id": "replay-native-two-ridge-transfer",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "build-scene-space-ridge-controls"
+      ],
+      "action": "Use the pinned historical pure-emission and one-owner extinction fixture, verify exact no-dust and restoration, and measure finite same-source transport against fixed CPU controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0235/README.md"
+      ]
+    },
+    {
+      "id": "prepare-opt-in-production-overflow",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "verify-native-sparse-tile-selector"
+      ],
+      "action": "Prepare the packed selector as one isolated opt-in production patch, including resource lifecycle and complete fallback. Use exact native validation before subsequent S1\u2013S6 timing.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0228/README.md"
+      ]
+    },
+    {
+      "id": "test-stratified-held-paws-level-uniqueness",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "test-held-paws-contour-registration"
+      ],
+      "action": "Use fresh independent controls to determine whether stratified level fit avoids the demonstrated nonuniqueness. Keep exact footprint and no topology scoring.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0232/README.md",
+        "docs/research/experiments/EXP-0236/README.md"
+      ]
+    },
+    {
+      "id": "test-positive-scale-filtered-opacity-fields",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "test-bounded-finite-dust-cache"
+      ],
+      "action": "Evaluate a view-independent, conserved, at-most-two-positive-field opacity mixture against a fixed scale-filtered numerical reference, independently measuring the filtering approximation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0230/README.md"
+      ]
+    },
+    {
+      "id": "test-subpixel-contour-geometry",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-stratified-held-paws-level-uniqueness"
+      ],
+      "action": "Preregister separate subpixel geometric inference and radiometric level uniqueness. Verify fresh held manufactured controls before considering admitted data.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0236/README.md"
       ]
     }
   ]
