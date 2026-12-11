@@ -200,6 +200,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0198 | Orion Bar independent fixed-window spectral quotients. | All sixteen guarded ranges return exact coverage and hashes. Measured line-window ratios retain blend and grating uncertainty. [Report](experiments/EXP-0198/README.md) |
 | EXP-0199 | Local ridge prominence under heterogeneous background injections. | Local eligibility removes development false joins while lowering held patch attachment recovery. [Report](experiments/EXP-0199/README.md) |
 | EXP-0200 | Finite opacity through native LOD split records. | Equal optical budgets and corrected covariance do not preserve held finite-ray transmissions. [Report](experiments/EXP-0200/README.md) |
+| EXP-0201 | Conservative tile-cone candidates for finite native opacity rays. | All candidate layouts preserve exact hit sets. The 16 px covariance index reduces exact intersection tests in both captured workloads. GPU timing remains pending. [Report](experiments/EXP-0201/README.md) |
+| EXP-0202 | Isolated repair for faint LOD amplitude conversion. | Paired local conversion preserves very faint packed luminosity and removes false native emission in fixed tests. Exact full-scene stock repeatability fails before the candidate test. [Report](experiments/EXP-0202/README.md) |
+| EXP-0203 | Orion Bar line-profile identifiability. | A published [Fe II] component improves Brγ fits. Structured residuals and calibration uncertainty leave extinction unestablished. [Report](experiments/EXP-0203/README.md) |
+| EXP-0204 | Faint LOD exposure at default and low root budgets. | No root offers in 90 centred default poses. Four below-cutoff split offers occur across 18 supplementary low-budget poses. [Report](experiments/EXP-0204/README.md) |
 
 ## Other negative or invalid results from the takeover
 

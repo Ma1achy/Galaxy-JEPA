@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0202",
+  "experiment": "EXP-0206",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2047,25 +2047,87 @@
     {
       "id": "test-lod-small-amplitude-repair",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-native-lod-sentinel-radiative-leakage"
       ],
       "action": "Compare isolated inverse-only and paired LOD-only conversion with exact native restoration, separating geometric changes and checking visible and faint amplitudes.",
       "artifacts": [
-        "docs/research/experiments/EXP-0197/README.md"
+        "docs/research/experiments/EXP-0197/README.md",
+        "docs/research/experiments/EXP-0202/README.md"
       ]
     },
     {
       "id": "assess-orion-line-profile-identifiability",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-admitted-orion-line-windows"
       ],
       "action": "Assess physically legitimate line profiles and uncertainty while keeping exact aperture, vacuum labels and verified input windows fixed.",
       "artifacts": [
-        "docs/research/experiments/EXP-0198/README.md"
+        "docs/research/experiments/EXP-0198/README.md",
+        "docs/research/experiments/EXP-0203/README.md"
+      ]
+    },
+    {
+      "id": "size-conservative-opacity-candidates",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "recover-fine-opacity-post-lod-ownership"
+      ],
+      "action": "Validate conservative tile support and exact finite ray ownership on the captured point and diffuse ray fixtures.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0201/README.md"
+      ]
+    },
+    {
+      "id": "census-faint-root-lod-exposure",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "test-lod-small-amplitude-repair"
+      ],
+      "action": "Measure packed and CPU-offered split exposure for the fixed default and supplementary low-budget panels.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0204/README.md"
+      ]
+    },
+    {
+      "id": "screen-orion-imaging-footprint",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "assess-orion-line-profile-identifiability"
+      ],
+      "action": "Audit metadata admission, calibration and exact byte costs for a fixed matched Orion Bar imaging strip.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0203/README.md"
+      ]
+    },
+    {
+      "id": "trace-full-scene-repeatability",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "test-lod-small-amplitude-repair"
+      ],
+      "action": "Find the first differing native stage on stock full-scene A/A, including tile admission, sorted members and subsequent scene composition.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0202/README.md"
+      ]
+    },
+    {
+      "id": "time-native-finite-opacity-indexes",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "size-conservative-opacity-candidates"
+      ],
+      "action": "Validate identical finite kernels and ownership against same-device brute force before measuring native alternatives in the exclusive GPU slot.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0201/README.md"
       ]
     }
   ]

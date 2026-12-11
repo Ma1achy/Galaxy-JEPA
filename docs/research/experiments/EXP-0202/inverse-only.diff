@@ -1,0 +1,16 @@
+--- a/web/src/shaders/photometric/splat-lod.wgsl
++++ b/web/src/shaders/photometric/splat-lod.wgsl
+@@ -48,9 +48,12 @@
+ }
+
+ fn inv_softplus_f32(y_in: f32) -> f32 {
+-  let y = max(y_in, 1e-6);
++  let y = max(y_in, 1e-37);
+   if (y > 20.0) {
+     return y;
+   }
++  if (y < 0.01) {
++    return log(y) + log(1.0 + y * (0.5 + y / 6.0));
++  }
+   return log(exp(y) - 1.0);
+ }

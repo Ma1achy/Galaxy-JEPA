@@ -1,0 +1,1052 @@
+[
+  {
+    "preset": "spiral",
+    "seed": 7,
+    "packedSha256": "2526096802e9142f21ce212c8a83a3202caece8382dd8c45ceb6166f1d6e4150",
+    "counts": {
+      "inputRoots": 8951,
+      "belowBandLogAmp": 21,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "spiral",
+    "seed": 628,
+    "packedSha256": "7be340c9a36a5f4edf9300143674d317696835b82452460fd33966e208a17f67",
+    "counts": {
+      "inputRoots": 8951,
+      "belowBandLogAmp": 25,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "spiral",
+    "seed": 941,
+    "packedSha256": "8c4d205dc543db6bc028db2156d61258f5d6c30da3b8b0548003ad306bf5e01a",
+    "counts": {
+      "inputRoots": 8951,
+      "belowBandLogAmp": 22,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "barred",
+    "seed": 7,
+    "packedSha256": "29c98932b8355f86b2e36aa8317603c93367a9ea6fbc101b28e4c9e440e6ae37",
+    "counts": {
+      "inputRoots": 9543,
+      "belowBandLogAmp": 17,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "barred",
+    "seed": 628,
+    "packedSha256": "5253a8fa08a483c53996d5939992595b215eafa70cf1b2be778e8f10b350f5a2",
+    "counts": {
+      "inputRoots": 9543,
+      "belowBandLogAmp": 24,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "barred",
+    "seed": 941,
+    "packedSha256": "f58cc4bbe19decf309bd97526693dd27d156b18c2f565e0d3504013ea7a92554",
+    "counts": {
+      "inputRoots": 9543,
+      "belowBandLogAmp": 21,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "flocculent",
+    "seed": 7,
+    "packedSha256": "31c99c7b0b4679e46a756262c4cea81fab38873c86d50873658404b0bc8cf13f",
+    "counts": {
+      "inputRoots": 8847,
+      "belowBandLogAmp": 21,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "flocculent",
+    "seed": 628,
+    "packedSha256": "55c5aa5f8249fb66c0fcaa6ffd53873477c9789e0d61850288321e7316e91424",
+    "counts": {
+      "inputRoots": 8847,
+      "belowBandLogAmp": 26,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "flocculent",
+    "seed": 941,
+    "packedSha256": "4f35277bf02a5ba315baad6fd05447c5605acc1d2bc39185c4f9918959f5e4a6",
+    "counts": {
+      "inputRoots": 8847,
+      "belowBandLogAmp": 22,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "elliptical",
+    "seed": 7,
+    "packedSha256": "044edd0b5a2beb7eb6ea51bbf3bdc9796126a0aceeac1210ff0ccd01ff12b744",
+    "counts": {
+      "inputRoots": 2906,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "elliptical",
+    "seed": 628,
+    "packedSha256": "27e094ba4fae2a5bf5ee11842242184eb4aeb3224600829f66394d0a13b04cb1",
+    "counts": {
+      "inputRoots": 2906,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "elliptical",
+    "seed": 941,
+    "packedSha256": "6335696c55dd088f4becab62e4e79ad39bd258828f8bf90526b4f347bb84d9dc",
+    "counts": {
+      "inputRoots": 2906,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "edge_on",
+    "seed": 7,
+    "packedSha256": "a853084ce805ee050f13a0f08aab9332d8fd3da8c4282c4704cb168f810ef05c",
+    "counts": {
+      "inputRoots": 9035,
+      "belowBandLogAmp": 20,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "edge_on",
+    "seed": 628,
+    "packedSha256": "e06710e31d3e802c7a458c949bf4615d1643b94322fbacbbea1270579a0a1309",
+    "counts": {
+      "inputRoots": 9035,
+      "belowBandLogAmp": 25,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "edge_on",
+    "seed": 941,
+    "packedSha256": "f4ca1cb824a73f01518688bcb646dd60dde45c3724c5a497ac625f1894337411",
+    "counts": {
+      "inputRoots": 9035,
+      "belowBandLogAmp": 22,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_disc_no_arms",
+    "seed": 7,
+    "packedSha256": "439cd76d32bef24441b352626ab5569f0e3c7ace8bbf51f7e2d34b6134eab736",
+    "counts": {
+      "inputRoots": 6425,
+      "belowBandLogAmp": 58,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_disc_no_arms",
+    "seed": 628,
+    "packedSha256": "964823d05efb6a48be3ad897450856107066eb5b807d97b1cecc3c4ae6604c4e",
+    "counts": {
+      "inputRoots": 6425,
+      "belowBandLogAmp": 56,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_disc_no_arms",
+    "seed": 941,
+    "packedSha256": "8a4ca4216ab1215dae73409d63d569a7f34d0627fd1ef42ab78238d07a03dbe0",
+    "counts": {
+      "inputRoots": 6425,
+      "belowBandLogAmp": 58,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_ringed",
+    "seed": 7,
+    "packedSha256": "85afb265907349f19bd2068c4801386070fe3f9f3166ca0e17a12fc022f369c0",
+    "counts": {
+      "inputRoots": 9284,
+      "belowBandLogAmp": 76,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_ringed",
+    "seed": 628,
+    "packedSha256": "2c4b7ab361b218040a378059e1eac9e442a586e097e34a8af633c2a790f7373d",
+    "counts": {
+      "inputRoots": 9284,
+      "belowBandLogAmp": 63,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_ringed",
+    "seed": 941,
+    "packedSha256": "37dedd6ebe2d25e1ca60e67f4e36b4f7e49df2622fd63d112ac0a34fa364811f",
+    "counts": {
+      "inputRoots": 9284,
+      "belowBandLogAmp": 69,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_dusty_spiral",
+    "seed": 7,
+    "packedSha256": "2aa4f2e3940d1ad63ab699da81b9190d6409c8680de70057e7087d92e43bdcad",
+    "counts": {
+      "inputRoots": 9009,
+      "belowBandLogAmp": 21,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_dusty_spiral",
+    "seed": 628,
+    "packedSha256": "a2ed88247e0a9d4816d1c276865268052fb848f410eb455f91a855226b6a9e58",
+    "counts": {
+      "inputRoots": 9009,
+      "belowBandLogAmp": 25,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "rosse_dusty_spiral",
+    "seed": 941,
+    "packedSha256": "a005db300b7832dd33a2c30ab09e9584a58874ce2a2cb08b79786425b187c361",
+    "counts": {
+      "inputRoots": 9009,
+      "belowBandLogAmp": 22,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "antennae_merger",
+    "seed": 7,
+    "packedSha256": "0f618e4e1c8f2747a3dab1c524244fe82a208e7dd59867a4feb8c9ffe7a55f09",
+    "counts": {
+      "inputRoots": 14792,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "antennae_merger",
+    "seed": 628,
+    "packedSha256": "2b074f322c61bd14aa0cf6b8ba4052ca5a5548d0381adbe909883cbcc91fba88",
+    "counts": {
+      "inputRoots": 14792,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "antennae_merger",
+    "seed": 941,
+    "packedSha256": "f4880a3c71e8298542cb942a4105bce6477ce860c143309d133443eec4b2b709",
+    "counts": {
+      "inputRoots": 14792,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "tng_centaurus_a",
+    "seed": 7,
+    "packedSha256": "9526c95fdc46faeffdc64c32661dcd0859ceacebf0aae0cdde5de4346f4d6b45",
+    "counts": {
+      "inputRoots": 6815,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "tng_centaurus_a",
+    "seed": 628,
+    "packedSha256": "92e8e35c0301ba2ecccf94b05f75387d7ff88d7429c81168f1cc3ef2e156e0ec",
+    "counts": {
+      "inputRoots": 6815,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  },
+  {
+    "preset": "tng_centaurus_a",
+    "seed": 941,
+    "packedSha256": "ef868848c63fe5e3cabfd2761bd2187f2e56c1d31c5020c272b32a35abb02a6c",
+    "counts": {
+      "inputRoots": 6815,
+      "belowBandLogAmp": 0,
+      "sentinel": 0,
+      "belowBandWithOpacity": 0,
+      "geometricClassEligible": 0,
+      "eligibleBelowBandLogAmp": 0,
+      "eligibleSentinel": 0,
+      "eligibleBelowBandWithOpacity": 0
+    },
+    "poses": [
+      {
+        "zoom": 1,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 8,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      },
+      {
+        "zoom": 48,
+        "totalTasks": 0,
+        "rootTasks": 0,
+        "belowBandRootTasks": 0
+      }
+    ]
+  }
+]

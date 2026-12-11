@@ -11,7 +11,7 @@ sh "$plan/replay.sh" "$worktree" "$obs" "$design" "$cache"
 (cd "$here" && shasum -a 256 -c manifest.sha256)
 raw="${ORION_EXP0198_RAW:-$here/local-raw}"
 if [ ! -f "$raw/00-G140H-SCI.bin" ]; then
-    raw="$workspace/.worktrees/s0-splats/datasets/splat_realism_bench/iteration16_takeover/exp0198-orion-ranges"
+    raw="$worktree/datasets/splat_realism_bench/iteration16_takeover/exp0198-orion-ranges"
 fi
 if [ -f "$raw/00-G140H-SCI.bin" ]; then
     export ORION_EXP0198_RAW="$raw"
