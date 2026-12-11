@@ -38,6 +38,10 @@ steps:
       Use justified fine astrophysical observations, simulations, and analytic
       cases in regime C. Record unavailable evidence and keep evidence regimes
       separate from historical render Modes A and B.
+      For an internal or close-up target, apply the internal Galactic protocol,
+      compare actual same-scene inside/outside render pairs across more than one
+      direction, and assign an independent internal-view critic. Classify
+      projection and distance support before making local physical claims.
   - id: record-multiscale-evidence
     after: [check-budgets-and-transfer, compare-source-optical, evaluate-native-references]
     skills: [run-experiment, audit-architecture, profile-gpu]

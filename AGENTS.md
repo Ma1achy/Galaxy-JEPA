@@ -11,4 +11,4 @@ For Rosse work, first read these in order.
 
 Preserve user changes and protect source datasets and HOLDOUT. Validate scientific and engineering changes under the frozen rules. Record substantive experiments, including negative results, before promotion. Update the state and local handoff, then continue the next authorised investigation. The Galaxy-JEPA research code has its own existing instructions.
 
-Use the [scale-dependent validation protocol](docs/research/SCALE_DEPENDENT_VALIDATION.md) to choose evidence for each experiment. The frozen LeJEPA model measures broad SDSS-like morphology. Independent resolved and fine-scale scientific evidence governs physical refinement.
+Use the [scale-dependent validation protocol](docs/research/SCALE_DEPENDENT_VALIDATION.md) to choose evidence for each experiment. The frozen LeJEPA model measures broad SDSS-like morphology. Independent resolved and fine-scale scientific evidence governs physical refinement. For close-up and internal observations, follow the [internal Galactic reference programme](docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md) and dispatch the independent internal-view critic when applicable.

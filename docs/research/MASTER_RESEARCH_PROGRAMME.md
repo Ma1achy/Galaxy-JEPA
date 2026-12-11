@@ -70,6 +70,10 @@ Follow the [scale-dependent validation protocol](SCALE_DEPENDENT_VALIDATION.md).
 
 Generate physically plausible fine detail by refining the persistent 3D state, preserving coarse observables, shared material and spectral budgets. Sample multiple conditional fine-scale realisations while keeping coarse morphology and seed stable. Label measured, inferred, predicted, prior-sampled, procedural and learned structure. Compare native refined outputs with resolved constraints, and forward the same outputs through the matching instrument to test the coarse observational constraint independently. Compare attenuated light separately from conserved mass and intrinsic luminosity. Future learned refiners require scale-matched data and independent physical validation.
 
+### Internal Galactic observations
+
+Use the [internal Galactic reference programme](INTERNAL_GALACTIC_OBSERVATIONS.md) to constrain local stellar populations, dust, gas, star formation and feedback with Milky Way data. Use resolved nearby galaxies to connect these environments to spiral arms and other intermediate-scale structures. Compare within matched environments and account for sightline projection, distance uncertainty, sample selection and the instrument. Maintain a split-screened reference library and independent internal-view criticism of actual images. Support continuous external-to-internal exploration of one physical scene through the shared transport and observatory. Test embedded sources and unresolved point sources, conditional refinements, multiple viewpoints and external cross-scale consistency. Treat LeJEPA as coarse survey feedback.
+
 ## Hybrid graphics and Almagest
 
 Treat the permanent physical scene as the source of truth and rendering primitives as derived representations. Compare Gaussians, analytic fields, sparse and implicit volumes, point sources, dynamical particles, impostors and rays by component. Demand shared emission, density, optical depth and scattering across representations. Explicitly account for addition, replacement, redistribution and refinement so overlapping components preserve physical budgets.

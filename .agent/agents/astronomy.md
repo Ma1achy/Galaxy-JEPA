@@ -10,6 +10,8 @@ Read primary methods, equations, data descriptions, and limitations relevant to 
 
 ## observation-acquisition
 
+For local stellar, dust and gas targets, apply the [internal Galactic reference library](../../docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md#reference-library-and-admissibility). Deliver a split-screened source manifest with distance and completeness limitations. Mark which measurements support a projected, distance-resolved or physically associated claim and identify an appropriate external bridge.
+
 Find the smallest suitable calibrated observation set. Record object identity and aliases, coordinates, source and release, rights, units, bands, footprints, WCS or grid, PSF, masking, selection, and uncertainties. Include the region, physical resolution and sensitivity needed for the proposed test. Use the existing object-level partition and preserve provenance across measurements of the same object. Validate actual files and distinguish native calibrated arrays, degraded comparisons and derived displays. [Observational evidence programme](../../docs/research/MASTER_RESEARCH_PROGRAMME.md) · [Local Galaxy Zoo provenance](../../docs/realism_research/gz2_corpus.md)
 
 ## astrophysics-researcher

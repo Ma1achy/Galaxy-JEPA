@@ -7,7 +7,7 @@ metadata:
 
 # Run a controlled experiment
 
-Use [the methodology](../../../docs/research/METHODOLOGY.md), [the experiment index](../../../docs/research/EXPERIMENT_INDEX.md), and [the frozen evaluation rules](../../../docs/realism_goal.md).
+Use [the methodology](../../../docs/research/METHODOLOGY.md), [the experiment index](../../../docs/research/EXPERIMENT_INDEX.md), and [the frozen evaluation rules](../../../docs/realism_goal.md). For an internal-view experiment, record observer coordinates, sightline and distance support, transfer boundaries, and the associated external control in the manifest. Follow the [internal-view protocol](../../../docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md#internal-view-experiment).
 
 1. Pin the accepted baseline and candidate source state. Identify the research question or defect, falsifiable hypothesis, what changes between arms, quantities to measure, and decision criteria. Reuse an existing experiment ID when continuing the same comparison and record new revisions as separate runs.
 2. Match seeds, scenes, cameras, sample counts, precision, bands, observing and processing settings, warmup, and resource budgets where they affect attribution. Keep intrinsic linear outputs, calibrated instrument products, and displayed images distinguishable. Use DEV data for exploratory runs. The frozen milestone procedure alone governs HOLDOUT evaluation.

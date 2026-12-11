@@ -13,6 +13,8 @@ steps:
       Review morphology, transport, performance, and reliability. Select a measured
       discrepancy and a comparison that can distinguish the proposed mechanism from
       its strongest alternative.
+      Declare the relevant supervision scale and viewing geometry. For internal
+      structures, select a split-screened resolved sightline or local environment.
   - id: establish-baseline
     after: [select-hypothesis]
     skills: [run-experiment]

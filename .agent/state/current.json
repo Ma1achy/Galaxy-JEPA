@@ -221,6 +221,17 @@
       "artifacts": [
         "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json"
       ]
+    },
+    {
+      "id": "validate-internal-observer-controls",
+      "role": "internal-view-critic",
+      "status": "pending",
+      "after": [],
+      "action": "Use a split-approved projected Milky Way field and fixed-scene internal and external render controls. Compare finite ray endpoints and the internal environmental image with matched band and geometry where supported. Report projected evidence separately from distance-resolved constraints.",
+      "artifacts": [
+        "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md",
+        "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json"
+      ]
     }
   ]
 }

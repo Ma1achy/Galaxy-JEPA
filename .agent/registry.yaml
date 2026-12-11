@@ -93,6 +93,12 @@ roles:
     requires: [reason, source-read, image, independent, structured]
     optional: [literature, shell]
     skills: [critique-render, acquire-observations, audit-physics]
+  internal-view-critic:
+    definition: .agent/agents/evaluation.md
+    section: internal-view-critic
+    requires: [reason, source-read, image, independent, structured]
+    optional: [literature, shell]
+    skills: [critique-render, acquire-observations, audit-physics]
   cross-wavelength-critic:
     definition: .agent/agents/evaluation.md
     section: cross-wavelength-critic
