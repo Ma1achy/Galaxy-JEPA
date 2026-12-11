@@ -162,22 +162,27 @@ function buildMergerSim(p: ProceduralGalaxyParams): CachedMergerSim {
   const bar1 = (p.mBar1 ?? p.bar) > 0.35;
   const bar2 = (p.mBar2 ?? 0) > 0.35;
 
+  const spiralBulgeFraction = Math.min(p.bulge * 0.45, 0.28);
+
+  // Cache the inputs actually used by the simulation. Quantizing the key
+  // alone can return a different trajectory depending on evaluation order.
   const cacheKey = JSON.stringify([
     seed,
-    q.toFixed(3),
-    rp.toFixed(3),
-    mStage.toFixed(3),
-    spin1.toFixed(1),
-    spin2.toFixed(1),
-    tiltDeg.toFixed(1),
-    mEcc.toFixed(3),
-    mFric.toFixed(3),
+    q,
+    rp,
+    mStage,
+    spin1,
+    spin2,
+    tiltDeg,
+    mEcc,
+    mFric,
     ty1,
     ty2,
     arms1,
     arms2,
     bar1 ? 1 : 0,
     bar2 ? 1 : 0,
+    spiralBulgeFraction,
   ]);
   const hit = SIM_CACHE.get(cacheKey);
   if (hit) {
@@ -342,7 +347,7 @@ function buildMergerSim(p: ProceduralGalaxyParams): CachedMergerSim {
     const u = (ch: number): number => randF32(seed, STREAM_PHOTO_VARIATION, 2000 + i, ch);
     const o = i * 3;
 
-    if (G.type === 'elliptical' || u(0) < (G.type === 'lenticular' ? 0.42 : Math.min(p.bulge * 0.45, 0.28))) {
+    if (G.type === 'elliptical' || u(0) < (G.type === 'lenticular' ? 0.42 : spiralBulgeFraction)) {
       // Spheroid / bulge star
       const u0 = Math.sqrt(Math.min(u(1), 0.965));
       const rSph = Math.min(G.rmax * 0.78, (0.42 * G.rd * u0) / Math.max(1.0 - u0, 0.02) + 0.02);
