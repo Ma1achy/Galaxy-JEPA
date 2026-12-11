@@ -1,0 +1,242 @@
+{
+  "ridges": {
+    "beam_arcsec": 2.5,
+    "threshold_mad": 0.45,
+    "min_radial_span_beams": 3,
+    "source": {
+      "m51_fits": "b0c3c8e76869c63c5accd9c32c0d8475b5f4d57ed0d9de4d69341081ddbd9b99",
+      "m51_primary": "e2eb54f85bef9e542621f5ee47dbd5a355b0d79ef245b852bf14ae259a95b367",
+      "synthetic_manifest": "49cced61b6b49ce70795190d56701ac616f06dacb8af5bec2318a747cf082876",
+      "7_probe": "76e29bf262df3d531fd6a7d6f323a3eb56c9b4bffff93e9a0f50710f1ca2a1f2",
+      "7_primary": "b32cd8ecfca0791359e433aa910965294c3f8f195712ed897de9e93147c56503",
+      "628_probe": "353ee199cb96271d4f94b3f618a309c6fb7f49d05733419fd9e35d89cb393391",
+      "628_primary": "8cc8fe4f9f41be5147d8479693a501f61074705096d1c89d2e70f46400aebec3",
+      "941_probe": "863513fcd8330800a5d803c13804f1dea35c2a9dd9ea3fadaab1eab74e9383bf",
+      "941_primary": "f3677339a31b968693df4b86da6d0a1677ca166bb0a10240c9646b3e382f4170"
+    },
+    "results": {
+      "common": {
+        "controls": {
+          "open": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_ring": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_isolated_peak": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_secondary": {
+            "occupied_radial_bins": 15,
+            "n_tracks": 1
+          },
+          "open_plus_other_arm_secondary": {
+            "occupied_radial_bins": 14,
+            "n_tracks": 2
+          }
+        },
+        "maps": {
+          "m51_I": {
+            "tracks": 6,
+            "radial_occupation": 15,
+            "max_track_radial_bins": 8
+          },
+          "m51_R": {
+            "tracks": 12,
+            "radial_occupation": 20,
+            "max_track_radial_bins": 8
+          },
+          "synthetic_7": {
+            "tracks": 19,
+            "radial_occupation": 34,
+            "max_track_radial_bins": 9
+          },
+          "synthetic_628": {
+            "tracks": 25,
+            "radial_occupation": 35,
+            "max_track_radial_bins": 9
+          },
+          "synthetic_941": {
+            "tracks": 18,
+            "radial_occupation": 35,
+            "max_track_radial_bins": 8
+          }
+        }
+      },
+      "wedge": {
+        "controls": {
+          "open": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_ring": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_isolated_peak": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_secondary": {
+            "occupied_radial_bins": 4,
+            "n_tracks": 1
+          },
+          "open_plus_other_arm_secondary": {
+            "occupied_radial_bins": 14,
+            "n_tracks": 2
+          }
+        },
+        "maps": {
+          "m51_I": {
+            "tracks": 5,
+            "radial_occupation": 13,
+            "max_track_radial_bins": 5
+          },
+          "m51_R": {
+            "tracks": 9,
+            "radial_occupation": 16,
+            "max_track_radial_bins": 5
+          },
+          "synthetic_7": {
+            "tracks": 13,
+            "radial_occupation": 34,
+            "max_track_radial_bins": 9
+          },
+          "synthetic_628": {
+            "tracks": 21,
+            "radial_occupation": 34,
+            "max_track_radial_bins": 13
+          },
+          "synthetic_941": {
+            "tracks": 11,
+            "radial_occupation": 27,
+            "max_track_radial_bins": 8
+          }
+        }
+      }
+    }
+  },
+  "strict": {
+    "beam_arcsec": 2.5,
+    "threshold_mad": 1.0,
+    "min_radial_span_beams": 5.0,
+    "source": {
+      "m51_fits": "b0c3c8e76869c63c5accd9c32c0d8475b5f4d57ed0d9de4d69341081ddbd9b99",
+      "m51_primary": "e2eb54f85bef9e542621f5ee47dbd5a355b0d79ef245b852bf14ae259a95b367",
+      "synthetic_manifest": "49cced61b6b49ce70795190d56701ac616f06dacb8af5bec2318a747cf082876",
+      "7_probe": "76e29bf262df3d531fd6a7d6f323a3eb56c9b4bffff93e9a0f50710f1ca2a1f2",
+      "7_primary": "b32cd8ecfca0791359e433aa910965294c3f8f195712ed897de9e93147c56503",
+      "628_probe": "353ee199cb96271d4f94b3f618a309c6fb7f49d05733419fd9e35d89cb393391",
+      "628_primary": "8cc8fe4f9f41be5147d8479693a501f61074705096d1c89d2e70f46400aebec3",
+      "941_probe": "863513fcd8330800a5d803c13804f1dea35c2a9dd9ea3fadaab1eab74e9383bf",
+      "941_primary": "f3677339a31b968693df4b86da6d0a1677ca166bb0a10240c9646b3e382f4170"
+    },
+    "results": {
+      "common": {
+        "controls": {
+          "open": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_ring": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_isolated_peak": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_secondary": {
+            "occupied_radial_bins": 15,
+            "n_tracks": 1
+          },
+          "open_plus_other_arm_secondary": {
+            "occupied_radial_bins": 10,
+            "n_tracks": 1
+          }
+        },
+        "maps": {
+          "m51_I": {
+            "tracks": 1,
+            "radial_occupation": 6,
+            "max_track_radial_bins": 6
+          },
+          "m51_R": {
+            "tracks": 1,
+            "radial_occupation": 7,
+            "max_track_radial_bins": 7
+          },
+          "synthetic_7": {
+            "tracks": 3,
+            "radial_occupation": 12,
+            "max_track_radial_bins": 6
+          },
+          "synthetic_628": {
+            "tracks": 1,
+            "radial_occupation": 7,
+            "max_track_radial_bins": 7
+          },
+          "synthetic_941": {
+            "tracks": 4,
+            "radial_occupation": 26,
+            "max_track_radial_bins": 8
+          }
+        }
+      },
+      "wedge": {
+        "controls": {
+          "open": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_ring": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_isolated_peak": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_secondary": {
+            "occupied_radial_bins": 0,
+            "n_tracks": 0
+          },
+          "open_plus_other_arm_secondary": {
+            "occupied_radial_bins": 10,
+            "n_tracks": 1
+          }
+        },
+        "maps": {
+          "m51_I": {
+            "tracks": 0,
+            "radial_occupation": 0,
+            "max_track_radial_bins": 0
+          },
+          "m51_R": {
+            "tracks": 0,
+            "radial_occupation": 0,
+            "max_track_radial_bins": 0
+          },
+          "synthetic_7": {
+            "tracks": 2,
+            "radial_occupation": 14,
+            "max_track_radial_bins": 8
+          },
+          "synthetic_628": {
+            "tracks": 0,
+            "radial_occupation": 0,
+            "max_track_radial_bins": 0
+          },
+          "synthetic_941": {
+            "tracks": 2,
+            "radial_occupation": 14,
+            "max_track_radial_bins": 8
+          }
+        }
+      }
+    }
+  }
+}

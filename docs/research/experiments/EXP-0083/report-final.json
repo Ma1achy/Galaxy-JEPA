@@ -1,0 +1,2313 @@
+{
+  "input_sha256": "f48ab22002107ba86e987494289434a6dd6bebbe301f8f88bdea6c7c9dc95397",
+  "independent_hashes_sha256": "3e08a96c0d7db9bd6b3797bea7c428a20c36fe2b25984177faaf954410be941e",
+  "all_macro_inputs_reproduced_by_uninstrumented_control": true,
+  "radial_bandwidth_hR": 0.18,
+  "arc_cap_hR": 0.18,
+  "scenes": {
+    "7": {
+      "cohort": "development",
+      "mature_disc_and_hii_and_diffuse_line_maps_exact": true,
+      "equal_spectra_source_counts_and_moment_totals": true,
+      "gma_parents_by_arm": {
+        "0": 11,
+        "1": 15
+      },
+      "packed_baseline_sha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed",
+      "variants": {
+        "baseline": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.709103229767152,
+              16.11074588030604,
+              25.628439607520235
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.084581647255531,
+              3.4629721582294017,
+              3.809370317761252
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7379589660278733,
+              0.77609768179631,
+              0.8730144607143636
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.965686576074777,
+                "coherence": 0.991037688473032
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 18.65015789011511,
+                "coherence": 0.992080036245379
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              9.969284023259698,
+              16.74973767452679,
+              22.232685474957695
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.44680806671874,
+              3.3227209501390425,
+              5.691179416465266
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7615600240084425,
+              0.9049290852123787,
+              0.999846658576316
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.360863395680536,
+                "coherence": 0.9904234985469177
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.500070935029203,
+                "coherence": 0.990483439093381
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.124618469617022,
+              17.333717260406083,
+              20.877064672992194
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.6221426395159755,
+              3.204043179613305,
+              3.699845374131071
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8341136587648658,
+              0.8762522217777633,
+              0.9073432551329779
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.996433419482756,
+                "coherence": 0.9930626008440454
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.788816633294935,
+                "coherence": 0.995572664382199
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 0,
+          "moved_f814w_in_old_plus_young": 0.0,
+          "luminosity_weighted_rms_shift_deg": 0.0,
+          "maximum_radius_error_hR": 0.0,
+          "edge_on_image_relative_l1": 0.0,
+          "edge_on_central_vertical_profile_relative_l1": 0.0,
+          "global_intrinsic_vertical_rms_hR": 0.14653872736893067,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.838875985333101
+        },
+        "finite_groups": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.751606809658497,
+              16.149486203706473,
+              25.830913304573873
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.065803745745824,
+              3.4535738707904615,
+              3.7979133487592227
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7105860476207728,
+              0.7562268328150045,
+              0.867168920790127
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.86010540968356,
+                "coherence": 0.9888788707063038
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 18.520226467175316,
+                "coherence": 0.9907547134938663
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              9.884084365807945,
+              16.660454683094883,
+              21.84495712695001
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.4948188323144747,
+              3.341569913661549,
+              5.740869103895259
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7653466245287316,
+              0.8732162131226004,
+              0.9798839206027987
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.1921934606936,
+                "coherence": 0.9907398971775794
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.285241866427903,
+                "coherence": 0.990443586398437
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -0.5648417397595062,
+              0.6083215747040586,
+              1.2571780691633698
+            ],
+            "rms_deg": 0.8675442973581595
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -0.4515161332674619,
+              0.40229205309977245,
+              1.0711816207400866
+            ],
+            "rms_deg": 0.683695123845146
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.602970031819858,
+              17.5961328574231,
+              21.033629281691166
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.60085371526848,
+              3.153234864371441,
+              3.838272749332513
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8074612624344193,
+              0.8717825604051959,
+              0.9023891214423969
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.07049656129186,
+                "coherence": 0.9895427683938647
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.745788799328633,
+                "coherence": 0.9936019168800462
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 207,
+          "moved_f814w_in_old_plus_young": 0.17640965836188996,
+          "luminosity_weighted_rms_shift_deg": 0.8070913437482167,
+          "maximum_radius_error_hR": 8.881784197001252e-16,
+          "edge_on_image_relative_l1": 0.005533976248882215,
+          "edge_on_central_vertical_profile_relative_l1": 0.0016104218264397301,
+          "global_intrinsic_vertical_rms_hR": 0.14653872736893067,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.838875985333101
+        },
+        "coherent_shift_null": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.889965387866054,
+              16.12773223865871,
+              25.52406606653769
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.0943021691409403,
+              3.4592046705313715,
+              3.760973906956483
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7379257993975247,
+              0.7863565573695989,
+              0.8717851277494398
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.011002360109828,
+                "coherence": 0.9912520675264306
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 18.678626845369504,
+                "coherence": 0.9923586375761074
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              10.182216990389113,
+              16.864477306386156,
+              22.184869814496537
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.4522917047520756,
+              3.2987526195144445,
+              5.568070768560669
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7555512066978287,
+              0.897681768943879,
+              0.9710730748059511
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.497073100181296,
+                "coherence": 0.9899253608097238
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.38645104873322,
+                "coherence": 0.9892180786276713
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              1.6029430409355103,
+              1.8066420594669899,
+              1.8587725490009563
+            ],
+            "rms_deg": 1.7607637173372017
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.8611302195218891,
+              1.4914492391102723,
+              2.961163335399796
+            ],
+            "rms_deg": 1.7857340536245678
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.107705794960024,
+              17.518086562304134,
+              20.980360052512296
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.6081193365487576,
+              3.1681547715559786,
+              3.7041996286236163
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8423197470349157,
+              0.8790612338553334,
+              0.9080735789952534
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.1232633667827,
+                "coherence": 0.9921615524133525
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.86461677277805,
+                "coherence": 0.9952008951981174
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 207,
+          "moved_f814w_in_old_plus_young": 0.17640965836188996,
+          "luminosity_weighted_rms_shift_deg": 0.8070913437482166,
+          "maximum_radius_error_hR": 8.881784197001252e-16,
+          "edge_on_image_relative_l1": 0.0064793374163529815,
+          "edge_on_central_vertical_profile_relative_l1": 0.0011238303535253582,
+          "global_intrinsic_vertical_rms_hR": 0.14653872736893067,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.838875985333101
+        }
+      }
+    },
+    "628": {
+      "cohort": "development",
+      "mature_disc_and_hii_and_diffuse_line_maps_exact": true,
+      "equal_spectra_source_counts_and_moment_totals": true,
+      "gma_parents_by_arm": {
+        "0": 11,
+        "1": 13
+      },
+      "packed_baseline_sha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "variants": {
+        "baseline": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.234897499529445,
+              17.854664757655577,
+              19.049256663575367
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.8961227746578637,
+              3.104488050484786,
+              3.4342139193221533
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.6724137999763482,
+              0.7791568947030555,
+              0.8743150402697363
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.69447402824923,
+                "coherence": 0.9988318607820319
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.752694468992765,
+                "coherence": 0.9987799178841252
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.315104265792318,
+              19.023755101939418,
+              20.892700384640076
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.61974771884265,
+              2.9003077781418165,
+              3.416906948649127
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7215867610901758,
+              0.8739509773986119,
+              1.1079201000508079
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.340084229197053,
+                "coherence": 0.9975005876047817
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 18.44464063386847,
+                "coherence": 0.9969968393603929
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.091215011653304,
+              17.039237562453557,
+              19.580763384989556
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.8135055789490813,
+              3.262956998115217,
+              3.466634026338227
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7592603659861418,
+              0.8610460669578857,
+              0.9056599400406782
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.92960747419486,
+                "coherence": 0.9979155095592204
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.970034494579462,
+                "coherence": 0.9987595285733682
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 0,
+          "moved_f814w_in_old_plus_young": 0.0,
+          "luminosity_weighted_rms_shift_deg": 0.0,
+          "maximum_radius_error_hR": 0.0,
+          "edge_on_image_relative_l1": 0.0,
+          "edge_on_central_vertical_profile_relative_l1": 0.0,
+          "global_intrinsic_vertical_rms_hR": 0.14489423351909173,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.8640802533059775
+        },
+        "finite_groups": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.111959100300972,
+              17.925014090840634,
+              18.757440699119584
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.944650729285576,
+              3.091452996601638,
+              3.7031133359117563
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.6768253902693051,
+              0.7650864246789336,
+              0.8754580430338877
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.683050296419143,
+                "coherence": 0.9951167936681935
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.33915508489468,
+                "coherence": 0.9966253906988187
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.190424457561663,
+              18.559602940015395,
+              21.912326054653807
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.4860325998451263,
+              2.9783847979086717,
+              3.6836250430776554
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7073220181322646,
+              0.8869588685745251,
+              1.078034171000117
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.014583981999056,
+                "coherence": 0.9927524439034838
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.73379417394165,
+                "coherence": 0.994192998784926
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -2.7736713283037773,
+              1.3554569155513803,
+              1.9295295520225586
+            ],
+            "rms_deg": 1.8607758773312442
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -2.967991115284704,
+              0.9762055822330491,
+              1.8917374484182703
+            ],
+            "rms_deg": 2.1028211359473543
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.26835113598366,
+              16.93269576869151,
+              19.381779133012074
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.8425462391987137,
+              3.285403558108671,
+              3.664196496478503
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7605535295770377,
+              0.8516805673826587,
+              0.9133879341087988
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.574677797453283,
+                "coherence": 0.9976765440580962
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.69332204225142,
+                "coherence": 0.9979334522375989
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 197,
+          "moved_f814w_in_old_plus_young": 0.17727288220288118,
+          "luminosity_weighted_rms_shift_deg": 1.1964742701543403,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.00622580259313366,
+          "edge_on_central_vertical_profile_relative_l1": 0.000729510315870483,
+          "global_intrinsic_vertical_rms_hR": 0.14489423351909173,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.8640802533059775
+        },
+        "coherent_shift_null": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.400900954113265,
+              18.11193783779875,
+              19.281568829749794
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.858603681697489,
+              3.0573629421005974,
+              3.3975215930010023
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.6711524998905904,
+              0.7759323108505184,
+              0.8757827908337732
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.942296216335823,
+                "coherence": 0.9988004351634089
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.945638791513197,
+                "coherence": 0.998806635041183
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.996896444990298,
+              19.512112338532525,
+              22.481355516904078
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.4164382830564355,
+              2.8220349668093525,
+              3.4897967774046603
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7442479522855611,
+              0.9047653201882497,
+              1.1095151754263415
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.64903258180937,
+                "coherence": 0.9961262995474366
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 18.717931501943912,
+                "coherence": 0.9956836133714287
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              2.0697180800002304,
+              2.6974572633866116,
+              3.4428603080921016
+            ],
+            "rms_deg": 2.7998960660119723
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              1.223121804994609,
+              3.0255865986373016,
+              3.728761693289456
+            ],
+            "rms_deg": 3.0824889318167163
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.238480202140085,
+              17.325683632904973,
+              19.899398105245634
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.7636492080165938,
+              3.2056993552737474,
+              3.433438587757763
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.752080491678705,
+              0.8566142420607017,
+              0.903999016207083
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.062526770677742,
+                "coherence": 0.9978280527412166
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.099152967277085,
+                "coherence": 0.998665199438486
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 197,
+          "moved_f814w_in_old_plus_young": 0.17727288220288118,
+          "luminosity_weighted_rms_shift_deg": 1.1964742701543403,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.00719952653746005,
+          "edge_on_central_vertical_profile_relative_l1": 0.001030832248101358,
+          "global_intrinsic_vertical_rms_hR": 0.14489423351909173,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.8640802533059775
+        }
+      }
+    },
+    "731": {
+      "cohort": "validation",
+      "mature_disc_and_hii_and_diffuse_line_maps_exact": true,
+      "equal_spectra_source_counts_and_moment_totals": true,
+      "gma_parents_by_arm": {
+        "0": 15,
+        "1": 13
+      },
+      "packed_baseline_sha256": "e26535c9793062d8270fa6c27ac870c6955af9ccabee10dec06eb77d897f15d3",
+      "variants": {
+        "baseline": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              13.722621688066186,
+              17.176822676576457,
+              22.279972162932566
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.440816976007217,
+              3.235132845697227,
+              4.099236297290442
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7765130779558671,
+              0.8343657561944247,
+              0.9297399080945227
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.731896598864967,
+                "coherence": 0.9913888922506002
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.41538012095246,
+                "coherence": 0.9927273799899482
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              13.767754690025646,
+              16.967951192720804,
+              23.95952516814259
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.2531634136124827,
+              3.2774167345672884,
+              4.081863062628018
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.731988763405455,
+              0.8465785155273925,
+              1.1029640303007824
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.56426750347209,
+                "coherence": 0.9857295136563893
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.34641976114875,
+                "coherence": 0.9912605629861524
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.384764777071624,
+              16.868808622926828,
+              18.132346836053475
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              3.0536712662820884,
+              3.297927435930332,
+              3.634393519440834
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8364105782323882,
+              0.8660194464628826,
+              0.9097012636729616
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.801689413772174,
+                "coherence": 0.9987383661358644
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.69312040500598,
+                "coherence": 0.9991764322149649
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 0,
+          "moved_f814w_in_old_plus_young": 0.0,
+          "luminosity_weighted_rms_shift_deg": 0.0,
+          "maximum_radius_error_hR": 0.0,
+          "edge_on_image_relative_l1": 0.0,
+          "edge_on_central_vertical_profile_relative_l1": 0.0,
+          "global_intrinsic_vertical_rms_hR": 0.14307167533791715,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.9718216002403952
+        },
+        "finite_groups": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.392261608435463,
+              17.3380103902275,
+              22.618889542972557
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.400398348680116,
+              3.203156636431537,
+              3.903469534935559
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7671327120438564,
+              0.8285540835636278,
+              0.9076528810866823
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.21577569690623,
+                "coherence": 0.9906240099235617
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.737124701335194,
+                "coherence": 0.99265546503177
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.690047200602752,
+              16.876249606539396,
+              23.745063993897222
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.273230349762715,
+              3.296302335239522,
+              3.8151585052936694
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7486312563831539,
+              0.8110813910717667,
+              1.057190785481578
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.003496956537997,
+                "coherence": 0.9888652668059574
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.674691302631775,
+                "coherence": 0.9922718202665803
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.2859979359591114,
+              1.7272158527506905,
+              3.3738047116405734
+            ],
+            "rms_deg": 1.9888986082615059
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -1.0728573906605485,
+              0.08073300181566953,
+              4.330536955522176
+            ],
+            "rms_deg": 2.192572940720457
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.666095760483854,
+              17.211852469339156,
+              18.401227655173514
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              3.0058969104461393,
+              3.228143053857505,
+              3.5663598667446186
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8107689403510687,
+              0.85622011620271,
+              0.8961111610793743
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.14045251752618,
+                "coherence": 0.9982310928939518
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.071560500251106,
+                "coherence": 0.9992550094803672
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 192,
+          "moved_f814w_in_old_plus_young": 0.17027337442757656,
+          "luminosity_weighted_rms_shift_deg": 1.3615555622034168,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.009496227237082544,
+          "edge_on_central_vertical_profile_relative_l1": 0.001534879128165607,
+          "global_intrinsic_vertical_rms_hR": 0.14307167533791715,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.9718216002403952
+        },
+        "coherent_shift_null": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.2521780278117,
+              17.526060446615055,
+              22.104561640616875
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.462324060052213,
+              3.1665726286977587,
+              3.942773769925094
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7867510905554245,
+              0.8433950297464625,
+              0.9257167224110796
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.92702792117718,
+                "coherence": 0.991650004416336
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.83684886744931,
+                "coherence": 0.9947761893800825
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.123436155867811,
+              15.8896115498443,
+              22.520698082424843
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.4131319814883696,
+              3.5129445908334347,
+              3.7014032347096273
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7662513652624938,
+              0.8206152214624364,
+              1.0466248302170003
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.208104595278716,
+                "coherence": 0.9915237085097705
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.8844673966508,
+                "coherence": 0.992297080738535
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              2.301260717099888,
+              2.724008945380267,
+              3.471526910540798
+            ],
+            "rms_deg": 2.823821823455074
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -1.9088298889146982,
+              2.351933966309575,
+              4.769695920494273
+            ],
+            "rms_deg": 3.1320227659438604
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.558192870325945,
+              17.098671587705276,
+              18.083500337644065
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              3.0624921037645723,
+              3.2508419434877176,
+              3.591802768292462
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8336867532272263,
+              0.8708405818489896,
+              0.900464286117784
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.892962826570624,
+                "coherence": 0.9985820795738624
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.808328563733163,
+                "coherence": 0.9993058667545618
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 192,
+          "moved_f814w_in_old_plus_young": 0.17027337442757656,
+          "luminosity_weighted_rms_shift_deg": 1.3615555622034168,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.008525543970947156,
+          "edge_on_central_vertical_profile_relative_l1": 0.0017531874242547683,
+          "global_intrinsic_vertical_rms_hR": 0.14307167533791715,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.971821600240395
+        }
+      }
+    },
+    "941": {
+      "cohort": "development",
+      "mature_disc_and_hii_and_diffuse_line_maps_exact": true,
+      "equal_spectra_source_counts_and_moment_totals": true,
+      "gma_parents_by_arm": {
+        "0": 12,
+        "1": 12
+      },
+      "packed_baseline_sha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f",
+      "variants": {
+        "baseline": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.591033862219279,
+              17.51386386046463,
+              18.820578505054645
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.9340391655934903,
+              3.1689248612535987,
+              3.841542861927831
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7742262918390844,
+              0.8161553148069873,
+              0.8792866466866842
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.285509812316583,
+                "coherence": 0.9976617726400565
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.432812825195324,
+                "coherence": 0.9983109991395436
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              12.440965189650171,
+              16.521998276540412,
+              20.5126428938869
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.6728405427364823,
+              3.3712482818880427,
+              4.53428447539616
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.638774603948609,
+              0.7476789264165371,
+              1.0048412389397166
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.723191198697272,
+                "coherence": 0.9976352151084825
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.63188498151724,
+                "coherence": 0.997403270096049
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.678065098160921,
+              17.61039595088964,
+              18.652381273470443
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.962508992371911,
+              3.150423271062138,
+              3.562910183988397
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8882615963285062,
+              0.9041269680554189,
+              0.9386217841813849
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.61214366906353,
+                "coherence": 0.9995452157919306
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.6646279018785,
+                "coherence": 0.9996459676457425
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 0,
+          "moved_f814w_in_old_plus_young": 0.0,
+          "luminosity_weighted_rms_shift_deg": 0.0,
+          "maximum_radius_error_hR": 0.0,
+          "edge_on_image_relative_l1": 0.0,
+          "edge_on_central_vertical_profile_relative_l1": 0.0,
+          "global_intrinsic_vertical_rms_hR": 0.14307279281254973,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.83196168719942
+        },
+        "finite_groups": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.841137622871063,
+              16.456184487693474,
+              19.500505022453474
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.8238409721734947,
+              3.3854746063538697,
+              3.77387571023842
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7754914732982201,
+              0.8160482021666476,
+              0.8774307380871544
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.515964959924695,
+                "coherence": 0.9922973881140081
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.645270951646246,
+                "coherence": 0.9957680424850509
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              12.31308906642897,
+              16.388851105150163,
+              19.48570748292686
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.8263961666696935,
+              3.401411785901753,
+              4.582329300233885
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.615199733865115,
+              0.7664089249789314,
+              1.0214131247377425
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.19150061086582,
+                "coherence": 0.9971056002808857
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.188096690652525,
+                "coherence": 0.997463978309865
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -3.9788421256945266,
+              -2.0235150341409334,
+              -0.42185568804028595
+            ],
+            "rms_deg": 2.5048958791996725
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -5.193441483669598,
+              -1.6730277213429523,
+              0.19999658618289165
+            ],
+            "rms_deg": 3.0889540849075576
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.88708071219587,
+              17.146809354550978,
+              19.226082725455786
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.867447478666767,
+              3.2411268062900787,
+              3.5136049545841823
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8857251644089253,
+              0.9015340961803701,
+              0.946006435201518
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.153307642152487,
+                "coherence": 0.9979974661546283
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.229089470597852,
+                "coherence": 0.9990650257720769
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 205,
+          "moved_f814w_in_old_plus_young": 0.1803717237519041,
+          "luminosity_weighted_rms_shift_deg": 1.544297401274289,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.011822781161805466,
+          "edge_on_central_vertical_profile_relative_l1": 0.0062559315716366175,
+          "global_intrinsic_vertical_rms_hR": 0.14307279281254973,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.83196168719942
+        },
+        "coherent_shift_null": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.440763585807234,
+              17.118377503111418,
+              18.90195329012306
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.9204507922705965,
+              3.2468882802736565,
+              3.883328351854462
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7585434489674162,
+              0.8020465017859589,
+              0.8785510996661875
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.972678448107384,
+                "coherence": 0.9963904979315653
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.10715127961363,
+                "coherence": 0.9976652533148184
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              12.468622636716741,
+              15.865304501787143,
+              20.039935347156757
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.741566539517891,
+              3.5186133824893266,
+              4.522738299370216
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.61363153342246,
+              0.7640597419898174,
+              1.026645005010135
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 16.225400326124756,
+                "coherence": 0.9979659329809986
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.298341021650366,
+                "coherence": 0.9977891215290459
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -4.409064318193775,
+              -3.7123435268967704,
+              -2.473877661409237
+            ],
+            "rms_deg": 3.601895600941046
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              -6.15191075289581,
+              -3.958242420058239,
+              -1.9787574127605012
+            ],
+            "rms_deg": 4.346610159896243
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.662717439021007,
+              17.29722869779334,
+              18.673966490799835
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.9588024005685902,
+              3.2117244500927136,
+              3.566570974538271
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8858197439504502,
+              0.8986046375531276,
+              0.9420074191592906
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.32127857878341,
+                "coherence": 0.9990830642975593
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.377518737788854,
+                "coherence": 0.9994871144638784
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 205,
+          "moved_f814w_in_old_plus_young": 0.1803717237519041,
+          "luminosity_weighted_rms_shift_deg": 1.544297401274289,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.011167041835106601,
+          "edge_on_central_vertical_profile_relative_l1": 0.005289160774660521,
+          "global_intrinsic_vertical_rms_hR": 0.14307279281254973,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.83196168719942
+        }
+      }
+    },
+    "1709": {
+      "cohort": "validation",
+      "mature_disc_and_hii_and_diffuse_line_maps_exact": true,
+      "equal_spectra_source_counts_and_moment_totals": true,
+      "gma_parents_by_arm": {
+        "0": 12,
+        "1": 12
+      },
+      "packed_baseline_sha256": "fe7293f37df04f2b8c00686a97579a986c9fded1a370136089ffd68fc0663c1d",
+      "variants": {
+        "baseline": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              17.46313720209075,
+              19.513744551062207,
+              21.701395496491102
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.512713253173602,
+              2.8218945445408514,
+              3.1797847629285476
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.761682334212954,
+              0.8100076494199067,
+              0.8598377605949383
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.998495051026712,
+                "coherence": 0.9955498073944441
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.784791082486183,
+                "coherence": 0.998394919742751
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.394117520530015,
+              20.604736655094936,
+              24.744648769645774
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.169814902568999,
+              2.6597943916020723,
+              3.6320896118905854
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7593498742048871,
+              0.8794872106788799,
+              1.166484270385721
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.518831285207515,
+                "coherence": 0.9888094472888216
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.340462757063566,
+                "coherence": 0.9945165761525838
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.773386865744786,
+              19.313265863739566,
+              21.388317394708277
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.553259443344784,
+              2.853474796339869,
+              3.321293025734355
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8156183349560663,
+              0.8590523440944314,
+              0.9105522949456052
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.327333297799626,
+                "coherence": 0.9932517386276841
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.291228002338308,
+                "coherence": 0.998014591657287
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 0,
+          "moved_f814w_in_old_plus_young": 0.0,
+          "luminosity_weighted_rms_shift_deg": 0.0,
+          "maximum_radius_error_hR": 0.0,
+          "edge_on_image_relative_l1": 0.0,
+          "edge_on_central_vertical_profile_relative_l1": 0.0,
+          "global_intrinsic_vertical_rms_hR": 0.14654266886877826,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.9150770757130524
+        },
+        "finite_groups": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.487918326905987,
+              19.945814460279415,
+              23.028528926126814
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.3526051686825205,
+              2.7555830618975534,
+              3.379861082630609
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7661654556354064,
+              0.80539768596796,
+              0.8358161861406497
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 20.236502645895346,
+                "coherence": 0.9900226023583815
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.813428894042467,
+                "coherence": 0.9958595250640707
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.063995136509648,
+              20.278759211415824,
+              27.351970770639358
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              1.9331752024446722,
+              2.7091545413144633,
+              3.715446319317733
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7603741766294645,
+              0.8978276252407158,
+              1.130530443993386
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.820545535014528,
+                "coherence": 0.980106272940932
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.453444986730098,
+                "coherence": 0.9893617843668547
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.3120286712370328,
+              1.4757963792480704,
+              2.9628272006602097
+            ],
+            "rms_deg": 1.8815249193808705
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.056701958427851515,
+              0.9541823279402771,
+              4.496383679205131
+            ],
+            "rms_deg": 2.2833945374244973
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.983996048389407,
+              19.761642212774678,
+              22.447732894389777
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.420539199815321,
+              2.783511585540297,
+              3.4950936746660504
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.831285481078597,
+              0.855502974332936,
+              0.8946002631444464
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.64868885108191,
+                "coherence": 0.987061229767687
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.3393198734372,
+                "coherence": 0.9957189235150664
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 220,
+          "moved_f814w_in_old_plus_young": 0.19309870477703078,
+          "luminosity_weighted_rms_shift_deg": 1.240008012971351,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.011732186276726142,
+          "edge_on_central_vertical_profile_relative_l1": 0.005256724846841012,
+          "global_intrinsic_vertical_rms_hR": 0.14654266886877826,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.9150770757130524
+        },
+        "coherent_shift_null": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              17.217138506112565,
+              19.96107114182682,
+              22.09942786156455
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.46277549754824,
+              2.7532965379662886,
+              3.228643544187581
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7641121144635897,
+              0.8039079809245263,
+              0.8583232147298127
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 20.26755649651607,
+                "coherence": 0.9935406457133772
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.94926044240067,
+                "coherence": 0.9978622944730228
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              15.50952999483784,
+              20.741651638206452,
+              25.060501105100734
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.1389158959608863,
+              2.640616130422851,
+              3.6035558892334247
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7586675712767847,
+              0.8680804856925691,
+              1.1423239764950286
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.827126091362732,
+                "coherence": 0.9878792367244993
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.756109293696245,
+                "coherence": 0.9938876073871126
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              1.9213191261971245,
+              2.7913117563648693,
+              3.0118083596114937
+            ],
+            "rms_deg": 2.6490833719451734
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              1.4469987812849465,
+              2.6766993639529453,
+              3.4925437684765757
+            ],
+            "rms_deg": 2.6161412555708887
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              16.584661060950825,
+              19.64254284234737,
+              21.73333760078111
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.5086434242756166,
+              2.8025497620431716,
+              3.3621736795895325
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.8102104406895314,
+              0.8554458904892801,
+              0.9078732690106006
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 19.672527741283137,
+                "coherence": 0.9903483928457603
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 19.48073261706017,
+                "coherence": 0.997415886562393
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 220,
+          "moved_f814w_in_old_plus_young": 0.19309870477703078,
+          "luminosity_weighted_rms_shift_deg": 1.240008012971351,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.010132086765021813,
+          "edge_on_central_vertical_profile_relative_l1": 0.005602122305117019,
+          "global_intrinsic_vertical_rms_hR": 0.14654266886877826,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.9150770757130524
+        }
+      }
+    },
+    "2531": {
+      "cohort": "validation",
+      "mature_disc_and_hii_and_diffuse_line_maps_exact": true,
+      "equal_spectra_source_counts_and_moment_totals": true,
+      "gma_parents_by_arm": {
+        "0": 13,
+        "1": 14
+      },
+      "packed_baseline_sha256": "da71c466f705d369a1904f1d254d4d2bc8c03cf4a461664454dd4eb7c61c3c8f",
+      "variants": {
+        "baseline": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              11.889270476011617,
+              16.46669574247681,
+              20.872015557237294
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.6225840442828434,
+              3.383362951695207,
+              4.75024986277679
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.6556586510699374,
+              0.8434631966667953,
+              0.8572673257381295
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.2937738722698,
+                "coherence": 0.9938763959272289
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.96518910371654,
+                "coherence": 0.9947750967321014
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              13.1599521721973,
+              17.813860059528995,
+              20.087226875091908
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.7345290530758914,
+              3.112048668786938,
+              4.278329814429331
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7610644778934851,
+              0.8660979115668778,
+              1.0123966021681519
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.76951337208362,
+                "coherence": 0.9981111089667745
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.728505676403724,
+                "coherence": 0.9980768038472828
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rms_deg": 0.0
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.79881360380875,
+              15.80443484218878,
+              19.79835390791279
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.77786122928343,
+              3.5328864188061258,
+              3.7857568447896464
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7942830928476305,
+              0.8751192300907074,
+              0.9073906689907947
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.17877950998395,
+                "coherence": 0.9924111964933279
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 16.97307968990476,
+                "coherence": 0.9964707338711994
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 0,
+          "moved_f814w_in_old_plus_young": 0.0,
+          "luminosity_weighted_rms_shift_deg": 0.0,
+          "maximum_radius_error_hR": 0.0,
+          "edge_on_image_relative_l1": 0.0,
+          "edge_on_central_vertical_profile_relative_l1": 0.0,
+          "global_intrinsic_vertical_rms_hR": 0.15149838162635,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.8957050914695435
+        },
+        "finite_groups": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              12.050714323414901,
+              16.997419887591178,
+              21.499416753107752
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.539164327396707,
+              3.2717765224890867,
+              4.684356063850037
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.6634009486217733,
+              0.8307251402789758,
+              0.8729629971252137
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.69582091216752,
+                "coherence": 0.9926583728505617
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.37781264663484,
+                "coherence": 0.9942447891277316
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              11.864099197527405,
+              16.51661151334617,
+              21.462853112923074
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.5434953977056116,
+              3.3723645660785486,
+              4.761643567297304
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.719210042099012,
+              0.8419973407801955,
+              0.986468697408475
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 18.000643074419564,
+                "coherence": 0.9945474726128616
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.815186688245415,
+                "coherence": 0.9947296959698847
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              2.505519522809577,
+              3.158121186646991,
+              5.353454260467629
+            ],
+            "rms_deg": 3.775671464060141
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              2.253442070197256,
+              4.587414562367026,
+              7.533945138775139
+            ],
+            "rms_deg": 5.093568605479777
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.910735840379408,
+              16.309162259277365,
+              20.515101370991832
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.672690760245425,
+              3.4177108502903195,
+              3.7560222332855777
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.791965361271143,
+              0.8584692648085465,
+              0.8937779323106286
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.678595842486672,
+                "coherence": 0.9910472498392817
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.559833580196763,
+                "coherence": 0.996384269537254
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 215,
+          "moved_f814w_in_old_plus_young": 0.1892284826510615,
+          "luminosity_weighted_rms_shift_deg": 1.8392028951159112,
+          "maximum_radius_error_hR": 8.881784197001252e-16,
+          "edge_on_image_relative_l1": 0.011085246774184139,
+          "edge_on_central_vertical_profile_relative_l1": 0.0038815496734548095,
+          "global_intrinsic_vertical_rms_hR": 0.15149838162635,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.8957050914695435
+        },
+        "coherent_shift_null": {
+          "annular": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              11.952331056625168,
+              16.821349880999616,
+              21.019056484016808
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.602698238842876,
+              3.3081633036026097,
+              4.724466901532776
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.6737465479496126,
+              0.8412128873483742,
+              0.8640847913338972
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.49802839329079,
+                "coherence": 0.9930181063114718
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.232936209193863,
+                "coherence": 0.994711573101729
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "masked": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              11.178283450075327,
+              16.04810694338832,
+              20.62975128778142
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.6562716306205196,
+              3.476396565738459,
+              5.062329728793579
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7098463742339145,
+              0.8237855833124527,
+              0.9693351336657734
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.619219560097136,
+                "coherence": 0.994557924242406
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.55280640224455,
+                "coherence": 0.9945835583470781
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "paired_full_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              3.538696937452773,
+              4.076214950565729,
+              5.142501897985267
+            ],
+            "rms_deg": 4.228725535338298
+          },
+          "paired_masked_phase": {
+            "ngood": 35,
+            "sense_q10_q50_q90_deg": [
+              3.2954874219607504,
+              4.639052280517006,
+              9.353514850020437
+            ],
+            "rms_deg": 6.188345447270929
+          },
+          "younger_subset": {
+            "n_reliable_phase_bins": 35,
+            "n_local_pitch_bins": 34,
+            "local_pitch_deg_q10_q50_q90": [
+              14.793306248114638,
+              16.276997902533346,
+              20.226808732209488
+            ],
+            "local_m2_phase_slope_rad_per_ln_radius_q10_q50_q90": [
+              2.714028642836782,
+              3.4248872976555305,
+              3.787659733926416
+            ],
+            "phase_m2_over_angular_rms_q10_q50_q90": [
+              0.7940289980272831,
+              0.8736172235268381,
+              0.8944306298198331
+            ],
+            "cross_validated_main_run": [
+              {
+                "n_test_bins": 18,
+                "pitch_deg": 17.582926745978035,
+                "coherence": 0.9908773817160879
+              },
+              {
+                "n_test_bins": 17,
+                "pitch_deg": 17.36900455479231,
+                "coherence": 0.9963526152164603
+              }
+            ],
+            "candidate_sector_aligned_radial_ridges": []
+          },
+          "moved_records": 215,
+          "moved_f814w_in_old_plus_young": 0.1892284826510615,
+          "luminosity_weighted_rms_shift_deg": 1.8392028951159112,
+          "maximum_radius_error_hR": 4.440892098500626e-16,
+          "edge_on_image_relative_l1": 0.012282604642771958,
+          "edge_on_central_vertical_profile_relative_l1": 0.004724113107903258,
+          "global_intrinsic_vertical_rms_hR": 0.15149838162635,
+          "global_intrinsic_radial_second_moment_hR_squared": 1.8957050914695435
+        }
+      }
+    }
+  }
+}

@@ -81,6 +81,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0079 | RQ-03. Source-stage winding and bounded age-advection. | The packed diffuse-disc source retains high intrinsic coherence. Bounded organised drift moves phase with negligible change in coherence. [Report](experiments/EXP-0079.md) |
 | EXP-0080 | RQ-03, RQ-04. Paired native F814W raster extinction control. | Removing raster extinction brightens matched scenes by 22–23% and produces little change in winding, supporting a source-stage contributor. [Report](experiments/EXP-0080.md) |
 | EXP-0081 | RQ-03. Bounded NGC 300 continuum and winding support. | Nominal local winding is measurable. Mask and beam sensitivity limits annulus detection and prevents a matched physical-scale ranking against M51. [Report](experiments/EXP-0081.md) |
+| EXP-0082 | RQ-09. Standalone WebGPU overflow witness. | All 96 tile/order checks pass using explicit pre-eligible records. Native geometry and full caps remain untested. [Report](experiments/EXP-0082.md) |
+| EXP-0083 | RQ-03. Finite stellar formation-group coherence. | Small full-support reduction is insufficient for a native candidate; rotating the missing wedge reverses the median in two validation seeds. [Report](experiments/EXP-0083.md) |
+| EXP-0084 | RQ-03. M61 resolved optical winding. | A shallow phase can have high coherence. The radial excess is sensitive to orientation and support. [Report](experiments/EXP-0084.md) |
+| EXP-0085 | RQ-04. Owned stellar roots and world-space gas receivers. | A manufactured channel changes escape with fixed source budget. Per-source accounting and analytic shell agree to numerical precision. [Report](experiments/EXP-0085.md) |
+| EXP-0086 | RQ-05. Frozen cardinal-spike calibration history. | The old independent spike template clears the inherited threshold; Fourier and empirical optical diagnostics do not justify it for this hybrid probe. Gate remains open. [Report](experiments/EXP-0086.md) |
+| EXP-0087 | RQ-03. Continuum secondary ridge diagnostic. | The corrected cross-arm distance and masking controls do not support adding more branches. Counts include compact peaks and short arm shoulders. [Report](experiments/EXP-0087.md) |
 
 ## Other negative or invalid results from the takeover
 

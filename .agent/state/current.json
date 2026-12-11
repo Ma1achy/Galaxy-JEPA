@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0083",
+  "experiment": "EXP-0088",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -782,26 +782,122 @@
     {
       "id": "test-overflow-repair-webgpu-witness",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-stock-overflow-cursors"
       ],
       "action": "Validate deterministic selected membership and safe fallback in an isolated WebGPU manufactured candidate.",
       "artifacts": [
-        "docs/research/experiments/EXP-0077.md"
+        "docs/research/experiments/EXP-0077.md",
+        "docs/research/experiments/EXP-0082.md"
       ]
     },
     {
       "id": "try-finite-young-disc-coherence",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "attribute-arm-coherence-by-source",
         "ablate-raster-extinction-for-spiral-winding"
       ],
       "action": "Test local age-dependent coherence against the control with conserved band budgets, paired geometry and fresh seeds before native rendering.",
       "artifacts": [
-        "docs/research/experiments/EXP-0079.md"
+        "docs/research/experiments/EXP-0079.md",
+        "docs/research/experiments/EXP-0083.md"
+      ]
+    },
+    {
+      "id": "resolve-m61-optical-continuum",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [
+        "verify-second-resolved-spiral-analogue"
+      ],
+      "action": "Compare M61 resolved red continuum at a common physical scale with M51 and current synthetic winding.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0084.md"
+      ]
+    },
+    {
+      "id": "validate-donor-receiver-ledger",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "audit-ionizing-source-ownership"
+      ],
+      "action": "Check distinct star-root and receiver ownership, convergence and analytic closure on a fixed manufactured region.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0085.md"
+      ]
+    },
+    {
+      "id": "audit-cardinal-gate-profile",
+      "role": "instrument-optics",
+      "status": "done",
+      "after": [],
+      "action": "Trace and run the frozen cardinal-spike assertion, historical optics and independent ACS calibration.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0086.md"
+      ]
+    },
+    {
+      "id": "compare-secondary-continuum-ridges",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "try-finite-young-disc-coherence"
+      ],
+      "action": "Test whether persistent secondary ridge detection supports branch flux redistribution under a matched beam.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0087.md"
+      ]
+    },
+    {
+      "id": "validate-full-cap-webgpu-repair",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "test-overflow-repair-webgpu-witness"
+      ],
+      "action": "Test the exact isolated full-cap repair with scalable uniqueness validation and no production timing inference.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0082.md"
+      ]
+    },
+    {
+      "id": "find-matched-winding-analogue",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "resolve-m61-optical-continuum"
+      ],
+      "action": "Find another DEV-supported winded stellar disk with common physical radial coverage and measure phase slope independently.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0084.md"
+      ]
+    },
+    {
+      "id": "separate-compact-and-smooth-arm-structure",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "compare-secondary-continuum-ridges"
+      ],
+      "action": "Measure recoverable compact peaks and smooth arm width on matched DEV maps independently.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0087.md"
+      ]
+    },
+    {
+      "id": "prototype-stable-ob-donor-sidecar",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "validate-donor-receiver-ledger"
+      ],
+      "action": "Identify and test an opt-in stable, non-invasive OB root ledger without changing renderer inputs.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0085.md"
       ]
     }
   ]
