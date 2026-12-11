@@ -30,6 +30,8 @@ The figure uses the fixed EXP-0122 mask orientation. Black markers are direct or
 
 Narrow shock-aligned support and skewed draws among nearby parent groups together explain the dense short arcs in these controls. A minimal follow-up could vary parent occupancy within the same arm and narrowly fixed radial support while preserving emitter IDs, age and metallicity, radial and vertical coordinates, and the total line budget. Verify phase geometry, local kernel covariance and unrelated source classes before interpreting any effect. The constrained temper gives a modest and seed-dependent result and does not justify a generator change. The study establishes neither performance nor MUSE-segmented Hα region density.
 
+The M51 LEGUS–PAWS crossmatch finds only a weak, statistically insignificant trend toward higher star-cluster multiplicity in more massive clouds. It also reports association properties by environment. Treat the mass dependence as a calibration question and account for optical selection before relating detected star clusters to synthetic H II emitters. [Grasha et al., §4.1.3 and Table 1](https://doi.org/10.1093/mnras/sty3424)
+
 ## Replay
 
 Run replay.sh with the Galaxy-JEPA root and archived EXP-0067 control web directory, followed by the EXP-0122 and EXP-0119 replay directories and the optional worktree. The archived web directory must match the EXP-0067 SHA manifest and have its existing Node dependencies. The workspace Python environment provides NumPy, SciPy, Matplotlib and AstroPy. The traced source IDs and raw positions stay in scratch and are excluded from the lightweight artifact manifest. The report records their digest.

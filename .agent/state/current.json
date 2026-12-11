@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0125",
+  "experiment": "EXP-0127",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1256,7 +1256,7 @@
     {
       "id": "derive-positive-hii-profile-normalization",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-paired-hii-positivity-renderer"
       ],
@@ -1264,20 +1264,48 @@
       "artifacts": [
         "docs/research/experiments/EXP-0123.md",
         "docs/research/experiments/EXP-0073.md",
-        "docs/research/experiments/EXP-0075.md"
+        "docs/research/experiments/EXP-0075.md",
+        "docs/research/experiments/EXP-0125.md"
       ]
     },
     {
       "id": "test-conditioned-birth-parent-occupancy",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "isolate-reasons-for-tight-hii-centre-arcs"
       ],
       "action": "Design a local birth-parent allocation conditioned on physical environment, preserving radial support, spectral budgets and persistent identity. Compare phase geometry, occupancy and synthetic detections independently.",
       "artifacts": [
         "docs/research/experiments/EXP-0124.md",
-        "docs/research/experiments/EXP-0122.md"
+        "docs/research/experiments/EXP-0122.md",
+        "docs/research/experiments/EXP-0126.md"
+      ]
+    },
+    {
+      "id": "compare-low-node-hii-ray-integrals",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "derive-positive-hii-profile-normalization"
+      ],
+      "action": "Compare deterministic low-node integration against the positive intrinsic full-ray reference on unseen profile and direction anchors. Report accuracy, added texture evaluation cost and unchanged attenuation semantics before any native candidate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0125.md",
+        "docs/research/experiments/EXP-0123.md"
+      ]
+    },
+    {
+      "id": "measure-star-forming-parent-support-model",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-conditioned-birth-parent-occupancy"
+      ],
+      "action": "Investigate why available same-arm parents cluster within the same short loci. Compare phase, galactocentric radial support and star-formation models against independent observations before creating an alternative representation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0126.md",
+        "docs/research/experiments/EXP-0124.md"
       ]
     }
   ]

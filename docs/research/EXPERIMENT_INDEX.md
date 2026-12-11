@@ -124,6 +124,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0122 | H II centre geometry and survey eligibility. | Beam-scale neighbours identify a blending risk and a catalogue-versus-generator selection mismatch. [Report](experiments/EXP-0122.md) |
 | EXP-0123 | Native H II positivity candidate. | Exact stock A/A and representative native pairs. Calibration and frozen performance gate remain open. [Report](experiments/EXP-0123.md) |
 | EXP-0124 | Parent draws and short H II arcs. | Separates narrow shock support from repeated birth-cloud parent occupancy with exact archived starting geometry. [Report](experiments/EXP-0124.md) |
+| EXP-0125 | Intrinsic normalization of positive H II emission. | Full-ray reference reaches a fixed numerical band budget. The current midpoint retains viewing-angle errors. [Report](experiments/EXP-0125.md) |
+| EXP-0126 | Local H II parent reassignment. | Exact invariants and eligibility show that constrained parent redraws cannot materially relieve the tested concentration. Rejected. [Report](experiments/EXP-0126.md) |
 
 ## Other negative or invalid results from the takeover
 
