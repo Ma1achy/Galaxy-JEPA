@@ -1,0 +1,1167 @@
+{
+  "executed": "WebGPU",
+  "browser": "158.0.8127.108",
+  "sourceSha256": "74d63d45d627da99cf48582a4fea47822e04299527c2b878e38b5c0a30fd7dfc",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "description": ""
+  },
+  "fixtures": [
+    {
+      "name": "cap-one-arrival",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 2,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 1.6999998092651367
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                1,
+                140509188,
+                1
+              ],
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.9000000953674316
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 2,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.8000001907348633
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                1,
+                140509188,
+                1
+              ],
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.7999997138977051
+          }
+        }
+      ],
+      "counts": [
+        5,
+        0
+      ],
+      "localUnderfill": [
+        0,
+        0
+      ],
+      "coherenceDrops": [
+        0
+      ]
+    },
+    {
+      "name": "protected-crossing-all-or-none",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              },
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.5
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 0,
+                "retained": 0,
+                "packedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "packed": [],
+                "slots": []
+              },
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ],
+              [
+                0,
+                1,
+                803209216,
+                1
+              ],
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ],
+              [
+                0,
+                1,
+                140509188,
+                1
+              ]
+            ],
+            "setupAndReadbackMs": 0.6999998092651367
+          },
+          "crossing": {
+            "slot": 0,
+            "stock": [
+              true,
+              false
+            ],
+            "coherent": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              },
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.5
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 0,
+                "retained": 0,
+                "packedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "packed": [],
+                "slots": []
+              },
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2",
+                "packed": [
+                  106954756
+                ],
+                "slots": [
+                  4
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ],
+              [
+                0,
+                1,
+                803209216,
+                1
+              ],
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ],
+              [
+                0,
+                1,
+                140509188,
+                1
+              ]
+            ],
+            "setupAndReadbackMs": 0.6999998092651367
+          },
+          "crossing": {
+            "slot": 0,
+            "stock": [
+              true,
+              false
+            ],
+            "coherent": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "counts": [
+        0,
+        5,
+        0,
+        6
+      ],
+      "localUnderfill": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coherenceDrops": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "cap-one-mixed-priority",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.7000002861022949
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                1,
+                803209216,
+                1
+              ],
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.5999999046325684
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.5999999046325684
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 1,
+                "retained": 1,
+                "packedSha256": "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9",
+                "packed": [
+                  104857600
+                ],
+                "slots": [
+                  0
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                1,
+                803209216,
+                1
+              ],
+              [
+                0,
+                0,
+                4294967295,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.8000001907348633
+          }
+        }
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "localUnderfill": [
+        0,
+        0
+      ],
+      "coherenceDrops": [
+        0
+      ]
+    },
+    {
+      "name": "unsaturated-mixed-pools",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "6f5bc891ffc37f23ab742c8a6cb6278108286fe504aca6d57a9437420fc23d0f",
+                "packed": [
+                  105381889,
+                  4293918720
+                ],
+                "slots": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "d69df7e58da0f001c3697e81e30fbb924234097c975e75c0cf87c8a6fd7449ae",
+                "packed": [
+                  105906178,
+                  4293918720
+                ],
+                "slots": [
+                  2,
+                  0
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.6999998092651367
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "6f5bc891ffc37f23ab742c8a6cb6278108286fe504aca6d57a9437420fc23d0f",
+                "packed": [
+                  105381889,
+                  4293918720
+                ],
+                "slots": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "d69df7e58da0f001c3697e81e30fbb924234097c975e75c0cf87c8a6fd7449ae",
+                "packed": [
+                  105906178,
+                  4293918720
+                ],
+                "slots": [
+                  2,
+                  0
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                1,
+                65536,
+                1
+              ],
+              [
+                0,
+                1,
+                65536,
+                1
+              ],
+              [
+                0,
+                1,
+                65536,
+                1
+              ],
+              [
+                0,
+                1,
+                65536,
+                1
+              ]
+            ],
+            "setupAndReadbackMs": 0.7000002861022949
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "6f5bc891ffc37f23ab742c8a6cb6278108286fe504aca6d57a9437420fc23d0f",
+                "packed": [
+                  105381889,
+                  4293918720
+                ],
+                "slots": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "d69df7e58da0f001c3697e81e30fbb924234097c975e75c0cf87c8a6fd7449ae",
+                "packed": [
+                  105906178,
+                  4293918720
+                ],
+                "slots": [
+                  2,
+                  0
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.5999999046325684
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "6f5bc891ffc37f23ab742c8a6cb6278108286fe504aca6d57a9437420fc23d0f",
+                "packed": [
+                  105381889,
+                  4293918720
+                ],
+                "slots": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "d69df7e58da0f001c3697e81e30fbb924234097c975e75c0cf87c8a6fd7449ae",
+                "packed": [
+                  105906178,
+                  4293918720
+                ],
+                "slots": [
+                  2,
+                  0
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                1,
+                65536,
+                1
+              ],
+              [
+                0,
+                1,
+                65536,
+                1
+              ],
+              [
+                0,
+                1,
+                65536,
+                1
+              ],
+              [
+                0,
+                1,
+                65536,
+                1
+              ]
+            ],
+            "setupAndReadbackMs": 0.40000009536743164
+          }
+        }
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "localUnderfill": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coherenceDrops": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "multi-slot-crossing-with-local-loose-neighbor",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 4,
+                "retained": 4,
+                "packedSha256": "516fd18c104b9c5f76dff25e83486c4b4a665af20cd08c41bcbe46b746a8a618",
+                "packed": [
+                  104857600,
+                  105381891,
+                  106954753,
+                  108527618
+                ],
+                "slots": [
+                  0,
+                  3,
+                  1,
+                  2
+                ]
+              },
+              {
+                "cursor": 3,
+                "retained": 2,
+                "packedSha256": "5433e23ec5abc0be59db85a91000c5ee3de226ae2f6ad2e6258a727aeaf9b1c7",
+                "packed": [
+                  106954756,
+                  108527621
+                ],
+                "slots": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.39999961853027344
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 3,
+                "retained": 3,
+                "packedSha256": "84328e780149b91a780c7adea93eae5c220ce375fff50cbac7b1a141cbd0f3ef",
+                "packed": [
+                  105381891,
+                  106954753,
+                  108527618
+                ],
+                "slots": [
+                  3,
+                  1,
+                  2
+                ]
+              },
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "5433e23ec5abc0be59db85a91000c5ee3de226ae2f6ad2e6258a727aeaf9b1c7",
+                "packed": [
+                  106954756,
+                  108527621
+                ],
+                "slots": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                4,
+                65536,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                65536,
+                2,
+                10240,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.40000009536743164
+          },
+          "crossing": {
+            "slot": 0,
+            "stock": [
+              true,
+              false
+            ],
+            "coherent": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 4,
+                "retained": 4,
+                "packedSha256": "516fd18c104b9c5f76dff25e83486c4b4a665af20cd08c41bcbe46b746a8a618",
+                "packed": [
+                  104857600,
+                  105381891,
+                  106954753,
+                  108527618
+                ],
+                "slots": [
+                  0,
+                  3,
+                  1,
+                  2
+                ]
+              },
+              {
+                "cursor": 3,
+                "retained": 2,
+                "packedSha256": "5433e23ec5abc0be59db85a91000c5ee3de226ae2f6ad2e6258a727aeaf9b1c7",
+                "packed": [
+                  106954756,
+                  108527621
+                ],
+                "slots": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.3000001907348633
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 3,
+                "retained": 3,
+                "packedSha256": "84328e780149b91a780c7adea93eae5c220ce375fff50cbac7b1a141cbd0f3ef",
+                "packed": [
+                  105381891,
+                  106954753,
+                  108527618
+                ],
+                "slots": [
+                  3,
+                  1,
+                  2
+                ]
+              },
+              {
+                "cursor": 2,
+                "retained": 2,
+                "packedSha256": "5433e23ec5abc0be59db85a91000c5ee3de226ae2f6ad2e6258a727aeaf9b1c7",
+                "packed": [
+                  106954756,
+                  108527621
+                ],
+                "slots": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "metadata": [
+              [
+                0,
+                4,
+                65536,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                65536,
+                2,
+                10240,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.40000009536743164
+          },
+          "crossing": {
+            "slot": 0,
+            "stock": [
+              true,
+              false
+            ],
+            "coherent": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "counts": [
+        4,
+        0,
+        5,
+        0
+      ],
+      "localUnderfill": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coherenceDrops": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "mixed-pool-pressure",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 4093,
+                "retained": 4093,
+                "packedSha256": "c54fc6727d12434cf0d970a2ef95530bfe15bdb4da2e37da687c62fe0b4cce4a"
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 1.6999998092651367
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 4001,
+                "retained": 4001,
+                "packedSha256": "1e4f314db0ea38d833467e35e6e15672476df9866adc6fd1fdfa2eea25df49e5"
+              }
+            ],
+            "metadata": [
+              [
+                56624,
+                3072,
+                49546,
+                3005
+              ],
+              [
+                37749,
+                1024,
+                31851,
+                996
+              ]
+            ],
+            "setupAndReadbackMs": 1.5
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 4093,
+                "retained": 4093,
+                "packedSha256": "c54fc6727d12434cf0d970a2ef95530bfe15bdb4da2e37da687c62fe0b4cce4a"
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 1.3000001907348633
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 4001,
+                "retained": 4001,
+                "packedSha256": "1e4f314db0ea38d833467e35e6e15672476df9866adc6fd1fdfa2eea25df49e5"
+              }
+            ],
+            "metadata": [
+              [
+                56624,
+                3072,
+                49546,
+                3005
+              ],
+              [
+                37749,
+                1024,
+                31851,
+                996
+              ]
+            ],
+            "setupAndReadbackMs": 1.299999713897705
+          }
+        }
+      ],
+      "counts": [
+        4000,
+        2000
+      ],
+      "localUnderfill": [
+        67,
+        28
+      ],
+      "coherenceDrops": [
+        0
+      ]
+    },
+    {
+      "name": "maximum-index-pressure",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 32919,
+                "retained": 4096,
+                "packedSha256": "652ef21a8b5a78c4572233aec9f0009eced2d15a9ee0643bff563c3c7ca04b27"
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 7.099999904632568
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 4054,
+                "retained": 4054,
+                "packedSha256": "a222b38a4435c8f5fead2abbb0a9fc4d46f4e2eece1472f0b1f0199dfdf5672a"
+              }
+            ],
+            "metadata": [
+              [
+                576,
+                4096,
+                504,
+                4054
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 6
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 32919,
+                "retained": 4096,
+                "packedSha256": "4ffe80657d96a55117e960a34d5c5ed673c3e70987df307b7dcf582704e488fc"
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 4.900000095367432
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 4054,
+                "retained": 4054,
+                "packedSha256": "a222b38a4435c8f5fead2abbb0a9fc4d46f4e2eece1472f0b1f0199dfdf5672a"
+              }
+            ],
+            "metadata": [
+              [
+                576,
+                4096,
+                504,
+                4054
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 4.900000095367432
+          }
+        }
+      ],
+      "counts": [
+        524288,
+        0
+      ],
+      "localUnderfill": [
+        42,
+        0
+      ],
+      "coherenceDrops": [
+        0
+      ]
+    },
+    {
+      "name": "equal-rank-boundary-underfill",
+      "runs": [
+        {
+          "order": "forward",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 120,
+                "retained": 32,
+                "packedSha256": "b679d2af4b933f8e82620ad36a55d8681347cb30096cc7ec5e5a8ce891dfd116"
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.40000009536743164
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 0,
+                "retained": 0,
+                "packedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            ],
+            "metadata": [
+              [
+                52429,
+                32,
+                1639,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.6999998092651367
+          }
+        },
+        {
+          "order": "reverse",
+          "stock": {
+            "tiles": [
+              {
+                "cursor": 120,
+                "retained": 32,
+                "packedSha256": "40a2ae20e84898e6df8c30afb0e6758999613b580c912782ca17f754382fa9b5"
+              }
+            ],
+            "metadata": null,
+            "setupAndReadbackMs": 0.7000002861022949
+          },
+          "coherent": {
+            "tiles": [
+              {
+                "cursor": 0,
+                "retained": 0,
+                "packedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            ],
+            "metadata": [
+              [
+                52429,
+                32,
+                1639,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "setupAndReadbackMs": 0.2999997138977051
+          }
+        }
+      ],
+      "counts": [
+        120,
+        0
+      ],
+      "localUnderfill": [
+        32,
+        0
+      ],
+      "coherenceDrops": [
+        0
+      ]
+    }
+  ]
+}

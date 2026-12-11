@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0074",
+  "experiment": "EXP-0077",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -674,19 +674,20 @@
     {
       "id": "deterministic-pressure-repair",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-diffuse-tile-support-in-motion"
       ],
       "action": "Compare a sparse deterministic tile repair with stock on CPU references before isolated GPU parity and motion benchmarking.",
       "artifacts": [
-        "docs/research/experiments/EXP-0071.md"
+        "docs/research/experiments/EXP-0071.md",
+        "docs/research/experiments/EXP-0074.md"
       ]
     },
     {
       "id": "derive-ionizing-source-lookup",
       "role": "stellar-populations",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-nebular-source-budget",
         "check-3d-ionizing-receiver"
@@ -694,13 +695,14 @@
       "action": "Verify the original FSPS continuum source and evaluate whether its grid supports a dimensionally auditable ionizing yield per r-band luminosity.",
       "artifacts": [
         "docs/research/experiments/EXP-0072.md",
-        "docs/research/experiments/EXP-0073.md"
+        "docs/research/experiments/EXP-0073.md",
+        "docs/research/experiments/EXP-0075.md"
       ]
     },
     {
       "id": "diagnose-annular-arm-coherence",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-m51-arm-tracer-width",
         "check-spiral-offset-window"
@@ -709,7 +711,44 @@
       "artifacts": [
         "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
         "docs/research/experiments/EXP-0065.md",
-        "docs/research/experiments/EXP-0067.md"
+        "docs/research/experiments/EXP-0067.md",
+        "docs/research/experiments/EXP-0076.md"
+      ]
+    },
+    {
+      "id": "measure-stock-overflow-cursors",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "deterministic-pressure-repair"
+      ],
+      "action": "Capture exact post-scatter cursors and pool demands from the frozen isolated motion path before a repair pass is designed.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0074.md"
+      ]
+    },
+    {
+      "id": "audit-ionizing-source-ownership",
+      "role": "gas-dynamics",
+      "status": "pending",
+      "after": [
+        "derive-ionizing-source-lookup"
+      ],
+      "action": "Identify one young source family that can own Q(H), and check whether compact, diffuse and camera records share stable source ancestry before assigning a photon budget.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0075.md"
+      ]
+    },
+    {
+      "id": "attribute-arm-coherence-by-source",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "diagnose-annular-arm-coherence"
+      ],
+      "action": "Evaluate component-isolated intrinsic continuum fields and packed source samples with the matched winding diagnostic. Preserve the historical images and derive new paired comparison settings independently.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0076.md"
       ]
     }
   ]

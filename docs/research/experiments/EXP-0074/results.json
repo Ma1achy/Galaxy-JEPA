@@ -1,0 +1,285 @@
+{
+  "fixtures": [
+    {
+      "name": "EXP-0016 cap-one real stock ranks",
+      "demand": 5,
+      "cap": 1,
+      "eligible_cursor": 2,
+      "repair": true,
+      "retained": 1,
+      "stock_ordered_set_variants": 2,
+      "permutations": 12,
+      "stock_budget": [
+        1,
+        0
+      ],
+      "repaired_targets": [
+        1,
+        0
+      ],
+      "max_histogram_prefix_bytes": 1,
+      "exact_retained_sha256": "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2"
+    },
+    {
+      "name": "Unsaturated mixed raw order preserved",
+      "demand": 7,
+      "cap": 9,
+      "eligible_cursor": 7,
+      "repair": false,
+      "retained": 7,
+      "stock_ordered_set_variants": 1,
+      "permutations": 12,
+      "stock_budget": [
+        4,
+        3
+      ],
+      "repaired_targets": null,
+      "max_histogram_prefix_bytes": 0,
+      "exact_retained_sha256": "ac919f82ad7559d87e1ee747d0de43d991163353f963adf9a5e9702e872d00da"
+    },
+    {
+      "name": "Underfill due to stock rank gate",
+      "demand": 120,
+      "cap": 32,
+      "eligible_cursor": 26,
+      "repair": false,
+      "retained": 26,
+      "stock_ordered_set_variants": 1,
+      "permutations": 12,
+      "stock_budget": [
+        32,
+        0
+      ],
+      "repaired_targets": null,
+      "max_histogram_prefix_bytes": 0,
+      "exact_retained_sha256": "8d3dbe9d71fb32e9478a6c8079af56a7d77d3c7737931666f73abf2de9786a13"
+    },
+    {
+      "name": "Rank-thinned cursor exactly at cap uses stock bytes",
+      "demand": 12,
+      "cap": 8,
+      "eligible_cursor": 8,
+      "repair": false,
+      "retained": 8,
+      "stock_ordered_set_variants": 1,
+      "permutations": 12,
+      "stock_budget": [
+        8,
+        0
+      ],
+      "repaired_targets": null,
+      "max_histogram_prefix_bytes": 0,
+      "exact_retained_sha256": "2564e579882dd96fd4a69ac91521945552384a46dcdd6d645169942800a18e46"
+    },
+    {
+      "name": "Full equal-rank and sample-ID collision",
+      "demand": 120,
+      "cap": 32,
+      "eligible_cursor": 120,
+      "repair": true,
+      "retained": 32,
+      "stock_ordered_set_variants": 12,
+      "permutations": 12,
+      "stock_budget": [
+        32,
+        0
+      ],
+      "repaired_targets": [
+        32,
+        0
+      ],
+      "max_histogram_prefix_bytes": 9,
+      "exact_retained_sha256": "a6d43abcd6549f09c1f7a94d43235dd8dd0a6be9d85cfaf8cadab9e427f82ecc"
+    },
+    {
+      "name": "Mixed pools at full renderer cap",
+      "demand": 6000,
+      "cap": 4096,
+      "eligible_cursor": 4093,
+      "repair": false,
+      "retained": 4093,
+      "stock_ordered_set_variants": 1,
+      "permutations": 12,
+      "stock_budget": [
+        3072,
+        1024
+      ],
+      "repaired_targets": null,
+      "max_histogram_prefix_bytes": 0,
+      "exact_retained_sha256": "60352a80330192bb6e68829492111570dfa01bcd9c9e94effda35b78789896cb"
+    },
+    {
+      "name": "One pool short and exact overflow refill from single pool",
+      "demand": 12,
+      "cap": 6,
+      "eligible_cursor": 7,
+      "repair": true,
+      "retained": 6,
+      "stock_ordered_set_variants": 7,
+      "permutations": 12,
+      "stock_budget": [
+        3,
+        3
+      ],
+      "repaired_targets": [
+        1,
+        5
+      ],
+      "max_histogram_prefix_bytes": 6,
+      "exact_retained_sha256": "7fe674a77fd5312eb9c57cd97de5f694bc563d4e522ec109b31c791e018482ed"
+    },
+    {
+      "name": "One pool short and exact overflow refill from multi pool",
+      "demand": 12,
+      "cap": 6,
+      "eligible_cursor": 7,
+      "repair": true,
+      "retained": 6,
+      "stock_ordered_set_variants": 7,
+      "permutations": 12,
+      "stock_budget": [
+        3,
+        3
+      ],
+      "repaired_targets": [
+        5,
+        1
+      ],
+      "max_histogram_prefix_bytes": 6,
+      "exact_retained_sha256": "7fe674a77fd5312eb9c57cd97de5f694bc563d4e522ec109b31c791e018482ed"
+    },
+    {
+      "name": "Feasible exact limit borrows unused multi quota above single target",
+      "demand": 6000,
+      "cap": 4096,
+      "eligible_cursor": 4120,
+      "repair": true,
+      "retained": 4096,
+      "stock_ordered_set_variants": 12,
+      "permutations": 12,
+      "stock_budget": [
+        3072,
+        1024
+      ],
+      "repaired_targets": [
+        3000,
+        1096
+      ],
+      "max_histogram_prefix_bytes": 6,
+      "exact_retained_sha256": "bc5d48a693cd0dff62823e8bf2c594a75f23e22982355f43608ac9eb1f319baa"
+    },
+    {
+      "name": "Rank collision and stable sample ordering across physical slot repack",
+      "demand": 120,
+      "cap": 32,
+      "eligible_cursor": 120,
+      "repair": true,
+      "retained": 32,
+      "stock_ordered_set_variants": 12,
+      "permutations": 12,
+      "stock_budget": [
+        32,
+        0
+      ],
+      "repaired_targets": [
+        32,
+        0
+      ],
+      "max_histogram_prefix_bytes": 6,
+      "exact_retained_sha256": "04e013616193a31210057b96baf4d3e47cf1657a02494eab2465199aa6cad866"
+    },
+    {
+      "name": "Maximum indexed extreme using stock 65,535 clamp",
+      "demand": 524288,
+      "cap": 4096,
+      "eligible_cursor": 32919,
+      "repair": true,
+      "retained": 4096,
+      "stock_ordered_set_variants": 6,
+      "permutations": 6,
+      "stock_budget": [
+        4096,
+        0
+      ],
+      "repaired_targets": [
+        4096,
+        0
+      ],
+      "max_histogram_prefix_bytes": 4,
+      "exact_retained_sha256": "6137121a5f53060b48eff073b2c63f4bfc6090754191400bfa42c8e68d1dad35"
+    },
+    {
+      "name": "Zero capacity leaves stock unchanged",
+      "demand": 8,
+      "cap": 0,
+      "eligible_cursor": 0,
+      "repair": false,
+      "retained": 0,
+      "stock_ordered_set_variants": 1,
+      "permutations": 12,
+      "stock_budget": [
+        0,
+        0
+      ],
+      "repaired_targets": null,
+      "max_histogram_prefix_bytes": 0,
+      "exact_retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "crossing_point_split_remains_possible": [
+    [
+      1
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "conic_forward_inverse_replayed_pairs": 2604,
+  "motion_observations": [
+    {
+      "frame": 0,
+      "lossy_tile_upper_bound": 9,
+      "slot_predicate_upper_bound_per_sparse_scan": 650871
+    },
+    {
+      "frame": 15,
+      "lossy_tile_upper_bound": 10,
+      "slot_predicate_upper_bound_per_sparse_scan": 723190
+    },
+    {
+      "frame": 22,
+      "lossy_tile_upper_bound": 2,
+      "slot_predicate_upper_bound_per_sparse_scan": 144638
+    },
+    {
+      "frame": 44,
+      "lossy_tile_upper_bound": 0,
+      "slot_predicate_upper_bound_per_sparse_scan": 0
+    },
+    {
+      "frame": 68,
+      "lossy_tile_upper_bound": 5,
+      "slot_predicate_upper_bound_per_sparse_scan": 361595
+    },
+    {
+      "frame": 74,
+      "lossy_tile_upper_bound": 10,
+      "slot_predicate_upper_bound_per_sparse_scan": 723190
+    },
+    {
+      "frame": 89,
+      "lossy_tile_upper_bound": 9,
+      "slot_predicate_upper_bound_per_sparse_scan": 650871
+    }
+  ],
+  "assumed_native_slot_envelope": 72319,
+  "max_index_slots": 524288,
+  "sparse_external_overflow_id_bytes": {
+    "1080p": 32640,
+    "4K": 129600
+  },
+  "per_tile_workgroup_histogram_bytes": 2048,
+  "dense_scan_worst_4K_predicates_per_scan": 16986931200
+}

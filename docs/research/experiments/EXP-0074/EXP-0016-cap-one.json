@@ -1,0 +1,841 @@
+{
+  "adapter": "",
+  "results": [
+    {
+      "name": "five-requests-one-slot",
+      "trials": [
+        {
+          "schedule": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                104857600
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                104857600
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 1,
+              "electionKey": 140509188
+            }
+          ]
+        },
+        {
+          "schedule": [
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 1,
+              "electionKey": 140509188
+            }
+          ]
+        }
+      ],
+      "counts": [
+        5,
+        0
+      ],
+      "ranks": [
+        {
+          "slot": 0,
+          "sampleId": 0,
+          "q16": 12258,
+          "depth13": 200,
+          "electionKey": 803209216,
+          "depthKey": 104857600
+        },
+        {
+          "slot": 1,
+          "sampleId": 1,
+          "q16": 59964,
+          "depth13": 201,
+          "electionKey": 3929538561,
+          "depthKey": 105381889
+        },
+        {
+          "slot": 2,
+          "sampleId": 2,
+          "q16": 52360,
+          "depth13": 202,
+          "electionKey": 3431464962,
+          "depthKey": 105906178
+        },
+        {
+          "slot": 3,
+          "sampleId": 3,
+          "q16": 63164,
+          "depth13": 203,
+          "electionKey": 4139253763,
+          "depthKey": 106430467
+        },
+        {
+          "slot": 4,
+          "sampleId": 4,
+          "q16": 2148,
+          "depth13": 204,
+          "electionKey": 140509188,
+          "depthKey": 106954756
+        }
+      ]
+    },
+    {
+      "name": "shared-point-star-rejected-by-one-neighbor",
+      "trials": [
+        {
+          "schedule": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                104857600
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                104857600
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                4294967295
+              ],
+              "ids": [],
+              "sortedEntries": [],
+              "cursor": 0,
+              "electionKey": 803209216
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 1,
+              "electionKey": 140509188
+            }
+          ],
+          "sharedPrimitive": {
+            "slot": 0,
+            "stockPresence": [
+              true,
+              false
+            ],
+            "coherentPresence": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "schedule": [
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                104857600
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                104857600
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                4294967295
+              ],
+              "ids": [],
+              "sortedEntries": [],
+              "cursor": 0,
+              "electionKey": 803209216
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954756
+              ],
+              "ids": [
+                4
+              ],
+              "sortedEntries": [
+                106954756
+              ],
+              "cursor": 1,
+              "electionKey": 140509188
+            }
+          ],
+          "sharedPrimitive": {
+            "slot": 0,
+            "stockPresence": [
+              true,
+              false
+            ],
+            "coherentPresence": [
+              false,
+              false
+            ]
+          }
+        }
+      ],
+      "counts": [
+        0,
+        5,
+        0,
+        6
+      ],
+      "ranks": [
+        {
+          "slot": 0,
+          "sampleId": 0,
+          "q16": 12258,
+          "depth13": 200,
+          "electionKey": 803209216,
+          "depthKey": 104857600
+        },
+        {
+          "slot": 1,
+          "sampleId": 1,
+          "q16": 59964,
+          "depth13": 201,
+          "electionKey": 3929538561,
+          "depthKey": 105381889
+        },
+        {
+          "slot": 2,
+          "sampleId": 2,
+          "q16": 52360,
+          "depth13": 202,
+          "electionKey": 3431464962,
+          "depthKey": 105906178
+        },
+        {
+          "slot": 3,
+          "sampleId": 3,
+          "q16": 63164,
+          "depth13": 203,
+          "electionKey": 4139253763,
+          "depthKey": 106430467
+        },
+        {
+          "slot": 4,
+          "sampleId": 4,
+          "q16": 2148,
+          "depth13": 204,
+          "electionKey": 140509188,
+          "depthKey": 106954756
+        },
+        {
+          "slot": 5,
+          "sampleId": 5,
+          "q16": 55047,
+          "depth13": 205,
+          "electionKey": 3607101445,
+          "depthKey": 107479045
+        },
+        {
+          "slot": 6,
+          "sampleId": 1,
+          "q16": 59964,
+          "depth13": 201,
+          "electionKey": 3929538566,
+          "depthKey": 105381894
+        },
+        {
+          "slot": 7,
+          "sampleId": 2,
+          "q16": 52360,
+          "depth13": 202,
+          "electionKey": 3431464967,
+          "depthKey": 105906183
+        },
+        {
+          "slot": 8,
+          "sampleId": 3,
+          "q16": 63164,
+          "depth13": 203,
+          "electionKey": 4139253768,
+          "depthKey": 106430472
+        },
+        {
+          "slot": 9,
+          "sampleId": 5,
+          "q16": 55047,
+          "depth13": 205,
+          "electionKey": 3607101449,
+          "depthKey": 107479049
+        }
+      ]
+    },
+    {
+      "name": "shared-point-star-retained-in-both-neighbors",
+      "trials": [
+        {
+          "schedule": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 140509184
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 140509184
+            }
+          ],
+          "sharedPrimitive": {
+            "slot": 0,
+            "stockPresence": [
+              true,
+              true
+            ],
+            "coherentPresence": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "schedule": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 140509184
+            },
+            {
+              "tile": 1,
+              "capacity": 1,
+              "rawEntries": [
+                106954752
+              ],
+              "ids": [
+                0
+              ],
+              "sortedEntries": [
+                106954752
+              ],
+              "cursor": 1,
+              "electionKey": 140509184
+            }
+          ],
+          "sharedPrimitive": {
+            "slot": 0,
+            "stockPresence": [
+              true,
+              true
+            ],
+            "coherentPresence": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "counts": [
+        0,
+        3,
+        0,
+        2
+      ],
+      "ranks": [
+        {
+          "slot": 0,
+          "sampleId": 4,
+          "q16": 2148,
+          "depth13": 204,
+          "electionKey": 140509184,
+          "depthKey": 106954752
+        },
+        {
+          "slot": 1,
+          "sampleId": 1,
+          "q16": 59964,
+          "depth13": 201,
+          "electionKey": 3929538561,
+          "depthKey": 105381889
+        },
+        {
+          "slot": 2,
+          "sampleId": 3,
+          "q16": 63164,
+          "depth13": 203,
+          "electionKey": 4139253762,
+          "depthKey": 106430466
+        },
+        {
+          "slot": 3,
+          "sampleId": 5,
+          "q16": 55047,
+          "depth13": 205,
+          "electionKey": 3607101443,
+          "depthKey": 107479043
+        }
+      ]
+    },
+    {
+      "name": "unsaturated-mixed-pools-packed-parity",
+      "trials": [
+        {
+          "schedule": [
+            0,
+            1,
+            2
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 2,
+              "rawEntries": [
+                4293918720,
+                105381889
+              ],
+              "ids": [
+                0,
+                1
+              ],
+              "sortedEntries": [
+                105381889,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 2,
+              "rawEntries": [
+                4293918720,
+                105906178
+              ],
+              "ids": [
+                0,
+                2
+              ],
+              "sortedEntries": [
+                105906178,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 2,
+              "rawEntries": [
+                4293918720,
+                105381889
+              ],
+              "ids": [
+                0,
+                1
+              ],
+              "sortedEntries": [
+                105381889,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 2,
+              "rawEntries": [
+                4293918720,
+                105906178
+              ],
+              "ids": [
+                0,
+                2
+              ],
+              "sortedEntries": [
+                105906178,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            }
+          ],
+          "sharedPrimitive": {
+            "slot": 0,
+            "stockPresence": [
+              true,
+              true
+            ],
+            "coherentPresence": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "schedule": [
+            2,
+            1,
+            0
+          ],
+          "stock": [
+            {
+              "tile": 0,
+              "capacity": 2,
+              "rawEntries": [
+                105381889,
+                4293918720
+              ],
+              "ids": [
+                0,
+                1
+              ],
+              "sortedEntries": [
+                105381889,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 2,
+              "rawEntries": [
+                105906178,
+                4293918720
+              ],
+              "ids": [
+                0,
+                2
+              ],
+              "sortedEntries": [
+                105906178,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            }
+          ],
+          "coherent": [
+            {
+              "tile": 0,
+              "capacity": 2,
+              "rawEntries": [
+                105381889,
+                4293918720
+              ],
+              "ids": [
+                0,
+                1
+              ],
+              "sortedEntries": [
+                105381889,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            },
+            {
+              "tile": 1,
+              "capacity": 2,
+              "rawEntries": [
+                105906178,
+                4293918720
+              ],
+              "ids": [
+                0,
+                2
+              ],
+              "sortedEntries": [
+                105906178,
+                4293918720
+              ],
+              "cursor": 2,
+              "electionKey": 4294967295
+            }
+          ],
+          "sharedPrimitive": {
+            "slot": 0,
+            "stockPresence": [
+              true,
+              true
+            ],
+            "coherentPresence": [
+              true,
+              true
+            ]
+          }
+        }
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ranks": [
+        {
+          "slot": 0,
+          "sampleId": 0,
+          "q16": 12258,
+          "depth13": 8191,
+          "electionKey": 803209216,
+          "depthKey": 4293918720
+        },
+        {
+          "slot": 1,
+          "sampleId": 1,
+          "q16": 59964,
+          "depth13": 201,
+          "electionKey": 3929538561,
+          "depthKey": 105381889
+        },
+        {
+          "slot": 2,
+          "sampleId": 2,
+          "q16": 52360,
+          "depth13": 202,
+          "electionKey": 3431464962,
+          "depthKey": 105906178
+        }
+      ]
+    }
+  ]
+}

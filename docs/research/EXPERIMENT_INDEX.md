@@ -73,6 +73,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0071 | RQ-09. Guarded diffuse support under camera motion. | Weak-perspective outputs are exact. Stock motion admission is nondeterministic under pressure and late GPU percentiles regress. Rejected for promotion. [Report](experiments/EXP-0071.md) |
 | EXP-0072 | RQ-03, RQ-04. Source-resolved nebular budget. | Compact H II supplies 94.20–96.06% of pre-raster nebular F657N. Diffuse disc sheets supply 0.0073–0.0268%. CPU census only. [Report](experiments/EXP-0072.md) |
 | EXP-0073 | RQ-04. Three-dimensional ionizing photon ledger. | Conserving manufactured absorption and escape reference. Centred Gaussian budget agrees with the closed form to 5.55e-17. Diagnostic. [Report](experiments/EXP-0073.md) |
+| EXP-0074 | RQ-09. Stable overflow-only tile selection. | CPU fixtures retain the exact quota across arrival permutations and preserve storage when cursor is within capacity. GPU replay and sparse timing remain open. [Report](experiments/EXP-0074.md) |
+| EXP-0075 | RQ-04. Verified FSPS continuum Q(H) per optical luminosity. | The exact archived library reproduces 110 frozen r-band mass-to-light values and supports a native-grid ionizing source lookup. Physical source ownership remains open. [Report](experiments/EXP-0075.md) |
+| EXP-0076 | RQ-03. Resolved winding coherence and radial confinement. | Three synthetic continuum fields show more regular winding than M51 in common radial support. None of six synthetic planes meets the annular witness. [Report](experiments/EXP-0076.md) |
 
 ## Other negative or invalid results from the takeover
 
