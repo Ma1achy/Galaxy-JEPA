@@ -146,6 +146,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0144 | Multispectral and camera parity of the stellar guard. | All thirteen tested optical and infrared fixtures match at raster, linear and display stages. [Report](experiments/EXP-0144/README.md) |
 | EXP-0145 | Native F814W contribution maps. | The full channel stays exact and complement contains bright arm ridges. Separate display-clamped planes fail the additive screen. [Report](experiments/EXP-0145/README.md) |
 | EXP-0146 | Signed F814W contribution maps. | The signed output passes additive closure and confirms smoother local phase in diffuse light. [Report](experiments/EXP-0146/README.md) |
+| EXP-0147 | Native F814W stellar-family partition. | Base camera point sources match the point-star contribution exactly in three views; cluster beads follow related ridges. [Report](experiments/EXP-0147/README.md) |
+| EXP-0148 | Paired F814W and F657N signed H II witness. | Negative direct H II support overlaps by 97.0–98.1%. The full F657N planes expose more negative pixels. [Report](experiments/EXP-0148/README.md) |
 
 ## Other negative or invalid results from the takeover
 

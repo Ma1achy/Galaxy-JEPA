@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0147",
+  "experiment": "EXP-0149",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1459,7 +1459,7 @@
     {
       "id": "partition-compact-spiral-contributors",
       "role": "high-resolution-multiscale-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "attribute-resolved-spiral-coherence"
       ],
@@ -1467,7 +1467,37 @@
       "artifacts": [
         "docs/research/experiments/EXP-0146/README.md",
         "docs/research/experiments/EXP-0103.md",
-        "docs/research/experiments/EXP-0141/README.md"
+        "docs/research/experiments/EXP-0141/README.md",
+        "docs/research/experiments/EXP-0147/README.md",
+        "docs/research/experiments/EXP-0148/README.md"
+      ]
+    },
+    {
+      "id": "diagnose-base-stellar-placement",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "partition-compact-spiral-contributors"
+      ],
+      "action": "Audit deterministic base point placement, age assignment and luminosity weighting before changing the generator. Compare held morphology and correlate with cluster light using measured arm widths and compact recoveries.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0098.md",
+        "docs/research/experiments/EXP-0100.md",
+        "docs/research/experiments/EXP-0147/README.md"
+      ]
+    },
+    {
+      "id": "screen-positive-hii-cross-band-repair",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "partition-compact-spiral-contributors"
+      ],
+      "action": "Use signed matched-band controls to compare positivity candidates before authorising a live change. Evaluate intrinsically normalised light and source geometry, unchanged opacity, spectral response and existing native timing and scientific gates.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0120.md",
+        "docs/research/experiments/EXP-0125.md",
+        "docs/research/experiments/EXP-0148/README.md"
       ]
     }
   ]

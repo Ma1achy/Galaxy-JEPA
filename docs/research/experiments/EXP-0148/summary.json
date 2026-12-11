@@ -1,0 +1,65 @@
+{
+  "7": {
+    "F814W": {
+      "equal_stock_bands_and_exact_full_x": true,
+      "signed_partition_l1": 3.1699520404903816e-08,
+      "direct_net_flux_fraction": 0.02006546935563018,
+      "direct_negative_pixels": 46123,
+      "direct_negative_flux_fraction_of_total_absolute": 0.00020637721646888044,
+      "direct_negative_flux_fraction_of_direct_positive": 0.010180484335005057,
+      "stock_negative_pixels": 1
+    },
+    "F657N": {
+      "equal_stock_bands_and_exact_full_x": true,
+      "signed_partition_l1": 9.878715302999658e-08,
+      "direct_net_flux_fraction": 0.2598041087456932,
+      "direct_negative_pixels": 46592,
+      "direct_negative_flux_fraction_of_total_absolute": 0.0027007391137480736,
+      "direct_negative_flux_fraction_of_direct_positive": 0.010288339951703251,
+      "stock_negative_pixels": 1372
+    },
+    "negative_support_intersection_over_union": 0.9746342086767619
+  },
+  "628": {
+    "F814W": {
+      "equal_stock_bands_and_exact_full_x": true,
+      "signed_partition_l1": 3.0015862924404984e-08,
+      "direct_net_flux_fraction": 0.021162788913686736,
+      "direct_negative_pixels": 48447,
+      "direct_negative_flux_fraction_of_total_absolute": 0.0003038281192838824,
+      "direct_negative_flux_fraction_of_direct_positive": 0.014153516542323937,
+      "stock_negative_pixels": 6
+    },
+    "F657N": {
+      "equal_stock_bands_and_exact_full_x": true,
+      "signed_partition_l1": 9.254065944427127e-08,
+      "direct_net_flux_fraction": 0.2763551693235148,
+      "direct_negative_pixels": 48856,
+      "direct_negative_flux_fraction_of_total_absolute": 0.0039214975311203755,
+      "direct_negative_flux_fraction_of_direct_positive": 0.013991523358433011,
+      "stock_negative_pixels": 3043
+    },
+    "negative_support_intersection_over_union": 0.9807629671850826
+  },
+  "941": {
+    "F814W": {
+      "equal_stock_bands_and_exact_full_x": true,
+      "signed_partition_l1": 3.064183906375136e-08,
+      "direct_net_flux_fraction": 0.02048310918709761,
+      "direct_negative_pixels": 41645,
+      "direct_negative_flux_fraction_of_total_absolute": 0.0002581168589604925,
+      "direct_negative_flux_fraction_of_direct_positive": 0.01244462879809113,
+      "stock_negative_pixels": 0
+    },
+    "F657N": {
+      "equal_stock_bands_and_exact_full_x": true,
+      "signed_partition_l1": 9.858543786767318e-08,
+      "direct_net_flux_fraction": 0.2621168169002004,
+      "direct_negative_pixels": 42340,
+      "direct_negative_flux_fraction_of_total_absolute": 0.0032417625557291394,
+      "direct_negative_flux_fraction_of_direct_positive": 0.01221653568682722,
+      "stock_negative_pixels": 1407
+    },
+    "negative_support_intersection_over_union": 0.9698142414860681
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "7": {
+    "crop_halfwidth_arcsec": 151.28,
+    "common_scale": 5.417067214965797,
+    "arcsinh_softening": 0.15477334899902276,
+    "hii_detail_clip": 0.554367317199703
+  },
+  "628": {
+    "crop_halfwidth_arcsec": 151.28,
+    "common_scale": 5.784138401031507,
+    "arcsinh_softening": 0.16526109717232879,
+    "hii_detail_clip": 0.4612496207952478
+  },
+  "941": {
+    "crop_halfwidth_arcsec": 151.28,
+    "common_scale": 5.638681365966797,
+    "arcsinh_softening": 0.16110518188476564,
+    "hii_detail_clip": 0.5597141883373227
+  }
+}
