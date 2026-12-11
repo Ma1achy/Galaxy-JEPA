@@ -1,0 +1,26 @@
+{
+  "diagnostic": "archived mask geometry only",
+  "size": 448,
+  "pressure_tiles": [
+    41,
+    69,
+    71,
+    713
+  ],
+  "fixed_angles": 404,
+  "scaled_y_cutoff_texel_index": 164.0,
+  "supporting_all_radii_angles": 81,
+  "per_radius_unavailable_samples": [
+    126,
+    109,
+    98,
+    323,
+    290,
+    184,
+    83,
+    77,
+    73
+  ],
+  "collar_supported": false,
+  "rule": "A single missing fixed reference sample leaves the collar unavailable."
+}

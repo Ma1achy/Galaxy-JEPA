@@ -1,0 +1,170 @@
+{
+  "selection": {
+    "detector_size": 1344,
+    "subsampling_factor": 3,
+    "tile_count": 7056,
+    "worst_screen_tile_words": 28901376,
+    "recorded_native_allocation_words": 33554432,
+    "no_global_tile_scaling_by_count_upper_bound": true,
+    "foreground_each_bytes": 28901376,
+    "viewport_planes_and_halves_bytes": 65028096,
+    "native_linear_texture_readback_bytes": 57802752,
+    "small_crop_plus_census_bytes": 436032,
+    "metadata_bytes": 141120,
+    "planar_raster_capture_bytes": 21676032,
+    "viewport_plus_transient_upper_bound_bytes": 122830848
+  },
+  "alternatives": [
+    {
+      "detector_size": 448,
+      "subsampling_factor": 1,
+      "tile_count": 784,
+      "worst_screen_tile_words": 3211264,
+      "recorded_native_allocation_words": 33554432,
+      "no_global_tile_scaling_by_count_upper_bound": true,
+      "foreground_each_bytes": 3211264,
+      "viewport_planes_and_halves_bytes": 7225344,
+      "native_linear_texture_readback_bytes": 6422528,
+      "small_crop_plus_census_bytes": 310592,
+      "metadata_bytes": 15680,
+      "planar_raster_capture_bytes": 2408448,
+      "viewport_plus_transient_upper_bound_bytes": 13647872
+    },
+    {
+      "detector_size": 896,
+      "subsampling_factor": 2,
+      "tile_count": 3136,
+      "worst_screen_tile_words": 12845056,
+      "recorded_native_allocation_words": 33554432,
+      "no_global_tile_scaling_by_count_upper_bound": true,
+      "foreground_each_bytes": 12845056,
+      "viewport_planes_and_halves_bytes": 28901376,
+      "native_linear_texture_readback_bytes": 25690112,
+      "small_crop_plus_census_bytes": 357632,
+      "metadata_bytes": 62720,
+      "planar_raster_capture_bytes": 9633792,
+      "viewport_plus_transient_upper_bound_bytes": 54591488
+    },
+    {
+      "detector_size": 1344,
+      "subsampling_factor": 3,
+      "tile_count": 7056,
+      "worst_screen_tile_words": 28901376,
+      "recorded_native_allocation_words": 33554432,
+      "no_global_tile_scaling_by_count_upper_bound": true,
+      "foreground_each_bytes": 28901376,
+      "viewport_planes_and_halves_bytes": 65028096,
+      "native_linear_texture_readback_bytes": 57802752,
+      "small_crop_plus_census_bytes": 436032,
+      "metadata_bytes": 141120,
+      "planar_raster_capture_bytes": 21676032,
+      "viewport_plus_transient_upper_bound_bytes": 122830848
+    },
+    {
+      "detector_size": 1792,
+      "subsampling_factor": 4,
+      "tile_count": 12544,
+      "worst_screen_tile_words": 51380224,
+      "recorded_native_allocation_words": 33554432,
+      "no_global_tile_scaling_by_count_upper_bound": false,
+      "foreground_each_bytes": 51380224,
+      "viewport_planes_and_halves_bytes": 115605504,
+      "native_linear_texture_readback_bytes": 102760448,
+      "small_crop_plus_census_bytes": 545792,
+      "metadata_bytes": 250880,
+      "planar_raster_capture_bytes": 38535168,
+      "viewport_plus_transient_upper_bound_bytes": 218365952
+    }
+  ],
+  "camera": {
+    "inclDeg": 26,
+    "azDeg": 14,
+    "paDeg": 28,
+    "winding": 1,
+    "zoom": 0.88,
+    "width": 1344,
+    "height": 1344,
+    "baseScale256": 36,
+    "persp": 0,
+    "panGal": [
+      0,
+      0,
+      0
+    ],
+    "mode": "orbit",
+    "flyPos": [
+      0,
+      -5.2,
+      4.2
+    ],
+    "flyQuat": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fovYDeg": 55,
+    "flySpeed": 1.8,
+    "nearClip": 0.015,
+    "flyBankRad": 0,
+    "freeZeroGFly": false,
+    "autoPersp": false
+  },
+  "projected_core_new": [
+    662.802990805579,
+    1214.676536202745
+  ],
+  "reference_projection_check": [
+    220.60099693519302,
+    404.558845400915
+  ],
+  "scaled_physical_projection_check": [
+    662.802990805579,
+    1214.676536202745
+  ],
+  "pixel_center_correction_from_plain_scaling": [
+    1.0,
+    1.0
+  ],
+  "y_cutoff_reference_texel_index": 164,
+  "y_cutoff_scaled_texel_index": 493.0,
+  "scene_aperture_h_R": 0.14539126616107287,
+  "fixed_crop_for_collar_sidebands": {
+    "x": 614,
+    "y": 1166,
+    "width": 96,
+    "height": 96
+  },
+  "windows": {
+    "collar_radius_px": 24.181475387909636,
+    "collar_crest_px": [
+      21.181475387909636,
+      24.181475387909636,
+      27.181475387909636
+    ],
+    "collar_shoulders_px": [
+      12.0,
+      15.0,
+      18.0,
+      33.0,
+      36.0,
+      39.0
+    ],
+    "first_midpoint_px": 112.73215094762848,
+    "outer_ring_px": 539.1699757752668,
+    "all_old_inner_rings_px": [
+      80.28151303046197,
+      145.18278886479501,
+      215.96914537565658,
+      291.38784893027065,
+      370.70233576735905,
+      453.41676519975465,
+      539.1699757752668,
+      627.6848288686881
+    ],
+    "target_reference_angular_samples": 404
+  },
+  "upper_bound_note": "known pixel-dependent buffers only. Native entry arena and inherited scene resources excluded. Small optional transport crop plus census can follow after render buffers released.",
+  "gpu_actions": 0,
+  "future_runs": 0
+}

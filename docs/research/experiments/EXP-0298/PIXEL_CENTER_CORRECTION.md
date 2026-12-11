@@ -1,0 +1,7 @@
+# EXP-0298 · Fixed projection and pixel-centre correction
+
+EXP-0291 project_macro.py computes array-index centre as (physicalCore − origin) · R[:2] × cameraScale + detectorSide/2 − 0.5. The renderer's tile-radiative-raster.wgsl constructs the integer tile origin with +0.5 in each coordinate, and the observation uniform stores a detector midpoint of width/2 and height/2. Scaled physical-edge coordinates therefore need conversion back to pixel-centre array indices for interpolation.
+
+At factor three, u1344 = 3(u448 + 0.5) − 0.5, one pixel greater than direct index scaling on each axis. The independent physical-coordinate replay in prospective.py computes (220.60099693519302, 404.55884540091495) at side 448 and (662.802990805579, 1214.676536202745) at side 1344. The corrected fixed 96×96 sideband crop begins at x614, y1166. All fixed collar rays and their bilinear neighbors are inside it. The inherited cutoff y ≥ 164 is an array-index-space boundary representing detector edge-coordinate 164.5. Its scale-equivalent boundary is y ≥ 493 in 1344 array indices, and the original ray classification is invariant under the coordinate conversion.
+
+The scientific aperture, scale choice, angular support, radial windows, physical geometry and pressure rule were fixed before the correction. The archived 448px mask still leaves exactly 81 of 404 candidate collar angles supported at all required radii. Corrected code and projected footprint are prospective. Prior mistakenly scaled files are retained with pre-correction prefixes. No new GPU action or native images.

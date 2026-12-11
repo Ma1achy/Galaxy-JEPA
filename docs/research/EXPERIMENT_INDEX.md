@@ -298,6 +298,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0296 | Native dust and emitter position factorial. | Dust drives the midpoint inversion and emitter relocation deepens the outer trough. The fixed central collar remains masked. [Report](experiments/EXP-0296/README.md) |
 | EXP-0297 | Qualify a small exact ALMA North route. | Offline tests pass. Automatic review blocks the transfer pending direct user authorisation. [Report](experiments/EXP-0297/README.md) |
 
+| EXP-0298 | Preregister resolution-scaled central-collar coverage. | CPU projection correction preserves the fixed physical aperture. Native coverage remains unmeasured. [Protocol](experiments/EXP-0298/README.md) |
+
 
 ## Other negative or invalid results from the takeover
 
