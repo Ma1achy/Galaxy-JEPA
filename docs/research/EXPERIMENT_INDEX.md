@@ -118,6 +118,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0116 | Native child tile admission. | Seven owned close-view children are present in all tiles within their point bounds. All prior raster hashes match. [Report](experiments/EXP-0116.md) |
 | EXP-0117 | Native admission under tile-pool pressure. | Separated unchanged scheduled membership from loss of parent and point tile admission at controlled low capacity. [Report](experiments/EXP-0117.md) |
 | EXP-0118 | Native continuum and nebular closure. | A scheduled child can be outside the view. Published F657N split misses the precision gate where signed foreground is clipped. [Report](experiments/EXP-0118.md) |
+| EXP-0119 | Bounded M61 nebular-centroid control. | Verified a 65″ DEV catalogue slice and measured 1,066 qualifying centroids, including 609 arm-labelled points. [Report](experiments/EXP-0119.md) |
 
 ## Other negative or invalid results from the takeover
 

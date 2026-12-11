@@ -1176,11 +1176,12 @@
     {
       "id": "screen-resolved-nebular-association-catalogue",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Check object and sky-block eligibility for the published PHANGS MUSE/HST H-alpha masks, maps and association cross-matches. Identify one safe DEV footprint for testing young-source and H II region coupling.",
       "artifacts": [
-        "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md"
+        "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md",
+        "docs/research/experiments/EXP-0119.md"
       ]
     },
     {
@@ -1193,6 +1194,19 @@
       "action": "Identify the upstream source of negative raw F657N in the verified EXP-0118 pixels. Compare isolated contribution terms before the readback clamp with exact old output controls. Keep failed precision gates fixed.",
       "artifacts": [
         "docs/research/experiments/EXP-0118.md"
+      ]
+    },
+    {
+      "id": "compare-nebular-centroids-at-resolved-scale",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "screen-resolved-nebular-association-catalogue"
+      ],
+      "action": "Compare independent matched-beam synthetic H II centroid spacing and arm/interarm correspondence with the bounded M61 DEV slice, using identical footprint and clearly stated tracer selection. Verify complete masks and MUSE coverage before region morphology comparisons.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0119.md",
+        "docs/research/experiments/EXP-0084.md"
       ]
     }
   ]

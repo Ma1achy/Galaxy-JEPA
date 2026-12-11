@@ -1,0 +1,66 @@
+{
+  "id": "EXP-0119",
+  "centre_icrs_deg": [
+    185.4788,
+    4.4736
+  ],
+  "catalogue_max_sky_radius_arcsec": 65.0,
+  "cube_max_sky_radius_arcsec": 82.0,
+  "catalogue_vs_cube_aperture_margin_arcsec": 17.0,
+  "nearest_exp0084_edge_to_catalogue_radius_tan_arcsec": 50.19999784830057,
+  "nearest_exp0084_edge_to_cube_cap_tan_arcsec": 33.19999568003185,
+  "exp0084_actual_max_circumradius_arcsec": 162.9173685063831,
+  "exp0084_fits_sha256": "b680d2d7050b5e458ee4c3f9fe3f1320f5f32ae0e485e0c0700997adcdae870e",
+  "exp0084_provenance_sha256": "2f0ebec36d3cbb664252e60546846e0eaa67b5eda52f3b210718a5d61eeaf384",
+  "approved_dev_rows": [
+    "iter13_wise_allwise_M61_NGC4303",
+    "iter13_twomass_nir_M61_NGC4303"
+  ],
+  "frozen_safety": [
+    {
+      "manifest": "manifest.json",
+      "sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "edge_clearance_arcsec": 3017.768848676173
+    },
+    {
+      "manifest": "manifest_iter13_extended.json",
+      "sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "edge_clearance_arcsec": 15420.894908054655
+    }
+  ],
+  "bounding_muse_polygon_icrs_degrees": [
+    [
+      185.503948,
+      4.448735
+    ],
+    [
+      185.453741,
+      4.448735
+    ],
+    [
+      185.453739,
+      4.498568
+    ],
+    [
+      185.503949,
+      4.498568
+    ]
+  ],
+  "muse_obs_core_approx_axis_bounds_east_north_arcsec": [
+    -89.94166849180249,
+    90.2600454140429,
+    -89.51246587731441,
+    89.88634505701197
+  ],
+  "nominal_muse_envelope_margin_beyond_82_arcsec": 7.512465877314412,
+  "nominal_muse_full_polygon_margin_to_exp0084_tan_edges_arcsec": 24.939948824712953,
+  "muse_copt_psf_fwhm_arcsec": 0.78,
+  "muse_nominal_sampling_arcsec": 0.2,
+  "prospective_containment_margin_arcsec": 2.34,
+  "tap_endpoint": "https://archive.eso.org/tap_cat/sync",
+  "exact_bounded_adql": "SELECT GAL_NAME,SOURCE_ID,REGION_ID,RAJ2000,DECJ2000,FLAG_EDGE,FLAG_STAR,REGION_AREA,ENVIRONMENT,BPT_NII,BPT_SII,BPT_OI,HA6562_FLUX,HA6562_FLUX_ERR,HA6562_LUM_CORR,HA6562_VEL,HA6562_VEL_ERR FROM safcat.PHANGS_DR1_NebCat WHERE GAL_NAME='NGC4303' AND 1=CONTAINS(POINT('ICRS',RAJ2000,DECJ2000),CIRCLE('ICRS',185.4788,4.4736,0.01805555555)) ORDER BY REGION_ID",
+  "muse_artifact_id": "ADP.2021-07-16T10:20:56.489",
+  "muse_catalogue_file_id": "ADP.2025-05-14T09:12:30.239",
+  "cube_service_scope": "No request made. Bound full returned WCS, including square corners and pixel rounding, inside 82 arcsec. A centred 57 arcsec circle yields up to ~81 arcsec corner reach if the service crops to its enclosing square.",
+  "full_region_status": "Blocking for true regions: no verified bounded segmentation-mask service or identical valid spaxel mask. Catalogue REGION_AREA cannot prove full containment."
+}
