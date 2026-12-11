@@ -1,0 +1,30 @@
+{
+  "radius_includes_2arcsec_guard_arcsec": 103.27425474282249,
+  "target_patterns": "ngc0*1097|(?:arp|apg)0*77(?![0-9])|(?:pgc|leda)0*(10488|10479)|eso0*4160*(19|20)",
+  "checks": {
+    "manifest.json": {
+      "pin": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "protected_count": 2151,
+      "protected_aliases": 0,
+      "minimum_protected_clearance_arcsec": 47449.16827350531,
+      "calibration_eligible_positive_parent_caps": []
+    },
+    "manifest_iter13_extended.json": {
+      "pin": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "protected_count": 129,
+      "protected_aliases": 0,
+      "minimum_protected_clearance_arcsec": 36389.91209821172,
+      "calibration_eligible_positive_parent_caps": [
+        {
+          "id": "iter13_wise_allwise_NGC1097_BarredRing",
+          "margin_arcsec": 148.63851331603487
+        },
+        {
+          "id": "iter13_twomass_nir_NGC1097_BarredRing",
+          "margin_arcsec": 148.63851331603487
+        }
+      ]
+    }
+  },
+  "clearance_only_applies_to_nominal_association_catalogue_polygons_not_actual_full_FITS": true
+}

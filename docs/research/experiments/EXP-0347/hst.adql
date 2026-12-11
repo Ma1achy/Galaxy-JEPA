@@ -1,0 +1,9 @@
+SELECT TOP 24 o.observationID,o.target_name,p.productID,p.calibrationLevel,p.publisherID,
+p.position_bounds,p.energy_bandpassName,p.time_exposure,p.dataRelease,a.uri,a.contentLength
+FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID
+JOIN caom2.Artifact AS a ON a.planeID=p.planeID
+WHERE o.collection='HST' AND o.proposal_id='13413' AND p.calibrationLevel=3
+AND p.energy_bandpassName IN ('F657N','F547M','F814W') AND a.productType='science'
+AND a.uri LIKE '%_drc.fits'
+AND INTERSECTS(p.position_bounds,CIRCLE('ICRS',41.579375,-30.274889,0.009444444444))=1
+ORDER BY o.observationID,p.productID,a.uri

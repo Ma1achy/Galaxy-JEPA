@@ -9,3 +9,5 @@ EXP-0335 screened a conservative resolved-energy early-out against stock with ze
 EXP-0338 guards existing aspect-ratio computation with the same fractal-dust material classification that consumes it. Exact foreground and ordered membership pass at all three screened poses. The wholly dust-free 32-entry staged-group fractions are 19.85% at S5 centre and 21.74% at pillars. Both pass the preregistered 10% opportunity floor. Untimed exactness permits controlled timing before considering the production change. [Aspect occupancy](aspect-occupancy.json)
 
 EXP-0342 passed its native global parity preflight and stopped when a fresh held timing input differed from its exact archived reference. The raw timing file is empty. Preserve this failure and diagnose initialization before timing. No speedup is reported.
+
+EXP-0344 replays each target's original camera prefix in a fresh context. Foreground, membership, camera and class controls pass, with 96 valid serialized GPU intervals. Paired median candidate-minus-stock time is −0.981 ms at S2, +0.665 ms at S5 centre and −4.905 ms at S5 pillars. This mixed effect does not justify adoption. [Native timing](aspect-timing.json)

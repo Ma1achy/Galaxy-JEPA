@@ -1,0 +1,243 @@
+{
+  "receipt_sha256": "fe2b23cf3a5edb3f6b2780b0563252f38e1d2ce22499067d0a28da9667100ad5",
+  "product": "ADP.2017-06-14T09:12:09.449",
+  "instrument": "MUSE",
+  "wavelength_convention": "barycentric air",
+  "shape_zyx": [
+    63,
+    40,
+    40
+  ],
+  "wavelength_first_last_A": [
+    6556.573242187498,
+    6634.073242187499
+  ],
+  "native_step_A": 1.25,
+  "pixel_pitch_arcsec": 0.20000000000000026,
+  "finite_positive_variance_all_spaxels": true,
+  "maximum_edge_radius_from_prior_nucleus_arcsec": 13.612847423381243,
+  "min_edge_radius_from_aperture_centre_arcsec": 3.8073552414979503,
+  "target_pixel_xy_zero_based": [
+    19.574286295364992,
+    20.463368679406894
+  ],
+  "primary_aperture_radius_arcsec": 1.5,
+  "line_order": [
+    "[N II] 6548",
+    "Halpha",
+    "[N II] 6583"
+  ],
+  "radius_sensitivity": {
+    "1.0": {
+      "observed_line_flux_erg_cm2_s": [
+        2.4054451515845832e-14,
+        2.0009288750289845e-13,
+        7.668071810785658e-14
+      ],
+      "observed_triplet_sum_erg_cm2_s": 3.0082805712660085e-13,
+      "stat_diagonal_model_covariance_erg2_cm4_s2": [
+        [
+          4.548623321416173e-34,
+          6.931181554914842e-36,
+          1.2193753344379086e-35
+        ],
+        [
+          6.931181554914842e-36,
+          5.9335800168770335e-33,
+          3.9607746987461947e-35
+        ],
+        [
+          1.2193753344379088e-35,
+          3.960774698746195e-35,
+          1.3984320516031304e-33
+        ]
+      ],
+      "stat_diagonal_model_sigma_erg_cm2_s": [
+        2.1327501779196205e-17,
+        7.702973462810991e-17,
+        3.739561540612924e-17
+      ],
+      "stat_diagonal_model_triplet_sigma_erg_cm2_s": 8.89063539033926e-17,
+      "redshift_air_barycentric": 0.003681271445622442,
+      "gaussian_sigma_A": 1.6225141649784622,
+      "line_centres_air_A": [
+        6572.155149489508,
+        6586.959448243331,
+        6607.685466498683
+      ],
+      "fitted_continuum_at_6600_erg_cm2_s_A": 1.9557414353138107e-15,
+      "fitted_continuum_slope_erg_cm2_s_A2": -1.4655640790375418e-18,
+      "chi_squared_per_dof": 6128.686444969327,
+      "maximum_abs_residual_in_diagonal_stat_sigmas": 270.8360930401973,
+      "aperture_spaxels": 79
+    },
+    "1.5": {
+      "observed_line_flux_erg_cm2_s": [
+        4.1651883571115403e-14,
+        3.533694350105435e-13,
+        1.3319991262793572e-13
+      ],
+      "observed_triplet_sum_erg_cm2_s": 5.282212312095946e-13,
+      "stat_diagonal_model_covariance_erg2_cm4_s2": [
+        [
+          7.210179917870693e-34,
+          1.5590390863867396e-35,
+          2.2467552437727353e-35
+        ],
+        [
+          1.5590390863867498e-35,
+          8.92018522023282e-33,
+          4.631553363186889e-35
+        ],
+        [
+          2.2467552437727198e-35,
+          4.6315533631868815e-35,
+          2.155906808839672e-33
+        ]
+      ],
+      "stat_diagonal_model_sigma_erg_cm2_s": [
+        2.685177818668755e-17,
+        9.4446732183982e-17,
+        4.6431743547272396e-17
+      ],
+      "stat_diagonal_model_triplet_sigma_erg_cm2_s": 1.0938855961537516e-16,
+      "redshift_air_barycentric": 0.0036748840789267516,
+      "gaussian_sigma_A": 1.6210113227350735,
+      "line_centres_air_A": [
+        6572.113324693016,
+        6586.91752923318,
+        6607.643415589409
+      ],
+      "fitted_continuum_at_6600_erg_cm2_s_A": 3.639601693929685e-15,
+      "fitted_continuum_slope_erg_cm2_s_A2": -2.6375226171804694e-18,
+      "chi_squared_per_dof": 10202.846828056403,
+      "maximum_abs_residual_in_diagonal_stat_sigmas": 331.1104757371078,
+      "conditional_block_residual_intervals": {
+        "draws": 256,
+        "successful": 256,
+        "block_channels": 4,
+        "triplet_sum_16_50_84": [
+          5.26816090212102e-13,
+          5.356890055435483e-13,
+          5.490200492524581e-13
+        ],
+        "line_16_50_84": [
+          [
+            3.980970589241483e-14,
+            3.5031823921966145e-13,
+            1.3098882394828843e-13
+          ],
+          [
+            4.175223543654119e-14,
+            3.580849484417309e-13,
+            1.3444779635063518e-13
+          ],
+          [
+            4.533038499529782e-14,
+            3.675517771734818e-13,
+            1.4019956074043714e-13
+          ]
+        ]
+      },
+      "aperture_spaxels": 176
+    },
+    "2.0": {
+      "observed_line_flux_erg_cm2_s": [
+        5.769670394188547e-14,
+        4.95519156953519e-13,
+        1.8532698180104976e-13
+      ],
+      "observed_triplet_sum_erg_cm2_s": 7.385428426964543e-13,
+      "stat_diagonal_model_covariance_erg2_cm4_s2": [
+        [
+          9.806395062265846e-34,
+          3.117222522709922e-35,
+          3.6655831751127226e-35
+        ],
+        [
+          3.117222522709931e-35,
+          1.1172112332187351e-32,
+          4.617776228057279e-35
+        ],
+        [
+          3.665583175112745e-35,
+          4.617776228057293e-35,
+          2.798940904290106e-33
+        ]
+      ],
+      "stat_diagonal_model_sigma_erg_cm2_s": [
+        3.131516415774608e-17,
+        1.0569821347680079e-16,
+        5.290501776098469e-17
+      ],
+      "stat_diagonal_model_triplet_sigma_erg_cm2_s": 1.2320594296226803e-16,
+      "redshift_air_barycentric": 0.0036699798997609895,
+      "gaussian_sigma_A": 1.6323697267305792,
+      "line_centres_air_A": [
+        6572.081211882631,
+        6586.885344086152,
+        6607.611129171081
+      ],
+      "fitted_continuum_at_6600_erg_cm2_s_A": 5.789303579135786e-15,
+      "fitted_continuum_slope_erg_cm2_s_A2": -3.88416204646724e-18,
+      "chi_squared_per_dof": 13111.401350590368,
+      "maximum_abs_residual_in_diagonal_stat_sigmas": 362.98222745953836,
+      "aperture_spaxels": 314
+    }
+  },
+  "fixed_doublet_2p96_sensitivity": {
+    "lines_erg_cm2_s": [
+      4.415986400569256e-14,
+      3.533558963569174e-13,
+      1.3071319745684998e-13
+    ],
+    "triplet_erg_cm2_s": 5.282289578194599e-13,
+    "chi_squared_per_dof": 10230.317180747652
+  },
+  "annulus_sensitivity": {
+    "aperture_background_spaxels": 429,
+    "annulus_subtraction": {
+      "observed_line_flux_erg_cm2_s": [
+        3.218634359563847e-14,
+        2.956911367969559e-13,
+        1.0711021645423043e-13
+      ],
+      "observed_triplet_sum_erg_cm2_s": 4.349876968468248e-13,
+      "stat_diagonal_model_covariance_erg2_cm4_s2": [
+        [
+          8.259549438214549e-34,
+          3.092436274678627e-35,
+          3.093036095173725e-35
+        ],
+        [
+          3.0924362746786346e-35,
+          9.547258888934454e-33,
+          3.031745868043918e-35
+        ],
+        [
+          3.0930360951737414e-35,
+          3.031745868043918e-35,
+          2.386776338485344e-33
+        ]
+      ],
+      "stat_diagonal_model_sigma_erg_cm2_s": [
+        2.873943186323374e-17,
+        9.77100756776621e-17,
+        4.885464500418915e-17
+      ],
+      "stat_diagonal_model_triplet_sigma_erg_cm2_s": 1.1377317142454622e-16,
+      "redshift_air_barycentric": 0.0036754906118702853,
+      "gaussian_sigma_A": 1.55167763781736,
+      "line_centres_air_A": [
+        6572.117296301058,
+        6586.921509787583,
+        6607.647408668718
+      ],
+      "fitted_continuum_at_6600_erg_cm2_s_A": 1.185445006678763e-15,
+      "fitted_continuum_slope_erg_cm2_s_A2": -1.828207385589113e-18,
+      "chi_squared_per_dof": 5466.0731592781,
+      "maximum_abs_residual_in_diagonal_stat_sigmas": 289.362476158625
+    }
+  },
+  "uncertainty_limits": "STAT propagation assumes diagonal pixels and bins. Standardized residual block bootstrap is a conditional noise proxy. Cube resampling, sky, astrometry, profile mismatch and flux calibration systematics are not calibrated by either."
+}
