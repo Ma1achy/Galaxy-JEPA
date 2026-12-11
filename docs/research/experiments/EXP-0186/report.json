@@ -1,0 +1,62 @@
+{
+  "state": "bounded public observed-template test",
+  "ratios": {
+    "hii_pa_delta_over_br_gamma": {
+      "state": "unavailable",
+      "reason": "Preregistered line-inventory request returned no accepted response",
+      "archive_outcome": "ConnectTimeout"
+    },
+    "df3_pa_delta_over_br_gamma": {
+      "state": "unavailable",
+      "reason": "Preregistered line-inventory request returned no accepted response",
+      "archive_outcome": "ConnectTimeout"
+    },
+    "df3_h2_s1_over_o5": {
+      "state": "unavailable",
+      "reason": "Preregistered line-inventory request returned no accepted response",
+      "archive_outcome": "ConnectTimeout"
+    }
+  },
+  "lines": {
+    "H I Pa delta": {
+      "HII": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      },
+      "DF3": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      }
+    },
+    "H I Br gamma": {
+      "HII": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      },
+      "DF3": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      }
+    },
+    "H2 1-0 S(1)": {
+      "HII": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      },
+      "DF3": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      }
+    },
+    "H2 1-0 O(5)": {
+      "HII": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      },
+      "DF3": {
+        "inventory_state": "unavailable: archive inventory not accepted",
+        "spectrum_state": "unavailable: archive window not accepted"
+      }
+    }
+  }
+}

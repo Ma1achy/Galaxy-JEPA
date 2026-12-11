@@ -1,0 +1,65 @@
+{
+  "experiment": "EXP-0186",
+  "state": "preregistered metadata-only; no spectral tables, fluxes, or pixels requested",
+  "release": "J/A+A/685/A74",
+  "tap": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+  "aperture_primary_templates": [
+    "HII",
+    "DF3"
+  ],
+  "line_inventory_table": "J/A+A/685/A74/tableb1",
+  "line_inventory_fields": [
+    "Wave",
+    "Line",
+    "HIIInt",
+    "DF3Int",
+    "HIIwavefit",
+    "DF3wavefit"
+  ],
+  "line_inventory_max_rows": 8,
+  "spectrum_max_rows_per_window": 96,
+  "targets": [
+    {
+      "transition": "H I Pa delta",
+      "rest_vacuum_um": 1.00494,
+      "spectrum_table": "t-g140h",
+      "spectrum_query": "SELECT Wave,\"HII-SB\",\"DF3-SB\" FROM \"J/A+A/685/A74/t-g140h\" WHERE (Wave BETWEEN 1.00047360 AND 1.00940640) ORDER BY Wave"
+    },
+    {
+      "transition": "H I Br gamma",
+      "rest_vacuum_um": 2.16612,
+      "spectrum_table": "t-g235h",
+      "spectrum_query": "SELECT Wave,\"HII-SB\",\"DF3-SB\" FROM \"J/A+A/685/A74/t-g235h\" WHERE (Wave BETWEEN 2.15649280 AND 2.17574720) ORDER BY Wave"
+    },
+    {
+      "transition": "H2 1-0 S(1)",
+      "rest_vacuum_um": 2.12183,
+      "spectrum_table": "t-g235h",
+      "spectrum_query": "SELECT Wave,\"HII-SB\",\"DF3-SB\" FROM \"J/A+A/685/A74/t-g235h\" WHERE (Wave BETWEEN 2.11239964 AND 2.13126036) ORDER BY Wave"
+    },
+    {
+      "transition": "H2 1-0 O(5)",
+      "rest_vacuum_um": 3.23499,
+      "spectrum_table": "t-g395h",
+      "spectrum_query": "SELECT Wave,\"HII-SB\",\"DF3-SB\" FROM \"J/A+A/685/A74/t-g395h\" WHERE (Wave BETWEEN 3.22061227 AND 3.24936773) ORDER BY Wave"
+    }
+  ],
+  "line_outcomes": [
+    "Pa delta / Br gamma foreground for HII and DF3",
+    "S(1) / O(5) residual molecular attenuation for DF3"
+  ],
+  "row_id_halfwindow_um": 0.001,
+  "continuum_outer_halfwindow_resolution_elements": 12,
+  "continuum_inner_halfwindow_resolution_elements": 5,
+  "line_core_halfwindow_resolution_elements": 3,
+  "line_resolution_lambda_over_delta_lambda": 2700,
+  "per_line_report_hurdle_sigma": 5,
+  "notes": "Nominal centres and windows are fixed as an eligibility filter. Require exact physical line IDs, published frame convention and a blend assessment. No window enlargement after inspection.",
+  "archive_response_format": "VOTable with QUERY_STATUS=OK and no OVERFLOW",
+  "spectrum_fields": [
+    "Wave",
+    "HII-SB",
+    "DF3-SB"
+  ],
+  "line_inventory_query": "SELECT Wave,Line,HIIInt,DF3Int,HIIwavefit,DF3wavefit FROM \"J/A+A/685/A74/tableb1\" WHERE (Wave BETWEEN 1.00394000 AND 1.00594000) OR (Wave BETWEEN 2.16512000 AND 2.16712000) OR (Wave BETWEEN 2.12083000 AND 2.12283000) OR (Wave BETWEEN 3.23399000 AND 3.23599000)"
+}

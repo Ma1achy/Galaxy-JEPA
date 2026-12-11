@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0183",
+  "experiment": "EXP-0187",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1822,49 +1822,89 @@
     {
       "id": "render-phase-only-hii-control",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-camera-hii-phase-identity"
       ],
       "action": "Run isolated exact native A/A and restoration with a phase-only virtual slot intervention and preserve rank and source inputs. Measure signed emission and optical depth.",
       "artifacts": [
-        "docs/research/experiments/EXP-0181/README.md"
+        "docs/research/experiments/EXP-0181/README.md",
+        "docs/research/experiments/EXP-0183/README.md"
       ]
     },
     {
       "id": "verify-voxel-centre-depth-mapping",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "check-subvoxel-atlas-representation"
       ],
       "action": "Hold atlas bytes fixed and test reader depth coordinates with native-derived finite rays and analytic interior and seam controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0179/README.md"
+        "docs/research/experiments/EXP-0179/README.md",
+        "docs/research/experiments/EXP-0184/README.md"
       ]
     },
     {
       "id": "compare-labelled-spiral-ridge-mechanisms",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "select-matched-spiral-coherence-discriminator"
       ],
       "action": "Start from the preregistered manufactured discriminator. Then use the existing M51 and M61 matched DEV arrays and record available labelled support.",
       "artifacts": [
-        "docs/research/experiments/EXP-0182/README.md"
+        "docs/research/experiments/EXP-0182/README.md",
+        "docs/research/experiments/EXP-0185/README.md"
       ]
     },
     {
       "id": "preregister-orion-line-ratio-uncertainty",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-new-distance-bracketed-cloud"
       ],
       "action": "Define exact Orion Bar template line-ratio extraction, sampled support and uncertainties before reading science rows. Retain screen and mixed material alternatives.",
       "artifacts": [
-        "docs/research/experiments/EXP-0180/README.md"
+        "docs/research/experiments/EXP-0180/README.md",
+        "docs/research/experiments/EXP-0186/README.md"
+      ]
+    },
+    {
+      "id": "verify-native-extinction-coordinate-controls",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "verify-voxel-centre-depth-mapping"
+      ],
+      "action": "Hold GPU-authored texels fixed. Compare stock and aligned coordinates with fixed-sparse and converged sampling independently, with native guard controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0184/README.md"
+      ]
+    },
+    {
+      "id": "screen-equivalent-orion-mirror-contract",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "preregister-orion-line-ratio-uncertainty"
+      ],
+      "action": "Verify official mirror metadata and selector semantics before proposing any separately gated science retrieval.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0186/README.md"
+      ]
+    },
+    {
+      "id": "test-labelled-geodesic-ridge-controls",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "compare-labelled-spiral-ridge-mechanisms"
+      ],
+      "action": "Freeze labelled endpoint and tangent controls for 2D ribbon traces. Verify attachment, separation, occlusion abstention and both beams before using astronomical pixels.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0185/README.md"
       ]
     }
   ]

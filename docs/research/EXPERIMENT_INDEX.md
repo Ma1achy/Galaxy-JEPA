@@ -182,6 +182,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0180 | Orion Bar distance and attenuation reference. | Two exact DEV template apertures have independent regional distance and emission-path diagnostics. The Gaia stellar distance bracket is unsupported. [Report](experiments/EXP-0180/README.md) |
 | EXP-0181 | Isolate camera H II phase identity from tile rank. | All 8,592 sampled ordinary rows rephase under the simple packed-seed substitution. A phase-only native control is planned. [Report](experiments/EXP-0181/README.md) |
 | EXP-0182 | Resolved labelled-ridge diagnostic design. | Define held geometry, tracer-weight and topology controls on admitted resolved galaxies before modifying spiral placement. [Report](experiments/EXP-0182/README.md) |
+| EXP-0183 | Native camera H II phase-only witness. | One virtual phase word changes isolated emission and optical depth with exact default, admission and restoration controls. [Report](experiments/EXP-0183/README.md) |
+| EXP-0184 | Extinction atlas reader depth coordinate correction. | True voxel centres fix the structured gradient and budget inflation. Correcting coordinates alone worsens sparse-ray transmission. [Report](experiments/EXP-0184/README.md) |
+| EXP-0185 | Labelled spiral ridge geometry and topology controls. | Manufactured pitch and weight controls separate. The unchanged branch gate misses one beam condition, and real track labels remain inconsistent. [Report](experiments/EXP-0185/README.md) |
+| EXP-0186 | Orion Bar template line ratio access screen. | Preregistered aperture and query gates passed. All primary archive connection attempts timed out before any rows were received. [Report](experiments/EXP-0186/README.md) |
 
 ## Other negative or invalid results from the takeover
 

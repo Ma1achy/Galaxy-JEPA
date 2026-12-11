@@ -1,0 +1,578 @@
+{
+  "report_sha256": "a615b8fb84510c2e941ba04070d352bb2c7759b27a277174f0f622152181eca0",
+  "n_rays": 87,
+  "n_layouts": 17,
+  "structured": {
+    "mode_order": [
+      "stock29",
+      "voxel_centres30"
+    ],
+    "linear_inside": {
+      "stock29": {
+        "constant_interior_max_abs_error": 2.220446049250313e-16,
+        "rotated_linear_interior_max_abs_error": 0.0038844363270691407,
+        "rotated_gradient_xyz_gain": [
+          0.9999999999999998,
+          0.9999999999999996,
+          0.9666666666666662
+        ]
+      },
+      "voxel_centres30": {
+        "constant_interior_max_abs_error": 2.220446049250313e-16,
+        "rotated_linear_interior_max_abs_error": 4.440892098500626e-16,
+        "rotated_gradient_xyz_gain": [
+          0.9999999999999998,
+          0.9999999999999996,
+          0.9999999999999996
+        ]
+      }
+    },
+    "raw_two_cascade_guard_queries_u": [
+      0.0,
+      0.008333333333333333,
+      0.016666666666666666,
+      0.5,
+      0.9833333333333333,
+      0.9916666666666667,
+      1.0
+    ],
+    "raw_guard_density": {
+      "stock29": [
+        [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ]
+      ],
+      "voxel_centres30": [
+        [
+          1.0,
+          1.5,
+          2.0,
+          2.0,
+          2.0,
+          1.5,
+          1.0
+        ],
+        [
+          2.5,
+          3.75,
+          5.0,
+          5.0,
+          5.0,
+          3.75,
+          2.5
+        ]
+      ]
+    },
+    "seam_coordinates": [
+      -1.0,
+      -0.99,
+      -0.97,
+      -0.96,
+      -0.94,
+      -0.9,
+      -0.88,
+      -0.76,
+      0.0,
+      0.76,
+      0.88,
+      0.9,
+      0.94,
+      0.96,
+      0.97,
+      0.99,
+      1.0
+    ],
+    "tapered_seam_density": {
+      "coarse-stock29": [
+        0.0,
+        0.01967592592592593,
+        0.15625000000000022,
+        0.25925925925925963,
+        0.5000000000000007,
+        0.9259259259259258,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9259259259259258,
+        0.5000000000000007,
+        0.25925925925925963,
+        0.15625000000000022,
+        0.01967592592592593,
+        0.0
+      ],
+      "coarse-voxel_centres30": [
+        0.0,
+        0.012789351851851857,
+        0.14843750000000028,
+        0.25925925925925963,
+        0.5000000000000007,
+        0.9259259259259258,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9259259259259258,
+        0.5000000000000007,
+        0.25925925925925963,
+        0.1484375000000001,
+        0.012789351851851826,
+        0.0
+      ],
+      "fine-stock29": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.028000000000000025,
+        0.21599999999999975,
+        0.35199999999999987,
+        1.0,
+        1.0,
+        1.0,
+        0.35199999999999987,
+        0.21599999999999975,
+        0.028000000000000025,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fine-voxel_centres30": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.028000000000000025,
+        0.21599999999999975,
+        0.35199999999999987,
+        1.0,
+        1.0,
+        1.0,
+        0.35199999999999987,
+        0.21599999999999975,
+        0.028000000000000025,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "linear_grid_phase_and_sign": [
+      {
+        "phase": 0.0,
+        "mode": "stock29",
+        "linear_max_abs_error": 0.0038844363270691407,
+        "reflected_direction_max_abs_difference": 4.440892098500626e-16
+      },
+      {
+        "phase": 0.0,
+        "mode": "voxel_centres30",
+        "linear_max_abs_error": 4.440892098500626e-16,
+        "reflected_direction_max_abs_difference": 8.881784197001252e-16
+      },
+      {
+        "phase": 0.25,
+        "mode": "stock29",
+        "linear_max_abs_error": 0.003987199192864388,
+        "reflected_direction_max_abs_difference": 8.881784197001252e-16
+      },
+      {
+        "phase": 0.25,
+        "mode": "voxel_centres30",
+        "linear_max_abs_error": 4.440892098500626e-16,
+        "reflected_direction_max_abs_difference": 4.440892098500626e-16
+      },
+      {
+        "phase": 0.5,
+        "mode": "stock29",
+        "linear_max_abs_error": 0.004089962058660079,
+        "reflected_direction_max_abs_difference": 4.440892098500626e-16
+      },
+      {
+        "phase": 0.5,
+        "mode": "voxel_centres30",
+        "linear_max_abs_error": 4.440892098500626e-16,
+        "reflected_direction_max_abs_difference": 8.881784197001252e-16
+      },
+      {
+        "phase": 0.75,
+        "mode": "stock29",
+        "linear_max_abs_error": 0.004192724924455549,
+        "reflected_direction_max_abs_difference": 4.440892098500626e-16
+      },
+      {
+        "phase": 0.75,
+        "mode": "voxel_centres30",
+        "linear_max_abs_error": 8.881784197001252e-16,
+        "reflected_direction_max_abs_difference": 8.881784197001252e-16
+      }
+    ],
+    "rotated_gaussian_z_mirror_abs": {
+      "stock29": 1.1102230246251565e-15,
+      "voxel_centres30": 6.661338147750939e-16
+    },
+    "constant_field_true_volume": {
+      "coarse": {
+        "actual": [
+          6.660915199975956,
+          6.658687543399305
+        ],
+        "independent": [
+          6.660915199999996,
+          6.65868754342906
+        ]
+      },
+      "fine": {
+        "actual": [
+          5.129700983634571,
+          5.129700983645591
+        ],
+        "independent": [
+          5.129700983645977,
+          5.129700983645977
+        ]
+      }
+    }
+  },
+  "families": {
+    "0171-authored-fine": {
+      "n_rays": 6,
+      "n_layouts": 2,
+      "rules": {
+        "stock29": {
+          "mean_abs_tau_v_error": 0.0667209757007396,
+          "max_abs_tau_v_error": 0.10068002544996486,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.13668888085629072,
+            0.06444962600280431,
+            0.0020682544738567974
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.285884898970169,
+            0.10714563086233553,
+            0.003129086459628616
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.06962951445569877,
+            0.03419091018678425,
+            0.0011201405742409614
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.17817924910948257,
+            0.07126219717370108,
+            0.002122358477644637
+          ]
+        },
+        "voxel_centres30": {
+          "mean_abs_tau_v_error": 0.0719597342194957,
+          "max_abs_tau_v_error": 0.13317352214043238,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.1311092359702767,
+            0.06770753657897388,
+            0.002229231396034259
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.1768063777168608,
+            0.11716664070211025,
+            0.00411886948100304
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.1931370370885165,
+            0.0966557437946109,
+            0.0031325258770619944
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.18064004929592253,
+            0.07006893579312434,
+            0.0020662259273527273
+          ]
+        }
+      },
+      "field_mass_ratio_by_type": {
+        "stock": [
+          0.8809672070830992,
+          0.8809672070830993
+        ],
+        "corrected": [
+          0.8517438930201158,
+          0.851743893020117
+        ],
+        "stored": [
+          0.8517441581130545,
+          0.8517441581130545
+        ]
+      },
+      "max_abs_tau_change_due_to_mapping": 0.06305082017100765,
+      "max_abs_fuv_g_mir_transmission_change_due_to_mapping": [
+        0.16219958853990435,
+        0.06554934434816195,
+        0.001958438880551805
+      ]
+    },
+    "0162-local-fine-only": {
+      "n_rays": 27,
+      "n_layouts": 5,
+      "rules": {
+        "stock29": {
+          "mean_abs_tau_v_error": 0.2800745941881343,
+          "max_abs_tau_v_error": 0.5246890185639654,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.29403560129363693,
+            0.21874756497276981,
+            0.0086311749355849
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.5285174711562686,
+            0.35878309195504215,
+            0.016117454068701575
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.6711734973912458,
+            0.352075628347171,
+            0.012499340202991108
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.6050696818155449,
+            0.20611436091857716,
+            0.0064967166012267485
+          ]
+        },
+        "voxel_centres30": {
+          "mean_abs_tau_v_error": 0.27990703484354584,
+          "max_abs_tau_v_error": 0.5246890185639654,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.2938796861058325,
+            0.21861085316384277,
+            0.008626002156210212
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.528974310431562,
+            0.35878309195504215,
+            0.016117454068701575
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.671286949363747,
+            0.35209084293817566,
+            0.012499569775029775
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.6096331812155551,
+            0.20840342737409923,
+            0.00655613743715755
+          ]
+        }
+      },
+      "field_mass_ratio_by_type": {
+        "stock": [
+          0.8711140837147312,
+          0.8963709821527006
+        ],
+        "corrected": [
+          0.842076947590907,
+          0.8664919494142773
+        ],
+        "stored": [
+          0.842076947590907,
+          0.8664919494142773
+        ]
+      },
+      "max_abs_tau_change_due_to_mapping": 0.00358328735699992,
+      "max_abs_fuv_g_mir_transmission_change_due_to_mapping": [
+        0.004978507586056946,
+        0.0031227091855832168,
+        0.00011068963582572255
+      ]
+    },
+    "0162-broad-with-thin": {
+      "n_rays": 27,
+      "n_layouts": 5,
+      "rules": {
+        "stock29": {
+          "mean_abs_tau_v_error": 3.7559147516256925,
+          "max_abs_tau_v_error": 7.124827321297763,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.09832420515346801,
+            0.31980095802353675,
+            0.10360434413057257
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.28759349791023664,
+            0.5860178182848668,
+            0.1893282641683669
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.09878927079333419,
+            0.31987808629833336,
+            0.1035255532595632
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.010703185579276991,
+            0.011728032720992432,
+            0.0005040148673421951
+          ]
+        },
+        "voxel_centres30": {
+          "mean_abs_tau_v_error": 3.7560067210318575,
+          "max_abs_tau_v_error": 7.123916416623557,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.09840242179892308,
+            0.31998438575145777,
+            0.10360745230564719
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.2875668435874948,
+            0.5860009430288817,
+            0.18930127000881203
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.09907051544448661,
+            0.3203370447065141,
+            0.103540652398392
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.008221438113028778,
+            0.00868778432400874,
+            0.0005047850859432046
+          ]
+        }
+      },
+      "field_mass_ratio_by_type": {
+        "stock": [
+          0.798287593615643,
+          0.8032689611686054
+        ],
+        "corrected": [
+          0.7716780071617882,
+          0.7764933291296519
+        ],
+        "stored": [
+          0.7716780071617882,
+          0.7764933291296519
+        ]
+      },
+      "max_abs_tau_change_due_to_mapping": 0.011954274916490704,
+      "max_abs_fuv_g_mir_transmission_change_due_to_mapping": [
+        0.00807804158021072,
+        0.008913703166539944,
+        0.00036772520093475425
+      ]
+    },
+    "0162-broad-plus-fine-manufactured": {
+      "n_rays": 27,
+      "n_layouts": 5,
+      "rules": {
+        "stock29": {
+          "mean_abs_tau_v_error": 0.29748190651060824,
+          "max_abs_tau_v_error": 0.5537674540858025,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.07694281987206993,
+            0.15870889168207225,
+            0.0090763857796563
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.23631491851105582,
+            0.28615511349402645,
+            0.0168232663867125
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.17009575831139803,
+            0.25308014714417104,
+            0.013001134624426137
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.16242389168236,
+            0.14313559764951833,
+            0.006519053859467494
+          ]
+        },
+        "voxel_centres30": {
+          "mean_abs_tau_v_error": 0.29835572856406245,
+          "max_abs_tau_v_error": 0.5546691321443036,
+          "mean_abs_fuv_g_mir_transmission_error": [
+            0.07780205372037464,
+            0.159404262491516,
+            0.009103337351919753
+          ],
+          "max_abs_fuv_g_mir_transmission_error": [
+            0.2397740221503766,
+            0.28842907302180854,
+            0.016850896691325
+          ],
+          "five_midpoint_mean_abs_fuv_g_mir_error": [
+            0.17167356054658217,
+            0.254047112792362,
+            0.013035039608347279
+          ],
+          "five_midpoint_max_abs_delta_vs_dense": [
+            0.16768184547632797,
+            0.14484687474698255,
+            0.0065778354428808194
+          ]
+        }
+      },
+      "field_mass_ratio_by_type": {
+        "stock": [
+          0.8056705922333001,
+          0.8140158402820128
+        ],
+        "corrected": [
+          0.7788149058255235,
+          0.7868819789392791
+        ],
+        "stored": [
+          0.7788149058255235,
+          0.7868819789392791
+        ]
+      },
+      "max_abs_tau_change_due_to_mapping": 0.0043898105361290796,
+      "max_abs_fuv_g_mir_transmission_change_due_to_mapping": [
+        0.0052957736410503276,
+        0.002592800557436603,
+        0.00013440068650472092
+      ]
+    }
+  },
+  "authored_axial_tau": [
+    {
+      "depth": -1,
+      "analytic": 0.06344660789544108,
+      "stock29": 0.16412663334540595,
+      "voxel_centres30": 0.1010758131743983
+    },
+    {
+      "depth": 0,
+      "analytic": 0.199951171875,
+      "stock29": 0.2119206695028475,
+      "voxel_centres30": 0.15487469663590248
+    },
+    {
+      "depth": 1,
+      "analytic": 0.3364557358545589,
+      "stock29": 0.24894233183015246,
+      "voxel_centres30": 0.20328221371412653
+    }
+  ],
+  "authored_cone_max_abs_tau_change": {
+    "0.0": 0.06305082017100765,
+    "0.25": 0.059825423984873755,
+    "1.0": 0.05014923542647208
+  }
+}
