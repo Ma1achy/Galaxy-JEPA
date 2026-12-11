@@ -37,6 +37,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0030 | RQ-03, RQ-04. Interior native photos and fixed-scene optical stage controls. | Five views independently inspected. Centre and arm show midplane anisotropy in raster and with extinction disabled. The external return is close but differs, and image matching to IRAC remains pending. |
 | EXP-0031 | RQ-04, RQ-08. Fixed scene exterior/internal return. | Exact packed macro and anchor fingerprints across five camera reads. Consecutive exterior frames already show a small nonzero linear difference. No defect attribution from one sequence. |
 | EXP-0032 | RQ-03, RQ-06. Spiral main-arm pitch control. | Canonical centreline ranges for six arms span 0.24–1.79° individually. The existing branch and spur counts survive independently. Use tracer-matched width and pitch controls before attributing the visual regularity. |
+| EXP-0033 | RQ-03, RQ-04. Fixed-illumination interior emission attribution. | Standard raster equals diagnostic total in four captures. Diffuse light dominates dusty centre and arm anisotropy, while compact emission carries much of the absolute clear-scene structure. Isolated diagnostic. |
+| EXP-0034 | RQ-03, RQ-06. Bounded arm-pitch variation. | Local pitch varies at preserved coarse winding, with small intrinsic budget changes. Five actual image pairs show subtle bends and prominent knot beading remains. Keep isolated. |
+| EXP-0035 | RQ-03, RQ-05. Bounded PHANGS MUSE nebular centroids. | Twenty-one verified central NGC 1365 centroids, six strict star-forming common-footprint cases. Supports local geometric controls and leaves a broader approved spiral sample outstanding. |
 
 ## Other negative or invalid results from the takeover
 

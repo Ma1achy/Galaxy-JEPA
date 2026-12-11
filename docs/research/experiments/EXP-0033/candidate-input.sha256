@@ -1,0 +1,3 @@
+37d1344021ba1619f854e0ac2c77581a92f99e2bf1964f5fd151ee9ef194db09 web/src/photometric/renderer.ts
+96dea1f7cd44433686f69cd6a02730276a647f8481d871fe99728a2a98af6bab web/src/main.ts
+b2d4a21147137717f3df9416d964140032adc8959d32caa01838d65c8e6f99c8 web/src/shaders/photometric/tile-radiative-raster.wgsl

@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "image_sha256": {
+    "s5_towards_galactic_centre-dust-before.f32": "6df52800683d60f3a4d0638e29ded62f044426292a87d15c7eea411de776ac60",
+    "s5_towards_galactic_centre-dust-components.f32": "c0ddfac05ab0575d32ec01c4d3f759dddf23f0ce8a11045539f81418173fecbb",
+    "s5_towards_galactic_centre-dust-after.f32": "6df52800683d60f3a4d0638e29ded62f044426292a87d15c7eea411de776ac60",
+    "s5_towards_galactic_centre-clear-before.f32": "ae53fb15d4598787045c17718e36c55b741e63ad55eab1d2fd18a6435535f9b7",
+    "s5_towards_galactic_centre-clear-components.f32": "f7ee5923b9ad24b18a6952ff95c8df5c7688b25bbbd9d70541594f0967f7cd49",
+    "s5_towards_galactic_centre-clear-after.f32": "ae53fb15d4598787045c17718e36c55b741e63ad55eab1d2fd18a6435535f9b7",
+    "s5_along_spiral_arm_plane-dust-before.f32": "aee56e9724665cdf96f1775bcb87a1c4baeb3146aa62eed1922e7f7d09bba213",
+    "s5_along_spiral_arm_plane-dust-components.f32": "96c1943611aa04dbaffb6894cc088e6afb83c094b0e5461219543b2808b78e83",
+    "s5_along_spiral_arm_plane-dust-after.f32": "aee56e9724665cdf96f1775bcb87a1c4baeb3146aa62eed1922e7f7d09bba213",
+    "s5_along_spiral_arm_plane-clear-before.f32": "e6382c33349152030a634e33102cfe6e0710c859cc33c044cb216a0bd3e67acb",
+    "s5_along_spiral_arm_plane-clear-components.f32": "edc728518806da69daa72fa43ac455b7d9797414ea71d3da37bffb0ef747a9ae",
+    "s5_along_spiral_arm_plane-clear-after.f32": "e6382c33349152030a634e33102cfe6e0710c859cc33c044cb216a0bd3e67acb"
+  },
+  "captures": {
+    "s5_towards_galactic_centre/dust": {
+      "closure_relative_L1": 4.3804256882751855e-05,
+      "closure_within_1e-4": true,
+      "closure_midplane_relative_L1": 5.1710487295961637e-05,
+      "closure_signed_band_fraction": [
+        2.9013253109693837e-05,
+        6.316411243664118e-05,
+        5.88259678188063e-05
+      ],
+      "closure_max_abs_flux": 0.0009463095484534279,
+      "raster_before_after_relative_L1": 0.0,
+      "raster_before_components_full_relative_L1": 0.0,
+      "raster_after_components_full_relative_L1": 0.0,
+      "tau_v_nonzero_fraction": 1.0,
+      "tau_v_median": 0.5282984375953674,
+      "tau_v_max": 26.910615921020508,
+      "metrics": {
+        "full": {
+          "band_sum": [
+            3913.77554115362,
+            1969.9170999148628,
+            1269.270998829743
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.1540196338519803e-06,
+              "column_variation": 4.549911584696983e-07,
+              "row_to_column": 2.5363561738943905
+            },
+            "offplane": {
+              "row_variation": 1.162906452032665e-08,
+              "column_variation": 1.076503722824032e-08,
+              "row_to_column": 1.080262359875514
+            }
+          }
+        },
+        "compact_stellar": {
+          "band_sum": [
+            444.3423815927929,
+            272.79407113852693,
+            213.45757766332133
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 3.907457678733293e-07,
+              "column_variation": 3.818301315989816e-07,
+              "row_to_column": 1.0233497451786004
+            },
+            "offplane": {
+              "row_variation": 1.055711494654512e-08,
+              "column_variation": 1.0342258365793688e-08,
+              "row_to_column": 1.0207746290173967
+            }
+          }
+        },
+        "diffuse_stellar": {
+          "band_sum": [
+            3441.771618467523,
+            1668.2603834926558,
+            1036.8313137778896
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 6.356961780602138e-07,
+              "column_variation": 4.411512696203479e-08,
+              "row_to_column": 14.409936496551172
+            },
+            "offplane": {
+              "row_variation": 9.997573690771943e-10,
+              "column_variation": 5.250550655342315e-10,
+              "row_to_column": 1.9041000357933204
+            }
+          }
+        },
+        "material": {
+          "band_sum": [
+            24.266392652715286,
+            28.16365213906763,
+            18.70921414954974
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.8230731483024864e-10,
+              "column_variation": 7.172834290831503e-11,
+              "row_to_column": 3.9357847035599436
+            },
+            "offplane": {
+              "row_variation": 5.863710341283667e-13,
+              "column_variation": 5.177352123848114e-13,
+              "row_to_column": 1.1325693522513225
+            }
+          }
+        },
+        "inscatter": {
+          "band_sum": [
+            3.508699800979261,
+            0.8234212098022933,
+            0.3475593339127101
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 8.097310588498502e-11,
+              "column_variation": 4.810999434498524e-12,
+              "row_to_column": 16.83082839385644
+            },
+            "offplane": {
+              "row_variation": 3.085734640006436e-16,
+              "column_variation": 4.461331280382881e-16,
+              "row_to_column": 0.6916622967621476
+            }
+          }
+        },
+        "reconstructed": {
+          "band_sum": [
+            3913.8890925140104,
+            1970.041527980053,
+            1269.3456649246734
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.1539537250628874e-06,
+              "column_variation": 4.549920362765865e-07,
+              "row_to_column": 2.5362064235370636
+            },
+            "offplane": {
+              "row_variation": 1.1629065003562232e-08,
+              "column_variation": 1.0765029120897628e-08,
+              "row_to_column": 1.0802632183304821
+            }
+          }
+        },
+        "without_compact_stellar": {
+          "band_sum": [
+            3469.5467109212177,
+            1697.2474568415257,
+            1055.8880872613522
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 6.341696595823299e-07,
+              "column_variation": 4.507650719712057e-08,
+              "row_to_column": 14.068739993742016
+            },
+            "offplane": {
+              "row_variation": 1.0217337169995332e-09,
+              "column_variation": 5.406509557098491e-10,
+              "row_to_column": 1.889821346302894
+            }
+          }
+        },
+        "without_diffuse_stellar": {
+          "band_sum": [
+            472.11747404648725,
+            301.7811444873969,
+            232.5143511467838
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 3.957216318172394e-07,
+              "column_variation": 3.826210406371804e-07,
+              "row_to_column": 1.0342390767591936
+            },
+            "offplane": {
+              "row_variation": 1.057067603510335e-08,
+              "column_variation": 1.0355162491822062e-08,
+              "row_to_column": 1.0208121836283581
+            }
+          }
+        },
+        "without_material": {
+          "band_sum": [
+            3889.6226998612947,
+            1941.877875840985,
+            1250.6364507751236
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.1523788222431262e-06,
+              "column_variation": 4.536479969376053e-07,
+              "row_to_column": 2.5402488934644722
+            },
+            "offplane": {
+              "row_variation": 1.1593641651636936e-08,
+              "column_variation": 1.0736915228252044e-08,
+              "row_to_column": 1.0797926038505536
+            }
+          }
+        },
+        "without_inscatter": {
+          "band_sum": [
+            3910.3803927130307,
+            1969.2181067702506,
+            1268.9981055907608
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.1524425628373382e-06,
+              "column_variation": 4.5466032568462596e-07,
+              "row_to_column": 2.5347330693567645
+            },
+            "offplane": {
+              "row_variation": 1.1629537598614554e-08,
+              "column_variation": 1.0765161178684741e-08,
+              "row_to_column": 1.0802938670013875
+            }
+          }
+        }
+      }
+    },
+    "s5_towards_galactic_centre/clear": {
+      "closure_relative_L1": 0.00010872334363496081,
+      "closure_within_1e-4": false,
+      "closure_midplane_relative_L1": 7.717473564317827e-05,
+      "closure_signed_band_fraction": [
+        5.362620276845623e-05,
+        0.0001479007265210935,
+        0.00015465035043052517
+      ],
+      "closure_max_abs_flux": 0.006995167583227158,
+      "raster_before_after_relative_L1": 0.0,
+      "raster_before_components_full_relative_L1": 0.0,
+      "raster_after_components_full_relative_L1": 0.0,
+      "tau_v_nonzero_fraction": 0.0,
+      "tau_v_median": 0.0,
+      "tau_v_max": 0.0,
+      "metrics": {
+        "full": {
+          "band_sum": [
+            9051.718062514905,
+            6474.3059051325545,
+            5265.415182367142
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.9419366358016815e-05,
+              "column_variation": 5.77703878365015e-06,
+              "row_to_column": 3.3614741194011737
+            },
+            "offplane": {
+              "row_variation": 2.7648309474084218e-08,
+              "column_variation": 2.708551396803302e-08,
+              "row_to_column": 1.0207784687680441
+            }
+          }
+        },
+        "compact_stellar": {
+          "band_sum": [
+            1744.9367334018689,
+            1773.6444163086005,
+            1908.572204629051
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.1202018314403236e-05,
+              "column_variation": 5.1224823804072286e-06,
+              "row_to_column": 2.186833937633319
+            },
+            "offplane": {
+              "row_variation": 2.758881717259001e-08,
+              "column_variation": 2.707656798086455e-08,
+              "row_to_column": 1.0189185421168399
+            }
+          }
+        },
+        "diffuse_stellar": {
+          "band_sum": [
+            7159.909984264756,
+            4424.244528988027,
+            3118.718638344668
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.2993740630269456e-06,
+              "column_variation": 2.937316084629866e-07,
+              "row_to_column": 4.423678029838865
+            },
+            "offplane": {
+              "row_variation": 2.4456646530421013e-11,
+              "column_variation": 4.058015188893986e-13,
+              "row_to_column": 60.26750860212203
+            }
+          }
+        },
+        "material": {
+          "band_sum": [
+            147.35675411650337,
+            277.37451438301537,
+            238.93863769653805
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 3.6048397890378626e-07,
+              "column_variation": 5.468136557322143e-08,
+              "row_to_column": 6.592446533199283
+            },
+            "offplane": {
+              "row_variation": 4.13413290983577e-13,
+              "column_variation": 4.823174234447686e-13,
+              "row_to_column": 0.8571394498480481
+            }
+          }
+        },
+        "inscatter": {
+          "band_sum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 0.0,
+              "column_variation": 0.0,
+              "row_to_column": null
+            },
+            "offplane": {
+              "row_variation": 0.0,
+              "column_variation": 0.0,
+              "row_to_column": null
+            }
+          }
+        },
+        "reconstructed": {
+          "band_sum": [
+            9052.203471783127,
+            6475.263459679643,
+            5266.2294806702575
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.9418337129899565e-05,
+              "column_variation": 5.777033556665166e-06,
+              "row_to_column": 3.36129900223549
+            },
+            "offplane": {
+              "row_variation": 2.7648082112949074e-08,
+              "column_variation": 2.7085425896280138e-08,
+              "row_to_column": 1.020773393736674
+            }
+          }
+        },
+        "without_compact_stellar": {
+          "band_sum": [
+            7307.266738381259,
+            4701.619043371043,
+            3357.6572760412055
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.342523984475973e-06,
+              "column_variation": 3.8931668397456766e-07,
+              "row_to_column": 6.017014119613224
+            },
+            "offplane": {
+              "row_variation": 2.478146543705805e-11,
+              "column_variation": 8.907235463808173e-13,
+              "row_to_column": 27.821724863735728
+            }
+          }
+        },
+        "without_diffuse_stellar": {
+          "band_sum": [
+            1892.2934875183723,
+            2051.0189306916163,
+            2147.510842325589
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.4051602729048747e-05,
+              "column_variation": 5.313981311725651e-06,
+              "row_to_column": 2.6442702570374035
+            },
+            "offplane": {
+              "row_variation": 2.7595481934127357e-08,
+              "column_variation": 2.7081418067741765e-08,
+              "row_to_column": 1.0189821620529511
+            }
+          }
+        },
+        "without_material": {
+          "band_sum": [
+            8904.846717666624,
+            6197.888945296629,
+            5027.290842973718
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.5886086772708807e-05,
+              "column_variation": 5.544630915408381e-06,
+              "row_to_column": 2.8651297110799203
+            },
+            "offplane": {
+              "row_variation": 2.7641505945796077e-08,
+              "column_variation": 2.7080573204798887e-08,
+              "row_to_column": 1.0207134737051204
+            }
+          }
+        },
+        "without_inscatter": {
+          "band_sum": [
+            9052.203471783127,
+            6475.263459679643,
+            5266.2294806702575
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.9418337129899565e-05,
+              "column_variation": 5.777033556665166e-06,
+              "row_to_column": 3.36129900223549
+            },
+            "offplane": {
+              "row_variation": 2.7648082112949074e-08,
+              "column_variation": 2.7085425896280138e-08,
+              "row_to_column": 1.020773393736674
+            }
+          }
+        }
+      }
+    },
+    "s5_along_spiral_arm_plane/dust": {
+      "closure_relative_L1": 6.980671941295782e-05,
+      "closure_within_1e-4": true,
+      "closure_midplane_relative_L1": 5.4505963217242045e-05,
+      "closure_signed_band_fraction": [
+        3.3274030226440444e-05,
+        0.00010520342499028975,
+        0.00011212395330460007
+      ],
+      "closure_max_abs_flux": 0.0017158047260572573,
+      "raster_before_after_relative_L1": 0.0,
+      "raster_before_components_full_relative_L1": 0.0,
+      "raster_after_components_full_relative_L1": 0.0,
+      "tau_v_nonzero_fraction": 1.0,
+      "tau_v_median": 0.4282028079032898,
+      "tau_v_max": 22.77530288696289,
+      "metrics": {
+        "full": {
+          "band_sum": [
+            3645.108073393785,
+            2048.284509248828,
+            1416.9764001540898
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.5489449839325e-07,
+              "column_variation": 9.638180036259524e-08,
+              "row_to_column": 1.6070928101625597
+            },
+            "offplane": {
+              "row_variation": 4.0497917478919075e-09,
+              "column_variation": 3.814470764387819e-09,
+              "row_to_column": 1.0616916468992403
+            }
+          }
+        },
+        "compact_stellar": {
+          "band_sum": [
+            464.18374089224466,
+            329.1453984530347,
+            283.1112540739616
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.0691257355219839e-07,
+              "column_variation": 9.081887928195081e-08,
+              "row_to_column": 1.17720648391051
+            },
+            "offplane": {
+              "row_variation": 3.739913288385522e-09,
+              "column_variation": 3.631753351781347e-09,
+              "row_to_column": 1.0297817406986416
+            }
+          }
+        },
+        "diffuse_stellar": {
+          "band_sum": [
+            3145.7040857656393,
+            1677.508954636578,
+            1104.281264827674
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 3.746799069340769e-08,
+              "column_variation": 4.816080824283079e-09,
+              "row_to_column": 7.779767836222967
+            },
+            "offplane": {
+              "row_variation": 2.957743496264449e-10,
+              "column_variation": 1.8811024280805527e-10,
+              "row_to_column": 1.5723457968647057
+            }
+          }
+        },
+        "material": {
+          "band_sum": [
+            28.487376949300447,
+            40.197156391873044,
+            29.12103010097543
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.833441623648297e-10,
+              "column_variation": 1.422433955252636e-10,
+              "row_to_column": 1.2889467499548424
+            },
+            "offplane": {
+              "row_variation": 3.753801692651805e-13,
+              "column_variation": 2.773871311830917e-13,
+              "row_to_column": 1.3532717529617755
+            }
+          }
+        },
+        "inscatter": {
+          "band_sum": [
+            6.854157222813358,
+            1.6484863130695255,
+            0.6217281472033224
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.0056156958688924e-12,
+              "column_variation": 2.2510985563900184e-13,
+              "row_to_column": 8.909497499235238
+            },
+            "offplane": {
+              "row_variation": 2.821170218136764e-17,
+              "column_variation": 1.289785952871844e-17,
+              "row_to_column": 2.18731659455209
+            }
+          }
+        },
+        "reconstructed": {
+          "band_sum": [
+            3645.2293608299983,
+            2048.4999957945556,
+            1417.1352771498146
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.5490979865597914e-07,
+              "column_variation": 9.638191885257331e-08,
+              "row_to_column": 1.6072495806286096
+            },
+            "offplane": {
+              "row_variation": 4.049785862546703e-09,
+              "column_variation": 3.814466901941313e-09,
+              "row_to_column": 1.061691179044083
+            }
+          }
+        },
+        "without_compact_stellar": {
+          "band_sum": [
+            3181.045619937753,
+            1719.3545973415205,
+            1134.0240230758527
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 3.6149104965703635e-08,
+              "column_variation": 5.071425872657559e-09,
+              "row_to_column": 7.127996321626321
+            },
+            "offplane": {
+              "row_variation": 3.0198655621695775e-10,
+              "column_variation": 1.9264604770137802e-10,
+              "row_to_column": 1.567572030779833
+            }
+          }
+        },
+        "without_diffuse_stellar": {
+          "band_sum": [
+            499.5252750643586,
+            370.9910411579774,
+            312.85401232214036
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.0884225415455548e-07,
+              "column_variation": 9.02747452575169e-08,
+              "row_to_column": 1.2056777767034743
+            },
+            "offplane": {
+              "row_variation": 3.741480025269362e-09,
+              "column_variation": 3.63294176086832e-09,
+              "row_to_column": 1.0298761366257354
+            }
+          }
+        },
+        "without_material": {
+          "band_sum": [
+            3616.7419838806973,
+            2008.3028394026821,
+            1388.014247048839
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.5444805798810192e-07,
+              "column_variation": 9.684030892362281e-08,
+              "row_to_column": 1.5948736606149603
+            },
+            "offplane": {
+              "row_variation": 4.042238640056312e-09,
+              "column_variation": 3.808938176298858e-09,
+              "row_to_column": 1.061250787741625
+            }
+          }
+        },
+        "without_inscatter": {
+          "band_sum": [
+            3638.3752036071846,
+            2046.851509481486,
+            1416.5135490026112
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.5494609422726404e-07,
+              "column_variation": 9.635478626296413e-08,
+              "row_to_column": 1.6080788535444102
+            },
+            "offplane": {
+              "row_variation": 4.049929549943709e-09,
+              "column_variation": 3.814548813632516e-09,
+              "row_to_column": 1.0617060490797718
+            }
+          }
+        }
+      }
+    },
+    "s5_along_spiral_arm_plane/clear": {
+      "closure_relative_L1": 8.844015504856433e-05,
+      "closure_within_1e-4": true,
+      "closure_midplane_relative_L1": 6.504992846921895e-05,
+      "closure_signed_band_fraction": [
+        4.38284798000291e-05,
+        0.00011934479748309406,
+        0.0001235515743668637
+      ],
+      "closure_max_abs_flux": 0.004802944138646126,
+      "raster_before_after_relative_L1": 0.0,
+      "raster_before_components_full_relative_L1": 0.0,
+      "raster_after_components_full_relative_L1": 0.0,
+      "tau_v_nonzero_fraction": 0.0,
+      "tau_v_median": 0.0,
+      "tau_v_max": 0.0,
+      "metrics": {
+        "full": {
+          "band_sum": [
+            6761.090735413949,
+            4986.881037368788,
+            4138.787705586525
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.2541167722762187e-06,
+              "column_variation": 1.0742181083428504e-06,
+              "row_to_column": 2.09837904869575
+            },
+            "offplane": {
+              "row_variation": 1.5791954371850182e-08,
+              "column_variation": 1.5276284142152244e-08,
+              "row_to_column": 1.0337562606782782
+            }
+          }
+        },
+        "compact_stellar": {
+          "band_sum": [
+            1246.529179596574,
+            1280.6453225369225,
+            1384.146280303376
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.6822414705552003e-06,
+              "column_variation": 1.0681192538894838e-06,
+              "row_to_column": 1.5749566019238321
+            },
+            "offplane": {
+              "row_variation": 1.5778543600351014e-08,
+              "column_variation": 1.5274842368821292e-08,
+              "row_to_column": 1.032975871001973
+            }
+          }
+        },
+        "diffuse_stellar": {
+          "band_sum": [
+            5425.968605186325,
+            3540.647867554333,
+            2612.7122784565436
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 5.018511062824136e-09,
+              "column_variation": 1.209520008161126e-11,
+              "row_to_column": 414.91757300104086
+            },
+            "offplane": {
+              "row_variation": 3.7536438915456785e-12,
+              "column_variation": 3.8182937300597754e-14,
+              "row_to_column": 98.30683957064024
+            }
+          }
+        },
+        "material": {
+          "band_sum": [
+            88.88927895977399,
+            166.18300558500968,
+            142.44050056360072
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.2146270162568043e-07,
+              "column_variation": 4.68632951165018e-08,
+              "row_to_column": 2.5918514975040714
+            },
+            "offplane": {
+              "row_variation": 5.012729947266814e-13,
+              "column_variation": 4.486808938458143e-13,
+              "row_to_column": 1.1172149329339172
+            }
+          }
+        },
+        "inscatter": {
+          "band_sum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 0.0,
+              "column_variation": 0.0,
+              "row_to_column": null
+            },
+            "offplane": {
+              "row_variation": 0.0,
+              "column_variation": 0.0,
+              "row_to_column": null
+            }
+          }
+        },
+        "reconstructed": {
+          "band_sum": [
+            6761.387063742672,
+            4987.476195676266,
+            4139.29905932352
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.254063509821463e-06,
+              "column_variation": 1.0742771700830459e-06,
+              "row_to_column": 2.098214103951604
+            },
+            "offplane": {
+              "row_variation": 1.5791841695168585e-08,
+              "column_variation": 1.5276354955820162e-08,
+              "row_to_column": 1.0337440928048105
+            }
+          }
+        },
+        "without_compact_stellar": {
+          "band_sum": [
+            5514.8578841460985,
+            3706.8308731393427,
+            2755.1527790201435
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.3848221802876252e-07,
+              "column_variation": 4.68091069121519e-08,
+              "row_to_column": 2.958446062400985
+            },
+            "offplane": {
+              "row_variation": 4.184855634770042e-12,
+              "column_variation": 5.27408532589511e-13,
+              "row_to_column": 7.934751480456556
+            }
+          }
+        },
+        "without_diffuse_stellar": {
+          "band_sum": [
+            1335.4184585563476,
+            1446.8283281219324,
+            1526.5867808669766
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.170186354999973e-06,
+              "column_variation": 1.0738867015326352e-06,
+              "row_to_column": 2.02087087204145
+            },
+            "offplane": {
+              "row_variation": 1.5785197321989585e-08,
+              "column_variation": 1.5276867312642408e-08,
+              "row_to_column": 1.033274492665555
+            }
+          }
+        },
+        "without_material": {
+          "band_sum": [
+            6672.497784782898,
+            4821.293190091255,
+            3996.8585587599196
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 1.7541176200364324e-06,
+              "column_variation": 1.0685760058443257e-06,
+              "row_to_column": 1.6415468908553978
+            },
+            "offplane": {
+              "row_variation": 1.578525803478152e-08,
+              "column_variation": 1.5274289467297606e-08,
+              "row_to_column": 1.0334528534749785
+            }
+          }
+        },
+        "without_inscatter": {
+          "band_sum": [
+            6761.387063742672,
+            4987.476195676266,
+            4139.29905932352
+          ],
+          "crops": {
+            "midplane": {
+              "row_variation": 2.254063509821463e-06,
+              "column_variation": 1.0742771700830459e-06,
+              "row_to_column": 2.098214103951604
+            },
+            "offplane": {
+              "row_variation": 1.5791841695168585e-08,
+              "column_variation": 1.5276354955820162e-08,
+              "row_to_column": 1.0337440928048105
+            }
+          }
+        }
+      }
+    }
+  }
+}

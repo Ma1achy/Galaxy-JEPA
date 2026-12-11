@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0032",
+  "experiment": "EXP-0035",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -262,25 +262,27 @@
     {
       "id": "isolate-internal-emitting-components",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-internal-observer-controls"
       ],
       "action": "Isolate compact stellar, diffuse stellar and gas emissivity in the internal centre and arm controls without changing shared opacity. Run a same-pose A/A and stable packed scene fingerprints through the exterior return. Use separate real constraints for extinction versus infrared emission.",
       "artifacts": [
         "docs/research/experiments/EXP-0030.md",
-        "docs/research/experiments/EXP-0031.md"
+        "docs/research/experiments/EXP-0031.md",
+        "docs/research/experiments/EXP-0033.md"
       ]
     },
     {
       "id": "audit-spiral-arm-regularity",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Review fixed user visual fixtures and actual canonical arm, diffuse stellar and star formation paths. Measure radial pitch and width, branch and interarm contrast in matched resolved DEV observations and in physical and instrument-forwarded controls before editing generation.",
       "artifacts": [
         "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
-        "docs/research/experiments/EXP-0032.md"
+        "docs/research/experiments/EXP-0032.md",
+        "docs/research/experiments/EXP-0034.md"
       ]
     },
     {
@@ -291,6 +293,32 @@
       "action": "Recover independently evidenced camera and scene configurations for the seven immutable user PNG captures if companion state exists. Preserve future exact setting sidecars in the existing capture workflow and keep seed-only replays explicitly approximate.",
       "artifacts": [
         "docs/research/benchmarks/rosse-user-2026-12-11.json"
+      ]
+    },
+    {
+      "id": "compare-arm-width-and-association-clustering",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "audit-spiral-arm-regularity"
+      ],
+      "action": "Check projected and intrinsic arm widths, interarm contrast and young-source clustering against positive DEV tracers, with separately matched PSF. Use geometry diagnostic as control, then vary one physical mechanism at a time.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0034.md",
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0035.md"
+      ]
+    },
+    {
+      "id": "isolate-diffuse-star-density-projection",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "isolate-internal-emitting-components"
+      ],
+      "action": "Measure why diffuse stellar emissivity yields directional strips with dusty internal views. Vary finite-ray attenuation and intrinsic vertical light structure independently, preserving shared geometry and conservation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0033.md"
       ]
     }
   ]
