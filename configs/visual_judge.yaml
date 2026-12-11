@@ -15,7 +15,12 @@ max_tokens: 16000         # thinking counts towards this; the smoke run lowers i
 concurrency: 4
 cost_gate_usd: 2.0        # estimates above this need --yes
 est_output_tokens_per_trial: 2000   # count_tokens sees input only; thinking dominates output
-default_model: claude-opus-5-5
+# Haiku by measurement: on 489 paired planted-fault trials no tier beat another (McNemar
+# p>=0.22) and Haiku costs 1/13 of Sonnet, 1/45 of Opus. Confidence does not separate hits from
+# controls, so there is no cascade. The judge sees gross tells (noise texture, gross compactness);
+# colour, size and star-count faults sit inside galaxy-to-galaxy spread and are left to the
+# quantitative metrics. See tools/realism_loop/judge_sweep.py.
+default_model: claude-haiku-5-5
 
 # $ per million tokens. Batch halves every rate. Cache rates are multiples of the input rate
 # (5-minute writes 1.25x; reads 0.05x on Opus/Sonnet 5.5, 0.1x on Haiku 5.5 per models docs).
