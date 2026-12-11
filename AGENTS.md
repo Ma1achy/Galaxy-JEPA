@@ -55,7 +55,7 @@ The skills in `.agent/skills/` describe how to do each step. The skills plus git
 ## Now
 
 - **2026-12-11.** The process machinery was removed; everything before it is at tag `archive/realism-loop-iter17`.
-- **Current work:** architecture restructure (see `docs/ARCHITECTURE.md` once written), then the loop resumes.
+- **Current work:** architecture restructure (see `docs/RENDERER_ARCHITECTURE.md` once written), then the loop resumes.
 - **Known gaps:**
   - Merger galaxies look unlike isolated ones (separate code path).
   - Renders are too compact and too blue against SDSS.
