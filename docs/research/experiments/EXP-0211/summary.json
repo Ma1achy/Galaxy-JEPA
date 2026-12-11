@@ -1,0 +1,507 @@
+{
+  "source": "datasets/splat_realism_bench/iteration16_takeover/m51_sings_dev/m51_sings_dev_common.fits",
+  "source_sha256": "b0c3c8e76869c63c5accd9c32c0d8475b5f4d57ed0d9de4d69341081ddbd9b99",
+  "source_provenance_sha256": "da9f7cc2482bbc629178984e0096e85d36d196c91fa1af8efca7321054b1a735",
+  "footprint_sha256": "c62a7f3dc8073af006e601ffdcca2cf9eaac89d48366276d0e3f8b2f70797c48",
+  "label_sha256": "b886e5b7ce118a659ef36730a3b410b0a9b1f793a5376bcc2a0baddba77e8d87",
+  "sky_label_footprint": {
+    "deprojected_radius_arcsec_range": [
+      52.70292610288449,
+      73.94703730415462
+    ],
+    "deprojected_radius_pc_range": [
+      2192.284346467926,
+      3075.9759341086246
+    ],
+    "in_EXP0076_r_ge65arcsec": 7,
+    "in_EXP0191_r_ge3800pc": 0,
+    "registered_pixel_x_y_min": [
+      700.8853621840965,
+      931.4660553806135
+    ],
+    "registered_pixel_x_y_max": [
+      898.4715585069229,
+      1005.9542423867471
+    ]
+  },
+  "results": {
+    "104pc_reference": {
+      "sky_beam_arcsec": 2.5,
+      "projected_sky_beam_pc": 103.99253459799547,
+      "bands": {
+        "HA_SUB": {
+          "paired": 21,
+          "positive": 16,
+          "median": 0.06808129166739643,
+          "range": [
+            -0.39443045011642835,
+            1.0335162031677194
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.011483631952233342
+            },
+            "2": {
+              "count": 4,
+              "positive": 4,
+              "median": 0.11088661803608577
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.5223837426942993
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.2586002351815585
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 1.0335162031677194
+            },
+            "7": {
+              "count": 3,
+              "positive": 3,
+              "median": 0.09129173660355194
+            },
+            "8": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.03225623285754216
+            },
+            "9": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.06808129166739643
+            }
+          }
+        },
+        "R": {
+          "paired": 21,
+          "positive": 11,
+          "median": 0.072361903909399,
+          "range": [
+            -1.4677306313218403,
+            3.9827719817450853
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.2786280119425528
+            },
+            "2": {
+              "count": 4,
+              "positive": 3,
+              "median": 0.6038205413263845
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 1.4287793392046946
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -1.0657197371445495
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 3.9827719817450853
+            },
+            "7": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.08145123691447109
+            },
+            "8": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.32113888566367244
+            },
+            "9": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.31423194298915025
+            }
+          }
+        },
+        "I": {
+          "paired": 21,
+          "positive": 8,
+          "median": -0.05824562281660195,
+          "range": [
+            -0.7825771210920394,
+            2.0271059047979736
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.21613619480155655
+            },
+            "2": {
+              "count": 4,
+              "positive": 3,
+              "median": 0.2882533131608228
+            },
+            "4": {
+              "count": 2,
+              "positive": 1,
+              "median": 0.6347994974379512
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.593030571703274
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 2.0271059047979736
+            },
+            "7": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.005080664000374657
+            },
+            "8": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.3169076253210463
+            },
+            "9": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.1462021632724746
+            }
+          }
+        }
+      }
+    },
+    "200pc": {
+      "sky_beam_arcsec": 4.808037441657257,
+      "projected_sky_beam_pc": 200.0,
+      "bands": {
+        "HA_SUB": {
+          "paired": 21,
+          "positive": 10,
+          "median": -0.0007059661722608052,
+          "range": [
+            -0.21835861817852759,
+            0.5137350667553728
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.025350600494883566
+            },
+            "2": {
+              "count": 4,
+              "positive": 4,
+              "median": 0.06530544165764318
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.22788765596680183
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.09501610022383977
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 0.5137350667553728
+            },
+            "7": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.14394765495040562
+            },
+            "8": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.0776347999899501
+            },
+            "9": {
+              "count": 3,
+              "positive": 3,
+              "median": 0.11929559723830016
+            }
+          }
+        },
+        "R": {
+          "paired": 21,
+          "positive": 10,
+          "median": -0.12095489651523117,
+          "range": [
+            -0.8857738281580492,
+            1.6665353894119084
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.5732697431958953
+            },
+            "2": {
+              "count": 4,
+              "positive": 3,
+              "median": 0.40558693667828105
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.7231883333551721
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.5833268261270342
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 1.6665353894119084
+            },
+            "7": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.8259783082738237
+            },
+            "8": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.13544420678014668
+            },
+            "9": {
+              "count": 3,
+              "positive": 3,
+              "median": 0.21670253301581166
+            }
+          }
+        },
+        "I": {
+          "paired": 21,
+          "positive": 9,
+          "median": -0.09562105501113005,
+          "range": [
+            -0.606548618528117,
+            0.7397678784300732
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.4271500269675639
+            },
+            "2": {
+              "count": 4,
+              "positive": 3,
+              "median": 0.328410679184711
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.3814860143109672
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.3770632162608194
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 0.7397678784300732
+            },
+            "7": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.4371027367952396
+            },
+            "8": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.09562105501113005
+            },
+            "9": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.06889793287683177
+            }
+          }
+        }
+      }
+    },
+    "220pc": {
+      "sky_beam_arcsec": 5.288841185822983,
+      "projected_sky_beam_pc": 220.0,
+      "bands": {
+        "HA_SUB": {
+          "paired": 21,
+          "positive": 11,
+          "median": 0.0054643806774583165,
+          "range": [
+            -0.1809954859705309,
+            0.44303549295111005
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.01337282822190286
+            },
+            "2": {
+              "count": 4,
+              "positive": 4,
+              "median": 0.045299349141287346
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.16766755914628279
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.029559926514504398
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 0.44303549295111005
+            },
+            "7": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.15842942121388448
+            },
+            "8": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.06289324872613847
+            },
+            "9": {
+              "count": 3,
+              "positive": 3,
+              "median": 0.1167886108046668
+            }
+          }
+        },
+        "R": {
+          "paired": 21,
+          "positive": 10,
+          "median": -0.06457069094789047,
+          "range": [
+            -0.8139459109197569,
+            1.413686335798929
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.36182156164247736
+            },
+            "2": {
+              "count": 4,
+              "positive": 3,
+              "median": 0.19249301384833084
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.5043537834278039
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.36236053712702765
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 1.413686335798929
+            },
+            "7": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.6618200930181188
+            },
+            "8": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.08401189797740449
+            },
+            "9": {
+              "count": 3,
+              "positive": 3,
+              "median": 0.22545918001360987
+            }
+          }
+        },
+        "I": {
+          "paired": 21,
+          "positive": 9,
+          "median": -0.08077675531864537,
+          "range": [
+            -0.4483883607985606,
+            0.6248333531867631
+          ],
+          "by_spur": {
+            "1": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.284093048115998
+            },
+            "2": {
+              "count": 4,
+              "positive": 3,
+              "median": 0.16015170175444104
+            },
+            "4": {
+              "count": 2,
+              "positive": 2,
+              "median": 0.2838332063119361
+            },
+            "5": {
+              "count": 2,
+              "positive": 0,
+              "median": -0.2546877695042373
+            },
+            "6": {
+              "count": 1,
+              "positive": 1,
+              "median": 0.6248333531867631
+            },
+            "7": {
+              "count": 3,
+              "positive": 0,
+              "median": -0.39194573325038307
+            },
+            "8": {
+              "count": 3,
+              "positive": 1,
+              "median": -0.08077675531864537
+            },
+            "9": {
+              "count": 3,
+              "positive": 2,
+              "median": 0.050824919545687575
+            }
+          }
+        }
+      }
+    }
+  },
+  "full_result_sha256": "b64f8b02c722777671a90af764d00b0dbc0573eee629a0fee16b1cbb8338db45"
+}

@@ -1,0 +1,566 @@
+{
+  "selectedEligible": 135377,
+  "overflowEligible": 127236,
+  "overflowRetained": 126976,
+  "stockAATileDifferences": [
+    806,
+    842,
+    843,
+    845,
+    846,
+    885,
+    886,
+    887,
+    923,
+    926,
+    962,
+    963
+  ],
+  "stockAANormalizedL1": [
+    3.684216876232093e-07,
+    1.6468958980723266e-07,
+    2.2197834803555065e-08
+  ],
+  "foreAndComposedRepairAAMatch": true,
+  "exactControlsVerified": true,
+  "comparisons": {
+    "a": {
+      "metrics": [
+        {
+          "id": 685,
+          "cursor": 4101,
+          "capacity": 4096,
+          "physicalStockReplacements": 5,
+          "quotaRankCutoff": 64872,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 686,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 64603,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 723,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 65306,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 724,
+          "cursor": 4099,
+          "capacity": 4096,
+          "physicalStockReplacements": 3,
+          "quotaRankCutoff": 63759,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 766,
+          "cursor": 4098,
+          "capacity": 4096,
+          "physicalStockReplacements": 2,
+          "quotaRankCutoff": 60021,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 802,
+          "cursor": 4102,
+          "capacity": 4096,
+          "physicalStockReplacements": 6,
+          "quotaRankCutoff": 63968,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 803,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 61946,
+          "selectorRadixScans": 1
+        },
+        {
+          "id": 804,
+          "cursor": 4098,
+          "capacity": 4096,
+          "physicalStockReplacements": 2,
+          "quotaRankCutoff": 60472,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 805,
+          "cursor": 4105,
+          "capacity": 4096,
+          "physicalStockReplacements": 9,
+          "quotaRankCutoff": 58170,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 806,
+          "cursor": 4116,
+          "capacity": 4096,
+          "physicalStockReplacements": 20,
+          "quotaRankCutoff": 58649,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 807,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 60779,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 842,
+          "cursor": 4106,
+          "capacity": 4096,
+          "physicalStockReplacements": 10,
+          "quotaRankCutoff": 62436,
+          "selectorRadixScans": 1
+        },
+        {
+          "id": 843,
+          "cursor": 4111,
+          "capacity": 4096,
+          "physicalStockReplacements": 15,
+          "quotaRankCutoff": 60395,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 844,
+          "cursor": 4100,
+          "capacity": 4096,
+          "physicalStockReplacements": 4,
+          "quotaRankCutoff": 58782,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 845,
+          "cursor": 4114,
+          "capacity": 4096,
+          "physicalStockReplacements": 18,
+          "quotaRankCutoff": 56841,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 846,
+          "cursor": 4112,
+          "capacity": 4096,
+          "physicalStockReplacements": 16,
+          "quotaRankCutoff": 58549,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 882,
+          "cursor": 4111,
+          "capacity": 4096,
+          "physicalStockReplacements": 15,
+          "quotaRankCutoff": 61619,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 883,
+          "cursor": 4111,
+          "capacity": 4096,
+          "physicalStockReplacements": 15,
+          "quotaRankCutoff": 59351,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 884,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 57318,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 885,
+          "cursor": 4109,
+          "capacity": 4096,
+          "physicalStockReplacements": 13,
+          "quotaRankCutoff": 56076,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 886,
+          "cursor": 4118,
+          "capacity": 4096,
+          "physicalStockReplacements": 22,
+          "quotaRankCutoff": 58406,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 887,
+          "cursor": 4107,
+          "capacity": 4096,
+          "physicalStockReplacements": 11,
+          "quotaRankCutoff": 60802,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 922,
+          "cursor": 4102,
+          "capacity": 4096,
+          "physicalStockReplacements": 6,
+          "quotaRankCutoff": 62717,
+          "selectorRadixScans": 1
+        },
+        {
+          "id": 923,
+          "cursor": 4109,
+          "capacity": 4096,
+          "physicalStockReplacements": 13,
+          "quotaRankCutoff": 59754,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 925,
+          "cursor": 4101,
+          "capacity": 4096,
+          "physicalStockReplacements": 5,
+          "quotaRankCutoff": 56385,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 926,
+          "cursor": 4117,
+          "capacity": 4096,
+          "physicalStockReplacements": 20,
+          "quotaRankCutoff": 59029,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 927,
+          "cursor": 4089,
+          "capacity": 4096,
+          "physicalStockReplacements": 0,
+          "quotaRankCutoff": null,
+          "selectorRadixScans": 0
+        },
+        {
+          "id": 962,
+          "cursor": 4104,
+          "capacity": 4096,
+          "physicalStockReplacements": 8,
+          "quotaRankCutoff": 63836,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 963,
+          "cursor": 4108,
+          "capacity": 4096,
+          "physicalStockReplacements": 12,
+          "quotaRankCutoff": 60186,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 964,
+          "cursor": 4098,
+          "capacity": 4096,
+          "physicalStockReplacements": 2,
+          "quotaRankCutoff": 58487,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 965,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 58057,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 968,
+          "cursor": 4052,
+          "capacity": 4052,
+          "physicalStockReplacements": 0,
+          "quotaRankCutoff": null,
+          "selectorRadixScans": 0
+        },
+        {
+          "id": 1003,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 61501,
+          "selectorRadixScans": 2
+        }
+      ],
+      "replacementTotal": 259
+    },
+    "b": {
+      "metrics": [
+        {
+          "id": 685,
+          "cursor": 4101,
+          "capacity": 4096,
+          "physicalStockReplacements": 5,
+          "quotaRankCutoff": 64872,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 686,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 64603,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 723,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 65306,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 724,
+          "cursor": 4099,
+          "capacity": 4096,
+          "physicalStockReplacements": 3,
+          "quotaRankCutoff": 63759,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 766,
+          "cursor": 4098,
+          "capacity": 4096,
+          "physicalStockReplacements": 2,
+          "quotaRankCutoff": 60021,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 802,
+          "cursor": 4102,
+          "capacity": 4096,
+          "physicalStockReplacements": 6,
+          "quotaRankCutoff": 63968,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 803,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 61946,
+          "selectorRadixScans": 1
+        },
+        {
+          "id": 804,
+          "cursor": 4098,
+          "capacity": 4096,
+          "physicalStockReplacements": 2,
+          "quotaRankCutoff": 60472,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 805,
+          "cursor": 4105,
+          "capacity": 4096,
+          "physicalStockReplacements": 9,
+          "quotaRankCutoff": 58170,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 806,
+          "cursor": 4116,
+          "capacity": 4096,
+          "physicalStockReplacements": 20,
+          "quotaRankCutoff": 58649,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 807,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 60779,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 842,
+          "cursor": 4106,
+          "capacity": 4096,
+          "physicalStockReplacements": 10,
+          "quotaRankCutoff": 62436,
+          "selectorRadixScans": 1
+        },
+        {
+          "id": 843,
+          "cursor": 4111,
+          "capacity": 4096,
+          "physicalStockReplacements": 15,
+          "quotaRankCutoff": 60395,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 844,
+          "cursor": 4100,
+          "capacity": 4096,
+          "physicalStockReplacements": 4,
+          "quotaRankCutoff": 58782,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 845,
+          "cursor": 4114,
+          "capacity": 4096,
+          "physicalStockReplacements": 18,
+          "quotaRankCutoff": 56841,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 846,
+          "cursor": 4112,
+          "capacity": 4096,
+          "physicalStockReplacements": 16,
+          "quotaRankCutoff": 58549,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 882,
+          "cursor": 4111,
+          "capacity": 4096,
+          "physicalStockReplacements": 15,
+          "quotaRankCutoff": 61619,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 883,
+          "cursor": 4111,
+          "capacity": 4096,
+          "physicalStockReplacements": 15,
+          "quotaRankCutoff": 59351,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 884,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 57318,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 885,
+          "cursor": 4109,
+          "capacity": 4096,
+          "physicalStockReplacements": 13,
+          "quotaRankCutoff": 56076,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 886,
+          "cursor": 4118,
+          "capacity": 4096,
+          "physicalStockReplacements": 22,
+          "quotaRankCutoff": 58406,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 887,
+          "cursor": 4107,
+          "capacity": 4096,
+          "physicalStockReplacements": 11,
+          "quotaRankCutoff": 60802,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 922,
+          "cursor": 4102,
+          "capacity": 4096,
+          "physicalStockReplacements": 6,
+          "quotaRankCutoff": 62717,
+          "selectorRadixScans": 1
+        },
+        {
+          "id": 923,
+          "cursor": 4109,
+          "capacity": 4096,
+          "physicalStockReplacements": 13,
+          "quotaRankCutoff": 59754,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 925,
+          "cursor": 4101,
+          "capacity": 4096,
+          "physicalStockReplacements": 5,
+          "quotaRankCutoff": 56385,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 926,
+          "cursor": 4117,
+          "capacity": 4096,
+          "physicalStockReplacements": 20,
+          "quotaRankCutoff": 59029,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 927,
+          "cursor": 4089,
+          "capacity": 4096,
+          "physicalStockReplacements": 0,
+          "quotaRankCutoff": null,
+          "selectorRadixScans": 0
+        },
+        {
+          "id": 962,
+          "cursor": 4104,
+          "capacity": 4096,
+          "physicalStockReplacements": 8,
+          "quotaRankCutoff": 63836,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 963,
+          "cursor": 4108,
+          "capacity": 4096,
+          "physicalStockReplacements": 12,
+          "quotaRankCutoff": 60186,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 964,
+          "cursor": 4098,
+          "capacity": 4096,
+          "physicalStockReplacements": 2,
+          "quotaRankCutoff": 58487,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 965,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 58057,
+          "selectorRadixScans": 2
+        },
+        {
+          "id": 968,
+          "cursor": 4052,
+          "capacity": 4052,
+          "physicalStockReplacements": 0,
+          "quotaRankCutoff": null,
+          "selectorRadixScans": 0
+        },
+        {
+          "id": 1003,
+          "cursor": 4097,
+          "capacity": 4096,
+          "physicalStockReplacements": 1,
+          "quotaRankCutoff": 61501,
+          "selectorRadixScans": 2
+        }
+      ],
+      "replacementTotal": 259
+    }
+  }
+}

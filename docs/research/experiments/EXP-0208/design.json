@@ -1,0 +1,20 @@
+{
+  "state": "preregistered metadata and manufactured data only",
+  "coordinate_frame": "EXP-0205 tangent offsets; y positive HII to DF3, x orthogonal",
+  "template_ids": ["DF1", "DF2", "DF3"],
+  "cut_centres_relative_x_arcsec": [-0.5, 0, 0.5],
+  "samples_per_cut_x_relative_arcsec": [-0.1, 0, 0.1],
+  "sample_y_arcsec": [-1.3, 1.3, 0.1],
+  "peak_search_max_absolute_y_arcsec": 0.65,
+  "background_sideband_min_absolute_y_arcsec": 1.0,
+  "reported_width_min_arcsec": 0.33,
+  "common_psf_fwhm_arcsec": [0.30, 0.34],
+  "kernel_guard_arcsec": 0.90,
+  "registration_sensitivity": {"x_arcsec": [-0.1, 0, 0.1], "y_arcsec": [-0.1, 0, 0.1], "apply_to": "move F770W relative to both NIRCam inputs; move F210M relative to F212N along y independently"},
+  "native_fwhm_arcsec": {"F212N": 0.072, "F210M": 0.071, "F770W": 0.269},
+  "alpha_sensitivity_nominal_first": [1.0, 0.9, 1.1],
+  "manufactured_f210m_to_f212n_line_response": [0.0, 0.10, 0.20],
+  "support_requirements": {"minimum_complete_cuts_for_template_summary": 2, "direct_validity": "WHT>0, unsigned CON bitset nonzero, valid finite SCI, ERR finite and >0 on entire interpolation/kernels in all three bands and all variants; no renormalization across holes", "excluded": "bad pixels, saturation, diffraction and compact stellar sources in any band; independently qualify any compact objects used for astrometry"},
+  "staging": {"A": ["WHT", "CON"], "B": ["SCI", "ERR"], "raw_arrays": "only if separately approved; no queries run"},
+  "disclosure_policy": "minimize rows with fixed cut supports; all exact ranges and geometries replayable; no fallback widening"
+}

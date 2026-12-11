@@ -207,6 +207,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0205 | Orion Bar common imaging footprint and exact byte plans. | Three imaging headers support a nominal common strip. Two bounded transfer plans remain metadata only. [Report](experiments/EXP-0205/README.md) |
 | EXP-0206 | Stock native tile overflow and exact scene repeatability. | In repeated stock views, changed retained tile lists exactly locate changed foreground and composed tiles. Turning off god rays preserves the failure. [Report](experiments/EXP-0206/README.md) |
 | EXP-0207 | Exact native finite-opacity candidate kernel timing. | Covariance CSR queries preserve exact masks and accelerate fixed prebuilt workloads on Apple Metal. Production cost remains open. [Report](experiments/EXP-0207/README.md) |
+| EXP-0208 | Locked Orion Bar transects and manufactured profile controls. | Nine fixed transects recover manufactured widths and offsets. The response and support test remains pending before array retrieval. [Report](experiments/EXP-0208/README.md) |
+| EXP-0209 | Deterministic selection on actual overflow cohorts. | The existing selector makes native outputs match exactly across stock A/B runs, with complete restoration and untouched outside words. [Report](experiments/EXP-0209/README.md) |
+| EXP-0210 | Production ownership and finite opacity index build. | A reduced candidate builder matches archived CSR lists. No existing material-compatible replacement is verified, and device or frame cost remains open. [Report](experiments/EXP-0210/README.md) |
+| EXP-0211 | Published inner M51 spur points as independent optical controls. | Most labelled positions show excess line contrast at 104 pc. None lies within the earlier outer ridge analysis and the result is limited to point tracers. [Report](experiments/EXP-0211/README.md) |
 
 ## Other negative or invalid results from the takeover
 

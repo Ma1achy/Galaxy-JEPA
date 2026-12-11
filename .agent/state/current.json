@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0209",
+  "experiment": "EXP-0213",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2136,49 +2136,113 @@
     {
       "id": "prepare-orion-imaging-structural-controls",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-orion-imaging-footprint"
       ],
       "action": "Freeze matched transverse measurements, validate manufactured controls and adjudicate a leaner bounded transfer plan before opening arrays.",
       "artifacts": [
-        "docs/research/experiments/EXP-0205/README.md"
+        "docs/research/experiments/EXP-0205/README.md",
+        "docs/research/experiments/EXP-0208/README.md"
       ]
     },
     {
       "id": "restore-deterministic-native-tile-membership",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "trace-full-scene-repeatability"
       ],
       "action": "Replay the existing staged selector for the 31 measured overflow tiles, two unpressured controls and safe exact native restoration.",
       "artifacts": [
-        "docs/research/experiments/EXP-0206/README.md"
+        "docs/research/experiments/EXP-0206/README.md",
+        "docs/research/experiments/EXP-0209/README.md"
       ]
     },
     {
       "id": "assess-production-finite-opacity-integration",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "time-native-finite-opacity-indexes"
       ],
       "action": "Audit native ownership and material mapping for all consumers and scope index build and transfer costs.",
       "artifacts": [
-        "docs/research/experiments/EXP-0207/README.md"
+        "docs/research/experiments/EXP-0207/README.md",
+        "docs/research/experiments/EXP-0210/README.md"
       ]
     },
     {
       "id": "find-independent-spiral-spur-reference",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-local-ridge-significance"
       ],
       "action": "Use already admitted resolved data and the literature to identify an independent positive control for branches or spurs without retuning the M51/M61 test.",
       "artifacts": [
-        "docs/research/experiments/EXP-0199/README.md"
+        "docs/research/experiments/EXP-0199/README.md",
+        "docs/research/experiments/EXP-0211/README.md"
+      ]
+    },
+    {
+      "id": "compare-full-scene-faint-lod-repair",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "restore-deterministic-native-tile-membership"
+      ],
+      "action": "Use the exact overflow repair fixture and held material controls to evaluate paired local faint LOD conversion on full-scene data.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0209/README.md"
+      ]
+    },
+    {
+      "id": "validate-orion-native-kernel-support",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "prepare-orion-imaging-structural-controls"
+      ],
+      "action": "Validate complete common-filter support in manufactured observations and verify the reduced support-only byte plans.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0208/README.md"
+      ]
+    },
+    {
+      "id": "screen-inner-paws-co-geometry",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "find-independent-spiral-spur-reference"
+      ],
+      "action": "Verify the exact prior admitted PAWS release and inner spur geometry, then test rank-based connected and detached positive controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0211/README.md"
+      ]
+    },
+    {
+      "id": "check-dust-material-mean-closure",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "assess-production-finite-opacity-integration"
+      ],
+      "action": "Reproduce the pinned historical texture baker and documented dust modulation expectation in CPU controls. Obtain an independent source and numerical review.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0210/README.md"
+      ]
+    },
+    {
+      "id": "verify-native-dust-coefficient",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "check-dust-material-mean-closure"
+      ],
+      "action": "Test the actual baked texture and canonical WGSL dust function with bounded native readback and fixed independently specified probe cells.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0210/README.md"
       ]
     }
   ]
