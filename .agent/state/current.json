@@ -3465,7 +3465,7 @@
         "adjudicate-iteration-16-closeout"
       ],
       "action": "Stage exact stock mirrored S6 windows and validate pressure-clean source and transfer identity before any physical intervention.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0324/README.md"
       ]
@@ -3477,7 +3477,7 @@
         "trace-held-native-signed-transport-terms"
       ],
       "action": "Verify the one-line detached FMA follow-up at 448\u00b2 and 1344\u00b2 against unchanged stock and exact gates.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0320/README.md"
       ]
@@ -3493,6 +3493,30 @@
       "artifacts": [
         "docs/research/experiments/EXP-0326/README.md",
         "docs/research/experiments/EXP-0327/README.md"
+      ]
+    },
+    {
+      "id": "trace-s6-textured-point-absorber",
+      "role": "radiative-transfer",
+      "after": [
+        "witness-accepted-s6-transport-input-provenance"
+      ],
+      "action": "Trace the actual optical prefix and contribution of the witnessed point and textured absorber at frames 34 and 55 with unchanged stock outputs.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0324/README.md"
+      ]
+    },
+    {
+      "id": "test-point-source-matched-detector-aperture",
+      "role": "radiative-transfer",
+      "after": [
+        "test-detached-fast-diffuse-fused-accumulation"
+      ],
+      "action": "Test the reached point-source budget and detector subpixel integration on the registered first midpoint. Use signed terms and independent full-aperture controls.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0320/README.md"
       ]
     }
   ],

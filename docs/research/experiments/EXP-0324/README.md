@@ -9,3 +9,11 @@ In all 12 stock/observer comparisons, exact uniforms, LUTs, tile counts, retaine
 The [verified summary](verification.json) records stock, repeat and mirrored checks. The run is distinct from the full 90-camera S6 continuity benchmark. Candidate selection requires an independently traced contribution at a shared ray and evidence of appropriate opacity support. The original summary’s candidate counts are provisional. A separate source check found that its classifier treated a packed pair of half-floats as a single opacity value. This does not affect the exact image or custody checks. Decode the native opacity lane before selecting a pair.
 
 The ignored `datasets/splat_realism_bench/iteration17/EXP-0324/` archive contains the immutable preflight packet and the 36-frame raw capture. The packet SHA-256 is `67964d66b47c873dd118f6ff6bca853393434cc95b74954c245540654429543d`. Run its unchanged `python3 -B verify.py /absolute/path/to/capture` against the retained native capture.
+
+## Independent decode and ray nomination
+
+The [corrected classifier and nomination](nomination.json) decode opacity from the low half of projected word 7 and texture detail from the high half. The exact custody evidence stands. The corrected geometry found no smooth, nonemitting carrier and no qualifying adjacent order reversal in the six registered, unthinned windows.
+
+The deterministic textured candidate is point slot 41817, seed 200098, behind fractal dust slot 5079, seed 100728. At frames 34/55 pixel (192,70), tile 76 has demand, cursor and retained count all equal to 986. The absorber and point occupy zero-based sorted ranks 859 and 868. The frame 33/56 control is pixel (189,70), tile 75, with 960 entries and ranks 717 and 743. The texture clamp and terminal transmittance supply lower bounds on optical depth and admission. These bounds leave the actual texture value, ray-term influence and any contribution to S6 flux jumps open.
+
+Run `python nominate.py /absolute/path/to/capture /tmp/nomination-replay.json` with NumPy and SciPy to regenerate the identical checked result. The next stage traces the actual texture and transport prefix for the two slots. A smooth-opacity or depth-order intervention requires a separately qualified pair.
