@@ -3,7 +3,7 @@ name: profile-gpu
 description: Measure Rosse WebGPU latency, pass timing, and memory under comparable workloads and verify rendered output.
 metadata:
   version: 1
-  revision: 3
+  revision: 4
 ---
 
 # Profile WebGPU
@@ -17,4 +17,4 @@ Start with [the performance requirements](../../../docs/realism_goal.md#performa
 
 For new or modified WGSL, run `npm run validate:wgsl` in `web/` to inspect structure sizes and bindings. Before allocating experiment buffers or capturing frames, run `npm run validate:wgsl -- --native` in the same Chrome environment. Append shader paths to restrict the check to a candidate, including resolved scratch shaders. This check uses Chrome's default WebGPU adapter and checks source modules without dispatching a pipeline. Pass the actual resolved source when the experiment expands imports differently, then continue with the relevant native pipeline and render checks. [WebGPU compilation diagnostics](https://www.w3.org/TR/webgpu/#dom-gpushadermodule-getcompilationinfo)
 
-When a native replay requires identical words, compare bytes or unsigned 32-bit views of Float32 captures. Derive tile-pressure exclusions from the checksummed native census and verify them against the recorded pressure lists. Apply the preregistered union before computing statistics. [Native word and census replay](../../../docs/research/experiments/EXP-0296/verify-native-words.py)
+When a square native replay requires identical words, run `python -m tools.realism_loop.verify_native_capture CAPTURE TAG CAPTURE REPEAT_TAG`. For transport experiments, pass `--require-buffer foreground --require-buffer transmission`. The verifier checks hashes, finite Float32 values and exact unsigned words, regenerates pressure from saved native census data and checks declared crop geometry. Pass any additional preregistered tile exclusions with repeated `--exclude-tile` flags. Use the experiment's separate physical window and coverage checks before computing scientific statistics. [Native replay verifier](../../../tools/realism_loop/verify_native_capture.py)
