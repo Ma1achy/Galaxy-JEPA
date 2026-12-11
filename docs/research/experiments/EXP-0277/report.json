@@ -1,0 +1,1850 @@
+{
+  "experiment": "EXP-0277",
+  "analytic_check": {
+    "potential_gradient": [
+      {
+        "step": 0.0001,
+        "max_abs_force_gradient_error": 4.4555533741663655e-10
+      },
+      {
+        "step": 1e-05,
+        "max_abs_force_gradient_error": 4.501891914809875e-12
+      },
+      {
+        "step": 1e-06,
+        "max_abs_force_gradient_error": 1.1475421307638456e-12
+      }
+    ],
+    "external_internal_z_torque": {
+      "exact": -6.496577542874731e-05,
+      "uniform": 0.0,
+      "quadratic": -7.067404275811094e-05
+    }
+  },
+  "rows": [
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.01132467918460409,
+      "particle_p95": 0.030794601268252005,
+      "net": 3.670168048632494e-17,
+      "torque": 6.746203523057749e-17,
+      "force_kernel_reduction": 0.418746120422098,
+      "additional_particle_updates": 1139,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 0.0006562316977640095,
+      "particle_p95": 0.001710598366724584,
+      "net": 4.956962001093716e-17,
+      "torque": 3.6807100938521395e-17,
+      "force_kernel_reduction": 0.418746120422098,
+      "additional_particle_updates": 1139,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.012978991764102188,
+      "particle_p95": 0.03443207809273301,
+      "net": 4.4355521569364927e-17,
+      "torque": 2.9495473069965705e-17,
+      "force_kernel_reduction": 0.4615145872129113,
+      "additional_particle_updates": 1245,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0008077571160629388,
+      "particle_p95": 0.0019770164284188766,
+      "net": 1.3734820015141521e-17,
+      "torque": 4.648550646523643e-17,
+      "force_kernel_reduction": 0.4615145872129113,
+      "additional_particle_updates": 1245,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 3.943305189117468e-16,
+      "particle_p95": 6.143175381968496e-16,
+      "net": 8.50805316861898e-17,
+      "torque": 7.978653682356302e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 3.943305189117468e-16,
+      "particle_p95": 6.143175381968496e-16,
+      "net": 8.50805316861898e-17,
+      "torque": 7.978653682356302e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.022743379219091038,
+      "particle_p95": 0.061845127806699055,
+      "net": 7.476825116489639e-17,
+      "torque": 1.4744856531145818e-17,
+      "force_kernel_reduction": 0.463935443823712,
+      "additional_particle_updates": 180,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.002425066329443,
+      "particle_p95": 0.005695584475549977,
+      "net": 2.7924977330098954e-16,
+      "torque": 4.288230095721472e-17,
+      "force_kernel_reduction": 0.463935443823712,
+      "additional_particle_updates": 180,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0021487519817854892,
+      "particle_p95": 0.005551575590722292,
+      "net": 7.369584753848613e-17,
+      "torque": 1.0154062025120644e-16,
+      "force_kernel_reduction": 0.029733085040347662,
+      "additional_particle_updates": 44,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 0.00014130795015831555,
+      "particle_p95": 0.0003920868062004183,
+      "net": 3.228768064575029e-17,
+      "torque": 1.0753174084486605e-16,
+      "force_kernel_reduction": 0.029733085040347662,
+      "additional_particle_updates": 44,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.019872644957036598,
+      "particle_p95": 0.0620982409464061,
+      "net": 8.926212810575981e-17,
+      "torque": 6.215505199126087e-17,
+      "force_kernel_reduction": 0.46374922408441965,
+      "additional_particle_updates": 360,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0016990241602614913,
+      "particle_p95": 0.004209388407038291,
+      "net": 7.119997384361354e-17,
+      "torque": 4.004339709083607e-17,
+      "force_kernel_reduction": 0.46374922408441965,
+      "additional_particle_updates": 360,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0061672809271237335,
+      "particle_p95": 0.021040748634809217,
+      "net": 1.0023428523657554e-16,
+      "torque": 5.2081784407605747e-17,
+      "force_kernel_reduction": 0.19354438237119798,
+      "additional_particle_updates": 479,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 0.0003577599183727854,
+      "particle_p95": 0.000854587614372196,
+      "net": 9.653749690638278e-17,
+      "torque": 3.9959680552073774e-17,
+      "force_kernel_reduction": 0.19354438237119798,
+      "additional_particle_updates": 479,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.014761075679700938,
+      "particle_p95": 0.04122962028266334,
+      "net": 5.2092199223576274e-17,
+      "torque": 4.727347850196446e-17,
+      "force_kernel_reduction": 0.4630043451272502,
+      "additional_particle_updates": 1050,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0010800305138815385,
+      "particle_p95": 0.0022342196510263587,
+      "net": 7.229922639650193e-17,
+      "torque": 4.485255192206982e-17,
+      "force_kernel_reduction": 0.4630043451272502,
+      "additional_particle_updates": 1050,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 5.160295170323117e-16,
+      "particle_p95": 1.0424554256276866e-15,
+      "net": 7.0156153443063e-17,
+      "torque": 6.223240285269027e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 5.160295170323117e-16,
+      "particle_p95": 1.0424554256276866e-15,
+      "net": 7.0156153443063e-17,
+      "torque": 6.223240285269027e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.022106224262178037,
+      "particle_p95": 0.06255708564548271,
+      "net": 3.761595060813284e-17,
+      "torque": 8.082715813683239e-17,
+      "force_kernel_reduction": 0.4638733705772812,
+      "additional_particle_updates": 245,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.002303383482371058,
+      "particle_p95": 0.005838503322306344,
+      "net": 4.509482230476837e-17,
+      "torque": 6.55428363680394e-17,
+      "force_kernel_reduction": 0.4638733705772812,
+      "additional_particle_updates": 245,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.001605921391218772,
+      "particle_p95": 0.005460642609996667,
+      "net": 5.915416831309425e-17,
+      "torque": 3.3838547400511194e-17,
+      "force_kernel_reduction": 0.023711980136561173,
+      "additional_particle_updates": 56,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 0.0001042567599562878,
+      "particle_p95": 0.00036110595743379915,
+      "net": 5.621940327213383e-17,
+      "torque": 2.791892116440463e-17,
+      "force_kernel_reduction": 0.023711980136561173,
+      "additional_particle_updates": 56,
+      "joint_pass": false
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.019683518328756495,
+      "particle_p95": 0.05854297013587344,
+      "net": 4.77447596327558e-17,
+      "torque": 2.0346625047157277e-17,
+      "force_kernel_reduction": 0.4635009310986965,
+      "additional_particle_updates": 490,
+      "joint_pass": true
+    },
+    {
+      "geometry": "unequal knots",
+      "seed": 720813,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.001852727195320163,
+      "particle_p95": 0.00453795166097983,
+      "net": 7.690660356090963e-17,
+      "torque": 1.9540681281275706e-17,
+      "force_kernel_reduction": 0.4635009310986965,
+      "additional_particle_updates": 490,
+      "joint_pass": true
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.00028750255058780536,
+      "particle_p95": 0.0009759890040024942,
+      "net": 5.275459307786926e-17,
+      "torque": 6.646254994389487e-17,
+      "force_kernel_reduction": 0.013159528243327112,
+      "additional_particle_updates": 260,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 2.268154890720088e-05,
+      "particle_p95": 4.870556710686057e-05,
+      "net": 7.192974499271101e-17,
+      "torque": 4.852888697452276e-17,
+      "force_kernel_reduction": 0.013159528243327112,
+      "additional_particle_updates": 260,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0031910590391824104,
+      "particle_p95": 0.0019437210255216675,
+      "net": 7.943540392522116e-17,
+      "torque": 7.092865434287811e-17,
+      "force_kernel_reduction": 0.020297951582867735,
+      "additional_particle_updates": 340,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0002342186775137368,
+      "particle_p95": 8.923149638738318e-05,
+      "net": 6.525793230910123e-17,
+      "torque": 6.727487293762562e-17,
+      "force_kernel_reduction": 0.020297951582867735,
+      "additional_particle_updates": 340,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 3.546029146213984e-05,
+      "particle_p95": 8.674153408072899e-16,
+      "net": 2.2530280541719262e-17,
+      "torque": 4.072380130964435e-17,
+      "force_kernel_reduction": 6.207324643081602e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 2.2608923076592753e-07,
+      "particle_p95": 8.674153408072899e-16,
+      "net": 2.814658690414816e-17,
+      "torque": 3.957172866470826e-17,
+      "force_kernel_reduction": 6.207324643081602e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0012838212288535727,
+      "particle_p95": 0.0012739404270561967,
+      "net": 2.7097543308054884e-17,
+      "torque": 5.641316954885287e-17,
+      "force_kernel_reduction": 0.010055865921787754,
+      "additional_particle_updates": 90,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 3.7631584472384356e-05,
+      "particle_p95": 0.0001028089037387542,
+      "net": 1.7941775295433647e-17,
+      "torque": 3.5006225644792745e-17,
+      "force_kernel_reduction": 0.010055865921787754,
+      "additional_particle_updates": 90,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 9.157520248708769e-05,
+      "particle_p95": 0.00018558774790353307,
+      "net": 7.54164571702968e-17,
+      "torque": 2.4351956449213297e-17,
+      "force_kernel_reduction": 0.0006828057107386432,
+      "additional_particle_updates": 13,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 1.085840402096983e-05,
+      "particle_p95": 2.2240171052549885e-05,
+      "net": 7.202219571200607e-17,
+      "torque": 3.148029924856156e-17,
+      "force_kernel_reduction": 0.0006828057107386432,
+      "additional_particle_updates": 13,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0013625254167079985,
+      "particle_p95": 0.003473851625239174,
+      "net": 5.056944902915384e-17,
+      "torque": 2.551516842370467e-17,
+      "force_kernel_reduction": 0.007697082557417745,
+      "additional_particle_updates": 97,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00013399014089322375,
+      "particle_p95": 0.00025120712421727816,
+      "net": 6.99291739690085e-17,
+      "torque": 4.734851657667971e-17,
+      "force_kernel_reduction": 0.007697082557417745,
+      "additional_particle_updates": 97,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0008471919530781047,
+      "particle_p95": 0.000855744699388281,
+      "net": 3.196152041237418e-17,
+      "torque": 8.888991753621054e-17,
+      "force_kernel_reduction": 0.009931719428926122,
+      "additional_particle_updates": 135,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 1.870338407817727e-05,
+      "particle_p95": 4.5138548017665766e-05,
+      "net": 4.936040982972064e-17,
+      "torque": 1.0245015320849814e-16,
+      "force_kernel_reduction": 0.009931719428926122,
+      "additional_particle_updates": 135,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.004886594237920711,
+      "particle_p95": 0.009937970743031915,
+      "net": 2.2854003975672966e-17,
+      "torque": 7.869105923885945e-17,
+      "force_kernel_reduction": 0.04518932340161386,
+      "additional_particle_updates": 310,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.000661000840302196,
+      "particle_p95": 0.0009537983088360422,
+      "net": 9.577198154569618e-17,
+      "torque": 8.120401765497606e-17,
+      "force_kernel_reduction": 0.04518932340161386,
+      "additional_particle_updates": 310,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 3.664581817799331e-16,
+      "particle_p95": 7.972868521743386e-16,
+      "net": 4.6430647507259096e-17,
+      "torque": 2.1490705642209054e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 3.664581817799331e-16,
+      "particle_p95": 7.972868521743386e-16,
+      "net": 4.6430647507259096e-17,
+      "torque": 2.1490705642209054e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0008249731786790329,
+      "particle_p95": 0.0031722395930853645,
+      "net": 5.33746768873032e-17,
+      "torque": 2.2758629513747524e-17,
+      "force_kernel_reduction": 0.014711359404096847,
+      "additional_particle_updates": 249,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 7.672102408273769e-05,
+      "particle_p95": 0.0003201474818748916,
+      "net": 1.9148658698224355e-17,
+      "torque": 1.6143963179914885e-17,
+      "force_kernel_reduction": 0.014711359404096847,
+      "additional_particle_updates": 249,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0001477494958556758,
+      "particle_p95": 0.000381204762349487,
+      "net": 3.952529282049975e-17,
+      "torque": 1.584440909713034e-17,
+      "force_kernel_reduction": 0.0023587833643700096,
+      "additional_particle_updates": 42,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 1.304813358738404e-05,
+      "particle_p95": 2.8960356955682075e-05,
+      "net": 2.793677420333158e-17,
+      "torque": 8.354285734486567e-18,
+      "force_kernel_reduction": 0.0023587833643700096,
+      "additional_particle_updates": 42,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.00040505571227723554,
+      "particle_p95": 0.0013420860269816445,
+      "net": 4.892111689802602e-17,
+      "torque": 2.7647543354896e-17,
+      "force_kernel_reduction": 0.009621353196772153,
+      "additional_particle_updates": 165,
+      "joint_pass": false
+    },
+    {
+      "geometry": "compact and diffuse",
+      "seed": 720827,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 4.799774086298686e-05,
+      "particle_p95": 0.0001229192464425928,
+      "net": 2.556075791838271e-17,
+      "torque": 2.6543357580284622e-17,
+      "force_kernel_reduction": 0.009621353196772153,
+      "additional_particle_updates": 165,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 1.803719081281551e-05,
+      "particle_p95": 3.68017887660234e-15,
+      "net": 3.1639259952307873e-16,
+      "torque": 3.8038385843881863e-17,
+      "force_kernel_reduction": 0.00024829298572315306,
+      "additional_particle_updates": 8,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 8.975597108252644e-07,
+      "particle_p95": 3.68017887660234e-15,
+      "net": 3.1091368250975016e-16,
+      "torque": 4.324133099150921e-17,
+      "force_kernel_reduction": 0.00024829298572315306,
+      "additional_particle_updates": 8,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0010087724540592845,
+      "particle_p95": 0.001705900770384165,
+      "net": 1.8750463791184613e-16,
+      "torque": 3.0448039946346466e-17,
+      "force_kernel_reduction": 0.0021725636250775615,
+      "additional_particle_updates": 43,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00012752380060838635,
+      "particle_p95": 0.00026657165419269937,
+      "net": 2.472006467008766e-16,
+      "torque": 4.7454414939319623e-17,
+      "force_kernel_reduction": 0.0021725636250775615,
+      "additional_particle_updates": 43,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0002623107247399067,
+      "particle_p95": 1.0283773586272915e-15,
+      "net": 3.3335549338658157e-16,
+      "torque": 2.0196744324870973e-16,
+      "force_kernel_reduction": 6.207324643081602e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 1.5017992125502284e-06,
+      "particle_p95": 1.0283773586272915e-15,
+      "net": 3.3399581628126105e-16,
+      "torque": 2.0256631318586654e-16,
+      "force_kernel_reduction": 6.207324643081602e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0002623107247399067,
+      "particle_p95": 1.0283773586272915e-15,
+      "net": 3.3335549338658157e-16,
+      "torque": 2.0196744324870973e-16,
+      "force_kernel_reduction": 6.207324643081602e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 1.5017992125502284e-06,
+      "particle_p95": 1.0283773586272915e-15,
+      "net": 3.3399581628126105e-16,
+      "torque": 2.0256631318586654e-16,
+      "force_kernel_reduction": 6.207324643081602e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.00014104569900411993,
+      "particle_p95": 2.379414182240593e-15,
+      "net": 3.0960059896498553e-16,
+      "torque": 5.913289492428939e-17,
+      "force_kernel_reduction": 0.00018621973929233704,
+      "additional_particle_updates": 7,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 3.218648603688752e-06,
+      "particle_p95": 2.379414182240593e-15,
+      "net": 3.73373068516016e-16,
+      "torque": 2.412440731124881e-17,
+      "force_kernel_reduction": 0.00018621973929233704,
+      "additional_particle_updates": 7,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0021192501988989035,
+      "particle_p95": 0.004554724695152653,
+      "net": 1.1879013141030652e-16,
+      "torque": 3.007833119973205e-17,
+      "force_kernel_reduction": 0.0026691495965238676,
+      "additional_particle_updates": 51,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00032105999301015436,
+      "particle_p95": 0.0009649534388893713,
+      "net": 2.459074822094015e-16,
+      "torque": 3.007541924498711e-17,
+      "force_kernel_reduction": 0.0026691495965238676,
+      "additional_particle_updates": 51,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.000689719244056968,
+      "particle_p95": 0.0018503666281635457,
+      "net": 1.3395633568610327e-16,
+      "torque": 2.0236897367415233e-17,
+      "force_kernel_reduction": 0.003600248292985775,
+      "additional_particle_updates": 68,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 4.150951467986742e-05,
+      "particle_p95": 8.950234425096856e-05,
+      "net": 9.303083742447177e-17,
+      "torque": 1.8389651876075226e-17,
+      "force_kernel_reduction": 0.003600248292985775,
+      "additional_particle_updates": 68,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.003139788805505383,
+      "particle_p95": 0.010770792245777289,
+      "net": 1.0389328065550529e-16,
+      "torque": 2.691306480054455e-17,
+      "force_kernel_reduction": 0.015642458100558643,
+      "additional_particle_updates": 196,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0002866891463735295,
+      "particle_p95": 0.0010938773768123275,
+      "net": 9.58491540279218e-17,
+      "torque": 5.581953699023884e-17,
+      "force_kernel_reduction": 0.015642458100558643,
+      "additional_particle_updates": 196,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0001548034865936649,
+      "particle_p95": 0.00010090494138767582,
+      "net": 1.1265986252558517e-16,
+      "torque": 7.07504786911066e-17,
+      "force_kernel_reduction": 0.0018621973929237035,
+      "additional_particle_updates": 32,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 5.0150957804072306e-06,
+      "particle_p95": 7.724129018951678e-06,
+      "net": 1.1685987076635193e-16,
+      "torque": 6.302279186444026e-17,
+      "force_kernel_reduction": 0.0018621973929237035,
+      "additional_particle_updates": 32,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0026700509721910414,
+      "particle_p95": 0.009945187024007556,
+      "net": 1.4208164030131384e-16,
+      "torque": 6.942301147163438e-17,
+      "force_kernel_reduction": 0.013097454996896296,
+      "additional_particle_updates": 149,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00022438965850228023,
+      "particle_p95": 0.000872547916406568,
+      "net": 1.4947622803391655e-16,
+      "torque": 3.742406959196038e-17,
+      "force_kernel_reduction": 0.013097454996896296,
+      "additional_particle_updates": 149,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 5.129584234506877e-16,
+      "particle_p95": 1.3947590834475982e-15,
+      "net": 8.843552873692128e-17,
+      "torque": 9.130770053989932e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 5.129584234506877e-16,
+      "particle_p95": 1.3947590834475982e-15,
+      "net": 8.843552873692128e-17,
+      "torque": 9.130770053989932e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 5.129584234506877e-16,
+      "particle_p95": 1.3947590834475982e-15,
+      "net": 8.843552873692128e-17,
+      "torque": 9.130770053989932e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "curved spine",
+      "seed": 720853,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 5.129584234506877e-16,
+      "particle_p95": 1.3947590834475982e-15,
+      "net": 8.843552873692128e-17,
+      "torque": 9.130770053989932e-17,
+      "force_kernel_reduction": 0.0,
+      "additional_particle_updates": 0,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 3.130400156415593e-05,
+      "particle_p95": 9.515233940379406e-16,
+      "net": 1.6168734129187888e-16,
+      "torque": 1.0600854291523156e-16,
+      "force_kernel_reduction": 6.244536030974857e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 6.997736969307158e-07,
+      "particle_p95": 9.515233940379406e-16,
+      "net": 1.539208089057036e-16,
+      "torque": 1.0485611150565942e-16,
+      "force_kernel_reduction": 6.244536030974857e-05,
+      "additional_particle_updates": 3,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0010464548732668061,
+      "particle_p95": 0.0015619181025573444,
+      "net": 1.4041105504254892e-16,
+      "torque": 1.161940688036961e-16,
+      "force_kernel_reduction": 0.001436243287123773,
+      "additional_particle_updates": 33,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00018099044075859728,
+      "particle_p95": 0.00031439803786538554,
+      "net": 8.045426494278587e-17,
+      "torque": 1.0531479548536052e-16,
+      "force_kernel_reduction": 0.001436243287123773,
+      "additional_particle_updates": 33,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 6.612795164727304e-05,
+      "particle_p95": 1.6192514804780083e-15,
+      "net": 6.140346230829181e-17,
+      "torque": 7.320702394729539e-17,
+      "force_kernel_reduction": 0.00024978144123888324,
+      "additional_particle_updates": 12,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 6.851015614893881e-06,
+      "particle_p95": 1.6192514804780083e-15,
+      "net": 2.4345023777484937e-17,
+      "torque": 7.617162871300404e-17,
+      "force_kernel_reduction": 0.00024978144123888324,
+      "additional_particle_updates": 12,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0011758005851506713,
+      "particle_p95": 0.0030627183381707586,
+      "net": 9.836198222482577e-17,
+      "torque": 8.407624330982095e-17,
+      "force_kernel_reduction": 0.002123142250530785,
+      "additional_particle_updates": 69,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00018736512807163356,
+      "particle_p95": 0.00048418376179071456,
+      "net": 2.3529722909523748e-17,
+      "torque": 8.542705698847348e-17,
+      "force_kernel_reduction": 0.002123142250530785,
+      "additional_particle_updates": 69,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 3.994878680488364e-05,
+      "particle_p95": 9.920965853855689e-16,
+      "net": 8.638087864338656e-17,
+      "torque": 2.987266496132602e-17,
+      "force_kernel_reduction": 0.00018733608092913467,
+      "additional_particle_updates": 9,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 5.857673646354326e-07,
+      "particle_p95": 9.920965853855689e-16,
+      "net": 8.950605018584123e-17,
+      "torque": 2.5631088980395047e-17,
+      "force_kernel_reduction": 0.00018733608092913467,
+      "additional_particle_updates": 9,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0009097183583744817,
+      "particle_p95": 0.0027403456576637255,
+      "net": 1.4104856282077733e-16,
+      "torque": 1.4906785747629344e-17,
+      "force_kernel_reduction": 0.0021855876108405337,
+      "additional_particle_updates": 55,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "fixed",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0001939518493637472,
+      "particle_p95": 0.0007026674114464394,
+      "net": 1.234192864109633e-16,
+      "torque": 3.589730138663566e-17,
+      "force_kernel_reduction": 0.0021855876108405337,
+      "additional_particle_updates": 55,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0005291972625416803,
+      "particle_p95": 0.000405896555375351,
+      "net": 8.726501740878749e-17,
+      "torque": 1.8230250430647443e-16,
+      "force_kernel_reduction": 0.0006868989634070122,
+      "additional_particle_updates": 21,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 3.7838661041010395e-05,
+      "particle_p95": 2.8767552423768423e-05,
+      "net": 4.741685655919862e-17,
+      "torque": 1.5729352257361233e-16,
+      "force_kernel_reduction": 0.0006868989634070122,
+      "additional_particle_updates": 21,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0010844849201577522,
+      "particle_p95": 0.0032975697230896877,
+      "net": 3.679714322697449e-17,
+      "torque": 1.5364963038593776e-16,
+      "force_kernel_reduction": 0.0029349319345572944,
+      "additional_particle_updates": 67,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.00014580560424804693,
+      "particle_p95": 0.00042282887620553346,
+      "net": 7.15905564151494e-17,
+      "torque": 1.562127990550093e-16,
+      "force_kernel_reduction": 0.0029349319345572944,
+      "additional_particle_updates": 67,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 4.362798899950539e-05,
+      "particle_p95": 1.2775152458604778e-15,
+      "net": 3.120119190209373e-17,
+      "torque": 1.1936964360870128e-16,
+      "force_kernel_reduction": 0.0003122268015486318,
+      "additional_particle_updates": 15,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 1.1603676604798462e-06,
+      "particle_p95": 1.2775152458604778e-15,
+      "net": 5.797288712996839e-17,
+      "torque": 1.0556093337593151e-16,
+      "force_kernel_reduction": 0.0003122268015486318,
+      "additional_particle_updates": 15,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0010526882429517928,
+      "particle_p95": 0.0016737037383227377,
+      "net": 6.889854584414248e-17,
+      "torque": 1.063160181423443e-16,
+      "force_kernel_reduction": 0.0023729236917696683,
+      "additional_particle_updates": 63,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        0.092,
+        0.071,
+        0.105
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 7.61887398797778e-05,
+      "particle_p95": 0.00021022918727819215,
+      "net": 7.1191506806538e-17,
+      "torque": 9.788166388904342e-17,
+      "force_kernel_reduction": 0.0023729236917696683,
+      "additional_particle_updates": 63,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "monopole",
+      "force_l2": 0.0005331294119391628,
+      "particle_p95": 0.0003779330167190099,
+      "net": 1.5130237460561129e-16,
+      "torque": 8.69330619188686e-17,
+      "force_kernel_reduction": 0.001998251529911288,
+      "additional_particle_updates": 74,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.18,
+      "variant": "quadratic",
+      "force_l2": 5.0148729132433096e-05,
+      "particle_p95": 2.7481176761777494e-05,
+      "net": 7.514027411049351e-17,
+      "torque": 8.529718579915786e-17,
+      "force_kernel_reduction": 0.001998251529911288,
+      "additional_particle_updates": 74,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "monopole",
+      "force_l2": 0.0019115168442689874,
+      "particle_p95": 0.005446388344570538,
+      "net": 1.1256868812586406e-16,
+      "torque": 8.284656261470486e-17,
+      "force_kernel_reduction": 0.006306981391282607,
+      "additional_particle_updates": 167,
+      "joint_pass": false
+    },
+    {
+      "geometry": "inclined bridge",
+      "seed": 720869,
+      "pose": "rotated",
+      "origin": [
+        -0.114,
+        0.153,
+        0.021
+      ],
+      "theta": 0.3,
+      "variant": "quadratic",
+      "force_l2": 0.0003205326970625914,
+      "particle_p95": 0.0009027309288486314,
+      "net": 2.1332111187100905e-17,
+      "torque": 8.342035987596133e-17,
+      "force_kernel_reduction": 0.006306981391282607,
+      "additional_particle_updates": 167,
+      "joint_pass": false
+    }
+  ]
+}

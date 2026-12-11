@@ -1,0 +1,2477 @@
+{
+  "source0270": "ec2ef6b8f3b6893c8f24076ea9ec3c050e914fca4ae439993247936ef82b726c",
+  "source0268": "86724c2ce0e4fe40999a306e11311de658045d2c3ebac0b306e894064c1c318d",
+  "platform": "darwin",
+  "node": "v22.14.0",
+  "tier": {
+    "maxDt": 0.0035,
+    "maxPath": 0.005
+  },
+  "absolute": 2e-13,
+  "relative": 0.002,
+  "maxDepth": 5,
+  "cap": 2000,
+  "cutoff": 1e-10,
+  "controls": [
+    {
+      "f": {
+        "id": "retrospective-0270-grazing",
+        "x": [
+          -0.35,
+          0.2198,
+          0
+        ],
+        "v": [
+          1.25,
+          0,
+          0
+        ],
+        "T": 0.57,
+        "q": 0.33,
+        "retro": true
+      },
+      "hi": {
+        "relativePosition": [
+          0.36249999993401666,
+          0.2198000016743116,
+          0
+        ],
+        "relativeVelocity": [
+          1.2499999997779676,
+          5.639202378300833e-9,
+          0
+        ],
+        "energyLoss": 6.886341622249719e-11,
+        "work": 6.886351419991582e-11,
+        "rawProxyIntegral": 5.706502222144074e-10,
+        "insideTime": 0.015006103515624846,
+        "activeTime": 0.0011654663085937504,
+        "earliest": 0.27249298095703123,
+        "latest": 0.27367584228515623,
+        "minRadius": 0.2198000002459745,
+        "contactMin": 0.2199421108914063,
+        "energyResidual": 9.797741863331006e-17
+      },
+      "lo": {
+        "relativePosition": [
+          0.36249999993405724,
+          0.2198000016750214,
+          0
+        ],
+        "relativeVelocity": [
+          1.2499999997778943,
+          5.641122225626897e-9,
+          0
+        ],
+        "energyLoss": 6.888614240433585e-11,
+        "work": 6.888597896615351e-11,
+        "rawProxyIntegral": 5.779990445335604e-10,
+        "insideTime": 0.015006103515624918,
+        "activeTime": 0.0011828613281250002,
+        "earliest": 0.2724755859375,
+        "latest": 0.27372802734374996,
+        "minRadius": 0.21980000037797176,
+        "contactMin": 0.2199397759971594,
+        "energyResidual": 1.6343818234427263e-16
+      },
+      "refPositionError": 7.109523230725049e-13,
+      "refVelocityError": 1.921245153521967e-12,
+      "active": false,
+      "baseline": {
+        "relativePosition": [
+          0.36249999990117754,
+          0.2198000025116074,
+          0
+        ],
+        "relativeVelocity": [
+          1.2499999996671733,
+          8.45890742867672e-9,
+          0
+        ],
+        "work": 1.0322630983088965e-10,
+        "loss": 1.0322626087244657e-10,
+        "raw": 6.142931369541169e-10,
+        "clock": 0.57,
+        "steps": 3,
+        "activeSteps": 1,
+        "freeSteps": 2,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 4.8958443075309745e-17,
+        "momentumError": 0,
+        "angularError": 3.576224061345498e-18
+      },
+      "old": {
+        "positionError": 8.379395233895667e-10,
+        "velocityError": 2.8218809223197504e-9,
+        "signedWorkError": 3.4362795630973826e-11,
+        "classification": true
+      },
+      "candidate": {
+        "work": 6.886365181872573e-11,
+        "energyLoss": 6.886352599266843e-11,
+        "proxy": 5.742876867785619e-10,
+        "relativePosition": [
+          0.3624999999340711,
+          0.2198000016744195,
+          0
+        ],
+        "relativeVelocity": [
+          1.2499999997779672,
+          5.63923180721404e-9,
+          0
+        ],
+        "loops": 3,
+        "forceNodes": 24,
+        "candidateNodes": 66,
+        "freeSteps": 2,
+        "refinements": 5,
+        "depthHits": 0,
+        "mostNodes": 24,
+        "frozenBlockWork": 6.886374977526455e-11,
+        "weightResidual": 2.168404344971009e-19,
+        "capped": false,
+        "energyLedger": 1.258260573023535e-16,
+        "momentumLedger": 8.355534721610418e-17,
+        "angularLedger": 6.992893892674703e-18
+      },
+      "trial": {
+        "positionError": 1.2085063526315676e-13,
+        "velocityError": 2.943226372137582e-14,
+        "signedWorkError": 1.376188099080672e-16,
+        "classification": false
+      },
+      "movedPosition": 5.36049202688126e-16,
+      "movedVelocity": 5.551115123125783e-16,
+      "movedWork": 3.136048497341666e-22,
+      "frozen": {
+        "h": 0.001168613429153198,
+        "direct": 6.886375149223379e-11,
+        "midpoint": 1.032264241366651e-10,
+        "directAdaptive": {
+          "timeline": [
+            {
+              "t": 0.0000811389855464677,
+              "duration": 0.00020325392171181725,
+              "dW": 5.1492254814483665e-12
+            },
+            {
+              "t": 0.0003856535079812081,
+              "duration": 0.0003810527928647817,
+              "dW": 3.104066841562179e-11
+            },
+            {
+              "t": 0.0007829599211719899,
+              "duration": 0.0003810527928647817,
+              "dW": 2.8519847900114304e-11
+            },
+            {
+              "t": 0.0010874744436067303,
+              "duration": 0.00020325392171181725,
+              "dW": 4.1540096950493315e-12
+            }
+          ],
+          "evals": 6,
+          "refinements": 0,
+          "depthHits": 0,
+          "blockSum": 6.886375149223379e-11
+        },
+        "mappedAdaptive": {
+          "timeline": [
+            {
+              "t": 2.625484357811424e-7,
+              "duration": 0.0000013115450902229515,
+              "dW": 1.1739417146207915e-16
+            },
+            {
+              "t": 0.00000580168623319976,
+              "duration": 0.000011302842584123688,
+              "dW": 2.2225560608663392e-14
+            },
+            {
+              "t": 0.000023216593551071993,
+              "duration": 0.00002193005059100237,
+              "dW": 1.69389709985292e-13
+            },
+            {
+              "t": 0.00004375751110202198,
+              "duration": 0.000015669420018577456,
+              "dW": 2.2310653280013646e-13
+            },
+            {
+              "t": 0.00005706632003324697,
+              "duration": 0.00001765396145035003,
+              "dW": 3.230742127532225e-13
+            },
+            {
+              "t": 0.00008615974658271988,
+              "duration": 0.00003961378965483989,
+              "dW": 1.0596834900200467e-12
+            },
+            {
+              "t": 0.00013151026107806896,
+              "duration": 0.000047204652516896104,
+              "dW": 1.8298358068529755e-12
+            },
+            {
+              "t": 0.00017131924459435003,
+              "duration": 0.000027909586399174678,
+              "dW": 1.3443936119242938e-12
+            },
+            {
+              "t": 0.0002059321172067164,
+              "duration": 0.000059719360476141906,
+              "dW": 3.3144188160476133e-12
+            },
+            {
+              "t": 0.0003016798930267443,
+              "duration": 0.0001268588824108593,
+              "dW": 9.107845512630332e-12
+            },
+            {
+              "t": 0.00044099915156972224,
+              "duration": 0.00013900426299014922,
+              "dW": 1.1894791824547487e-11
+            },
+            {
+              "t": 0.0005538918185366431,
+              "duration": 0.00007612836039426136,
+              "dW": 6.7499152416153456e-12
+            },
+            {
+              "t": 0.0006147216106165548,
+              "duration": 0.00007612836039426134,
+              "dW": 6.662966766681982e-12
+            },
+            {
+              "t": 0.0007276142775834758,
+              "duration": 0.00013900426299014922,
+              "dW": 1.1189837082839318e-11
+            },
+            {
+              "t": 0.0008669335361264537,
+              "duration": 0.0001268588824108593,
+              "dW": 8.073681573354078e-12
+            },
+            {
+              "t": 0.0009626813119464815,
+              "duration": 0.00005971936047614192,
+              "dW": 2.8203761007666513e-12
+            },
+            {
+              "t": 0.000997294184558848,
+              "duration": 0.000027909586399174674,
+              "dW": 1.1272037694843555e-12
+            },
+            {
+              "t": 0.001037103168075129,
+              "duration": 0.000047204652516896104,
+              "dW": 1.5083305969078668e-12
+            },
+            {
+              "t": 0.0010824536825704782,
+              "duration": 0.00003961378965483989,
+              "dW": 8.567121574053044e-13
+            },
+            {
+              "t": 0.001111547109119951,
+              "duration": 0.000017653961450350034,
+              "dW": 2.5796017390189087e-13
+            },
+            {
+              "t": 0.001124855918051176,
+              "duration": 0.000015669420018577453,
+              "dW": 1.771282010847148e-13
+            },
+            {
+              "t": 0.001145396835602126,
+              "duration": 0.000021930050591002377,
+              "dW": 1.3330348199741879e-13
+            },
+            {
+              "t": 0.0011628117429199982,
+              "duration": 0.000011302842584123686,
+              "dW": 1.736067619852019e-14
+            },
+            {
+              "t": 0.0011683508807174168,
+              "duration": 0.0000013115450902229568,
+              "dW": 9.148070698412094e-17
+            }
+          ],
+          "evals": 66,
+          "refinements": 5,
+          "depthHits": 0,
+          "blockSum": 6.886374977528596e-11
+        },
+        "oracle": 6.886375149226252e-11
+      },
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-grazing-west",
+        "x": [
+          0.32,
+          0.2199,
+          0.0003
+        ],
+        "v": [
+          -3.31,
+          0,
+          0
+        ],
+        "T": 0.28,
+        "q": 0.19
+      },
+      "hi": {
+        "relativePosition": [
+          -0.6067999997740331,
+          0.2199000102095552,
+          0.0003000000139287151
+        ],
+        "relativeVelocity": [
+          -3.309999998777609,
+          5.524825819722967e-8,
+          7.537279426634332e-11
+        ],
+        "energyLoss": 6.460180065962524e-10,
+        "work": 6.460180165497889e-10,
+        "rawProxyIntegral": 1.5366732926551176e-9,
+        "insideTime": 0.0040018717447916794,
+        "activeTime": 0.0010965983072916687,
+        "earliest": 0.09466918945312501,
+        "latest": 0.09578002929687501,
+        "minRadius": 0.21990020472606728,
+        "contactMin": 0.2199202347432203,
+        "energyResidual": 9.953536482359027e-18
+      },
+      "lo": {
+        "relativePosition": [
+          -0.6067999997740215,
+          0.2199000102106065,
+          0.0003000000139298892
+        ],
+        "relativeVelocity": [
+          -3.3099999987774726,
+          5.525389199601468e-8,
+          7.538048021284401e-11
+        ],
+        "energyLoss": 6.460900460761427e-10,
+        "work": 6.460906718029618e-10,
+        "rawProxyIntegral": 1.5417734350040505e-9,
+        "insideTime": 0.004010416666666673,
+        "activeTime": 0.001105143229166667,
+        "earliest": 0.0946435546875,
+        "latest": 0.0958056640625,
+        "minRadius": 0.21990021156752124,
+        "contactMin": 0.21991910593757438,
+        "energyResidual": 6.257268190914616e-16
+      },
+      "refPositionError": 1.051361997447948e-12,
+      "refVelocityError": 5.63545341224792e-12,
+      "active": true,
+      "baseline": {
+        "relativePosition": [
+          -0.6067999996651974,
+          0.21990001531332506,
+          0.0003000000208912973
+        ],
+        "relativeVelocity": [
+          -3.3099999981880592,
+          8.287518142927053e-8,
+          1.1306300340407915e-10
+        ],
+        "work": 9.575873464254078e-10,
+        "loss": 9.575873427536408e-10,
+        "raw": 1.9756544123652906e-9,
+        "clock": 0.28,
+        "steps": 3,
+        "activeSteps": 1,
+        "freeSteps": 2,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 3.671767057977959e-18,
+        "momentumError": 9.813077866773595e-18,
+        "angularError": 6.992893892674703e-18
+      },
+      "old": {
+        "positionError": 5.104934905071487e-9,
+        "velocityError": 2.763323862162483e-8,
+        "signedWorkError": 3.115693298756189e-10,
+        "classification": true
+      },
+      "candidate": {
+        "work": 6.460157232356984e-10,
+        "energyLoss": 6.460163515242812e-10,
+        "proxy": 1.5373128665953235e-9,
+        "relativePosition": [
+          -0.6067999997740614,
+          0.21990001020945377,
+          0.0003000000139282838
+        ],
+        "relativeVelocity": [
+          -3.309999998777612,
+          5.524800421666254e-8,
+          7.537244786637309e-11
+        ],
+        "loops": 3,
+        "forceNodes": 28,
+        "candidateNodes": 78,
+        "freeSteps": 2,
+        "refinements": 6,
+        "depthHits": 0,
+        "mostNodes": 28,
+        "frozenBlockWork": 6.460170779299227e-10,
+        "weightResidual": 2.168404344971009e-19,
+        "capped": false,
+        "energyLedger": 6.282885827660824e-16,
+        "momentumLedger": 1.1102230246251565e-16,
+        "angularLedger": 3.1031676915590914e-17
+      },
+      "trial": {
+        "positionError": 1.0532378426404331e-13,
+        "velocityError": 2.539998268118693e-13,
+        "signedWorkError": -2.293314090507039e-15,
+        "classification": true
+      },
+      "movedPosition": 2.342840229615247e-16,
+      "movedVelocity": 7.295497085144816e-16,
+      "movedWork": 1.279855202772672e-21,
+      "frozen": {
+        "h": 0.0010984445226217554,
+        "direct": 6.46017093422036e-10,
+        "midpoint": 9.575893461355003e-10,
+        "directAdaptive": {
+          "timeline": [
+            {
+              "t": 0.00003813351448014178,
+              "duration": 0.00009552481232716878,
+              "dW": 1.7312281441636913e-11
+            },
+            {
+              "t": 0.00018124855187518543,
+              "duration": 0.00017908631832827006,
+              "dW": 1.1927493075217966e-10
+            },
+            {
+              "t": 0.0003679737094356923,
+              "duration": 0.00017908631832827006,
+              "dW": 1.6465680210607891e-10
+            },
+            {
+              "t": 0.0005110887468307359,
+              "duration": 0.00009552481232716878,
+              "dW": 8.598528235470594e-11
+            },
+            {
+              "t": 0.0005873557757910195,
+              "duration": 0.00009552481232716878,
+              "dW": 7.981057392848459e-11
+            },
+            {
+              "t": 0.0007304708131860631,
+              "duration": 0.00017908631832827006,
+              "dW": 1.1539104284468278e-10
+            },
+            {
+              "t": 0.00091719597074657,
+              "duration": 0.00017908631832827006,
+              "dW": 5.7419104571099215e-11
+            },
+            {
+              "t": 0.0010603110081416137,
+              "duration": 0.00009552481232716878,
+              "dW": 6.1670754206474005e-12
+            }
+          ],
+          "evals": 18,
+          "refinements": 1,
+          "depthHits": 0,
+          "blockSum": 6.460170934195155e-10
+        },
+        "mappedAdaptive": {
+          "timeline": [
+            {
+              "t": 6.187548081002269e-8,
+              "duration": 3.0954761130763843e-7,
+              "dW": 9.704306528963652e-17
+            },
+            {
+              "t": 0.0000013826080660038855,
+              "duration": 0.0000027131815402517175,
+              "dW": 1.8964645575193002e-14
+            },
+            {
+              "t": 0.0000056169480640021695,
+              "duration": 0.000005388833789143979,
+              "dW": 1.5195151119199134e-13
+            },
+            {
+              "t": 0.00001071473532893331,
+              "duration": 0.000003924483944208956,
+              "dW": 2.0930596408636655e-13
+            },
+            {
+              "t": 0.000014065954700583144,
+              "duration": 0.000004468553247440924,
+              "dW": 3.111138875394559e-13
+            },
+            {
+              "t": 0.000021508443636748914,
+              "duration": 0.000010236895632027486,
+              "dW": 1.0763011890665588e-12
+            },
+            {
+              "t": 0.00003340143267531486,
+              "duration": 0.000012555794247734116,
+              "dW": 2.0092545690867745e-12
+            },
+            {
+              "t": 0.00004411736900058627,
+              "duration": 0.000007601498069288733,
+              "dW": 1.577627245641033e-12
+            },
+            {
+              "t": 0.00005363979661959094,
+              "duration": 0.000016593936689367324,
+              "dW": 4.119401051644043e-12
+            },
+            {
+              "t": 0.00008098632049166724,
+              "duration": 0.0000372351961573641,
+              "dW": 1.330771224076728e-11
+            },
+            {
+              "t": 0.0001236137822363023,
+              "duration": 0.0000443702688210768,
+              "dW": 2.243064739949945e-11
+            },
+            {
+              "t": 0.00016103245192101135,
+              "duration": 0.000026233766910437507,
+              "dW": 1.6126145058046625e-11
+            },
+            {
+              "t": 0.00019356700901643063,
+              "duration": 0.00005613353635429829,
+              "dW": 3.899867230031446e-11
+            },
+            {
+              "t": 0.0002835656495240418,
+              "duration": 0.00011924169366348958,
+              "dW": 1.0140854339622318e-10
+            },
+            {
+              "t": 0.0004145195412255519,
+              "duration": 0.00013065780992542992,
+              "dW": 1.2152357053580825e-10
+            },
+            {
+              "t": 0.0005206336150333755,
+              "duration": 0.0000715572647080106,
+              "dW": 6.395993909869331e-11
+            },
+            {
+              "t": 0.0005778109075883798,
+              "duration": 0.00007155726470801058,
+              "dW": 6.048488733664339e-11
+            },
+            {
+              "t": 0.0006839249813962035,
+              "duration": 0.00013065780992542992,
+              "dW": 9.334900663524924e-11
+            },
+            {
+              "t": 0.0008148788730977137,
+              "duration": 0.00011924169366348958,
+              "dW": 6.007760715987091e-11
+            },
+            {
+              "t": 0.0009048775136053247,
+              "duration": 0.0000561335363542983,
+              "dW": 1.925447115854003e-11
+            },
+            {
+              "t": 0.0009374120707007441,
+              "duration": 0.0000262337669104375,
+              "dW": 7.446341250201868e-12
+            },
+            {
+              "t": 0.0009748307403854531,
+              "duration": 0.0000443702688210768,
+              "dW": 9.582144120856835e-12
+            },
+            {
+              "t": 0.0010174582021300882,
+              "duration": 0.0000372351961573641,
+              "dW": 5.1963858343955446e-12
+            },
+            {
+              "t": 0.0010448047260021643,
+              "duration": 0.000016593936689367328,
+              "dW": 1.5172846192172755e-12
+            },
+            {
+              "t": 0.00105731441304531,
+              "duration": 0.000014728556221143427,
+              "dW": 1.0269951406285148e-12
+            },
+            {
+              "t": 0.0010766219597588675,
+              "duration": 0.00002061326983890636,
+              "dW": 7.556831375516775e-13
+            },
+            {
+              "t": 0.0010929911962215563,
+              "duration": 0.000010624168109708578,
+              "dW": 9.651897733683017e-14
+            },
+            {
+              "t": 0.0010981977387974282,
+              "duration": 0.000001232793911645184,
+              "dW": 5.054240012819362e-16
+            }
+          ],
+          "evals": 78,
+          "refinements": 6,
+          "depthHits": 0,
+          "blockSum": 6.460170779307426e-10
+        },
+        "oracle": 6.460170934195543e-10
+      },
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-grazing-east-weak",
+        "x": [
+          -0.37,
+          0.219944,
+          0
+        ],
+        "v": [
+          2.1,
+          0,
+          0
+        ],
+        "T": 0.44,
+        "q": 0.48
+      },
+      "hi": {
+        "relativePosition": [
+          0.5539999999997849,
+          0.2199440000038505,
+          0
+        ],
+        "relativeVelocity": [
+          2.0999999999996635,
+          1.528579040122424e-11,
+          0
+        ],
+        "energyLoss": 2.292940612155567e-13,
+        "work": 2.290517110552065e-13,
+        "rawProxyIntegral": 4.966863292114214e-12,
+        "insideTime": 0.004726562499999982,
+        "activeTime": 0.00012084960937499999,
+        "earliest": 0.173822021484375,
+        "latest": 0.173956298828125,
+        "minRadius": 0.21994400026835637,
+        "contactMin": 0.21999403597557968,
+        "energyResidual": 2.423501603502042e-16
+      },
+      "lo": {
+        "relativePosition": [
+          0.553999999999932,
+          0.219944000003988,
+          0
+        ],
+        "relativeVelocity": [
+          2.0999999999996732,
+          1.4857288756163146e-11,
+          0
+        ],
+        "energyLoss": 2.2252470136811246e-13,
+        "work": 2.2283761246441336e-13,
+        "rawProxyIntegral": 6.276999461623757e-12,
+        "insideTime": 0.0047265625,
+        "activeTime": 0.00014322916666666667,
+        "earliest": 0.17380859375,
+        "latest": 0.1739697265625,
+        "minRadius": 0.2199440034688238,
+        "contactMin": 0.21999343640321278,
+        "energyResidual": 3.129110963008959e-16
+      },
+      "refPositionError": 2.013611365093697e-13,
+      "refVelocityError": 4.286130095897638e-13,
+      "active": false,
+      "baseline": {
+        "relativePosition": [
+          0.5539999999998659,
+          0.2199440000060979,
+          0
+        ],
+        "relativeVelocity": [
+          2.099999999999496,
+          2.2914618119651564e-11,
+          0
+        ],
+        "work": 3.433542784447439e-13,
+        "loss": 3.432809592140984e-13,
+        "raw": 5.118746549518785e-12,
+        "clock": 0.44,
+        "steps": 3,
+        "activeSteps": 1,
+        "freeSteps": 2,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 7.331923064551888e-17,
+        "momentumError": 0,
+        "angularError": 1.3904866443919908e-17
+      },
+      "old": {
+        "positionError": 2.2488575957610863e-12,
+        "velocityError": 7.630664608036747e-12,
+        "signedWorkError": 1.1430256738953745e-13,
+        "classification": false
+      },
+      "candidate": {
+        "work": 2.2817385970777044e-13,
+        "energyLoss": 2.282618538629322e-13,
+        "proxy": 5.010697693278948e-12,
+        "relativePosition": [
+          0.5539999999999108,
+          0.21994400000405206,
+          0
+        ],
+        "relativeVelocity": [
+          2.099999999999665,
+          1.522652837149252e-11,
+          0
+        ],
+        "loops": 3,
+        "forceNodes": 4,
+        "candidateNodes": 6,
+        "freeSteps": 2,
+        "refinements": 0,
+        "depthHits": 0,
+        "mostNodes": 4,
+        "frozenBlockWork": 2.281738626520513e-13,
+        "weightResidual": 0,
+        "capped": false,
+        "energyLedger": 8.799415516174342e-17,
+        "momentumLedger": 0,
+        "angularLedger": 5.557210413939996e-17
+      },
+      "trial": {
+        "positionError": 2.376498773634191e-13,
+        "velocityError": 5.927700317121248e-14,
+        "signedWorkError": -8.778513474360336e-16,
+        "classification": false
+      },
+      "movedPosition": 0,
+      "movedVelocity": 2.220446049250313e-16,
+      "movedWork": 2.5294540935985864e-24,
+      "frozen": {
+        "h": 0.00011875494888172189,
+        "direct": 2.2891776687634975e-13,
+        "midpoint": 3.4335428184080744e-13,
+        "directAdaptive": {
+          "timeline": [
+            {
+              "t": 0.000008245375109087822,
+              "duration": 0.000020654742176278804,
+              "dW": 1.594869063723448e-14
+            },
+            {
+              "t": 0.000039190258715023914,
+              "duration": 0.000038722732264582134,
+              "dW": 1.003155071733757e-13
+            },
+            {
+              "t": 0.00007956469016669797,
+              "duration": 0.000038722732264582134,
+              "dW": 9.772688087940785e-14
+            },
+            {
+              "t": 0.00011050957377263405,
+              "duration": 0.000020654742176278804,
+              "dW": 1.4926688186331738e-14
+            }
+          ],
+          "evals": 6,
+          "refinements": 0,
+          "depthHits": 0,
+          "blockSum": 2.2891776687634975e-13
+        },
+        "mappedAdaptive": {
+          "timeline": [
+            {
+              "t": 0.000001637976504754635,
+              "duration": 0.000008007149114466476,
+              "dW": 1.307141411516002e-15
+            },
+            {
+              "t": 0.00003026334181442363,
+              "duration": 0.00005137032532639446,
+              "dW": 1.1495371880119236e-13
+            },
+            {
+              "t": 0.00008849160706729828,
+              "duration": 0.000051370325326394456,
+              "dW": 1.1070005141271903e-13
+            },
+            {
+              "t": 0.00011711697237696726,
+              "duration": 0.000008007149114466483,
+              "dW": 1.212951028046571e-15
+            }
+          ],
+          "evals": 6,
+          "refinements": 0,
+          "depthHits": 0,
+          "blockSum": 2.2817386265347395e-13
+        },
+        "oracle": 2.2891776687648233e-13
+      },
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-geometric-only",
+        "x": [
+          -0.49,
+          0.219925,
+          0
+        ],
+        "v": [
+          1.6,
+          0,
+          0
+        ],
+        "T": 0.57,
+        "q": 0.17
+      },
+      "hi": {
+        "relativePosition": [
+          0.42200000000016696,
+          0.219925,
+          0
+        ],
+        "relativeVelocity": [
+          1.6,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.007178344726562438,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.21992500026234987,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "lo": {
+        "relativePosition": [
+          0.42199999999992593,
+          0.219925,
+          0
+        ],
+        "relativeVelocity": [
+          1.6,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.007166748046875003,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.21992500458787054,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "refPositionError": 2.410294186461215e-13,
+      "refVelocityError": 0,
+      "active": false,
+      "baseline": {
+        "relativePosition": [
+          0.422,
+          0.21992500000000004,
+          0
+        ],
+        "relativeVelocity": [
+          1.6000000000000003,
+          0,
+          0
+        ],
+        "work": 0,
+        "loss": 0,
+        "raw": 0,
+        "clock": 0.57,
+        "steps": 1,
+        "activeSteps": 0,
+        "freeSteps": 1,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 0,
+        "momentumError": 0,
+        "angularError": 7.204847710556568e-18
+      },
+      "old": {
+        "positionError": 1.6697754521043665e-13,
+        "velocityError": 2.220446049250313e-16,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "candidate": {
+        "work": 0,
+        "energyLoss": 0,
+        "proxy": 0,
+        "relativePosition": [
+          0.422,
+          0.21992500000000004,
+          0
+        ],
+        "relativeVelocity": [
+          1.6000000000000003,
+          0,
+          0
+        ],
+        "loops": 1,
+        "forceNodes": 0,
+        "candidateNodes": 0,
+        "freeSteps": 1,
+        "refinements": 0,
+        "depthHits": 0,
+        "mostNodes": 0,
+        "frozenBlockWork": 0,
+        "weightResidual": 0,
+        "capped": false,
+        "energyLedger": 0,
+        "momentumLedger": 0,
+        "angularLedger": 7.204847710556568e-18
+      },
+      "trial": {
+        "positionError": 1.6697754521043665e-13,
+        "velocityError": 2.220446049250313e-16,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "movedPosition": 1.1443916996305594e-16,
+      "movedVelocity": 2.482534153247273e-16,
+      "movedWork": 0,
+      "frozen": null,
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-tangent-outside",
+        "x": [
+          0.38,
+          0.220000002,
+          0
+        ],
+        "v": [
+          -2.89,
+          0,
+          0
+        ],
+        "T": 0.48,
+        "q": 0.65
+      },
+      "hi": {
+        "relativePosition": [
+          -1.0072000000001697,
+          0.220000002,
+          0
+        ],
+        "relativeVelocity": [
+          -2.89,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.2200000022344305,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "lo": {
+        "relativePosition": [
+          -1.0072000000000545,
+          0.220000002,
+          0
+        ],
+        "relativeVelocity": [
+          -2.89,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.2200000022344305,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "refPositionError": 1.1524114995609125e-13,
+      "refVelocityError": 0,
+      "active": false,
+      "baseline": {
+        "relativePosition": [
+          -1.0072,
+          0.220000002,
+          0
+        ],
+        "relativeVelocity": [
+          -2.8900000000000006,
+          0,
+          0
+        ],
+        "work": 0,
+        "loss": 0,
+        "raw": 0,
+        "clock": 0.48,
+        "steps": 1,
+        "activeSteps": 0,
+        "freeSteps": 1,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 0,
+        "momentumError": 0,
+        "angularError": 1.411962612463446e-17
+      },
+      "old": {
+        "positionError": 1.6964207816272392e-13,
+        "velocityError": 4.440892098500626e-16,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "candidate": {
+        "work": 0,
+        "energyLoss": 0,
+        "proxy": 0,
+        "relativePosition": [
+          -1.0072,
+          0.220000002,
+          0
+        ],
+        "relativeVelocity": [
+          -2.8900000000000006,
+          0,
+          0
+        ],
+        "loops": 1,
+        "forceNodes": 0,
+        "candidateNodes": 0,
+        "freeSteps": 1,
+        "refinements": 0,
+        "depthHits": 0,
+        "mostNodes": 0,
+        "frozenBlockWork": 0,
+        "weightResidual": 0,
+        "capped": false,
+        "energyLedger": 0,
+        "momentumLedger": 0,
+        "angularLedger": 1.411962612463446e-17
+      },
+      "trial": {
+        "positionError": 1.6964207816272392e-13,
+        "velocityError": 4.440892098500626e-16,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "movedPosition": 1.5700924586837752e-16,
+      "movedVelocity": 0,
+      "movedWork": 0,
+      "frozen": null,
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-near-sonic-positive",
+        "x": [
+          -0.122,
+          0,
+          0
+        ],
+        "v": [
+          0.04500012,
+          0,
+          0
+        ],
+        "T": 0.32,
+        "q": 0.51
+      },
+      "hi": {
+        "relativePosition": [
+          -0.10759998501409734,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          0.04500001083585689,
+          0,
+          0
+        ],
+        "energyLoss": 1.6591527989166702e-9,
+        "work": 1.6591527925684812e-9,
+        "rawProxyIntegral": 0.000495779963503711,
+        "insideTime": 0.31999999999985057,
+        "activeTime": 0.31999999999985057,
+        "earliest": 0,
+        "latest": 0.32,
+        "minRadius": 0.10759998501409734,
+        "contactMin": 0.10759998501409734,
+        "energyResidual": 6.348188925641779e-18
+      },
+      "lo": {
+        "relativePosition": [
+          -0.10759998501409838,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          0.04500001083585689,
+          0,
+          0
+        ],
+        "energyLoss": 1.6591527989166702e-9,
+        "work": 1.659152801147831e-9,
+        "rawProxyIntegral": 0.0004957799635037099,
+        "insideTime": 0.32000000000001955,
+        "activeTime": 0.32000000000001955,
+        "earliest": 0,
+        "latest": 0.32,
+        "minRadius": 0.10759998501409838,
+        "contactMin": 0.10759998501409838,
+        "energyResidual": 2.231160883684182e-18
+      },
+      "refPositionError": 1.0408340855860843e-15,
+      "refVelocityError": 0,
+      "active": true,
+      "baseline": {
+        "relativePosition": [
+          -0.10759998501334493,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          0.04500001083585827,
+          0,
+          0
+        ],
+        "work": 1.659152777749819e-9,
+        "loss": 1.6591527769727055e-9,
+        "raw": 0.0004957799764014788,
+        "clock": 0.32,
+        "steps": 92,
+        "activeSteps": 92,
+        "freeSteps": 0,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 7.771134380267243e-19,
+        "momentumError": 0,
+        "angularError": 2.4184309996071807e-16
+      },
+      "old": {
+        "positionError": 7.524120215762764e-13,
+        "velocityError": 1.3808398868775384e-15,
+        "signedWorkError": -1.4818662327611367e-17,
+        "classification": true
+      },
+      "candidate": {
+        "work": 1.659152801990238e-9,
+        "energyLoss": 1.659152798656749e-9,
+        "proxy": 0.000495779968434277,
+        "relativePosition": [
+          -0.10759998501403055,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          0.045000010835856794,
+          0,
+          0
+        ],
+        "loops": 92,
+        "forceNodes": 368,
+        "candidateNodes": 552,
+        "freeSteps": 0,
+        "refinements": 0,
+        "depthHits": 0,
+        "mostNodes": 4,
+        "frozenBlockWork": 1.6804176334514594e-9,
+        "weightResidual": 4.336808689942018e-19,
+        "capped": false,
+        "energyLedger": 3.333489064932561e-18,
+        "momentumLedger": 2.7755575615628914e-17,
+        "angularLedger": 1.144687488762498e-16
+      },
+      "trial": {
+        "positionError": 6.679379271901098e-14,
+        "velocityError": 9.71445146547012e-17,
+        "signedWorkError": 9.421756749004559e-18,
+        "classification": true
+      },
+      "movedPosition": 7.339500020063423e-16,
+      "movedVelocity": 8.197665173129898e-16,
+      "movedWork": 2.62930503958734e-17,
+      "frozen": {
+        "h": 0.32,
+        "direct": 4.38567698130012e-9,
+        "midpoint": 4.383575056790865e-9,
+        "directAdaptive": {
+          "timeline": [
+            {
+              "t": 0.022218190144951588,
+              "duration": 0.05565677522199261,
+              "dW": 7.076408009504794e-10
+            },
+            {
+              "t": 0.105603033026423,
+              "duration": 0.10434322477800738,
+              "dW": 1.3884589876189505e-9
+            },
+            {
+              "t": 0.21439696697357702,
+              "duration": 0.10434322477800738,
+              "dW": 1.4707435467142526e-9
+            },
+            {
+              "t": 0.2977818098550484,
+              "duration": 0.05565677522199261,
+              "dW": 8.18833646016437e-10
+            }
+          ],
+          "evals": 6,
+          "refinements": 0,
+          "depthHits": 0,
+          "blockSum": 4.38567698130012e-9
+        },
+        "mappedAdaptive": {
+          "timeline": [
+            {
+              "t": 0.004413731692508503,
+              "duration": 0.021576260532782277,
+              "dW": 2.7162860374145655e-10
+            },
+            {
+              "t": 0.08154834364217482,
+              "duration": 0.13842373946721773,
+              "dW": 1.8181581715689885e-9
+            },
+            {
+              "t": 0.23845165635782523,
+              "duration": 0.1384237394672177,
+              "dW": 1.9755961722832544e-9
+            },
+            {
+              "t": 0.31558626830749154,
+              "duration": 0.021576260532782297,
+              "dW": 3.2030773814406625e-10
+            }
+          ],
+          "evals": 6,
+          "refinements": 0,
+          "depthHits": 0,
+          "blockSum": 4.385690685737765e-9
+        },
+        "oracle": 4.3856769812443645e-9
+      },
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-near-sonic-negative",
+        "x": [
+          0.131,
+          0,
+          0
+        ],
+        "v": [
+          -0.0449999999,
+          0,
+          0
+        ],
+        "T": 0.56,
+        "q": 0.22
+      },
+      "hi": {
+        "relativePosition": [
+          0.10580000005600144,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          -0.0449999999,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.5599999999999916,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.10580000005600144,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "lo": {
+        "relativePosition": [
+          0.10580000005597981,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          -0.0449999999,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.5600000000000005,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.10580000005597981,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "refPositionError": 2.1635471192382738e-14,
+      "refVelocityError": 0,
+      "active": false,
+      "baseline": {
+        "relativePosition": [
+          0.10580000005599999,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          -0.044999999900000004,
+          0,
+          0
+        ],
+        "work": 0,
+        "loss": 0,
+        "raw": 0,
+        "clock": 0.56,
+        "steps": 1,
+        "activeSteps": 0,
+        "freeSteps": 1,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 0,
+        "momentumError": 0,
+        "angularError": 3.469446951953614e-18
+      },
+      "old": {
+        "positionError": 1.457167719820518e-15,
+        "velocityError": 6.938893903907228e-18,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "candidate": {
+        "work": 0,
+        "energyLoss": 0,
+        "proxy": 0,
+        "relativePosition": [
+          0.10580000005599999,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          -0.044999999900000004,
+          0,
+          0
+        ],
+        "loops": 1,
+        "forceNodes": 0,
+        "candidateNodes": 0,
+        "freeSteps": 1,
+        "refinements": 0,
+        "depthHits": 0,
+        "mostNodes": 0,
+        "frozenBlockWork": 0,
+        "weightResidual": 0,
+        "capped": false,
+        "energyLedger": 0,
+        "momentumLedger": 0,
+        "angularLedger": 3.469446951953614e-18
+      },
+      "trial": {
+        "positionError": 1.457167719820518e-15,
+        "velocityError": 6.938893903907228e-18,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "movedPosition": 8.441528768080323e-17,
+      "movedVelocity": 2.0595777971499126e-16,
+      "movedWork": 0,
+      "frozen": null,
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-fast-crossing",
+        "x": [
+          -1.11,
+          0.0901,
+          -0.037
+        ],
+        "v": [
+          6.31,
+          0.114,
+          -0.024
+        ],
+        "T": 0.49,
+        "q": 0.24
+      },
+      "hi": {
+        "relativePosition": [
+          1.9199901403277277,
+          0.22192026839348716,
+          -0.07736900155438337
+        ],
+        "relativeVelocity": [
+          6.122761050970055,
+          0.34567561666120084,
+          -0.11125156571547651
+        ],
+        "energyLoss": 0.21383231321572377,
+        "work": 0.21383231321570795,
+        "rawProxyIntegral": 0.12531454271278503,
+        "insideTime": 0.059096679687501,
+        "activeTime": 0.028995056152344195,
+        "earliest": 0.1460968017578125,
+        "latest": 0.1751068115234375,
+        "minRadius": 0.12099887363187686,
+        "contactMin": 0.1210020013224451,
+        "energyResidual": 1.582067810090848e-14
+      },
+      "lo": {
+        "relativePosition": [
+          1.9199901354433788,
+          0.2219202082333702,
+          -0.0773689790556293
+        ],
+        "relativeVelocity": [
+          6.122761038052086,
+          0.34567542419937414,
+          -0.11125149373037056
+        ],
+        "energyLoss": 0.2138323429508405,
+        "work": 0.21383234295090148,
+        "rawProxyIntegral": 0.12531453609727133,
+        "insideTime": 0.059096679687500736,
+        "activeTime": 0.028970133463541842,
+        "earliest": 0.14606689453125,
+        "latest": 0.17513671875,
+        "minRadius": 0.12099887421518674,
+        "contactMin": 0.12100082015410091,
+        "energyResidual": 6.097899962753672e-14
+      },
+      "refPositionError": 6.441498640111364e-8,
+      "refVelocityError": 2.0588900931761285e-7,
+      "active": true,
+      "baseline": {
+        "relativePosition": [
+          1.9199760945431839,
+          0.22194635500531562,
+          -0.07737880524506083
+        ],
+        "relativeVelocity": [
+          6.122719746406957,
+          0.3457565603659466,
+          -0.1112819786842959
+        ],
+        "work": 0.21387518991700089,
+        "loss": 0.21387518991700194,
+        "raw": 0.12572876123141308,
+        "clock": 0.49,
+        "steps": 39,
+        "activeSteps": 37,
+        "freeSteps": 2,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 1.0547118733938987e-15,
+        "momentumError": 8.883139346335056e-16,
+        "angularError": 1.7555024459035619e-16
+      },
+      "old": {
+        "positionError": 0.00003120749478957622,
+        "velocityError": 0.00009582744358038991,
+        "signedWorkError": 0.000042876701292937636,
+        "classification": true
+      },
+      "candidate": {
+        "work": 0.2138323851378136,
+        "energyLoss": 0.21383238513781766,
+        "proxy": 0.12546101536798873,
+        "relativePosition": [
+          1.9199901135542348,
+          0.2219204407197107,
+          -0.0773690661215646
+        ],
+        "relativeVelocity": [
+          6.122760955901608,
+          0.3456761600331932,
+          -0.11125176933763978
+        ],
+        "loops": 39,
+        "forceNodes": 220,
+        "candidateNodes": 438,
+        "freeSteps": 2,
+        "refinements": 18,
+        "depthHits": 0,
+        "mostNodes": 24,
+        "frozenBlockWork": 0.21451268590857198,
+        "weightResidual": 2.168404344971009e-19,
+        "capped": false,
+        "energyLedger": 4.052314039881821e-15,
+        "momentumLedger": 1.1107866666789274e-15,
+        "angularLedger": 3.3591095982889823e-16
+      },
+      "trial": {
+        "positionError": 1.859625449908283e-7,
+        "velocityError": 5.880077526010145e-7,
+        "signedWorkError": 7.19221056599828e-8,
+        "classification": true
+      },
+      "movedPosition": 8.010741897413915e-16,
+      "movedVelocity": 2.8153787097156407e-15,
+      "movedWork": 4.996003610813204e-16,
+      "frozen": {
+        "h": 0.029328691859701855,
+        "direct": 0.233993767700886,
+        "midpoint": 0.3998001299556506,
+        "directAdaptive": {
+          "timeline": [
+            {
+              "t": 0.0010181725819399213,
+              "duration": 0.0025505318912351724,
+              "dW": 0.004342475940369298
+            },
+            {
+              "t": 0.004839373148565435,
+              "duration": 0.0047816410736902905,
+              "dW": 0.0355608088993553
+            },
+            {
+              "t": 0.009824972781285492,
+              "duration": 0.0047816410736902905,
+              "dW": 0.0600771800443155
+            },
+            {
+              "t": 0.013646173347911005,
+              "duration": 0.0025505318912351724,
+              "dW": 0.035176145122675855
+            },
+            {
+              "t": 0.015173432220820886,
+              "duration": 0.0012752659456175862,
+              "dW": 0.01717853732738483
+            },
+            {
+              "t": 0.017084032504133644,
+              "duration": 0.0023908205368451453,
+              "dW": 0.029615213796962553
+            },
+            {
+              "t": 0.019576832320493676,
+              "duration": 0.0023908205368451453,
+              "dW": 0.023756677886515865
+            },
+            {
+              "t": 0.021487432603806433,
+              "duration": 0.0012752659456175862,
+              "dW": 0.009544458430514428
+            },
+            {
+              "t": 0.022251062040261373,
+              "duration": 0.0006376329728087931,
+              "dW": 0.00410388891738939
+            },
+            {
+              "t": 0.02320636218191775,
+              "duration": 0.0011954102684225726,
+              "dW": 0.006124221545803886
+            },
+            {
+              "t": 0.024452762090097765,
+              "duration": 0.0011954102684225726,
+              "dW": 0.004170601713825911
+            },
+            {
+              "t": 0.025408062231754142,
+              "duration": 0.0006376329728087931,
+              "dW": 0.0015085412260242752
+            },
+            {
+              "t": 0.025917148522724105,
+              "duration": 0.0006376329728087931,
+              "dW": 0.0011693827603989405
+            },
+            {
+              "t": 0.02687244866438048,
+              "duration": 0.0011954102684225726,
+              "dW": 0.001186315771532673
+            },
+            {
+              "t": 0.028118848572560497,
+              "duration": 0.0011954102684225726,
+              "dW": 0.0003104333485701996
+            },
+            {
+              "t": 0.029074148714216874,
+              "duration": 0.0006376329728087931,
+              "dW": 0.00001013535394110621
+            }
+          ],
+          "evals": 42,
+          "refinements": 3,
+          "depthHits": 0,
+          "blockSum": 0.23383501808558002
+        },
+        "mappedAdaptive": {
+          "timeline": [
+            {
+              "t": 4.136211446363098e-7,
+              "duration": 0.0000020707487905401903,
+              "dW": 1.4566504993233252e-9
+            },
+            {
+              "t": 0.00000929331474068513,
+              "duration": 0.00001830132912490431,
+              "dW": 2.8921321716659174e-7
+            },
+            {
+              "t": 0.00003803178091289407,
+              "duration": 0.000036756780903734104,
+              "dW": 0.0000023760371712012576
+            },
+            {
+              "t": 0.00007296390734536773,
+              "duration": 0.00002700496182327666,
+              "dW": 0.0000033472019246940064
+            },
+            {
+              "t": 0.00009608039702637013,
+              "duration": 0.00003089605849359552,
+              "dW": 0.000005040916948563945
+            },
+            {
+              "t": 0.00014778145493804225,
+              "duration": 0.00007142934409059895,
+              "dW": 0.00001791067843684598
+            },
+            {
+              "t": 0.00023129335457519325,
+              "duration": 0.00008869412156111714,
+              "dW": 0.00003476109510650357
+            },
+            {
+              "t": 0.00030736604320481125,
+              "duration": 0.00005422161262099416,
+              "dW": 0.000028205287352209913
+            },
+            {
+              "t": 0.00037556384744974773,
+              "duration": 0.0001193112793171019,
+              "dW": 0.00007575048530865466
+            },
+            {
+              "t": 0.0005742798136935972,
+              "duration": 0.0002733271925969142,
+              "dW": 0.0002644842787087408
+            },
+            {
+              "t": 0.000891825036615176,
+              "duration": 0.00033524225662911745,
+              "dW": 0.0005010518762289117
+            },
+            {
+              "t": 0.0011779427130199345,
+              "duration": 0.00020296154239466942,
+              "dW": 0.0003986486102024307
+            },
+            {
+              "t": 0.0014321934645531293,
+              "duration": 0.00044306148001016613,
+              "dW": 0.0010531942001920952
+            },
+            {
+              "t": 0.002162351206305814,
+              "duration": 0.0009941873002638042,
+              "dW": 0.003518259781050326
+            },
+            {
+              "t": 0.003300513092975928,
+              "duration": 0.0011846951895936601,
+              "dW": 0.006244763435374966
+            },
+            {
+              "t": 0.004299599173685257,
+              "duration": 0.00070044690486422,
+              "dW": 0.004694745268211379
+            },
+            {
+              "t": 0.005168278456245621,
+              "duration": 0.001498776821974732,
+              "dW": 0.011795501825066725
+            },
+            {
+              "t": 0.007571260437474658,
+              "duration": 0.0031837774400643956,
+              "dW": 0.033938942929948326
+            },
+            {
+              "t": 0.011067755944025506,
+              "duration": 0.003488590062992165,
+              "dW": 0.04626700966003735
+            },
+            {
+              "t": 0.013901023267585171,
+              "duration": 0.0019105935017412188,
+              "dW": 0.026312396905173622
+            },
+            {
+              "t": 0.01542766859211668,
+              "duration": 0.0019105935017412182,
+              "dW": 0.025544192216184067
+            },
+            {
+              "t": 0.01826093591567635,
+              "duration": 0.003488590062992165,
+              "dW": 0.03963792808399111
+            },
+            {
+              "t": 0.0217574314222272,
+              "duration": 0.0031837774400643956,
+              "dW": 0.022654713934378314
+            },
+            {
+              "t": 0.024160413403456232,
+              "duration": 0.0014987768219747323,
+              "dW": 0.005783202302593041
+            },
+            {
+              "t": 0.025029092686016597,
+              "duration": 0.0007004469048642199,
+              "dW": 0.0019568855359996663
+            },
+            {
+              "t": 0.02602817876672593,
+              "duration": 0.0011846951895936601,
+              "dW": 0.002043753101504391
+            },
+            {
+              "t": 0.027166340653396043,
+              "duration": 0.0009941873002638042,
+              "dW": 0.0007754149607115978
+            },
+            {
+              "t": 0.027896498395148725,
+              "duration": 0.0004430614800101662,
+              "dW": 0.00015825028260583966
+            },
+            {
+              "t": 0.028150749146681923,
+              "duration": 0.00020296154239466942,
+              "dW": 0.00005011874071375736
+            },
+            {
+              "t": 0.02843686682308668,
+              "duration": 0.00033524225662911745,
+              "dW": 0.00004915861995771135
+            },
+            {
+              "t": 0.02875441204600826,
+              "duration": 0.0002733271925969142,
+              "dW": 0.000017859981812218236
+            },
+            {
+              "t": 0.028953128012252107,
+              "duration": 0.00011931127931710193,
+              "dW": 0.0000036702252454228414
+            },
+            {
+              "t": 0.029021325816497044,
+              "duration": 0.00005422161262099415,
+              "dW": 0.0000011823596700748306
+            },
+            {
+              "t": 0.029097398505126663,
+              "duration": 0.00008869412156111714,
+              "dW": 0.0000012042740633707723
+            },
+            {
+              "t": 0.029180910404763814,
+              "duration": 0.00007142934409059895,
+              "dW": 4.776990260199054e-7
+            },
+            {
+              "t": 0.029232611462675483,
+              "duration": 0.00003089605849359553,
+              "dW": 1.0960435873083781e-7
+            },
+            {
+              "t": 0.029255727952356488,
+              "duration": 0.000027004961823276654,
+              "dW": 6.54092284362325e-8
+            },
+            {
+              "t": 0.02929066007878896,
+              "duration": 0.00003675678090373411,
+              "dW": 3.853267849577274e-8
+            },
+            {
+              "t": 0.02931939854496117,
+              "duration": 0.000018301329124904305,
+              "dW": 3.899934914165423e-9
+            },
+            {
+              "t": 0.02932827823855722,
+              "duration": 0.0000020707487905401983,
+              "dW": 1.841314761274091e-11
+            }
+          ],
+          "evals": 114,
+          "refinements": 9,
+          "depthHits": 1,
+          "blockSum": 0.23383491092538156
+        },
+        "oracle": 0.2338350280057213
+      },
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-unequal-oblique",
+        "x": [
+          -0.27,
+          0.062,
+          -0.021
+        ],
+        "v": [
+          1.18,
+          0.055,
+          0.023
+        ],
+        "T": 0.69,
+        "q": 0.09
+      },
+      "hi": {
+        "relativePosition": [
+          0.35080174958745125,
+          0.22800319399889965,
+          -0.037820702157363204
+        ],
+        "relativeVelocity": [
+          0.8333010586721873,
+          0.2907206222879653,
+          -0.03690412366158679
+        ],
+        "energyLoss": 0.02541810348367762,
+        "work": 0.025418103483678234,
+        "rawProxyIntegral": 0.03605461680958754,
+        "insideTime": 0.39791656494145156,
+        "activeTime": 0.17129272460935677,
+        "earliest": 0.051442565917968745,
+        "latest": 0.2227423095703125,
+        "minRadius": 0.10187003881206978,
+        "contactMin": 0.10200208804712306,
+        "energyResidual": 6.140921104957897e-16
+      },
+      "lo": {
+        "relativePosition": [
+          0.3508017484140809,
+          0.22800319196076563,
+          -0.03782070176178876
+        ],
+        "relativeVelocity": [
+          0.8333010575408737,
+          0.2907206176841235,
+          -0.03690412272333719
+        ],
+        "energyLoss": 0.025418103674888972,
+        "work": 0.0254181036748892,
+        "rawProxyIntegral": 0.03605457447807601,
+        "insideTime": 0.3979235839844013,
+        "activeTime": 0.1712646484375084,
+        "earliest": 0.05137939453125,
+        "latest": 0.222784423828125,
+        "minRadius": 0.10187004063987833,
+        "contactMin": 0.10200020286892304,
+        "energyResidual": 2.2898349882893854e-16
+      },
+      "refPositionError": 2.384799236879085e-9,
+      "refVelocityError": 4.832757199926217e-9,
+      "active": true,
+      "baseline": {
+        "relativePosition": [
+          0.3507750454222035,
+          0.22802741888011308,
+          -0.03782659670911237
+        ],
+        "relativeVelocity": [
+          0.8332538991476123,
+          0.29076964631750274,
+          -0.036915850680786594
+        ],
+        "work": 0.02542013555384342,
+        "loss": 0.02542013555384349,
+        "raw": 0.03660837833568715,
+        "clock": 0.69,
+        "steps": 51,
+        "activeSteps": 49,
+        "freeSteps": 2,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 6.938893903907228e-17,
+        "momentumError": 8.441528768080323e-17,
+        "angularError": 1.2516784214709243e-17
+      },
+      "old": {
+        "positionError": 0.000036533587993888656,
+        "velocityError": 0.00006902824935880482,
+        "signedWorkError": 0.0000020320701651851958,
+        "classification": true
+      },
+      "candidate": {
+        "work": 0.025418189022935234,
+        "energyLoss": 0.025418189022935224,
+        "proxy": 0.03626420153380253,
+        "relativePosition": [
+          0.35080067711475926,
+          0.22800442905456886,
+          -0.03782099420418304
+        ],
+        "relativeVelocity": [
+          0.8332989372781093,
+          0.2907230660575695,
+          -0.03690470150635472
+        ],
+        "loops": 51,
+        "forceNodes": 252,
+        "candidateNodes": 462,
+        "freeSteps": 2,
+        "refinements": 14,
+        "depthHits": 0,
+        "mostNodes": 24,
+        "frozenBlockWork": 0.025829333883894395,
+        "weightResidual": 1.3010426069826053e-18,
+        "capped": false,
+        "energyLedger": 1.0408340855860843e-17,
+        "momentumLedger": 3.469446951953614e-17,
+        "angularLedger": 1.0979922614496597e-17
+      },
+      "trial": {
+        "positionError": 0.0000016615810320530697,
+        "velocityError": 0.0000032872826602105563,
+        "signedWorkError": 8.553925700052756e-8,
+        "classification": true
+      },
+      "movedPosition": 1.0206544503009115e-15,
+      "movedVelocity": 2.504777312823609e-15,
+      "movedWork": 7.28583859910259e-17,
+      "frozen": {
+        "h": 0.17223248998825205,
+        "direct": 0.04668615931075276,
+        "midpoint": 0.07743735288418029,
+        "directAdaptive": {
+          "timeline": [
+            {
+              "t": 0.0029896048528886368,
+              "duration": 0.0074889882665626845,
+              "dW": 0.00014106969162734856
+            },
+            {
+              "t": 0.014209588537853476,
+              "duration": 0.01404007298196882,
+              "dW": 0.0012549372366065432
+            },
+            {
+              "t": 0.028848533959209537,
+              "duration": 0.01404007298196882,
+              "dW": 0.0025271022874434387
+            },
+            {
+              "t": 0.04006851764417437,
+              "duration": 0.0074889882665626845,
+              "dW": 0.0018489835862400509
+            },
+            {
+              "t": 0.046047727349951655,
+              "duration": 0.0074889882665626845,
+              "dW": 0.0021047009298567785
+            },
+            {
+              "t": 0.057267711034916485,
+              "duration": 0.01404007298196882,
+              "dW": 0.004786389099800507
+            },
+            {
+              "t": 0.07190665645627256,
+              "duration": 0.01404007298196882,
+              "dW": 0.005709780232981473
+            },
+            {
+              "t": 0.08312664014123738,
+              "duration": 0.0074889882665626845,
+              "dW": 0.0033159648576926762
+            },
+            {
+              "t": 0.08910584984701465,
+              "duration": 0.0074889882665626845,
+              "dW": 0.003407967581614622
+            },
+            {
+              "t": 0.10032583353197949,
+              "duration": 0.01404007298196882,
+              "dW": 0.006476227316543153
+            },
+            {
+              "t": 0.11496477895333557,
+              "duration": 0.01404007298196882,
+              "dW": 0.00600188838309179
+            },
+            {
+              "t": 0.12618476263830042,
+              "duration": 0.0074889882665626845,
+              "dW": 0.0027226601825300696
+            },
+            {
+              "t": 0.13216397234407767,
+              "duration": 0.0074889882665626845,
+              "dW": 0.0023668912612929815
+            },
+            {
+              "t": 0.1433839560290425,
+              "duration": 0.01404007298196882,
+              "dW": 0.002925138016642591
+            },
+            {
+              "t": 0.15802290145039857,
+              "duration": 0.01404007298196882,
+              "dW": 0.0009456328030735268
+            },
+            {
+              "t": 0.16924288513536342,
+              "duration": 0.0074889882665626845,
+              "dW": 0.000037647998988523625
+            }
+          ],
+          "evals": 42,
+          "refinements": 3,
+          "depthHits": 0,
+          "blockSum": 0.04657298146602608
+        },
+        "mappedAdaptive": {
+          "timeline": [
+            {
+              "t": 0.000002428986604424258,
+              "duration": 0.000012160454412388647,
+              "dW": 1.8609546230734714e-10
+            },
+            {
+              "t": 0.000054574910660505605,
+              "duration": 0.00010747439743835987,
+              "dW": 3.6953899710494934e-8
+            },
+            {
+              "t": 0.0002233413053896094,
+              "duration": 0.0002158538788326004,
+              "dW": 3.037353701415403e-7
+            },
+            {
+              "t": 0.0004284799165772458,
+              "duration": 0.0001585864053913487,
+              "dW": 4.2812212858033297e-7
+            },
+            {
+              "t": 0.0005642313028508799,
+              "duration": 0.00018143683702736874,
+              "dW": 6.449957340858672e-7
+            },
+            {
+              "t": 0.0008678453195192876,
+              "duration": 0.0004194682070991132,
+              "dW": 0.0000022936203608203816
+            },
+            {
+              "t": 0.0013582682298543597,
+              "duration": 0.0005208554638872737,
+              "dW": 0.000004457493150288878
+            },
+            {
+              "t": 0.001805004437710351,
+              "duration": 0.0003184159524592991,
+              "dW": 0.0000036213128449839587
+            },
+            {
+              "t": 0.0022054954549376093,
+              "duration": 0.0007006544587385219,
+              "dW": 0.000009736567130279172
+            },
+            {
+              "t": 0.0033724532527937717,
+              "duration": 0.0016051115810981013,
+              "dW": 0.000034107208212400037
+            },
+            {
+              "t": 0.005237234835596151,
+              "duration": 0.0019687072606142638,
+              "dW": 0.0000649602950210553
+            },
+            {
+              "t": 0.00691745842253882,
+              "duration": 0.0011918899071840653,
+              "dW": 0.000051938408465768075
+            },
+            {
+              "t": 0.008410543768023153,
+              "duration": 0.0026018747199864647,
+              "dW": 0.00013782813901263335
+            },
+            {
+              "t": 0.012698388808908055,
+              "duration": 0.005838356346005596,
+              "dW": 0.00046654729091831986
+            },
+            {
+              "t": 0.019382234671814307,
+              "duration": 0.006957112282978402,
+              "dW": 0.000846514339914837
+            },
+            {
+              "t": 0.025249359063734617,
+              "duration": 0.004113368407511214,
+              "dW": 0.0006497909212177636
+            },
+            {
+              "t": 0.030350670658274344,
+              "duration": 0.008801553960204872,
+              "dW": 0.0016645106162639903
+            },
+            {
+              "t": 0.04446216161749599,
+              "duration": 0.0186967055569279,
+              "dW": 0.005087589065908513
+            },
+            {
+              "t": 0.06499530132269486,
+              "duration": 0.02048671505608439,
+              "dW": 0.007739332031356969
+            },
+            {
+              "t": 0.08163363924357316,
+              "duration": 0.011219943860244474,
+              "dW": 0.004924282902645114
+            },
+            {
+              "t": 0.088358223442695,
+              "duration": 0.005615048882472069,
+              "dW": 0.0025483059190590605
+            },
+            {
+              "t": 0.0967492565055975,
+              "duration": 0.010458380434368008,
+              "dW": 0.00483128221557373
+            },
+            {
+              "t": 0.10755030576826015,
+              "duration": 0.010234629246973447,
+              "dW": 0.004617922369996009
+            },
+            {
+              "t": 0.11562548296095557,
+              "duration": 0.00531275014496712,
+              "dW": 0.002256142637251869
+            },
+            {
+              "t": 0.11982916440313521,
+              "duration": 0.005215254969986767,
+              "dW": 0.0021067831458157276
+            },
+            {
+              "t": 0.12748417986577934,
+              "duration": 0.009365874779702993,
+              "dW": 0.003315306411960891
+            },
+            {
+              "t": 0.13691282799518986,
+              "duration": 0.00869462121751931,
+              "dW": 0.002371348310504255
+            },
+            {
+              "t": 0.14362027584721274,
+              "duration": 0.0043083587574719185,
+              "dW": 0.0008871979810058933
+            },
+            {
+              "t": 0.14615709663314477,
+              "duration": 0.002081692616544424,
+              "dW": 0.00037452076568894057
+            },
+            {
+              "t": 0.14920468227442568,
+              "duration": 0.0037226226215975413,
+              "dW": 0.0005543025714173158
+            },
+            {
+              "t": 0.15295651541544972,
+              "duration": 0.00347090253577866,
+              "dW": 0.000389142912001501
+            },
+            {
+              "t": 0.15564876320274765,
+              "duration": 0.0017416065368513556,
+              "dW": 0.00015226734257882673
+            },
+            {
+              "t": 0.157015049747895,
+              "duration": 0.0016806720524886352,
+              "dW": 0.00012715083235553703
+            },
+            {
+              "t": 0.15944469645391093,
+              "duration": 0.002927930993734626,
+              "dW": 0.0001647108205479171
+            },
+            {
+              "t": 0.16233877888665238,
+              "duration": 0.0026202731110671045,
+              "dW": 0.00009482950016877003
+            },
+            {
+              "t": 0.16433412377113354,
+              "duration": 0.0012650112884193298,
+              "dW": 0.000031108150963726594
+            },
+            {
+              "t": 0.16531503156571326,
+              "duration": 0.0011918899071840653,
+              "dW": 0.00002338994536755894
+            },
+            {
+              "t": 0.1669952551526559,
+              "duration": 0.0019687072606142638,
+              "dW": 0.00002424267028071315
+            },
+            {
+              "t": 0.16886003673545827,
+              "duration": 0.0016051115810981013,
+              "dW": 0.000009727465362877884
+            },
+            {
+              "t": 0.17002699453331444,
+              "duration": 0.0007006544587385221,
+              "dW": 0.0000022306320906172312
+            },
+            {
+              "t": 0.17042748555054169,
+              "duration": 0.00031841595245929905,
+              "dW": 7.593519684681051e-7
+            },
+            {
+              "t": 0.1708742217583977,
+              "duration": 0.0005208554638872737,
+              "dW": 8.378215651731115e-7
+            },
+            {
+              "t": 0.17136464466873277,
+              "duration": 0.0004194682070991132,
+              "dW": 3.761789685072947e-7
+            },
+            {
+              "t": 0.17166825868540117,
+              "duration": 0.00018143683702736876,
+              "dW": 9.61965512067542e-8
+            },
+            {
+              "t": 0.1718040100716748,
+              "duration": 0.00015858640539134864,
+              "dW": 6.100114710239319e-8
+            },
+            {
+              "t": 0.17200914868286243,
+              "duration": 0.00021585387883260045,
+              "dW": 4.0218876645180706e-8
+            },
+            {
+              "t": 0.17217791507759153,
+              "duration": 0.00010747439743835983,
+              "dW": 4.586699104972268e-9
+            },
+            {
+              "t": 0.17223006100164762,
+              "duration": 0.000012160454412388694,
+              "dW": 2.2620826065915128e-11
+            }
+          ],
+          "evals": 138,
+          "refinements": 11,
+          "depthHits": 1,
+          "blockSum": 0.04657301218404049
+        },
+        "oracle": 0.046573016501177365
+      },
+      "gate": true
+    },
+    {
+      "f": {
+        "id": "held-intra-near-sonic",
+        "x": [
+          0.196,
+          0.017,
+          0
+        ],
+        "v": [
+          -0.2399999,
+          0,
+          0
+        ],
+        "T": 0.21,
+        "q": 1,
+        "intra": true
+      },
+      "hi": {
+        "relativePosition": [
+          0.14560002100015118,
+          0.017,
+          0
+        ],
+        "relativeVelocity": [
+          -0.2399999,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.210000000000033,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.14658910640032044,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "lo": {
+        "relativePosition": [
+          0.1456000209999238,
+          0.017,
+          0
+        ],
+        "relativeVelocity": [
+          -0.2399999,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.2100000000000229,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.1465891064000946,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "refPositionError": 2.2737367544323206e-13,
+      "refVelocityError": 0,
+      "active": false,
+      "baseline": {
+        "relativePosition": [
+          0.14560002100000002,
+          0.017000000000000015,
+          0
+        ],
+        "relativeVelocity": [
+          -0.2399999,
+          0,
+          0
+        ],
+        "work": 0,
+        "loss": 0,
+        "raw": 0,
+        "clock": 0.21,
+        "steps": 1,
+        "activeSteps": 0,
+        "freeSteps": 1,
+        "zeros": 0,
+        "capped": false,
+        "energyError": 0,
+        "momentumError": 0,
+        "angularError": 6.938893903907228e-18
+      },
+      "old": {
+        "positionError": 1.511568654397784e-13,
+        "velocityError": 0,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "candidate": {
+        "work": 0,
+        "energyLoss": 0,
+        "proxy": 0,
+        "relativePosition": [
+          0.14560002100000002,
+          0.017000000000000015,
+          0
+        ],
+        "relativeVelocity": [
+          -0.2399999,
+          0,
+          0
+        ],
+        "loops": 1,
+        "forceNodes": 0,
+        "candidateNodes": 0,
+        "freeSteps": 1,
+        "refinements": 0,
+        "depthHits": 0,
+        "mostNodes": 0,
+        "frozenBlockWork": 0,
+        "weightResidual": 0,
+        "capped": false,
+        "energyLedger": 0,
+        "momentumLedger": 0,
+        "angularLedger": 6.938893903907228e-18
+      },
+      "trial": {
+        "positionError": 1.511568654397784e-13,
+        "velocityError": 0,
+        "signedWorkError": 0,
+        "classification": false
+      },
+      "movedPosition": 3.1031676915590914e-17,
+      "movedVelocity": 3.925231146709438e-17,
+      "movedWork": 0,
+      "frozen": null,
+      "gate": true
+    }
+  ],
+  "freshPassed": true,
+  "retroPassed": true
+}

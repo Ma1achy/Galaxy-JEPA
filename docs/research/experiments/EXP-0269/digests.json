@@ -1,0 +1,41 @@
+{
+  "records": 11405,
+  "tiles": [
+    {
+      "tile": 41,
+      "CPU_digest": "40052920ccaf3bfc363ddf237edb1df4203c2ae8807770f8551aa1d6c86a33fb",
+      "native_digest": "40052920ccaf3bfc363ddf237edb1df4203c2ae8807770f8551aa1d6c86a33fb",
+      "raw_class_counts": [
+        3138,
+        1731
+      ],
+      "eligible": 4098,
+      "retained": 4096
+    },
+    {
+      "tile": 71,
+      "CPU_digest": "02674ab25b66b2d5e961ee02ff438ad3f288dac64a47a46a9a0999110ccd0b81",
+      "native_digest": "02674ab25b66b2d5e961ee02ff438ad3f288dac64a47a46a9a0999110ccd0b81",
+      "raw_class_counts": [
+        2520,
+        1068
+      ],
+      "eligible": 3546,
+      "retained": 3544
+    },
+    {
+      "tile": 713,
+      "CPU_digest": "991ee67447e8a07e4be11c99cc641598b13e52c8cd9600562ceca56729fe9646",
+      "native_digest": "991ee67447e8a07e4be11c99cc641598b13e52c8cd9600562ceca56729fe9646",
+      "raw_class_counts": [
+        2729,
+        2514
+      ],
+      "eligible": 3761,
+      "retained": 3753
+    }
+  ],
+  "no_write_sha256": "e8830cc2e4197b26e529f9073030f793b35fc16660615543f364ffb1b3121eb6",
+  "host_capacity": "cap-ineligible",
+  "host_unsupported": "unsupported"
+}

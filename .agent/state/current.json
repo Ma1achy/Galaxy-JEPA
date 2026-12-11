@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0265",
+  "experiment": "EXP-0275",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2757,13 +2757,13 @@
     {
       "id": "isolate-actual-packed-deterministic-merger-admission",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "intervene-on-held-merger-tile-membership"
       ],
       "action": "Assess and isolate the actual inherited packed ABI deterministic admission stage. Preserve selection physics, quotas, valid fallback and exact restored controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0263/README.md"
+        "docs/research/experiments/EXP-0265/README.md"
       ]
     },
     {
@@ -2781,25 +2781,169 @@
     {
       "id": "validate-bounded-arp256-cube-cutout-metadata",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-antennae-arp256-common-product-metadata"
       ],
       "action": "Check exact public access metadata and bounded same-cube science window protocol, with no pixel request before independently verified guards.",
       "artifacts": [
-        "docs/research/experiments/EXP-0261/README.md"
+        "docs/research/experiments/EXP-0267/README.md"
       ]
     },
     {
       "id": "test-moving-contact-gas-dissipation",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-substep-invariant-gas-pair-dissipation"
       ],
       "action": "Preregister moving contact and threshold cadence controls. Separate reciprocal mechanical loss and the observability or SFR proxy.",
       "artifacts": [
-        "docs/research/experiments/EXP-0266/README.md"
+        "docs/research/experiments/EXP-0268/README.md"
+      ]
+    },
+    {
+      "id": "collect-live-eligible-merger-tile-lists",
+      "role": "implementation",
+      "status": "done",
+      "after": [
+        "isolate-actual-packed-deterministic-merger-admission"
+      ],
+      "action": "Verify the isolated read-only native packed collector against the exact CPU oracle and no-write byte witnesses.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0269/README.md"
+      ]
+    },
+    {
+      "id": "verify-bounded-soda-header-linkage",
+      "role": "observation-acquisition",
+      "status": "blocked",
+      "after": [
+        "validate-bounded-arp256-cube-cutout-metadata"
+      ],
+      "action": "Validate only safe FITS metadata ranges on the identified Arp 256 South cutout with stable receipt identity. Stop before voxels.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0272/README.md"
+      ]
+    },
+    {
+      "id": "test-swept-merger-moving-contact-tiers",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "test-moving-contact-gas-dissipation"
+      ],
+      "action": "Screen quadratic contact intervals and scoped dynamic split integration without relaxing fixed gates.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0270/README.md"
+      ]
+    },
+    {
+      "id": "audit-reciprocal-merger-gravity",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "audit-merger-gas-pair-physics"
+      ],
+      "action": "Compare reciprocal coarse approximations and exact per-particle gravity references for conservation, accuracy, tide and cost.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0271/README.md"
+      ]
+    },
+    {
+      "id": "test-weak-swept-contact-shape",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "test-swept-merger-moving-contact-tiers"
+      ],
+      "action": "Measure bounded edge-contact quadrature, nonlinear phase and classification against fresh exact references.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0274/README.md"
+      ]
+    },
+    {
+      "id": "measure-legacy-tail-force-on-stored-mergers",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "audit-reciprocal-merger-gravity"
+      ],
+      "action": "Evaluate the inherited tail force and reciprocal comparator on exact synthetic merger states at three times, with independent rotation and force-order audit.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0273/README.md"
+      ]
+    },
+    {
+      "id": "test-parity-of-pressure-only-packed-choice",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "collect-live-eligible-merger-tile-lists"
+      ],
+      "action": "Measure choice-rule distribution, exact eligibility and canonical fallback bytes before a live write intervention.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0269/README.md"
+      ]
+    },
+    {
+      "id": "screen-direct-four-node-contact-quadrature",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "test-weak-swept-contact-shape"
+      ],
+      "action": "Compare fixed and adaptive quadrature at fixed classification, including energy and compute accounting.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0276/README.md"
+      ]
+    },
+    {
+      "id": "test-coupled-moving-pair-contacts",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "screen-direct-four-node-contact-quadrature"
+      ],
+      "action": "Test direct clipped integration in fresh small systems with overlapping interactions and independent motion references.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0276/README.md"
+      ]
+    },
+    {
+      "id": "screen-single-snapshot-soda-retrieval-metadata",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "validate-bounded-arp256-cube-cutout-metadata"
+      ],
+      "action": "Check documented support for a single bounded representation and exact identity without reopening the failed multirange trial or requesting science data.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0272/README.md"
+      ]
+    },
+    {
+      "id": "test-reciprocal-quadratic-cell-forces",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [
+        "audit-reciprocal-merger-gravity"
+      ],
+      "action": "Compare analytic tidal accelerations and compensated COM gradients to exact force on independent fixed cell fixtures.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0277/README.md"
+      ]
+    },
+    {
+      "id": "test-quadratic-force-on-held-merger-states",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-reciprocal-quadratic-cell-forces"
+      ],
+      "action": "Measure the unchanged quadratic force approximation against the direct reference on exact synthetic stored gas states and independent regimes, preserving scoped force and work gates.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0277/README.md"
       ]
     }
   ]

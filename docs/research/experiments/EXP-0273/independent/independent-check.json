@@ -1,0 +1,9 @@
+{
+  "maxAccelAbs": 3.236300116782331e-14,
+  "max_force_sum_fraction": 3.885780586188048e-16,
+  "max_torque_sum_fraction": 1.4988010832439613e-15,
+  "max_net_com_accel": 1.3988810110276972e-14,
+  "maxRotatedRequantizeAccelAbs": 2.0720314566013975e-05,
+  "maxRotatedRequantizeForceRatio": 1.6513497394787802e-06,
+  "maxRotatedRequantizeTorqueRatio": 5.20687544386389e-07
+}

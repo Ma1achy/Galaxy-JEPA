@@ -1,0 +1,19 @@
+# EXP-0269 · Complete no-write eligibility capture
+
+## Inputs and scope
+
+Use the fixed inherited clock-corrected Antennae seed 4038 at timeline 0, 448² literal orbit camera and the exact EXP-0263 settings. Use the native linear raster and attached live buffers. The first authorised GPU proof comprises one canonical frame followed by one detached read-only collector dispatch on its same cull bounds and observation uniform. No subsequent native frames may occur before the no-write checks. Include all cursor>cap tiles at the anchor. The maximum scope is 65,536 screen tiles, with private pressure list limit 256, one million eligible records and one million possible staged words. The last is a feasibility cap only. This collector does not allocate staged replacement words or select winners.
+
+The inherited EXP-0260 candidate source plus stock-shared eligibility/walker and bounds COPY_SRC patch is the exact build. No shader output, physical quantity, capacity, viewport, material or primitive parameters change. The stock scatter and detached observer use one shared overlap walker, including the exact live conic span bounds, depth13, q16 and quantile rule computed from raw class counts. The detached shader binds live bounds and the observation uniform read-only, plus explicitly uploaded private descriptors. Its only writable resources are private exchange and counters. It cannot reference native cursor, offset, entries or capacity buffers. Host preflight uses the actual post-sort packed cap and count alongside raw class counts, exact cursor and native destinations. It retains one common cursor and applies no replacement class quotas.
+
+## Gates
+
+Verify frozen producer and metadata bytes at the frame anchor. Record ordinary raster and retained sets without using archived raster hash as a gate because the inherited arrival race is independently proven. Validate native descriptor arithmetic, exact observed cursor counts, canonical packed depth/q16/class match, unique IDs and captured statuses before interpreting. Deliberately request a one-record cap and out-of-range active-slot preflights, with both stopping before observer dispatch. Synthetic unit tests exercise duplicate/corrupt input and no-pressure states. Native preflight failures, unmapped data or exhausted budgets must not modify native data.
+
+Read complete active bounds (~1.1 MiB) and post-sort native tile counts, packed caps, cursors, offsets and survivor words. Use an independent NumPy float32 translation of the conic walk and integer eligibility to compare every observed pressure tile. Require actual pressure raw class counts and all decoded packed records equal to the independent full sets, expected cursor count and archived frame's native survivor-subset relation. If CPU transcendental/rounding differences are present at geometric boundaries, persist the records and classify by provenance as a failed strict cross-backend gate. Do not adopt looser matching.
+
+After the detached dispatch, copy and hash native metadata and the complete bounded native arena prefix including inactive words. Require byte-identical hashes before and after, and exact surviving identities. Use existing raster as native anchor only. This is a no-write gate and evidence for collector completeness under a single pressure case, with no choice rule, scientific realism, default performance or production promotion claim. No protected data.
+
+## Prepare and replay
+
+The isolated preparation requires npm run build, npm run validate:wgsl and node verify-wgsl.mjs, which checks reflected resource signatures and saves the fully resolved observer WGSL. Reflection is not a driver compile. Run node --test preflight.test.mjs and python3 -m unittest test_oracle.py. After explicit exclusive GPU approval only, run sh launch.sh, then python3 oracle.py capture. Preserve every failed control and the source, manifest, readbacks and oracle output.

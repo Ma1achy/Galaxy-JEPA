@@ -1,0 +1,4172 @@
+{
+  "R": 0.22,
+  "soft": 0.006,
+  "tRef": 0.056,
+  "thresholds": {
+    "truthLoss": 1e-10,
+    "refPhase": 0.000001,
+    "refLedger": 2e-7,
+    "splitLedger": 1e-10,
+    "finePhase": 0.001,
+    "coarsePhase": 0.001
+  },
+  "boost": [
+    1.8,
+    -1.3,
+    0.9
+  ],
+  "angle": 0.673,
+  "platform": "darwin",
+  "node": "v22.14.0",
+  "coarseGate": false,
+  "fineGate": false,
+  "cuts": [
+    {
+      "n": 1,
+      "misses": 4,
+      "falseContacts": 0,
+      "worstPosition": 0.30603511515401566,
+      "worstVelocity": 0.5729826546005378
+    },
+    {
+      "n": 2,
+      "misses": 2,
+      "falseContacts": 0,
+      "worstPosition": 0.17058366489090548,
+      "worstVelocity": 0.33108237693218057
+    },
+    {
+      "n": 4,
+      "misses": 2,
+      "falseContacts": 0,
+      "worstPosition": 0.4458925086867323,
+      "worstVelocity": 0.8438344891307206
+    },
+    {
+      "n": 8,
+      "misses": 2,
+      "falseContacts": 0,
+      "worstPosition": 0.17058366489090554,
+      "worstVelocity": 0.33108237693218057
+    },
+    {
+      "n": 16,
+      "misses": 0,
+      "falseContacts": 0,
+      "worstPosition": 0.0640313464491282,
+      "worstVelocity": 0.1290984376774891
+    },
+    {
+      "n": 32,
+      "misses": 0,
+      "falseContacts": 0,
+      "worstPosition": 0.024775756368881297,
+      "worstVelocity": 0.04867893622902892
+    },
+    {
+      "n": 64,
+      "misses": 0,
+      "falseContacts": 0,
+      "worstPosition": 0.003972553265790918,
+      "worstVelocity": 0.0077978342650913135
+    },
+    {
+      "n": 128,
+      "misses": 0,
+      "falseContacts": 0,
+      "worstPosition": 0.0008637266076531486,
+      "worstVelocity": 0.0017054855881134027
+    }
+  ],
+  "result": [
+    {
+      "f": {
+        "id": "incoming-broad",
+        "x": [
+          -0.36,
+          0.055,
+          0
+        ],
+        "v": [
+          0.57,
+          0,
+          0
+        ],
+        "T": 1.2,
+        "q": 0.33
+      },
+      "straight": {
+        "closestTime": 0.631578947368421,
+        "closestRadius": 0.055,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          0.08062787614694818,
+          0.16891583460999582,
+          0
+        ],
+        "relativeVelocity": [
+          0.2577253088383075,
+          0.15111257079787982,
+          0
+        ],
+        "energyLoss": 0.029233863354604532,
+        "work": 0.029233863354610704,
+        "rawProxyIntegral": 0.015197694692312585,
+        "insideTime": 0.9421386718749464,
+        "activeTime": 0.36992187500000845,
+        "earliest": 0.2578125,
+        "latest": 0.62783203125,
+        "minRadius": 0.10493384174995603,
+        "contactMin": 0.10613903470702804,
+        "energyResidual": 6.17214612752548e-15
+      },
+      "ref": {
+        "relativePosition": [
+          0.08062787677130535,
+          0.16891584158090162,
+          0
+        ],
+        "relativeVelocity": [
+          0.25772530469322413,
+          0.15111258322618043,
+          0
+        ],
+        "energyLoss": 0.029233863153681768,
+        "work": 0.029233863153681806,
+        "rawProxyIntegral": 0.015197551183091467,
+        "insideTime": 0.9421264648439646,
+        "activeTime": 0.36982421874996624,
+        "earliest": 0.2578125,
+        "latest": 0.6277587890624999,
+        "minRadius": 0.10493383902197548,
+        "contactMin": 0.10614232307514067,
+        "energyResidual": 3.8163916471489756e-17
+      },
+      "active": true,
+      "referencePositionResidual": 6.998810578649353e-9,
+      "referenceVelocityResidual": 1.3101311856636948e-8,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            0.1497348234883685,
+            -0.19636434161128455,
+            0.05399999999999999
+          ],
+          "b": [
+            0.44904598942918644,
+            -0.06592623754156209,
+            0.05399999999999999
+          ],
+          "av": [
+            -0.061218903208608934,
+            -0.001196208449885234,
+            -0.03
+          ],
+          "bv": [
+            0.4676330400260877,
+            0.12453396499965222,
+            -0.03
+          ],
+          "relativePosition": [
+            0.29931116594081797,
+            0.13043810406972245,
+            0
+          ],
+          "relativeVelocity": [
+            0.5288519432346966,
+            0.12573017344953746,
+            0
+          ],
+          "energyLoss": 0.0036483045319576496,
+          "work": 0.003648304531957641,
+          "stockTally": 0.03706284882367462,
+          "rawProxyIntegral": 0.04447541858840954,
+          "insideSamples": 1,
+          "activeSamples": 1,
+          "minRadius": 0.05787054518492116,
+          "firstActive": 0.6,
+          "lastActive": 0.6,
+          "maxKickEnergyResid": 8.673617379884035e-18,
+          "energyResidual": 8.673617379884035e-18,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 0,
+          "galileanPosition": 4.335559509131368e-16,
+          "galileanVelocity": 4.742874840267547e-16,
+          "galileanLedger": 1.6479873021779667e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.22204260232211268,
+          "velocityError": 0.2723121753665592,
+          "workError": 0.025585558621724167,
+          "proxyIntegralError": 0.02927786740531807
+        },
+        {
+          "n": 2,
+          "a": [
+            0.20498588655337724,
+            -0.19550760870978853,
+            0.05400000000000001
+          ],
+          "b": [
+            0.2816185255958267,
+            -0.06852239784912573,
+            0.05400000000000001
+          ],
+          "av": [
+            -0.0032320558763645063,
+            0.010154453146183184,
+            -0.03
+          ],
+          "bv": [
+            0.29191532083746824,
+            0.09013802076914186,
+            -0.03
+          ],
+          "relativePosition": [
+            0.07663263904244944,
+            0.1269852108606628,
+            0
+          ],
+          "relativeVelocity": [
+            0.29514737671383273,
+            0.07998356762295868,
+            0
+          ],
+          "energyLoss": 0.028706359446109515,
+          "work": 0.0287063594461095,
+          "stockTally": 0.05045237517061822,
+          "rawProxyIntegral": 0.030271425102370932,
+          "insideSamples": 2,
+          "activeSamples": 1,
+          "minRadius": 0.10367668325081232,
+          "firstActive": 0.3,
+          "lastActive": 0.3,
+          "maxKickEnergyResid": 1.3877787807814457e-17,
+          "energyResidual": 1.3877787807814457e-17,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 3.469446951953614e-18,
+          "galileanPosition": 1.1254706235275468e-15,
+          "galileanVelocity": 7.494005416219807e-16,
+          "galileanLedger": 7.979727989493313e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.04212053794892829,
+          "velocityError": 0.08037255958969443,
+          "workError": 0.0005275037075723049,
+          "proxyIntegralError": 0.015073873919279465
+        },
+        {
+          "n": 4,
+          "a": [
+            0.21049773525852805,
+            -0.21319134309804455,
+            0.05399999999999998
+          ],
+          "b": [
+            0.26491595376203647,
+            -0.01493532394531967,
+            0.05399999999999998
+          ],
+          "av": [
+            0.017756378840944553,
+            -0.017392968742254822,
+            -0.03
+          ],
+          "bv": [
+            0.22831400351228925,
+            0.1736150567947116,
+            -0.03
+          ],
+          "relativePosition": [
+            0.05441821850350842,
+            0.1982560191527249,
+            0
+          ],
+          "relativeVelocity": [
+            0.2105576246713447,
+            0.1910080255369664,
+            0
+          ],
+          "energyLoss": 0.030280777777506054,
+          "work": 0.03028077777750605,
+          "stockTally": 0.18940681998015343,
+          "rawProxyIntegral": 0.05682204599404603,
+          "insideSamples": 3,
+          "activeSamples": 1,
+          "minRadius": 0.11720601520399884,
+          "firstActive": 0.44999999999999996,
+          "lastActive": 0.44999999999999996,
+          "maxKickEnergyResid": 3.469446951953614e-18,
+          "energyResidual": 3.469446951953614e-18,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 3.576224061345498e-18,
+          "galileanPosition": 6.579886408580703e-16,
+          "galileanVelocity": 4.545902364027965e-16,
+          "galileanLedger": 6.938893903907228e-18,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0393419903723848,
+          "velocityError": 0.06177731263028245,
+          "workError": 0.0010469146238242452,
+          "proxyIntegralError": 0.04162449481095456
+        },
+        {
+          "n": 8,
+          "a": [
+            0.20533121916018107,
+            -0.2071694936410935,
+            0.053999999999999965
+          ],
+          "b": [
+            0.2805720631509665,
+            -0.03318335260274735,
+            0.053999999999999965
+          ],
+          "av": [
+            0.008284730182654122,
+            -0.009327445748100217,
+            -0.03
+          ],
+          "bv": [
+            0.25701596914347236,
+            0.1491740780245461,
+            -0.03
+          ],
+          "relativePosition": [
+            0.07524084399078543,
+            0.17398614103834614,
+            0
+          ],
+          "relativeVelocity": [
+            0.24873123896081822,
+            0.1585015237726463,
+            0
+          ],
+          "energyLoss": 0.02951515505632805,
+          "work": 0.029515155056328037,
+          "stockTally": 0.1772275474106577,
+          "rawProxyIntegral": 0.02658413211159865,
+          "insideSamples": 6,
+          "activeSamples": 2,
+          "minRadius": 0.10631351077086007,
+          "firstActive": 0.375,
+          "lastActive": 0.525,
+          "maxKickEnergyResid": 7.806255641895632e-18,
+          "energyResidual": 1.3877787807814457e-17,
+          "momentumResidual": 1.3877787807814457e-17,
+          "angularResidual": 1.5442936699178228e-17,
+          "galileanPosition": 1.038356264061899e-15,
+          "galileanVelocity": 4.596460756922437e-16,
+          "galileanLedger": 6.938893903907228e-18,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.007397841493743869,
+          "velocityError": 0.011640002611599611,
+          "workError": 0.00028129190264623155,
+          "proxyIntegralError": 0.011386580928507183
+        },
+        {
+          "n": 16,
+          "a": [
+            0.20374812259152292,
+            -0.20604204210168364,
+            0.053999999999999965
+          ],
+          "b": [
+            0.28536932548023347,
+            -0.0365998724191416,
+            0.053999999999999965
+          ],
+          "av": [
+            0.005935525574426373,
+            -0.007694275614443843,
+            -0.03
+          ],
+          "bv": [
+            0.2641347709865868,
+            0.14422507761952677,
+            -0.03
+          ],
+          "relativePosition": [
+            0.08162120288871055,
+            0.16944216968254205,
+            0
+          ],
+          "relativeVelocity": [
+            0.2581992454121604,
+            0.1519193532339706,
+            0
+          ],
+          "energyLoss": 0.029173198393953298,
+          "work": 0.02917319839395329,
+          "stockTally": 0.26445839476687794,
+          "rawProxyIntegral": 0.019834379607515846,
+          "insideSamples": 13,
+          "activeSamples": 5,
+          "minRadius": 0.10514643320931377,
+          "firstActive": 0.2625,
+          "lastActive": 0.5625,
+          "maxKickEnergyResid": 3.469446951953614e-18,
+          "energyResidual": 6.938893903907228e-18,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 2.1805135978035058e-17,
+          "galileanPosition": 1.290037233937459e-15,
+          "galileanVelocity": 1.1443916996305594e-16,
+          "galileanLedger": 2.0816681711721685e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0011241521454392709,
+          "velocityError": 0.0009356803142823727,
+          "workError": 0.00006066475972851468,
+          "proxyIntegralError": 0.004636828424424378
+        },
+        {
+          "n": 32,
+          "a": [
+            0.20411815933310434,
+            -0.20596055168048877,
+            0.0540000000000003
+          ],
+          "b": [
+            0.2842480020208961,
+            -0.03684681308942768,
+            0.0540000000000003
+          ],
+          "av": [
+            0.006202603466765681,
+            -0.007569583448076725,
+            -0.03
+          ],
+          "bv": [
+            0.2633254440401041,
+            0.14384722256992943,
+            -0.03
+          ],
+          "relativePosition": [
+            0.08012984268779177,
+            0.1691137385910611,
+            0
+          ],
+          "relativeVelocity": [
+            0.25712284057333845,
+            0.15141680601800617,
+            0
+          ],
+          "energyLoss": 0.02926092578367105,
+          "work": 0.02926092578367105,
+          "stockTally": 0.4642359165541046,
+          "rawProxyIntegral": 0.01740884687077892,
+          "insideSamples": 25,
+          "activeSamples": 10,
+          "minRadius": 0.10513098548080622,
+          "firstActive": 0.28125,
+          "lastActive": 0.61875,
+          "maxKickEnergyResid": 3.686287386450715e-18,
+          "energyResidual": 0,
+          "momentumResidual": 2.8609792490763984e-17,
+          "angularResidual": 3.4575001590921635e-17,
+          "galileanPosition": 9.437916079723833e-16,
+          "galileanVelocity": 6.206335383118182e-16,
+          "galileanLedger": 7.979727989493313e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0005359115365163125,
+          "velocityError": 0.000674918160087484,
+          "workError": 0.000027062629989242637,
+          "proxyIntegralError": 0.0022112956876874524
+        },
+        {
+          "n": 64,
+          "a": [
+            0.2039974099737472,
+            -0.2059023531773802,
+            0.05400000000000041
+          ],
+          "b": [
+            0.2846139091704648,
+            -0.037023172189754545,
+            0.05400000000000041
+          ],
+          "av": [
+            0.006050595968303952,
+            -0.007475598407914917,
+            -0.03
+          ],
+          "bv": [
+            0.2637860728233214,
+            0.14356241941792397,
+            -0.03
+          ],
+          "relativePosition": [
+            0.0806164991967176,
+            0.16887918098762567,
+            0
+          ],
+          "relativeVelocity": [
+            0.25773547685501746,
+            0.1510380178258389,
+            0
+          ],
+          "energyLoss": 0.02923600773560685,
+          "work": 0.029236007735606848,
+          "stockTally": 0.8662444882022728,
+          "rawProxyIntegral": 0.016242084153792618,
+          "insideSamples": 50,
+          "activeSamples": 19,
+          "minRadius": 0.10494790834710134,
+          "firstActive": 0.271875,
+          "lastActive": 0.609375,
+          "maxKickEnergyResid": 1.1709383462843448e-17,
+          "energyResidual": 3.469446951953614e-18,
+          "momentumResidual": 0,
+          "angularResidual": 7.425447314601988e-17,
+          "galileanPosition": 6.214274414676049e-15,
+          "galileanVelocity": 1.7440244153023663e-15,
+          "galileanLedger": 1.1449174941446927e-16,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.000038385522047311785,
+          "velocityError": 0.00007525604164213862,
+          "workError": 0.0000021445819250419385,
+          "proxyIntegralError": 0.0010445329707011505
+        },
+        {
+          "n": 128,
+          "a": [
+            0.2039911174490398,
+            -0.20591824009577173,
+            0.053999999999999056
+          ],
+          "b": [
+            0.28463297742714816,
+            -0.03697503001281405,
+            0.053999999999999056
+          ],
+          "av": [
+            0.00605477897998815,
+            -0.007505824900797875,
+            -0.03
+          ],
+          "bv": [
+            0.263773397030339,
+            0.14365401485090265,
+            -0.03
+          ],
+          "relativePosition": [
+            0.08064185997810835,
+            0.16894321008295768,
+            0
+          ],
+          "relativeVelocity": [
+            0.25771861805035085,
+            0.15115983975170053,
+            0
+          ],
+          "energyLoss": 0.029232518620162025,
+          "work": 0.029232518620162,
+          "stockTally": 1.676671096554285,
+          "rawProxyIntegral": 0.01571879153019642,
+          "insideSamples": 100,
+          "activeSamples": 39,
+          "minRadius": 0.1049283301328651,
+          "firstActive": 0.26718749999999997,
+          "lastActive": 0.6234375,
+          "maxKickEnergyResid": 9.324138683375338e-18,
+          "energyResidual": 2.42861286636753e-17,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 1.3882123939089718e-16,
+          "galileanPosition": 1.3228436623085124e-14,
+          "galileanVelocity": 3.554447978966673e-16,
+          "galileanLedger": 1.3877787807814457e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.000030733775838451994,
+          "velocityError": 0.00004772725004802081,
+          "workError": 0.000001344533519805069,
+          "proxyIntegralError": 0.0005212403471049534
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "short-crossing",
+        "x": [
+          -0.5,
+          0.109,
+          0.025
+        ],
+        "v": [
+          4.8,
+          0.011,
+          0
+        ],
+        "T": 0.6,
+        "q": 0.33
+      },
+      "straight": {
+        "closestTime": 0.10411407995643772,
+        "closestRadius": 0.11294707117237357,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          2.275133573600282,
+          0.24679393209256545,
+          0.05483187084995233
+        ],
+        "relativeVelocity": [
+          4.597369424904023,
+          0.26631529888393574,
+          0.058054774492574145
+        ],
+        "energyLoss": 0.22703270224807803,
+        "work": 0.22703270224894329,
+        "rawProxyIntegral": 0.10376729098029591,
+        "insideTime": 0.07919921875000022,
+        "activeTime": 0.03862304687499981,
+        "earliest": 0.06474609375,
+        "latest": 0.10341796874999999,
+        "minRadius": 0.11771901151064089,
+        "contactMin": 0.1177220765677064,
+        "energyResidual": 8.652523142416157e-13
+      },
+      "ref": {
+        "relativePosition": [
+          2.275133650920571,
+          0.2467941032390148,
+          0.05483190965518195
+        ],
+        "relativeVelocity": [
+          4.597369566611678,
+          0.2663156510409947,
+          0.05805485434859684
+        ],
+        "energyLoss": 0.22703251618183284,
+        "work": 0.22703251618183545,
+        "rawProxyIntegral": 0.10376713122564109,
+        "insideTime": 0.07918701171874913,
+        "activeTime": 0.03857421875000076,
+        "earliest": 0.06474609375,
+        "latest": 0.10338134765625,
+        "minRadius": 0.11771884515631079,
+        "contactMin": 0.11772344258348268,
+        "energyResidual": 2.609024107869118e-15
+      },
+      "active": true,
+      "referencePositionResidual": 1.9176908015700722e-7,
+      "referenceVelocityResidual": 3.879080279275064e-7,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            -0.4085263157894735,
+            -0.2106827067669173,
+            0.06579699248120302
+          ],
+          "b": [
+            1.971473684210526,
+            -0.0950827067669173,
+            0.09079699248120301
+          ],
+          "av": [
+            -1.1209774436090223,
+            0.027270676691729324,
+            -0.03
+          ],
+          "bv": [
+            3.679022556390977,
+            0.03827067669172932,
+            -0.03
+          ],
+          "relativePosition": [
+            2.3799999999999994,
+            0.11560000000000001,
+            0.024999999999999994
+          ],
+          "relativeVelocity": [
+            4.799999999999999,
+            0.011,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.9470144085493098,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 2.7769124835677133e-17,
+          "galileanPosition": 2.237726045655905e-16,
+          "galileanVelocity": 4.440892098500626e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.17058366489090548,
+          "velocityError": 0.33108237693218057,
+          "workError": 0.22703251618183545,
+          "proxyIntegralError": 0.10376713122564109
+        },
+        {
+          "n": 2,
+          "a": [
+            -0.4085263157894735,
+            -0.2106827067669173,
+            0.06579699248120299
+          ],
+          "b": [
+            1.971473684210526,
+            -0.09508270676691732,
+            0.09079699248120299
+          ],
+          "av": [
+            -1.1209774436090223,
+            0.027270676691729324,
+            -0.03
+          ],
+          "bv": [
+            3.679022556390977,
+            0.03827067669172932,
+            -0.03
+          ],
+          "relativePosition": [
+            2.3799999999999994,
+            0.11559999999999998,
+            0.024999999999999994
+          ],
+          "relativeVelocity": [
+            4.799999999999999,
+            0.011,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.24752458968757013,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 2.787728152484798e-17,
+          "galileanPosition": 3.433175098891678e-16,
+          "galileanVelocity": 4.440892098500626e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.17058366489090548,
+          "velocityError": 0.33108237693218057,
+          "workError": 0.22703251618183545,
+          "proxyIntegralError": 0.10376713122564109
+        },
+        {
+          "n": 4,
+          "a": [
+            -0.2905579763512618,
+            -0.3032246559012142,
+            0.0447312175815224
+          ],
+          "b": [
+            1.6139938677310968,
+            0.18534744212489185,
+            0.15463267399538666
+          ],
+          "av": [
+            -0.8962758446790954,
+            -0.14899970261169357,
+            -0.07012528552320119
+          ],
+          "bv": [
+            2.9981086202396834,
+            0.5724233412475563,
+            0.0915917743127309
+          ],
+          "relativePosition": [
+            1.9045518440823586,
+            0.48857209802610607,
+            0.10990145641386426
+          ],
+          "relativeVelocity": [
+            3.8943844649187787,
+            0.7214230438592499,
+            0.1617170598359321
+          ],
+          "energyLoss": 0.90902433001362,
+          "work": 0.9090243300136196,
+          "stockTally": 4.086234551697336,
+          "rawProxyIntegral": 0.6129351827546003,
+          "insideSamples": 1,
+          "activeSamples": 1,
+          "minRadius": 0.17968453084503413,
+          "firstActive": 0.075,
+          "lastActive": 0.075,
+          "maxKickEnergyResid": 4.440892098500626e-16,
+          "energyResidual": 4.440892098500626e-16,
+          "momentumResidual": 1.5515838457795457e-17,
+          "angularResidual": 9.813461182641273e-17,
+          "galileanPosition": 3.433175098891678e-16,
+          "galileanVelocity": 4.577566798522237e-16,
+          "galileanLedger": 4.440892098500626e-16,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.4458925086867323,
+          "velocityError": 0.8438344891307206,
+          "workError": 0.6819918138317842,
+          "proxyIntegralError": 0.5091680515289593
+        },
+        {
+          "n": 8,
+          "a": [
+            -0.4085263157894735,
+            -0.2106827067669173,
+            0.06579699248120299
+          ],
+          "b": [
+            1.971473684210526,
+            -0.09508270676691738,
+            0.09079699248120299
+          ],
+          "av": [
+            -1.1209774436090223,
+            0.027270676691729324,
+            -0.03
+          ],
+          "bv": [
+            3.679022556390977,
+            0.03827067669172932,
+            -0.03
+          ],
+          "relativePosition": [
+            2.3799999999999994,
+            0.11559999999999993,
+            0.024999999999999994
+          ],
+          "relativeVelocity": [
+            4.799999999999999,
+            0.011,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.11990540607599805,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 8.33073745070314e-17,
+          "galileanPosition": 4.449557262054371e-16,
+          "galileanVelocity": 4.440892098500626e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.17058366489090554,
+          "velocityError": 0.33108237693218057,
+          "workError": 0.22703251618183545,
+          "proxyIntegralError": 0.10376713122564109
+        },
+        {
+          "n": 16,
+          "a": [
+            -0.38697806902789234,
+            -0.2581023172966217,
+            0.05502286910041235
+          ],
+          "b": [
+            1.9061759667511893,
+            0.04861308271703622,
+            0.12344585121087154
+          ],
+          "av": [
+            -1.0784130055614545,
+            -0.06639768978669965,
+            -0.05128221902378391
+          ],
+          "bv": [
+            3.550039410792287,
+            0.3221142114748474,
+            0.034491572799345185
+          ],
+          "relativePosition": [
+            2.2931540357790814,
+            0.30671540001365794,
+            0.06842298211045919
+          ],
+          "relativeVelocity": [
+            4.628452416353741,
+            0.38851190126154705,
+            0.0857737918231291
+          ],
+          "energyLoss": 0.1810348474781942,
+          "work": 0.18103484747819462,
+          "stockTally": 2.6295015495305414,
+          "rawProxyIntegral": 0.0986063081073953,
+          "insideSamples": 2,
+          "activeSamples": 1,
+          "minRadius": 0.12341748651047187,
+          "firstActive": 0.09375,
+          "lastActive": 0.09375,
+          "maxKickEnergyResid": 4.163336342344337e-16,
+          "energyResidual": 4.163336342344337e-16,
+          "momentumResidual": 0,
+          "angularResidual": 3.5186354611568205e-16,
+          "galileanPosition": 2.188470375788116e-15,
+          "galileanVelocity": 6.318585897742263e-16,
+          "galileanLedger": 2.220446049250313e-16,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0640313464491282,
+          "velocityError": 0.1290984376774891,
+          "workError": 0.04599766870364083,
+          "proxyIntegralError": 0.005160823118245783
+        },
+        {
+          "n": 32,
+          "a": [
+            -0.3851389588343481,
+            -0.23781734869710897,
+            0.059626028693070446
+          ],
+          "b": [
+            1.9006029055586333,
+            -0.012856519099667788,
+            0.10949688274827166
+          ],
+          "av": [
+            -1.075732307911148,
+            -0.02537094518342559,
+            -0.04197169857638643
+          ],
+          "bv": [
+            3.541916084579237,
+            0.19779074298007757,
+            0.006277874473898279
+          ],
+          "relativePosition": [
+            2.2857418643929814,
+            0.22496082959744118,
+            0.04987085405520121
+          ],
+          "relativeVelocity": [
+            4.617648392490385,
+            0.22316168816350315,
+            0.04824957305028471
+          ],
+          "energyLoss": 0.20659924954107334,
+          "work": 0.20659924954107328,
+          "stockTally": 5.397650623498349,
+          "rawProxyIntegral": 0.10120594919059404,
+          "insideSamples": 5,
+          "activeSamples": 3,
+          "minRadius": 0.11729941314035665,
+          "firstActive": 0.065625,
+          "lastActive": 0.103125,
+          "maxKickEnergyResid": 4.666406150377611e-16,
+          "energyResidual": 5.551115123125783e-17,
+          "momentumResidual": 1.3877787807814457e-17,
+          "angularResidual": 7.327209942316276e-16,
+          "galileanPosition": 4.379426144049045e-15,
+          "galileanVelocity": 1.4054300946555644e-15,
+          "galileanLedger": 5.551115123125783e-16,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.024775756368881297,
+          "velocityError": 0.04867893622902892,
+          "workError": 0.02043326664076217,
+          "proxyIntegralError": 0.0025611820350470438
+        },
+        {
+          "n": 64,
+          "a": [
+            -0.3820799736019622,
+            -0.2441009836619509,
+            0.05819822953150385
+          ],
+          "b": [
+            1.891333253339278,
+            0.006184798975610813,
+            0.11382354687422866
+          ],
+          "av": [
+            -1.0698889288590783,
+            -0.03779092680798023,
+            -0.04479372377817547
+          ],
+          "bv": [
+            3.5242088753305407,
+            0.23542705093327343,
+            0.01482946599447112
+          ],
+          "relativePosition": [
+            2.27341322694124,
+            0.25028578263756174,
+            0.05562531734272481
+          ],
+          "relativeVelocity": [
+            4.594097804189619,
+            0.27321797774125367,
+            0.05962318977264659
+          ],
+          "energyLoss": 0.23027838892809838,
+          "work": 0.23027838892809835,
+          "stockTally": 11.659148703501366,
+          "rawProxyIntegral": 0.10930451909532529,
+          "insideSamples": 8,
+          "activeSamples": 4,
+          "minRadius": 0.11938624498595805,
+          "firstActive": 0.0703125,
+          "lastActive": 0.0984375,
+          "maxKickEnergyResid": 3.0531133177191805e-16,
+          "energyResidual": 2.7755575615628914e-17,
+          "momentumResidual": 0,
+          "angularResidual": 1.4520215796037107e-16,
+          "galileanPosition": 5.4713035430186375e-15,
+          "galileanVelocity": 1.9884017659498688e-15,
+          "galileanLedger": 1.7763568394002505e-15,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.003972553265790918,
+          "velocityError": 0.0077978342650913135,
+          "workError": 0.0032458727462628956,
+          "proxyIntegralError": 0.005537387869684204
+        },
+        {
+          "n": 128,
+          "a": [
+            -0.38242862300627706,
+            -0.24342919178581568,
+            0.058350888702531634
+          ],
+          "b": [
+            1.8923897666856837,
+            0.004149066017618255,
+            0.1133609433256575
+          ],
+          "av": [
+            -1.0705514413360113,
+            -0.03646444237428462,
+            -0.04449230459343067
+          ],
+          "bv": [
+            3.526216488897004,
+            0.23140740113419586,
+            0.013916074525547481
+          ],
+          "relativePosition": [
+            2.2748183896919607,
+            0.24757825780343393,
+            0.05501005462312587
+          ],
+          "relativeVelocity": [
+            4.596767930233016,
+            0.2678718435084805,
+            0.05840837911897815
+          ],
+          "energyLoss": 0.22761051941885757,
+          "work": 0.2276105194188576,
+          "stockTally": 22.611258614431648,
+          "rawProxyIntegral": 0.10599027475514836,
+          "insideSamples": 17,
+          "activeSamples": 8,
+          "minRadius": 0.11804527198649141,
+          "firstActive": 0.06796875,
+          "lastActive": 0.10078125,
+          "maxKickEnergyResid": 6.314393452555578e-16,
+          "energyResidual": 2.7755575615628914e-17,
+          "momentumResidual": 2.2247786310271853e-16,
+          "angularResidual": 2.0901814464463083e-15,
+          "galileanPosition": 2.3496123479387004e-15,
+          "galileanVelocity": 3.644293602161345e-15,
+          "galileanLedger": 3.1363800445660672e-15,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0008637266076531486,
+          "velocityError": 0.0017054855881134027,
+          "workError": 0.0005780032370221455,
+          "proxyIntegralError": 0.0022231435295072682
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "grazing-contact",
+        "x": [
+          -0.39,
+          0.216,
+          0.014
+        ],
+        "v": [
+          0.96,
+          0,
+          0
+        ],
+        "T": 0.8,
+        "q": 0.33
+      },
+      "straight": {
+        "closestTime": 0.40625,
+        "closestRadius": 0.216453228204155,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          0.37799205369537836,
+          0.21606738545870655,
+          0.01400436757602781
+        ],
+        "relativeVelocity": [
+          0.959981165411999,
+          0.00016037506502540933,
+          0.00001039468014053578
+        ],
+        "energyLoss": 0.000004483065632758614,
+        "work": 0.000004483065632832552,
+        "rawProxyIntegral": 0.0000040321952290831325,
+        "insideTime": 0.08196614583333398,
+        "activeTime": 0.03040364583333326,
+        "earliest": 0.365234375,
+        "latest": 0.39570312500000004,
+        "minRadius": 0.2164574748737123,
+        "contactMin": 0.21669247097468974,
+        "energyResidual": 7.393835299877513e-17
+      },
+      "ref": {
+        "relativePosition": [
+          0.37799205374590844,
+          0.2160673852204653,
+          0.01400436756058783
+        ],
+        "relativeVelocity": [
+          0.9599811655278176,
+          0.00016037452613570298,
+          0.000010394645212499259
+        ],
+        "energyLoss": 0.000004483038067332482,
+        "work": 0.000004483038067276676,
+        "rawProxyIntegral": 0.000004030988760613384,
+        "insideTime": 0.0819010416666641,
+        "activeTime": 0.0303710937500003,
+        "earliest": 0.365234375,
+        "latest": 0.39565429687500003,
+        "minRadius": 0.21645747219050562,
+        "contactMin": 0.2166946584469439,
+        "energyResidual": 5.580591869690232e-17
+      },
+      "active": true,
+      "referencePositionResidual": 2.440298481201972e-10,
+      "referenceVelocityResidual": 5.523006896876655e-10,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            0.1022105263157895,
+            -0.22959398496240602,
+            0.0625263157894737
+          ],
+          "b": [
+            0.4802105263157896,
+            -0.01359398496240604,
+            0.07652631578947369
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000001,
+            0.21599999999999997,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.21653637107885593,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 7.949501638480627e-18,
+          "galileanPosition": 2.2929868617541516e-16,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.00006799254721468202,
+          "velocityError": 0.0001618109224518897,
+          "workError": 0.000004483038067276676,
+          "proxyIntegralError": 0.000004030988760613384
+        },
+        {
+          "n": 2,
+          "a": [
+            0.10221052631578949,
+            -0.22959398496240602,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.013593984962406045,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.37800000000000017,
+            0.21599999999999997,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.28539095991288865,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.0444418402013022e-17,
+          "galileanPosition": 1.3877787807814457e-17,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.00006799254721468852,
+          "velocityError": 0.0001618109224518897,
+          "workError": 0.000004483038067276676,
+          "proxyIntegralError": 0.000004030988760613384
+        },
+        {
+          "n": 4,
+          "a": [
+            0.10221052631578945,
+            -0.22959398496240602,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.01359398496240604,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000002,
+            0.21599999999999997,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.23441842930964285,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 3.576224061345498e-18,
+          "galileanPosition": 3.927683650008203e-16,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.000067992547214695,
+          "velocityError": 0.0001618109224518897,
+          "workError": 0.000004483038067276676,
+          "proxyIntegralError": 0.000004030988760613384
+        },
+        {
+          "n": 8,
+          "a": [
+            0.10221052631578945,
+            -0.22959398496240602,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.013593984962406023,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000002,
+            0.216,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.22049036260118038,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 4.982613841084488e-18,
+          "galileanPosition": 1.4272547432670805e-15,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.0000679925472146675,
+          "velocityError": 0.0001618109224518897,
+          "workError": 0.000004483038067276676,
+          "proxyIntegralError": 0.000004030988760613384
+        },
+        {
+          "n": 16,
+          "a": [
+            0.10221594917657914,
+            -0.22963302956009024,
+            0.06252378512110521
+          ],
+          "b": [
+            0.48019409340430647,
+            -0.01347566799972657,
+            0.07653398448149913
+          ],
+          "av": [
+            -0.16818272904935866,
+            0.029908130358390052,
+            -0.03000595451380805
+          ],
+          "bv": [
+            0.7917658456041172,
+            0.03027839285336347,
+            -0.029981956018763477
+          ],
+          "relativePosition": [
+            0.37797814422772735,
+            0.21615736156036366,
+            0.014010199360393924
+          ],
+          "relativeVelocity": [
+            0.9599485746534759,
+            0.00037026249497341956,
+            0.000023998495044572077
+          ],
+          "energyLoss": 0.00001223187807170012,
+          "work": 0.000012231878071661871,
+          "stockTally": 0.00018666978363487705,
+          "rawProxyIntegral": 0.000009333489181743853,
+          "insideSamples": 2,
+          "activeSamples": 1,
+          "minRadius": 0.21721864342856903,
+          "firstActive": 0.375,
+          "lastActive": 0.375,
+          "maxKickEnergyResid": 3.8248619766215186e-17,
+          "energyResidual": 3.8248619766215186e-17,
+          "momentumResidual": 2.7755575615628914e-17,
+          "angularResidual": 1.3904866443919908e-17,
+          "galileanPosition": 2.4431607963127114e-15,
+          "galileanVelocity": 2.2591401799415137e-16,
+          "galileanLedger": 2.464865876510014e-18,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.00009123171776587338,
+          "velocityError": 0.00021283841120303673,
+          "workError": 0.000007748840004385195,
+          "proxyIntegralError": 0.000005302500421130469
+        },
+        {
+          "n": 32,
+          "a": [
+            0.10221172742097671,
+            -0.22960839822465645,
+            0.06252538159654986
+          ],
+          "b": [
+            0.4802068866030995,
+            -0.01355030841013155,
+            0.07652914667712105
+          ],
+          "av": [
+            -0.16819257695165285,
+            0.029965058758180382,
+            -0.030002264710117937
+          ],
+          "bv": [
+            0.7917956877322815,
+            0.030105882550968535,
+            -0.029993137242066852
+          ],
+          "relativePosition": [
+            0.3779951591821228,
+            0.2160580898145249,
+            0.01400376508057119
+          ],
+          "relativeVelocity": [
+            0.9599882646839344,
+            0.00014082379278815282,
+            0.000009127468051085136
+          ],
+          "energyLoss": 0.0000027928116456549246,
+          "work": 0.0000027928116456643245,
+          "stockTally": 0.00012887377851583822,
+          "rawProxyIntegral": 0.000003221844462895956,
+          "insideSamples": 3,
+          "activeSamples": 1,
+          "minRadius": 0.2165398895772503,
+          "firstActive": 0.3875,
+          "lastActive": 0.3875,
+          "maxKickEnergyResid": 9.399948132154598e-18,
+          "energyResidual": 9.399948132154598e-18,
+          "momentumResidual": 2.7755575615628914e-17,
+          "angularResidual": 2.797157557069881e-17,
+          "galileanPosition": 2.601631833398896e-15,
+          "galileanVelocity": 3.539686143495524e-16,
+          "galileanLedger": 1.3976043629695956e-20,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.000009818924984379864,
+          "velocityError": 0.000020838304392519107,
+          "workError": 0.0000016902264216123514,
+          "proxyIntegralError": 8.091442977174281e-7
+        },
+        {
+          "n": 64,
+          "a": [
+            0.10221258895569915,
+            -0.2296110118284001,
+            0.06252521219630743
+          ],
+          "b": [
+            0.4802042758918186,
+            -0.013542388398786638,
+            0.07652966001119035
+          ],
+          "av": [
+            -0.16819061256708362,
+            0.029959543535360764,
+            -0.030002622178263653
+          ],
+          "bv": [
+            0.7917897350517686,
+            0.03012259534739161,
+            -0.02999205400526165
+          ],
+          "relativePosition": [
+            0.3779916869361194,
+            0.21606862342961347,
+            0.014004447814882928
+          ],
+          "relativeVelocity": [
+            0.9599803476188522,
+            0.0001630518120308462,
+            0.000010568173002004078
+          ],
+          "energyLoss": 0.000004677748512274538,
+          "work": 0.000004677748512274193,
+          "stockTally": 0.00034959403560448014,
+          "rawProxyIntegral": 0.000004369925445056002,
+          "insideSamples": 7,
+          "activeSamples": 3,
+          "minRadius": 0.21645765926166882,
+          "firstActive": 0.36875,
+          "lastActive": 0.39375000000000004,
+          "maxKickEnergyResid": 2.563688151674989e-17,
+          "energyResidual": 3.4474240953250024e-19,
+          "momentumResidual": 2.7755575615628914e-17,
+          "angularResidual": 1.3191029397930991e-16,
+          "galileanPosition": 1.0097509307786374e-14,
+          "galileanVelocity": 1.6243534171511178e-16,
+          "galileanLedger": 2.0176324803597434e-18,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0000012938902842981225,
+          "velocityError": 0.0000028048077891039547,
+          "workError": 1.9471044499751703e-7,
+          "proxyIntegralError": 3.3893668444261784e-7
+        },
+        {
+          "n": 128,
+          "a": [
+            0.10221244866880166,
+            -0.2296104073079984,
+            0.06252525137818458
+          ],
+          "b": [
+            0.4802047010036288,
+            -0.013544220278792502,
+            0.07652954127822587
+          ],
+          "av": [
+            -0.16819092916716671,
+            0.029960897912345047,
+            -0.030002534394570225
+          ],
+          "bv": [
+            0.7917906944459598,
+            0.03011849117471196,
+            -0.02999232001645385
+          ],
+          "relativePosition": [
+            0.37799225233482714,
+            0.21606618702920588,
+            0.01400428990004128
+          ],
+          "relativeVelocity": [
+            0.9599816236131266,
+            0.00015759326236691393,
+            0.00001021437811637299
+          ],
+          "energyLoss": 0.000004374036501803014,
+          "work": 0.0000043740365017818615,
+          "stockTally": 0.0006182626782682212,
+          "rawProxyIntegral": 0.000003864141739176383,
+          "insideSamples": 14,
+          "activeSamples": 5,
+          "minRadius": 0.21647767271119694,
+          "firstActive": 0.36562500000000003,
+          "lastActive": 0.390625,
+          "maxKickEnergyResid": 1.809940001692989e-17,
+          "energyResidual": 2.1152106758834388e-17,
+          "momentumResidual": 2.8609792490763984e-17,
+          "angularResidual": 7.942400697681227e-17,
+          "galileanPosition": 5.633168267387039e-15,
+          "galileanVelocity": 3.1775285574562636e-16,
+          "galileanLedger": 1.3148492440228504e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0000012170172608887634,
+          "velocityError": 0.0000028244940303993218,
+          "workError": 1.0900156549481441e-7,
+          "proxyIntegralError": 1.6684702143700127e-7
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "grazing-miss",
+        "x": [
+          -0.39,
+          0.224,
+          0.014
+        ],
+        "v": [
+          0.96,
+          0,
+          0
+        ],
+        "T": 0.8,
+        "q": 0.33
+      },
+      "straight": {
+        "closestTime": 0.40625,
+        "closestRadius": 0.22443707358633957,
+        "hasGeometryContact": false
+      },
+      "control": {
+        "relativePosition": [
+          0.3780000000000152,
+          0.224,
+          0.014
+        ],
+        "relativeVelocity": [
+          0.96,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.22443707358633957,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "ref": {
+        "relativePosition": [
+          0.3780000000000256,
+          0.224,
+          0.014
+        ],
+        "relativeVelocity": [
+          0.96,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.22443707358633957,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "referencePositionResidual": 1.0380585280245214e-14,
+      "referenceVelocityResidual": 0,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            0.1022105263157895,
+            -0.23157894736842105,
+            0.0625263157894737
+          ],
+          "b": [
+            0.4802105263157896,
+            -0.007578947368421067,
+            0.07652631578947369
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000001,
+            0.22399999999999998,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.22451725991557978,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.1107649934270853e-17,
+          "galileanPosition": 3.3794621717392113e-16,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.547963359161114e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 2,
+          "a": [
+            0.10221052631578949,
+            -0.23157894736842105,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.0075789473684210705,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.37800000000000017,
+            0.22399999999999998,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.2914927100289131,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.0408340855860843e-17,
+          "galileanPosition": 1.1188630228279524e-16,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.5424122473516248e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 4,
+          "a": [
+            0.10221052631578945,
+            -0.23157894736842105,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.007578947368421073,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000002,
+            0.22399999999999998,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.24180984264500074,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 4.9065389333867974e-18,
+          "galileanPosition": 5.028663855320258e-16,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.5368611355566375e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 8,
+          "a": [
+            0.10221052631578945,
+            -0.23157894736842105,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.007578947368421057,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000002,
+            0.224,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.2283330900242013,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 3.576224061345498e-18,
+          "galileanPosition": 1.6184737617153636e-15,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.5368596171995665e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 16,
+          "a": [
+            0.10221052631578981,
+            -0.23157894736842125,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.007578947368421047,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.37799999999999984,
+            0.2240000000000002,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.2251577224969201,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 2.0888836804026048e-17,
+          "galileanPosition": 1.5976341744268004e-15,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.5757906990418426e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 32,
+          "a": [
+            0.10221052631578915,
+            -0.23157894736842155,
+            0.06252631578947367
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.007578947368421046,
+            0.07652631578947366
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3780000000000005,
+            0.2240000000000005,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.22451725991557986,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 9.539796278545059e-17,
+          "galileanPosition": 1.4978370379372688e-15,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.509601382098364e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 64,
+          "a": [
+            0.102210526315789,
+            -0.23157894736842016,
+            0.06252631578947455
+          ],
+          "b": [
+            0.48021052631578964,
+            -0.007578947368421046,
+            0.07652631578947455
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.37800000000000067,
+            0.22399999999999912,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.22443707358633913,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.6438736123006354e-16,
+          "galileanPosition": 4.9230168609464886e-15,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.4940326947815747e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 128,
+          "a": [
+            0.102210526315789,
+            -0.23157894736842016,
+            0.06252631578947278
+          ],
+          "b": [
+            0.4802105263157871,
+            -0.007578947368421057,
+            0.07652631578947278
+          ],
+          "av": [
+            -0.16819548872180448,
+            0.03,
+            -0.03
+          ],
+          "bv": [
+            0.7918045112781955,
+            0.03,
+            -0.03
+          ],
+          "relativePosition": [
+            0.3779999999999981,
+            0.22399999999999912,
+            0.013999999999999999
+          ],
+          "relativeVelocity": [
+            0.96,
+            0,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 0,
+          "activeSamples": 0,
+          "minRadius": 0.22445712285423194,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.671196979986292e-16,
+          "galileanPosition": 2.0101021129825802e-14,
+          "galileanVelocity": 1.1102230246251565e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.7492370565523422e-14,
+          "velocityError": 0,
+          "workError": 0,
+          "proxyIntegralError": 0
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "subthreshold-approach",
+        "x": [
+          0.16,
+          0.01,
+          0
+        ],
+        "v": [
+          -0.028,
+          0.001,
+          0
+        ],
+        "T": 1,
+        "q": 0.33
+      },
+      "straight": {
+        "closestTime": 1,
+        "closestRadius": 0.13245754036671525,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          0.13199999999998,
+          0.01099999999999767,
+          0
+        ],
+        "relativeVelocity": [
+          -0.028,
+          0.001,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 1,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.13245754036669513,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "ref": {
+        "relativePosition": [
+          0.13200000000020737,
+          0.011000000000004775,
+          0
+        ],
+        "relativeVelocity": [
+          -0.028,
+          0.001,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 1,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.13245754036692228,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "referencePositionResidual": 2.274846706538671e-13,
+      "referenceVelocityResidual": 0,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            0.1772481203007519,
+            -0.17272932330827068,
+            0.06
+          ],
+          "b": [
+            0.3092481203007519,
+            -0.16172932330827067,
+            0.06
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.13199999999999998,
+            0.01100000000000001,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.1463770815394268,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 8.673617379884035e-19,
+          "galileanPosition": 4.1401420875431796e-16,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0744440082711376e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 2,
+          "a": [
+            0.1772481203007519,
+            -0.17272932330827073,
+            0.05999999999999998
+          ],
+          "b": [
+            0.3092481203007519,
+            -0.16172932330827072,
+            0.05999999999999998
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.13199999999999998,
+            0.01100000000000001,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 2,
+          "activeSamples": 0,
+          "minRadius": 0.1394150727145383,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 3.878959614448864e-18,
+          "galileanPosition": 1.316562550716263e-16,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0744440082711376e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 4,
+          "a": [
+            0.1772481203007519,
+            -0.17272932330827062,
+            0.05999999999999997
+          ],
+          "b": [
+            0.3092481203007521,
+            -0.16172932330827072,
+            0.05999999999999997
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.1320000000000002,
+            0.010999999999999899,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 4,
+          "activeSamples": 0,
+          "minRadius": 0.1359357040111245,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 7.152448122690996e-18,
+          "galileanPosition": 2.459150264903697e-16,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.072249976704195e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 8,
+          "a": [
+            0.17724812030075177,
+            -0.17272932330827062,
+            0.05999999999999997
+          ],
+          "b": [
+            0.3092481203007521,
+            -0.16172932330827072,
+            0.05999999999999997
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.13200000000000034,
+            0.010999999999999899,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 8,
+          "activeSamples": 0,
+          "minRadius": 0.13419646569954843,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 9.965227682168975e-18,
+          "galileanPosition": 1.0478419066324667e-15,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0708625824613562e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 16,
+          "a": [
+            0.1772481203007517,
+            -0.17272932330827107,
+            0.06000000000000017
+          ],
+          "b": [
+            0.3092481203007512,
+            -0.16172932330827072,
+            0.06000000000000017
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.1319999999999995,
+            0.011000000000000343,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 16,
+          "activeSamples": 0,
+          "minRadius": 0.13332696314535325,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.4642751435095294e-17,
+          "galileanPosition": 1.99232066078282e-15,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0790875438051412e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 32,
+          "a": [
+            0.1772481203007517,
+            -0.17272932330827107,
+            0.05999999999999979
+          ],
+          "b": [
+            0.309248120300753,
+            -0.16172932330826983,
+            0.05999999999999979
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.13200000000000128,
+            0.011000000000001231,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 32,
+          "activeSamples": 0,
+          "minRadius": 0.13289224168622857,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 2.4913069205422438e-17,
+          "galileanPosition": 4.811591344709619e-15,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0611562006813162e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 64,
+          "a": [
+            0.1772481203007517,
+            -0.17272932330827107,
+            0.06000000000000056
+          ],
+          "b": [
+            0.309248120300753,
+            -0.16172932330826983,
+            0.06000000000000056
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.13200000000000128,
+            0.011000000000001231,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 64,
+          "activeSamples": 0,
+          "minRadius": 0.13267488849664816,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 6.278644642689713e-17,
+          "galileanPosition": 1.0740663644199754e-14,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0611562006813162e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 128,
+          "a": [
+            0.1772481203007517,
+            -0.17272932330827107,
+            0.05999999999999901
+          ],
+          "b": [
+            0.309248120300753,
+            -0.1617293233082734,
+            0.05999999999999901
+          ],
+          "av": [
+            0.07694736842105264,
+            0.02975187969924812,
+            -0.03
+          ],
+          "bv": [
+            0.04894736842105264,
+            0.03075187969924812,
+            -0.03
+          ],
+          "relativePosition": [
+            0.13200000000000128,
+            0.010999999999997678,
+            0
+          ],
+          "relativeVelocity": [
+            -0.027999999999999997,
+            0.0010000000000000009,
+            0
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 128,
+          "activeSamples": 0,
+          "minRadius": 0.13256621379767058,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.3895394923810754e-16,
+          "galileanPosition": 1.0520516526007173e-14,
+          "galileanVelocity": 2.501853776554201e-17,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 2.0620730474394636e-13,
+          "velocityError": 3.576224061345498e-18,
+          "workError": 0,
+          "proxyIntegralError": 0
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "receding-in-radius",
+        "x": [
+          0.09,
+          0.035,
+          0.012
+        ],
+        "v": [
+          0.33,
+          0.041,
+          0.013
+        ],
+        "T": 0.6,
+        "q": 0.33
+      },
+      "straight": {
+        "closestTime": 0,
+        "closestRadius": 0.09730878685915265,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          0.2880000000000009,
+          0.05959999999999241,
+          0.019800000000003138
+        ],
+        "relativeVelocity": [
+          0.33,
+          0.041,
+          0.013
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.37424316406248787,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.09735589176620713,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "ref": {
+        "relativePosition": [
+          0.2879999999999929,
+          0.05959999999996399,
+          0.019799999999987924
+        ],
+        "relativeVelocity": [
+          0.33,
+          0.041,
+          0.013
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.37423706054692363,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.0973205629341322,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "referencePositionResidual": 3.322699489392959e-14,
+      "referenceVelocityResidual": 0,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            0.11054135338345866,
+            -0.19678796992481207,
+            0.06708721804511278
+          ],
+          "b": [
+            0.39854135338345864,
+            -0.13718796992481205,
+            0.08688721804511278
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.288,
+            0.059600000000000014,
+            0.019799999999999998
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.19547659706471257,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 0,
+          "galileanPosition": 1.2177709378935645e-16,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.8654708963257916e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 2,
+          "a": [
+            0.11054135338345863,
+            -0.19678796992481207,
+            0.0670872180451128
+          ],
+          "b": [
+            0.3985413533834586,
+            -0.137187969924812,
+            0.08688721804511278
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.2879999999999999,
+            0.05960000000000007,
+            0.01979999999999997
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.14611014680712628,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 6.938893903907228e-18,
+          "galileanPosition": 2.0816681711721683e-16,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.8687648483264096e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 4,
+          "a": [
+            0.11054135338345863,
+            -0.19678796992481207,
+            0.06708721804511275
+          ],
+          "b": [
+            0.39854135338345875,
+            -0.1371879699248121,
+            0.08688721804511278
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.28800000000000014,
+            0.05959999999999996,
+            0.019800000000000026
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 2,
+          "activeSamples": 0,
+          "minRadius": 0.12159612966702517,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.0693553686590447e-17,
+          "galileanPosition": 4.1378155113057574e-16,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.8642659656305566e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 8,
+          "a": [
+            0.11054135338345863,
+            -0.19678796992481207,
+            0.06708721804511275
+          ],
+          "b": [
+            0.3985413533834585,
+            -0.1371879699248121,
+            0.08688721804511278
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.2879999999999998,
+            0.05959999999999996,
+            0.019800000000000026
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 5,
+          "activeSamples": 0,
+          "minRadius": 0.10941465709629583,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.734723475976807e-18,
+          "galileanPosition": 6.238833558932794e-16,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.858136829976018e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 16,
+          "a": [
+            0.11054135338345886,
+            -0.19678796992481162,
+            0.06708721804511297
+          ],
+          "b": [
+            0.39854135338345903,
+            -0.1371879699248121,
+            0.086887218045113
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.28800000000000014,
+            0.059599999999999514,
+            0.019800000000000026
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 10,
+          "activeSamples": 0,
+          "minRadius": 0.10335060738512858,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 4.5534426050565124e-17,
+          "galileanPosition": 3.333587912761382e-15,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.8229615403217446e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 32,
+          "a": [
+            0.11054135338345886,
+            -0.1967879699248125,
+            0.06708721804511297
+          ],
+          "b": [
+            0.39854135338345786,
+            -0.13718796992481122,
+            0.08688721804511255
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.28799999999999903,
+            0.05960000000000129,
+            0.019799999999999582
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 20,
+          "activeSamples": 0,
+          "minRadius": 0.10032666712653597,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.1075092023688204e-16,
+          "galileanPosition": 8.401507749314536e-16,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.956527854366124e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 64,
+          "a": [
+            0.11054135338345886,
+            -0.19678796992481074,
+            0.06708721804511208
+          ],
+          "b": [
+            0.39854135338346025,
+            -0.13718796992481122,
+            0.08688721804511344
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.28800000000000137,
+            0.059599999999999514,
+            0.019800000000001358
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 40,
+          "activeSamples": 0,
+          "minRadius": 0.09881693476666682,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.1042778761157091e-16,
+          "galileanPosition": 3.752678023272701e-15,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.892012662985087e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        },
+        {
+          "n": 128,
+          "a": [
+            0.11054135338345708,
+            -0.1967879699248143,
+            0.06708721804511386
+          ],
+          "b": [
+            0.3985413533834555,
+            -0.13718796992481477,
+            0.08688721804511344
+          ],
+          "av": [
+            -0.011879699248120296,
+            0.01982706766917293,
+            -0.033225563909774436
+          ],
+          "bv": [
+            0.3181203007518797,
+            0.06082706766917293,
+            -0.02022556390977444
+          ],
+          "relativePosition": [
+            0.28799999999999837,
+            0.059599999999999514,
+            0.019799999999999582
+          ],
+          "relativeVelocity": [
+            0.32999999999999996,
+            0.041,
+            0.012999999999999998
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 80,
+          "activeSamples": 0,
+          "minRadius": 0.09806265818556992,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.736890526760486e-16,
+          "galileanPosition": 7.507010981855443e-15,
+          "galileanVelocity": 1.249000902703301e-16,
+          "galileanLedger": 0,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 3.779249566045467e-14,
+          "velocityError": 5.553824967135427e-17,
+          "workError": 0,
+          "proxyIntegralError": 0
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "minor-ratio",
+        "x": [
+          -0.28,
+          0.03,
+          0.014
+        ],
+        "v": [
+          0.83,
+          -0.01,
+          0.02
+        ],
+        "T": 0.75,
+        "q": 0.08
+      },
+      "straight": {
+        "closestTime": 0.33713373948360903,
+        "closestRadius": 0.03375464811280976,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          0.05203431566975428,
+          0.1029921842276114,
+          0.08199234416267805
+        ],
+        "relativeVelocity": [
+          0.28920177231034966,
+          0.1477010337085764,
+          0.12477018606205008
+        ],
+        "energyLoss": 0.021051079266815254,
+        "work": 0.02105107926681689,
+        "rawProxyIntegral": 0.03373006397379095,
+        "insideTime": 0.674713134765625,
+        "activeTime": 0.3099365234375,
+        "earliest": 0.07525634765625,
+        "latest": 0.38525390625,
+        "minRadius": 0.08056364639719342,
+        "contactMin": 0.08124443784988086,
+        "energyResidual": 1.6341095143701523e-15
+      },
+      "ref": {
+        "relativePosition": [
+          0.05203431925530799,
+          0.10299218317057758,
+          0.08199234345911151
+        ],
+        "relativeVelocity": [
+          0.2892017788819315,
+          0.1477010306632321,
+          0.12477018390919348
+        ],
+        "energyLoss": 0.02105107917925227,
+        "work": 0.021051079179252384,
+        "rawProxyIntegral": 0.03373004806491291,
+        "insideTime": 0.6746902465820312,
+        "activeTime": 0.309906005859375,
+        "earliest": 0.0753021240234375,
+        "latest": 0.38525390625,
+        "minRadius": 0.08056364427868444,
+        "contactMin": 0.08124443713707462,
+        "energyResidual": 1.1449174941446927e-16
+      },
+      "active": true,
+      "referencePositionResidual": 3.80375101936989e-9,
+      "referenceVelocityResidual": 7.556096963183145e-9,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            0.16712962962962963,
+            -0.17916666666666667,
+            0.06535185185185186
+          ],
+          "b": [
+            0.5096296296296297,
+            -0.1566666666666667,
+            0.09435185185185185
+          ],
+          "av": [
+            0.00851851851851853,
+            0.03074074074074074,
+            -0.03148148148148148
+          ],
+          "bv": [
+            0.8385185185185184,
+            0.02074074074074074,
+            -0.011481481481481481
+          ],
+          "relativePosition": [
+            0.3425,
+            0.022499999999999964,
+            0.028999999999999998
+          ],
+          "relativeVelocity": [
+            0.83,
+            -0.009999999999999998,
+            0.019999999999999997
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.046128895499458894,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 4.336808689942018e-19,
+          "galileanPosition": 8.777083671441753e-17,
+          "galileanVelocity": 1.4304896245381993e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.30603511515401566,
+          "velocityError": 0.5729826546005378,
+          "workError": 0.021051079179252384,
+          "proxyIntegralError": 0.03373004806491291
+        },
+        {
+          "n": 2,
+          "a": [
+            0.1947234083343329,
+            -0.18540646587124782,
+            0.0614138452427384
+          ],
+          "b": [
+            0.1647073958208382,
+            -0.07866917660940242,
+            0.1435769344657698
+          ],
+          "av": [
+            0.05757412510465775,
+            0.01964776437704093,
+            -0.03848238211990537
+          ],
+          "bv": [
+            0.2253234361917782,
+            0.15940294528698834,
+            0.07602977649881715
+          ],
+          "relativePosition": [
+            -0.0300160125134947,
+            0.10673728926184539,
+            0.0821630892230314
+          ],
+          "relativeVelocity": [
+            0.16774931108712043,
+            0.1397551809099474,
+            0.11451215861872252
+          ],
+          "energyLoss": 0.023282060132114996,
+          "work": 0.02328206013211499,
+          "stockTally": 0.42608609330237013,
+          "rawProxyIntegral": 0.1597822849883888,
+          "insideSamples": 2,
+          "activeSamples": 1,
+          "minRadius": 0.1180997892460497,
+          "firstActive": 0.1875,
+          "lastActive": 0.1875,
+          "maxKickEnergyResid": 6.938893903907228e-18,
+          "energyResidual": 6.938893903907228e-18,
+          "momentumResidual": 0,
+          "angularResidual": 3.705370968959021e-18,
+          "galileanPosition": 2.5626980138831173e-16,
+          "galileanVelocity": 2.8202997483103253e-16,
+          "galileanLedger": 1.3877787807814457e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.08213593560142442,
+          "velocityError": 0.12214362670484012,
+          "workError": 0.0022309809528626053,
+          "proxyIntegralError": 0.1260522369234759
+        },
+        {
+          "n": 4,
+          "a": [
+            0.18814183087278605,
+            -0.18671146094169266,
+            0.060176633367869437
+          ],
+          "b": [
+            0.24697711409017514,
+            -0.06235673822884228,
+            0.15904208290163196
+          ],
+          "av": [
+            0.049811289740068695,
+            0.015153051340991494,
+            -0.04224452947965954
+          ],
+          "bv": [
+            0.3223588782491415,
+            0.2155868582376063,
+            0.1230566184957443
+          ],
+          "relativePosition": [
+            0.058835283217389095,
+            0.12435472271285039,
+            0.09886544953376253
+          ],
+          "relativeVelocity": [
+            0.2725475885090728,
+            0.2004338068966148,
+            0.16530114797540385
+          ],
+          "energyLoss": 0.020282208575141975,
+          "work": 0.02028220857514197,
+          "stockTally": 0.4632544346696559,
+          "rawProxyIntegral": 0.08686020650056048,
+          "insideSamples": 4,
+          "activeSamples": 2,
+          "minRadius": 0.0783040880779178,
+          "firstActive": 0.09375,
+          "lastActive": 0.28125,
+          "maxKickEnergyResid": 2.6020852139652106e-18,
+          "energyResidual": 3.469446951953614e-18,
+          "momentumResidual": 1.5515838457795457e-17,
+          "angularResidual": 7.269816092100959e-18,
+          "galileanPosition": 4.527329172165544e-16,
+          "galileanVelocity": 9.39188966358397e-16,
+          "galileanLedger": 1.3877787807814457e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.02805909683356042,
+          "velocityError": 0.06856286746039629,
+          "workError": 0.0007688706041104124,
+          "proxyIntegralError": 0.05313015843564757
+        },
+        {
+          "n": 8,
+          "a": [
+            0.18903516201729412,
+            -0.18528445125328444,
+            0.06131845110005614
+          ],
+          "b": [
+            0.23581047478382458,
+            -0.08019435933394503,
+            0.14476936124929843
+          ],
+          "av": [
+            0.049388293311722405,
+            0.018689565453273202,
+            -0.039503092572124913
+          ],
+          "bv": [
+            0.32764633360347006,
+            0.17138043183408494,
+            0.08878865715156148
+          ],
+          "relativePosition": [
+            0.046775312766530464,
+            0.1050900919193394,
+            0.08345091014924229
+          ],
+          "relativeVelocity": [
+            0.27825804029174767,
+            0.15269086638081175,
+            0.1282917497236864
+          ],
+          "energyLoss": 0.021192562566285492,
+          "work": 0.021192562566285485,
+          "stockTally": 0.5618195039754241,
+          "rawProxyIntegral": 0.052670578497696005,
+          "insideSamples": 7,
+          "activeSamples": 3,
+          "minRadius": 0.08195564329433341,
+          "firstActive": 0.140625,
+          "lastActive": 0.328125,
+          "maxKickEnergyResid": 3.469446951953614e-18,
+          "energyResidual": 6.938893903907228e-18,
+          "momentumResidual": 1.3877787807814457e-17,
+          "angularResidual": 1.939479807224432e-18,
+          "galileanPosition": 1.101886738821338e-15,
+          "galileanVelocity": 5.087681048627601e-16,
+          "galileanLedger": 1.3877787807814457e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.005846861308145988,
+          "velocityError": 0.01253256959304506,
+          "workError": 0.0001414833870331013,
+          "proxyIntegralError": 0.018940530432783098
+        },
+        {
+          "n": 16,
+          "a": [
+            0.1886515281977095,
+            -0.18517281284265485,
+            0.06139259247582757
+          ],
+          "b": [
+            0.2406058975286319,
+            -0.0815898394668143,
+            0.143842594052156
+          ],
+          "av": [
+            0.04865663283078789,
+            0.01895622440246328,
+            -0.03931981481876921
+          ],
+          "bv": [
+            0.3367920896151515,
+            0.16804719496920897,
+            0.08649768523461508
+          ],
+          "relativePosition": [
+            0.0519543693309224,
+            0.10358297337584055,
+            0.08245000157632842
+          ],
+          "relativeVelocity": [
+            0.2881354567843636,
+            0.1490909705667457,
+            0.1258175000533843
+          ],
+          "energyLoss": 0.021048881397016612,
+          "work": 0.02104888139701661,
+          "stockTally": 0.9000061066825443,
+          "rawProxyIntegral": 0.042187786250744264,
+          "insideSamples": 14,
+          "activeSamples": 6,
+          "minRadius": 0.08070625803979027,
+          "firstActive": 0.1171875,
+          "lastActive": 0.3515625,
+          "maxKickEnergyResid": 7.806255641895632e-18,
+          "energyResidual": 3.469446951953614e-18,
+          "momentumResidual": 0,
+          "angularResidual": 5.364336092018247e-18,
+          "galileanPosition": 1.8843664819951418e-15,
+          "galileanVelocity": 8.38659415788208e-16,
+          "galileanLedger": 2.7755575615628914e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0007515823370053699,
+          "velocityError": 0.0020410406309095733,
+          "workError": 0.0000021977822357750754,
+          "proxyIntegralError": 0.008457738185831357
+        },
+        {
+          "n": 32,
+          "a": [
+            0.1886543074322101,
+            -0.18512570483872295,
+            0.061429391410725495
+          ],
+          "b": [
+            0.2405711570973707,
+            -0.0821786895159683,
+            0.14338260736593106
+          ],
+          "av": [
+            0.04858620022141559,
+            0.01907002754313751,
+            -0.039233499436349496
+          ],
+          "bv": [
+            0.33767249723230514,
+            0.16662465571078108,
+            0.08541874295436881
+          ],
+          "relativePosition": [
+            0.05191684966516061,
+            0.10294701532275466,
+            0.08195321595520556
+          ],
+          "relativeVelocity": [
+            0.28908629701088956,
+            0.1475546281676436,
+            0.12465224239071832
+          ],
+          "energyLoss": 0.021056243076066884,
+          "work": 0.021056243076066877,
+          "stockTally": 1.6101088744754937,
+          "rawProxyIntegral": 0.03773692674551938,
+          "insideSamples": 29,
+          "activeSamples": 13,
+          "minRadius": 0.08063287543846709,
+          "firstActive": 0.08203125,
+          "lastActive": 0.36328125,
+          "maxKickEnergyResid": 6.451002926288751e-18,
+          "energyResidual": 6.938893903907228e-18,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 1.8193933307329566e-17,
+          "galileanPosition": 4.1781591881969726e-15,
+          "galileanVelocity": 2.0733247781937857e-15,
+          "galileanLedger": 4.85722573273506e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0001317960570284968,
+          "velocityError": 0.0002206353440274583,
+          "workError": 0.000005163896814493196,
+          "proxyIntegralError": 0.004006878680606472
+        },
+        {
+          "n": 64,
+          "a": [
+            0.1886450925819073,
+            -0.18513234892297414,
+            0.06142390588493272
+          ],
+          "b": [
+            0.24068634272615508,
+            -0.08209563846282922,
+            0.1434511764383454
+          ],
+          "av": [
+            0.04858200376963971,
+            0.019050938676382644,
+            -0.03924851371959986
+          ],
+          "bv": [
+            0.3377249528795037,
+            0.1668632665452169,
+            0.08560642149499834
+          ],
+          "relativePosition": [
+            0.05204125014424779,
+            0.10303671046014493,
+            0.08202727055341269
+          ],
+          "relativeVelocity": [
+            0.289142949109864,
+            0.14781232786883428,
+            0.1248549352145982
+          ],
+          "energyLoss": 0.02105033762454094,
+          "work": 0.02105033762454094,
+          "stockTally": 3.045742851650929,
+          "rawProxyIntegral": 0.03569229904278432,
+          "insideSamples": 58,
+          "activeSamples": 27,
+          "minRadius": 0.08055742621184202,
+          "firstActive": 0.076171875,
+          "lastActive": 0.380859375,
+          "maxKickEnergyResid": 7.697835424647081e-18,
+          "energyResidual": 0,
+          "momentumResidual": 1.5515838457795457e-17,
+          "angularResidual": 3.101045659968097e-17,
+          "galileanPosition": 5.150379685326968e-15,
+          "galileanVelocity": 2.165824317101817e-15,
+          "galileanLedger": 5.898059818321144e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.000057014196951581,
+          "velocityError": 0.000151758999153836,
+          "workError": 7.415547114454635e-7,
+          "proxyIntegralError": 0.0019622509778714145
+        },
+        {
+          "n": 128,
+          "a": [
+            0.18864704872890586,
+            -0.18512941316975112,
+            0.06142625888127992
+          ],
+          "b": [
+            0.24066189088865836,
+            -0.08213233537810483,
+            0.14342176398400905
+          ],
+          "av": [
+            0.04858027280440423,
+            0.01905827168607712,
+            -0.039242857904547165
+          ],
+          "bv": [
+            0.3377465899449467,
+            0.166771603924036,
+            0.08553572380683974
+          ],
+          "relativePosition": [
+            0.052014842159752495,
+            0.1029970777916463,
+            0.08199550510272913
+          ],
+          "relativeVelocity": [
+            0.2891663171405425,
+            0.14771333223795888,
+            0.12477858171138691
+          ],
+          "energyLoss": 0.02105162659468994,
+          "work": 0.021051626594689923,
+          "stockTally": 5.922974767367617,
+          "rawProxyIntegral": 0.034704930277544635,
+          "insideSamples": 115,
+          "activeSamples": 53,
+          "minRadius": 0.0805726538372743,
+          "firstActive": 0.0791015625,
+          "lastActive": 0.3837890625,
+          "maxKickEnergyResid": 6.735605996566196e-18,
+          "energyResidual": 1.734723475976807e-17,
+          "momentumResidual": 3.1031676915590914e-17,
+          "angularResidual": 9.91110237701106e-17,
+          "galileanPosition": 1.2739070322443962e-14,
+          "galileanVelocity": 1.8580176062982073e-15,
+          "galileanLedger": 2.7755575615628914e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.000020330040753750184,
+          "velocityError": 0.000038462799232250747,
+          "workError": 5.474154375385842e-7,
+          "proxyIntegralError": 0.000974882212631728
+        }
+      ]
+    },
+    {
+      "f": {
+        "id": "intragalaxy-oblique",
+        "x": [
+          -0.32,
+          0.065,
+          -0.016
+        ],
+        "v": [
+          0.85,
+          0.14,
+          0.012
+        ],
+        "T": 0.9,
+        "q": 1,
+        "intra": true
+      },
+      "straight": {
+        "closestTime": 0.3544548692882665,
+        "closestRadius": 0.11673371205102413,
+        "hasGeometryContact": true
+      },
+      "control": {
+        "relativePosition": [
+          0.4065845803220764,
+          0.22017498364924615,
+          -0.009205621267809317
+        ],
+        "relativeVelocity": [
+          0.7934874269878347,
+          0.18361759121268434,
+          0.006039223780784203
+        ],
+        "energyLoss": 0.019717452796400692,
+        "work": 0.01971745279640156,
+        "rawProxyIntegral": 0.005224442579644854,
+        "insideTime": 0.4383544921875146,
+        "activeTime": 0.16801757812499762,
+        "earliest": 0.13798828125,
+        "latest": 0.3060791015625,
+        "minRadius": 0.12347823338186319,
+        "contactMin": 0.12921103372917253,
+        "energyResidual": 8.673617379884035e-16
+      },
+      "ref": {
+        "relativePosition": [
+          0.40658458659198765,
+          0.22017497837842226,
+          -0.009205620564366197
+        ],
+        "relativeVelocity": [
+          0.7934874359393215,
+          0.18361758294191802,
+          0.0060392248578066314
+        ],
+        "energyLoss": 0.01971745000103145,
+        "work": 0.019717450001031197,
+        "rawProxyIntegral": 0.0052248009859883725,
+        "insideTime": 0.43835449218744166,
+        "activeTime": 0.16807250976563454,
+        "earliest": 0.13798828125,
+        "latest": 0.3060791015625,
+        "minRadius": 0.12347821934139308,
+        "contactMin": 0.12921103293708822,
+        "energyResidual": 2.5326962749261384e-16
+      },
+      "active": true,
+      "referencePositionResidual": 8.221204525775258e-9,
+      "referenceVelocityResidual": 1.2234977250813574e-8,
+      "rows": [
+        {
+          "n": 1,
+          "a": [
+            -0.019499999999999962,
+            -0.2685,
+            0.06560000000000002
+          ],
+          "b": [
+            0.4255,
+            -0.07749999999999999,
+            0.06039999999999998
+          ],
+          "av": [
+            -0.355,
+            -0.04000000000000001,
+            -0.036
+          ],
+          "bv": [
+            0.495,
+            0.1,
+            -0.024
+          ],
+          "relativePosition": [
+            0.44499999999999995,
+            0.19100000000000003,
+            -0.005200000000000038
+          ],
+          "relativeVelocity": [
+            0.85,
+            0.14,
+            0.011999999999999997
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 1,
+          "activeSamples": 0,
+          "minRadius": 0.14283770510617985,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 4.9065389333867974e-18,
+          "galileanPosition": 3.152427400121712e-16,
+          "galileanVelocity": 1.576213700060856e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.04840421827481122,
+          "velocityError": 0.07163584492907987,
+          "workError": 0.019717450001031197,
+          "proxyIntegralError": 0.0052248009859883725
+        },
+        {
+          "n": 2,
+          "a": [
+            0.039161835268729385,
+            -0.31246789983248446,
+            0.0716598245364979
+          ],
+          "b": [
+            0.36683816473127073,
+            -0.033532100167515524,
+            0.054340175463502116
+          ],
+          "av": [
+            -0.2680935773796602,
+            -0.10513762938145851,
+            -0.0270224821681513
+          ],
+          "bv": [
+            0.40809357737966023,
+            0.1651376293814585,
+            -0.0329775178318487
+          ],
+          "relativePosition": [
+            0.3276763294625413,
+            0.27893579966496895,
+            -0.017319649072995782
+          ],
+          "relativeVelocity": [
+            0.6761871547593205,
+            0.270275258762917,
+            -0.0059550356636974
+          ],
+          "energyLoss": 0.05298268844734427,
+          "work": 0.05298268844734425,
+          "stockTally": 0.05184857619427943,
+          "rawProxyIntegral": 0.023331859287425746,
+          "insideSamples": 1,
+          "activeSamples": 1,
+          "minRadius": 0.16144876122163343,
+          "firstActive": 0.225,
+          "lastActive": 0.225,
+          "maxKickEnergyResid": 2.0816681711721685e-17,
+          "energyResidual": 2.0816681711721685e-17,
+          "momentumResidual": 0,
+          "angularResidual": 2.8185920280518337e-17,
+          "galileanPosition": 2.622130794118103e-16,
+          "galileanVelocity": 1.4946834900704544e-16,
+          "galileanLedger": 4.85722573273506e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.09871770165535232,
+          "velocityError": 0.14633103235152264,
+          "workError": 0.03326523844631306,
+          "proxyIntegralError": 0.018107058301437374
+        },
+        {
+          "n": 4,
+          "a": [
+            -0.019500000000000017,
+            -0.2685,
+            0.06560000000000002
+          ],
+          "b": [
+            0.4255,
+            -0.0775,
+            0.06040000000000003
+          ],
+          "av": [
+            -0.355,
+            -0.04000000000000001,
+            -0.036
+          ],
+          "bv": [
+            0.495,
+            0.1,
+            -0.024
+          ],
+          "relativePosition": [
+            0.445,
+            0.191,
+            -0.005199999999999989
+          ],
+          "relativeVelocity": [
+            0.85,
+            0.14,
+            0.011999999999999997
+          ],
+          "energyLoss": 0,
+          "work": 0,
+          "stockTally": 0,
+          "rawProxyIntegral": 0,
+          "insideSamples": 2,
+          "activeSamples": 0,
+          "minRadius": 0.11764408453041746,
+          "firstActive": null,
+          "lastActive": null,
+          "maxKickEnergyResid": 0,
+          "energyResidual": 0,
+          "momentumResidual": 0,
+          "angularResidual": 1.3985787785349405e-17,
+          "galileanPosition": 3.48951172420846e-16,
+          "galileanVelocity": 1.576213700060856e-16,
+          "galileanLedger": 0,
+          "miss": true,
+          "falseContact": false,
+          "positionError": 0.04840421827481129,
+          "velocityError": 0.07163584492907987,
+          "workError": 0.019717450001031197,
+          "proxyIntegralError": 0.0052248009859883725
+        },
+        {
+          "n": 8,
+          "a": [
+            0.0009464249296112087,
+            -0.2849421614504413,
+            0.0678211264272238
+          ],
+          "b": [
+            0.4050535750703888,
+            -0.06105783854955849,
+            0.058178873572776284
+          ],
+          "av": [
+            -0.3249976932813826,
+            -0.06504605670632821,
+            -0.032651109647736244
+          ],
+          "bv": [
+            0.46499769328138263,
+            0.1250460567063282,
+            -0.02734889035226375
+          ],
+          "relativePosition": [
+            0.4041071501407776,
+            0.22388432290088284,
+            -0.00964225285444751
+          ],
+          "relativeVelocity": [
+            0.7899953865627652,
+            0.19009211341265642,
+            0.005302219295472494
+          ],
+          "energyLoss": 0.020497041024599927,
+          "work": 0.020497041024599903,
+          "stockTally": 0.057598155157438484,
+          "rawProxyIntegral": 0.00647979245521183,
+          "insideSamples": 4,
+          "activeSamples": 2,
+          "minRadius": 0.1283118047249004,
+          "firstActive": 0.16875,
+          "lastActive": 0.28125,
+          "maxKickEnergyResid": 4.5102810375396984e-17,
+          "energyResidual": 2.42861286636753e-17,
+          "momentumResidual": 0,
+          "angularResidual": 7.007939324928157e-17,
+          "galileanPosition": 8.356975206876119e-16,
+          "galileanVelocity": 3.3924379322146746e-16,
+          "galileanLedger": 3.469446951953614e-18,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.004481916544608376,
+          "velocityError": 0.007393046115353143,
+          "workError": 0.0007795910235687056,
+          "proxyIntegralError": 0.0012549914692234574
+        },
+        {
+          "n": 16,
+          "a": [
+            -0.0013177928025823321,
+            -0.2821424023819239,
+            0.06747966129918809
+          ],
+          "b": [
+            0.40731779280258257,
+            -0.06385759761807594,
+            0.05852033870081173
+          ],
+          "av": [
+            -0.3282283548501719,
+            -0.06030588619747439,
+            -0.03321103630544897
+          ],
+          "bv": [
+            0.4682283548501719,
+            0.12030588619747438,
+            -0.026788963694551034
+          ],
+          "relativePosition": [
+            0.4086355856051649,
+            0.21828480476384796,
+            -0.008959322598376354
+          ],
+          "relativeVelocity": [
+            0.7964567097003438,
+            0.18061177239494877,
+            0.006422072610897937
+          ],
+          "energyLoss": 0.018809713557259494,
+          "work": 0.0188097135572595,
+          "stockTally": 0.08838704960782537,
+          "rawProxyIntegral": 0.004971771540440178,
+          "insideSamples": 8,
+          "activeSamples": 3,
+          "minRadius": 0.12357014681434358,
+          "firstActive": 0.140625,
+          "lastActive": 0.253125,
+          "maxKickEnergyResid": 2.2551405187698492e-17,
+          "energyResidual": 6.938893903907228e-18,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 1.981233446089641e-16,
+          "galileanPosition": 8.035946181707789e-16,
+          "galileanVelocity": 3.0285708444981457e-16,
+          "galileanLedger": 1.0408340855860843e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0028000028452374133,
+          "velocityError": 0.004242411591797064,
+          "workError": 0.0009077364437716957,
+          "proxyIntegralError": 0.0002530294455481948
+        },
+        {
+          "n": 32,
+          "a": [
+            -0.00010680056629963804,
+            -0.28326873221496035,
+            0.06762608984215693
+          ],
+          "b": [
+            0.40610680056629905,
+            -0.0627312677850394,
+            0.0583739101578429
+          ],
+          "av": [
+            -0.3264708464302422,
+            -0.06209852916741268,
+            -0.03298311155967398
+          ],
+          "bv": [
+            0.4664708464302422,
+            0.12209852916741266,
+            -0.02701688844032601
+          ],
+          "relativePosition": [
+            0.4062136011325987,
+            0.22053746442992095,
+            -0.009252179684314028
+          ],
+          "relativeVelocity": [
+            0.7929416928604844,
+            0.18419705833482536,
+            0.005966223119347972
+          ],
+          "energyLoss": 0.01988082990150908,
+          "work": 0.01988082990150908,
+          "stockTally": 0.19384193898545152,
+          "rawProxyIntegral": 0.005451804533965824,
+          "insideSamples": 15,
+          "activeSamples": 6,
+          "minRadius": 0.12354289712230458,
+          "firstActive": 0.1546875,
+          "lastActive": 0.29531250000000003,
+          "maxKickEnergyResid": 5.204170427930421e-17,
+          "energyResidual": 0,
+          "momentumResidual": 1.3877787807814457e-17,
+          "angularResidual": 2.0816681711721683e-16,
+          "galileanPosition": 2.3733958897732165e-15,
+          "galileanVelocity": 6.190897317798224e-16,
+          "galileanLedger": 6.591949208711867e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.0005207629981665996,
+          "velocityError": 0.0007993475420001183,
+          "workError": 0.00016337990047788145,
+          "proxyIntegralError": 0.00022700354797745154
+        },
+        {
+          "n": 64,
+          "a": [
+            -0.0002644676265533925,
+            -0.2831130040875835,
+            0.06760613920702245
+          ],
+          "b": [
+            0.4062644676265532,
+            -0.06288699591241452,
+            0.058393860792977384
+          ],
+          "av": [
+            -0.3267032681399706,
+            -0.06184924844098037,
+            -0.033014444827573715
+          ],
+          "bv": [
+            0.4667032681399706,
+            0.12184924844098037,
+            -0.02698555517242629
+          ],
+          "relativePosition": [
+            0.4065289352531066,
+            0.22022600817516896,
+            -0.009212278414045066
+          ],
+          "relativeVelocity": [
+            0.7934065362799412,
+            0.18369849688196074,
+            0.006028889655147425
+          ],
+          "energyLoss": 0.01974214573027519,
+          "work": 0.019742145730275218,
+          "stockTally": 0.38011124548709857,
+          "rawProxyIntegral": 0.005345314389662325,
+          "insideSamples": 31,
+          "activeSamples": 12,
+          "minRadius": 0.12357743800864478,
+          "firstActive": 0.14765625000000002,
+          "lastActive": 0.30234375,
+          "maxKickEnergyResid": 4.0223900599212215e-17,
+          "energyResidual": 2.7755575615628914e-17,
+          "momentumResidual": 6.938893903907228e-18,
+          "angularResidual": 3.562439550904752e-16,
+          "galileanPosition": 5.557564547904682e-15,
+          "galileanVelocity": 5.288602614808909e-16,
+          "galileanLedger": 9.020562075079397e-17,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.00007579867174038724,
+          "velocityError": 0.00011488532106014511,
+          "workError": 0.000024695729244020997,
+          "proxyIntegralError": 0.00012051340367395282
+        },
+        {
+          "n": 128,
+          "a": [
+            -0.0003036485746523393,
+            -0.28307416470583135,
+            0.06760116770448159
+          ],
+          "b": [
+            0.4063036485746499,
+            -0.06292583529416894,
+            0.058398832295517344
+          ],
+          "av": [
+            -0.32676094181424975,
+            -0.061786986554007176,
+            -0.03302225942540653
+          ],
+          "bv": [
+            0.46676094181424976,
+            0.12178698655400713,
+            -0.026977740574593477
+          ],
+          "relativePosition": [
+            0.4066072971493022,
+            0.2201483294116624,
+            -0.009202335408964243
+          ],
+          "relativeVelocity": [
+            0.7935218836284995,
+            0.18357397310801432,
+            0.006044518850813051
+          ],
+          "energyLoss": 0.01970777009796959,
+          "work": 0.019707770097969587,
+          "stockTally": 0.7539456133618511,
+          "rawProxyIntegral": 0.005301180093950515,
+          "insideSamples": 62,
+          "activeSamples": 24,
+          "minRadius": 0.12348837490797641,
+          "firstActive": 0.144140625,
+          "lastActive": 0.305859375,
+          "maxKickEnergyResid": 4.141652298894627e-17,
+          "energyResidual": 3.469446951953614e-18,
+          "momentumResidual": 4.2207643840401616e-17,
+          "angularResidual": 7.367327918431029e-16,
+          "galileanPosition": 2.0475757679720417e-14,
+          "galileanVelocity": 2.043112505397954e-15,
+          "galileanLedger": 5.238864897449957e-16,
+          "miss": false,
+          "falseContact": false,
+          "positionError": 0.00003516715923871405,
+          "velocityError": 0.00005582550729520421,
+          "workError": 0.000009679903061610151,
+          "proxyIntegralError": 0.00007637910796214238
+        }
+      ]
+    }
+  ]
+}

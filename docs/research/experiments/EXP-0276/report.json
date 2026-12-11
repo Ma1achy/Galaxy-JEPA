@@ -1,0 +1,1657 @@
+{
+  "sources": [
+    "86724c2ce0e4fe40999a306e11311de658045d2c3ebac0b306e894064c1c318d",
+    "ec2ef6b8f3b6893c8f24076ea9ec3c050e914fca4ae439993247936ef82b726c",
+    "423a2632be5157a9270f270bc7c453ea3ec46972ad607a56ca862de27ed57cb4"
+  ],
+  "platform": "darwin",
+  "node": "v22.14.0",
+  "tier": {
+    "maxDt": 0.0035,
+    "maxPath": 0.005
+  },
+  "cutoff": 1e-10,
+  "summary": {
+    "mapped": {
+      "pass": true,
+      "sums": {
+        "forceNodes": 1096,
+        "candidateNodes": 1848,
+        "acceptedImpulses": 1091,
+        "loops": 253,
+        "freeSteps": 13,
+        "refinements": 34,
+        "depthHits": 0
+      },
+      "maxPosition": 0.000001957385034361592,
+      "maxVelocity": 0.000004191247551529193,
+      "maxAbsWork": 8.214420753605012e-7
+    },
+    "direct": {
+      "pass": true,
+      "sums": {
+        "forceNodes": 960,
+        "candidateNodes": 0,
+        "acceptedImpulses": 960,
+        "loops": 253,
+        "freeSteps": 13,
+        "refinements": 0,
+        "depthHits": 0
+      },
+      "maxPosition": 0.0000011538176181656727,
+      "maxVelocity": 0.000002472687459589472,
+      "maxAbsWork": 7.091115839519269e-7
+    }
+  },
+  "reports": [
+    {
+      "f": {
+        "id": "retrospective-0270-grazing",
+        "x": [
+          -0.35,
+          0.2198,
+          0
+        ],
+        "v": [
+          1.25,
+          0,
+          0
+        ],
+        "T": 0.57,
+        "q": 0.33,
+        "retro": true
+      },
+      "lo": {
+        "relativePosition": [
+          0.36249999993405724,
+          0.2198000016750214,
+          0
+        ],
+        "relativeVelocity": [
+          1.2499999997778943,
+          5.641122225626897e-9,
+          0
+        ],
+        "energyLoss": 6.888614240433585e-11,
+        "work": 6.888597896615351e-11,
+        "rawProxyIntegral": 5.779990445335604e-10,
+        "insideTime": 0.015006103515624918,
+        "activeTime": 0.0011828613281250002,
+        "earliest": 0.2724755859375,
+        "latest": 0.27372802734374996,
+        "minRadius": 0.21980000037797176,
+        "contactMin": 0.2199397759971594,
+        "energyResidual": 1.6343818234427263e-16
+      },
+      "hi": {
+        "relativePosition": [
+          0.36249999993401666,
+          0.2198000016743116,
+          0
+        ],
+        "relativeVelocity": [
+          1.2499999997779676,
+          5.639202378300833e-9,
+          0
+        ],
+        "energyLoss": 6.886341622249719e-11,
+        "work": 6.886351419991582e-11,
+        "rawProxyIntegral": 5.706502222144074e-10,
+        "insideTime": 0.015006103515624846,
+        "activeTime": 0.0011654663085937504,
+        "earliest": 0.27249298095703123,
+        "latest": 0.27367584228515623,
+        "minRadius": 0.2198000002459745,
+        "contactMin": 0.2199421108914063,
+        "energyResidual": 9.797741863331006e-17
+      },
+      "active": false,
+      "refPosition": 7.109523230725049e-13,
+      "refVelocity": 1.921245153521967e-12,
+      "mapped": {
+        "trial": {
+          "work": 6.886365181872573e-11,
+          "energyLoss": 6.886352599266843e-11,
+          "proxy": 5.742876867785619e-10,
+          "relativePosition": [
+            0.3624999999340711,
+            0.2198000016744195,
+            0
+          ],
+          "relativeVelocity": [
+            1.2499999997779672,
+            5.63923180721404e-9,
+            0
+          ],
+          "loops": 3,
+          "forceNodes": 24,
+          "candidateNodes": 66,
+          "freeSteps": 2,
+          "refinements": 5,
+          "depthHits": 0,
+          "mostNodes": 24,
+          "acceptedImpulses": 24,
+          "frozenBlockWork": 6.886374977526455e-11,
+          "weightResidual": 2.168404344971009e-19,
+          "capped": false,
+          "energyLedger": 1.258260573023535e-16,
+          "momentumLedger": 8.355534721610418e-17,
+          "angularLedger": 6.992893892674703e-18
+        },
+        "p": 1.2085063526315676e-13,
+        "v": 2.943226372137582e-14,
+        "workError": 1.376188099080672e-16,
+        "invariance": {
+          "p": 5.36049202688126e-16,
+          "v": 5.551115123125783e-16,
+          "work": 3.136048497341666e-22
+        },
+        "classified": false,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 6.886365512737107e-11,
+          "energyLoss": 6.886352599266843e-11,
+          "proxy": 5.742877061370959e-10,
+          "relativePosition": [
+            0.3624999999340711,
+            0.21980000167441963,
+            0
+          ],
+          "relativeVelocity": [
+            1.2499999997779672,
+            5.639232081300349e-9,
+            0
+          ],
+          "loops": 3,
+          "forceNodes": 4,
+          "candidateNodes": 0,
+          "freeSteps": 2,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 4,
+          "frozenBlockWork": null,
+          "weightResidual": 2.168404344971009e-19,
+          "capped": false,
+          "energyLedger": 1.2913470264382288e-16,
+          "momentumLedger": 2.7755575615628914e-17,
+          "angularLedger": 1.4225790221902088e-17
+        },
+        "p": 1.2097454137785902e-13,
+        "v": 2.970631911696648e-14,
+        "workError": 1.409274552495366e-16,
+        "invariance": {
+          "p": 4.775249788392736e-16,
+          "v": 9.155133597044475e-16,
+          "work": 4.263857563769435e-23
+        },
+        "classified": false,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-grazing-elevated",
+        "x": [
+          -0.415,
+          0,
+          0.21988
+        ],
+        "v": [
+          1.97,
+          0,
+          0
+        ],
+        "T": 0.465,
+        "q": 0.26
+      },
+      "lo": {
+        "relativePosition": [
+          0.5010499998903941,
+          0,
+          0.21988000390730658
+        ],
+        "relativeVelocity": [
+          1.9699999995746076,
+          0,
+          1.5175834941510615e-8
+        ],
+        "energyLoss": 1.7292533190215406e-10,
+        "work": 1.7292498159143296e-10,
+        "rawProxyIntegral": 7.383685860636991e-10,
+        "insideTime": 0.007379150390625025,
+        "activeTime": 0.0011352539062499999,
+        "earliest": 0.206956787109375,
+        "latest": 0.20814880371093752,
+        "minRadius": 0.21988000166426885,
+        "contactMin": 0.2199356401205368,
+        "energyResidual": 3.50310721099496e-16
+      },
+      "hi": {
+        "relativePosition": [
+          0.5010499998902765,
+          0,
+          0.21988000390680146
+        ],
+        "relativeVelocity": [
+          1.9699999995746922,
+          0,
+          1.5173155248203797e-8
+        ],
+        "energyLoss": 1.7289096785615376e-10,
+        "work": 1.728906912702971e-10,
+        "rawProxyIntegral": 7.448556980310375e-10,
+        "insideTime": 0.007374420166015671,
+        "activeTime": 0.001135253906250001,
+        "earliest": 0.20697097778320314,
+        "latest": 0.20812042236328127,
+        "minRadius": 0.21988000005126246,
+        "contactMin": 0.21993690479553205,
+        "energyResidual": 2.7658585664427956e-16
+      },
+      "active": true,
+      "refPosition": 5.186263527026615e-13,
+      "refVelocity": 2.681028386360004e-12,
+      "mapped": {
+        "trial": {
+          "work": 1.728875705992997e-10,
+          "energyLoss": 1.728878706863668e-10,
+          "proxy": 7.458415153572489e-10,
+          "relativePosition": [
+            0.5010499998904899,
+            0,
+            0.2198800039065409
+          ],
+          "relativeVelocity": [
+            1.9699999995747,
+            0,
+            1.517287916488752e-8
+          ],
+          "loops": 3,
+          "forceNodes": 24,
+          "candidateNodes": 66,
+          "freeSteps": 2,
+          "refinements": 5,
+          "depthHits": 0,
+          "mostNodes": 24,
+          "acceptedImpulses": 24,
+          "frozenBlockWork": 1.7288784306306956e-10,
+          "weightResidual": 2.168404344971009e-19,
+          "capped": false,
+          "energyLedger": 3.000870670848066e-16,
+          "momentumLedger": 6.938893903907228e-18,
+          "angularLedger": 6.986974323117931e-17
+        },
+        "p": 3.367929389446417e-13,
+        "v": 2.761926767485294e-13,
+        "workError": -3.1206709974015325e-15,
+        "invariance": {
+          "p": 3.9642891350404605e-16,
+          "v": 1.4895568567508486e-15,
+          "work": 3.675525353091094e-22
+        },
+        "classified": true,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 1.7288757930274993e-10,
+          "energyLoss": 1.7288764864176187e-10,
+          "proxy": 7.458415768414084e-10,
+          "relativePosition": [
+            0.50104999989049,
+            0,
+            0.21988000390654128
+          ],
+          "relativeVelocity": [
+            1.9699999995747006,
+            0,
+            1.5172879990615895e-8
+          ],
+          "loops": 3,
+          "forceNodes": 4,
+          "candidateNodes": 0,
+          "freeSteps": 2,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 4,
+          "frozenBlockWork": null,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 6.933901194241284e-17,
+          "momentumLedger": 5.551115123125783e-17,
+          "angularLedger": 1.5540063044689707e-17
+        },
+        "p": 3.3656280979987623e-13,
+        "v": 2.7538688130431833e-13,
+        "workError": -3.11196754718417e-15,
+        "invariance": {
+          "p": 2.355138688025663e-16,
+          "v": 6.322489992239791e-16,
+          "work": 4.926894523518971e-23
+        },
+        "classified": true,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-grazing-low-loss",
+        "x": [
+          0.345,
+          -0.219931,
+          0.0012
+        ],
+        "v": [
+          -1.918,
+          0,
+          0
+        ],
+        "T": 0.395,
+        "q": 0.71
+      },
+      "lo": {
+        "relativePosition": [
+          -0.4126100000000192,
+          -0.21993100000238286,
+          0.0012000000000127373
+        ],
+        "relativeVelocity": [
+          -1.9179999999997408,
+          -1.0808468114550733e-11,
+          5.897377694577336e-14
+        ],
+        "energyLoss": 2.0642227368612456e-13,
+        "work": 2.0625281909861032e-13,
+        "rawProxyIntegral": 5.085521517407531e-12,
+        "insideTime": 0.0056254069010416765,
+        "activeTime": 0.00012858072916666665,
+        "earliest": 0.1770556640625,
+        "latest": 0.1772003173828125,
+        "minRadius": 0.21993427799176585,
+        "contactMin": 0.21999408973735812,
+        "energyResidual": 1.6945458751424208e-16
+      },
+      "hi": {
+        "relativePosition": [
+          -0.41261000000009385,
+          -0.2199310000025082,
+          0.0012000000000117574
+        ],
+        "relativeVelocity": [
+          -1.9179999999997424,
+          -1.0746733222694012e-11,
+          5.863693552629147e-14
+        ],
+        "energyLoss": 2.0513155826334397e-13,
+        "work": 2.0506313201286096e-13,
+        "rawProxyIntegral": 4.622117715383819e-12,
+        "insideTime": 0.005605316162109406,
+        "activeTime": 0.00011652628580729167,
+        "earliest": 0.1770677185058594,
+        "latest": 0.17718826293945314,
+        "minRadius": 0.21993427374939137,
+        "contactMin": 0.21999463007038106,
+        "energyResidual": 6.84262504830141e-17
+      },
+      "active": false,
+      "refPosition": 1.4589932215596987e-13,
+      "refVelocity": 6.1755374027085e-14,
+      "mapped": {
+        "trial": {
+          "work": 2.0439344046391197e-13,
+          "energyLoss": 2.042810365310288e-13,
+          "proxy": 4.4322475568739e-12,
+          "relativePosition": [
+            -0.412609999999944,
+            -0.2199310000023338,
+            0.0012000000000127187
+          ],
+          "relativeVelocity": [
+            -1.917999999999743,
+            -1.0711723175127474e-11,
+            5.844630335261058e-14
+          ],
+          "loops": 3,
+          "forceNodes": 4,
+          "candidateNodes": 6,
+          "freeSteps": 2,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 4,
+          "frozenBlockWork": 2.043934428104401e-13,
+          "weightResidual": 1.3552527156068805e-20,
+          "capped": false,
+          "energyLedger": 1.124039328831668e-16,
+          "momentumLedger": 1.1102230246251565e-16,
+          "angularLedger": 5.551115123125783e-17
+        },
+        "p": 2.2993322497689625e-13,
+        "v": 3.5016903139712695e-14,
+        "workError": -6.696915489489901e-16,
+        "invariance": {
+          "p": 1.798766884999431e-16,
+          "v": 2.306595211858756e-16,
+          "work": 8.871441387694114e-24
+        },
+        "classified": false,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 2.0506099838137494e-13,
+          "energyLoss": 2.049471703458039e-13,
+          "proxy": 4.432739871434315e-12,
+          "relativePosition": [
+            -0.4126099999999439,
+            -0.2199310000023414,
+            0.0012000000000127464
+          ],
+          "relativeVelocity": [
+            -1.9179999999997421,
+            -1.0746813161599533e-11,
+            5.863712293496803e-14
+          ],
+          "loops": 3,
+          "forceNodes": 4,
+          "candidateNodes": 0,
+          "freeSteps": 2,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 4,
+          "frozenBlockWork": null,
+          "weightResidual": 1.3552527156068805e-20,
+          "capped": false,
+          "energyLedger": 1.1382803557104229e-16,
+          "momentumLedger": 1.1102230246251565e-16,
+          "angularLedger": 3.470530984772429e-17
+        },
+        "p": 2.2429351528852854e-13,
+        "v": 2.359959116475056e-16,
+        "workError": -2.1336314860207084e-18,
+        "invariance": {
+          "p": 1.7554167342883506e-16,
+          "v": 2.4099548727191467e-16,
+          "work": 9.330268133719622e-25
+        },
+        "classified": false,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-grazing-geometric-only",
+        "x": [
+          -0.52,
+          0.21991,
+          0
+        ],
+        "v": [
+          1.44,
+          0,
+          0
+        ],
+        "T": 0.62,
+        "q": 0.27
+      },
+      "lo": {
+        "relativePosition": [
+          0.3728000000000434,
+          0.21991,
+          0
+        ],
+        "relativeVelocity": [
+          1.44,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.008728841145833326,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.21991000287294873,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "hi": {
+        "relativePosition": [
+          0.3727999999997862,
+          0.21991,
+          0
+        ],
+        "relativeVelocity": [
+          1.44,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.008741455078125047,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.21991000015666176,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "refPosition": 2.571831636544175e-13,
+      "refVelocity": 0,
+      "mapped": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            0.3727999999999999,
+            0.21991,
+            0
+          ],
+          "relativeVelocity": [
+            1.44,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": 0,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 8.673617379884035e-18
+        },
+        "p": 2.1371793224034263e-13,
+        "v": 0,
+        "workError": 0,
+        "invariance": {
+          "p": 4.200180744990277e-16,
+          "v": 2.220446049250313e-16,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            0.3727999999999999,
+            0.21991,
+            0
+          ],
+          "relativeVelocity": [
+            1.44,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": null,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 8.673617379884035e-18
+        },
+        "p": 2.1371793224034263e-13,
+        "v": 0,
+        "workError": 0,
+        "invariance": {
+          "p": 4.200180744990277e-16,
+          "v": 2.220446049250313e-16,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-exact-tangent",
+        "x": [
+          0.45,
+          0,
+          0.22
+        ],
+        "v": [
+          -2.31,
+          0,
+          0
+        ],
+        "T": 0.555,
+        "q": 0.53
+      },
+      "lo": {
+        "relativePosition": [
+          -0.8320499999998865,
+          0,
+          0.22
+        ],
+        "relativeVelocity": [
+          -2.31,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.2200000086795558,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "hi": {
+        "relativePosition": [
+          -0.8320500000002922,
+          0,
+          0.22
+        ],
+        "relativeVelocity": [
+          -2.31,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.2200000006151572,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "refPosition": 4.056754931980322e-13,
+      "refVelocity": 0,
+      "mapped": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            -0.83205,
+            0,
+            0.22000000000000003
+          ],
+          "relativeVelocity": [
+            -2.3099999999999996,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": 0,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 2.7755575615628914e-17
+        },
+        "p": 2.922107013995201e-13,
+        "v": 4.440892098500626e-16,
+        "workError": 0,
+        "invariance": {
+          "p": 2.5438405243138006e-16,
+          "v": 2.220446049250313e-16,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            -0.83205,
+            0,
+            0.22000000000000003
+          ],
+          "relativeVelocity": [
+            -2.3099999999999996,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": null,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 2.7755575615628914e-17
+        },
+        "p": 2.922107013995201e-13,
+        "v": 4.440892098500626e-16,
+        "workError": 0,
+        "invariance": {
+          "p": 2.5438405243138006e-16,
+          "v": 2.220446049250313e-16,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-quasi-sonic-active",
+        "x": [
+          0.153,
+          0,
+          0
+        ],
+        "v": [
+          -0.04500017,
+          0,
+          0
+        ],
+        "T": 0.37,
+        "q": 0.43
+      },
+      "lo": {
+        "relativePosition": [
+          0.1363499704344979,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          -0.045000026257547565,
+          0,
+          0
+        ],
+        "energyLoss": 1.9450507132195276e-9,
+        "work": 1.9450507149102046e-9,
+        "rawProxyIntegral": 0.00041045428758261797,
+        "insideTime": 0.36999999999992916,
+        "activeTime": 0.36999999999992916,
+        "earliest": 0,
+        "latest": 0.37,
+        "minRadius": 0.1363499704344979,
+        "contactMin": 0.1363499704344979,
+        "energyResidual": 1.690676935538971e-18
+      },
+      "hi": {
+        "relativePosition": [
+          0.13634997043449956,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          -0.04500002625754787,
+          0,
+          0
+        ],
+        "energyLoss": 1.9450507090464867e-9,
+        "work": 1.945050717192547e-9,
+        "rawProxyIntegral": 0.0004104542875826143,
+        "insideTime": 0.3700000000001954,
+        "activeTime": 0.3700000000001954,
+        "earliest": 0,
+        "latest": 0.37,
+        "minRadius": 0.13634997043449956,
+        "contactMin": 0.13634997043449956,
+        "energyResidual": 8.146060196761497e-18
+      },
+      "active": true,
+      "refPosition": 1.6653345369377348e-15,
+      "refVelocity": 3.0531133177191805e-16,
+      "mapped": {
+        "trial": {
+          "work": 1.945050713961729e-9,
+          "energyLoss": 1.9450507203130907e-9,
+          "proxy": 0.0004104542922057729,
+          "relativePosition": [
+            0.13634997043443753,
+            0,
+            0
+          ],
+          "relativeVelocity": [
+            -0.0450000262575474,
+            0,
+            0
+          ],
+          "loops": 106,
+          "forceNodes": 424,
+          "candidateNodes": 636,
+          "freeSteps": 0,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 424,
+          "frozenBlockWork": 1.961712902260004e-9,
+          "weightResidual": 4.336808689942018e-19,
+          "capped": false,
+          "energyLedger": 6.351361576881226e-18,
+          "momentumLedger": 6.938893903907228e-17,
+          "angularLedger": 1.1696204998299912e-16
+        },
+        "p": 6.203371150093062e-14,
+        "v": 4.718447854656915e-16,
+        "workError": -3.230817752941254e-18,
+        "invariance": {
+          "p": 1.0315407380583414e-15,
+          "v": 1.0420188057127693e-15,
+          "work": 2.084980946807382e-17
+        },
+        "classified": true,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 1.945050713880922e-9,
+          "energyLoss": 1.9450507151089202e-9,
+          "proxy": 0.00041045429087554835,
+          "relativePosition": [
+            0.13634997043446787,
+            0,
+            0
+          ],
+          "relativeVelocity": [
+            -0.0450000262575475,
+            0,
+            0
+          ],
+          "loops": 106,
+          "forceNodes": 424,
+          "candidateNodes": 0,
+          "freeSteps": 0,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 424,
+          "frozenBlockWork": null,
+          "weightResidual": 4.336808689942018e-19,
+          "capped": false,
+          "energyLedger": 1.2279984229911102e-18,
+          "momentumLedger": 1.3877787807814457e-17,
+          "angularLedger": 2.4182443466696156e-16
+        },
+        "p": 3.169686735304822e-14,
+        "v": 3.677613769070831e-16,
+        "workError": -3.3116250269815593e-18,
+        "invariance": {
+          "p": 1.8532952983321887e-15,
+          "v": 4.638690796298713e-16,
+          "work": 3.1177224763066764e-17
+        },
+        "classified": true,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-quasi-sonic-inactive",
+        "x": [
+          -0.113,
+          0,
+          0
+        ],
+        "v": [
+          0.0449999998,
+          0,
+          0
+        ],
+        "T": 0.365,
+        "q": 0.55
+      },
+      "lo": {
+        "relativePosition": [
+          -0.0965750000729604,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          0.0449999998,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.36499999999993693,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.0965750000729604,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "hi": {
+        "relativePosition": [
+          -0.0965750000729604,
+          0,
+          0
+        ],
+        "relativeVelocity": [
+          0.0449999998,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.3649999999998205,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.0965750000729604,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "refPosition": 0,
+      "refVelocity": 0,
+      "mapped": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            -0.09657500007300002,
+            0,
+            0
+          ],
+          "relativeVelocity": [
+            0.04499999980000001,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": 0,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 3.469446951953614e-18
+        },
+        "p": 3.9621084191310274e-14,
+        "v": 6.938893903907228e-18,
+        "workError": 0,
+        "invariance": {
+          "p": 9.126689985681993e-17,
+          "v": 1.0500451862475695e-16,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            -0.09657500007300002,
+            0,
+            0
+          ],
+          "relativeVelocity": [
+            0.04499999980000001,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": null,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 3.469446951953614e-18
+        },
+        "p": 3.9621084191310274e-14,
+        "v": 6.938893903907228e-18,
+        "workError": 0,
+        "invariance": {
+          "p": 9.126689985681993e-17,
+          "v": 1.0500451862475695e-16,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-backside-fast-crossing",
+        "x": [
+          1.06,
+          -0.074,
+          0.048
+        ],
+        "v": [
+          -5.71,
+          0.105,
+          0.016
+        ],
+        "T": 0.435,
+        "q": 0.23
+      },
+      "lo": {
+        "relativePosition": [
+          -1.2972796001625124,
+          -0.1133567082707982,
+          0.13194192458083615
+        ],
+        "relativeVelocity": [
+          -5.236488576949896,
+          -0.21764861479769593,
+          0.30823916512543553
+        ],
+        "energyLoss": 0.4723588612347618,
+        "work": 0.47235886123487464,
+        "rawProxyIntegral": 0.27123391516013845,
+        "insideTime": 0.07556213378906117,
+        "activeTime": 0.036515502929687665,
+        "earliest": 0.14953125,
+        "latest": 0.186064453125,
+        "minRadius": 0.08117253617041045,
+        "contactMin": 0.08117445151958909,
+        "energyResidual": 1.1285417045314716e-13
+      },
+      "hi": {
+        "relativePosition": [
+          -1.2972795862197712,
+          -0.11335678497431864,
+          0.13194199602701642
+        ],
+        "relativeVelocity": [
+          -5.236488523977082,
+          -0.21764892212252596,
+          0.30823945144479226
+        ],
+        "energyLoss": 0.47235888409410376,
+        "work": 0.47235888409409726,
+        "rawProxyIntegral": 0.2712339006113341,
+        "insideTime": 0.07557098388671132,
+        "activeTime": 0.03649337768554434,
+        "earliest": 0.14954452514648436,
+        "latest": 0.18605117797851561,
+        "minRadius": 0.08117253653042644,
+        "contactMin": 0.08117496052730085,
+        "energyResidual": 6.494804694057166e-15
+      },
+      "active": true,
+      "refPosition": 1.0574680494251632e-7,
+      "refVelocity": 4.2335971026003335e-7,
+      "mapped": {
+        "trial": {
+          "work": 0.4723597055361726,
+          "energyLoss": 0.47235970553616413,
+          "proxy": 0.27178339123086676,
+          "relativePosition": [
+            -1.29727933480242,
+            -0.11335721129537593,
+            0.13194238965176927
+          ],
+          "relativeVelocity": [
+            -5.236487524362129,
+            -0.217650597808777,
+            0.3082409983867642
+          ],
+          "loops": 43,
+          "forceNodes": 224,
+          "candidateNodes": 426,
+          "freeSteps": 2,
+          "refinements": 15,
+          "depthHits": 0,
+          "mostNodes": 28,
+          "acceptedImpulses": 224,
+          "frozenBlockWork": 0.47499444919925665,
+          "weightResidual": 2.168404344971009e-19,
+          "capped": false,
+          "energyLedger": 8.493206138382448e-15,
+          "momentumLedger": 2.2473876566261383e-16,
+          "angularLedger": 3.748269906095023e-16
+        },
+        "p": 6.323770824497764e-7,
+        "v": 0.000002490016853351091,
+        "workError": 8.214420753605012e-7,
+        "invariance": {
+          "p": 7.656716496459004e-16,
+          "v": 5.29309815580535e-15,
+          "work": 8.326672684688674e-16
+        },
+        "classified": true,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0.4723595932056812,
+          "energyLoss": 0.47235959320567966,
+          "proxy": 0.2716302537610146,
+          "relativePosition": [
+            -1.2972793657739148,
+            -0.11335713262983965,
+            0.1319423167111083
+          ],
+          "relativeVelocity": [
+            -5.236487668869347,
+            -0.2176502877050698,
+            0.30824071129908176
+          ],
+          "loops": 43,
+          "forceNodes": 164,
+          "candidateNodes": 0,
+          "freeSteps": 2,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 164,
+          "frozenBlockWork": null,
+          "weightResidual": 2.168404344971009e-19,
+          "capped": false,
+          "energyLedger": 1.5543122344752192e-15,
+          "momentumLedger": 1.3322856994638522e-15,
+          "angularLedger": 1.0843149236486871e-16
+        },
+        "p": 5.218227895497214e-7,
+        "v": 0.000002045301384401798,
+        "workError": 7.091115839519269e-7,
+        "invariance": {
+          "p": 9.742167503148516e-16,
+          "v": 4.413398360170397e-15,
+          "work": 6.106226635438361e-16
+        },
+        "classified": true,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-light-oblique",
+        "x": [
+          -0.31,
+          -0.081,
+          0.036
+        ],
+        "v": [
+          1.35,
+          0.034,
+          -0.046
+        ],
+        "T": 0.663,
+        "q": 0.085
+      },
+      "lo": {
+        "relativePosition": [
+          0.4129153994270859,
+          -0.19241838429642258,
+          0.056416688466474824
+        ],
+        "relativeVelocity": [
+          1.0146909510922364,
+          -0.2335470982753498,
+          0.05547263025141658
+        ],
+        "energyLoss": 0.028929488104098327,
+        "work": 0.02892948810409858,
+        "rawProxyIntegral": 0.0427479215002945,
+        "insideTime": 0.34194030761719274,
+        "activeTime": 0.15002209472656464,
+        "earliest": 0.0792330322265625,
+        "latest": 0.2292821044921875,
+        "minRadius": 0.10035220614554968,
+        "contactMin": 0.10044482187832045,
+        "energyResidual": 2.5326962749261384e-16
+      },
+      "hi": {
+        "relativePosition": [
+          0.41291540124496373,
+          -0.19241838205511713,
+          0.056416687641586985
+        ],
+        "relativeVelocity": [
+          1.0146909544788965,
+          -0.23354709331784598,
+          0.05547262844273959
+        ],
+        "energyLoss": 0.028929487933450394,
+        "work": 0.028929487933450168,
+        "rawProxyIntegral": 0.042747903342091706,
+        "insideTime": 0.34194030761717037,
+        "activeTime": 0.15002209472654773,
+        "earliest": 0.0792330322265625,
+        "latest": 0.22926187133789064,
+        "minRadius": 0.10035220594449018,
+        "contactMin": 0.10044572966676095,
+        "energyResidual": 2.255140518769849e-16
+      },
+      "active": true,
+      "refPosition": 3.0014279806868107e-9,
+      "refVelocity": 6.2703766227721286e-9,
+      "mapped": {
+        "trial": {
+          "work": 0.02892961207456868,
+          "energyLoss": 0.028929612074568768,
+          "proxy": 0.04300375195527095,
+          "relativePosition": [
+            0.4129142929768522,
+            -0.19241989714727706,
+            0.05641724225290376
+          ],
+          "relativeVelocity": [
+            1.0146885811968311,
+            -0.23355033737187064,
+            0.055473815961902276
+          ],
+          "loops": 45,
+          "forceNodes": 228,
+          "candidateNodes": 426,
+          "freeSteps": 2,
+          "refinements": 14,
+          "depthHits": 0,
+          "mostNodes": 24,
+          "acceptedImpulses": 223,
+          "frozenBlockWork": 0.0294106305150325,
+          "weightResidual": 4.336808689942018e-19,
+          "capped": false,
+          "energyLedger": 8.673617379884035e-17,
+          "momentumLedger": 4.443059973708341e-17,
+          "angularLedger": 4.860322466063819e-17
+        },
+        "p": 0.000001957385034361592,
+        "v": 0.000004191247551529193,
+        "workError": 1.2414111851336007e-7,
+        "invariance": {
+          "p": 2.4660325205473538e-15,
+          "v": 3.011479954295737e-15,
+          "work": 1.734723475976807e-16
+        },
+        "classified": true,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0.028929557795254773,
+          "energyLoss": 0.02892955779525471,
+          "proxy": 0.0429309734502397,
+          "relativePosition": [
+            0.4129147563785015,
+            -0.19241928063853705,
+            0.05641701626017946
+          ],
+          "relativeVelocity": [
+            1.014689590973934,
+            -0.2335490308276048,
+            0.055473336322266434
+          ],
+          "loops": 45,
+          "forceNodes": 172,
+          "candidateNodes": 0,
+          "freeSteps": 2,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 172,
+          "frozenBlockWork": null,
+          "weightResidual": 4.336808689942018e-19,
+          "capped": false,
+          "energyLedger": 6.245004513516506e-17,
+          "momentumLedger": 7.277573322931828e-17,
+          "angularLedger": 3.217432742277823e-17
+        },
+        "p": 0.0000011538176181656727,
+        "v": 0.000002472687459589472,
+        "workError": 6.986180460522018e-8,
+        "invariance": {
+          "p": 2.3501041044003297e-15,
+          "v": 3.6063294804347204e-15,
+          "work": 1.734723475976807e-16
+        },
+        "classified": true,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-intra-threshold-positive",
+        "x": [
+          -0.138,
+          0.003,
+          0.003
+        ],
+        "v": [
+          0.240275,
+          0,
+          0
+        ],
+        "T": 0.382,
+        "q": 1,
+        "intra": true
+      },
+      "lo": {
+        "relativePosition": [
+          -0.046230981225304855,
+          0.0030003883586604803,
+          0.0030003883586604803
+        ],
+        "relativeVelocity": [
+          0.24022506426619022,
+          0.0000012224208876263425,
+          0.0000012224208876263425
+        ],
+        "energyLoss": 0.00000599853007903807,
+        "work": 0.000005998530079029945,
+        "rawProxyIntegral": 0.0024479749302114455,
+        "insideTime": 0.3820000000000338,
+        "activeTime": 0.16665091959635314,
+        "earliest": 0,
+        "latest": 0.16665869140625,
+        "minRadius": 0.046425297905991515,
+        "contactMin": 0.09805319849479323,
+        "energyResidual": 8.124740030063249e-18
+      },
+      "hi": {
+        "relativePosition": [
+          -0.04623098122531802,
+          0.0030003883586604695,
+          0.0030003883586604695
+        ],
+        "relativeVelocity": [
+          0.2402250642663556,
+          0.0000012224208825829351,
+          0.0000012224208825829351
+        ],
+        "energyLoss": 0.000005998530059175486,
+        "work": 0.000005998530059257345,
+        "rawProxyIntegral": 0.0024479408128670345,
+        "insideTime": 0.38199999999974893,
+        "activeTime": 0.16664897664385062,
+        "earliest": 0,
+        "latest": 0.16665869140625,
+        "minRadius": 0.04642529790600463,
+        "contactMin": 0.0980531984947927,
+        "energyResidual": 8.185895808855009e-17
+      },
+      "active": true,
+      "refPosition": 1.3163090665945643e-14,
+      "refVelocity": 1.6552146258018214e-13,
+      "mapped": {
+        "trial": {
+          "work": 0.000005998542699517529,
+          "energyLoss": 0.000005998542699534731,
+          "proxy": 0.0024481822532795056,
+          "relativePosition": [
+            -0.04623098124127403,
+            0.0030003883593049396,
+            0.0030003883593051894
+          ],
+          "relativeVelocity": [
+            0.24022506416111797,
+            0.0000012224243599104345,
+            0.0000012224243599104345
+          ],
+          "loops": 49,
+          "forceNodes": 192,
+          "candidateNodes": 288,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 192,
+          "frozenBlockWork": 0.000006036983446034386,
+          "weightResidual": 4.336808689942018e-19,
+          "capped": false,
+          "energyLedger": 1.7202392125787586e-17,
+          "momentumLedger": 8.326672684688674e-17,
+          "angularLedger": 2.4548022812551268e-17
+        },
+        "p": 1.5982033586060944e-11,
+        "v": 1.0535246154763045e-10,
+        "workError": 1.2640260184069183e-11,
+        "invariance": {
+          "p": 8.746860410500613e-16,
+          "v": 1.5946930885965225e-15,
+          "work": 7.65412852456876e-17
+        },
+        "classified": true,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0.000005998537038609754,
+          "energyLoss": 0.000005998537038601204,
+          "proxy": 0.0024481818808413163,
+          "relativePosition": [
+            -0.04623098123395156,
+            0.003000388359015338,
+            0.003000388359015435
+          ],
+          "relativeVelocity": [
+            0.24022506420824816,
+            0.0000012224228067639342,
+            0.0000012224228067639342
+          ],
+          "loops": 49,
+          "forceNodes": 192,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 4,
+          "acceptedImpulses": 192,
+          "frozenBlockWork": null,
+          "weightResidual": 4.336808689942018e-19,
+          "capped": false,
+          "energyLedger": 8.549950569584908e-18,
+          "momentumLedger": 2.7755575615628914e-17,
+          "angularLedger": 6.254634441385502e-18
+        },
+        "p": 8.648116344233169e-12,
+        "v": 5.8171118339757984e-11,
+        "workError": 6.9793524089159075e-12,
+        "invariance": {
+          "p": 1.2674882643136247e-15,
+          "v": 1.4433066119497425e-15,
+          "work": 5.244828009398628e-17
+        },
+        "classified": true,
+        "pass": true
+      }
+    },
+    {
+      "f": {
+        "id": "held-intra-threshold-negative",
+        "x": [
+          0.158,
+          0.004,
+          0
+        ],
+        "v": [
+          -0.2399997,
+          0,
+          0
+        ],
+        "T": 0.425,
+        "q": 1,
+        "intra": true
+      },
+      "lo": {
+        "relativePosition": [
+          0.05600012750000003,
+          0.004,
+          0
+        ],
+        "relativeVelocity": [
+          -0.2399997,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.42500000000005606,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.05614280256645779,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "hi": {
+        "relativePosition": [
+          0.05600012750007387,
+          0.004,
+          0
+        ],
+        "relativeVelocity": [
+          -0.2399997,
+          0,
+          0
+        ],
+        "energyLoss": 0,
+        "work": 0,
+        "rawProxyIntegral": 0,
+        "insideTime": 0.42499999999977595,
+        "activeTime": 0,
+        "earliest": null,
+        "latest": null,
+        "minRadius": 0.056142802566531445,
+        "contactMin": null,
+        "energyResidual": 0
+      },
+      "active": false,
+      "refPosition": 7.383677003147682e-14,
+      "refVelocity": 0,
+      "mapped": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            0.056000127499999997,
+            0.0040000000000000036,
+            0
+          ],
+          "relativeVelocity": [
+            -0.23999970000000004,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": 0,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 0
+        },
+        "p": 7.387146458246938e-14,
+        "v": 2.7755575615628914e-17,
+        "workError": 0,
+        "invariance": {
+          "p": 2.4276213934271013e-16,
+          "v": 8.777083671441753e-17,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      },
+      "direct": {
+        "trial": {
+          "work": 0,
+          "energyLoss": 0,
+          "proxy": 0,
+          "relativePosition": [
+            0.056000127499999997,
+            0.0040000000000000036,
+            0
+          ],
+          "relativeVelocity": [
+            -0.23999970000000004,
+            0,
+            0
+          ],
+          "loops": 1,
+          "forceNodes": 0,
+          "candidateNodes": 0,
+          "freeSteps": 1,
+          "refinements": 0,
+          "depthHits": 0,
+          "mostNodes": 0,
+          "acceptedImpulses": 0,
+          "frozenBlockWork": null,
+          "weightResidual": 0,
+          "capped": false,
+          "energyLedger": 0,
+          "momentumLedger": 0,
+          "angularLedger": 0
+        },
+        "p": 7.387146458246938e-14,
+        "v": 2.7755575615628914e-17,
+        "workError": 0,
+        "invariance": {
+          "p": 2.4276213934271013e-16,
+          "v": 8.777083671441753e-17,
+          "work": 0
+        },
+        "classified": false,
+        "pass": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "replayed_absolute_drift": {
+    "force_l2": 1.8214596497756474e-17,
+    "particle_p95": 9.316439047864297e-16,
+    "net": 4.1006293783743336e-17,
+    "torque": 1.1791028669035522e-17,
+    "force_kernel_reduction": 0.0
+  },
+  "independent_compact_kernel_count": 8,
+  "complex_step_fixtures": 32,
+  "complex_step": {
+    "absGradient": 6.938893903907228e-17,
+    "maxGroupRotationForce": 4.85722573273506e-17,
+    "maxTranslationForce": 1.3877787807814457e-16
+  },
+  "summary": {
+    "monopole": {
+      "unequal knots": {
+        "0.18": {
+          "joint_pass": 1,
+          "max_mass_weighted_force_l2": 0.01132467918460409,
+          "max_particle_p95": 0.030794601268252005,
+          "kernel_reduction_range": [
+            0.0,
+            0.418746120422098
+          ]
+        },
+        "0.3": {
+          "joint_pass": 3,
+          "max_mass_weighted_force_l2": 0.022743379219091038,
+          "max_particle_p95": 0.06255708564548271,
+          "kernel_reduction_range": [
+            0.4615145872129113,
+            0.463935443823712
+          ]
+        }
+      },
+      "compact and diffuse": {
+        "0.18": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.0008471919530781047,
+          "max_particle_p95": 0.0009759890040024942,
+          "kernel_reduction_range": [
+            0.0,
+            0.013159528243327112
+          ]
+        },
+        "0.3": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.004886594237920711,
+          "max_particle_p95": 0.009937970743031915,
+          "kernel_reduction_range": [
+            0.007697082557417745,
+            0.04518932340161386
+          ]
+        }
+      },
+      "curved spine": {
+        "0.18": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.000689719244056968,
+          "max_particle_p95": 0.0018503666281635457,
+          "kernel_reduction_range": [
+            0.0,
+            0.003600248292985775
+          ]
+        },
+        "0.3": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.003139788805505383,
+          "max_particle_p95": 0.010770792245777289,
+          "kernel_reduction_range": [
+            0.0,
+            0.015642458100558643
+          ]
+        }
+      },
+      "inclined bridge": {
+        "0.18": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.0005331294119391628,
+          "max_particle_p95": 0.000405896555375351,
+          "kernel_reduction_range": [
+            6.244536030974857e-05,
+            0.001998251529911288
+          ]
+        },
+        "0.3": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.0019115168442689874,
+          "max_particle_p95": 0.005446388344570538,
+          "kernel_reduction_range": [
+            0.001436243287123773,
+            0.006306981391282607
+          ]
+        }
+      }
+    },
+    "quadratic": {
+      "unequal knots": {
+        "0.18": {
+          "joint_pass": 1,
+          "max_mass_weighted_force_l2": 0.0006562316977640095,
+          "max_particle_p95": 0.001710598366724584,
+          "kernel_reduction_range": [
+            0.0,
+            0.418746120422098
+          ]
+        },
+        "0.3": {
+          "joint_pass": 6,
+          "max_mass_weighted_force_l2": 0.002425066329443,
+          "max_particle_p95": 0.005838503322306344,
+          "kernel_reduction_range": [
+            0.4615145872129113,
+            0.463935443823712
+          ]
+        }
+      },
+      "compact and diffuse": {
+        "0.18": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 2.268154890720088e-05,
+          "max_particle_p95": 4.870556710686057e-05,
+          "kernel_reduction_range": [
+            0.0,
+            0.013159528243327112
+          ]
+        },
+        "0.3": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.000661000840302196,
+          "max_particle_p95": 0.0009537983088360422,
+          "kernel_reduction_range": [
+            0.007697082557417745,
+            0.04518932340161386
+          ]
+        }
+      },
+      "curved spine": {
+        "0.18": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 4.150951467986742e-05,
+          "max_particle_p95": 8.950234425096856e-05,
+          "kernel_reduction_range": [
+            0.0,
+            0.003600248292985775
+          ]
+        },
+        "0.3": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.00032105999301015436,
+          "max_particle_p95": 0.0010938773768123275,
+          "kernel_reduction_range": [
+            0.0,
+            0.015642458100558643
+          ]
+        }
+      },
+      "inclined bridge": {
+        "0.18": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 5.0148729132433096e-05,
+          "max_particle_p95": 2.8767552423768423e-05,
+          "kernel_reduction_range": [
+            6.244536030974857e-05,
+            0.001998251529911288
+          ]
+        },
+        "0.3": {
+          "joint_pass": 0,
+          "max_mass_weighted_force_l2": 0.0003205326970625914,
+          "max_particle_p95": 0.0009027309288486314,
+          "kernel_reduction_range": [
+            0.001436243287123773,
+            0.006306981391282607
+          ]
+        }
+      }
+    }
+  },
+  "local_torque": {
+    "exact": -6.496577542874731e-05,
+    "uniform": 0.0,
+    "quadratic": -7.067404275811094e-05
+  }
+}

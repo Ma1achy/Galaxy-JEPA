@@ -1,0 +1,25 @@
+diff -ru /private/tmp/rosse-exp0252.YZTVB4/stock/src/photometric/sim/merger-sim.ts /private/tmp/rosse-exp0273.Q25ygl/src/photometric/sim/merger-sim.ts
+--- /private/tmp/rosse-exp0252.YZTVB4/stock/src/photometric/sim/merger-sim.ts	2026-12-11 11:20:49
++++ /private/tmp/rosse-exp0273.Q25ygl/src/photometric/sim/merger-sim.ts	2026-12-11 11:43:04
+@@ -182,7 +182,6 @@
+   gasMeta: GalGasMeta[];
+   nSnapsChosen: number;
+   nSnapsFuture: number;
+-  snapSteps: number[];
+   coreSnaps: Float32Array;
+   posSnaps: Float32Array;
+   tanSnaps: Float32Array;
+@@ -1479,7 +1478,6 @@
+     gasMeta,
+     nSnapsChosen,
+     nSnapsFuture,
+-    snapSteps,
+     coreSnaps,
+     posSnaps,
+     tanSnaps,
+@@ -1828,4 +1826,4 @@
+   };
+ }
+
+-export { buildMergerSim as inspectPlaybackFixture };
++export { buildMergerSim as privateFixture };

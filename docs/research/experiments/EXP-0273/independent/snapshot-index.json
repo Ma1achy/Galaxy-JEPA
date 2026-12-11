@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Merger: long tails",
+    "mTime": 0,
+    "snap": 0,
+    "step": 0,
+    "masses": [
+      1,
+      0.96
+    ],
+    "massRatioParam": 0.96,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: long tails",
+    "mTime": 10,
+    "snap": 50,
+    "step": 247,
+    "masses": [
+      1,
+      0.96
+    ],
+    "massRatioParam": 0.96,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: long tails",
+    "mTime": 24,
+    "snap": 85,
+    "step": 526,
+    "masses": [
+      1,
+      0.96
+    ],
+    "massRatioParam": 0.96,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: the Mice",
+    "mTime": 0,
+    "snap": 0,
+    "step": 0,
+    "masses": [
+      1,
+      0.92
+    ],
+    "massRatioParam": 0.92,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: the Mice",
+    "mTime": 10,
+    "snap": 52,
+    "step": 208,
+    "masses": [
+      1,
+      0.92
+    ],
+    "massRatioParam": 0.92,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: the Mice",
+    "mTime": 24,
+    "snap": 87,
+    "step": 487,
+    "masses": [
+      1,
+      0.92
+    ],
+    "massRatioParam": 0.92,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: minor, a stream",
+    "mTime": 0,
+    "snap": 0,
+    "step": 0,
+    "masses": [
+      1,
+      0.18
+    ],
+    "massRatioParam": 0.18,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: minor, a stream",
+    "mTime": 10,
+    "snap": 60,
+    "step": 119,
+    "masses": [
+      1,
+      0.18
+    ],
+    "massRatioParam": 0.18,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  },
+  {
+    "name": "Merger: minor, a stream",
+    "mTime": 24,
+    "snap": 95,
+    "step": 398,
+    "masses": [
+      1,
+      0.18
+    ],
+    "massRatioParam": 0.18,
+    "progenitorCounts": [
+      400,
+      400
+    ],
+    "gasOffset": 3744
+  }
+]

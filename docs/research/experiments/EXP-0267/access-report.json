@@ -1,0 +1,66 @@
+{
+  "direct_HEAD": {
+    "request_method": "HEAD",
+    "request_url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-06-13T09:14:28.967",
+    "query_params": null,
+    "requested_range": null,
+    "bytes_read": 0,
+    "science_pixels_read": false,
+    "permission_status_for_science": "unverified",
+    "transport_error": "HTTPSConnectionPool(host='dataportal.eso.org', port=443): Read timed out. (read timeout=15)"
+  },
+  "direct_known_header_RANGE": {
+    "request_method": "GET",
+    "request_url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-06-13T09:14:28.967",
+    "query_params": null,
+    "requested_range": "bytes=0-2879",
+    "bytes_read": 0,
+    "science_pixels_read": false,
+    "permission_status_for_science": "unverified",
+    "status": 416,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "content-range": "bytes */-1",
+      "accept-ranges": "bytes",
+      "content-disposition": "attachment; filename=\"ADP.2017-06-13T09:14:28.967.fits\""
+    },
+    "blocker": "direct FITS response did not satisfy the exact uncompressed primary-header range guard"
+  },
+  "soda_OPTIONS": {
+    "request_method": "OPTIONS",
+    "request_url": "https://dataportal.eso.org/dataPortal/soda/sync",
+    "query_params": null,
+    "requested_range": null,
+    "bytes_read": 0,
+    "science_pixels_read": false,
+    "permission_status_for_science": "unverified",
+    "status": 200,
+    "headers": {
+      "allow": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS",
+      "content-length": "0"
+    },
+    "response_body_policy": "leave body unopened; never GET a SODA cutout"
+  },
+  "soda_planned_request_HEAD": {
+    "request_method": "HEAD",
+    "request_url": "https://dataportal.eso.org/dataPortal/soda/sync",
+    "query_params": {
+      "ID": "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967",
+      "CIRCLE": "4.711308322721476 -10.372470834230176 0.005555555555555556",
+      "BAND": "6.64583642578125e-07 6.677086425781251e-07"
+    },
+    "requested_range": "bytes=0-2879",
+    "bytes_read": 0,
+    "science_pixels_read": false,
+    "permission_status_for_science": "unverified",
+    "status": 206,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "content-range": "bytes 0-2879/8760960",
+      "content-length": "2880",
+      "accept-ranges": "bytes",
+      "content-disposition": "attachment; filename=\"ADP.2017-06-13T09:14:28.967_cut0.fits\""
+    },
+    "response_body_policy": "leave body unopened; never GET a SODA cutout"
+  }
+}
