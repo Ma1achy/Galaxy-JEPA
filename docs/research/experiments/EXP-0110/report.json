@@ -1,0 +1,216 @@
+{
+  "capture_manifest_sha256": "a4cb6385b96c6293f31a0cf2d423c578531cc1332d2807f9fec0ad707d102a0b",
+  "primary_band": "hst.acs.f814w",
+  "results": [
+    {
+      "root_slot": 3423,
+      "zoom": 4,
+      "projected_centre_x_y_px": [
+        639.5,
+        639.5
+      ],
+      "projected_radius_cutoff_x_y_px": [
+        23.249298215851343,
+        23.249298580827606
+      ],
+      "rounded_log2_diameter_px": 4.25,
+      "expected_shader_parent_fade": 0.8023201540195343,
+      "tracked_CPU_owner_descendants_positive": 0,
+      "tracked_CPU_owner_descendant_weighted_parent_Lr_fraction": 0,
+      "unchanged_note_CPU_owner_and_native_schedule_have_different_probe_histories": true,
+      "native_dynamic_points_total": 480,
+      "native_parent_nominal_F814W_sum": 133.90628704428673,
+      "native_parent_without_fade_F814W_sum": 166.89882650971413,
+      "native_flux_ratio_nominal_over_no_fade": 0.8023201231824891,
+      "native_relative_L1_against_expected_fade_times_no_fade": 6.862435917436997e-07,
+      "strong_support_pixel_ratio_p10_50_90": [
+        0.8023174292105196,
+        0.8023201298718626,
+        0.8023229363277825
+      ],
+      "nonzero_source_supported_pixels": 1696,
+      "analytic_q_support_pixels": 1696,
+      "q_support_zero_margin_pixels": 0,
+      "q_geometry_contributing_tile_count": 12,
+      "q_geometry_tiles_absent_from_admission": [],
+      "admitted_tiles_count": 16,
+      "capped_admitted_tiles_count": 0,
+      "L1_outside_predicted_padded_support_fraction": 0.0
+    },
+    {
+      "root_slot": 3423,
+      "zoom": 36,
+      "projected_centre_x_y_px": [
+        639.5,
+        639.5
+      ],
+      "projected_radius_cutoff_x_y_px": [
+        209.13700038066338,
+        209.13700132634304
+      ],
+      "rounded_log2_diameter_px": 7.375,
+      "expected_shader_parent_fade": 0.06000000000000005,
+      "tracked_CPU_owner_descendants_positive": 14,
+      "tracked_CPU_owner_descendant_weighted_parent_Lr_fraction": 0.020391945813231074,
+      "unchanged_note_CPU_owner_and_native_schedule_have_different_probe_histories": true,
+      "native_dynamic_points_total": 4109,
+      "native_parent_nominal_F814W_sum": 538.8748809844255,
+      "native_parent_without_fade_F814W_sum": 8981.23265619576,
+      "native_flux_ratio_nominal_over_no_fade": 0.06000010261538869,
+      "native_relative_L1_against_expected_fade_times_no_fade": 7.581946428866898e-06,
+      "strong_support_pixel_ratio_p10_50_90": [
+        0.05999699917119113,
+        0.06,
+        0.06000301522689582
+      ],
+      "nonzero_source_supported_pixels": 137166,
+      "analytic_q_support_pixels": 137408,
+      "q_support_zero_margin_pixels": 242,
+      "q_geometry_contributing_tile_count": 584,
+      "q_geometry_tiles_absent_from_admission": [],
+      "admitted_tiles_count": 704,
+      "capped_admitted_tiles_count": 0,
+      "L1_outside_predicted_padded_support_fraction": 0.0
+    },
+    {
+      "root_slot": 3364,
+      "zoom": 4,
+      "projected_centre_x_y_px": [
+        639.5,
+        639.5
+      ],
+      "projected_radius_cutoff_x_y_px": [
+        36.03198248246956,
+        35.83330995465106
+      ],
+      "rounded_log2_diameter_px": 4.875,
+      "expected_shader_parent_fade": 0.4187871548647635,
+      "tracked_CPU_owner_descendants_positive": 0,
+      "tracked_CPU_owner_descendant_weighted_parent_Lr_fraction": 0,
+      "unchanged_note_CPU_owner_and_native_schedule_have_different_probe_histories": true,
+      "native_dynamic_points_total": 439,
+      "native_parent_nominal_F814W_sum": 449.1906555593014,
+      "native_parent_without_fade_F814W_sum": 1072.5990357249975,
+      "native_flux_ratio_nominal_over_no_fade": 0.41878711484733133,
+      "native_relative_L1_against_expected_fade_times_no_fade": 5.957674098744384e-07,
+      "strong_support_pixel_ratio_p10_50_90": [
+        0.4187858926809525,
+        0.418787116697594,
+        0.41878813030147477
+      ],
+      "nonzero_source_supported_pixels": 4052,
+      "analytic_q_support_pixels": 4052,
+      "q_support_zero_margin_pixels": 0,
+      "q_geometry_contributing_tile_count": 24,
+      "q_geometry_tiles_absent_from_admission": [],
+      "admitted_tiles_count": 36,
+      "capped_admitted_tiles_count": 0,
+      "L1_outside_predicted_padded_support_fraction": 0.0
+    },
+    {
+      "root_slot": 3364,
+      "zoom": 36,
+      "projected_centre_x_y_px": [
+        639.5,
+        639.5
+      ],
+      "projected_radius_cutoff_x_y_px": [
+        324.2190398168606,
+        322.43059065740874
+      ],
+      "rounded_log2_diameter_px": 8.0,
+      "expected_shader_parent_fade": 0.06000000000000005,
+      "tracked_CPU_owner_descendants_positive": 4,
+      "tracked_CPU_owner_descendant_weighted_parent_Lr_fraction": 0.0033761912740511643,
+      "unchanged_note_CPU_owner_and_native_schedule_have_different_probe_histories": true,
+      "native_dynamic_points_total": 3010,
+      "native_parent_nominal_F814W_sum": 4326.356720395386,
+      "native_parent_without_fade_F814W_sum": 72105.95822342485,
+      "native_flux_ratio_nominal_over_no_fade": 0.05999998927952525,
+      "native_relative_L1_against_expected_fade_times_no_fade": 2.120416944245112e-06,
+      "strong_support_pixel_ratio_p10_50_90": [
+        0.059999372944523156,
+        0.06000000162677238,
+        0.06000063192959486
+      ],
+      "nonzero_source_supported_pixels": 328111,
+      "analytic_q_support_pixels": 328396,
+      "q_support_zero_margin_pixels": 285,
+      "q_geometry_contributing_tile_count": 1368,
+      "q_geometry_tiles_absent_from_admission": [],
+      "admitted_tiles_count": 1676,
+      "capped_admitted_tiles_count": 0,
+      "L1_outside_predicted_padded_support_fraction": 0.0
+    },
+    {
+      "root_slot": 3892,
+      "zoom": 4,
+      "projected_centre_x_y_px": [
+        639.5,
+        639.5
+      ],
+      "projected_radius_cutoff_x_y_px": [
+        49.6415596931668,
+        49.367791425320135
+      ],
+      "rounded_log2_diameter_px": 5.3125,
+      "expected_shader_parent_fade": 0.17801346937218265,
+      "tracked_CPU_owner_descendants_positive": 0,
+      "tracked_CPU_owner_descendant_weighted_parent_Lr_fraction": 0,
+      "unchanged_note_CPU_owner_and_native_schedule_have_different_probe_histories": true,
+      "native_dynamic_points_total": 479,
+      "native_parent_nominal_F814W_sum": 410.37002351880074,
+      "native_parent_without_fade_F814W_sum": 2305.2758597135544,
+      "native_flux_ratio_nominal_over_no_fade": 0.17801341292394912,
+      "native_relative_L1_against_expected_fade_times_no_fade": 8.799898534661218e-07,
+      "strong_support_pixel_ratio_p10_50_90": [
+        0.1780127491795563,
+        0.17801341799751202,
+        0.17801413871148167
+      ],
+      "nonzero_source_supported_pixels": 7687,
+      "analytic_q_support_pixels": 7692,
+      "q_support_zero_margin_pixels": 5,
+      "q_geometry_contributing_tile_count": 44,
+      "q_geometry_tiles_absent_from_admission": [],
+      "admitted_tiles_count": 64,
+      "capped_admitted_tiles_count": 0,
+      "L1_outside_predicted_padded_support_fraction": 0.0
+    },
+    {
+      "root_slot": 3892,
+      "zoom": 36,
+      "projected_centre_x_y_px": [
+        639.5,
+        639.5
+      ],
+      "projected_radius_cutoff_x_y_px": [
+        446.72405026896155,
+        444.25986044398996
+      ],
+      "rounded_log2_diameter_px": 8.5,
+      "expected_shader_parent_fade": 0.06000000000000005,
+      "tracked_CPU_owner_descendants_positive": 3,
+      "tracked_CPU_owner_descendant_weighted_parent_Lr_fraction": 0.0006369917460729845,
+      "unchanged_note_CPU_owner_and_native_schedule_have_different_probe_histories": true,
+      "native_dynamic_points_total": 7330,
+      "native_parent_nominal_F814W_sum": 10286.319459468126,
+      "native_parent_without_fade_F814W_sum": 171438.63980063796,
+      "native_flux_ratio_nominal_over_no_fade": 0.06000000624964039,
+      "native_relative_L1_against_expected_fade_times_no_fade": 1.301248411127695e-06,
+      "strong_support_pixel_ratio_p10_50_90": [
+        0.059999493667223604,
+        0.06000000195207023,
+        0.06000051736179988
+      ],
+      "nonzero_source_supported_pixels": 623162,
+      "analytic_q_support_pixels": 623468,
+      "q_support_zero_margin_pixels": 306,
+      "q_geometry_contributing_tile_count": 2540,
+      "q_geometry_tiles_absent_from_admission": [],
+      "admitted_tiles_count": 3044,
+      "capped_admitted_tiles_count": 0,
+      "L1_outside_predicted_padded_support_fraction": 0.0
+    }
+  ]
+}

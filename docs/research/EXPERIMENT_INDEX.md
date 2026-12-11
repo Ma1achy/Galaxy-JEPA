@@ -109,6 +109,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0107 | Isolated native young association profiles. | Six native F814W footprints match the tapered analytic width after resolution matching, with native-to-analytic flux ratios of 0.766–0.969. [Report](experiments/EXP-0107.md) |
 | EXP-0108 | Native F814W granulation and attenuation factorial. | Per-root controls identify granulation as the leading shape difference, with separate limits for transmittance and warp. [Report](experiments/EXP-0108.md) |
 | EXP-0109 | Young association refinement and luminosity ledger. | Scheduled parent and own children retain 6.06–8.04% of nominal r-band light at zoom 36. Conservative bookkeeping closes r-band with measured spectral limits. [Report](experiments/EXP-0109.md) |
+| EXP-0110 | Native young association fade at close zoom. | All three parent margins retain about 6% at zoom 36 with stock fade and identical tile admission. [Report](experiments/EXP-0110.md) |
 
 ## Other negative or invalid results from the takeover
 

@@ -1,0 +1,396 @@
+{
+  "seed": 628,
+  "macro_sha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+  "cap": 76000,
+  "scope": "literal orthographic scheduling with no view-dependent radiative, admission or profile factor except the documented parent unresolved fade",
+  "targets": [
+    {
+      "slot": 3423,
+      "anchor": 386,
+      "xyz": [
+        1.0626108646392822,
+        0.20962943136692047,
+        -0.010048883035779
+      ],
+      "parentLum": 0.9325331739142672,
+      "diameterScale": 0.008,
+      "rows": [
+        {
+          "zoom": 1,
+          "diameter_px": 4.704578386691552,
+          "kept_parent_fraction": 1,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 1,
+          "dynamic_count": 0,
+          "active_octree_levels": 0,
+          "dynamic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "zoom": 2,
+          "diameter_px": 9.351589767847024,
+          "kept_parent_fraction": 1,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 1,
+          "dynamic_count": 215,
+          "active_octree_levels": 1,
+          "dynamic_sha256": "d7047b0bf05b726de9941eb61fd5d2defbf7150639b56e02936282eb5e0bf085",
+          "weights_sha256": "b8b59f569d54b579d582cb80f98567cdb3f3dc543f8825177da2c588e9d24a5f"
+        },
+        {
+          "zoom": 4,
+          "diameter_px": 18.674285120036178,
+          "kept_parent_fraction": 0.8023201540195342,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 0.8023201540195342,
+          "dynamic_count": 480,
+          "active_octree_levels": 2,
+          "dynamic_sha256": "2ac55a44fc19e8528fe9ad60e15379e75186eef8525fb094c5a103b1033902e7",
+          "weights_sha256": "d9d13785e79cbeeef65200e600a75d8cb65d9775c34efd9aceb27854d4f0c2ac"
+        },
+        {
+          "zoom": 8,
+          "diameter_px": 37.334109055629256,
+          "kept_parent_fraction": 0.20687500000000003,
+          "child_positive_weight_count": 3,
+          "weighted_child_Lr": 0.017452638464563828,
+          "raw_child_Lr_for_positive_weights": 0.017452638464563828,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.017452638464563828
+          },
+          "child_fraction_of_parent_Lr": 0.018715300380475627,
+          "nominal_parent_plus_weighted_child_fraction": 0.22559030038047567,
+          "dynamic_count": 938,
+          "active_octree_levels": 3,
+          "dynamic_sha256": "70a715144f9b16579f2a4538f370e51c3f2339999d0d87062b06e5a929209752",
+          "weights_sha256": "982b1754f0e6ef930986bc390cf451918459eec60621be64bf0486f4336405ee"
+        },
+        {
+          "zoom": 14,
+          "diameter_px": 65.32900832033926,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 8,
+          "weighted_child_Lr": 0.023656259138953528,
+          "raw_child_Lr_for_positive_weights": 0.023686129332112785,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.017452638464563828,
+            "4": 0.006203620674389701
+          },
+          "child_fraction_of_parent_Lr": 0.02536774004474009,
+          "nominal_parent_plus_weighted_child_fraction": 0.08536774004474014,
+          "dynamic_count": 2269,
+          "active_octree_levels": 4,
+          "dynamic_sha256": "97cbf9a9d6b2a9f28cfe070beb20837713d6bccbc8d1af9c20b947a387c35287",
+          "weights_sha256": "dcce2c4ce307d71f894623e55ed320b7b6eca012062ca19118db55f63f899586"
+        },
+        {
+          "zoom": 24,
+          "diameter_px": 111.98946955316185,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 12,
+          "weighted_child_Lr": 0.024951086991799657,
+          "raw_child_Lr_for_positive_weights": 0.024980957184958914,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.017452638464563828,
+            "4": 0.006203620674389701,
+            "5": 0.0012948278528461315
+          },
+          "child_fraction_of_parent_Lr": 0.026756245986476343,
+          "nominal_parent_plus_weighted_child_fraction": 0.0867562459864764,
+          "dynamic_count": 3009,
+          "active_octree_levels": 5,
+          "dynamic_sha256": "b2cf1f5a611bc36ec89ba5f1aa0e4d57ead8d9efdefbbd9332d063d341674253",
+          "weights_sha256": "cba13f8191ba4da1ee8dc3408ee2daf233193f2b7a0ad26e02893c8cf28a464b"
+        },
+        {
+          "zoom": 36,
+          "diameter_px": 167.98286491275462,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 14,
+          "weighted_child_Lr": 0.019016165951500127,
+          "raw_child_Lr_for_positive_weights": 0.025038676602890293,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.011492335927230573,
+            "4": 0.006203620674389701,
+            "5": 0.0012948278528461315,
+            "6": 0.000025381497033726103
+          },
+          "child_fraction_of_parent_Lr": 0.020391945813231074,
+          "nominal_parent_plus_weighted_child_fraction": 0.08039194581323113,
+          "dynamic_count": 4109,
+          "active_octree_levels": 6,
+          "dynamic_sha256": "9a03aaa78f403c1c1651a4af39f83f3e0c5cb03712d73b75d0ca0bc6dead971a",
+          "weights_sha256": "74d725d22028610b88b9dd2e94e023c896ccfed0e69bedac58e20c20387911ed"
+        }
+      ]
+    },
+    {
+      "slot": 3364,
+      "anchor": 327,
+      "xyz": [
+        1.0976368188858032,
+        0.03380810096859932,
+        0.002119818003848195
+      ],
+      "parentLum": 3.6360803985360257,
+      "diameterScale": 0.012402215041220188,
+      "rows": [
+        {
+          "zoom": 1,
+          "diameter_px": 7.258681799113308,
+          "kept_parent_fraction": 1,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 1,
+          "dynamic_count": 0,
+          "active_octree_levels": 0,
+          "dynamic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "zoom": 2,
+          "diameter_px": 14.480118985806548,
+          "kept_parent_fraction": 0.959609375,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 0.959609375,
+          "dynamic_count": 211,
+          "active_octree_levels": 1,
+          "dynamic_sha256": "e516cabe6240e42382f58836ebeedd17efda17b726735039e059ab0909c7c9ae",
+          "weights_sha256": "24016bef4d82240beaa6690ac30d86ba7890e8d8a02f7157be13761137a4015e"
+        },
+        {
+          "zoom": 4,
+          "diameter_px": 28.94158570936397,
+          "kept_parent_fraction": 0.41878715486476326,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 0.41878715486476326,
+          "dynamic_count": 439,
+          "active_octree_levels": 2,
+          "dynamic_sha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weights_sha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8"
+        },
+        {
+          "zoom": 8,
+          "diameter_px": 57.87384153043449,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 2,
+          "weighted_child_Lr": 0.018534425815419767,
+          "raw_child_Lr_for_positive_weights": 0.018534425815419767,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.018534425815419767
+          },
+          "child_fraction_of_parent_Lr": 0.005097364134985073,
+          "nominal_parent_plus_weighted_child_fraction": 0.06509736413498513,
+          "dynamic_count": 1075,
+          "active_octree_levels": 3,
+          "dynamic_sha256": "9d073ae97ab62af04d27958f8a6aad383e20429ba765780613863a4f36e1bee1",
+          "weights_sha256": "976d0e1df83fc3be3b8b6db5e094bfc29b4a685d84626f5b3ac9fe08494e1aae"
+        },
+        {
+          "zoom": 14,
+          "diameter_px": 101.27555700322091,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 2,
+          "weighted_child_Lr": 0.018534425815419767,
+          "raw_child_Lr_for_positive_weights": 0.018534425815419767,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.018534425815419767
+          },
+          "child_fraction_of_parent_Lr": 0.005097364134985073,
+          "nominal_parent_plus_weighted_child_fraction": 0.06509736413498513,
+          "dynamic_count": 1620,
+          "active_octree_levels": 4,
+          "dynamic_sha256": "690bef34194a0422ef25e2588571f34d8f25319634f57a65fbccbe3442cbad61",
+          "weights_sha256": "10003b0a9bf0ba2ff3921150d22da8be6aacbc74e18ce2c93360c948c7f102c0"
+        },
+        {
+          "zoom": 24,
+          "diameter_px": 173.61323049067596,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 2,
+          "weighted_child_Lr": 0.018534425815419767,
+          "raw_child_Lr_for_positive_weights": 0.018534425815419767,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.018534425815419767
+          },
+          "child_fraction_of_parent_Lr": 0.005097364134985073,
+          "nominal_parent_plus_weighted_child_fraction": 0.06509736413498513,
+          "dynamic_count": 2361,
+          "active_octree_levels": 5,
+          "dynamic_sha256": "bb5fa7bb182525be0b6400408ff03c8af3c5ada3f09c5b069359434edacad373",
+          "weights_sha256": "7c145f8adc9063880620dd9ec9fcd66eca4f9544cc0eed0db450696cca7a054e"
+        },
+        {
+          "zoom": 36,
+          "diameter_px": 260.41898174512806,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 4,
+          "weighted_child_Lr": 0.01227610291328581,
+          "raw_child_Lr_for_positive_weights": 0.018605849870455837,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.012204678858249742,
+            "6": 0.00007142405503606833
+          },
+          "child_fraction_of_parent_Lr": 0.0033761912740511643,
+          "nominal_parent_plus_weighted_child_fraction": 0.06337619127405122,
+          "dynamic_count": 3010,
+          "active_octree_levels": 6,
+          "dynamic_sha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weights_sha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4"
+        }
+      ]
+    },
+    {
+      "slot": 3892,
+      "anchor": 855,
+      "xyz": [
+        -0.7266262769699097,
+        -1.054654598236084,
+        0.010663779452443123
+      ],
+      "parentLum": 9.26697644100374,
+      "diameterScale": 0.01708837039768696,
+      "rows": [
+        {
+          "zoom": 1,
+          "diameter_px": 9.985178801387624,
+          "kept_parent_fraction": 1,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 1,
+          "dynamic_count": 0,
+          "active_octree_levels": 0,
+          "dynamic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "zoom": 2,
+          "diameter_px": 19.943299195035994,
+          "kept_parent_fraction": 0.7680790920243239,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 0.7680790920243239,
+          "dynamic_count": 184,
+          "active_octree_levels": 1,
+          "dynamic_sha256": "b0359caa9738b86d3886e37cf1e562890a37131a37632c54e8dbec4cf353eb6b",
+          "weights_sha256": "8d5b76c6e3032ec5e207132c301a7629df9acee6b320010e60248caed62e968f"
+        },
+        {
+          "zoom": 4,
+          "diameter_px": 39.873057709823215,
+          "kept_parent_fraction": 0.17801346937218254,
+          "child_positive_weight_count": 0,
+          "weighted_child_Lr": 0,
+          "raw_child_Lr_for_positive_weights": 0,
+          "weighted_child_Lr_by_display_level": {},
+          "child_fraction_of_parent_Lr": 0,
+          "nominal_parent_plus_weighted_child_fraction": 0.17801346937218254,
+          "dynamic_count": 479,
+          "active_octree_levels": 2,
+          "dynamic_sha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weights_sha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a"
+        },
+        {
+          "zoom": 8,
+          "diameter_px": 79.73934364241764,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 2,
+          "weighted_child_Lr": 0.006446971151900833,
+          "raw_child_Lr_for_positive_weights": 0.006446971151900833,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.006446971151900833
+          },
+          "child_fraction_of_parent_Lr": 0.0006956930551128646,
+          "nominal_parent_plus_weighted_child_fraction": 0.060695693055112916,
+          "dynamic_count": 1145,
+          "active_octree_levels": 3,
+          "dynamic_sha256": "51174e5d5911f008b1adf09451e22b97ae817808ef85ddc09cd625c4ef951ce4",
+          "weights_sha256": "01138b442eab10c64d160c281f765ad7fa34bee2d93d80a004f1e945368216bb"
+        },
+        {
+          "zoom": 14,
+          "diameter_px": 139.5411908948517,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 3,
+          "weighted_child_Lr": 0.008104711821633925,
+          "raw_child_Lr_for_positive_weights": 0.008104711821633925,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.006446971151900833,
+            "4": 0.001657740669733092
+          },
+          "child_fraction_of_parent_Lr": 0.0008745799531520201,
+          "nominal_parent_plus_weighted_child_fraction": 0.060874579953152076,
+          "dynamic_count": 2836,
+          "active_octree_levels": 4,
+          "dynamic_sha256": "a226718e34bba63ae66208b46676d11c04576d4c4bb95f5509f960b628bdfb02",
+          "weights_sha256": "224277b6d4a2e5972ec51adebd8ab54c5bae68a201235de98c362994bd671b6a"
+        },
+        {
+          "zoom": 24,
+          "diameter_px": 239.21201123838273,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 3,
+          "weighted_child_Lr": 0.008104711821633925,
+          "raw_child_Lr_for_positive_weights": 0.008104711821633925,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.006446971151900833,
+            "4": 0.001657740669733092
+          },
+          "child_fraction_of_parent_Lr": 0.0008745799531520201,
+          "nominal_parent_plus_weighted_child_fraction": 0.060874579953152076,
+          "dynamic_count": 4874,
+          "active_octree_levels": 5,
+          "dynamic_sha256": "9d72a382fc51265abc43a906356731654bcb5c01ff251e2e03669fb3a17cf3bd",
+          "weights_sha256": "263d64a249cef36261da5915aed10b0ac8f05e783b97edb26029b5382756d6f6"
+        },
+        {
+          "zoom": 36,
+          "diameter_px": 358.81738979821245,
+          "kept_parent_fraction": 0.06000000000000005,
+          "child_positive_weight_count": 3,
+          "weighted_child_Lr": 0.005902987503972184,
+          "raw_child_Lr_for_positive_weights": 0.008104711821633925,
+          "weighted_child_Lr_by_display_level": {
+            "3": 0.004245246834239092,
+            "4": 0.001657740669733092
+          },
+          "child_fraction_of_parent_Lr": 0.0006369917460729845,
+          "nominal_parent_plus_weighted_child_fraction": 0.06063699174607304,
+          "dynamic_count": 7330,
+          "active_octree_levels": 6,
+          "dynamic_sha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weights_sha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553"
+        }
+      ]
+    }
+  ]
+}
