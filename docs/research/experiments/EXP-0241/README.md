@@ -1,0 +1,32 @@
+# EXP-0241 · Bounded finite attenuation for one aligned veil
+
+A capped five-node foreground expectation passes the 1% same-source detector tolerance in all sixteen frozen held combinations. Worst held relative L1 is 0.4475%, compared with 5.9215% for centre ordering. This is an isolated manufactured CPU result. No GPU was used, no native source changed, and no transport candidate was promoted.
+
+## Geometry, selection and reference
+
+Use the exact EXP-0235 projected little-endian owner records and fixed detector ROI. Both controls keep all 4,010 positive emitters and one zero-emission opacity owner, all source positions and transverse kernels, and the same infinite central screen optical depth. Held widths alter the Gaussian distribution of source depth within each emitter owner, the screen’s depth width, or both, while leaving projected luminosity, transverse opacity and complete far-side screen transmission invariant. Both observer signs are evaluated independently. The archived EXP-0237 native result fixes context and source eligibility. No GPU outputs enter calibration or an objective function here. Its companion attribution established that correcting only the quantized centre ties did not explain the earlier fixed-order error.
+
+The candidate computes the expected direct transmission for a Gaussian emitter along the line of sight inside a single Gaussian veil. For those near the veil it uses five Gauss–Hermite nodes to average exp(−τΦ(d/σ_veil)). Outside the eligibility window it retains centre ordering. Rank by normalized distance from the veil and admit entire mirrored depth groups, with a cap of 10% of emission owners and five additional conditional nodes per selected owner. Equal packed depth bins use 1e−5 scene-unit grouping to avoid splitting mirror pairs by storage rounding. It does not allocate, add, or change a dust owner. Zero opacity gives unit conditional transmission. The one-sample control instead exponentiates the conditional mean column using Φ(d/√(σ_emit²+σ_veil²)); this is a different estimator from the expected transmitted intensity. The robust-tie control averages the two whole-veil centre-order transmissions only for equal quantized centre keys.
+
+Use the independent 96-node oracle, checked against 64 nodes. The largest relative detector ROI disagreement is below 5.6e−12. Evaluating the expected exponent via a 16th-degree moment polynomial bounds the absolute truncation error below 4e−14 at the fixed τ. The calibrating strata use the encoded emitter width and a separately manufactured moderately wider emitter. The predeclared objective picked the smallest multiplier within 0.0001 of minimum worst calibration relative L1. It selected 3.0 times the combined emitter and veil depth scale. The four wider held overlap cases and both views then used that unchanged rule.
+
+## Held detector result
+
+Worst relative ROI L1 over both observers and both scene branches, as percentages.
+
+| Held depth overlap | Centre order | Robust tie | Conditional mean | Five nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Wider emitter | 2.590 | 2.621 | 0.239 | 0.0121 |
+| Wider veil | 5.382 | 5.413 | 0.301 | 0.3016 |
+| Wider emitter and veil | 5.922 | 5.952 | 0.484 | 0.4475 |
+| Thinner veil, wider emitter | 2.173 | 2.203 | 0.633 | 0.0155 |
+
+The candidate retains the exact-reference ridge-rank contrast in every manufactured case. It selects 110 emitters in both calibration cases and 122–360 in the held cases, with 610–1,800 extra quadrature nodes in the held cases. Complete mirrored groups stop some wide cases below the absolute 401-owner cap. Count is an operation budget at fixture level, without native per-pixel cost or shader timing. The one-sample mean control also meets 1% in these four cases and is slightly better for the wide veil alone. The five-node gain matters most with wider emitters and thin veils. A tie-only change fails on fixed-order nulls because substantial column differences occur at nonzero depths.
+
+The inspected held-controls.png puts the wide-veil fixed-order case on one common signed-error scale. The centre-order error has a lower-ridge excess and upper-ridge deficit near the embedded transition. The five-node residual is far weaker on that same scale. Bar heights summarize worst-case errors across held strata, not empirical calibration or timing.
+
+This witness covers one pure absorbing veil, no interference between several overlapping opacity owners, an aligned camera, one unit spectral coefficient, and unchanged post-cull ownership. Independent material/wavelength and off-axis evidence is outside scope. Production projection, LOD/capacity, interpolation and atlas pathways, texture/material coupling and actual runtime cost remain untested here. It neither reopens EXP-0224 nor assigns physical depth to Orion’s observed ridges.
+
+## Replay
+
+Run sh replay.sh GALAXY_JEPA_ROOT ROSSE_SPLAT_WORKTREE EXP0235_PACKAGE EXP0237_PACKAGE. EXP-0235 must have its local-inputs projected buffers regenerated by its verified CPU replay. This checks the preregistration and all result artifacts and runs only CPU. Optional fourth argument after the three model.py paths writes private manufactured images for plot.py; these arrays do not enter the compact manifest.

@@ -1,0 +1,31 @@
+{
+  "state": "CPU-only preregistration before manufactured calibration or held results",
+  "base": "frozen EXP-0235 packed aligned owner stream and fixed detector ROI. EXP-0237 historical native validated centre order; no native change or dispatch here",
+  "geometry_controls": ["crossing","fixed_order"],
+  "observer_world_z": [-4,4],
+  "component_budget": "single nonduplicated positive opacity owner, fixed owner IDs and positive pre-extinction emitted intensity. Change only per-emitter direct foreground factor, keep final full screen transmission identical. Hold scene centres, source placement, transverse kernels, luminance and projector",
+  "calibration_cases": [
+    {"id":"encoded","emitter_sigma_scene_units":0.0125,"veil_sigma_scene_units":0.13},
+    {"id":"moderate_emitter","emitter_sigma_scene_units":0.040,"veil_sigma_scene_units":0.13}
+  ],
+  "held_cases": [
+    {"id":"wide_emitter","emitter_sigma_scene_units":0.085,"veil_sigma_scene_units":0.13},
+    {"id":"wide_veil","emitter_sigma_scene_units":0.0125,"veil_sigma_scene_units":0.24},
+    {"id":"dual_wide","emitter_sigma_scene_units":0.085,"veil_sigma_scene_units":0.24},
+    {"id":"small_veil_wide_emitter","emitter_sigma_scene_units":0.12,"veil_sigma_scene_units":0.075}
+  ],
+  "held_rule": "width stresses change opacity density to preserve the same infinite on-axis optical depth and change only the within-owner emitter depth distribution; preserve little-endian rendered source rows as geometry reference; no candidate refitting",
+  "centre_order": "use frozen historical tie with veil first, sign world depth toward observer respected",
+  "robust_tie": "mean of the two whole-veil centre-order transmissions only at an exactly equal projected 13-bit centre-depth key",
+  "one_conditional_sample": "capped selected owners only, transmission at conditional mean absorbed column E(tau) for independent Gaussian emitter depth and veil, exp(-tau * Phi(d/sqrt(sigma_em^2+sigma_veil^2))). Jensen prevents equating this with exact mean transmission",
+  "candidate": "stable symmetric Gauss-Hermite five-node expectation of exp(-tau * Phi(d_i/sigma_veil)), selected via scaled dimensionless depth and discrete uniform limiter",
+  "eligibility_depth_multipliers": [1.0,1.5,2.0,2.5,3.0],
+  "maximum_emitters_fraction": 0.10,
+  "strict_additional_cdf_nodes_per_selected_emitter": 5,
+  "selection_when_eligible_exceeds_cap": "sort by absolute centre depth divided by quadrature sigma, then retain entire equal-depth groups, never break a mirror pair; stop before first group that would exceed cap",
+  "calibration_selection_metric": "select smallest calibrated multiplier attaining minimum worst aligned detector ROI relative L1 among finite candidates to within 0.0001 absolute L1; freeze once, no held fit",
+  "independent_oracle": "96-node Gaussian expectation with 64-node convergence check; both integrate within each unchanged projected emitter over its depth distribution; exact exponentiated single screen column independent of centre sorting",
+  "stress_views_gating": "measure frozen registered sky ROI x[-0.25,+0.75] y[-1.3,+1.3] arcsec, both nominal observer signs, compare relative L1 and fixed cut ranks. Use 1% as historical parity reference. Held cases that fail the cap/accuracy remain unsupported and may not change the rule",
+  "opacity_tau_zero_control": true,
+  "no_gpu": true
+}

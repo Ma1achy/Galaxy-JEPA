@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0238",
+  "experiment": "EXP-0245",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2431,13 +2431,14 @@
     {
       "id": "prepare-opt-in-production-overflow",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-native-sparse-tile-selector"
       ],
       "action": "Prepare the packed selector as one isolated opt-in production patch, including resource lifecycle and complete fallback. Use exact native validation before subsequent S1\u2013S6 timing.",
       "artifacts": [
-        "docs/research/experiments/EXP-0228/README.md"
+        "docs/research/experiments/EXP-0228/README.md",
+        "docs/research/experiments/EXP-0238/README.md"
       ]
     },
     {
@@ -2456,37 +2457,77 @@
     {
       "id": "test-positive-scale-filtered-opacity-fields",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-bounded-finite-dust-cache"
       ],
       "action": "Evaluate a view-independent, conserved, at-most-two-positive-field opacity mixture against a fixed scale-filtered numerical reference, independently measuring the filtering approximation.",
       "artifacts": [
-        "docs/research/experiments/EXP-0230/README.md"
+        "docs/research/experiments/EXP-0230/README.md",
+        "docs/research/experiments/EXP-0239/README.md"
       ]
     },
     {
       "id": "test-subpixel-contour-geometry",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-stratified-held-paws-level-uniqueness"
       ],
       "action": "Preregister separate subpixel geometric inference and radiometric level uniqueness. Verify fresh held manufactured controls before considering admitted data.",
       "artifacts": [
-        "docs/research/experiments/EXP-0236/README.md"
+        "docs/research/experiments/EXP-0236/README.md",
+        "docs/research/experiments/EXP-0240/README.md"
       ]
     },
     {
       "id": "test-exact-bounded-embedded-opacity",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "replay-native-two-ridge-transfer"
       ],
       "action": "Independently attribute the aligned control error and develop a bounded finite-column candidate with one dust owner, exact source bookkeeping and held manufactured depth widths.",
       "artifacts": [
-        "docs/research/experiments/EXP-0237/README.md"
+        "docs/research/experiments/EXP-0237/README.md",
+        "docs/research/experiments/EXP-0237/independent/REVIEW.md",
+        "docs/research/experiments/EXP-0241/README.md"
+      ]
+    },
+    {
+      "id": "quantify-overflow-production-fallback",
+      "role": "architecture-critic",
+      "status": "pending",
+      "after": [
+        "prepare-opt-in-production-overflow"
+      ],
+      "action": "Audit attempted versus applied repairs, fixed capacity and whole-frame fallback coverage before frozen benchmarks. Independently review the pinned code and lifecycle.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0238/README.md"
+      ]
+    },
+    {
+      "id": "test-multiveil-oblique-prefix",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "test-exact-bounded-embedded-opacity"
+      ],
+      "action": "Preregister independent multi-owner opacity and oblique emitter controls, compare bounded one- and five-node prefix budgets with converged finite columns, then select the appropriate native experiment.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0241/README.md"
+      ]
+    },
+    {
+      "id": "audit-resolved-compact-source-evidence",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-subpixel-contour-geometry"
+      ],
+      "action": "Complete the resolved LEGUS and PHAT availability and selection audit, then test clustering metrics using matched-scale controlled populations.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0240/README.md"
       ]
     }
   ]

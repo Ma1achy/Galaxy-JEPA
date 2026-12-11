@@ -1,0 +1,137 @@
+{
+  "exactNativeRows": 5,
+  "mixed": {
+    "file": "output/isolated-packed-mixed.bin",
+    "sha256": "96b9e91620f44b803eebbf328f9a03388f042dcf2f4741b248090bd01ab319b2",
+    "command": [
+      0,
+      1,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "telemetry": [
+      5,
+      3469,
+      2,
+      627,
+      5,
+      1350,
+      2,
+      450
+    ]
+  },
+  "benchmark": [
+    {
+      "opt": false,
+      "rendererBornMs": 95.7000002861023,
+      "pipelined_hw_ms": 100.4573425,
+      "gpu_span_ms": 100.4573425,
+      "cpu_total_ms": 2.4000003337860107,
+      "tile_overflow_ms": 0.0,
+      "raster_ms": 96.073263
+    },
+    {
+      "opt": true,
+      "rendererBornMs": 201.7999997138977,
+      "pipelined_hw_ms": 95.0139095,
+      "gpu_span_ms": 95.0139095,
+      "cpu_total_ms": 2.8499999046325684,
+      "tile_overflow_ms": 0.2719745,
+      "raster_ms": 90.5302445
+    },
+    {
+      "opt": true,
+      "rendererBornMs": 185.09999990463257,
+      "pipelined_hw_ms": 98.65572399999999,
+      "gpu_span_ms": 98.65572399999999,
+      "cpu_total_ms": 2.1000001430511475,
+      "tile_overflow_ms": 0.2774745,
+      "raster_ms": 93.9923785
+    },
+    {
+      "opt": false,
+      "rendererBornMs": 68.59999990463257,
+      "pipelined_hw_ms": 97.6262395,
+      "gpu_span_ms": 97.6262395,
+      "cpu_total_ms": 2.1999998092651367,
+      "tile_overflow_ms": 0.0,
+      "raster_ms": 93.987696
+    }
+  ],
+  "scratchBytes": {
+    "descriptors": 8192,
+    "indices": 1024,
+    "commands": 64,
+    "pressureMap": 262144,
+    "records": 8388608,
+    "cursors": 1024,
+    "telemetry": 4096,
+    "staged": 4194304,
+    "duplicateFlags": 1024,
+    "limitsUniform": 16
+  },
+  "workload": [
+    [
+      11868,
+      384,
+      0
+    ],
+    [
+      13020,
+      384,
+      0
+    ],
+    [
+      14272,
+      384,
+      0
+    ],
+    [
+      15424,
+      384,
+      0
+    ],
+    [
+      16576,
+      384,
+      0
+    ],
+    [
+      17883,
+      384,
+      0
+    ],
+    [
+      19056,
+      384,
+      0
+    ],
+    [
+      20289,
+      384,
+      0
+    ],
+    [
+      21513,
+      384,
+      0
+    ],
+    [
+      22783,
+      384,
+      0
+    ]
+  ]
+}

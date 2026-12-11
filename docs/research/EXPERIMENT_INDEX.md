@@ -236,6 +236,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0235 | Aligned packed ridge and finite transfer parity gate. | The CPU historical proxy reproduces qualitative dominance yet fails the 1% finite-source gate on the fixed-order null. [Report](experiments/EXP-0235/README.md) |
 | EXP-0236 | Stratified manufactured contour-level uniqueness. | All three scores localize the positive geometries and reject the negatives. Every positive still fails the radiometric margin. [Report](experiments/EXP-0236/README.md) |
 | EXP-0237 | Pure-absorption, same-packed native ridge transfer. | Historical GPU repeats match the centre-order CPU reference. The fixed-order model misses the finite-source tolerance at the shared veil. [Report](experiments/EXP-0237/README.md) |
+| EXP-0238 | Native opt-in production overflow integration. | Exact bounded fixture membership and rollback. Live performance and unambiguous fallback status remain open. [Report](experiments/EXP-0238/README.md) |
+| EXP-0239 | Positive Gaussian coarse extinction representation. | One Gaussian passes the filtered target check. Filtering changes held columns much more than the approximation. [Report](experiments/EXP-0239/README.md) |
+| EXP-0240 | Fresh manufactured subpixel contour and level uniqueness. | The geometry score chooses flat backgrounds and misses coverage. The PAWS data stay unopened. [Report](experiments/EXP-0240/README.md) |
+| EXP-0241 | Bounded partial-column transfer for embedded emitters. | The locked one-veil correction passes all 16 CPU cases. Multi-owner, oblique and native cost tests remain open. [Report](experiments/EXP-0241/README.md) |
 
 ## Other negative or invalid results from the takeover
 

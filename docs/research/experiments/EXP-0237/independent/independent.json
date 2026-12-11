@@ -1,0 +1,104 @@
+{
+  "native_cross_branch_tau_trans_exact": true,
+  "native_sha": "310bcd16640641c7d51c8c56c3ca637b41d0062881ed8de32509464197c6a3da",
+  "branches": [
+    {
+      "branch": "crossing",
+      "native_tau_max_error": 2.17430872195834e-07,
+      "native_T_max_error": 1.5686339693843365e-07,
+      "native_projection_roi_relative_L1": 9.090725325208705e-08,
+      "native_clear_projection_roi_relative_L1": 1.3773549252698684e-07,
+      "native_to_finite_roi_L1": 0.00673507716183704,
+      "cpu_screen_ties_flip_roi_L1": 0.019224812491844198,
+      "cpu_perfect_finite_on_only_ties_roi_L1": 0.010830593194950599,
+      "cpu_perfect_finite_on_only_nonties_roi_L1": 0.004841388432369604,
+      "centre_finite_column_roi_L1": 4.2976608115570605e-05,
+      "exploratory_correct_only_veil_near_sources": {
+        "within_1sigma": {
+          "source_count": 30,
+          "roi_L1": 0.004122527862968138
+        },
+        "within_2sigma": {
+          "source_count": 62,
+          "roi_L1": 0.0005847707332513514
+        }
+      },
+      "five_to_23_hermite_relative_L1": 3.00306545562502e-16,
+      "depth_ties": [
+        {
+          "slot": 1003,
+          "x_world": 0.25,
+          "y": -0.30000001192092896,
+          "z": 0.0,
+          "tile_depth_code": 2000
+        },
+        {
+          "slot": 3008,
+          "x_world": 0.25,
+          "y": 0.30000001192092896,
+          "z": 0.0,
+          "tile_depth_code": 2000
+        }
+      ],
+      "decomposition": {
+        "tie_error": 0.004841388432369604,
+        "non_tie_error": 0.010830593194950599,
+        "non_tie_within_1sigma": 0.006842902146294169,
+        "non_tie_within_2sigma": 0.010318587941109961,
+        "x_world_within_0.05_of_0.25_fraction_native_residual_L1": 0.24095779159788028,
+        "x_world_within_0.15_of_0.25_fraction_native_residual_L1": 0.6204254315123939,
+        "x_world_within_0.25_of_0.25_fraction_native_residual_L1": 0.8815792767968161,
+        "x_world_within_0.35_of_0.25_fraction_native_residual_L1": 0.9791671795946326
+      }
+    },
+    {
+      "branch": "fixed_order",
+      "native_tau_max_error": 2.17430872195834e-07,
+      "native_T_max_error": 1.5686339693843365e-07,
+      "native_projection_roi_relative_L1": 7.893602577117692e-08,
+      "native_clear_projection_roi_relative_L1": 1.2856907989646742e-07,
+      "native_to_finite_roi_L1": 0.020269336756436038,
+      "cpu_screen_ties_flip_roi_L1": 0.02110719311503734,
+      "cpu_perfect_finite_on_only_ties_roi_L1": 0.02048891384328671,
+      "cpu_perfect_finite_on_only_nonties_roi_L1": 0.004841388432369605,
+      "centre_finite_column_roi_L1": 0.0001301957683764478,
+      "exploratory_correct_only_veil_near_sources": {
+        "within_1sigma": {
+          "source_count": 30,
+          "roi_L1": 0.007660359924868984
+        },
+        "within_2sigma": {
+          "source_count": 62,
+          "roi_L1": 0.0008684420830095222
+        }
+      },
+      "five_to_23_hermite_relative_L1": 4.1299951622580607e-16,
+      "depth_ties": [
+        {
+          "slot": 1003,
+          "x_world": 0.25,
+          "y": -0.30000001192092896,
+          "z": 0.0,
+          "tile_depth_code": 2000
+        },
+        {
+          "slot": 3008,
+          "x_world": 0.25,
+          "y": 0.30000001192092896,
+          "z": 0.0,
+          "tile_depth_code": 2000
+        }
+      ],
+      "decomposition": {
+        "tie_error": 0.004841388432369605,
+        "non_tie_error": 0.02048891384328671,
+        "non_tie_within_1sigma": 0.012828553918417729,
+        "non_tie_within_2sigma": 0.01962047176027719,
+        "x_world_within_0.05_of_0.25_fraction_native_residual_L1": 0.2893811194955048,
+        "x_world_within_0.15_of_0.25_fraction_native_residual_L1": 0.7344321726406128,
+        "x_world_within_0.25_of_0.25_fraction_native_residual_L1": 0.9365812230464753,
+        "x_world_within_0.35_of_0.25_fraction_native_residual_L1": 0.9906820023406158
+      }
+    }
+  ]
+}
