@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0108",
+  "experiment": "EXP-0110",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1079,13 +1079,38 @@
     {
       "id": "separate-young-association-transfer-and-granulation",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "calibrate-native-young-association-profiles"
       ],
       "action": "Compare the paired direct F814W margin at fixed admitted roots with emitter-local transmittance and texture granulation toggles. Preserve exact masked controls. Check a product closure and explicitly handle occluded rays and unmatched native support before attributing the deficit.",
       "artifacts": [
-        "docs/research/experiments/EXP-0107.md"
+        "docs/research/experiments/EXP-0107.md",
+        "docs/research/experiments/EXP-0108.md"
+      ]
+    },
+    {
+      "id": "audit-young-association-scheduled-light",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "calibrate-native-young-association-profiles"
+      ],
+      "action": "Measure source-linked parent and child luminosity under the archived scheduler, including the spectral consequences of an r-band debit.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0109.md"
+      ]
+    },
+    {
+      "id": "measure-native-young-association-handoff",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "audit-young-association-scheduled-light"
+      ],
+      "action": "Measure isolated native F814W root fade at the diagnostic close zooms and verify exact controls, admission parity and restored roots before attempting spectral handoff.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0109.md"
       ]
     }
   ]

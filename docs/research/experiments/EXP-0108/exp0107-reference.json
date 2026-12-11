@@ -1,0 +1,287 @@
+{
+  "side": 1280,
+  "camera": {
+    "mode": "orbit",
+    "inclDeg": 22,
+    "azDeg": 0,
+    "paDeg": 0,
+    "winding": 1,
+    "zoom": 1,
+    "width": 1280,
+    "height": 1280,
+    "baseScale256": 58.32701158731756,
+    "persp": 0,
+    "panGal": [
+      0,
+      0,
+      0
+    ],
+    "autoPersp": false
+  },
+  "filters": [
+    "hst.wfc3.f657n",
+    "hst.wfc3.f657n",
+    "hst.acs.f814w"
+  ],
+  "sceneArcsecPerHr": 88.94869267065927,
+  "scenePixelArcsec": 0.305,
+  "captures": {
+    "628": {
+      "control": {
+        "sha256": "0cfdf2cce972ce4e6592d57c169bc81eb8e19d94dea2a167ad89f8eb08495784",
+        "mode": 0,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "without-base": {
+        "sha256": "514c05cebfeeb034b0f6f54768142c6367af3332a2e566c99a11fc3f9e94881d",
+        "mode": 2,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "without-base-young": {
+        "sha256": "c4e75b4e608a647d19223a500c6cdc524063276615d97e9a411cbeeeca4e63b3",
+        "mode": 6,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore-root-3423": {
+        "sha256": "448c9bc8bd3b58b14f5bdca6c87a92ba62c83dd0bfbcc5192e684ee551a4fd1b",
+        "mode": 54774,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore-root-4088": {
+        "sha256": "4923f6591f0c10ac9dde51d5f92214480e21378794c84806200503f9eae55fb1",
+        "mode": 65414,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore-root-4318": {
+        "sha256": "9f2c24f0e576629eaf4d9a943bccbccd38efbb41d63c75b1fb8244782bbcd06a",
+        "mode": 69094,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore-root-3364": {
+        "sha256": "8db95b9446b7452f7ef86f02335370c77db44e31f676ae6dd92c1ae48c4099d7",
+        "mode": 53830,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore-root-3494": {
+        "sha256": "51039de2888f8b0017c829b122194f88a395d232f635d083b6c37abead20daaf",
+        "mode": 55910,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore-root-3892": {
+        "sha256": "a2dc3715c62032555245cc9a2ca2166b46b93508ddc94283eea82bb0faecddc8",
+        "mode": 62278,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "masked-restore": {
+        "sha256": "c4e75b4e608a647d19223a500c6cdc524063276615d97e9a411cbeeeca4e63b3",
+        "mode": 6,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore": {
+        "sha256": "0cfdf2cce972ce4e6592d57c169bc81eb8e19d94dea2a167ad89f8eb08495784",
+        "mode": 0,
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      }
+    }
+  },
+  "projectedWords": {
+    "3364": [
+      1066172253,
+      1023035562,
+      1013953408,
+      1086744166,
+      1117828524,
+      0,
+      0,
+      1009975296,
+      0,
+      1117061605,
+      1106300868,
+      1137329078,
+      0,
+      3254437315,
+      1117465539,
+      3031183462,
+      1155374365,
+      1155374365,
+      1158428764,
+      773104891
+    ],
+    "3423": [
+      1065878434,
+      1045095023,
+      1032699573,
+      1086744166,
+      1123546463,
+      0,
+      0,
+      1009975296,
+      0,
+      1122363186,
+      1111082517,
+      1136477103,
+      0,
+      3258566165,
+      1122363186,
+      4201621334,
+      1168959727,
+      1168959727,
+      1150822099,
+      605422947
+    ],
+    "3494": [
+      1051785632,
+      3215781664,
+      3205096033,
+      1086744166,
+      1113620492,
+      0,
+      0,
+      1009975296,
+      0,
+      1112549160,
+      1101542096,
+      1123238615,
+      0,
+      3249483412,
+      1113115543,
+      1460464578,
+      1136880226,
+      1136880226,
+      1137215786,
+      906502611
+    ],
+    "3892": [
+      3208250414,
+      3212532415,
+      3200595982,
+      1086744166,
+      1114220419,
+      0,
+      0,
+      1009975296,
+      0,
+      1113105402,
+      1101991570,
+      1102725534,
+      0,
+      3249951405,
+      1113694705,
+      2730677414,
+      1154568512,
+      1154568512,
+      1156843906,
+      889946795
+    ],
+    "4088": [
+      1061213922,
+      1059818274,
+      1049661698,
+      1086744166,
+      1123546463,
+      0,
+      0,
+      1009975296,
+      0,
+      1122363186,
+      1111082517,
+      1130513237,
+      0,
+      3258566165,
+      1122363186,
+      3269898158,
+      1154292473,
+      1154292473,
+      1159498985,
+      605709947
+    ],
+    "4318": [
+      3198182348,
+      1067843268,
+      1057586847,
+      1086744166,
+      1121218389,
+      0,
+      0,
+      1009975296,
+      0,
+      1120204633,
+      1109338293,
+      1110196765,
+      0,
+      3257251037,
+      1120735658,
+      3464371490,
+      1156276059,
+      1156276059,
+      1158746946,
+      656418787
+    ]
+  }
+}

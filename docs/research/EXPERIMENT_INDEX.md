@@ -107,6 +107,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0105 | Young association luminosity, footprint and allocation. | The analytic shader radii are association-scale. Conditional area permutation increases isolated peak power at fixed light. [Report](experiments/EXP-0105.md) |
 | EXP-0106 | Flux-conserving association representation screen. | Same-moment split provides little leverage. Replacing extended associations with compact clusters increases peaks. [Report](experiments/EXP-0106.md) |
 | EXP-0107 | Isolated native young association profiles. | Six native F814W footprints match the tapered analytic width after resolution matching, with native-to-analytic flux ratios of 0.766–0.969. [Report](experiments/EXP-0107.md) |
+| EXP-0108 | Native F814W granulation and attenuation factorial. | Per-root controls identify granulation as the leading shape difference, with separate limits for transmittance and warp. [Report](experiments/EXP-0108.md) |
+| EXP-0109 | Young association refinement and luminosity ledger. | Scheduled parent and own children retain 6.06–8.04% of nominal r-band light at zoom 36. Conservative bookkeeping closes r-band with measured spectral limits. [Report](experiments/EXP-0109.md) |
 
 ## Other negative or invalid results from the takeover
 
