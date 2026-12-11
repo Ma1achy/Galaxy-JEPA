@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0118",
+  "experiment": "EXP-0120",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1162,14 +1162,15 @@
     {
       "id": "validate-native-nebular-continuum-separation",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-association-budget-over-continuous-camera-path"
       ],
       "action": "Compare current-source native A/A and source-resolved F657N for root 3418 across child arrival and loss. Verify band-term decomposition and transport at identical admission. Measure actual tile pressure separately before proposing a production handoff.",
       "artifacts": [
         "docs/research/experiments/EXP-0115.md",
-        "docs/research/experiments/EXP-0117.md"
+        "docs/research/experiments/EXP-0117.md",
+        "docs/research/experiments/EXP-0118.md"
       ]
     },
     {
@@ -1180,6 +1181,18 @@
       "action": "Check object and sky-block eligibility for the published PHANGS MUSE/HST H-alpha masks, maps and association cross-matches. Identify one safe DEV footprint for testing young-source and H II region coupling.",
       "artifacts": [
         "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md"
+      ]
+    },
+    {
+      "id": "trace-negative-native-emission",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "validate-native-nebular-continuum-separation"
+      ],
+      "action": "Identify the upstream source of negative raw F657N in the verified EXP-0118 pixels. Compare isolated contribution terms before the readback clamp with exact old output controls. Keep failed precision gates fixed.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0118.md"
       ]
     }
   ]

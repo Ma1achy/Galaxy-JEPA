@@ -1,0 +1,58 @@
+{
+  "trace_manifest_sha256": "e27593f5728fb1c98dbfabb3869941496cd115dae45f6059e86b0dc4fc94f776",
+  "output_area_f32": 0.04000000283122063,
+  "results": {
+    "5": {
+      "samples": 12,
+      "shared_transmittance_and_overdraw_exact": true,
+      "raw_floor_area_identity_exact": true,
+      "largest_abs_unclipped_residual": 0.00048828125,
+      "largest_abs_clipped_residual": 0.011616606265306473,
+      "worst_case_linear_index": 859494,
+      "worst_pixel_preclamp_y": {
+        "parent": 0.5180309414863586,
+        "family-off": -0.86467444896698,
+        "continuum-y": -0.574259340763092,
+        "nebular-y": 0.2276158332824707
+      },
+      "worst_pixel_clamped_y": {
+        "parent": 0.02072123996913433,
+        "family-off": 0.0,
+        "continuum-y": 0.0,
+        "nebular-y": 0.009104633703827858
+      }
+    },
+    "48": {
+      "samples": 12,
+      "shared_transmittance_and_overdraw_exact": true,
+      "raw_floor_area_identity_exact": true,
+      "largest_abs_unclipped_residual": 2.771615982055664e-06,
+      "largest_abs_clipped_residual": 0.04234930872917175,
+      "worst_case_linear_index": 411641,
+      "worst_pixel_preclamp_y": {
+        "parent": 3.007438898086548,
+        "family-off": -2.0333385467529297,
+        "continuum-y": -0.9746039509773254,
+        "nebular-y": 1.9487062692642212
+      },
+      "worst_pixel_clamped_y": {
+        "parent": 0.12029756605625153,
+        "family-off": 0.0,
+        "continuum-y": 0.0,
+        "nebular-y": 0.07794825732707977
+      }
+    }
+  },
+  "child_viewport_witness": {
+    "seed_id": 1330149225,
+    "fifth_zoom_pixel_centre_xy": [
+      249.51025390625,
+      445.7554931640625
+    ],
+    "zoom_48_position_extrapolated_from_literal_projection_xy": [
+      -3108.7014578931958,
+      -1224.7472135895823
+    ],
+    "zoom_48_gpu_tile_bounds_are_zero": true
+  }
+}
