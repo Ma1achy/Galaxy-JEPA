@@ -968,6 +968,30 @@
       "artifacts": [
         "docs/research/experiments/EXP-0094.md"
       ]
+    },
+    {
+      "id": "export-offline-canonical-ob-donors",
+      "role": "implementation",
+      "status": "done",
+      "after": [
+        "test-canonical-ob-lookup-identity"
+      ],
+      "action": "Verify and release the opt-in donor hook and canonical Node export for three scoped non-merger presets, with packed parity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0096.md"
+      ]
+    },
+    {
+      "id": "validate-compact-luminosity-envelope",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "attribute-excess-optical-peaks-by-component"
+      ],
+      "action": "Compare camera-base model compact luminosities with a physically interpretable LEGUS-scale optical envelope and moments.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0094.md"
+      ]
     }
   ]
 }

@@ -95,6 +95,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0093 | Offline donor identity and merger collision review. | [Report](experiments/EXP-0093.md) |
 | EXP-0094 | Compact F814W peak source attribution. | [Report](experiments/EXP-0094.md) |
 | EXP-0095 | Isolated native two-tile selection and reraster. | [Report](experiments/EXP-0095.md) |
+| EXP-0096 | Opt-in canonical offline OB donor catalogue. | Exact packed parity across three non-merger presets and separate SSR export. [Report](experiments/EXP-0096.md) |
 | EXP-0097 | Exact merger trajectory cache identity. | [Report](experiments/EXP-0097.md) |
 
 ## Other negative or invalid results from the takeover
