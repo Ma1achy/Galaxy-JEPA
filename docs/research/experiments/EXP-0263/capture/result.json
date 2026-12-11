@@ -1,0 +1,177 @@
+{
+  "scene": "antennae_merger",
+  "time": 0,
+  "browser": "158.0.8127.108",
+  "captures": [
+    {
+      "token": "ordinary-before",
+      "selection": null,
+      "file": "ordinary-before.f32",
+      "sha256": "bbda4bdf2f6950a2953a7df00b715e81dbd3020d244a9b9893b17d044baa436c",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "7506e0cf3748e970dbb1c88ebb43a7fca9e89e3846503baf06732497c10fc265",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    },
+    {
+      "token": "held-A",
+      "selection": "A",
+      "file": "held-A.f32",
+      "sha256": "7eed1e681328d45c2141293174ad0b13b66e5b1ad099d241cdcee46ab31809fb",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "f2d855936eda8557cabb33fc299ce0a93a0cf0d2bc20a4a95418084bdd00cc4c",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    },
+    {
+      "token": "repeat-A",
+      "selection": "A",
+      "file": "repeat-A.f32",
+      "sha256": "7eed1e681328d45c2141293174ad0b13b66e5b1ad099d241cdcee46ab31809fb",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "f2d855936eda8557cabb33fc299ce0a93a0cf0d2bc20a4a95418084bdd00cc4c",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    },
+    {
+      "token": "held-B",
+      "selection": "B",
+      "file": "held-B.f32",
+      "sha256": "37902c46c4aa55708463a317af16a4e0590e050933094b94c273023709663e32",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "1e8c223f56ac2cc1ac0f7c8474aec480b41c47b7e3b8953968cb533f3ef9ef71",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    },
+    {
+      "token": "repeat-B",
+      "selection": "B",
+      "file": "repeat-B.f32",
+      "sha256": "37902c46c4aa55708463a317af16a4e0590e050933094b94c273023709663e32",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "1e8c223f56ac2cc1ac0f7c8474aec480b41c47b7e3b8953968cb533f3ef9ef71",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    },
+    {
+      "token": "restore-A",
+      "selection": "A",
+      "file": "restore-A.f32",
+      "sha256": "7eed1e681328d45c2141293174ad0b13b66e5b1ad099d241cdcee46ab31809fb",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "f2d855936eda8557cabb33fc299ce0a93a0cf0d2bc20a4a95418084bdd00cc4c",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    },
+    {
+      "token": "ordinary-after",
+      "selection": null,
+      "file": "ordinary-after.f32",
+      "sha256": "a45bd970c4b877066bea81a764f07c7dd4a82f27617d48e5585322e45e7c4276",
+      "shape": [
+        3,
+        448,
+        448
+      ],
+      "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+      "membershipHash": "4bc07e63cf8fd7c35d15440520de5a8df41ec26d0dda2bf7c62961f5f204dd3c",
+      "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+      "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+      "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+      "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+      "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be",
+      "counts": [
+        13563,
+        26000,
+        72331
+      ],
+      "liveFrames": false
+    }
+  ],
+  "errors": [],
+  "exact": true
+}

@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0263",
+  "experiment": "EXP-0265",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2733,25 +2733,49 @@
     {
       "id": "intervene-on-held-merger-tile-membership",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "attribute-merger-native-repeat-selection"
       ],
       "action": "Reinstate exact sorted tile survivors and verify native raster replay and restoration under fixed same-time scene state. Keep the temporal candidate isolated until exact attribution.",
       "artifacts": [
-        "docs/research/experiments/EXP-0260/README.md"
+        "docs/research/experiments/EXP-0263/README.md"
       ]
     },
     {
       "id": "audit-merger-gas-pair-physics",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-order-preserving-fine-gas-index"
       ],
       "action": "Independently test gas momentum, kinetic response and timestep sensitivity with manufactured pairs and dense groups. Separate the model from exact scheduling.",
       "artifacts": [
-        "docs/research/experiments/EXP-0262/README.md"
+        "docs/research/experiments/EXP-0264/README.md"
+      ]
+    },
+    {
+      "id": "isolate-actual-packed-deterministic-merger-admission",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "intervene-on-held-merger-tile-membership"
+      ],
+      "action": "Assess and isolate the actual inherited packed ABI deterministic admission stage. Preserve selection physics, quotas, valid fallback and exact restored controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0263/README.md"
+      ]
+    },
+    {
+      "id": "test-substep-invariant-gas-pair-dissipation",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "audit-merger-gas-pair-physics"
+      ],
+      "action": "Preregister an exact fixed-time, reciprocal pair dissipation alternative and compare substep convergence, order effects and kinetic energy separately.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0264/README.md"
       ]
     }
   ]

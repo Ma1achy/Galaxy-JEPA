@@ -260,6 +260,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0259 | Fail-closed legacy reference footprint preflight. | Reads the actual frozen coordinate rows before scheduling requests. Old supplemental labels still require revalidation. [Report](experiments/EXP-0259/README.md) |
 | EXP-0260 | Native merger raster and packed retained membership. | All differing repeats localize to tiles where surviving slots change. A held-list intervention is the causal follow-up. [Report](experiments/EXP-0260/README.md) |
 | EXP-0262 | Stable nested-grid merger gas enumeration. | Preserves the uncapped comparator and reduces distance checks and CPU cost in both runs. This does not establish the validity of the complete physical model. [Report](experiments/EXP-0262/README.md) |
+| EXP-0263 | Causal native raster replay with fixed survivor lists. | Holding the two selected native lists reproduces their respective rasters and exact restoration at a fixed scene state. [Report](experiments/EXP-0263/README.md) |
+| EXP-0264 | Manufactured merger gas collision, cadence and momentum audit. | Localized sticky impulses conserve momentum, while inherited density, order, timestep and coarse self-gravity behavior need separate corrections and validation. [Report](experiments/EXP-0264/README.md) |
 
 ## Other negative or invalid results from the takeover
 

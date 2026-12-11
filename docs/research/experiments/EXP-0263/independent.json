@@ -1,0 +1,70 @@
+{
+  "captures": 7,
+  "exact_held_rasters": 5,
+  "stable_hashes": {
+    "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af",
+    "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+    "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+    "obsHash": "344687277fcd9ed1f156cbec718559554ba63a3d47aeb5f7e419e1ac4abfc714",
+    "lutHash": "112d72f150bb0342d45c591ee40bf79b720ad957f4aae7671a73a6f1a02533af",
+    "weightsHash": "618196b0493e7fec0ead05c11171e0a39c95160f350272775edfe1183c3d10be"
+  },
+  "archived_ab": {
+    "membership_tiles": [
+      41,
+      713
+    ],
+    "bands": {
+      "0": {
+        "relative_l1": 4.822275872460138e-06,
+        "changed_pixels": 339,
+        "tiles": [
+          41,
+          713
+        ]
+      },
+      "1": {
+        "relative_l1": 3.097458384663138e-06,
+        "changed_pixels": 340,
+        "tiles": [
+          41,
+          713
+        ]
+      },
+      "2": {
+        "relative_l1": 2.5266165996364363e-06,
+        "changed_pixels": 335,
+        "tiles": [
+          41,
+          713
+        ]
+      }
+    }
+  },
+  "ordinary_before_after": {
+    "0": {
+      "relative_l1": 7.938241023870702e-08,
+      "changed_pixels": 172,
+      "tiles": [
+        41,
+        71
+      ]
+    },
+    "1": {
+      "relative_l1": 6.275595812143521e-08,
+      "changed_pixels": 169,
+      "tiles": [
+        41,
+        71
+      ]
+    },
+    "2": {
+      "relative_l1": 4.850150067496301e-08,
+      "changed_pixels": 165,
+      "tiles": [
+        41,
+        71
+      ]
+    }
+  }
+}

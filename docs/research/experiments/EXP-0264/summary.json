@@ -1,0 +1,20 @@
+{
+  "full_packet_sha256": "17be8161154675f37be353aa09dce485f70c628d6bf7190130c47e9849eed23c",
+  "counts": {
+    "pairs": 172,
+    "orders": 6,
+    "rotation": 30,
+    "cadence": 9,
+    "density": 12
+  },
+  "source_sha256": "682b9a8314d2520431de5b79a3c3d77ae507f556773c8dd3c5d690fe6c5d5267",
+  "max_pair_velocity_residual": 2.77e-08,
+  "max_pair_kinetic_energy_error": 2.33e-08,
+  "max_pair_momentum_residual": 1.78e-08,
+  "pair_kinetic_loss_at_1_2_4_applications": [
+    0.005099,
+    0.007337,
+    0.008826
+  ],
+  "nonreciprocal_coarse_pair_momentum_x": -0.000471413
+}
