@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0297",
+  "experiment": "EXP-0298",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3151,13 +3151,13 @@
     {
       "id": "qualify-north-antennae-co-headers",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "blocked",
       "after": [
         "admit-resolved-antennae-co-structure"
       ],
-      "action": "Independently review exact small North object header qualification. Confirm physical WCS and original scope before any scientific use.",
+      "action": "Automatic review needs direct user authorisation for the exact opaque 1,111,680-byte North object. No outbound request was sent.",
       "artifacts": [
-        "docs/research/experiments/EXP-0293/README.md"
+        "docs/research/experiments/EXP-0297/README.md"
       ]
     },
     {

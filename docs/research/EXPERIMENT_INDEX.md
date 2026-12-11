@@ -296,6 +296,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0294 | Native gas-sheet dust-only and combined position replay. | Dust-only weakens the aligned arcs, with a 6–8% loss of measured flux and a residual central collar. [Report](experiments/EXP-0294/README.md) |
 | EXP-0295 | Optical flux redistribution on held macro rays. | A projected dust-column move explains the sign in the smooth macro-only proxy. Native source ordering remains open. [Report](experiments/EXP-0295/README.md) |
 | EXP-0296 | Native dust and emitter position factorial. | Dust drives the midpoint inversion and emitter relocation deepens the outer trough. The fixed central collar remains masked. [Report](experiments/EXP-0296/README.md) |
+| EXP-0297 | Qualify a small exact ALMA North route. | Offline tests pass. Automatic review blocks the transfer pending direct user authorisation. [Report](experiments/EXP-0297/README.md) |
+
 
 ## Other negative or invalid results from the takeover
 

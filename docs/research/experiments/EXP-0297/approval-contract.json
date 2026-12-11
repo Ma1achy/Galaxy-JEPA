@@ -1,0 +1,12 @@
+{
+  "schema_only": "No approval is present in EXP-0297. A reviewer-provided receipt would use the exact following fields and replace only the two placeholders after independently verifying scope.",
+  "required_fields": {
+    "experiment": "EXP-0297",
+    "authorization_reference": "<independent scope decision reference>",
+    "method": "GET",
+    "exact_url": "https://jvo.nao.ac.jp/skynode/do/download/alma/public/cube_primary/ALMA00000004_00_00_00",
+    "absolute_body_bytes": 1111680,
+    "manifest_sha256": "<computed SHA-256 of manifest.sha256>",
+    "mode": "authorize one opaque response only"
+  }
+}
