@@ -1,0 +1,127 @@
+{
+  "applied_only_sky_cfg_y": true,
+  "all_stock_same_compose_and_restore_exact": true,
+  "same_mask_pressure_free_pixels": 36096,
+  "triplets": [
+    {
+      "centre": 15,
+      "terms": [
+        {
+          "term": "stock_scene",
+          "strict_signed_RGB": [
+            67.7847292521983,
+            28.46222804653371,
+            14.30097308371478
+          ],
+          "strict_signed_RGB_sum": 110.5479303824468,
+          "strict_abs_RGB_sum": 1649.035318803988,
+          "fixed_stock_ratio": 0.16266079921552842
+        },
+        {
+          "term": "mw_off_scene",
+          "strict_signed_RGB": [
+            4.239329772659403,
+            2.2650969847818487,
+            1.5496952214089106
+          ],
+          "strict_signed_RGB_sum": 8.054121978850162,
+          "strict_abs_RGB_sum": 99.55301286646863,
+          "fixed_stock_ratio": 0.011850876932085393
+        },
+        {
+          "term": "external_mw_term",
+          "strict_signed_RGB": [
+            63.5453994795389,
+            26.19713106175186,
+            12.75127786230587
+          ],
+          "strict_signed_RGB_sum": 102.49380840359663,
+          "strict_abs_RGB_sum": 1550.1214234027939,
+          "fixed_stock_ratio": 0.15080992228344303
+        },
+        {
+          "term": "stock_compose_residual",
+          "strict_signed_RGB": [
+            66.95596053497513,
+            27.89281731361097,
+            13.879207964027898
+          ],
+          "strict_signed_RGB_sum": 108.72798581261401,
+          "strict_abs_RGB_sum": 1640.5146186199895,
+          "fixed_stock_ratio": 0.15998292331832423
+        },
+        {
+          "term": "off_compose_residual",
+          "strict_signed_RGB": [
+            3.4105610554362027,
+            1.695686251859108,
+            1.1279301017220256
+          ],
+          "strict_signed_RGB_sum": 6.234177409017336,
+          "strict_abs_RGB_sum": 91.03487610494746,
+          "fixed_stock_ratio": 0.009173001034881135
+        }
+      ]
+    },
+    {
+      "centre": 74,
+      "terms": [
+        {
+          "term": "stock_scene",
+          "strict_signed_RGB": [
+            67.7847292521983,
+            28.46222804653371,
+            14.30097308371478
+          ],
+          "strict_signed_RGB_sum": 110.5479303824468,
+          "strict_abs_RGB_sum": 1649.035318803988,
+          "fixed_stock_ratio": 0.1626604380668639
+        },
+        {
+          "term": "mw_off_scene",
+          "strict_signed_RGB": [
+            4.239329772659403,
+            2.2650969847818487,
+            1.5496952214089106
+          ],
+          "strict_signed_RGB_sum": 8.054121978850162,
+          "strict_abs_RGB_sum": 99.55301286646863,
+          "fixed_stock_ratio": 0.011850850620101203
+        },
+        {
+          "term": "external_mw_term",
+          "strict_signed_RGB": [
+            63.5453994795389,
+            26.19713106175186,
+            12.75127786230587
+          ],
+          "strict_signed_RGB_sum": 102.49380840359663,
+          "strict_abs_RGB_sum": 1550.1214234027939,
+          "fixed_stock_ratio": 0.1508095874467627
+        },
+        {
+          "term": "stock_compose_residual",
+          "strict_signed_RGB": [
+            66.95596053497513,
+            27.89281731361097,
+            13.879207964027898
+          ],
+          "strict_signed_RGB_sum": 108.72798581261401,
+          "strict_abs_RGB_sum": 1640.5146186199895,
+          "fixed_stock_ratio": 0.15998256811523054
+        },
+        {
+          "term": "off_compose_residual",
+          "strict_signed_RGB": [
+            3.4105610554362027,
+            1.695686251859108,
+            1.1279301017220256
+          ],
+          "strict_signed_RGB_sum": 6.234177409017336,
+          "strict_abs_RGB_sum": 91.03487610494746,
+          "fixed_stock_ratio": 0.00917298066846778
+        }
+      ]
+    }
+  ]
+}

@@ -105,3 +105,22 @@ Run `python3 -B verify_geometry.py CAPTURE EXP0324_ARCHIVE` in the archived EXP-
 The top 100 absolute residual pixels carry 85.38% of the absolute composition curvature at outer centre 15, versus 44.60% near centre 33. At centre 15 the residual sums to +108.73 after cancellation between positive and negative features, with one pixel reaching −83.12. The figure shows a sparse, compact pattern outside the central pressure exclusion. Near centre 33, the foreground raster visibly reproduces the broad structure of the composed curvature. These are pressure-free numeric diagnostics at native 256×144 continuity sampling. Gray blocks indicate excluded support. The compact spatial structure motivates isolating the external foreground-star term while keeping the stock raster and every other compose input fixed. It does not identify stellar sources. [Stage figure](rosse-s6-stage-curvature.png) · [Spatial statistics](rosse-s6-stage-curvature.json)
 
 Regenerate with `python plot_s6_stage_curvature.py PACKET CAPTURE /tmp/stage-curvature.png` using the EXP-0372 packet and accepted capture.
+
+### EXP-0376 · Exterior foreground composition
+
+The accepted shader consumed the same resident raster inputs across three direct
+compose passes at each of six outer poses. The observer held a float32
+foreground-star amplitude at stock, set it to zero, then restored the exact bit
+pattern. Native stock and restore images, UBO, foreground and transmission
+controls were exact. The exterior weight was 1, internal stars were zero and
+the unchanged deep-field flag retained the dust predicate.
+
+At both mirrored centres the same 36,096 pressure-free ranked pixels gave a
+signed linear RGB curvature of +110.54793 at stock and +8.05412 with external
+stars disabled. The isolated term, +102.49381, explains 94.27% of the signed
+composition residual. Absolute curvature was 1649.03532 at stock and 99.55301 in
+the diagnostic arm. See [verification](mw-compose-verification.json). The
+native packet and raw evidence are archived locally under
+`datasets/splat_realism_bench/iteration17/EXP-0376`. This local attribution
+motivates investigation of shell sampling and leaves the accepted renderer and
+full-path S6 score unchanged.

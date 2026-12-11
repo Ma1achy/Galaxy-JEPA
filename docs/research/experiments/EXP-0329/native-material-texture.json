@@ -1,0 +1,1015 @@
+{
+  "identical_coordinate_cpu": {
+    "8981": {
+      "region": "first_ring",
+      "normalizer_nested_8192": [
+        0.6205045243308214,
+        0.6205045243308214
+      ],
+      "normalizer_nested_32768": [
+        0.628396437060788,
+        0.628396437060788
+      ],
+      "normalizer_independent_8192": [
+        0.6046350837338333,
+        0.6046350837338333
+      ],
+      "normalizer_primary_fine": [
+        0.6217741872672196,
+        0.6217741872672196
+      ],
+      "normalizer_relative_move_nested": [
+        -0.012558812024586863,
+        -0.012558812024586863
+      ],
+      "normalizer_relative_move_independent": [
+        -0.03781267990330128,
+        -0.03781267990330128
+      ],
+      "coarse_face": {
+        "relative_projected_mass_error": [
+          -0.020372715236488537,
+          -0.020372715236488537
+        ],
+        "transforms": {
+          "tau_means": [
+            0.30523869389242175,
+            0.30523869389242175
+          ],
+          "tau_variance": [
+            0.3234483999180859,
+            0.3234483999180859
+          ],
+          "direct_laplace_old": [
+            0.8658159855828595,
+            0.8396724079140103,
+            0.8095064866665633
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8658159855828595,
+            0.8396724079140103,
+            0.8095064866665633
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            0.0,
+            0.0
+          ],
+          "stop_loss_min_threshold": 2.2247074534835804e-08,
+          "stop_loss_max_threshold": 2.2247074534835804e-08,
+          "classify_exact_mean_convex_order": "equal"
+        }
+      },
+      "fine_face": {
+        "relative_projected_mass_error": [
+          -0.001649452007618013,
+          -0.001649452007618013
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3110731999081795,
+            0.3110731999081795
+          ],
+          "tau_variance": [
+            0.34164537596051814,
+            0.34164537596051814
+          ],
+          "direct_laplace_old": [
+            0.8645589886524122,
+            0.8384491386170196,
+            0.808405408267006
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8645589886524122,
+            0.8384491386170196,
+            0.808405408267006
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            0.0,
+            0.0
+          ],
+          "stop_loss_min_threshold": 1.7544730803649257e-09,
+          "stop_loss_max_threshold": 1.7544730803649257e-09,
+          "classify_exact_mean_convex_order": "equal"
+        }
+      },
+      "fine_face_independent_volume": {
+        "relative_projected_mass_error": [
+          0.02665369957481456,
+          0.02665369957481456
+        ],
+        "transforms": {
+          "tau_means": [
+            0.31989094125848794,
+            0.31989094125848794
+          ],
+          "tau_variance": [
+            0.36128858270145287,
+            0.36128858270145287
+          ],
+          "direct_laplace_old": [
+            0.8618436914797735,
+            0.8354294519212981,
+            0.8050968002811373
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8618436914797735,
+            0.8354294519212981,
+            0.8050968002811373
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            0.0,
+            0.0
+          ],
+          "stop_loss_min_threshold": 1.8042057151059006e-09,
+          "stop_loss_max_threshold": 1.8042057151059006e-09,
+          "classify_exact_mean_convex_order": "equal"
+        }
+      },
+      "null_only_normalizers_at_65536": [
+        [
+          0.6233899655423937,
+          0.6233899655423937
+        ],
+        [
+          0.6201584089920453,
+          0.6201584089920453
+        ]
+      ],
+      "null_only_fine_face_across_65536_scrambles": [
+        {
+          "relative_projected_mass_error": [
+            -0.004237088583579629,
+            -0.004237088583579629
+          ],
+          "transforms": {
+            "tau_means": [
+              0.3102669223833827,
+              0.3102669223833827
+            ],
+            "tau_variance": [
+              0.3398766347031729,
+              0.3398766347031729
+            ],
+            "direct_laplace_old": [
+              0.8648093530920499,
+              0.8387278878257998,
+              0.8087111524067927
+            ],
+            "direct_laplace_higher_contrast": [
+              0.8648093530920499,
+              0.8387278878257998,
+              0.8087111524067927
+            ],
+            "direct_laplace_delta_at_bands": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_ranges": [
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_sign_crossing": false,
+            "stop_loss_min_max": [
+              0.0,
+              0.0
+            ],
+            "stop_loss_min_threshold": 1.7499256226830154e-09,
+            "stop_loss_max_threshold": 1.7499256226830154e-09,
+            "classify_exact_mean_convex_order": "equal"
+          }
+        },
+        {
+          "relative_projected_mass_error": [
+            0.000951668371522052,
+            0.000951668371522052
+          ],
+          "transforms": {
+            "tau_means": [
+              0.3118836788295526,
+              0.3118836788295526
+            ],
+            "tau_variance": [
+              0.3434279602057107,
+              0.3434279602057107
+            ],
+            "direct_laplace_old": [
+              0.8643076743016949,
+              0.8381693862484056,
+              0.8080986194422536
+            ],
+            "direct_laplace_higher_contrast": [
+              0.8643076743016949,
+              0.8381693862484056,
+              0.8080986194422536
+            ],
+            "direct_laplace_delta_at_bands": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_ranges": [
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_sign_crossing": false,
+            "stop_loss_min_max": [
+              0.0,
+              0.0
+            ],
+            "stop_loss_min_threshold": 1.7590442341967976e-09,
+            "stop_loss_max_threshold": 1.7590442341967976e-09,
+            "classify_exact_mean_convex_order": "equal"
+          }
+        }
+      ],
+      "fine_mass_within_one_percent": true,
+      "normalizer_movement_over_half_percent": true
+    },
+    "9103": {
+      "region": "seventh_ring",
+      "normalizer_nested_8192": [
+        0.47680192475309036,
+        0.373923901315064
+      ],
+      "normalizer_nested_32768": [
+        0.47314548623983593,
+        0.36789941361107314
+      ],
+      "normalizer_independent_8192": [
+        0.4784054741212128,
+        0.37075394434289977
+      ],
+      "normalizer_primary_fine": [
+        0.47314548623983593,
+        0.36789941361107314
+      ],
+      "normalizer_relative_move_nested": [
+        0.007727937007943941,
+        0.016375366421104598
+      ],
+      "normalizer_relative_move_independent": [
+        0.011117062371616138,
+        0.0077589977755285755
+      ],
+      "coarse_face": {
+        "relative_projected_mass_error": [
+          -0.03626633249079847,
+          -0.060083873211515315
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3336055108362391,
+            0.32536084417482275
+          ],
+          "tau_variance": [
+            0.3239081989263189,
+            0.3579718734858286
+          ],
+          "direct_laplace_old": [
+            0.8516929427697689,
+            0.8226108010655119,
+            0.7891477828333883
+          ],
+          "direct_laplace_higher_contrast": [
+            0.857886755117864,
+            0.8302493341378567,
+            0.7983890634981521
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.006193812348095129,
+            0.007638533072344855,
+            0.009241280664763818
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.015925896938219053
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            -0.008244666673582757,
+            0.00672590362968864
+          ],
+          "stop_loss_min_threshold": 4.018333184998368e-08,
+          "stop_loss_max_threshold": 1.3036438032803943,
+          "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+        }
+      },
+      "fine_face": {
+        "relative_projected_mass_error": [
+          0.0020870457910939777,
+          -0.0013814352037562205
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3468825844166121,
+            0.3456819345763144
+          ],
+          "tau_variance": [
+            0.35568778039968457,
+            0.40783447771180814
+          ],
+          "direct_laplace_old": [
+            0.8480634354603569,
+            0.8188140109843218,
+            0.7853873306448794
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8521046350744387,
+            0.8240529054549866,
+            0.7920014094285305
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.004041199614081781,
+            0.005238894470664723,
+            0.006614078783651056
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.013421716295936637
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            -0.0012006498479929517,
+            0.009458516529221112
+          ],
+          "stop_loss_min_threshold": 2.126386958662648e-07,
+          "stop_loss_max_threshold": 1.4196312836224605,
+          "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+        }
+      },
+      "fine_face_independent_volume": {
+        "relative_projected_mass_error": [
+          -0.008927054990781946,
+          -0.009066380860036083
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3430686686297089,
+            0.3430204397473533
+          ],
+          "tau_variance": [
+            0.3479093233140653,
+            0.4015786068237632
+          ],
+          "direct_laplace_old": [
+            0.849258431092966,
+            0.8201388714747706,
+            0.7868276067779443
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8529070344480079,
+            0.8249413553814202,
+            0.7929678291278415
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.003648603355041913,
+            0.004802483906649613,
+            0.006140222349897195
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.012921445559941236
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            -4.8228891099899585e-05,
+            0.009863283415767393
+          ],
+          "stop_loss_min_threshold": 2.110015354222901e-07,
+          "stop_loss_max_threshold": 1.4031486269572007,
+          "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+        }
+      },
+      "fine_mass_within_one_percent": true,
+      "normalizer_movement_over_half_percent": true
+    }
+  },
+  "previous_higher_order_cpu_face": {
+    "8981": {
+      "slot": 8981,
+      "source_projection_area": 35.185837120994435,
+      "actual_projected_column_integral": [
+        10.926985185632255,
+        10.926985185632255
+      ],
+      "expected_from_volume_integral": 10.963454641286845,
+      "relative_mass_error": [
+        -0.003326456563905622,
+        -0.003326456563905622
+      ],
+      "valid_near_equal_mean_projection": true,
+      "transforms": {
+        "tau_means": [
+          0.3105506669645901,
+          0.3105506669645901
+        ],
+        "tau_variance": [
+          0.3395429291976224,
+          0.3395429291976224
+        ],
+        "direct_laplace_old": [
+          0.8646263886495352,
+          0.8384941016553318,
+          0.8084127468634503
+        ],
+        "direct_laplace_higher_contrast": [
+          0.8646263886495352,
+          0.8384941016553318,
+          0.8084127468634503
+        ],
+        "direct_laplace_delta_at_bands": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direct_laplace_grid_ranges": [
+          0.0,
+          0.0
+        ],
+        "direct_laplace_grid_sign_crossing": false,
+        "stop_loss_min_max": [
+          0.0,
+          0.0
+        ],
+        "stop_loss_min_threshold": 5.6436317247969646e-11,
+        "stop_loss_max_threshold": 5.6436317247969646e-11,
+        "classify_exact_mean_convex_order": "equal"
+      }
+    },
+    "9103": {
+      "slot": 9103,
+      "source_projection_area": 35.185837120994435,
+      "actual_projected_column_integral": [
+        12.144875348209778,
+        12.14392097698445
+      ],
+      "expected_from_volume_integral": 12.179932888184585,
+      "relative_mass_error": [
+        -0.0028783032137077447,
+        -0.002956659246872273
+      ],
+      "valid_near_equal_mean_projection": true,
+      "transforms": {
+        "tau_means": [
+          0.3451637460392625,
+          0.3451366223070049
+        ],
+        "tau_variance": [
+          0.3543880823918313,
+          0.40991898245086583
+        ],
+        "direct_laplace_old": [
+          0.848824143412008,
+          0.8197149452218625,
+          0.7864336374943943
+        ],
+        "direct_laplace_higher_contrast": [
+          0.8526115164178069,
+          0.8247039588846784,
+          0.7928149178067853
+        ],
+        "direct_laplace_delta_at_bands": [
+          0.0037873730057988997,
+          0.0049890136628159,
+          0.006381280312390936
+        ],
+        "direct_laplace_grid_ranges": [
+          0.0,
+          0.01369167189942816
+        ],
+        "direct_laplace_grid_sign_crossing": false,
+        "stop_loss_min_max": [
+          -2.7123732423250946e-05,
+          0.010428811973318547
+        ],
+        "stop_loss_min_threshold": 6.776610445372938e-09,
+        "stop_loss_max_threshold": 1.32731698619334,
+        "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+      }
+    }
+  },
+  "native_observation": true,
+  "exact_native_voxel_digest_in_cpu": false,
+  "native": {
+    "8981": {
+      "region": "first_ring",
+      "normalizer_nested_8192": [
+        0.6205290625118979,
+        0.6205290625118979
+      ],
+      "normalizer_nested_32768": [
+        0.6283940372393255,
+        0.6283940372393255
+      ],
+      "normalizer_independent_8192": [
+        0.6046481132401196,
+        0.6046481132401196
+      ],
+      "normalizer_primary_fine": [
+        0.6217770436719205,
+        0.6217770436719205
+      ],
+      "normalizer_relative_move_nested": [
+        -0.01251599197532205,
+        -0.01251599197532205
+      ],
+      "normalizer_relative_move_independent": [
+        -0.03778827072186597,
+        -0.03778827072186597
+      ],
+      "coarse_face": {
+        "relative_projected_mass_error": [
+          -0.02041922825696374,
+          -0.02041922825696374
+        ],
+        "transforms": {
+          "tau_means": [
+            0.30522420106046444,
+            0.30522420106046444
+          ],
+          "tau_variance": [
+            0.3234233339270014,
+            0.3234233339270014
+          ],
+          "direct_laplace_old": [
+            0.8658210728380055,
+            0.83967820670758,
+            0.8095129966977941
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8658210728380055,
+            0.83967820670758,
+            0.8095129966977941
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            0.0,
+            0.0
+          ],
+          "stop_loss_min_threshold": 2.2240104608019314e-08,
+          "stop_loss_max_threshold": 2.2240104608019314e-08,
+          "classify_exact_mean_convex_order": "equal"
+        }
+      },
+      "fine_face": {
+        "relative_projected_mass_error": [
+          -0.0016617522885262748,
+          -0.0016617522885262748
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3110693672987322,
+            0.3110693672987322
+          ],
+          "tau_variance": [
+            0.341633384693342,
+            0.341633384693342
+          ],
+          "direct_laplace_old": [
+            0.8645598414291167,
+            0.838450012636042,
+            0.8084062849886277
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8645598414291167,
+            0.838450012636042,
+            0.8084062849886277
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            0.0,
+            0.0
+          ],
+          "stop_loss_min_threshold": 1.7544650204257474e-09,
+          "stop_loss_max_threshold": 1.7544650204257474e-09,
+          "classify_exact_mean_convex_order": "equal"
+        }
+      },
+      "fine_face_independent_volume": {
+        "relative_projected_mass_error": [
+          0.02662364383349569,
+          0.02662364383349569
+        ],
+        "transforms": {
+          "tau_means": [
+            0.31988157630964037,
+            0.31988157630964037
+          ],
+          "tau_variance": [
+            0.3612636511888187,
+            0.3612636511888187
+          ],
+          "direct_laplace_old": [
+            0.8618462051816247,
+            0.8354321683316882,
+            0.8050996922659346
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8618462051816247,
+            0.8354321683316882,
+            0.8050996922659346
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.0
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            0.0,
+            0.0
+          ],
+          "stop_loss_min_threshold": 1.8041668364437632e-09,
+          "stop_loss_max_threshold": 1.8041668364437632e-09,
+          "classify_exact_mean_convex_order": "equal"
+        }
+      },
+      "null_only_normalizers_at_65536": [
+        [
+          0.6233859176674617,
+          0.6233859176674617
+        ],
+        [
+          0.6201681696763794,
+          0.6201681696763794
+        ]
+      ],
+      "null_only_fine_face_across_65536_scrambles": [
+        {
+          "relative_projected_mass_error": [
+            -0.004238316740015291,
+            -0.004238316740015291
+          ],
+          "transforms": {
+            "tau_means": [
+              0.3102665397056257,
+              0.3102665397056257
+            ],
+            "tau_variance": [
+              0.3398722419609783,
+              0.3398722419609783
+            ],
+            "direct_laplace_old": [
+              0.8648091365879574,
+              0.8387275714861416,
+              0.8087107235191893
+            ],
+            "direct_laplace_higher_contrast": [
+              0.8648091365879574,
+              0.8387275714861416,
+              0.8087107235191893
+            ],
+            "direct_laplace_delta_at_bands": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_ranges": [
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_sign_crossing": false,
+            "stop_loss_min_max": [
+              0.0,
+              0.0
+            ],
+            "stop_loss_min_threshold": 1.7499369855961968e-09,
+            "stop_loss_max_threshold": 1.7499369855961968e-09,
+            "classify_exact_mean_convex_order": "equal"
+          }
+        },
+        {
+          "relative_projected_mass_error": [
+            0.0009281806902237122,
+            0.0009281806902237122
+          ],
+          "transforms": {
+            "tau_means": [
+              0.3118763603698487,
+              0.3118763603698487
+            ],
+            "tau_variance": [
+              0.3434082517539783,
+              0.3434082517539783
+            ],
+            "direct_laplace_old": [
+              0.8643096044668952,
+              0.838171459188363,
+              0.8081008106909017
+            ],
+            "direct_laplace_higher_contrast": [
+              0.8643096044668952,
+              0.838171459188363,
+              0.8081008106909017
+            ],
+            "direct_laplace_delta_at_bands": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_ranges": [
+              0.0,
+              0.0
+            ],
+            "direct_laplace_grid_sign_crossing": false,
+            "stop_loss_min_max": [
+              0.0,
+              0.0
+            ],
+            "stop_loss_min_threshold": 1.7590165490037496e-09,
+            "stop_loss_max_threshold": 1.7590165490037496e-09,
+            "classify_exact_mean_convex_order": "equal"
+          }
+        }
+      ],
+      "fine_mass_within_one_percent": true,
+      "normalizer_movement_over_half_percent": true
+    },
+    "9103": {
+      "region": "seventh_ring",
+      "normalizer_nested_8192": [
+        0.4768614607214855,
+        0.37399638897996434
+      ],
+      "normalizer_nested_32768": [
+        0.47318903844222626,
+        0.36794393433113215
+      ],
+      "normalizer_independent_8192": [
+        0.4784153540268162,
+        0.37076785064688106
+      ],
+      "normalizer_primary_fine": [
+        0.47318903844222626,
+        0.36794393433113215
+      ],
+      "normalizer_relative_move_nested": [
+        0.007761004547673256,
+        0.01644939373666987
+      ],
+      "normalizer_relative_move_independent": [
+        0.01104487881163796,
+        0.007674854922890217
+      ],
+      "coarse_face": {
+        "relative_projected_mass_error": [
+          -0.036374911235038665,
+          -0.060221323520236125
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3335679252784659,
+            0.32531326445233166
+          ],
+          "tau_variance": [
+            0.32383011275496987,
+            0.3578950598927577
+          ],
+          "direct_laplace_old": [
+            0.8517061919993751,
+            0.8226262866078825,
+            0.7891658039356463
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8579057498563387,
+            0.8302719060598408,
+            0.7984156681162968
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.006199557856963578,
+            0.0076456194519582965,
+            0.009249864180650547
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.015940306559432127
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            -0.00825466083829468,
+            0.006725377620307019
+          ],
+          "stop_loss_min_threshold": 4.017554355047184e-08,
+          "stop_loss_max_threshold": 1.30410306492458,
+          "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+        }
+      },
+      "fine_face": {
+        "relative_projected_mass_error": [
+          0.0020120293440410997,
+          -0.0014812829961090568
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3468566167133705,
+            0.34564737125129674
+          ],
+          "tau_variance": [
+            0.35564462405893693,
+            0.4077768445946919
+          ],
+          "direct_laplace_old": [
+            0.8480722608573757,
+            0.8188239662131843,
+            0.7853983923795208
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8521161891942678,
+            0.8240659297876309,
+            0.7920159194251268
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.004043928336892044,
+            0.0052419635744466175,
+            0.006617527045606031
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.013425540482323972
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            -0.0012092454697483213,
+            0.009451680784057948
+          ],
+          "stop_loss_min_threshold": 2.1260894550436837e-07,
+          "stop_loss_max_threshold": 1.4195796878249052,
+          "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+        }
+      },
+      "fine_face_independent_volume": {
+        "relative_projected_mass_error": [
+          -0.008930494553322177,
+          -0.00908272361319351
+        ],
+        "transforms": {
+          "tau_means": [
+            0.3430674779947034,
+            0.34301478255875206
+          ],
+          "tau_variance": [
+            0.3479167844751271,
+            0.4015889163003958
+          ],
+          "direct_laplace_old": [
+            0.8492595093877626,
+            0.8201402408710285,
+            0.7868293379019758
+          ],
+          "direct_laplace_higher_contrast": [
+            0.8529098902946982,
+            0.8249447513216331,
+            0.792971867842257
+          ],
+          "direct_laplace_delta_at_bands": [
+            0.003650380906935591,
+            0.004804510450604593,
+            0.006142529940281194
+          ],
+          "direct_laplace_grid_ranges": [
+            0.0,
+            0.012923645422647734
+          ],
+          "direct_laplace_grid_sign_crossing": false,
+          "stop_loss_min_max": [
+            -5.269544468444742e-05,
+            0.009858991876887518
+          ],
+          "stop_loss_min_threshold": 2.10989630698523e-07,
+          "stop_loss_max_threshold": 1.4030509195868848,
+          "classify_exact_mean_convex_order": "mean_not_exactly_matched"
+        }
+      },
+      "fine_mass_within_one_percent": true,
+      "normalizer_movement_over_half_percent": true
+    }
+  },
+  "controls": {
+    "receipt_sha256": "d75a125252033318684a58c7587af520bd0961efb9d2f21a63ff01b7a04b39d7",
+    "old_shader_replay_matches_native_controls": true,
+    "old_shader_replay_binary_exact": true,
+    "replay_tau_max_abs_error": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "material_first_ring_null_bit_exact": true,
+    "native_material_integrity_gate": true,
+    "native_seventh_transform_sign_by_quadrature": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "native_seventh_transform_direction_supported": true,
+    "native_vs_cpu": {
+      "8981": {
+        "pointwise_absolute_relative_percentiles_50_95_99_100": [
+          [
+            0.0005065180741556953,
+            0.0005065180741556953
+          ],
+          [
+            0.001659368541549811,
+            0.001659368541549811
+          ],
+          [
+            0.0023050227191010373,
+            0.0023050227191010373
+          ],
+          [
+            0.016400960032626033,
+            0.016400960032626033
+          ]
+        ]
+      },
+      "9103": {
+        "pointwise_absolute_relative_percentiles_50_95_99_100": [
+          [
+            0.0009100967449333142,
+            0.000767525469993945
+          ],
+          [
+            0.0039329576429078875,
+            0.003923708982267405
+          ],
+          [
+            0.006244756929602976,
+            0.006253363058553881
+          ],
+          [
+            0.1000386087408035,
+            0.10219816093173173
+          ]
+        ]
+      }
+    }
+  }
+}

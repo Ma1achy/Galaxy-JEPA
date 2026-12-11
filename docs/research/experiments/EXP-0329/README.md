@@ -61,3 +61,18 @@ The raw/display analysis reproduced byte for byte on an independent CPU replay. 
 The CPU reconstruction of the periodic stock dust texture has a different voxel digest. Against the 810 previously verified native optical samples, mean relative errors are 0.054–0.077% across arms and the worst tested error is 0.738%. With the clamped multiplier normalized over a finite Gaussian material volume, the refined representative seventh-ring source keeps whole-face optical column within 0.30% of the volume reference. Higher contrast raises the measured whole-face transmission transform at all three bands. Refined held-ray signed changes are +4.42%, +4.89% and +5.32% at the 256-point line order. Signs persist across the tested integration orders, and the first ring is an exact null.
 
 The two complete-face means still differ. An equal-mean, higher-variance synthetic negative control has a crossing Laplace transform. The assay therefore supports the measured sign for this finite reconstruction, with no inference from variance alone or claim of convex-order dominance. The worst between-sequence normalization discrepancy is 2.45% across the refined source estimates. The smallest native follow-up is a stock texture-only quadrature for the registered null and seventh-ring source, protecting the native bake and sampled inputs. [Sampling comparison](material-gaussian-sampler.json) · [Refinement](material-gaussian-refinement.json) · [Preregistration](MATERIAL_GAUSSIAN_PREREGISTRATION.md)
+
+### EXP-0375 two-source authentic native material quadrature
+
+The GPU bake matched the accepted voxel digest. All 16 archived texture control rows replayed bit for bit, and the first-ring source remained an exact contrast null. The texture-only probe evaluated 757,760 fixed material coordinates on the same hardware. With the registered fine-face quadrature, projected mass residuals for the two contrast arms of source 9103 were +0.201% and −0.148%. The increase in the measured transmission transform from higher contrast was +0.004044, +0.005242, and +0.006618 in the three registered bands. The independent normalization and coarse face preserve the direction. Coarse mass residuals exceed the fine tolerance. For source 8981 the primary fine mass error is −0.166% and the two refined 65,536-sample null estimates stay within the unchanged 1% bound. The original reduced null preflight remains archived as underresolved.
+
+The native result establishes a projection response for two finite source fixtures. The projected means are still unequal, and isolated reconstructed CPU point errors reach 10.2% at the new coordinates. The native assay does not establish whole-scene performance, S5 detail recovery or an observer-independent cutoff for general source populations. [Native receipt](native-material-texture-receipt.json) · [Quadrature and controls](native-material-texture.json)
+
+Reproduce the analysis with `python3 -B quadrature.py native --capture CAPTURE --output /tmp/material-replay.json` from the archived EXP-0375 packet. The replay reproduced the tracked result byte for byte.
+
+A separate native Codex context [recomputed the texture witness](native-material-texture-independent.json)
+and matched the primary integrals within 1e-12. Source 8981 was exact over
+423,936 native sample pairs. Source 9103 retained a positive shift after a
+post-hoc equal-discrete-mean control. Its measured opacity factor of 0.77758 is
+specific to this held fixture. A follow-up requires authentic source-level S5
+inputs and a camera-independent reference scale.
