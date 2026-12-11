@@ -856,8 +856,11 @@ def metric_table(s: dict) -> dict[str, dict]:
     return rows
 
 
+# Energy distance is primary beside SW: on the S2 smoke a x1.45 framing fix moved it +1.5 sigma
+# while SW moved +0.6, so SW alone missed a change that was plainly toward the reals.
 PRIMARY_DEFAULT = (
     "c4.sliced_wasserstein",
+    "c4.energy_distance",
     *(f"morph.{m}" for m in MORPH_METRICS if m not in REPORT_ONLY),
 )
 
