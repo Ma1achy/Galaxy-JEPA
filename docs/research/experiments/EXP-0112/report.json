@@ -1,0 +1,596 @@
+{
+  "capture_metadata_sha256": "c466a95f1f5f84381d1dffdd6119086602c312dc60fcfc3d9cea5d0b094a05e4",
+  "description": "Archived native raster and after-sort emitted flux multipliers. No geometry, sorting, shared extinction or transfer change.",
+  "cases": {
+    "3364-z4": {
+      "slot": 3364,
+      "zoom": 4,
+      "band_order": [
+        "hst.wfc3.f657n",
+        "hst.wfc3.f657n_duplicate",
+        "hst.acs.f814w"
+      ],
+      "native_direct_margins": {
+        "unfaded_parent": [
+          845.8455763310194,
+          845.8455763310194,
+          1072.5989862978458
+        ],
+        "stock_parent": [
+          354.2292778044939,
+          354.2292778044939,
+          449.1906555593014
+        ],
+        "stock_owned_children": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stock_parent_and_owned_children": [
+          354.2292778044939,
+          354.2292778044939,
+          449.1906555593014
+        ],
+        "parent_gate_relative_L1": [
+          6.534880873125272e-07,
+          6.534880873125272e-07,
+          5.929318235155875e-07
+        ],
+        "stock_parent_fraction_of_unfaded_parent": [
+          0.4187871731161803,
+          0.4187871731161803,
+          0.41878713414574065
+        ],
+        "stock_children_fraction_of_unfaded_parent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stock_family_fraction_of_unfaded_parent": [
+          0.4187871731161803,
+          0.4187871731161803,
+          0.41878713414574065
+        ],
+        "children_signal_support": {
+          "significant_margin_pixels_F657N_F657N_F814W": [
+            0,
+            0,
+            0
+          ],
+          "negative_margin_relative_L1": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "children": {
+        "ids": [],
+        "nonzero_post_cull_bounds": [],
+        "independent_packed_and_weights_sha_verified": true
+      },
+      "debits": {
+        "balanced": {
+          "intrinsic_continuum_r_Lr_parent_B": 3.6360803985360257,
+          "intrinsic_continuum_r_Lr_owned_scheduled_C": 0,
+          "intrinsic_continuum_r_Lr_debit_D": 0,
+          "r_band_Lr_budget_relative_closure_using_GPU_scales": 2.8454388408793737e-08,
+          "parent_and_child_GPU_scales": [
+            1.0000000284543884,
+            0
+          ],
+          "native_family_integral": [
+            845.8455763310194,
+            845.8455763310194,
+            1072.5989862978458
+          ],
+          "native_family_per_band_fraction_of_unfaded_parent": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "native_family_per_band_ratio_to_stock": [
+            2.387847728379635,
+            2.387847728379635,
+            2.3878479505819623
+          ],
+          "native_superposition_relative_L1": [
+            2.8454388400062643e-08,
+            2.8454388400062643e-08,
+            2.845438840189598e-08
+          ],
+          "native_superposition_max_absolute": [
+            5.652867307581744e-08,
+            5.652867307581744e-08,
+            7.157209847008517e-08
+          ],
+          "native_superposition_signed_integral_fraction": [
+            -2.8454388400062643e-08,
+            -2.8454388400062643e-08,
+            -2.845438840189598e-08
+          ]
+        }
+      },
+      "prior_changed_comparison": {
+        "omit": {
+          "relative_L1_against_archived_changed_probe": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "absolute_native_integral_difference": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "no_fade": {
+          "relative_L1_against_archived_changed_probe": [
+            9.800271118156645e-08,
+            9.800271118156645e-08,
+            5.977974754427123e-08
+          ],
+          "absolute_native_integral_difference": [
+            -8.128583431243896e-05,
+            -8.128583431243896e-05,
+            -4.9427151679992676e-05
+          ]
+        }
+      }
+    },
+    "3364-z36": {
+      "slot": 3364,
+      "zoom": 36,
+      "band_order": [
+        "hst.wfc3.f657n",
+        "hst.wfc3.f657n_duplicate",
+        "hst.acs.f814w"
+      ],
+      "native_direct_margins": {
+        "unfaded_parent": [
+          54337.83796158433,
+          54337.83796158433,
+          72105.95487289876
+        ],
+        "stock_parent": [
+          3260.269914135337,
+          3260.269914135337,
+          4326.356714405119
+        ],
+        "stock_owned_children": [
+          261.89729665219784,
+          261.89729665219784,
+          340.07664777338505
+        ],
+        "stock_parent_and_owned_children": [
+          3522.1672107875347,
+          3522.1672107875347,
+          4666.4333621785045
+        ],
+        "parent_gate_relative_L1": [
+          2.198776577717375e-06,
+          2.198776577717375e-06,
+          2.1182243832940013e-06
+        ],
+        "stock_parent_fraction_of_unfaded_parent": [
+          0.059999993309271464,
+          0.059999993309271464,
+          0.05999999198445112
+        ],
+        "stock_children_fraction_of_unfaded_parent": [
+          0.004819796047780803,
+          0.004819796047780803,
+          0.00471634622095829
+        ],
+        "stock_family_fraction_of_unfaded_parent": [
+          0.06481978935705227,
+          0.06481978935705227,
+          0.06471633820540941
+        ],
+        "children_signal_support": {
+          "significant_margin_pixels_F657N_F657N_F814W": [
+            40,
+            40,
+            40
+          ],
+          "negative_margin_relative_L1": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "children": {
+        "ids": [
+          67723,
+          67724,
+          69730,
+          69793
+        ],
+        "nonzero_post_cull_bounds": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "independent_packed_and_weights_sha_verified": true
+      },
+      "debits": {
+        "balanced": {
+          "intrinsic_continuum_r_Lr_parent_B": 3.6360803985360257,
+          "intrinsic_continuum_r_Lr_owned_scheduled_C": 0.01227610291328581,
+          "intrinsic_continuum_r_Lr_debit_D": 0.01227610291328581,
+          "r_band_Lr_budget_relative_closure_using_GPU_scales": 3.160608323039838e-08,
+          "parent_and_child_GPU_scales": [
+            0.9966238403320321,
+            1
+          ],
+          "native_family_integral": [
+            54416.28513849527,
+            54416.28513849527,
+            72202.59869752824
+          ],
+          "native_family_per_band_fraction_of_unfaded_parent": [
+            1.0014436933793058,
+            1.0014436933793058,
+            1.0013403029583319
+          ],
+          "native_family_per_band_ratio_to_stock": [
+            15.449659792366338,
+            15.449659792366338,
+            15.472758977494703
+          ],
+          "native_superposition_relative_L1": [
+            1.5700186846258946e-07,
+            1.5700186846258946e-07,
+            1.7545076594749497e-07
+          ],
+          "native_superposition_max_absolute": [
+            0.0007062059640885049,
+            0.0007062059640885049,
+            0.00025501631200319785
+          ],
+          "native_superposition_signed_integral_fraction": [
+            5.69173218430545e-08,
+            5.69173218430545e-08,
+            1.1624953181342045e-07
+          ]
+        },
+        "half-debit-stress": {
+          "intrinsic_continuum_r_Lr_parent_B": 3.6360803985360257,
+          "intrinsic_continuum_r_Lr_owned_scheduled_C": 0.01227610291328581,
+          "intrinsic_continuum_r_Lr_debit_D": 0.006138051456642905,
+          "r_band_Lr_budget_relative_closure_using_GPU_scales": 5.395001470541863e-08,
+          "parent_and_child_GPU_scales": [
+            0.9983119583129891,
+            0.5
+          ],
+          "native_family_integral": [
+            54377.06384241581,
+            54377.06384241581,
+            72154.28522048146
+          ],
+          "native_family_per_band_fraction_of_unfaded_parent": [
+            1.0007218888771248,
+            1.0007218888771248,
+            1.0006702684635116
+          ],
+          "native_family_per_band_ratio_to_stock": [
+            15.438524234701918,
+            15.438524234701918,
+            15.462405571949823
+          ],
+          "native_superposition_relative_L1": [
+            1.3730407881616788e-07,
+            1.3730407881616788e-07,
+            1.7933803619367253e-07
+          ],
+          "native_superposition_max_absolute": [
+            0.00023985357955086384,
+            0.00023985357955086384,
+            0.0003156835772095412
+          ],
+          "native_superposition_signed_integral_fraction": [
+            3.2516771816088586e-08,
+            3.2516771816088586e-08,
+            1.3694825127213011e-07
+          ]
+        }
+      }
+    },
+    "3892-z4": {
+      "slot": 3892,
+      "zoom": 4,
+      "band_order": [
+        "hst.wfc3.f657n",
+        "hst.wfc3.f657n_duplicate",
+        "hst.acs.f814w"
+      ],
+      "native_direct_margins": {
+        "unfaded_parent": [
+          1972.1841492801905,
+          1972.1841492801905,
+          2305.2749643474817
+        ],
+        "stock_parent": [
+          351.07533878088,
+          351.07533878088,
+          410.37002351880074
+        ],
+        "stock_owned_children": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stock_parent_and_owned_children": [
+          351.07533878088,
+          351.07533878088,
+          410.37002351880074
+        ],
+        "parent_gate_relative_L1": [
+          7.479345652712193e-07,
+          7.479345652712193e-07,
+          8.419609461358967e-07
+        ],
+        "stock_parent_fraction_of_unfaded_parent": [
+          0.17801346740821122,
+          0.17801346740821122,
+          0.17801348206414838
+        ],
+        "stock_children_fraction_of_unfaded_parent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stock_family_fraction_of_unfaded_parent": [
+          0.17801346740821122,
+          0.17801346740821122,
+          0.17801348206414838
+        ],
+        "children_signal_support": {
+          "significant_margin_pixels_F657N_F657N_F814W": [
+            0,
+            0,
+            0
+          ],
+          "negative_margin_relative_L1": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "children": {
+        "ids": [],
+        "nonzero_post_cull_bounds": [],
+        "independent_packed_and_weights_sha_verified": true
+      },
+      "debits": {
+        "balanced": {
+          "intrinsic_continuum_r_Lr_parent_B": 9.26697644100374,
+          "intrinsic_continuum_r_Lr_owned_scheduled_C": 0,
+          "intrinsic_continuum_r_Lr_debit_D": 0,
+          "r_band_Lr_budget_relative_closure_using_GPU_scales": -2.9181747487420674e-08,
+          "parent_and_child_GPU_scales": [
+            0.9999999708182524,
+            0
+          ],
+          "native_family_integral": [
+            1972.1841492801905,
+            1972.1841492801905,
+            2305.2749643474817
+          ],
+          "native_family_per_band_fraction_of_unfaded_parent": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "native_family_per_band_ratio_to_stock": [
+            5.617552506332861,
+            5.617552506332861,
+            5.617552043837012
+          ],
+          "native_superposition_relative_L1": [
+            2.9181747574430926e-08,
+            2.9181747574430926e-08,
+            2.918174757389562e-08
+          ],
+          "native_superposition_max_absolute": [
+            9.477377682642896e-08,
+            9.477377682642896e-08,
+            1.1059645910194149e-07
+          ],
+          "native_superposition_signed_integral_fraction": [
+            2.9181747574430926e-08,
+            2.9181747574430926e-08,
+            2.918174757389562e-08
+          ]
+        }
+      },
+      "prior_changed_comparison": {
+        "omit": {
+          "relative_L1_against_archived_changed_probe": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "absolute_native_integral_difference": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "no_fade": {
+          "relative_L1_against_archived_changed_probe": [
+            3.2115350728057723e-07,
+            3.2115350728057723e-07,
+            3.8839881858004796e-07
+          ],
+          "absolute_native_integral_difference": [
+            -0.0006333738565444946,
+            -0.0006333738565444946,
+            -0.0008953660726547241
+          ]
+        }
+      }
+    },
+    "3892-z36": {
+      "slot": 3892,
+      "zoom": 36,
+      "band_order": [
+        "hst.wfc3.f657n",
+        "hst.wfc3.f657n_duplicate",
+        "hst.acs.f814w"
+      ],
+      "native_direct_margins": {
+        "unfaded_parent": [
+          143648.03544659913,
+          143648.03544659913,
+          171438.63983915746
+        ],
+        "stock_parent": [
+          8618.882541894913,
+          8618.882541894913,
+          10286.319456011057
+        ],
+        "stock_owned_children": [
+          129.73546794056892,
+          129.73546794056892,
+          150.10806800425053
+        ],
+        "stock_parent_and_owned_children": [
+          8748.618009835482,
+          8748.618009835482,
+          10436.427524015307
+        ],
+        "parent_gate_relative_L1": [
+          1.7488252318977535e-06,
+          1.7488252318977535e-06,
+          1.299113397465159e-06
+        ],
+        "stock_parent_fraction_of_unfaded_parent": [
+          0.06000000288969469,
+          0.06000000288969469,
+          0.06000000621599431
+        ],
+        "stock_children_fraction_of_unfaded_parent": [
+          0.0009031482229271268,
+          0.0009031482229271268,
+          0.0008755789718413589
+        ],
+        "stock_family_fraction_of_unfaded_parent": [
+          0.06090315111262182,
+          0.06090315111262182,
+          0.06087558518783567
+        ],
+        "children_signal_support": {
+          "significant_margin_pixels_F657N_F657N_F814W": [
+            33,
+            33,
+            33
+          ],
+          "negative_margin_relative_L1": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "children": {
+        "ids": [
+          67721,
+          67754,
+          68244
+        ],
+        "nonzero_post_cull_bounds": [
+          true,
+          true,
+          true
+        ],
+        "independent_packed_and_weights_sha_verified": true
+      },
+      "debits": {
+        "balanced": {
+          "intrinsic_continuum_r_Lr_parent_B": 9.26697644100374,
+          "intrinsic_continuum_r_Lr_owned_scheduled_C": 0.005902987503972184,
+          "intrinsic_continuum_r_Lr_debit_D": 0.005902987503972184,
+          "r_band_Lr_budget_relative_closure_using_GPU_scales": -2.4550312810704384e-08,
+          "parent_and_child_GPU_scales": [
+            0.9993629837036142,
+            1
+          ],
+          "native_family_integral": [
+            143686.27003151178,
+            143686.27003151178,
+            171479.54663562775
+          ],
+          "native_family_per_band_fraction_of_unfaded_parent": [
+            1.0002661685194216,
+            1.0002661685194216,
+            1.000238608965334
+          ],
+          "native_family_per_band_ratio_to_stock": [
+            16.423882019991613,
+            16.423882019991613,
+            16.43086642829028
+          ],
+          "native_superposition_relative_L1": [
+            1.1442459767810071e-07,
+            1.1442459767810071e-07,
+            1.1517071358243298e-07
+          ],
+          "native_superposition_max_absolute": [
+            0.00030699955299451354,
+            0.00030699955299451354,
+            0.00042420636862525174
+          ],
+          "native_superposition_signed_integral_fraction": [
+            3.658314309113333e-08,
+            3.658314309113333e-08,
+            4.627883586084211e-08
+          ]
+        },
+        "half-debit-stress": {
+          "intrinsic_continuum_r_Lr_parent_B": 9.26697644100374,
+          "intrinsic_continuum_r_Lr_owned_scheduled_C": 0.005902987503972184,
+          "intrinsic_continuum_r_Lr_debit_D": 0.002951493751986092,
+          "r_band_Lr_budget_relative_closure_using_GPU_scales": -3.134864227970018e-08,
+          "parent_and_child_GPU_scales": [
+            0.9996814727783212,
+            0.5
+          ],
+          "native_family_integral": [
+            143667.15747321397,
+            143667.15747321397,
+            171459.08773195744
+          ],
+          "native_family_per_band_fraction_of_unfaded_parent": [
+            1.0001331172163643,
+            1.0001331172163643,
+            1.0001192723695145
+          ],
+          "native_family_per_band_ratio_to_stock": [
+            16.4216973825693,
+            16.4216973825693,
+            16.428906092378085
+          ],
+          "native_superposition_relative_L1": [
+            1.281019501989217e-07,
+            1.281019501989217e-07,
+            1.0288865850390062e-07
+          ],
+          "native_superposition_max_absolute": [
+            0.00015350896865085062,
+            0.00015350896865085062,
+            0.0004562418907881616
+          ],
+          "native_superposition_signed_integral_fraction": [
+            7.03172190587206e-08,
+            7.03172190587206e-08,
+            1.0104067569231402e-08
+          ]
+        }
+      }
+    }
+  }
+}

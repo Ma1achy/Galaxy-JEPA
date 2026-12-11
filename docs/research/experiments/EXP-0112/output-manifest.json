@@ -1,0 +1,3869 @@
+{
+  "seed": 628,
+  "purpose": "source-local continuum r-band debit over an archived native raster",
+  "bands": [
+    "hst.wfc3.f657n",
+    "hst.wfc3.f657n",
+    "hst.acs.f814w"
+  ],
+  "oldFarControlSha256": "0cfdf2cce972ce4e6592d57c169bc81eb8e19d94dea2a167ad89f8eb08495784",
+  "cases": {
+    "3364-z4": {
+      "slot": 3364,
+      "zoom": 4,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 4,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          1.0976368188858032,
+          0.03380810096859932,
+          0.002119818003848195
+        ],
+        "autoPersp": false
+      },
+      "prior": {
+        "zoom": 4,
+        "diameter_px": 28.94158570936397,
+        "kept_parent_fraction": 0.41878715486476326,
+        "child_positive_weight_count": 0,
+        "weighted_child_Lr": 0,
+        "raw_child_Lr_for_positive_weights": 0,
+        "weighted_child_Lr_by_display_level": {},
+        "child_fraction_of_parent_Lr": 0,
+        "nominal_parent_plus_weighted_child_fraction": 0.41878715486476326,
+        "dynamic_count": 439,
+        "active_octree_levels": 2,
+        "dynamic_sha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+        "weights_sha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8"
+      },
+      "captures": {
+        "nominal": {
+          "sha256": "b598f6b82273fa7743122953813e0063ce8c07dce89dca5005e3efca2f3f3bc5",
+          "witness": {
+            "mode": 0,
+            "slot": 3364,
+            "expectedFade": 0.41878715486476326,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 439,
+            "ownedChildren": [],
+            "gpuParentScale": 1.0000000284543884,
+            "gpuProjectedParentMultiplier": 2.387847900390625,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weightSha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8",
+          "countSha256": "b640fa2c1d6392a90081e4e4f482338324693c36c41003fbd3ac787c2cc97af3",
+          "capSha256": "878948beb28412cdf7872b7724fe73e9a102d3d242cb1e47b3113ff632ea7955",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117862420,
+                0,
+                0,
+                1009975296,
+                0,
+                1117093033,
+                1106351658,
+                1118257753,
+                0,
+                3254494695,
+                1117501044,
+                3031183462,
+                1155519035,
+                1155519035,
+                1158520300,
+                1310016691
+              ],
+              "bounds": [
+                2149941285,
+                2150268970,
+                284618749,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "all-off": {
+          "sha256": "27da90b855a98ddbea5e7c75bb4b37cfb069cc35a540876b350991ae55aa150d",
+          "witness": {
+            "mode": 1,
+            "slot": 3364,
+            "expectedFade": 0.41878715486476326,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 439,
+            "ownedChildren": [],
+            "gpuParentScale": 0,
+            "gpuProjectedParentMultiplier": 0,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weightSha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8",
+          "countSha256": "b640fa2c1d6392a90081e4e4f482338324693c36c41003fbd3ac787c2cc97af3",
+          "capSha256": "878948beb28412cdf7872b7724fe73e9a102d3d242cb1e47b3113ff632ea7955",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117862420,
+                0,
+                0,
+                1009975296,
+                0,
+                1117093033,
+                1106351658,
+                1118257753,
+                0,
+                3254494695,
+                1117501044,
+                3031183462,
+                0,
+                0,
+                0,
+                1310016691
+              ],
+              "bounds": [
+                2149941285,
+                2150268970,
+                284618749,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "stock-parent-only": {
+          "sha256": "b598f6b82273fa7743122953813e0063ce8c07dce89dca5005e3efca2f3f3bc5",
+          "witness": {
+            "mode": 2,
+            "slot": 3364,
+            "expectedFade": 0.41878715486476326,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 439,
+            "ownedChildren": [],
+            "gpuParentScale": 0.41878715486476326,
+            "gpuProjectedParentMultiplier": 1,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weightSha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8",
+          "countSha256": "b640fa2c1d6392a90081e4e4f482338324693c36c41003fbd3ac787c2cc97af3",
+          "capSha256": "878948beb28412cdf7872b7724fe73e9a102d3d242cb1e47b3113ff632ea7955",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117862420,
+                0,
+                0,
+                1009975296,
+                0,
+                1117093033,
+                1106351658,
+                1118257753,
+                0,
+                3254494695,
+                1117501044,
+                3031183462,
+                1155519035,
+                1155519035,
+                1158520300,
+                1310016691
+              ],
+              "bounds": [
+                2149941285,
+                2150268970,
+                284618749,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "unfaded-parent-only": {
+          "sha256": "36ea9efe363331ed8e0dbc59b3b0839ad439a2d549eeffe74b41994013353aef",
+          "witness": {
+            "mode": 3,
+            "slot": 3364,
+            "expectedFade": 0.41878715486476326,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 439,
+            "ownedChildren": [],
+            "gpuParentScale": 1.0000000284543884,
+            "gpuProjectedParentMultiplier": 2.387847900390625,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weightSha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8",
+          "countSha256": "b640fa2c1d6392a90081e4e4f482338324693c36c41003fbd3ac787c2cc97af3",
+          "capSha256": "878948beb28412cdf7872b7724fe73e9a102d3d242cb1e47b3113ff632ea7955",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117862420,
+                0,
+                0,
+                1009975296,
+                0,
+                1117093033,
+                1106351658,
+                1118257753,
+                0,
+                3254494695,
+                1117501044,
+                3031183462,
+                1166384349,
+                1166384349,
+                1168708717,
+                1310016691
+              ],
+              "bounds": [
+                2149941285,
+                2150268970,
+                284618749,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "balanced": {
+          "sha256": "36ea9efe363331ed8e0dbc59b3b0839ad439a2d549eeffe74b41994013353aef",
+          "witness": {
+            "mode": 4,
+            "slot": 3364,
+            "expectedFade": 0.41878715486476326,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 439,
+            "ownedChildren": [],
+            "gpuParentScale": 1.0000000284543884,
+            "gpuProjectedParentMultiplier": 2.387847900390625,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weightSha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8",
+          "countSha256": "b640fa2c1d6392a90081e4e4f482338324693c36c41003fbd3ac787c2cc97af3",
+          "capSha256": "878948beb28412cdf7872b7724fe73e9a102d3d242cb1e47b3113ff632ea7955",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117862420,
+                0,
+                0,
+                1009975296,
+                0,
+                1117093033,
+                1106351658,
+                1118257753,
+                0,
+                3254494695,
+                1117501044,
+                3031183462,
+                1166384349,
+                1166384349,
+                1168708717,
+                1310016691
+              ],
+              "bounds": [
+                2149941285,
+                2150268970,
+                284618749,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "restore": {
+          "sha256": "b598f6b82273fa7743122953813e0063ce8c07dce89dca5005e3efca2f3f3bc5",
+          "witness": {
+            "mode": 0,
+            "slot": 3364,
+            "expectedFade": 0.41878715486476326,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 439,
+            "ownedChildren": [],
+            "gpuParentScale": 1.0000000284543884,
+            "gpuProjectedParentMultiplier": 2.387847900390625,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "ddfce212a05bd0b35c06a85f4f7ef04d9a2d0896e478f59caabd6193cb83d104",
+          "weightSha256": "afbc185b193a2e889bf1e4c6573218585c944552b14c3c82d8a64c8463f213e8",
+          "countSha256": "b640fa2c1d6392a90081e4e4f482338324693c36c41003fbd3ac787c2cc97af3",
+          "capSha256": "878948beb28412cdf7872b7724fe73e9a102d3d242cb1e47b3113ff632ea7955",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117862420,
+                0,
+                0,
+                1009975296,
+                0,
+                1117093033,
+                1106351658,
+                1118257753,
+                0,
+                3254494695,
+                1117501044,
+                3031183462,
+                1155519035,
+                1155519035,
+                1158520300,
+                1310016691
+              ],
+              "bounds": [
+                2149941285,
+                2150268970,
+                284618749,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        }
+      },
+      "archiveOmitSha256": "27da90b855a98ddbea5e7c75bb4b37cfb069cc35a540876b350991ae55aa150d",
+      "archiveNoFadeSha256": "eae9901b4ba1c43f4aacfe4f01db098c6ad51711de7fd2e1acc3cdd69a00038d"
+    },
+    "3364-z36": {
+      "slot": 3364,
+      "zoom": 36,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 36,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          1.0976368188858032,
+          0.03380810096859932,
+          0.002119818003848195
+        ],
+        "autoPersp": false
+      },
+      "prior": {
+        "zoom": 36,
+        "diameter_px": 260.41898174512806,
+        "kept_parent_fraction": 0.06000000000000005,
+        "child_positive_weight_count": 4,
+        "weighted_child_Lr": 0.01227610291328581,
+        "raw_child_Lr_for_positive_weights": 0.018605849870455837,
+        "weighted_child_Lr_by_display_level": {
+          "3": 0.012204678858249742,
+          "6": 0.00007142405503606833
+        },
+        "child_fraction_of_parent_Lr": 0.0033761912740511643,
+        "nominal_parent_plus_weighted_child_fraction": 0.06337619127405122,
+        "dynamic_count": 3010,
+        "active_octree_levels": 6,
+        "dynamic_sha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+        "weights_sha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4"
+      },
+      "captures": {
+        "nominal": {
+          "sha256": "1bfe0de45d2c7614262004285745a7cb8e06bd8f8ac44dcbc3a160eb50ade4b3",
+          "witness": {
+            "mode": 0,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.01227610291328581,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0.9966238403320321,
+            "gpuProjectedParentMultiplier": 16.610397338867188,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                1155528644,
+                1155528644,
+                1158526380,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1160288287,
+                1160288287,
+                1163181483,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1167105614,
+                1167105614,
+                1169624066,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1093508083,
+                1093508083,
+                1098067121,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1107195323,
+                1107195323,
+                1109426143,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "all-off": {
+          "sha256": "7b3a465c363f01552f4cd669508a8df036e3002f1499960f303061af45fcac30",
+          "witness": {
+            "mode": 1,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.01227610291328581,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0,
+            "gpuProjectedParentMultiplier": 0,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                0,
+                0,
+                0,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "stock-parent-only": {
+          "sha256": "e44eba920068bdb3e332f3e437a181434c2430fe0055f1899df3429cc12a23db",
+          "witness": {
+            "mode": 2,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.01227610291328581,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0.06000000000000005,
+            "gpuProjectedParentMultiplier": 1,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                1155528644,
+                1155528644,
+                1158526380,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "unfaded-parent-only": {
+          "sha256": "766ef7b8bbb4e8a960ec38b78e06390ff659397c1dde48d742605839c0a7e8c7",
+          "witness": {
+            "mode": 3,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.01227610291328581,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0.9999999618530282,
+            "gpuProjectedParentMultiplier": 16.66666603088379,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                1189694657,
+                1189694657,
+                1192467773,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "balanced": {
+          "sha256": "33f57bc4c893a1840c8a21a465fb170074f0613ffdbacde0cc7f07c0b93e650e",
+          "witness": {
+            "mode": 4,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.01227610291328581,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0.9966238403320321,
+            "gpuProjectedParentMultiplier": 16.610397338867188,
+            "gpuChildScale": 1
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                1189643038,
+                1189643038,
+                1192435113,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1160288287,
+                1160288287,
+                1163181483,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1167105614,
+                1167105614,
+                1169624066,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1093508083,
+                1093508083,
+                1098067121,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1107195323,
+                1107195323,
+                1109426143,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "half-debit-stress": {
+          "sha256": "b13545295a9797f693b1ff6c79af047b85b67b958458750e62a4e8a8ad8aa3c6",
+          "witness": {
+            "mode": 5,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.006138051456642905,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0.9983119583129891,
+            "gpuProjectedParentMultiplier": 16.638532638549805,
+            "gpuChildScale": 0.5
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                1189668848,
+                1189668848,
+                1192451444,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1151899679,
+                1151899679,
+                1154792875,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1158717006,
+                1158717006,
+                1161235458,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1085119475,
+                1085119475,
+                1089678513,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1098806715,
+                1098806715,
+                1101037535,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "restore": {
+          "sha256": "1bfe0de45d2c7614262004285745a7cb8e06bd8f8ac44dcbc3a160eb50ade4b3",
+          "witness": {
+            "mode": 0,
+            "slot": 3364,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 3.6360803985360257,
+            "childrenBudget": 0.01227610291328581,
+            "debit": 0.01227610291328581,
+            "ownerAnchor": 327,
+            "dynStart": 67719,
+            "dynCount": 3010,
+            "ownedChildren": [
+              {
+                "id": 67723,
+                "index": 4,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.985137462615967,
+                "luminosity": 0.004487957214148197,
+                "populationWord": 4990465,
+                "seedId": 1662737346
+              },
+              {
+                "id": 67724,
+                "index": 5,
+                "weight": 0.6584870219230652,
+                "logAmp": -4.440690040588379,
+                "luminosity": 0.007716721644101544,
+                "populationWord": 4990465,
+                "seedId": 1662737347
+              },
+              {
+                "id": 69730,
+                "index": 2011,
+                "weight": 1,
+                "logAmp": -10.930625915527344,
+                "luminosity": 0.000017901342172730197,
+                "populationWord": 13116929,
+                "seedId": 2555474034
+              },
+              {
+                "id": 69793,
+                "index": 2074,
+                "weight": 1,
+                "logAmp": -9.83537769317627,
+                "luminosity": 0.00005352271286333813,
+                "populationWord": 13116929,
+                "seedId": 1550142963
+              }
+            ],
+            "gpuParentScale": 0.9966238403320321,
+            "gpuProjectedParentMultiplier": 16.610397338867188,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "d932c3ede33870776a61b26800ccbc26667101cb3ecd4b562bcb783e3012b35f",
+          "weightSha256": "2b20ed9b9f376c5fa92b8da2c594caf3c631ca61371b7463a3a08c30ff0980f4",
+          "countSha256": "1011a7a798d2beef21312db1626bdd4ff1296920e9e390b3a51cdbb88486a64d",
+          "capSha256": "20360680b8a8ea9d76d0d9b62657bfd77f366bb1262d9a1850bf881225c9b259",
+          "projectedEach": [
+            {
+              "id": 3364,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1117864662,
+                0,
+                0,
+                1009975296,
+                0,
+                1117095112,
+                1106355018,
+                1138245928,
+                0,
+                3254498495,
+                1117503395,
+                3031183462,
+                1155528644,
+                1155528644,
+                1158526380,
+                2149499475
+              ],
+              "bounds": [
+                2148696082,
+                2151514173,
+                284618749,
+                524293
+              ]
+            },
+            {
+              "id": 67723,
+              "projection": [
+                1143637258,
+                1143611130,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1160288287,
+                1160288287,
+                1163181483,
+                8466436
+              ],
+              "bounds": [
+                2150268970,
+                2150268970,
+                274141179,
+                2
+              ]
+            },
+            {
+              "id": 67724,
+              "projection": [
+                1143435832,
+                1142721352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1167105614,
+                1167105614,
+                1169624066,
+                8466436
+              ],
+              "bounds": [
+                2150072361,
+                2150072361,
+                250335228,
+                2
+              ]
+            },
+            {
+              "id": 69730,
+              "projection": [
+                1142306159,
+                1144632199,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1093508083,
+                1093508083,
+                1098067121,
+                8593412
+              ],
+              "bounds": [
+                2150531109,
+                2150531109,
+                55775228,
+                2
+              ]
+            },
+            {
+              "id": 69793,
+              "projection": [
+                1143948984,
+                1142823352,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1107195323,
+                1107195323,
+                1109426143,
+                8593412
+              ],
+              "bounds": [
+                2150072363,
+                2150072363,
+                248705020,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        }
+      }
+    },
+    "3892-z4": {
+      "slot": 3892,
+      "zoom": 4,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 4,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          -0.7266262769699097,
+          -1.054654598236084,
+          0.010663779452443123
+        ],
+        "autoPersp": false
+      },
+      "prior": {
+        "zoom": 4,
+        "diameter_px": 39.873057709823215,
+        "kept_parent_fraction": 0.17801346937218254,
+        "child_positive_weight_count": 0,
+        "weighted_child_Lr": 0,
+        "raw_child_Lr_for_positive_weights": 0,
+        "weighted_child_Lr_by_display_level": {},
+        "child_fraction_of_parent_Lr": 0,
+        "nominal_parent_plus_weighted_child_fraction": 0.17801346937218254,
+        "dynamic_count": 479,
+        "active_octree_levels": 2,
+        "dynamic_sha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+        "weights_sha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a"
+      },
+      "captures": {
+        "nominal": {
+          "sha256": "df77c2d94a4e7242e0e5c1b1644fe06c2d29360fbeaa527032938e41a739bd36",
+          "witness": {
+            "mode": 0,
+            "slot": 3892,
+            "expectedFade": 0.17801346937218254,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 479,
+            "ownedChildren": [],
+            "gpuParentScale": 0.9999999708182524,
+            "gpuProjectedParentMultiplier": 5.617552280426025,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weightSha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a",
+          "countSha256": "e20d9363d732864c38a3be4478f3e3ce507fe2fc49882936bbaf95750ab432a3",
+          "capSha256": "07126fcf242554975e1c16ece9f7da98d410ac374cd8a7be936c93ca0932c0f6",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114246402,
+                0,
+                0,
+                1009975296,
+                0,
+                1113129493,
+                1102011036,
+                1119175243,
+                0,
+                3249973403,
+                1113721928,
+                2730677414,
+                1154640446,
+                1154640446,
+                1156927772,
+                1427489939
+              ],
+              "bounds": [
+                2149875748,
+                2150334507,
+                101740541,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "all-off": {
+          "sha256": "6c409895d1a3763cadc5a2c7cf85638fc78068102e29ba6fe5f81b4b6ef2deab",
+          "witness": {
+            "mode": 1,
+            "slot": 3892,
+            "expectedFade": 0.17801346937218254,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 479,
+            "ownedChildren": [],
+            "gpuParentScale": 0,
+            "gpuProjectedParentMultiplier": 0,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weightSha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a",
+          "countSha256": "e20d9363d732864c38a3be4478f3e3ce507fe2fc49882936bbaf95750ab432a3",
+          "capSha256": "07126fcf242554975e1c16ece9f7da98d410ac374cd8a7be936c93ca0932c0f6",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114246402,
+                0,
+                0,
+                1009975296,
+                0,
+                1113129493,
+                1102011036,
+                1119175243,
+                0,
+                3249973403,
+                1113721928,
+                2730677414,
+                0,
+                0,
+                0,
+                1427489939
+              ],
+              "bounds": [
+                2149875748,
+                2150334507,
+                101740541,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "stock-parent-only": {
+          "sha256": "df77c2d94a4e7242e0e5c1b1644fe06c2d29360fbeaa527032938e41a739bd36",
+          "witness": {
+            "mode": 2,
+            "slot": 3892,
+            "expectedFade": 0.17801346937218254,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 479,
+            "ownedChildren": [],
+            "gpuParentScale": 0.17801346937218254,
+            "gpuProjectedParentMultiplier": 1,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weightSha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a",
+          "countSha256": "e20d9363d732864c38a3be4478f3e3ce507fe2fc49882936bbaf95750ab432a3",
+          "capSha256": "07126fcf242554975e1c16ece9f7da98d410ac374cd8a7be936c93ca0932c0f6",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114246402,
+                0,
+                0,
+                1009975296,
+                0,
+                1113129493,
+                1102011036,
+                1119175243,
+                0,
+                3249973403,
+                1113721928,
+                2730677414,
+                1154640446,
+                1154640446,
+                1156927772,
+                1427489939
+              ],
+              "bounds": [
+                2149875748,
+                2150334507,
+                101740541,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "unfaded-parent-only": {
+          "sha256": "c5fe606b9a441f2f64ac138045502ad96ac08edc2cfee939f7779edd060c8b29",
+          "witness": {
+            "mode": 3,
+            "slot": 3892,
+            "expectedFade": 0.17801346937218254,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 479,
+            "ownedChildren": [],
+            "gpuParentScale": 0.9999999708182524,
+            "gpuProjectedParentMultiplier": 5.617552280426025,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weightSha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a",
+          "countSha256": "e20d9363d732864c38a3be4478f3e3ce507fe2fc49882936bbaf95750ab432a3",
+          "capSha256": "07126fcf242554975e1c16ece9f7da98d410ac374cd8a7be936c93ca0932c0f6",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114246402,
+                0,
+                0,
+                1009975296,
+                0,
+                1113129493,
+                1102011036,
+                1119175243,
+                0,
+                3249973403,
+                1113721928,
+                2730677414,
+                1175699598,
+                1175699598,
+                1177305744,
+                1427489939
+              ],
+              "bounds": [
+                2149875748,
+                2150334507,
+                101740541,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "balanced": {
+          "sha256": "c5fe606b9a441f2f64ac138045502ad96ac08edc2cfee939f7779edd060c8b29",
+          "witness": {
+            "mode": 4,
+            "slot": 3892,
+            "expectedFade": 0.17801346937218254,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 479,
+            "ownedChildren": [],
+            "gpuParentScale": 0.9999999708182524,
+            "gpuProjectedParentMultiplier": 5.617552280426025,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weightSha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a",
+          "countSha256": "e20d9363d732864c38a3be4478f3e3ce507fe2fc49882936bbaf95750ab432a3",
+          "capSha256": "07126fcf242554975e1c16ece9f7da98d410ac374cd8a7be936c93ca0932c0f6",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114246402,
+                0,
+                0,
+                1009975296,
+                0,
+                1113129493,
+                1102011036,
+                1119175243,
+                0,
+                3249973403,
+                1113721928,
+                2730677414,
+                1175699598,
+                1175699598,
+                1177305744,
+                1427489939
+              ],
+              "bounds": [
+                2149875748,
+                2150334507,
+                101740541,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        },
+        "restore": {
+          "sha256": "df77c2d94a4e7242e0e5c1b1644fe06c2d29360fbeaa527032938e41a739bd36",
+          "witness": {
+            "mode": 0,
+            "slot": 3892,
+            "expectedFade": 0.17801346937218254,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0,
+            "debit": 0,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 479,
+            "ownedChildren": [],
+            "gpuParentScale": 0.9999999708182524,
+            "gpuProjectedParentMultiplier": 5.617552280426025,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "dc5fdf65bc37815e1700aed0f0acea2173af704bad46b7a0c1203afaea571a17",
+          "weightSha256": "b1bc9fecaddfaf303c88fca9077348c7068678804829a6291910975a7e1ed87a",
+          "countSha256": "e20d9363d732864c38a3be4478f3e3ce507fe2fc49882936bbaf95750ab432a3",
+          "capSha256": "07126fcf242554975e1c16ece9f7da98d410ac374cd8a7be936c93ca0932c0f6",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114246402,
+                0,
+                0,
+                1009975296,
+                0,
+                1113129493,
+                1102011036,
+                1119175243,
+                0,
+                3249973403,
+                1113721928,
+                2730677414,
+                1154640446,
+                1154640446,
+                1156927772,
+                1427489939
+              ],
+              "bounds": [
+                2149875748,
+                2150334507,
+                101740541,
+                524293
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 1166.540283203125
+          }
+        }
+      },
+      "archiveOmitSha256": "6c409895d1a3763cadc5a2c7cf85638fc78068102e29ba6fe5f81b4b6ef2deab",
+      "archiveNoFadeSha256": "ef796ff618421f0745e349eee722dea99782464a23b0bd623bbb5d2a5d3eb754"
+    },
+    "3892-z36": {
+      "slot": 3892,
+      "zoom": 36,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 22,
+        "azDeg": 0,
+        "paDeg": 0,
+        "winding": 1,
+        "zoom": 36,
+        "width": 1280,
+        "height": 1280,
+        "baseScale256": 58.32701158731756,
+        "persp": 0,
+        "panGal": [
+          -0.7266262769699097,
+          -1.054654598236084,
+          0.010663779452443123
+        ],
+        "autoPersp": false
+      },
+      "prior": {
+        "zoom": 36,
+        "diameter_px": 358.81738979821245,
+        "kept_parent_fraction": 0.06000000000000005,
+        "child_positive_weight_count": 3,
+        "weighted_child_Lr": 0.005902987503972184,
+        "raw_child_Lr_for_positive_weights": 0.008104711821633925,
+        "weighted_child_Lr_by_display_level": {
+          "3": 0.004245246834239092,
+          "4": 0.001657740669733092
+        },
+        "child_fraction_of_parent_Lr": 0.0006369917460729845,
+        "nominal_parent_plus_weighted_child_fraction": 0.06063699174607304,
+        "dynamic_count": 7330,
+        "active_octree_levels": 6,
+        "dynamic_sha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+        "weights_sha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553"
+      },
+      "captures": {
+        "nominal": {
+          "sha256": "e4442ab6df2e6aa1a78fdc278bdf47ef62d36a10327fdd37ee7e2ab4e4473240",
+          "witness": {
+            "mode": 0,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.005902987503972184,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0.9993629837036142,
+            "gpuProjectedParentMultiplier": 16.656049728393555,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                1154645205,
+                1154645205,
+                1156933320,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1158623253,
+                1158623253,
+                1159941723,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1126616890,
+                1126616890,
+                1128151387,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1148192786,
+                1148192786,
+                1149911911,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "all-off": {
+          "sha256": "7432f9a74f1f6af7488bf3376ece6bad50344741ea25bf7ac32a7e4c586fedc5",
+          "witness": {
+            "mode": 1,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.005902987503972184,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0,
+            "gpuProjectedParentMultiplier": 0,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                0,
+                0,
+                0,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "stock-parent-only": {
+          "sha256": "d4740eb536935ba9f7290d7e5f8e9bc24405d0779d61393b68cb358a4f09ebc7",
+          "witness": {
+            "mode": 2,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.005902987503972184,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0.06000000000000005,
+            "gpuProjectedParentMultiplier": 1,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                1154645205,
+                1154645205,
+                1156933320,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "unfaded-parent-only": {
+          "sha256": "8f5baf7ec9b2faed115cfbabe777ef8b4e284ba3f016a5265a13f656aa235bd9",
+          "witness": {
+            "mode": 3,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.005902987503972184,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0.9999999618530282,
+            "gpuProjectedParentMultiplier": 16.66666603088379,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                1188774408,
+                1188774408,
+                1191157861,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "balanced": {
+          "sha256": "18f9c40e92e1c0202c114115aa21f92efbadf5a84ee7cced340bc1e8349208c8",
+          "witness": {
+            "mode": 4,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.005902987503972184,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0.9993629837036142,
+            "gpuProjectedParentMultiplier": 16.656049728393555,
+            "gpuChildScale": 1
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                1188765255,
+                1188765255,
+                1191147190,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1158623253,
+                1158623253,
+                1159941723,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1126616890,
+                1126616890,
+                1128151387,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1148192786,
+                1148192786,
+                1149911911,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "half-debit-stress": {
+          "sha256": "383494f73e097b3f89edc8ff67bc8da0449573141ff61d745c40264c01448967",
+          "witness": {
+            "mode": 5,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.002951493751986092,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0.9996814727783212,
+            "gpuProjectedParentMultiplier": 16.661357879638672,
+            "gpuChildScale": 0.5
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                1188769832,
+                1188769832,
+                1191152525,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1150234645,
+                1150234645,
+                1151553115,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1118228282,
+                1118228282,
+                1119762779,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1139804178,
+                1139804178,
+                1141523303,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        },
+        "restore": {
+          "sha256": "e4442ab6df2e6aa1a78fdc278bdf47ef62d36a10327fdd37ee7e2ab4e4473240",
+          "witness": {
+            "mode": 0,
+            "slot": 3892,
+            "expectedFade": 0.06000000000000005,
+            "parentBudget": 9.26697644100374,
+            "childrenBudget": 0.005902987503972184,
+            "debit": 0.005902987503972184,
+            "ownerAnchor": 855,
+            "dynStart": 67719,
+            "dynCount": 7330,
+            "ownedChildren": [
+              {
+                "id": 67721,
+                "index": 2,
+                "weight": 0.6584870219230652,
+                "logAmp": -5.11149263381958,
+                "luminosity": 0.003956841789758217,
+                "populationWord": 4990465,
+                "seedId": 1097036890
+              },
+              {
+                "id": 67754,
+                "index": 35,
+                "weight": 0.6584870219230652,
+                "logAmp": -7.733115196228027,
+                "luminosity": 0.0002884050444808752,
+                "populationWord": 4990465,
+                "seedId": 133495814
+              },
+              {
+                "id": 68244,
+                "index": 525,
+                "weight": 1,
+                "logAmp": -6.40147066116333,
+                "luminosity": 0.001657740669733092,
+                "populationWord": 12592641,
+                "seedId": 301710772
+              }
+            ],
+            "gpuParentScale": 0.9993629837036142,
+            "gpuProjectedParentMultiplier": 16.656049728393555,
+            "gpuChildScale": 0
+          },
+          "shape": [
+            3,
+            1280,
+            1280
+          ],
+          "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+          "dynamicSha256": "453374245790a87c34d34bf7e5ea91fd84ae9fd56268f2a8bd6daf313e2b071f",
+          "weightSha256": "049711ccb46362651bdd38b9fb3428f042da809025f712adfb7905ff77d87553",
+          "countSha256": "a9495b86ce76f66b837977c066fed03da73f3c9e6b669b25ae8b82eb3d0681e7",
+          "capSha256": "4067de66c6d700b111da06b13340fb0d5106dce29db0976cb286bc468e3b39b1",
+          "projectedEach": [
+            {
+              "id": 3892,
+              "projection": [
+                0,
+                0,
+                0,
+                1086744166,
+                1114248118,
+                0,
+                0,
+                1009975296,
+                0,
+                1113131084,
+                1102012322,
+                1146765478,
+                0,
+                3249974856,
+                1113723726,
+                2730677414,
+                1154645205,
+                1154645205,
+                1156933320,
+                2283979091
+              ],
+              "bounds": [
+                2148171786,
+                2152038469,
+                101740541,
+                524293
+              ]
+            },
+            {
+              "id": 67721,
+              "projection": [
+                1143238168,
+                1142572428,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1158623253,
+                1158623253,
+                1159941723,
+                77828
+              ],
+              "bounds": [
+                2150006824,
+                2150006825,
+                118812669,
+                2
+              ]
+            },
+            {
+              "id": 67754,
+              "projection": [
+                1144425862,
+                1148908802,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1126616890,
+                1126616890,
+                1128151387,
+                8466436
+              ],
+              "bounds": [
+                2151579693,
+                2151579693,
+                114790399,
+                2
+              ]
+            },
+            {
+              "id": 68244,
+              "projection": [
+                1144706030,
+                1138458371,
+                1073416022,
+                1079708222,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1148192786,
+                1148192786,
+                1149911911,
+                8585220
+              ],
+              "bounds": [
+                2149285934,
+                2149285934,
+                442945532,
+                2
+              ]
+            }
+          ],
+          "geometry": {
+            "persp": 0,
+            "pinhole": 0,
+            "scalePx": 10498.8623046875
+          }
+        }
+      }
+    }
+  },
+  "farControlSha256": "0cfdf2cce972ce4e6592d57c169bc81eb8e19d94dea2a167ad89f8eb08495784"
+}

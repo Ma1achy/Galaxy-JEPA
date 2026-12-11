@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0112",
+  "experiment": "EXP-0115",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1133,13 +1133,27 @@
     {
       "id": "validate-native-association-debit",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "preserve-young-root-ownership-for-worker-cells"
       ],
       "action": "Archive the native two-donor debit probe and independently verify transfer closure, zoom consistency, and detector-stage comparisons before a renderer handoff.",
       "artifacts": [
-        "docs/research/experiments/EXP-0110.md"
+        "docs/research/experiments/EXP-0110.md",
+        "docs/research/experiments/EXP-0112.md"
+      ]
+    },
+    {
+      "id": "measure-association-budget-over-continuous-camera-path",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "validate-native-association-debit"
+      ],
+      "action": "Run the committed owner pipeline along a deterministic close zoom sweep. Measure parent retention, spectral error, child admissions and inter-frame variation, including constrained capacity and nebular donors. Use this witness to choose the intrinsic renderer integration point.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0112.md",
+        "docs/research/experiments/EXP-0109.md"
       ]
     }
   ]

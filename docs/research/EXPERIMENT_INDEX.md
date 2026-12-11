@@ -111,6 +111,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0109 | Young association refinement and luminosity ledger. | Scheduled parent and own children retain 6.06–8.04% of nominal r-band light at zoom 36. Conservative bookkeeping closes r-band with measured spectral limits. [Report](experiments/EXP-0109.md) |
 | EXP-0110 | Native young association fade at close zoom. | All three parent margins retain about 6% at zoom 36 with stock fade and identical tile admission. [Report](experiments/EXP-0110.md) |
 | EXP-0111 | Worker-safe young association ancestry. | Validated engineering checkpoint. [Report](experiments/EXP-0111.md) |
+| EXP-0112 | Native selected-source association handoff. | Two continuum roots recover their close-view signal under fixed admission and transport. Diagnostic. [Report](experiments/EXP-0112.md) |
 | EXP-0113 | Explicit young association macro slots. | Validated engineering checkpoint. [Report](experiments/EXP-0113.md) |
 | EXP-0114 | Exact active prefix cache invalidation. | Validated engineering checkpoint. [Report](experiments/EXP-0114.md) |
 
