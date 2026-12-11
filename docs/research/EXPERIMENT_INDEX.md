@@ -34,6 +34,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0027 | RQ-03, RQ-05. Local IRAC profile and relative astrometry. | DEV l030 I1 and I4 fits with 21 and 10 selected stars. The native stamps distinguish point-source cores from local diffuse I4 emission. Provides projected calibration and a bounded distance-catalogue follow-up. |
 | EXP-0028 | RQ-04, RQ-09. Integer seed words. | Legacy CPU quiets signaling payloads. Actual WebGPU recovered all ten expected seed words and the clean build, unit, shader and browser suites passed. Engineering repair. |
 | EXP-0029 | RQ-05. ACS empirical PSFs and detector integration. | 90 empirical fields, separate charge response and sampling-phase diagnostics. The frozen cardinal contrast gate still fails. No profile promotion. |
+| EXP-0030 | RQ-03, RQ-04. Interior native photos and fixed-scene optical stage controls. | Five views independently inspected. Centre and arm show midplane anisotropy in raster and with extinction disabled. The external return is close but differs, and image matching to IRAC remains pending. |
 
 ## Other negative or invalid results from the takeover
 

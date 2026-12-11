@@ -1,0 +1,195 @@
+{
+  "url": "http://127.0.0.1:5188/",
+  "jobs": [
+    {
+      "checkpoint": "S1",
+      "view_id": "s1_distant_incl48",
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 48.0,
+        "azDeg": 24.0,
+        "paDeg": 12.0,
+        "winding": 1,
+        "zoom": 0.24,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "autoPersp": true
+      }
+    },
+    {
+      "checkpoint": "S5",
+      "view_id": "s5_towards_galactic_centre",
+      "camera": {
+        "mode": "fly",
+        "inclDeg": 45.0,
+        "azDeg": 20.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 1.0,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flyPos": [
+          1.88,
+          -0.36,
+          0.018
+        ],
+        "flyQuat": [
+          -0.5424252,
+          -0.4484119,
+          -0.4526484,
+          0.54755
+        ],
+        "lookAtTarget": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fovYDeg": 68.0,
+        "flySpeed": 1.8,
+        "nearClip": 0.012,
+        "flyBankRad": 0.0,
+        "freeZeroGFly": false
+      }
+    },
+    {
+      "checkpoint": "S5",
+      "view_id": "s5_along_spiral_arm_plane",
+      "camera": {
+        "mode": "fly",
+        "inclDeg": 45.0,
+        "azDeg": 20.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 1.0,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flyPos": [
+          1.88,
+          -0.36,
+          0.018
+        ],
+        "flyQuat": [
+          -0.6894411,
+          -0.1505397,
+          -0.1511457,
+          0.6922166
+        ],
+        "lookAtTarget": [
+          1.05,
+          1.45,
+          0.01
+        ],
+        "fovYDeg": 65.0,
+        "flySpeed": 1.8,
+        "nearClip": 0.012,
+        "flyBankRad": 0.0,
+        "freeZeroGFly": false
+      }
+    },
+    {
+      "checkpoint": "S5",
+      "view_id": "s5_out_of_galactic_plane_pole",
+      "camera": {
+        "mode": "fly",
+        "inclDeg": 45.0,
+        "azDeg": 20.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 1.0,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flyPos": [
+          1.88,
+          -0.36,
+          0.018
+        ],
+        "flyQuat": [
+          0.0008399,
+          0.998949,
+          -0.0204599,
+          -0.041006
+        ],
+        "lookAtTarget": [
+          1.68,
+          -0.26,
+          2.45
+        ],
+        "fovYDeg": 65.0,
+        "flySpeed": 1.8,
+        "nearClip": 0.012,
+        "flyBankRad": 0.0,
+        "freeZeroGFly": false
+      }
+    },
+    {
+      "checkpoint": "S5",
+      "view_id": "s5_inside_arm_nebula_pillars",
+      "camera": {
+        "mode": "fly",
+        "inclDeg": 45.0,
+        "azDeg": 20.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 1.0,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flyPos": [
+          1.16,
+          0.45,
+          0.012
+        ],
+        "flyQuat": [
+          0.3611058,
+          0.5670071,
+          0.6244563,
+          -0.3976932
+        ],
+        "lookAtTarget": [
+          1.01,
+          0.38,
+          -0.004
+        ],
+        "fovYDeg": 60.0,
+        "flySpeed": 1.8,
+        "nearClip": 0.012,
+        "flyBankRad": 0.0,
+        "freeZeroGFly": false
+      }
+    }
+  ]
+}

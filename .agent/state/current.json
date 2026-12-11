@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0029",
+  "experiment": "EXP-0030",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -228,12 +228,13 @@
     {
       "id": "validate-internal-observer-controls",
       "role": "internal-view-critic",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Use a split-approved projected Milky Way field and fixed-scene internal and external render controls. Compare finite ray endpoints and the internal environmental image with matched band and geometry where supported. Report projected evidence separately from distance-resolved constraints.",
       "artifacts": [
         "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md",
-        "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json"
+        "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json",
+        "docs/research/experiments/EXP-0030.md"
       ]
     },
     {
@@ -256,6 +257,18 @@
       "action": "Separate the physics of the space detector response from legacy blur. Compare controlled PSFs and Mode B outputs on independent approved instrument data and retain the frozen scoring procedure.",
       "artifacts": [
         "docs/research/experiments/EXP-0029.md"
+      ]
+    },
+    {
+      "id": "isolate-internal-emitting-components",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "validate-internal-observer-controls"
+      ],
+      "action": "Isolate compact stellar, diffuse stellar and gas emissivity in the internal centre and arm controls without changing shared opacity. Run a same-pose A/A and stable packed scene fingerprints through the exterior return. Use separate real constraints for extinction versus infrared emission.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0030.md"
       ]
     }
   ]

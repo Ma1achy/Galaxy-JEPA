@@ -1,0 +1,454 @@
+{
+  "captures": {
+    "s1_distant_incl48-dust-raster.f32": {
+      "sha256": "f036af983e31ee74c01d0756ed7d46cc0a696430da8a745730f173b4ddb6b187",
+      "band_sum": [
+        148.8579028617786,
+        101.41080511585152,
+        82.0779511148426
+      ],
+      "display_midplane_crop": {
+        "row_variation": 8.611879034404252e-08,
+        "column_variation": 4.208668561581492e-08,
+        "row_to_column": 2.046224098760622
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.2620413461182684e-13,
+        "column_variation": 2.082350179889868e-14,
+        "row_to_column": 6.060658568891692
+      }
+    },
+    "s1_distant_incl48-dust-scene.f32": {
+      "sha256": "b0417e763929d5f21546b3618b41e7613bf28c14ac2f1357887f99211fafda65",
+      "band_sum": [
+        161.24817969714127,
+        108.27945242680676,
+        88.29053845642193
+      ],
+      "display_midplane_crop": {
+        "row_variation": 8.616135912346992e-08,
+        "column_variation": 4.210850107210621e-08,
+        "row_to_column": 2.0461749273840932
+      },
+      "display_offplane_crop": {
+        "row_variation": 8.631219985457081e-12,
+        "column_variation": 9.16288870917486e-12,
+        "row_to_column": 0.9419758614785514
+      }
+    },
+    "s1_distant_incl48-clear-raster.f32": {
+      "sha256": "1cd5883c4b87d9dbb7b7d697f83d00dc722568fb9c676468bccc685bac7fa8ad",
+      "band_sum": [
+        209.0279301935078,
+        155.75034969692354,
+        132.1715662164743
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.995365978754763e-07,
+        "column_variation": 1.3527470397069675e-07,
+        "row_to_column": 1.4750473815023095
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.258993154224572e-13,
+        "column_variation": 2.094331387463187e-14,
+        "row_to_column": 6.011432392032093
+      }
+    },
+    "s1_distant_incl48-clear-scene.f32": {
+      "sha256": "36e45eaf695efff9539224c75261b9748c2e6ba6ffb3f95c34025f13b0327ea3",
+      "band_sum": [
+        221.63685309342304,
+        162.74208499983297,
+        138.47734040270052
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.9953992154202994e-07,
+        "column_variation": 1.3539274371815053e-07,
+        "row_to_column": 1.4737859361016845
+      },
+      "display_offplane_crop": {
+        "row_variation": 8.630845340815048e-12,
+        "column_variation": 9.163144652340394e-12,
+        "row_to_column": 0.9419086643590866
+      }
+    },
+    "s5_towards_galactic_centre-dust-raster.f32": {
+      "sha256": "b60a7e9aedbd435b214e0189f17f57c45cd99697fffc597889c340d249d2dbff",
+      "band_sum": [
+        3913.7755411336257,
+        1969.9170999189664,
+        1269.2709988895513
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.1540196338255997e-06,
+        "column_variation": 4.5499115836673953e-07,
+        "row_to_column": 2.5363561744103555
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.1629064520435094e-08,
+        "column_variation": 1.0765037228663543e-08,
+        "row_to_column": 1.0802623598431176
+      }
+    },
+    "s5_towards_galactic_centre-dust-scene.f32": {
+      "sha256": "ed744cd3dd55bae709f70604c7e1d7e7422da138f7f85fcb890b2b1de0cdcde7",
+      "band_sum": [
+        3930.735431739042,
+        1976.9653099434508,
+        1274.1870228663902
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.1546012237616518e-06,
+        "column_variation": 4.550602490531223e-07,
+        "row_to_column": 2.5372491360520204
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.1748799496653135e-08,
+        "column_variation": 1.080635997383167e-08,
+        "row_to_column": 1.0872115610717803
+      }
+    },
+    "s5_towards_galactic_centre-clear-raster.f32": {
+      "sha256": "ae53fb15d4598787045c17718e36c55b741e63ad55eab1d2fd18a6435535f9b7",
+      "band_sum": [
+        9051.718062514905,
+        6474.3059051325545,
+        5265.415182367142
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.9419366358016815e-05,
+        "column_variation": 5.77703878365015e-06,
+        "row_to_column": 3.3614741194011737
+      },
+      "display_offplane_crop": {
+        "row_variation": 2.7648309474084218e-08,
+        "column_variation": 2.708551396803302e-08,
+        "row_to_column": 1.0207784687680441
+      }
+    },
+    "s5_towards_galactic_centre-clear-scene.f32": {
+      "sha256": "9afbd0cb2e2a386abf2872562689a7909415964a6ca9ec93ca610ef31a4ff2fc",
+      "band_sum": [
+        9077.619993237196,
+        6487.283678766573,
+        5275.84484963963
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.9416055403902825e-05,
+        "column_variation": 5.776520657506834e-06,
+        "row_to_column": 3.361202453014833
+      },
+      "display_offplane_crop": {
+        "row_variation": 2.7892195237331004e-08,
+        "column_variation": 2.7188325227015477e-08,
+        "row_to_column": 1.025888685839911
+      }
+    },
+    "s5_along_spiral_arm_plane-dust-raster.f32": {
+      "sha256": "c4e39ef25af428e43fcf3ecabe565ee65a43615443f9016c5dba159d20544d78",
+      "band_sum": [
+        3645.108073384239,
+        2048.2845093084616,
+        1416.9764001397125
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.5489449843689334e-07,
+        "column_variation": 9.63818003584114e-08,
+        "row_to_column": 1.6070928106851392
+      },
+      "display_offplane_crop": {
+        "row_variation": 4.049791747652126e-09,
+        "column_variation": 3.814470764151999e-09,
+        "row_to_column": 1.061691646902016
+      }
+    },
+    "s5_along_spiral_arm_plane-dust-scene.f32": {
+      "sha256": "35fde8e5c22185223d92e02e5f74f4947aa18ad3a6fdcf7dddf4149fa2be72eb",
+      "band_sum": [
+        3660.478322407289,
+        2054.9286109501263,
+        1421.8876655413624
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.5452354435366262e-07,
+        "column_variation": 9.642743086289366e-08,
+        "row_to_column": 1.6024853402282753
+      },
+      "display_offplane_crop": {
+        "row_variation": 4.079440583935115e-09,
+        "column_variation": 3.834245906816023e-09,
+        "row_to_column": 1.0639486050394464
+      }
+    },
+    "s5_along_spiral_arm_plane-clear-raster.f32": {
+      "sha256": "e6382c33349152030a634e33102cfe6e0710c859cc33c044cb216a0bd3e67acb",
+      "band_sum": [
+        6761.090735413949,
+        4986.881037368788,
+        4138.787705586525
+      ],
+      "display_midplane_crop": {
+        "row_variation": 2.2541167722762187e-06,
+        "column_variation": 1.0742181083428504e-06,
+        "row_to_column": 2.0983790486957496
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.5791954371850182e-08,
+        "column_variation": 1.5276284142152244e-08,
+        "row_to_column": 1.0337562606782782
+      }
+    },
+    "s5_along_spiral_arm_plane-clear-scene.f32": {
+      "sha256": "e4671c6b56d4bd64f8dd7ce43aba8e90be60b2dd10f067d4909c469c3fb8be9c",
+      "band_sum": [
+        6782.285192560288,
+        4997.39908237342,
+        4147.456852753065
+      ],
+      "display_midplane_crop": {
+        "row_variation": 2.254480764998841e-06,
+        "column_variation": 1.0742549801107908e-06,
+        "row_to_column": 2.0986458585152015
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.58786178640668e-08,
+        "column_variation": 1.5362678848723916e-08,
+        "row_to_column": 1.0335839224671248
+      }
+    },
+    "s5_out_of_galactic_plane_pole-dust-raster.f32": {
+      "sha256": "2d465aa2a3094dae7cbf0574f00f0b59dfa9ca11028dad8b1babe6dd323a7673",
+      "band_sum": [
+        552.6954793866607,
+        405.90239563398063,
+        334.8209979814128
+      ],
+      "display_midplane_crop": {
+        "row_variation": 5.528973724092542e-10,
+        "column_variation": 5.550785696183541e-10,
+        "row_to_column": 0.9960704712296863
+      },
+      "display_offplane_crop": {
+        "row_variation": 6.334879222438081e-11,
+        "column_variation": 6.466231734783179e-11,
+        "row_to_column": 0.9796863895801128
+      }
+    },
+    "s5_out_of_galactic_plane_pole-dust-scene.f32": {
+      "sha256": "84be38c299c2d95e0221d8d9eeed892e05e46df73ee4d280fc63676dc0f10642",
+      "band_sum": [
+        573.3669470735476,
+        416.78884586447384,
+        344.3472959722276
+      ],
+      "display_midplane_crop": {
+        "row_variation": 5.578211496867605e-10,
+        "column_variation": 5.658574612044034e-10,
+        "row_to_column": 0.9857979931897727
+      },
+      "display_offplane_crop": {
+        "row_variation": 6.858807027114155e-11,
+        "column_variation": 6.866739873212084e-11,
+        "row_to_column": 0.9988447434671471
+      }
+    },
+    "s5_out_of_galactic_plane_pole-clear-raster.f32": {
+      "sha256": "dc3f9e5242a2ccfd9c08fb45872fcce67ae75ea1a4986ab794d2793d43e9471d",
+      "band_sum": [
+        558.0955706924433,
+        409.78086660441477,
+        340.895734313759
+      ],
+      "display_midplane_crop": {
+        "row_variation": 6.081068141748163e-10,
+        "column_variation": 6.126886877381696e-10,
+        "row_to_column": 0.992521693879696
+      },
+      "display_offplane_crop": {
+        "row_variation": 7.128995571003364e-11,
+        "column_variation": 7.186365193338103e-11,
+        "row_to_column": 0.992016879077072
+      }
+    },
+    "s5_out_of_galactic_plane_pole-clear-scene.f32": {
+      "sha256": "3acf481b0b115b71ebdc436edc23d33a64ff1aefdfd105eebb36462ac106a557",
+      "band_sum": [
+        579.337883397413,
+        421.0878186052432,
+        350.9091154956259
+      ],
+      "display_midplane_crop": {
+        "row_variation": 6.13606525162477e-10,
+        "column_variation": 6.248182784713379e-10,
+        "row_to_column": 0.9820559774014754
+      },
+      "display_offplane_crop": {
+        "row_variation": 7.73487281535197e-11,
+        "column_variation": 7.671969438950379e-11,
+        "row_to_column": 1.0081991171761233
+      }
+    },
+    "s5_inside_arm_nebula_pillars-dust-raster.f32": {
+      "sha256": "31d8660250e6c63ca9c0be8fc8fca7bb1078d2c20d9fe1ff6f8813f83c6a0c71",
+      "band_sum": [
+        11454.081417378387,
+        7215.625678649143,
+        5600.812915946837
+      ],
+      "display_midplane_crop": {
+        "row_variation": 5.833614907675162e-06,
+        "column_variation": 5.618327316752047e-06,
+        "row_to_column": 1.0383188053642223
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.4800946723680003e-05,
+        "column_variation": 1.4985073498433156e-05,
+        "row_to_column": 0.9877126545443768
+      }
+    },
+    "s5_inside_arm_nebula_pillars-dust-scene.f32": {
+      "sha256": "5630c9519627e5051591334e125a42ac8ea81e122d125b9a8c50f411deeecd34",
+      "band_sum": [
+        11471.029262103199,
+        7222.33639346328,
+        5605.2164529351285
+      ],
+      "display_midplane_crop": {
+        "row_variation": 5.833712839599493e-06,
+        "column_variation": 5.618284211029428e-06,
+        "row_to_column": 1.0383442026921939
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.480107684212725e-05,
+        "column_variation": 1.4985662996033589e-05,
+        "row_to_column": 0.9876824833205449
+      }
+    },
+    "s5_inside_arm_nebula_pillars-clear-raster.f32": {
+      "sha256": "3e9bb50d68f9e04fa52b54c168371b3ccff6d7e015b1796960c51fc9d6b4a98b",
+      "band_sum": [
+        26381.23800748214,
+        20667.871457360452,
+        18199.37048954435
+      ],
+      "display_midplane_crop": {
+        "row_variation": 7.367026613217059e-05,
+        "column_variation": 6.292553911014156e-05,
+        "row_to_column": 1.1707530388134144
+      },
+      "display_offplane_crop": {
+        "row_variation": 0.00013231391649546592,
+        "column_variation": 0.00013449353883773164,
+        "row_to_column": 0.9837938509083661
+      }
+    },
+    "s5_inside_arm_nebula_pillars-clear-scene.f32": {
+      "sha256": "68ceb79445de93a546319fcb7c2455151fdd82629df3af7efd38a2da1fb7e81f",
+      "band_sum": [
+        26407.85325699253,
+        20680.8045346078,
+        18209.32196429558
+      ],
+      "display_midplane_crop": {
+        "row_variation": 7.367034977841374e-05,
+        "column_variation": 6.291895596281875e-05,
+        "row_to_column": 1.1708768629592077
+      },
+      "display_offplane_crop": {
+        "row_variation": 0.0001323118506729191,
+        "column_variation": 0.00013449835108586536,
+        "row_to_column": 0.9837432920530722
+      }
+    },
+    "return_external-dust-raster.f32": {
+      "sha256": "f9a5bdf815d4ef4634bee67263573e31f00c8afb737d2009b5ad35a6072b556f",
+      "band_sum": [
+        148.8482290229257,
+        101.40252033670241,
+        82.0698517209817
+      ],
+      "display_midplane_crop": {
+        "row_variation": 8.61318250701676e-08,
+        "column_variation": 4.2080859914703445e-08,
+        "row_to_column": 2.0468171336031165
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.2620413461182684e-13,
+        "column_variation": 2.082350179889868e-14,
+        "row_to_column": 6.060658568891692
+      }
+    },
+    "return_external-dust-scene.f32": {
+      "sha256": "d77de9c4e2cfe5efde11616d7cd27d852912d2756b108bcea946498cab3cf972",
+      "band_sum": [
+        161.24813210970092,
+        108.27256891717502,
+        88.28063475708768
+      ],
+      "display_midplane_crop": {
+        "row_variation": 8.616412059314557e-08,
+        "column_variation": 4.209023358821941e-08,
+        "row_to_column": 2.047128591304895
+      },
+      "display_offplane_crop": {
+        "row_variation": 8.631219985457081e-12,
+        "column_variation": 9.16288870917486e-12,
+        "row_to_column": 0.9419758614785514
+      }
+    },
+    "return_external-clear-raster.f32": {
+      "sha256": "d9cf01cc543b693ff4939a182311d17d7b68d5d5f00c3a2699a4dd0d3a887f8f",
+      "band_sum": [
+        209.12582788888528,
+        155.78407805718018,
+        132.17795115278116
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.9948894549423e-07,
+        "column_variation": 1.3519815221814697e-07,
+        "row_to_column": 1.4755301179882072
+      },
+      "display_offplane_crop": {
+        "row_variation": 1.258993154224572e-13,
+        "column_variation": 2.094331387463187e-14,
+        "row_to_column": 6.011432392032093
+      }
+    },
+    "return_external-clear-scene.f32": {
+      "sha256": "85764116542390aba9c1b2221a322f409507a474c63d8272d5d155d946457549",
+      "band_sum": [
+        221.5683332819999,
+        162.72876533814338,
+        138.48907282601067
+      ],
+      "display_midplane_crop": {
+        "row_variation": 1.995107714005487e-07,
+        "column_variation": 1.354039431911656e-07,
+        "row_to_column": 1.4734487541391315
+      },
+      "display_offplane_crop": {
+        "row_variation": 8.630850991628803e-12,
+        "column_variation": 9.163144507182141e-12,
+        "row_to_column": 0.9419092959697272
+      }
+    }
+  },
+  "return_to_external": {
+    "True/raster": {
+      "exact": false,
+      "relative_l1": 0.00022422227836124426
+    },
+    "True/scene": {
+      "exact": false,
+      "relative_l1": 0.00014976324571958966
+    },
+    "False/raster": {
+      "exact": false,
+      "relative_l1": 0.00046885570922515854
+    },
+    "False/scene": {
+      "exact": false,
+      "relative_l1": 0.0004153493366735182
+    }
+  }
+}
