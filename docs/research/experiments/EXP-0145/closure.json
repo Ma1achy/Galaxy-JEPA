@@ -1,0 +1,29 @@
+{
+  "7": {
+    "control_history_byte_exact": true,
+    "full_channel_exact": true,
+    "full_channel_l1": 0.0,
+    "full_channel_max_delta": 0.0,
+    "partition_l1": 7.324382199844738e-05,
+    "partition_max_delta": 0.08489086478948593,
+    "diffuse_flux_fraction": 0.7184875589378671
+  },
+  "628": {
+    "control_history_byte_exact": true,
+    "full_channel_exact": true,
+    "full_channel_l1": 0.0,
+    "full_channel_max_delta": 0.0,
+    "partition_l1": 0.0001257332340879723,
+    "partition_max_delta": 0.08510315418243408,
+    "diffuse_flux_fraction": 0.7093084471197393
+  },
+  "941": {
+    "control_history_byte_exact": true,
+    "full_channel_exact": true,
+    "full_channel_l1": 0.0,
+    "full_channel_max_delta": 0.0,
+    "partition_l1": 8.8006639961395e-05,
+    "partition_max_delta": 0.11281830072402954,
+    "diffuse_flux_fraction": 0.7205502034971135
+  }
+}

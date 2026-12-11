@@ -1,0 +1,4 @@
+b2d4a21147137717f3df9416d964140032adc8959d32caa01838d65c8e6f99c8  control/web/src/shaders/photometric/tile-radiative-raster.wgsl
+e907414978531a201d3e1d89111f9e73e3da78956bfef0b82b2d6c1813890603  control/web/src/shaders/photometric/sky-and-lensing.wgsl
+1c3e7a7055c37749a3e77df9327a6c3a61b3e46033e452d402bda6c0939e3a30  probe/web/src/shaders/photometric/tile-radiative-raster.wgsl
+e907414978531a201d3e1d89111f9e73e3da78956bfef0b82b2d6c1813890603  probe/web/src/shaders/photometric/sky-and-lensing.wgsl

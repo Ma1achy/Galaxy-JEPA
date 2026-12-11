@@ -1,0 +1,13 @@
+# EXP-0145 · Native F814W emission partition
+
+The seven longitudinal DEV captures motivate an attribution question about ribbon-shaped arms and their bright knots. Use the [EXP-0080](../EXP-0080.md) three fixed 1280 × 1280 equal-F814W scenes at 22° to compare their physical raster light. The exact archived settings of the user images are unavailable. These are distinct controlled seeds.
+
+The isolated shader retains the full first channel and partitions the same accumulated emissions into two additional channels at all six contribution sites. Diffuse stellar archetype contributions go into the second channel. Other direct and scattered terms go into the third. This selector preserves the geometry, spectral weights, allocation, visibility and transmittance of the three equal-band channels. The diffuse archetype includes bulge, bar, ring and halo light where present. The complement includes several physical source and material groups. No isolated output is an intrinsic density or emission map.
+
+All stock captures reproduce their archived EXP-0080 digests. Full probe channels match stock exactly in each seed. The diffuse archetype supplies 70.93–72.06% of total F814W raster output. In the common-stretch [comparison](f814w-component-sheet.jpg), the diffuse light carries the broad luminous disc, bulge and many dark lanes. The complement carries prominent narrow bright ridges and most visibly compact beads. This view motivates a follow-up on population allocation and pairing, before a family of geometry changes.
+
+The apparent relative partition closure is 7.32 × 10⁻⁵–1.26 × 10⁻⁴. This fails the proposed 2 × 10⁻⁶ additivity screen. The exploratory interval files use the recorded positive-X reconstruction, with strict closure failures preserved. The public readback clamps signed values before returning its raster, which can bias separate contribution panes. [EXP-0146](../EXP-0146/README.md) tests this mechanism at the signed stage and provides the confirmatory radial evaluation. No production or scientific baseline promotion follows from this diagnostic.
+
+## Replay
+
+Use the verified EXP-0080 stock tree for both scratch variants. Copy its `runner.mjs` and `run.sh` and keep its published manifest as `exp0080-manifest.json`. Apply `stage.py` once in the probe and verify the two shaders with `shasum -a 256 -c shader-source.sha256`. Run `bash run.sh 5350 5351`, `python check.py` and `MPLBACKEND=Agg python figure.py`. The six raw float arrays remain in the local `iteration16_takeover/native_f814w_component_attribution` archive. The versioned capture manifest records their digests.

@@ -1,0 +1,292 @@
+{
+  "footprint_only": true,
+  "exact_pixels_opened": false,
+  "M51_exp0136_gate_sha256": "3cccec54d2f7052867db35f03869f8cd3527de3cbeca257b4a0a9d502ce172e9",
+  "exp0133_report_sha256": "c57a5828216f9c8e497cef23ed11bb6df31c15bcedfe75093747e9ccd7badd81",
+  "target_box_icrs_deg": [
+    202.4320244295387,
+    47.19531520432638
+  ],
+  "box_halfwidth_arcsec": [
+    33.0,
+    37.0
+  ],
+  "previous_split_replayed": {
+    "manifest.json": {
+      "sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "approved_object_rows": 5,
+      "minimum_new_clearance_bound_arcsec": 6132.778707057521
+    },
+    "manifest_iter13_extended.json": {
+      "sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "approved_object_rows": 5,
+      "minimum_new_clearance_bound_arcsec": 39086.204289352
+    }
+  },
+  "details": {
+    "F150W": {
+      "dataURL": "mast:JWST/product/jw01783-o003_t009_nircam_clear-f150w_i2d.fits",
+      "nominal_mast_exposure_s": 773.0479999999999,
+      "WCS_corner_icrs_deg": [
+        [
+          202.39770482511298,
+          47.174816763114976
+        ],
+        [
+          202.4922719731611,
+          47.25079527046593
+        ],
+        [
+          202.53704500729256,
+          47.22504745273059
+        ],
+        [
+          202.44245963582387,
+          47.14910578183185
+        ]
+      ],
+      "max_whole_raster_envelope_cap_arcsec": 210.49237022610552,
+      "native_arcsec_per_pixel": 0.031224867010851958,
+      "target_pixel_xy_0_indexed": [
+        3540.2624186453945,
+        528.5910140660737
+      ],
+      "target_POLYGON_clearance_arcsec": 16.184239332759294,
+      "target_box_corner_xy_0_indexed": [
+        [
+          1953.0448028991636,
+          486.3182946833326
+        ],
+        [
+          3763.065760800455,
+          -1043.479305436872
+        ],
+        [
+          5127.479775309753,
+          570.8637265472473
+        ],
+        [
+          3317.459099577244,
+          2100.661170669891
+        ]
+      ],
+      "target_box_area_fraction_inside_archived_footprints": 0.7744548525798526
+    },
+    "F200W": {
+      "dataURL": "mast:JWST/product/jw01783-o003_t009_nircam_clear-f200w_i2d.fits",
+      "nominal_mast_exposure_s": 2920.400000000001,
+      "WCS_corner_icrs_deg": [
+        [
+          202.39763501625865,
+          47.17482255534703
+        ],
+        [
+          202.49222297150507,
+          47.250817828020374
+        ],
+        [
+          202.5370565544628,
+          47.22503518868742
+        ],
+        [
+          202.44245034711625,
+          47.1490768104012
+        ]
+      ],
+      "max_whole_raster_envelope_cap_arcsec": 210.53862035972188,
+      "native_arcsec_per_pixel": 0.031226300947226015,
+      "target_pixel_xy_0_indexed": [
+        3543.1194072129583,
+        533.1763092268995
+      ],
+      "target_POLYGON_clearance_arcsec": 16.330023201082973,
+      "target_box_corner_xy_0_indexed": [
+        [
+          1955.9746647450893,
+          490.9060341966224
+        ],
+        [
+          3765.9120198526753,
+          -1038.8218898734326
+        ],
+        [
+          5130.26389077877,
+          575.4465773606184
+        ],
+        [
+          3320.326817643533,
+          2105.174345549354
+        ]
+      ],
+      "target_box_area_fraction_inside_archived_footprints": 0.7764255733005733
+    },
+    "F187N": {
+      "dataURL": "mast:JWST/product/jw01783-o003_t009_nircam_clear-f187n_i2d.fits",
+      "nominal_mast_exposure_s": 4208.816,
+      "WCS_corner_icrs_deg": [
+        [
+          202.3977024611292,
+          47.174816733281794
+        ],
+        [
+          202.4922648481092,
+          47.250793034191354
+        ],
+        [
+          202.53703658287122,
+          47.22504651280619
+        ],
+        [
+          202.44245597157052,
+          47.14910704542123
+        ]
+      ],
+      "max_whole_raster_envelope_cap_arcsec": 210.47995479831692,
+      "native_arcsec_per_pixel": 0.031223683197817705,
+      "target_pixel_xy_0_indexed": [
+        3540.513304513506,
+        528.7873581779616
+      ],
+      "target_POLYGON_clearance_arcsec": 16.184097254820568,
+      "target_box_corner_xy_0_indexed": [
+        [
+          1953.235952294318,
+          486.4964751638481
+        ],
+        [
+          3763.341496873188,
+          -1043.3402399280844
+        ],
+        [
+          5127.790397673897,
+          571.0782342870029
+        ],
+        [
+          3317.685135244801,
+          2100.9147933522254
+        ]
+      ],
+      "target_box_area_fraction_inside_archived_footprints": 0.7744548525798526
+    }
+  },
+  "cell_coverage": {
+    "4625.0": {
+      "0.2": {
+        "8": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.4348714526878353
+        },
+        "11": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.03178654331182299
+        },
+        "symmetric_core_only": {
+          "6.0": 1.0,
+          "7.0": 1.0,
+          "7.5": 1.0
+        }
+      },
+      "6.0": {
+        "8": {
+          "core": 0.9914559507209554,
+          "positive_flank": 1.0,
+          "negative_flank": 0.0
+        },
+        "11": {
+          "core": 0.8976181043487377,
+          "positive_flank": 1.0,
+          "negative_flank": 0.0
+        },
+        "symmetric_core_only": {
+          "6.0": 1.0,
+          "7.0": 1.0,
+          "7.5": 1.0
+        }
+      }
+    },
+    "4875.0": {
+      "0.2": {
+        "8": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.6709507617067186
+        },
+        "11": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.2003625264126009
+        },
+        "symmetric_core_only": {
+          "6.0": 1.0,
+          "7.0": 1.0,
+          "7.5": 1.0
+        }
+      },
+      "6.0": {
+        "8": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.0
+        },
+        "11": {
+          "core": 0.9877688615231657,
+          "positive_flank": 1.0,
+          "negative_flank": 0.0
+        },
+        "symmetric_core_only": {
+          "6.0": 1.0,
+          "7.0": 1.0,
+          "7.5": 1.0
+        }
+      }
+    },
+    "5125.0": {
+      "0.2": {
+        "8": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.6837752008349169
+        },
+        "11": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.21318696554079938
+        },
+        "symmetric_core_only": {
+          "6.0": 1.0,
+          "7.0": 1.0,
+          "7.5": 1.0
+        }
+      },
+      "6.0": {
+        "8": {
+          "core": 1.0,
+          "positive_flank": 1.0,
+          "negative_flank": 0.0
+        },
+        "11": {
+          "core": 0.9879560484931763,
+          "positive_flank": 1.0,
+          "negative_flank": 0.0
+        },
+        "symmetric_core_only": {
+          "6.0": 1.0,
+          "7.0": 1.0,
+          "7.5": 1.0
+        }
+      }
+    }
+  },
+  "common_target_box_fraction_by_footprint_margin_arcsec": {
+    "0.0": 0.7744420556920557,
+    "0.2": 0.7716267403767404,
+    "6.0": 0.6847230753480753
+  },
+  "compact_10arcsec_box_minimum_footprint_margin_arcsec": {
+    "4625.0": 6.808752311666552,
+    "4875.0": 9.13333863517498,
+    "5125.0": 9.213931109232815
+  }
+}

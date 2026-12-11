@@ -140,7 +140,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0138 | Adaptive positive H II volume. | Lossless merging reduced traversed leaves. Positive-detail merging brought little further benefit and fine-ray error stayed above the limit. [Report](experiments/EXP-0138/README.md) |
 | EXP-0139 | Reused D2 shell intersection. | First orbit linear-scene hash differs despite matching raster and display. Timings were stopped. [Report](experiments/EXP-0139/README.md) |
 | EXP-0140 | Conditional deep-field line evaluation. | Exact linear orbit gate failed before timing despite matching native raster and display. [Report](experiments/EXP-0140/README.md) |
+| EXP-0141 | Bounded JWST M51 compact Paα pilot. | Positive compact excess persists in the weak-optical CO-bright cell under 45 recipe variations. The clipped flanks and source ages remain unresolved. [Report](experiments/EXP-0141/README.md) |
 | EXP-0142 | Deep-field linear output drift. | Raw array differences reproduce only with deep field enabled. Maximum absolute error is below 4 × 10⁻⁹ in the held orbit. [Report](experiments/EXP-0142/README.md) |
+| EXP-0143 | Adjacent-interval spiral phase attribution. | Diffuse source phase is smoother locally than the native combined raster. Neutralizing raster extinction explains little of the difference. [Report](experiments/EXP-0143/README.md) |
+| EXP-0144 | Multispectral and camera parity of the stellar guard. | All thirteen tested optical and infrared fixtures match at raster, linear and display stages. [Report](experiments/EXP-0144/README.md) |
+| EXP-0145 | Native F814W contribution maps. | The full channel stays exact and complement contains bright arm ridges. Separate display-clamped planes fail the additive screen. [Report](experiments/EXP-0145/README.md) |
+| EXP-0146 | Signed F814W contribution maps. | The signed output passes additive closure and confirms smoother local phase in diffuse light. [Report](experiments/EXP-0146/README.md) |
 
 ## Other negative or invalid results from the takeover
 

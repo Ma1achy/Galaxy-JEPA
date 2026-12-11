@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0143",
+  "experiment": "EXP-0147",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1405,13 +1405,14 @@
     {
       "id": "check-embedded-star-tracer",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "check-independent-co-availability"
       ],
       "action": "Screen an independent embedded or young-star tracer for the fixed M51 cell and controls. Establish calibrated product footprint, response and uncertainty before opening pixels. Keep gas detection and recent-star formation separate.",
       "artifacts": [
-        "docs/research/experiments/EXP-0136/README.md"
+        "docs/research/experiments/EXP-0136/README.md",
+        "docs/research/experiments/EXP-0141/README.md"
       ]
     },
     {
@@ -1431,24 +1432,42 @@
     {
       "id": "attribute-resolved-spiral-coherence",
       "role": "high-resolution-multiscale-critic",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Use fixed independently anchored radial intervals and matched orientations to distinguish excessive continuum spiral phase coherence in the intrinsic scene, transport and projection. Keep the archived user captures and current scene configs separate.",
       "artifacts": [
         "docs/research/experiments/EXP-0076.md",
-        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0143/README.md",
+        "docs/research/experiments/EXP-0145/README.md",
+        "docs/research/experiments/EXP-0146/README.md"
       ]
     },
     {
       "id": "cross-check-stellar-shell-pruning",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-exact-stellar-shell-pruning"
       ],
       "action": "Compare exact fixed raster, linear scene and display snapshots of the isolated stellar-shell optimization across supported optical instruments and lensed and internal viewpoints. Preserve independent stock controls and the existing performance gate.",
       "artifacts": [
-        "docs/research/experiments/EXP-0137/README.md"
+        "docs/research/experiments/EXP-0137/README.md",
+        "docs/research/experiments/EXP-0144/README.md"
+      ]
+    },
+    {
+      "id": "partition-compact-spiral-contributors",
+      "role": "high-resolution-multiscale-critic",
+      "status": "pending",
+      "after": [
+        "attribute-resolved-spiral-coherence"
+      ],
+      "action": "Isolate resolved stellar components and nebular light within the complement of the diffuse F814W native signal. Preserve exact signed full output, resolved masks, physical bands and existing thresholds. Decide whether a physical star-cluster allocation change has a plausible coherent baseline.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0146/README.md",
+        "docs/research/experiments/EXP-0103.md",
+        "docs/research/experiments/EXP-0141/README.md"
       ]
     }
   ]

@@ -1,0 +1,246 @@
+{
+  "frozen_design_sha256": "4bc11aeab4afc740843a798cab076f5644af096b158ae53f3de45b3b6423c415",
+  "windows": {
+    "4625.0": {
+      "centre_icrs_deg": [
+        202.4327554570761,
+        47.19688467076554
+      ],
+      "bands": {
+        "F150W": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f150w_i2d.fits",
+          "size_bytes": 1686453120,
+          "bounds": [
+            [
+              3489,
+              229
+            ],
+            [
+              3942,
+              682
+            ]
+          ],
+          "native_shape_xy": [
+            11471,
+            4593
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 6.714887784090211,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 210784320,
+            "WHT": 843027840
+          }
+        },
+        "F200W": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f200w_i2d.fits",
+          "size_bytes": 1688947200,
+          "bounds": [
+            [
+              3492,
+              234
+            ],
+            [
+              3944,
+              686
+            ]
+          ],
+          "native_shape_xy": [
+            11473,
+            4599
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 6.727617534155256,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 211095360,
+            "WHT": 844274880
+          }
+        },
+        "F187N": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f187n_i2d.fits",
+          "size_bytes": 1686453120,
+          "bounds": [
+            [
+              3490,
+              230
+            ],
+            [
+              3942,
+              682
+            ]
+          ],
+          "native_shape_xy": [
+            11471,
+            4593
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 6.740270786655493,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 210784320,
+            "WHT": 843027840
+          }
+        }
+      }
+    },
+    "4875.0": {
+      "centre_icrs_deg": [
+        202.4320244295387,
+        47.19531520432638
+      ],
+      "bands": {
+        "F150W": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f150w_i2d.fits",
+          "size_bytes": 1686453120,
+          "bounds": [
+            [
+              3314,
+              302
+            ],
+            [
+              3766,
+              755
+            ]
+          ],
+          "native_shape_xy": [
+            11471,
+            4593
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 9.037637288306218,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 210784320,
+            "WHT": 843027840
+          }
+        },
+        "F200W": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f200w_i2d.fits",
+          "size_bytes": 1688947200,
+          "bounds": [
+            [
+              3317,
+              307
+            ],
+            [
+              3769,
+              759
+            ]
+          ],
+          "native_shape_xy": [
+            11473,
+            4599
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 9.050225345115464,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 211095360,
+            "WHT": 844274880
+          }
+        },
+        "F187N": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f187n_i2d.fits",
+          "size_bytes": 1686453120,
+          "bounds": [
+            [
+              3314,
+              303
+            ],
+            [
+              3767,
+              755
+            ]
+          ],
+          "native_shape_xy": [
+            11471,
+            4593
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 9.062742436500269,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 210784320,
+            "WHT": 843027840
+          }
+        }
+      }
+    },
+    "5125.0": {
+      "centre_icrs_deg": [
+        202.4305756739195,
+        47.19413433238925
+      ],
+      "bands": {
+        "F150W": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f150w_i2d.fits",
+          "size_bytes": 1686453120,
+          "bounds": [
+            [
+              3137,
+              304
+            ],
+            [
+              3589,
+              756
+            ]
+          ],
+          "native_shape_xy": [
+            11471,
+            4593
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 9.143737287337245,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 210784320,
+            "WHT": 843027840
+          }
+        },
+        "F200W": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f200w_i2d.fits",
+          "size_bytes": 1688947200,
+          "bounds": [
+            [
+              3140,
+              308
+            ],
+            [
+              3592,
+              761
+            ]
+          ],
+          "native_shape_xy": [
+            11473,
+            4599
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 9.125103142046347,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 211095360,
+            "WHT": 844274880
+          }
+        },
+        "F187N": {
+          "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AJWST%2Fproduct%2Fjw01783-o003_t009_nircam_clear-f187n_i2d.fits",
+          "size_bytes": 1686453120,
+          "bounds": [
+            [
+              3137,
+              304
+            ],
+            [
+              3589,
+              756
+            ]
+          ],
+          "native_shape_xy": [
+            11471,
+            4593
+          ],
+          "rectangular_edge_distance_to_common_polygon_arcsec": 9.137920304836971,
+          "planes": {
+            "SCI": 34560,
+            "ERR": 210784320,
+            "WHT": 843027840
+          }
+        }
+      }
+    }
+  },
+  "prior_report_sha256": "c57a5828216f9c8e497cef23ed11bb6df31c15bcedfe75093747e9ccd7badd81"
+}

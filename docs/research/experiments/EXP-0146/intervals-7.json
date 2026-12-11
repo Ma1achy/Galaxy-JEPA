@@ -1,0 +1,613 @@
+{
+  "seed": 7,
+  "selection_scope": "diffuse_archetype",
+  "control_sha256": "f299050aa431ae60dbf171e15912e35fa6f062815a28e704630c1d7824135a47",
+  "probe_sha256": "7dbd93d11cd5f293006ff3d897a506be2afd544c207b1dadc860f42431af3ed0",
+  "exact_full_X": true,
+  "strict_additivity_pass": true,
+  "relative_additivity_error": 1.4637061941652237e-07,
+  "negative_error_fraction_of_full": 7.20839055439065e-08,
+  "positive_error_fraction_of_full": 7.428671387261587e-08,
+  "absolute_additivity_error_share_where_captured_Z_is_zero": 0.0,
+  "diagnostic_signed_complement_on_positive_X": false,
+  "absolute_peak_additivity_error": 0.00010001659393310547,
+  "integrated_output_fraction_selected": 0.718487563030056,
+  "intervals": {
+    "nominal": {
+      "n_common": 35,
+      "within_stage": {
+        "full": {
+          "inner_fit_slope": 4.331215955308426,
+          "strata": [
+            {
+              "lo_hi_arcsec": [
+                65.0,
+                95.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                2.5985214844923434,
+                3.7639998102322725,
+                6.108743145980804
+              ],
+              "inner_fit_phase_residual_rms_deg": 5.724544363651034,
+              "inner_fit_phase_residual_coherence": 0.9917099393598435
+            },
+            {
+              "lo_hi_arcsec": [
+                95.0,
+                125.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.7813283761724072,
+                3.12567625740146,
+                3.6409780645769128
+              ],
+              "inner_fit_phase_residual_rms_deg": 22.336454542061983,
+              "inner_fit_phase_residual_coherence": 0.9766639653808581
+            },
+            {
+              "lo_hi_arcsec": [
+                125.0,
+                152.0
+              ],
+              "n": 11,
+              "n_5arcsec_deltas": 9,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.7707731113175749,
+                3.7350984020292533,
+                6.277012398064159
+              ],
+              "inner_fit_phase_residual_rms_deg": 31.49994745175748,
+              "inner_fit_phase_residual_coherence": 0.9929225354934834
+            }
+          ]
+        },
+        "selected": {
+          "inner_fit_slope": 3.295023370969357,
+          "strata": [
+            {
+              "lo_hi_arcsec": [
+                65.0,
+                95.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                2.555163122248187,
+                3.072829156247572,
+                4.567535194940126
+              ],
+              "inner_fit_phase_residual_rms_deg": 4.0178676518644325,
+              "inner_fit_phase_residual_coherence": 0.9950954136333808
+            },
+            {
+              "lo_hi_arcsec": [
+                95.0,
+                125.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.6312573830752028,
+                1.8863845126421293,
+                2.9369142643363544
+              ],
+              "inner_fit_phase_residual_rms_deg": 17.310729507683796,
+              "inner_fit_phase_residual_coherence": 0.9801604124641399
+            },
+            {
+              "lo_hi_arcsec": [
+                125.0,
+                152.0
+              ],
+              "n": 11,
+              "n_5arcsec_deltas": 9,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                3.246076511472402,
+                4.014017647452339,
+                4.406480763970053
+              ],
+              "inner_fit_phase_residual_rms_deg": 23.276686735183507,
+              "inner_fit_phase_residual_coherence": 0.9980711896718513
+            }
+          ]
+        },
+        "complement": {
+          "inner_fit_slope": 4.333654108330734,
+          "strata": [
+            {
+              "lo_hi_arcsec": [
+                65.0,
+                95.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                2.4147187572424773,
+                3.4254729815115033,
+                6.795139276277991
+              ],
+              "inner_fit_phase_residual_rms_deg": 5.214624622373739,
+              "inner_fit_phase_residual_coherence": 0.9857925513410203
+            },
+            {
+              "lo_hi_arcsec": [
+                95.0,
+                125.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                2.024923552348919,
+                3.730758919039345,
+                5.300930199620782
+              ],
+              "inner_fit_phase_residual_rms_deg": 6.3354056735813264,
+              "inner_fit_phase_residual_coherence": 0.9941729407869748
+            },
+            {
+              "lo_hi_arcsec": [
+                125.0,
+                152.0
+              ],
+              "n": 11,
+              "n_5arcsec_deltas": 9,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.382085378848907,
+                2.826532907482498,
+                6.2863064152816825
+              ],
+              "inner_fit_phase_residual_rms_deg": 13.459802994028225,
+              "inner_fit_phase_residual_coherence": 0.9854234528525397
+            }
+          ]
+        }
+      },
+      "delta": {
+        "full->selected": [
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              65.0,
+              95.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -7.563522263902104,
+              -1.6558444442389415,
+              10.850339241353963
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 7.139283117646036
+          },
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              95.0,
+              125.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -21.044234270740546,
+              -16.492105249284542,
+              -11.649639723972973
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 16.80181581887706
+          },
+          {
+            "n": 11,
+            "lo_hi_arcsec": [
+              125.0,
+              152.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -30.648634599208755,
+              -26.676640596456807,
+              -20.94728065371235
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 26.76497987824361
+          }
+        ],
+        "full->complement": [
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              65.0,
+              95.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -4.262001282892934,
+              0.7743831724540109,
+              3.5437745269837433
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 3.3709036109645143
+          },
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              95.0,
+              125.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              8.39721470626889,
+              16.406791900305052,
+              19.323165522927432
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 15.197530668981159
+          },
+          {
+            "n": 11,
+            "lo_hi_arcsec": [
+              125.0,
+              152.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              14.818354321637198,
+              17.078353387823302,
+              19.406887068767933
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 17.362917849290536
+          }
+        ],
+        "selected->complement": [
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              65.0,
+              95.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -12.59188875701771,
+              1.3082263105035796,
+              8.95525511032264
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 8.504796270925661
+          },
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              95.0,
+              125.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              20.022932401959494,
+              33.297778100402894,
+              40.01486299344283
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 31.91936139667048
+          },
+          {
+            "n": 11,
+            "lo_hi_arcsec": [
+              125.0,
+              152.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              38.78337134477725,
+              44.66215988365524,
+              49.0100293426863
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 43.93437450635865
+          }
+        ]
+      }
+    },
+    "wedge": {
+      "n_common": 35,
+      "within_stage": {
+        "full": {
+          "inner_fit_slope": 4.868427643490859,
+          "strata": [
+            {
+              "lo_hi_arcsec": [
+                65.0,
+                95.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                2.5991193060447353,
+                4.932659295729762,
+                6.517603965508869
+              ],
+              "inner_fit_phase_residual_rms_deg": 4.565214893022101,
+              "inner_fit_phase_residual_coherence": 0.9881367177887682
+            },
+            {
+              "lo_hi_arcsec": [
+                95.0,
+                125.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.7144306850237003,
+                3.1366336649900224,
+                4.166555498033133
+              ],
+              "inner_fit_phase_residual_rms_deg": 27.30607953606207,
+              "inner_fit_phase_residual_coherence": 0.959011503923436
+            },
+            {
+              "lo_hi_arcsec": [
+                125.0,
+                152.0
+              ],
+              "n": 11,
+              "n_5arcsec_deltas": 9,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                -2.5992083688543905,
+                3.9663927322583596,
+                7.064554543166027
+              ],
+              "inner_fit_phase_residual_rms_deg": 46.41684214557103,
+              "inner_fit_phase_residual_coherence": 0.9793297761403484
+            }
+          ]
+        },
+        "selected": {
+          "inner_fit_slope": 3.1672301118945128,
+          "strata": [
+            {
+              "lo_hi_arcsec": [
+                65.0,
+                95.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.8110639445094903,
+                3.185821659068897,
+                5.306069341644973
+              ],
+              "inner_fit_phase_residual_rms_deg": 3.347026329534763,
+              "inner_fit_phase_residual_coherence": 0.9950219685202752
+            },
+            {
+              "lo_hi_arcsec": [
+                95.0,
+                125.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.7855067408194247,
+                2.5892831108917913,
+                3.4588017675195135
+              ],
+              "inner_fit_phase_residual_rms_deg": 6.1623037794332785,
+              "inner_fit_phase_residual_coherence": 0.9932335426645069
+            },
+            {
+              "lo_hi_arcsec": [
+                125.0,
+                152.0
+              ],
+              "n": 11,
+              "n_5arcsec_deltas": 9,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.3082936716014986,
+                4.954903628475155,
+                8.007966755683722
+              ],
+              "inner_fit_phase_residual_rms_deg": 6.059468427250039,
+              "inner_fit_phase_residual_coherence": 0.977802119526874
+            }
+          ]
+        },
+        "complement": {
+          "inner_fit_slope": 5.785557662095947,
+          "strata": [
+            {
+              "lo_hi_arcsec": [
+                65.0,
+                95.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                3.016003623509308,
+                6.395125600763839,
+                8.216428784546522
+              ],
+              "inner_fit_phase_residual_rms_deg": 8.316742814294496,
+              "inner_fit_phase_residual_coherence": 0.9612684926037689
+            },
+            {
+              "lo_hi_arcsec": [
+                95.0,
+                125.0
+              ],
+              "n": 12,
+              "n_5arcsec_deltas": 10,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                1.744812278572179,
+                3.1492921738316157,
+                6.618725831636828
+              ],
+              "inner_fit_phase_residual_rms_deg": 29.87957423356244,
+              "inner_fit_phase_residual_coherence": 0.9497941202082195
+            },
+            {
+              "lo_hi_arcsec": [
+                125.0,
+                152.0
+              ],
+              "n": 11,
+              "n_5arcsec_deltas": 9,
+              "sufficient": true,
+              "adjacent_winding_q10_q50_q90": [
+                -8.436907518081618,
+                3.4906721953330573,
+                6.9044855967280965
+              ],
+              "inner_fit_phase_residual_rms_deg": 65.6661820428769,
+              "inner_fit_phase_residual_coherence": 0.9421933228488406
+            }
+          ]
+        }
+      },
+      "delta": {
+        "full->selected": [
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              65.0,
+              95.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -12.49336200843292,
+              -3.5430634637184717,
+              16.33778519748852
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 10.866833678748046
+          },
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              95.0,
+              125.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -15.911862479370885,
+              -13.032096122166356,
+              -10.008521026576167
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 13.225774096734984
+          },
+          {
+            "n": 11,
+            "lo_hi_arcsec": [
+              125.0,
+              152.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -24.66364480041138,
+              -12.652846150454687,
+              -5.284832264864598
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 15.833709870428795
+          }
+        ],
+        "full->complement": [
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              65.0,
+              95.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -7.460402383790522,
+              -1.0669008299911606,
+              12.248817998227898
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 8.132879211103106
+          },
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              95.0,
+              125.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              7.878593717621038,
+              12.351995843630268,
+              16.336133406940768
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 12.846017225101148
+          },
+          {
+            "n": 11,
+            "lo_hi_arcsec": [
+              125.0,
+              152.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              8.621030875944811,
+              9.507466458585784,
+              28.910424055298922
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 17.523543229555155
+          }
+        ],
+        "selected->complement": [
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              65.0,
+              95.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              -20.588275778485798,
+              1.4969861256264432,
+              25.049550764547494
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 17.49698425024584
+          },
+          {
+            "n": 12,
+            "lo_hi_arcsec": [
+              95.0,
+              125.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              18.55488197930808,
+              25.863247367059365,
+              33.67883614324808
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 26.303536919060164
+          },
+          {
+            "n": 11,
+            "lo_hi_arcsec": [
+              125.0,
+              152.0
+            ],
+            "sufficient": true,
+            "phase_delta_after_inner_offset_q10_q50_q90_deg": [
+              14.20720264053091,
+              22.467683366927144,
+              58.6312077081704
+            ],
+            "phase_delta_after_inner_offset_rms_deg": 33.1765701764238
+          }
+        ]
+      }
+    }
+  }
+}

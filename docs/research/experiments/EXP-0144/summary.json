@@ -1,0 +1,540 @@
+{
+  "manifest_sha256": "66632e0eea2a68d35fedb4d8fa0cd89014c2112b0ea9b5467d8e388c10cda522",
+  "fixtures": {
+    "archive-orbit": {
+      "preset": "hst_true_halpha",
+      "camera_profile_override": null,
+      "band_ids": [
+        "hst.acs.f814w",
+        "hst.wfc3.f555w",
+        "hst.wfc3.f438w"
+      ],
+      "wavelengths_um": [
+        0.8057,
+        0.5308,
+        0.4326
+      ],
+      "camera_mode": "orbit",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "aadaee6543d41068df846373e83062919383acfa8efdbcb727d6280a2a62e735",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "f4f1825766485750fdaac9b8174eacc6eb256ca008df66ab5676657af80c2e2f",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "hst-f657n-acs-optics-orbit": {
+      "preset": "custom_bands",
+      "camera_profile_override": "hst_acs",
+      "band_ids": [
+        "hst.wfc3.f657n",
+        "hst.acs.f814w",
+        "hst.wfc3.f438w"
+      ],
+      "wavelengths_um": [
+        0.6567,
+        0.8057,
+        0.4326
+      ],
+      "camera_mode": "orbit",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "75e3ac4e54ee73f6ea53a7512e7c2ddef6d09e2c0b9426225abf3416e091a2ea",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "4187da602717cc02087fb2dd4285a5f9fa4999be6f19d3cf6d5949a076439466",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "c062853831f9b7695846e05b115691b130ef752574a20768d2844d1b94ef29cb",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "hst-f657n-acs-optics-lensed": {
+      "preset": "custom_bands",
+      "camera_profile_override": "hst_acs",
+      "band_ids": [
+        "hst.wfc3.f657n",
+        "hst.acs.f814w",
+        "hst.wfc3.f438w"
+      ],
+      "wavelengths_um": [
+        0.6567,
+        0.8057,
+        0.4326
+      ],
+      "camera_mode": "orbit",
+      "lensed": true,
+      "fingerprints": {
+        "raster": {
+          "sha256": "75e3ac4e54ee73f6ea53a7512e7c2ddef6d09e2c0b9426225abf3416e091a2ea",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "75f3f083a4db5fbeb2c109b4256722664f72c8dbc1f2c70cc1e258ee1ebac40c",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "8124a41afb001a403609ed1c8d0e8eb7784cb01e1d46eb535453a9c53e45c056",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "hst-f657n-acs-optics-interior": {
+      "preset": "custom_bands",
+      "camera_profile_override": "hst_acs",
+      "band_ids": [
+        "hst.wfc3.f657n",
+        "hst.acs.f814w",
+        "hst.wfc3.f438w"
+      ],
+      "wavelengths_um": [
+        0.6567,
+        0.8057,
+        0.4326
+      ],
+      "camera_mode": "fly",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "635ff070a6da970182a6f622784521a19b9ef9f2fce5e1bd663f9314983d3356",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "50775fdc4a22f542e0fcd6fdfdc9039b04220f4de285dad747975a284d9cbd04",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "75c6a41b9a47b66fb97ab57e50446b2040250918e10781e367ad7287ae3df102",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "sdss-optical-orbit": {
+      "preset": "sdss_opt",
+      "camera_profile_override": null,
+      "band_ids": [
+        "sdss.i",
+        "sdss.r",
+        "sdss.g"
+      ],
+      "wavelengths_um": [
+        0.748,
+        0.6166,
+        0.4686
+      ],
+      "camera_mode": "orbit",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "7363338e15b887f06eefe742a7d64bc4e4571f739d05d8e5f40fa6a40c8bd830",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "3edd5361fb96a6f0e4a6fa2d8aa227f51adb7d4779eba2db36a4bf4bec40923a",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "b94e566806c014e05606ae52062a933ee61bed33a985912c2ef43b8fdf5b590b",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "sdss-optical-lensed": {
+      "preset": "sdss_opt",
+      "camera_profile_override": null,
+      "band_ids": [
+        "sdss.i",
+        "sdss.r",
+        "sdss.g"
+      ],
+      "wavelengths_um": [
+        0.748,
+        0.6166,
+        0.4686
+      ],
+      "camera_mode": "orbit",
+      "lensed": true,
+      "fingerprints": {
+        "raster": {
+          "sha256": "7363338e15b887f06eefe742a7d64bc4e4571f739d05d8e5f40fa6a40c8bd830",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "4f26a14495d1d8e84f97e4d0540874c51d43eb8f849763f43174e4b8e4afa93f",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "885f523c69d26cd211568a26f05c7f1cccc7a71d0da2acd8078f1c8b520de8c3",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "sdss-optical-interior": {
+      "preset": "sdss_opt",
+      "camera_profile_override": null,
+      "band_ids": [
+        "sdss.i",
+        "sdss.r",
+        "sdss.g"
+      ],
+      "wavelengths_um": [
+        0.748,
+        0.6166,
+        0.4686
+      ],
+      "camera_mode": "fly",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "309c618586e6f7451851953032958edf48fb1a79cff59862dd22444239a3384f",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "e0d19e353804970eafa441cf29490bb1048832b42d32620978a3d1f5c5fdd76c",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "4e8a915c736e040ec4cb5d43c5133f9fe5ebec2fd740474cc38c722f7a4f8124",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "jwst-nircam-orbit": {
+      "preset": "jwst_nircam",
+      "camera_profile_override": null,
+      "band_ids": [
+        "jwst.nircam.f335m",
+        "jwst.nircam.f200w",
+        "jwst.nircam.f115w"
+      ],
+      "wavelengths_um": [
+        3.3621,
+        1.9886,
+        1.1543
+      ],
+      "camera_mode": "orbit",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "4047defca91e199d35e976a9e7c0a9a2c11031aa798517e7d696541642099e18",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "c3002c33e75d20b011795e4d403f103bb7a5f19722967bfe5eae7ef56bc4519d",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "3459740c62d7ece5daf161f4a6e6ee6877f267f8d438a1d64499ba04b619fbb9",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "jwst-nircam-lensed": {
+      "preset": "jwst_nircam",
+      "camera_profile_override": null,
+      "band_ids": [
+        "jwst.nircam.f335m",
+        "jwst.nircam.f200w",
+        "jwst.nircam.f115w"
+      ],
+      "wavelengths_um": [
+        3.3621,
+        1.9886,
+        1.1543
+      ],
+      "camera_mode": "orbit",
+      "lensed": true,
+      "fingerprints": {
+        "raster": {
+          "sha256": "4047defca91e199d35e976a9e7c0a9a2c11031aa798517e7d696541642099e18",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "a39b30951cfeb7a43f7439fa752587495333d26960f94c85f9eeb5f0992c71ff",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "9a46fcdd78243be158a5bca9b947cbc83a797ee4691af45c1c0595d813595943",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "jwst-nircam-interior": {
+      "preset": "jwst_nircam",
+      "camera_profile_override": null,
+      "band_ids": [
+        "jwst.nircam.f335m",
+        "jwst.nircam.f200w",
+        "jwst.nircam.f115w"
+      ],
+      "wavelengths_um": [
+        3.3621,
+        1.9886,
+        1.1543
+      ],
+      "camera_mode": "fly",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "176922f28ee25ba7c92f3d3bbb6338639d3bac88c0914a3e3adaebfc761f457b",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "554d5fba3a0889f8d197304c8f365e533dcfd7019cc303fb3c7a2e7c48584d4c",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "75e735d8baf6adb976611b188a2a6104ee8859a88b136c16922ec97dc92befb4",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "jwst-miri-orbit": {
+      "preset": "jwst_miri",
+      "camera_profile_override": null,
+      "band_ids": [
+        "jwst.miri.f2100w",
+        "jwst.miri.f1130w",
+        "jwst.miri.f770w"
+      ],
+      "wavelengths_um": [
+        20.795,
+        11.3085,
+        7.6393
+      ],
+      "camera_mode": "orbit",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "f081df4482395f5b1622019f0bf30761827323990ae45358349cb6ebc8b9706d",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "b0d0132a8dbed0480e7c3db8158469c81eaf1000a50bc60e548c5d8d77d9058d",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "8dbb709e631edef14d3fdaa7fb47fd366fb281c1460f4749d14c914f89d7de83",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "jwst-miri-lensed": {
+      "preset": "jwst_miri",
+      "camera_profile_override": null,
+      "band_ids": [
+        "jwst.miri.f2100w",
+        "jwst.miri.f1130w",
+        "jwst.miri.f770w"
+      ],
+      "wavelengths_um": [
+        20.795,
+        11.3085,
+        7.6393
+      ],
+      "camera_mode": "orbit",
+      "lensed": true,
+      "fingerprints": {
+        "raster": {
+          "sha256": "f081df4482395f5b1622019f0bf30761827323990ae45358349cb6ebc8b9706d",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "9a29254cf7ce2626f898a6e175930487fb0653fd5deba167b292719a7b264d8f",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "6e738991e3c4033bed0cadcffb3f8bd5ede06d6eb0f6d69e8ee556b1c0281810",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    },
+    "jwst-miri-interior": {
+      "preset": "jwst_miri",
+      "camera_profile_override": null,
+      "band_ids": [
+        "jwst.miri.f2100w",
+        "jwst.miri.f1130w",
+        "jwst.miri.f770w"
+      ],
+      "wavelengths_um": [
+        20.795,
+        11.3085,
+        7.6393
+      ],
+      "camera_mode": "fly",
+      "lensed": false,
+      "fingerprints": {
+        "raster": {
+          "sha256": "62e62cff5f74800a071abbbad256bb29ad2f5158d0b6d33c4a8e3b41705176fb",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "scene": {
+          "sha256": "7b538034dea42859ecf39231908c517fb755dc71c586822aeab0e39a913ed49e",
+          "shape": [
+            3,
+            900,
+            1440
+          ]
+        },
+        "display": {
+          "rgbaSha256": "56afdc776748c64033bb7c92dea08240e0cb7fc711c0292ff77dce84b4b67446",
+          "width": 1440,
+          "height": 900,
+          "format": "bgra8unorm",
+          "lit": 1296000
+        }
+      }
+    }
+  },
+  "exact_fixture_count": 13,
+  "exact_stage_count_per_stock_replay_and_candidate": 39
+}
