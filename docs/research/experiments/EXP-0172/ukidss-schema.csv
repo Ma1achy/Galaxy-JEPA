@@ -1,0 +1,17 @@
+column_name,unit,description
+ra,degrees,Celestial Right Ascension
+dec,degrees,Celestial Declination
+epoch,years,Epoch of position measurement
+sourceid,,UID (unique over entire WSA via programme ID prefix) of this merged detection as assigned by merge algorithm
+framesetid,,UID of the set of frames that this merged source comes from
+priorsec,,Seam code for a unique (=0) or duplicated (!=0) source (eg. flags overlap duplicates).
+japermag3,mag,Default point source J aperture corrected mag (2.0 arcsec aperture diameter)
+japermag3err,mag,Error in default point source J mag (2.0 arcsec aperture diameter)
+hapermag3,mag,Default point source H aperture corrected mag (2.0 arcsec aperture diameter)
+hapermag3err,mag,Error in default point source H mag (2.0 arcsec aperture diameter)
+k_1apermag3,mag,Default point source K_1 aperture corrected mag (2.0 arcsec aperture diameter)
+k_1apermag3err,mag,Error in default point source K_1 mag (2.0 arcsec aperture diameter)
+jpperrbits,,additional WFAU post-processing error bits in J
+hpperrbits,,additional WFAU post-processing error bits in H
+k_1pperrbits,,additional WFAU post-processing error bits in K_1
+mergedclass,,Class flag from available measurements (1|0|-1|-2|-3|-9=galaxy|noise|stellar|probableStar|probableGalaxy|saturated)

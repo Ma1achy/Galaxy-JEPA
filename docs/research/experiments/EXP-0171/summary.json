@@ -1,0 +1,530 @@
+{
+  "head": "3f2a2d7e0af91bf6e1849d4056e26efb28f2aeac",
+  "patch_sha256": "11c75489dacf0201bf098c785571e5ca04cc1a4df47bd468cdd006b41c9db0e8",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": ""
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "renderer_report_sha256": "144ad295123b1eee63ebfa682df29c54d5b6aa19f59cf9fef6e3f71723efdc4b",
+  "native_probe_report_sha256": "9f9508fe86fd8c5f073705cb6e03d26e4fe0314314d0e9eeeec6cc5446391a40",
+  "exact_stock_and_probed_raster_a_a": true,
+  "same_native_full_scene_raster_and_atlas_across_browser_runs": true,
+  "native_scene": {
+    "scene_seed": 628,
+    "raster_sha256": "81bf5f325fc6d17af20e56c3a78f4af74ba32bc75d48d5537dd0225bb7a0b8bb",
+    "rgba_atlas_sha256": "2ad7d52546116c4f61a6ea2c57331bf817fde3c22519a962fd5301123bf5fa6b",
+    "atlas_nonzero_r": 17159,
+    "atlas_nonzero_g": 31277
+  },
+  "finite_cases": [
+    {
+      "id": 0,
+      "kind": "fine",
+      "eye_side": 1,
+      "depth": -1,
+      "independent_tau_v": 0.06344660789544108,
+      "cpu_dense_authored_tau_v": 0.16412663334540595,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        0.7318858921769807,
+        0.9253835486671491,
+        0.9980230570007724
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          0.6245193481445312,
+          0.8896201252937317,
+          0.9970197081565857
+        ],
+        "span5": [
+          0.4448513984680176,
+          0.8177134394645691,
+          0.9948776960372925
+        ],
+        "cell4": [
+          0.4459645450115204,
+          0.8182212710380554,
+          0.9948934316635132
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0.09569374471902847,
+        "span5": 0.16465124487876892,
+        "cell4": 0.16414324939250946
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0011131465435028076
+    },
+    {
+      "id": 1,
+      "kind": "zero",
+      "eye_side": 1,
+      "depth": -1,
+      "independent_tau_v": 0.0,
+      "cpu_dense_authored_tau_v": 0.0,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          1,
+          1,
+          1
+        ],
+        "span5": [
+          1,
+          1,
+          1
+        ],
+        "cell4": [
+          1,
+          1,
+          1
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0,
+        "span5": 0,
+        "cell4": 0
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0
+    },
+    {
+      "id": 2,
+      "kind": "fine",
+      "eye_side": 1,
+      "depth": 0,
+      "independent_tau_v": 0.199951171875,
+      "cpu_dense_authored_tau_v": 0.2119206695028475,
+      "stock_raster_total_flux_ratio": [
+        0.14276705285838415,
+        0.6165558659153323,
+        0.9877348880472773
+      ],
+      "analytic_transmission": [
+        0.3739340691940396,
+        0.7831834536804945,
+        0.9937829293143398
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          0.4185263514518738,
+          0.8054141998291016,
+          0.9944930076599121
+        ],
+        "span5": [
+          0.3513810634613037,
+          0.7711722254753113,
+          0.9933910369873047
+        ],
+        "cell4": [
+          0.35252824425697327,
+          0.7717969417572021,
+          0.9934115409851074
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0.17705078423023224,
+        "span5": 0.21259619295597076,
+        "cell4": 0.2119336575269699
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0011471807956695557
+    },
+    {
+      "id": 3,
+      "kind": "zero",
+      "eye_side": 1,
+      "depth": 0,
+      "independent_tau_v": 0.0,
+      "cpu_dense_authored_tau_v": 0.0,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          1,
+          1,
+          1
+        ],
+        "span5": [
+          1,
+          1,
+          1
+        ],
+        "cell4": [
+          1,
+          1,
+          1
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0,
+        "span5": 0,
+        "cell4": 0
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0
+    },
+    {
+      "id": 4,
+      "kind": "fine",
+      "eye_side": 1,
+      "depth": 1,
+      "independent_tau_v": 0.3364557358545589,
+      "cpu_dense_authored_tau_v": 0.24894233183015246,
+      "stock_raster_total_flux_ratio": [
+        0.14276703302805352,
+        0.6165558781115523,
+        0.9877348472302537
+      ],
+      "analytic_transmission": [
+        0.1910498475221335,
+        0.6628346948704319,
+        0.9895608159239407
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          0.24851775169372559,
+          0.7075875997543335,
+          0.9912120699882507
+        ],
+        "span5": [
+          0.28909608721733093,
+          0.7346816062927246,
+          0.9921630024909973
+        ],
+        "cell4": [
+          0.2936645448207855,
+          0.7375490665435791,
+          0.9922615885734558
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0.28299999237060547,
+        "span5": 0.2522565424442291,
+        "cell4": 0.249069482088089
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.00456845760345459
+    },
+    {
+      "id": 5,
+      "kind": "zero",
+      "eye_side": 1,
+      "depth": 1,
+      "independent_tau_v": 0.0,
+      "cpu_dense_authored_tau_v": 0.0,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          1,
+          1,
+          1
+        ],
+        "span5": [
+          1,
+          1,
+          1
+        ],
+        "cell4": [
+          1,
+          1,
+          1
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0,
+        "span5": 0,
+        "cell4": 0
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0
+    },
+    {
+      "id": 6,
+      "kind": "fine",
+      "eye_side": -1,
+      "depth": -1,
+      "independent_tau_v": 0.06344660789544108,
+      "cpu_dense_authored_tau_v": 0.16412663334540592,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        0.7318858921769807,
+        0.9253835486671491,
+        0.9980230570007724
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          0.6245193481445312,
+          0.8896201252937317,
+          0.9970197081565857
+        ],
+        "span5": [
+          0.4448513984680176,
+          0.8177134394645691,
+          0.9948776960372925
+        ],
+        "cell4": [
+          0.4459645450115204,
+          0.8182212710380554,
+          0.9948934316635132
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0.09569374471902847,
+        "span5": 0.16465124487876892,
+        "cell4": 0.16414324939250946
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0011131465435028076
+    },
+    {
+      "id": 7,
+      "kind": "zero",
+      "eye_side": -1,
+      "depth": -1,
+      "independent_tau_v": 0.0,
+      "cpu_dense_authored_tau_v": 0.0,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          1,
+          1,
+          1
+        ],
+        "span5": [
+          1,
+          1,
+          1
+        ],
+        "cell4": [
+          1,
+          1,
+          1
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0,
+        "span5": 0,
+        "cell4": 0
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0
+    },
+    {
+      "id": 8,
+      "kind": "fine",
+      "eye_side": -1,
+      "depth": 0,
+      "independent_tau_v": 0.199951171875,
+      "cpu_dense_authored_tau_v": 0.2119206695028475,
+      "stock_raster_total_flux_ratio": [
+        0.14276705285838415,
+        0.6165558659153323,
+        0.9877348880472773
+      ],
+      "analytic_transmission": [
+        0.3739340691940396,
+        0.7831834536804945,
+        0.9937829293143398
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          0.4185263514518738,
+          0.8054141998291016,
+          0.9944930076599121
+        ],
+        "span5": [
+          0.3513810634613037,
+          0.7711722254753113,
+          0.9933910369873047
+        ],
+        "cell4": [
+          0.35252824425697327,
+          0.7717969417572021,
+          0.9934115409851074
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0.17705078423023224,
+        "span5": 0.21259619295597076,
+        "cell4": 0.2119336575269699
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0011471807956695557
+    },
+    {
+      "id": 9,
+      "kind": "zero",
+      "eye_side": -1,
+      "depth": 0,
+      "independent_tau_v": 0.0,
+      "cpu_dense_authored_tau_v": 0.0,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          1,
+          1,
+          1
+        ],
+        "span5": [
+          1,
+          1,
+          1
+        ],
+        "cell4": [
+          1,
+          1,
+          1
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0,
+        "span5": 0,
+        "cell4": 0
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0
+    },
+    {
+      "id": 10,
+      "kind": "fine",
+      "eye_side": -1,
+      "depth": 1,
+      "independent_tau_v": 0.3364557358545589,
+      "cpu_dense_authored_tau_v": 0.24894233183015246,
+      "stock_raster_total_flux_ratio": [
+        0.14276703302805352,
+        0.6165558781115523,
+        0.9877348472302537
+      ],
+      "analytic_transmission": [
+        0.1910498475221335,
+        0.6628346948704319,
+        0.9895608159239407
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          0.24851775169372559,
+          0.7075875997543335,
+          0.9912120699882507
+        ],
+        "span5": [
+          0.28909608721733093,
+          0.7346816062927246,
+          0.9921630024909973
+        ],
+        "cell4": [
+          0.2936645448207855,
+          0.7375490665435791,
+          0.9922615885734558
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0.28299999237060547,
+        "span5": 0.2522565424442291,
+        "cell4": 0.249069482088089
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.00456845760345459
+    },
+    {
+      "id": 11,
+      "kind": "zero",
+      "eye_side": -1,
+      "depth": 1,
+      "independent_tau_v": 0.0,
+      "cpu_dense_authored_tau_v": 0.0,
+      "stock_raster_total_flux_ratio": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "analytic_transmission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "native_authored_device_bridge": {
+        "baseline5": [
+          1,
+          1,
+          1
+        ],
+        "span5": [
+          1,
+          1,
+          1
+        ],
+        "cell4": [
+          1,
+          1,
+          1
+        ]
+      },
+      "device_tau_v": {
+        "baseline5": 0,
+        "span5": 0,
+        "cell4": 0
+      },
+      "native_span5_max_abs_delta_vs_device_cell4": 0.0
+    }
+  ],
+  "metrics": {
+    "baseline5": {
+      "max_abs_tau_v_cpu_device_difference": 0.0006947087074311575,
+      "max_abs_transmission_cpu_device_difference": 0.0014279745108918829
+    },
+    "span5": {
+      "max_abs_tau_v_cpu_device_difference": 8.62596630829271e-05,
+      "max_abs_transmission_cpu_device_difference": 0.00018872870478325865
+    },
+    "cell4": {
+      "max_abs_tau_v_cpu_device_difference": 0.00012716063420387114,
+      "max_abs_transmission_cpu_device_difference": 0.00018374628121475833
+    }
+  }
+}

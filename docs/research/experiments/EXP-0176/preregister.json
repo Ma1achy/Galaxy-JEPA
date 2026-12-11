@@ -1,0 +1,22 @@
+{
+  "experiment": "EXP-0176",
+  "frozen_policy": "EXP-0173 fifteen linear",
+  "exact_camera_order": [64,48,36,30,24,18,14],
+  "camera_archive": "EXP-0115 full-cap archived up march, all targets per zoom",
+  "macro_archive_fallback": "EXP-0173 seed-bank, exclude all earlier exact test phases",
+  "prefer_camera_ordinary_hii_detail_half": 15647,
+  "fallback_macro_detail_half": 15688,
+  "require_unique_packed_seed_and_phase": true,
+  "root_count": 4,
+  "root_selection_salt": "rosse-exp0176-packed-ordinary-hii",
+  "hold_q8": [62,71,77,89,99,107,117,124,133,141],
+  "ladder_powers": [8,10,12,14,16,18],
+  "nested_fit_seeds": [761701,761703],
+  "high_fixed_reference_power": 19,
+  "high_fixed_reference_seeds": [761707,761709],
+  "primary_band_indices": [2,3],
+  "max_abs_relative_error": 0.01,
+  "max_abs_relative_error_vs_high_fit_prediction": 0.005,
+  "screen": "Fit each ladder level with prefixes of each of two scrambled Gaussian Sobol sets, sharing within-split coordinates across profile knots and phases. Validate against both independent high-power held observers and their pooled moments. A usable level requires this absolute target screen on both fits, both targets, all cells and wavelengths, and incremental sensitivity no higher than 0.5% against the pooled high-knot fits, measured on the normalization factor. Any nonpositive integral, reference instability, no eligible roots, or failed absolute/incremental screen blocks readiness. No shader/generation changes.",
+  "reference_stability": "Require high validation split-to-split discrepancies in both budget targets relative to pooled held reference at most 0.5% across all wavelengths; declare if the 15-knot high reference itself misses the 1% held screen."
+}

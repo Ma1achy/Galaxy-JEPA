@@ -1,0 +1,73 @@
+{
+  "scope": "camera detail 15647",
+  "root": {
+    "galaxy_seed": 628,
+    "slot": 66639,
+    "dynamic_index": 920,
+    "seedId": 1908519650,
+    "phaseSeed": 4077352365,
+    "detailHalf": 15647,
+    "packedRowSha": "2ea1befd1fcc848dcf98f22b10a652dbe66aa0d742a7bed5fd203079a9d55861",
+    "zoom": 64,
+    "pan_macro_slot": 3364,
+    "packed_frame_sha": "bcf67998cbfa6eb81dd12bc09aabf3c88c10189b791a35c139367507002cd2c7"
+  },
+  "repetitions": 3,
+  "build_includes_sobol_creation": true,
+  "cpu_one_root_table_build": [
+    {
+      "sobol_points": 256,
+      "wall_s": [
+        0.01627362472936511,
+        0.008298874832689762,
+        0.008113124873489141
+      ],
+      "median_wall_s": 0.008298874832689762
+    },
+    {
+      "sobol_points": 1024,
+      "wall_s": [
+        0.020493583753705025,
+        0.019392500165849924,
+        0.01904458412900567
+      ],
+      "median_wall_s": 0.019392500165849924
+    },
+    {
+      "sobol_points": 4096,
+      "wall_s": [
+        0.06082991696894169,
+        0.059537332970649004,
+        0.060372165869921446
+      ],
+      "median_wall_s": 0.060372165869921446
+    },
+    {
+      "sobol_points": 16384,
+      "wall_s": [
+        0.23452862491831183,
+        0.231091917026788,
+        0.251974584069103
+      ],
+      "median_wall_s": 0.23452862491831183
+    },
+    {
+      "sobol_points": 65536,
+      "wall_s": [
+        0.9887278750538826,
+        1.007694167084992,
+        1.0224060830660164
+      ],
+      "median_wall_s": 1.007694167084992
+    },
+    {
+      "sobol_points": 262144,
+      "wall_s": [
+        4.206949290819466,
+        4.361242708284408,
+        4.339881750289351
+      ],
+      "median_wall_s": 4.339881750289351
+    }
+  ]
+}

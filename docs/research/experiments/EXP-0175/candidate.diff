@@ -1,0 +1,58 @@
+--- a/web/src/photometric/subsystems/diffuse-stellar.ts
++++ b/web/src/photometric/subsystems/diffuse-stellar.ts
+@@ -6,6 +6,7 @@
+   BAR_TIP_R,
+   barHook,
+   barHookDeriv,
++  barTipRadius,
+   boxMullerF32,
+   evalBarSweptGap,
+   evalDiscWarpZ,
+@@ -26,6 +27,19 @@
+ }
+
+ const MGE_CACHE = new Map<string, MgeShell15[]>();
++
++// EXP-0175: this switch exists only in the private experiment builds.
++const EXP_0175_ROTATE_BAR_COVARIANCE = true;
++
++export function diffuseBarCovarianceWeight(
++  r: number, tip: number, ridge: number,
++): number {
++  // The ridge field already includes its inner radial activation. Its
++  // outermost barely active values stay below this rotation transition.
++  const ridgeWeight = smoothstep01(0.015, 0.13, ridge);
++  const tipWeight = 1.0 - smoothstep01(tip - 0.04, tip, r);
++  return ridgeWeight * tipWeight;
++}
+
+ /** Ciotti & Bertin (1999) asymptotic Sersic b_n constant. */
+ export function ciottiSersicBn(n: number): number {
+@@ -1055,6 +1069,9 @@
+     const lop = p.lopsidedM1 ?? 0;
+     const vdi = p.clumpVdi ?? 0;
+     const ram = Math.min(Math.max(p.ramPressure ?? 0, 0), 1.0);
++    const rotateFullBarCovariance = EXP_0175_ROTATE_BAR_COVARIANCE &&
++      ctx.wBar === 1 && ctx.wFlocc <= 1e-3 && ram <= 1e-4 && !isPureIrregular;
++    const covarianceBarTip = rotateFullBarCovariance ? barTipRadius(ctx) : 0;
+
+     const nIrrCenters = 7;
+     const irrCenters: [number, number, number, number][] = [];
+@@ -1187,7 +1204,16 @@
+       dRec[o + 3] = sx;
+       dRec[o + 4] = sy;
+       dRec[o + 5] = sz;
+-      dRec[o + 6] = sp.tangentAngle;
++      let tangent = sp.tangentAngle;
++      if (rotateFullBarCovariance && !isThick && r < covarianceBarTip) {
++        const weight = diffuseBarCovarianceWeight(r, covarianceBarTip, sp.ridge);
++        if (weight > 0) {
++          const twiceOffset = 2 * (phi - tangent);
++          const axialOffset = 0.5 * Math.atan2(Math.sin(twiceOffset), Math.cos(twiceOffset));
++          tangent += weight * axialOffset;
++        }
++      }
++      dRec[o + 6] = tangent;
+       dRec[o + 7] = logAge;
+       dRec[o + 8] = logZ;
+       dRec[o + 9] = armNarrow > 0.25 ? 1 : 0;

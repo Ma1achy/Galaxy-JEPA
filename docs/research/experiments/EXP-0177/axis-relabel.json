@@ -1,0 +1,253 @@
+{
+  "coefficient": 1.56,
+  "rays": [
+    {
+      "grid_phase": 0.0,
+      "direction": [
+        0.1999999998880352,
+        0.9099999994905602,
+        0.3631803972848289
+      ],
+      "analytic_tau": 0.3835694475604907,
+      "stock": {
+        "tau_by_encoding": [
+          0.1414287718530059,
+          0.1528220731016725
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.802014265320865,
+          0.7878855553189464
+        ],
+        "different_resolved_texels": 62
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.14288593521804455,
+          0.14288593521804455
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.8001932172285529,
+          0.8001932172285529
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.0,
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "analytic_tau": 0.2672098796662359,
+      "stock": {
+        "tau_by_encoding": [
+          0.1672450173236799,
+          0.14083967696031593
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.7703562359541126,
+          0.802751645602598
+        ],
+        "different_resolved_texels": 62
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.18465699480300748,
+          0.18465699480300748
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.7497129253745678,
+          0.7497129253745678
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.25,
+      "direction": [
+        0.1999999998880352,
+        0.9099999994905602,
+        0.3631803972848289
+      ],
+      "analytic_tau": 0.3835694475604907,
+      "stock": {
+        "tau_by_encoding": [
+          0.12682269004935842,
+          0.12830731012330918
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.8204983360071685,
+          0.8186002546922627
+        ],
+        "different_resolved_texels": 66
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.1272041063194851,
+          0.1272041063194851
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.8200102770140621,
+          0.8200102770140621
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.25,
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "analytic_tau": 0.2672098796662359,
+      "stock": {
+        "tau_by_encoding": [
+          0.15851544483364902,
+          0.12877369581240075
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.7809188077133726,
+          0.8180048891286635
+        ],
+        "different_resolved_texels": 66
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.1752198393577744,
+          0.1752198393577744
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.760831816068075,
+          0.760831816068075
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.5,
+      "direction": [
+        0.1999999998880352,
+        0.9099999994905602,
+        0.3631803972848289
+      ],
+      "analytic_tau": 0.3835694475604907,
+      "stock": {
+        "tau_by_encoding": [
+          0.12774172550675492,
+          0.13749658365032857
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.8193228342451044,
+          0.8069491123601629
+        ],
+        "different_resolved_texels": 69
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.13393729127733509,
+          0.13393729127733509
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.8114421564223175,
+          0.8114421564223175
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.5,
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "analytic_tau": 0.2672098796662359,
+      "stock": {
+        "tau_by_encoding": [
+          0.17190174913509593,
+          0.14017868552501908
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.7647802596916047,
+          0.8035798271789067
+        ],
+        "different_resolved_texels": 69
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.18792719474239322,
+          0.18792719474239322
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.745897995189745,
+          0.745897995189745
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.75,
+      "direction": [
+        0.1999999998880352,
+        0.9099999994905602,
+        0.3631803972848289
+      ],
+      "analytic_tau": 0.3835694475604907,
+      "stock": {
+        "tau_by_encoding": [
+          0.14253584180745446,
+          0.15975946159478877
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.8006303586903354,
+          0.7794047746109638
+        ],
+        "different_resolved_texels": 64
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.14430243106798596,
+          0.14430243106798596
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.798426955651659,
+          0.798426955651659
+        ],
+        "different_resolved_texels": 0
+      }
+    },
+    {
+      "grid_phase": 0.75,
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "analytic_tau": 0.2672098796662359,
+      "stock": {
+        "tau_by_encoding": [
+          0.17745585803864697,
+          0.14919255553702251
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.758182514107695,
+          0.7923592538744794
+        ],
+        "different_resolved_texels": 64
+      },
+      "world": {
+        "tau_by_encoding": [
+          0.19583488402089683,
+          0.19583488402089683
+        ],
+        "transmission_at_sensitivity_coefficient_1_56": [
+          0.7367531225680521,
+          0.7367531225680521
+        ],
+        "different_resolved_texels": 0
+      }
+    }
+  ]
+}

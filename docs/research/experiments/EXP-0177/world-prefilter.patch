@@ -1,0 +1,33 @@
+--- stock.py
++++ world.py
+@@ -13,6 +13,7 @@
+ HERE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE / 'source'))
+ from gaussian_transport_reference import gaussian_ray_optical_depth
++from prefilter import convolved_kernel
+
+ NX, NY, NZ = (96, 96, 30)
+ DIMS = np.array([NX, NY, NZ])
+@@ -62,11 +63,11 @@
+         if np.any(np.abs(rel) > [1.12, 1.12, 1.18]):
+             continue
+         axes = c['axis']
+-        eff = np.sqrt(axes**2 + (.55 * vox)**2)
++        eff, basis = convolved_kernel(axes, c["rotation"], vox)
+         peak = .39894228 * tau * np.prod(axes) / (np.min(axes) * np.prod(eff))
+         if peak <= 2e-4:
+             continue
+-        radius = 2.25 * np.sqrt(c['rotation']**2 @ eff**2)
++        radius = 2.25 * np.sqrt(basis**2 @ eff**2)
+         middle = np.floor((.5 * rel + .5) * DIMS).astype(int)
+         half = np.minimum(np.maximum(np.ceil(radius / vox).astype(int), 1), limit)
+         lo = np.maximum(middle - half, 0)
+@@ -74,7 +75,7 @@
+         idx = [np.arange(a, b) for a, b in zip(lo, hi, strict=True)]
+         indices = np.stack(np.meshgrid(*idx, indexing='ij'), axis=-1)
+         world = center + (((indices + .5) / DIMS) * 2. - 1.) * extent
+-        local = ((world - c['center']) @ c['rotation']) / eff
++        local = ((world - c['center']) @ basis) / eff
+         q2 = np.sum(local**2, axis=-1)
+         payload = np.where(q2 < 5.5, peak * np.exp(-.5 * q2), 0.)
+         q_fixed = np.clip(np.floor(payload * 4096. + .5), 0, 262144).astype(np.int64)

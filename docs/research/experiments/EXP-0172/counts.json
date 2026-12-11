@@ -1,0 +1,24 @@
+{
+  "tap": "https://datalab.noirlab.edu/tap/sync",
+  "query": "SELECT COUNT(*) AS n_raw,SUM(CASE WHEN (priorsec = 0 OR priorsec = framesetid) THEN 1 ELSE 0 END) AS n_primary,SUM(CASE WHEN (priorsec = 0 OR priorsec = framesetid) AND mergedclass IN (-1,-2) AND k_1apermag3 BETWEEN 9 AND 17 AND k_1apermag3err > 0 AND k_1apermag3err < 0.15 AND k_1pperrbits BETWEEN 0 AND 255 THEN 1 ELSE 0 END) AS n_k1,SUM(CASE WHEN (priorsec = 0 OR priorsec = framesetid) AND mergedclass IN (-1,-2) AND k_1apermag3 BETWEEN 9 AND 17 AND k_1apermag3err > 0 AND k_1apermag3err < 0.15 AND k_1pperrbits BETWEEN 0 AND 255 AND hapermag3 BETWEEN 9 AND 20 AND hapermag3err > 0 AND hapermag3err < 0.15 AND hpperrbits BETWEEN 0 AND 255 THEN 1 ELSE 0 END) AS n_hk1,SUM(CASE WHEN (priorsec = 0 OR priorsec = framesetid) AND mergedclass IN (-1,-2) AND k_1apermag3 BETWEEN 9 AND 17 AND k_1apermag3err > 0 AND k_1apermag3err < 0.15 AND k_1pperrbits BETWEEN 0 AND 255 AND hapermag3 BETWEEN 9 AND 20 AND hapermag3err > 0 AND hapermag3err < 0.15 AND hpperrbits BETWEEN 0 AND 255 AND japermag3 BETWEEN 9 AND 20 AND japermag3err > 0 AND japermag3err < 0.15 AND jpperrbits BETWEEN 0 AND 255 THEN 1 ELSE 0 END) AS n_jhk1,SUM(CASE WHEN (priorsec = 0 OR priorsec = framesetid) AND mergedclass IN (-1,-2) AND k_1apermag3 BETWEEN 9 AND 17 AND k_1apermag3err > 0 AND k_1apermag3err < 0.15 AND k_1pperrbits BETWEEN 0 AND 255 AND hapermag3 BETWEEN 9 AND 20 AND hapermag3err > 0 AND hapermag3err < 0.15 AND hpperrbits BETWEEN 0 AND 255 AND japermag3 BETWEEN 9 AND 20 AND japermag3err > 0 AND japermag3err < 0.15 AND jpperrbits BETWEEN 0 AND 255 AND mergedclass = -1 AND japermag3err < 0.05 AND hapermag3err < 0.05 AND k_1apermag3err < 0.05 THEN 1 ELSE 0 END) AS n_strict FROM ukidss_dr11plus.gpssource WHERE ra BETWEEN 281.502142 AND 281.541142 AND dec BETWEEN -2.628642 AND -2.589642",
+  "counts": {
+    "raw": {
+      "n": 2698
+    },
+    "primary": {
+      "n": 2115
+    },
+    "k1": {
+      "n": 763
+    },
+    "hk1": {
+      "n": 688
+    },
+    "jhk1": {
+      "n": 554
+    },
+    "strict": {
+      "n": 322
+    }
+  }
+}

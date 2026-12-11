@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0175",
+  "experiment": "EXP-0178",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1667,25 +1667,27 @@
     {
       "id": "capture-renderer-authored-extinction-atlas",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "prepare-cell-aware-native-atlas-fixture"
       ],
       "action": "Capture renderer-authored atlas texels after resolve and before cull. Preserve exact frame and atlas controls, then test fixed finite rays using the archived canonical sampler.",
       "artifacts": [
-        "docs/research/experiments/EXP-0169/README.md"
+        "docs/research/experiments/EXP-0169/README.md",
+        "docs/research/experiments/EXP-0171/README.md"
       ]
     },
     {
       "id": "assess-bounded-infrared-distance-selection",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-distance-resolved-glimpse-reference"
       ],
       "action": "Preregister a red-clump feasibility screen for the exact admitted UKIDSS footprint. Evaluate completeness and foreground/background brackets using eligibility counts and uncertainty before interpreting host opacity.",
       "artifacts": [
-        "docs/research/experiments/EXP-0170/README.md"
+        "docs/research/experiments/EXP-0170/README.md",
+        "docs/research/experiments/EXP-0172/README.md"
       ]
     },
     {
@@ -1701,13 +1703,14 @@
     {
       "id": "test-local-bar-tip-covariance-rotation",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "check-spiral-covariance-centreline"
       ],
       "action": "Test a bounded rotation-only diagnostic at the full-bar tip. Preserve all other packed fields, covariance eigenvalues and scene identity. Audit the join and compare native local crops after CPU controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0174/README.md"
+        "docs/research/experiments/EXP-0174/README.md",
+        "docs/research/experiments/EXP-0175/README.md"
       ]
     },
     {
@@ -1725,13 +1728,76 @@
     {
       "id": "screen-hii-table-fit-cost-and-detail",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "extend-held-hii-profile-interpolation"
       ],
       "action": "Measure fixed-budget convergence and held packed-detail cases for the frozen 15-knot CPU table before applying it in native replay.",
       "artifacts": [
-        "docs/research/experiments/EXP-0173/README.md"
+        "docs/research/experiments/EXP-0173/README.md",
+        "docs/research/experiments/EXP-0176/README.md"
+      ]
+    },
+    {
+      "id": "verify-atlas-prefilter-coordinates",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "capture-renderer-authored-extinction-atlas"
+      ],
+      "action": "Compare atlas-frame and cloud-frame convolution at unchanged support and opacity ownership. Check equivalent principal-axis encodings and analytic bias.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0177/README.md"
+      ]
+    },
+    {
+      "id": "render-bounded-bar-tip-rotation",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "test-local-bar-tip-covariance-rotation"
+      ],
+      "action": "Compare native matched stock and private rotation-only images in the fixed bar-tip matrix, with absolute exposure, weak-control A/A and covariance invariants.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0174/README.md",
+        "docs/research/experiments/EXP-0175/README.md"
+      ]
+    },
+    {
+      "id": "check-subvoxel-atlas-representation",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "verify-atlas-prefilter-coordinates"
+      ],
+      "action": "Test the remaining extinction representation bias at matched resolutions and ownership. Separate voxel footprint, centre sampling, support and accumulation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0171/README.md",
+        "docs/research/experiments/EXP-0177/README.md"
+      ]
+    },
+    {
+      "id": "screen-new-distance-bracketed-cloud",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "assess-bounded-infrared-distance-selection"
+      ],
+      "action": "Search for an independent cloud-distance and on/off-source DEV reference. Apply exact frozen split before using science rows or image pixels.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0172/README.md"
+      ]
+    },
+    {
+      "id": "audit-camera-hii-phase-identity",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "screen-hii-table-fit-cost-and-detail"
+      ],
+      "action": "Trace camera H II texture phase across stable packed source rows and slot permutation. Design exact restoration and a stable phase experiment independently of ranking.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0176/README.md"
       ]
     }
   ]
