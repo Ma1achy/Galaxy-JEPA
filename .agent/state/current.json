@@ -2,9 +2,9 @@
   "version": 1,
   "iteration": 17,
   "workflow": "optimisation",
-  "step": "run-ablation",
+  "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0327",
+  "experiment": "EXP-0329",
   "tasks": [
     {
       "id": "render-merger-continuity",
