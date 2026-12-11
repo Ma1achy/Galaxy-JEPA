@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0115",
+  "experiment": "EXP-0118",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1146,7 +1146,7 @@
     {
       "id": "measure-association-budget-over-continuous-camera-path",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-native-association-debit"
       ],
@@ -1154,7 +1154,22 @@
       "artifacts": [
         "docs/research/experiments/EXP-0112.md",
         "docs/research/experiments/EXP-0109.md",
-        "docs/research/experiments/EXP-0116.md"
+        "docs/research/experiments/EXP-0116.md",
+        "docs/research/experiments/EXP-0115.md",
+        "docs/research/experiments/EXP-0117.md"
+      ]
+    },
+    {
+      "id": "validate-native-nebular-continuum-separation",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "measure-association-budget-over-continuous-camera-path"
+      ],
+      "action": "Compare current-source native A/A and source-resolved F657N for root 3418 across child arrival and loss. Verify band-term decomposition and transport at identical admission. Measure actual tile pressure separately before proposing a production handoff.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0115.md",
+        "docs/research/experiments/EXP-0117.md"
       ]
     }
   ]

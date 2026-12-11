@@ -1,0 +1,18 @@
+{
+  "independent_audit_sha256": "d104b25b1f1205384cbdcdf3a2379983e1a8aba42153c767a4fc06381cc69d36",
+  "expected_root_sha256_by_seed": {
+    "7": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed",
+    "628": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+    "941": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+  },
+  "families": {
+    "hii": [
+      2646,
+      3350
+    ],
+    "young_clump": [
+      3350,
+      4351
+    ]
+  }
+}
