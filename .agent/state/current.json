@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0137",
+  "experiment": "EXP-0141",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -94,7 +94,7 @@
       "after": [
         "verify-linear-gaussian-support"
       ],
-      "action": "Attribute S6 readback jumps by stage, then isolate the point–cloud depth discontinuity with a manufactured optical-depth control.",
+      "action": "Attribute S6 readback jumps by stage, then isolate the point\u2013cloud depth discontinuity with a manufactured optical-depth control.",
       "artifacts": [
         "docs/research/experiments/EXP-0018.md",
         "tools/realism_loop/webgpu_transport_fixtures.mjs"
@@ -1003,7 +1003,7 @@
         "measure-native-point-source-attribution",
         "validate-compact-luminosity-envelope"
       ],
-      "action": "Measure paired F814W peak and arm responses for a centroid-preserving redistribution of 25% or 50% of young camera-source light with 20–45 pc added dispersion. Retain the exact null and test cluster scale, side corridors and recovery risk. Use the thin proxy to screen for a native test.",
+      "action": "Measure paired F814W peak and arm responses for a centroid-preserving redistribution of 25% or 50% of young camera-source light with 20\u201345 pc added dispersion. Retain the exact null and test cluster scale, side corridors and recovery risk. Use the thin proxy to screen for a native test.",
       "artifacts": [
         "docs/research/experiments/EXP-0098.md",
         "docs/research/experiments/EXP-0099.md",
@@ -1364,37 +1364,67 @@
     {
       "id": "check-independent-co-availability",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "design-shared-occupied-birth-sites"
       ],
       "action": "Check exact eligible footprints and response before opening CO science products around the fixed M51 trough. Record a specific coverage or sensitivity blocker if no source qualifies.",
       "artifacts": [
-        "docs/research/experiments/EXP-0133.md"
+        "docs/research/experiments/EXP-0133.md",
+        "docs/research/experiments/EXP-0136/README.md"
       ]
     },
     {
       "id": "test-exact-stellar-shell-pruning",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "isolate-orbit-sky-component-cost"
       ],
       "action": "Evaluate conservative early star-candidate rejection without changing the retained hash draw or later predicate. Compare native, linear and display output exactly across views, then benchmark paired full-feature motion.",
       "artifacts": [
-        "docs/research/experiments/EXP-0135.md"
+        "docs/research/experiments/EXP-0135.md",
+        "docs/research/experiments/EXP-0137/README.md",
+        "docs/research/experiments/EXP-0139/README.md",
+        "docs/research/experiments/EXP-0140/README.md"
       ]
     },
     {
       "id": "measure-adaptive-hii-volume-error",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-baked-positive-hii-field"
       ],
-      "action": "Compare view-independent adaptive volumes with the converged held reference and existing 128³ control. Measure visited leaves, storage, gradient and fine-ray accuracy without changing transfer or relaxing the screen.",
+      "action": "Compare view-independent adaptive volumes with the converged held reference and existing 128\u00b3 control. Measure visited leaves, storage, gradient and fine-ray accuracy without changing transfer or relaxing the screen.",
       "artifacts": [
-        "docs/research/experiments/EXP-0132.md"
+        "docs/research/experiments/EXP-0132.md",
+        "docs/research/experiments/EXP-0138/README.md"
+      ]
+    },
+    {
+      "id": "check-embedded-star-tracer",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "check-independent-co-availability"
+      ],
+      "action": "Screen an independent embedded or young-star tracer for the fixed M51 cell and controls. Establish calibrated product footprint, response and uncertainty before opening pixels. Keep gas detection and recent-star formation separate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0136/README.md"
+      ]
+    },
+    {
+      "id": "localise-deep-field-linear-drift",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "test-exact-stellar-shell-pruning"
+      ],
+      "action": "Compare raw orbit scene arrays for the two failed exact shader candidates and two stock controls. Measure sign, size, location and sky-disabled controls before trying another rewrite. Preserve the exact gate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0139/README.md",
+        "docs/research/experiments/EXP-0140/README.md"
       ]
     }
   ]

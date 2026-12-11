@@ -135,6 +135,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0133 | Independent birth-site eligibility. | The approved M51 line-proxy and continuum tracks identify one local weak-line run across both grid offsets. [Report](experiments/EXP-0133.md) |
 | EXP-0134 | Portable and local task continuation. | Locked sync picks up new tracked tasks while preserving compatible local progress. [Report](experiments/EXP-0134.md) |
 | EXP-0135 | Individual orbit sky costs. | Stellar-shell work is the largest tested individual contribution to GPU span. [Report](experiments/EXP-0135.md) |
+| EXP-0136 | Independent M51 molecular gas support. | The fixed optical-line trough contains positive PAWS CO contrast across matched beams, widths and alignment stress. [Report](experiments/EXP-0136/README.md) |
+| EXP-0137 | Early stellar-shell rejection. | Byte-exact measured outputs with a median orbit GPU saving of 1.509 ms. The absolute orbit gate still fails. [Report](experiments/EXP-0137/README.md) |
+| EXP-0138 | Adaptive positive H II volume. | Lossless merging reduced traversed leaves. Positive-detail merging brought little further benefit and fine-ray error stayed above the limit. [Report](experiments/EXP-0138/README.md) |
+| EXP-0139 | Reused D2 shell intersection. | First orbit linear-scene hash differs despite matching raster and display. Timings were stopped. [Report](experiments/EXP-0139/README.md) |
+| EXP-0140 | Conditional deep-field line evaluation. | Exact linear orbit gate failed before timing despite matching native raster and display. [Report](experiments/EXP-0140/README.md) |
 
 ## Other negative or invalid results from the takeover
 

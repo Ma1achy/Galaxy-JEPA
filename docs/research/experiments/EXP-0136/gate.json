@@ -1,0 +1,187 @@
+{
+  "gate_status": "PAWS exact native footprints pass frozen split; valid sensitivity remains separate",
+  "previous_DEV_admission_manifest_sha256": "c62a7f3dc8073af006e601ffdcca2cf9eaac89d48366276d0e3f8b2f70797c48",
+  "exp0133_report_sha256": "c57a5828216f9c8e497cef23ed11bb6df31c15bcedfe75093747e9ccd7badd81",
+  "partition": {
+    "manifest.json": {
+      "sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "positive_dev_rows": 5,
+      "protected_alias_matches": 0,
+      "min_separation_of_bounding_footprints_arcsec": 6171.653727000019
+    },
+    "manifest_iter13_extended.json": {
+      "sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "positive_dev_rows": 5,
+      "protected_alias_matches": 0,
+      "min_separation_of_bounding_footprints_arcsec": 39125.079309294495
+    }
+  },
+  "archive": {
+    "moment_name": "paws-pdbi+30m-12co10-1as-mom0.fits.gz",
+    "cube_name": "paws-pdbi+30m-12co10-1as-cube.fits.gz",
+    "directory": "https://www.iram.fr/ILPA/LP003/30M%2BPDBI/1ARCSEC/",
+    "published_conversion_metadata": "https://www.iram.fr/~gildas/demos/sic-greg/demo-sic.pdf",
+    "decoded_science_pixels_accessed_for_this_gate": false,
+    "file_header_release_metadata": {
+      "moment": {
+        "status": "native FITS header only",
+        "url": "https://www.iram.fr/ILPA/LP003/30M%2BPDBI/1ARCSEC/paws-pdbi%2B30m-12co10-1as-mom0.fits.gz",
+        "compressed_prefix_bytes_requested": 896,
+        "clean_header_sha256": "4c1f0e51c7627f8ea8685acfa866c4978b66f48ef28dda106a36da9428e76fe2",
+        "header_bytes": 5760,
+        "compressed_object_size_bytes": 721615,
+        "file_header": {
+          "SIMPLE": true,
+          "NAXIS": 2,
+          "NAXIS1": 935,
+          "NAXIS2": 601,
+          "BITPIX": -32,
+          "BUNIT": "K.KM/S",
+          "BMAJ": 0.0003222222199115,
+          "BMIN": 0.000269444454192,
+          "BPA": 73.00000316977,
+          "OBJECT": "M51-1",
+          "EQUINOX": 2000.0,
+          "CTYPE1": "RA---ARC",
+          "CTYPE2": "DEC--ARC",
+          "CRVAL1": 202.4688833333,
+          "CRVAL2": 47.194995,
+          "CRPIX1": 468.0,
+          "CRPIX2": 301.0,
+          "CDELT1": -8.333334172024e-05,
+          "CDELT2": 8.333334172024e-05,
+          "CROTA1": 0.0,
+          "CROTA2": 0.0,
+          "VELREF": 0.0,
+          "DATAMIN": 0.0,
+          "DATAMAX": 445.516
+        }
+      },
+      "cube": {
+        "status": "native FITS header only",
+        "url": "https://www.iram.fr/ILPA/LP003/30M%2BPDBI/1ARCSEC/paws-pdbi%2B30m-12co10-1as-cube.fits.gz",
+        "compressed_prefix_bytes_requested": 896,
+        "clean_header_sha256": "eb1cd553944ea3eac88dc2736532aa86a06354e87438f0a1b452984995345f10",
+        "header_bytes": 5760,
+        "compressed_object_size_bytes": 170867840,
+        "file_header": {
+          "SIMPLE": true,
+          "NAXIS": 4,
+          "NAXIS1": 935,
+          "NAXIS2": 601,
+          "NAXIS3": 120,
+          "NAXIS4": 1,
+          "BITPIX": 32,
+          "BUNIT": "K",
+          "BMAJ": 0.0003222222199115,
+          "BMIN": 0.000269444454192,
+          "BPA": 73.00000316977,
+          "OBJECT": "M51-1",
+          "EQUINOX": 2000.0,
+          "CTYPE1": "RA---ARC",
+          "CTYPE2": "DEC--ARC",
+          "CTYPE3": "VELOCITY",
+          "CTYPE4": "",
+          "CRVAL1": 202.4688833333,
+          "CRVAL2": 47.194995,
+          "CRVAL3": 0.0,
+          "CRVAL4": 0.0,
+          "CRPIX1": 468.0,
+          "CRPIX2": 301.0,
+          "CRPIX3": 60.5,
+          "CRPIX4": 0.0,
+          "CDELT1": -8.333334172024e-05,
+          "CDELT2": 8.333334172024e-05,
+          "CDELT3": 5000.0,
+          "CDELT4": 0.0,
+          "CROTA1": 0.0,
+          "CROTA2": 0.0,
+          "VELREF": 0.0,
+          "DATAMIN": -10.31830978394,
+          "DATAMAX": 16.53327178955
+        }
+      }
+    },
+    "converted_beam_fwhm_arcsec": [
+      1.16,
+      0.97
+    ],
+    "converted_beam_PA_degrees": 73.0,
+    "release_readme_cube_beam_fwhm_arcsec": [
+      1.11,
+      0.97
+    ],
+    "layout_shape_xy": [
+      935,
+      601
+    ],
+    "layout_CRPIX1_CRPIX2": [
+      468,
+      301
+    ],
+    "layout_arcsec_per_pixel": 0.3,
+    "layout_phase_ref_icrs_deg": [
+      202.46888353063258,
+      47.194994667716166
+    ],
+    "layout_corners_icrs_deg": [
+      [
+        202.5261898500609,
+        47.16993925601601
+      ],
+      [
+        202.52624397263378,
+        47.220022577028004
+      ],
+      [
+        202.41152310005674,
+        47.22002258919015
+      ],
+      [
+        202.41157719963084,
+        47.16993926816668
+      ]
+    ],
+    "max_raster_corner_distance_from_M51_centre_arcsec": 168.65903649656656,
+    "published_spatial_grid_conservative_cap_arcsec_from_M51_centre": 171.66360041722388
+  },
+  "candidate": {
+    "centre_icrs_deg": [
+      202.4320244295387,
+      47.19531520432638
+    ],
+    "arclength_cells_starts_pc": [
+      4625.0,
+      4875.0,
+      5125.0
+    ],
+    "radial_row_arcsec_limits": [
+      96.5,
+      105.5
+    ],
+    "proposed_tangent_box_width_arcsec": [
+      66.0,
+      74.0
+    ],
+    "exact_box_corners_icrs_deg": [
+      [
+        202.41853675621067,
+        47.185036634960674
+      ],
+      [
+        202.41853153055533,
+        47.205592190209536
+      ],
+      [
+        202.44551732852204,
+        47.205592190209536
+      ],
+      [
+        202.4455121028667,
+        47.18503663496068
+      ]
+    ],
+    "margin_to_raster_boundary_arcsec": 17.06765811820817,
+    "exact_valid_CO_mask_and_rms": "unknown"
+  }
+}

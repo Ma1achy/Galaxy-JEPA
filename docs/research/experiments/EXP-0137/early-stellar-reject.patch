@@ -1,0 +1,13 @@
+--- a/web/src/shaders/photometric/sky-and-lensing.wgsl
++++ b/web/src/shaders/photometric/sky-and-lensing.wgsl
+@@ -1117,0 +1118,2 @@
++  // Latitude modulation is at most one analytically. Leave margin for f32 exp and rounding.
++  let spawn_upper = spawn_prob * 1.000001;
+@@ -1126,0 +1129,4 @@
++        let u_spawn = u32_to_u01(h.x);
++        if (u_spawn > spawn_upper) {
++          continue;
++        }
+@@ -1138 +1144 @@
+-        if (u32_to_u01(h.x) > spawn_prob * lat_mod) {
++        if (u_spawn > spawn_prob * lat_mod) {
