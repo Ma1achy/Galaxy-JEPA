@@ -3587,10 +3587,23 @@
         "trace-s6-textured-point-absorber"
       ],
       "action": "Localise continuity excursions under the accepted actual S6 path. Select pressure-free pixels that dominate a repeated flux second difference and verify admission, texture, source ranks and calibrated transport separately.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
         "docs/research/experiments/EXP-0324/README.md",
-        "docs/research/experiments/EXP-0318/README.md"
+        "docs/research/experiments/EXP-0318/README.md",
+        "docs/research/experiments/EXP-0324/mw-aperture-screen.json"
+      ]
+    },
+    {
+      "id": "screen-s6-foreground-aperture",
+      "role": "radiative-transfer",
+      "after": [
+        "localise-s6-pressure-free-flux-excursions"
+      ],
+      "action": "Screen a finite detector aperture lookup against stock compact PSF quadrature. Preserve genuine field-of-view exits and unchanged full-resolution optics before a resident native A/B check.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0324/README.md"
       ]
     }
   ],

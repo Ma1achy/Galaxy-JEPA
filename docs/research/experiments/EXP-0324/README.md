@@ -124,3 +124,26 @@ native packet and raw evidence are archived locally under
 `datasets/splat_realism_bench/iteration17/EXP-0376`. This local attribution
 motivates investigation of shell sampling and leaves the accepted renderer and
 full-path S6 score unchanged.
+
+### EXP-0377 · Detector aperture and field of view
+
+A separate native Codex context reproduced the EXP-0376 verifier byte for byte.
+For the three unique held views, the stock CPU shell replay reproduced the
+strict curvature within 0.000019 RGB sum. Exhaustive fixed-world membership
+yielded identical stock CPU pixels. The [spatial summary](mw-spatial.json) places
+90.35% of the isolated absolute curvature in 100 pixels and 23.42% within a
+16-pixel detector rim.
+
+[Integrating the existing core over detector pixels](mw-aperture-screen.json)
+reduces strict curvature from +102.494 to +76.764. The 32 stars staying in
+frame move from +33.561 to +0.555. Three physical field-of-view exits contribute
++76.119 after integration. Retain those exits when testing a candidate. The
+local shell packet under `datasets/splat_realism_bench/iteration17/EXP-0377`
+contains the source replay and raw-reference bindings.
+
+The [compact phase trial](aperture-phase-screen.py) evaluated 144 subpixel phases
+at each of three supports. See [phase errors](aperture-phase-screen.json).
+Two samples per axis left up to 5.37% integrated flux error versus the
+48-node reference. Four left up to 0.074%. The trial supports screening an
+offset- and support-aware aperture approximation. Exact full-resolution optics,
+native performance and path-wide continuity require their own validation.
