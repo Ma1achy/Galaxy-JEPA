@@ -1,10 +1,10 @@
 {
   "version": 1,
   "iteration": 16,
-  "workflow": "multiscale-evaluation",
-  "step": "instantiate-conditional-scenes",
+  "workflow": "optimisation",
+  "step": "review-evidence",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0012",
+  "experiment": "EXP-0014",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -41,7 +41,7 @@
     {
       "id": "check-angular-scale-pilot",
       "role": "lejepa-evaluation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "score-matched-sdss-cohort"
       ],
@@ -53,12 +53,36 @@
     {
       "id": "profile-resolved-disc-light",
       "role": "high-resolution-multiscale-critic",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Select a Regime B/C S5 evaluation set for a spectral-budget-preserving old stellar donor experiment. Check physical resolution, diffuse and point component profiles, transport and independent native visual evidence.",
       "artifacts": [
         "docs/research/SCALE_DEPENDENT_VALIDATION.md",
         "docs/realism_state.md"
+      ]
+    },
+    {
+      "id": "verify-linear-gaussian-support",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [],
+      "action": "Verify analytic dust-free Gaussian flux and radial moments against the actual GPU raster. Separate support, normalization and opaque rejection, and compare absolute photometry before promotion.",
+      "artifacts": [
+        "docs/research/EXPERIMENT_INDEX.md",
+        "tools/realism_loop/gaussian_transport_reference.py"
+      ]
+    },
+    {
+      "id": "next-s5-physical-candidate",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "profile-resolved-disc-light"
+      ],
+      "action": "Use the rejected SSP packet experiment and matched PHAT/2MASS scale controls to design a larger physically justified S5 detail intervention. Preserve native detail, spectral mass budgets and independent transport evidence.",
+      "artifacts": [
+        "docs/research/SCALE_DEPENDENT_VALIDATION.md",
+        "docs/research/EXPERIMENT_INDEX.md"
       ]
     }
   ]

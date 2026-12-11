@@ -10,7 +10,8 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.special import ndtr
+from scipy.integrate import quad
+from scipy.special import gammainc, ndtr
 
 
 def gaussian_ray_optical_depth(
@@ -86,3 +87,32 @@ def first_interaction_fractions(
     ))
     removed = incident * -np.expm1(-tau)
     return np.exp(-cumulative_tau[..., -1]), removed * (1.0 - omega), removed * omega
+
+
+def projected_gaussian_taper_moments(q_max: float, inner_fraction: float = 0.72) -> tuple[float, float]:
+    """Return mass fraction and normalised radial second moment of a tapered Gaussian.
+
+    The projected Gaussian has unit variance in whitened coordinates and
+    q is squared radius there. The smooth taper rolls off from
+    inner_fraction * q_max to q_max. The untapered radial moment is 2.
+    """
+    if not math.isfinite(q_max) or q_max <= 0.0 or not 0.0 <= inner_fraction <= 1.0:
+        raise ValueError("Expected positive finite support and a taper fraction in [0, 1]")
+
+    q_inner = inner_fraction * q_max
+
+    def prof(q: float) -> float:
+        t = 1.0 if q <= q_inner else (q_max - q) / (q_max - q_inner)
+        return 0.5 * math.exp(-0.5 * q) * t * t * (3.0 - 2.0 * t)
+
+    mass = -math.expm1(-0.5 * q_inner)
+    second = 2.0 * float(gammainc(2.0, 0.5 * q_inner))
+    # Beyond q=160, even the total untapered tail is below 2e-35 of unit flux.
+    # Keep the quadrature on the interval that contains the exponential bulk.
+    tail_end = min(q_max, 160.0)
+    if q_inner < tail_end:
+        tail_mass, _ = quad(prof, q_inner, tail_end, epsabs=1e-13)
+        tail_second, _ = quad(lambda q: q * prof(q), q_inner, tail_end, epsabs=1e-13)
+        mass += tail_mass
+        second += tail_second
+    return mass, second / mass

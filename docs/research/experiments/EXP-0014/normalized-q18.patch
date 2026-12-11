@@ -1,0 +1,20 @@
+--- a/web/src/shaders/photometric/tile-cull-count.wgsl
++++ b/web/src/shaders/photometric/tile-cull-count.wgsl
+@@ -552 +552,5 @@
+-  let taper_comp = select(1.0, select(1.042, 1.074, present_mode == 1u), is_full_scene);
++  let scientific_diffuse = present_mode == 2u && archetype == ARCHETYPE_DIFFUSE_STELLAR
++    && !is_dust_ext && micro_detail <= 1.2;
++  // Integral of the projected Gaussian with a C1 taper from 0.72Q to Q, at Q=18.
++  let taper_comp = select(select(1.0, select(1.042, 1.074, present_mode == 1u), is_full_scene),
++    1.0005084355, scientific_diffuse);
+@@ -574 +578 @@
+-  if (peak_flux_unw < eps_cut * 0.15 && peak_tau_unw < 1e-3) {
++  if (!scientific_diffuse && peak_flux_unw < eps_cut * 0.15 && peak_tau_unw < 1e-3) {
+@@ -592 +596 @@
+-  let q_max = clamp(q_adapt, q_lo, q_hi);
++  let q_max = select(clamp(q_adapt, q_lo, q_hi), 18.0, scientific_diffuse);
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -389 +389 @@
+-            if (!is_scatter_debug && max_tr * max_flux_k * chord_emit > 2.5e-5) {
++            if (!is_scatter_debug && (present_mode == 2u || max_tr * max_flux_k * chord_emit > 2.5e-5)) {

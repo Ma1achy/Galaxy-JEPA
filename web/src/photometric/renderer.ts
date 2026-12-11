@@ -278,6 +278,8 @@ export interface ParityFixtureInput {
   numSplats: number;
   camera: CameraState;
   obs: ObsState;
+  /** Opt into the full-scene tiled transport approximations without the observation sky. */
+  rasterMode?: 'physical';
 }
 
 /** The raster stage reads tiled transport before extra scattering and sky composition. */
@@ -2475,7 +2477,7 @@ export class PhotometricGalaxyRenderer {
     const dummyParams = { seed } as ProceduralGalaxyParams;
     const linearObs: ObsState = {
       ...fix.obs,
-      presentMode: 0,
+      presentMode: fix.rasterMode === 'physical' ? 2 : 0,
       displayPsfSigmaPx: 0,
       enableDeepField: false,
       enableMilkyWayStars: false,

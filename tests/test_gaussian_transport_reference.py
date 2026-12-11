@@ -12,6 +12,7 @@ from tools.realism_loop.gaussian_transport_reference import (
     first_interaction_fractions,
     gaussian_ray_optical_depth,
     mixed_emission_transmission,
+    projected_gaussian_taper_moments,
 )
 
 
@@ -90,3 +91,25 @@ def test_central_source_in_gaussian_dust_first_interaction_matches_half_chords()
     np.testing.assert_allclose(escaped, np.exp(-np.array([5.0, 1.0, 1.0])))
     np.testing.assert_allclose(absorbed[:, 0], 0.75 * (1.0 - escaped))
     np.testing.assert_allclose(scattered[:, 0], 0.25 * (1.0 - escaped))
+
+
+@pytest.mark.unit
+def test_projected_support_changes_flux_and_second_moment_independently() -> None:
+    q_max = 6.8
+    hard_mass, hard_second = projected_gaussian_taper_moments(q_max, inner_fraction=1.0)
+    ev = math.exp(-0.5 * q_max)
+    assert hard_mass == pytest.approx(1.0 - ev)
+    assert hard_second == pytest.approx((2.0 - (q_max + 2.0) * ev) / hard_mass)
+
+    low_mass, low_second = projected_gaussian_taper_moments(4.5)
+    high_mass, high_second = projected_gaussian_taper_moments(q_max)
+    assert high_mass / low_mass == pytest.approx(1.106443, rel=2e-6)
+    assert low_second < high_second < 2.0
+
+
+@pytest.mark.unit
+def test_very_wide_projected_support_retains_the_untapered_gaussian() -> None:
+    for inner_fraction in (0.0, 0.72, 1.0):
+        mass, second = projected_gaussian_taper_moments(1e6, inner_fraction=inner_fraction)
+        assert mass == pytest.approx(1.0, abs=1e-9)
+        assert second == pytest.approx(2.0, abs=1e-9)
