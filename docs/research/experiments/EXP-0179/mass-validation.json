@@ -1,0 +1,14 @@
+[
+  {
+    "fine": false,
+    "independent_radial_integral": 6.660915200000001,
+    "trilinear_taper_integral": 6.660915199975956,
+    "absolute_difference": 2.404476617812179e-11
+  },
+  {
+    "fine": true,
+    "independent_radial_integral": 5.129700983645978,
+    "trilinear_taper_integral": 5.129700983634571,
+    "absolute_difference": 1.1406875444208708e-11
+  }
+]

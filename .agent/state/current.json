@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0178",
+  "experiment": "EXP-0182",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1753,27 +1753,29 @@
     {
       "id": "render-bounded-bar-tip-rotation",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-local-bar-tip-covariance-rotation"
       ],
       "action": "Compare native matched stock and private rotation-only images in the fixed bar-tip matrix, with absolute exposure, weak-control A/A and covariance invariants.",
       "artifacts": [
         "docs/research/experiments/EXP-0174/README.md",
-        "docs/research/experiments/EXP-0175/README.md"
+        "docs/research/experiments/EXP-0175/README.md",
+        "docs/research/experiments/EXP-0178/README.md"
       ]
     },
     {
       "id": "check-subvoxel-atlas-representation",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-atlas-prefilter-coordinates"
       ],
       "action": "Test the remaining extinction representation bias at matched resolutions and ownership. Separate voxel footprint, centre sampling, support and accumulation.",
       "artifacts": [
         "docs/research/experiments/EXP-0171/README.md",
-        "docs/research/experiments/EXP-0177/README.md"
+        "docs/research/experiments/EXP-0177/README.md",
+        "docs/research/experiments/EXP-0179/README.md"
       ]
     },
     {
@@ -1791,13 +1793,52 @@
     {
       "id": "audit-camera-hii-phase-identity",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-hii-table-fit-cost-and-detail"
       ],
       "action": "Trace camera H II texture phase across stable packed source rows and slot permutation. Design exact restoration and a stable phase experiment independently of ranking.",
       "artifacts": [
-        "docs/research/experiments/EXP-0176/README.md"
+        "docs/research/experiments/EXP-0176/README.md",
+        "docs/research/experiments/EXP-0181/README.md"
+      ]
+    },
+    {
+      "id": "select-matched-spiral-coherence-discriminator",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "render-bounded-bar-tip-rotation"
+      ],
+      "action": "Review approved observed winding measures and primary literature for physically motivated segment-scale tests. Separate tracer mixtures, radial curvature and branch identity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0178/README.md",
+        "docs/research/experiments/EXP-0076.md",
+        "docs/research/experiments/EXP-0084.md"
+      ]
+    },
+    {
+      "id": "render-phase-only-hii-control",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "audit-camera-hii-phase-identity"
+      ],
+      "action": "Run isolated exact native A/A and restoration with a phase-only virtual slot intervention and preserve rank and source inputs. Measure signed emission and optical depth.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0181/README.md"
+      ]
+    },
+    {
+      "id": "verify-voxel-centre-depth-mapping",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "check-subvoxel-atlas-representation"
+      ],
+      "action": "Hold atlas bytes fixed and test reader depth coordinates with native-derived finite rays and analytic interior and seam controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0179/README.md"
       ]
     }
   ]

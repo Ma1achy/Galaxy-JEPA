@@ -1,0 +1,366 @@
+{
+  "scene_seed": 628,
+  "frames": [
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 14,
+      "ordinary_rows": 164,
+      "rephased_if_seed_replaces_slot": 164,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 18,
+      "ordinary_rows": 296,
+      "rephased_if_seed_replaces_slot": 296,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 24,
+      "ordinary_rows": 278,
+      "rephased_if_seed_replaces_slot": 278,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 30,
+      "ordinary_rows": 278,
+      "rephased_if_seed_replaces_slot": 278,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 36,
+      "ordinary_rows": 392,
+      "rephased_if_seed_replaces_slot": 392,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 48,
+      "ordinary_rows": 373,
+      "rephased_if_seed_replaces_slot": 373,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3364,
+      "zoom": 64,
+      "ordinary_rows": 504,
+      "rephased_if_seed_replaces_slot": 504,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 14,
+      "ordinary_rows": 230,
+      "rephased_if_seed_replaces_slot": 230,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 18,
+      "ordinary_rows": 446,
+      "rephased_if_seed_replaces_slot": 446,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 24,
+      "ordinary_rows": 414,
+      "rephased_if_seed_replaces_slot": 414,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 30,
+      "ordinary_rows": 404,
+      "rephased_if_seed_replaces_slot": 404,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 36,
+      "ordinary_rows": 609,
+      "rephased_if_seed_replaces_slot": 609,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 48,
+      "ordinary_rows": 555,
+      "rephased_if_seed_replaces_slot": 555,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3892,
+      "zoom": 64,
+      "ordinary_rows": 648,
+      "rephased_if_seed_replaces_slot": 648,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 14,
+      "ordinary_rows": 206,
+      "rephased_if_seed_replaces_slot": 206,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 18,
+      "ordinary_rows": 383,
+      "rephased_if_seed_replaces_slot": 383,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 24,
+      "ordinary_rows": 355,
+      "rephased_if_seed_replaces_slot": 355,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 30,
+      "ordinary_rows": 355,
+      "rephased_if_seed_replaces_slot": 355,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 36,
+      "ordinary_rows": 523,
+      "rephased_if_seed_replaces_slot": 523,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 48,
+      "ordinary_rows": 487,
+      "rephased_if_seed_replaces_slot": 487,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    },
+    {
+      "pan_macro_slot": 3418,
+      "zoom": 64,
+      "ordinary_rows": 692,
+      "rephased_if_seed_replaces_slot": 692,
+      "distinct_packed_row_collisions_by_seed_id": 0,
+      "distinct_seed_id_collisions_in_stable_phase": 0,
+      "stock_low2_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stable_low2_values": [
+        0
+      ]
+    }
+  ],
+  "ordinary_planned_rows": 8592,
+  "rows_rephased": 8592,
+  "unique_packed_row_digests": 2252,
+  "unique_packed_rows_observed_with_multiple_stock_phases": 1685
+}
