@@ -1,18 +1,40 @@
 ---
 name: evaluate-lejepa
-description: Run frozen C4 LeJEPA CPU diagnostics on paired, verified DEV SDSS observations and survey-matched Mode B renders, with pinned preprocessing and nuisance-aware interpretation.
+description: Score a render batch with the frozen C4 LeJEPA survey-match judge and read the result correctly.
 metadata:
-  version: 1
+  version: 2
 ---
 
-# Evaluate LeJEPA
+# Evaluate with C4 LeJEPA
 
-Use C4 only in supervision regime A, global survey morphology, and only on calibrated SDSS-like Mode B data within the verified input domain. Route regime B, resolved galactic structure, to direct high-resolution observations and critique. Route regime C, fine-scale astrophysical structure, to resolved environment studies, numerical references and analytical controls. These supervision regimes are independent of Mode A native rendering and Mode B instrument forwarding. Route internal stellar fields, nebulae, gas and dust to the [internal-view protocol](../../../docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md#internal-view-experiment).
+C4 measures coarse SDSS morphology only. A good C4 score says nothing about fine-scale physics, dust or stellar structure.
 
-1. Verify the preconditions in the [frozen Galaxy-JEPA diagnostic policy](../../../docs/realism_goal.md#7-galaxy-jepa-encoder-as-a-diagnostic-only-after-jepa-runs-finish). Confirm that no Galaxy-JEPA training is active before launching inference. Use CPU only, frozen parameters, eval mode and inference mode. If training status or checkpoint identity cannot be verified, report the specific blocker and work on DEV manifest or photometry checks that require no encoder.
-2. Verify a positive DEV allowlist before opening any real stamp or cached observation embedding. For local GZ2, enforce probe train and the Splat DEV assignment, object and sky isolation, and raw vote and reach requirements. Build one independent row per matched case and verify the same real/simulated ordering and distinct IDs. Match or stratify photometry, apparent size, redshift, inclination, seeing and SNR. Inspect the input images and confirm seeing, centring and survey artefacts before interpreting an embedding difference. [GZ2 split and calibrated corpus](../../../docs/realism_research/gz2_corpus.md)
-3. Pin the completed real-trained C4 run `c4_lejepa_d4`, checkpoint step and SHA-256, configuration and normalisation identity. Consult the [C4 configuration and tap definition](../../../docs/spec/generator_brief.md) and [encoder interface](../../../src/galaxy_jepa/core/encoder.py). Use the 384-D `model.encode(x)` `mean_b11` readout, the mean of penultimate pre-final-norm spatial tokens. Preserve native CHW `g,r,i`, `256×256`, `0.396″/px`, `101.376″` field and linear nanomaggies per pixel on both sides before the same `AsinhStretch(q=4.0, flux_scale=(1,1,1))` and pinned channel normalisation. Use the repository [transforms](../../../src/galaxy_jepa/data/transforms.py) and [frozen normalisation configuration](../../../configs/pretrain_v2.yaml). Feed calibrated Mode B arrays and keep display composites, adaptive scaling, augmentations and final-block or projector features out of the bank.
-4. Verify preprocessing and extraction on a small approved fixture, compare with a recorded reference when available, and check finite deterministic outputs and expected `(N,384)` shape. Save paired `observed`, `synthetic`, `case_ids`, scalar `partition="DEV"` and optional positive case `weights` in an NPZ. Use [lejepa_distribution_dev.py](../../../tools/realism_loop/lejepa_distribution_dev.py) for distances, coverage and paired bootstrap summaries. Include matched real-versus-real and fixed-galaxy instrument nuisance controls, and disclose the effective independent case count and interval assumptions.
-5. Treat outputs as hypotheses about SDSS-matched DEV appearance. Native-detail credibility, resolved dust and stellar structure, attenuation and hierarchy conservation require their own tests. A favourable C4 distance provides no validation of those quantities. Distinguish domain, seeing and sampling sensitivity from morphology using the controls. D4 training limits pose and chirality interpretation. Small or narrow cohorts support descriptive case-level findings. Report checkpoint and data digests, matched case counts, exclusion and exposure records, uncertainty and estimated sensitivity to controls. Keep the results outside judge inputs, renderer optimisation targets and promotion thresholds. [Research questions and interpretation](../../../docs/research/RESEARCH_QUESTIONS.md)
+**Normal path:** `loop.py score <batch>` runs C4 for you, with the spiral bank for spiral-type cells and the 20k population bank otherwise. It reports three rows:
+- the renders;
+- the cell's matched DEV reals, as the target the renders should approach;
+- the real-vs-real floor at the renders' n.
 
-Use the paired, checksum-verified [DEV bank and diagnostic commands](../../../docs/research/LEJEPA_DEV_DIAGNOSTIC.md) for the current C4 pipeline.
+The GPU lock is taken while encoding on MPS.
+
+**Direct use** (`tools/realism_loop/judge.py`):
+- Linear readbacks need both units, or the judge refuses:
+  `judge.py score BATCH_DIR --pixel-scale 0.099 --flux nmgy` for a `loop.py` batch, whose `batch.json` readbacks are already calibrated to nMgy.
+  Old pilot batches use `--flux catalogue-r --targets <catalogue.json>`. That normalises the whole-frame r sum, so it is wrong once field stars are in the frame.
+- Already forward-modelled 256² FITS: `judge.py score DIR --fits`.
+- Morphology-selected batches need `--matched-reals DIR` or the spiral bank (`--bank datasets/splat_realism_bench/c4_bank/c4_bank_n5000_seed0_t04_spiral_a08_spiral_fraction_ge0.8.npz`). Otherwise even real two-arm spirals score about 2x the floor.
+- Controls: `judge.py control --kind real|blob|noise --n 12`. A blob batch must score worse than any galaxy batch.
+
+**Reading the numbers**
+- Sliced Wasserstein and energy distance: lower is better. Coverage, precision and recall: higher is better.
+- Compare a batch's excess over its own floor with the matched reals' excess. Raw scores at different n are biased.
+- Intervals cover reference draws only, not render resampling. The noise unit for keep/drop is the floor's 95% half-width.
+- Reference points (2026-12-11, spiral bank, n=12):
+  - two-arm pilot renders with no field: SW 4.19
+  - their matched reals: SW 3.03
+  - floor: SW 1.99
+  - Gaussian blobs: SW 4.75
+  - loop baseline `S2-spiral-isolated-sdss` (field on, seed 0): SW 4.50 against matched reals 2.75
+
+**Rules**
+- The encoder (`/Volumes/X10 Pro/galaxy-jepa/runs/exp_v1/c4_lejepa_d4/encoder.pt`) is frozen and sha-checked. Never fine-tune on it or use it as an optimisation target inside the renderer.
+- Banks exclude HOLDOUT and probe val/test ids, and `judge.py` refuses any that leak. Never point it at HOLDOUT.

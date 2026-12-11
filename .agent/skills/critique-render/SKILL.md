@@ -1,18 +1,19 @@
 ---
 name: critique-render
-description: Inspect Galaxy Splat renders and verified DEV references directly, identify visual differences at matched scales and turn recurring tells into quantitative checks.
+description: Look at renders beside matched real galaxies and name what gives them away - where, what, and the likely cause in the code.
 metadata:
-  version: 1
+  version: 2
 ---
 
-# Critique render
+# Critique a render
 
-Choose the supervision regime before selecting the reference. A covers global survey morphology with GZ2 or comparable surveys. B covers resolved galactic structure with products such as HST, JWST and PHANGS. C covers fine-scale astrophysical structure with resolved environment observations, simulations or analytical controls. Separately choose Mode A for native rendering or Mode B for matched instrument forwarding. For internal views, identify the sightline, observer position, path depth and observing stage, then inspect actual images using the [internal-view protocol](../../../docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md#internal-view-experiment). Report projection, distance support and mismatched environments explicitly.
+1. Make the sheet: `uv run python tools/realism_loop/loop.py contact-sheet <batch>`. Each tile is render (left) and its own target real (right), both forward-modelled to SDSS 0.396"/px and shown through the visual judge's one stretch. Open `<batch>/contact_sheet.png` and look at it at full size.
+2. Compare like with like: same angular scale, same seeing, same stretch. Never judge a render against a real at a different scale or through a different display path.
+3. For each tell, write one line: **location** (core, arms, outer disc, field, whole stamp), **feature** (too blue, too compact, missing dust lanes, no field stars, ringing, too smooth), and **likely cause** (file or parameter in `web/src`, or the forward model in `tools/realism_loop/forward_model.py`).
+4. Rank tells by how many tiles show them. The tell on most tiles is the next hypothesis.
+5. Check a tell is not a real-side artefact: reals can carry trails, ghosts, frame edges. `tools/realism_loop/reference_qa.py` already drops single-band glitches; frame-edge padding is dropped by `visual_judge.drop_padded`.
+6. Turn a recurring tell into a number when you can (colour, r50, field-star count) so `loop.py score` can track it.
 
-1. Identify the question, mode, checkpoint and feature. Obtain the render and same-condition real DEV reference, along with label, pose, filter, distance or scale and provenance. Refer to the [fixed camera configuration](../../../configs/realism_checkpoints_s1_s6.json) and [DEV staging tool](../../../tools/realism_loop/stage_iteration_critique.py). Verify the split through the approved manifest and harness before opening reference images. Keep any request for milestone scoring in the [frozen evaluator](../../../tools/realism_loop/blind_judge_harness.py).
-2. Open each actual image or frame sequence with an image viewer. Read linear arrays when needed to validate shape, channel order, nonempty output, masks or photometry. Record exactly which requested images or views were inspected and state when pixels were unavailable. Treat thumbnail loss, blank captures, invalid maps, wrong modes and mismatched scales as evidence problems to reproduce before grading a feature.
-3. In Mode A, inspect native detail, structure across views, temporal continuity and physically justified optics at the requested scale. In Mode B, verify a matching instrument, bandpass, field, sampling, PSF and canonical display before attributing differences to morphology. For regime B, directly open full-resolution DEV frames or native crops and inspect resolved features such as dust lanes, arms, cluster complexes and colour gradients at matched physical scales. For regime C, directly inspect resolved-environment images or relevant component maps and state the smallest scale supported by the reference. Use paired calibrated arrays, retain each native image before matching PSFs, and keep coarse C4 diagnostics in regime A. Keep qualitative unmatched PSF, WCS, coverage or RGB comparisons labelled as such. Use the [forward model](../../../tools/realism_loop/forward_model.py) and [detail metrics](../../../tools/realism_loop/mode_a_detail_metrics.py).
-4. Report differences by frame and location, appearance, severity from 1 to 5, recurrence and plausible cause. Record competing causes and the measurement or ablation that would distinguish them. For example, map a repeated point-source ring to an encircled-energy or radial-colour test and a disappearing dust lane to matched-band attenuation across distinct views. Use controlled region and band measurements to check high-impact visual findings.
-5. Keep labelled comparisons and qualitative criticism separate from a fresh DEV feedback judge's blind inputs. Stage blind material only through the [harness](../../../tools/realism_loop/blind_judge_harness.py) with its unchanged prompt and packaging. Record recurring verified tells and inconclusive findings in the assigned experiment record. [Methods and review records](../../../docs/research/METHODOLOGY.md#execution-and-independent-review)
+Known tells today (2026-12-11): renders too compact and too blue; field content far too faint and sparse against SDSS reals; every render at PA 0.
 
-For a dated fixed synthetic DEV cohort, run `python3 tools/realism_loop/verify_visual_baseline.py path/to/manifest.json` and inspect the recorded recovery status. Compare native crops and matched display, keep successful features as regression controls, and report an unavailable exact replay explicitly. Use an independent fresh population alongside the fixed examples. [Current longitudinal cohort](../../../docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md)
+Keep it short. A critique is a list of tells, not a report.

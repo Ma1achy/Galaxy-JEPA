@@ -58,6 +58,7 @@ from tools.realism_loop.forward_model import (  # noqa: E402
     load_band_specs,
     survey_cutout_to_clean_png_bytes,
 )
+from tools.realism_loop.reference_qa import drop_glitched  # noqa: E402
 
 BENCH_DIR = REPO_ROOT / "datasets" / "splat_realism_bench"
 MANIFEST_PATH = BENCH_DIR / "manifest.json"
@@ -804,6 +805,9 @@ def resolve_cells(
         reals, padded = drop_padded(reals)
         if padded:
             log(f"  {cell_id}: dropped {len(padded)} frame-edge reals with zero padding {padded}")
+        reals, glitched = drop_glitched(reals)
+        if glitched:
+            log(f"  {cell_id}: dropped {len(glitched)} reals with single-band glitches {glitched}")
         renders = forward_renders(cell.render, survey_id, holdout, cfg.seed)
         log(f"  run  {cell_id}: {len(reals)} reals, {len(renders)} renders ({survey_id})")
         pools.append(

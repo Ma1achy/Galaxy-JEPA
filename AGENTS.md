@@ -22,14 +22,25 @@ A procedural, physically grounded WebGPU galaxy engine (`web/`). It is a take on
 Fast, parallel, and judged by evidence. No preregistrations, no per-experiment write-ups, no checksum files.
 
 1. **Pick a hypothesis.** The highest-impact gap between renders and reality, or between the code and the physics.
-2. **Fan out.** 3–5 subagents work on independent hypotheses, each in its own git worktree. GPU renders run one at a time; batch them.
-3. **Change the renderer**, then render a batch headless (`tools/realism_loop/webgpu_batch_render.mjs`, which always builds the current tree).
+2. **Fan out.** 3–5 subagents work on independent hypotheses, each in its own git worktree.
+   - GPU work runs one at a time behind the mkdir lock `datasets/splat_realism_bench/.gpu.lock`. `loop.py` takes and waits for it.
+   - A lock untouched for 30 minutes is stale.
+3. **Change the renderer**, then render a survey-matched batch of the current tree:
+   `uv run python tools/realism_loop/loop.py render --cell S2-spiral-isolated-sdss --n 12 --seed 0 --out datasets/splat_realism_bench/loop_batches/<name> [--overrides o.json] [--hypothesis "..."]`
+   - Cells come from `configs/visual_judge.yaml`. Targets are DEV reals that pass reference QA (`tools/realism_loop/reference_qa.py`), each rendered from its own catalogue row.
+   - Field stars and background galaxies are on by default.
+   - Every readback in the batch's `manifest.json` carries its pixel scale and flux unit.
 4. **Judge:**
-   - **Look at the images** against real references, always.
-   - **Survey match:** forward-model (`tools/realism_loop/forward_model.py`), then compare against real DEV galaxies with the C4 LeJEPA distance, statmorph shape and colour.
+   - **Look at the images** against real references, always: `loop.py contact-sheet <batch>`.
+   - **Survey match:** `loop.py score <batch>` runs three checks against the cell's DEV reals. Each sits beside its real-vs-real floor.
+     - C4 LeJEPA, using the spiral bank for spiral cells.
+     - Morphology deltas: r50, g−r, Sérsic n, concentration.
+     - Optionally `--visual haiku|sonnet|opus --max-cost <usd>`. This is the blind odd-one-out critic on the Claude API.
    - **Performance:** `perf_benchmark.mjs`.
-   - **Critics:** subagents shown shuffled real/render galleries try to pick the render.
-5. **Keep or drop.** Commit winners with a message that says what changed and the evidence. Losers get one line in `docs/loop_log.md`, so they are not retried blind.
+5. **Keep or drop:** run `loop.py compare <base>/score.json <cand>/score.json`.
+   - KEEP means some primary metric moves toward the reals by more than real-vs-real noise and nothing regresses beyond tolerance.
+   - Commit winners with the compare lines in the message.
+   - Losers get one line: `loop.py log --compare <cand>/compare.json`, which appends to `docs/loop_log.md`, so they are not retried blind.
 
 The skills in `.agent/skills/` describe how to do each step. The skills plus git history are the record.
 
@@ -51,6 +62,7 @@ The skills in `.agent/skills/` describe how to do each step. The skills plus git
 - `/Volumes/X10 Pro` and the HOLDOUT set are read-only. Routine loop agents never see HOLDOUT.
 - Don't stash, reset or blindly `git add` over someone else's uncommitted work.
 - Test and benchmark builds must come from the current tree. A Vite dev server on :5173 is the owner's live view; leave it running.
+- Renderer refactors (J1–J4 and any behaviour-preserving change) must pass `make golden`: it captures the pinned scenes in `configs/golden_scenes.yaml` and diffs them against the anchor under `configs/golden_tolerances.json`. Intentional changes are measured with it and re-anchored deliberately.
 
 ## Now
 

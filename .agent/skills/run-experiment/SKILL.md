@@ -1,26 +1,35 @@
 ---
 name: run-experiment
-description: Design, run, and record a controlled Rosse or Galaxy Splat experiment against a reproducible baseline.
+description: Run one renderer hypothesis through the loop - worktree, change, render, score, compare, keep or drop.
 metadata:
-  version: 1
+  version: 2
 ---
 
-# Run a controlled experiment
+# Run an experiment
 
-Use [the methodology](../../../docs/research/METHODOLOGY.md), [the experiment index](../../../docs/research/EXPERIMENT_INDEX.md), and [the frozen evaluation rules](../../../docs/realism_goal.md). For an internal-view experiment, record observer coordinates, sightline and distance support, transfer boundaries, and the associated external control in the manifest. Follow the [internal-view protocol](../../../docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md#internal-view-experiment).
+1. **Hypothesis.** One sentence naming the gap and the metric it should move, e.g. "discs are too compact: raise h_R; r50 delta shrinks". Check `docs/loop_log.md` first so a dropped idea is not retried blind.
+2. **Worktree.** One hypothesis per worktree; 3-5 run in parallel. From `.worktrees/s0-splats`:
+   ```
+   git worktree add ../exp-<name> -b exp/<name> feat/s0-photometric-splats && cd ../exp-<name>
+   ln -s ../s0-splats/datasets datasets && ln -s ../../s0-splats/web/node_modules web/node_modules
+   uv sync --extra dev --extra data --extra eval --extra realism
+   ```
+   `datasets/` is gitignored. The symlink gives the worktree the bench, the C4 banks and the one shared GPU lock.
+3. **Baseline.** Render and score the unchanged tree once per cell and seed, or reuse a baseline batch from the same sha:
+   ```
+   uv run python tools/realism_loop/loop.py render --cell S2-spiral-isolated-sdss --n 12 --seed 0 \
+       --out datasets/splat_realism_bench/loop_batches/<name>-base
+   uv run python tools/realism_loop/loop.py score datasets/splat_realism_bench/loop_batches/<name>-base
+   ```
+   The render step takes the shared GPU lock (`datasets/splat_realism_bench/.gpu.lock`) and waits if another agent holds it. Never delete a lock you did not create unless it is older than 30 minutes; `loop.py` does that for you.
+4. **Change.** Edit `web/src` (or pass a knob-only change as `--overrides o.json` with keys `params`, `obs`, `camera`, `preset`, `base_scale_factor`). Field content (foreground stars, background galaxies) is on by default; keep it on.
+5. **Candidate.** Same `render` and `score` commands with `--hypothesis "..."` and a new `--out`. Same cell, `--n` and `--seed` as the baseline, or `compare` refuses.
+6. **Look.** `loop.py contact-sheet <batch>` and open the PNG. See critique-render.
+7. **Decide.** `loop.py compare <base>/score.json <cand>/score.json [--primary morph.r50_arcsec]`.
+   - KEEP needs one primary metric closer to the reals by more than its real-vs-real noise and nothing worse by more than `--tolerance` (1 noise unit).
+   - C4 distances are measured against the matched DEV reals, not zero.
+8. **Record.**
+   - KEEP: commit in the worktree with the hypothesis and the compare lines in the message (what changed, which metric moved by how many noise units, batch path), then merge back. See checkpoint-git.
+   - DROP: `loop.py log --compare <cand>/compare.json`. That one line is the whole record. Remove the worktree.
 
-## Screen, validate, accept
-
-- **Screen.** Pin a baseline, hypothesis, changed factor and a few DEV controls. Reuse compatible observations and renders. Render only what distinguishes the hypothesis, inspect the images when it concerns appearance, and run focused checks. Reject or refine cheaply. Use a short result ledger entry without a workflow task for every trial.
-- **Validate.** Expand promising comparisons to the relevant scales, bands and populations. Run targeted physics, performance and regression checks. Request the independent criticism needed for the claim.
-- **Accept.** Apply all applicable frozen gates before updating the accepted baseline. Apply the frozen milestone cadence independently of candidate trials. Use the separate protected workflow for authorised HOLDOUT evaluation.
-
-Run `python -m tools.realism_loop.agent_controller record-screen /path/to/record.json` for routine DEV decisions. Supply `id`, `track`, `title`, `hypothesis`, `change`, a `config` reference with source/seed provenance, a `measurements` object, `artifact_paths`, `decision`, and `limitation`. Use one stable ID per recorded trial. Point at shareable artifacts or provenance for ignored evidence. Select candidate, diagnostic, rejected, revised or blocked. The controller supplies the current iteration, baseline and non-promoting DEV scope, with duplicate-ID checks. If a subagent actually ran, add its handle, role, bounded task, returned finding, status, and available harness/model in optional `agent_runs`. Batch related trials in a checkpoint. Keep fuller evidence for consequential, accepted or milestone work.
-
-## Matched comparisons
-
-1. Pin the accepted baseline and candidate source state. Identify the research question or defect, falsifiable hypothesis, what changes between arms, quantities to measure, and decision criteria. Reuse an existing experiment ID when continuing the same comparison and record new revisions as separate runs.
-2. Match seeds, scenes, cameras, sample counts, precision, bands, observing and processing settings, warmup, and resource budgets where they affect attribution. Keep intrinsic linear outputs, calibrated instrument products, and displayed images distinguishable. Use DEV data for exploratory runs. The frozen milestone procedure alone governs HOLDOUT evaluation.
-3. Run the narrow discriminator first. Verify output integrity, such as frame validity, readback dimensions, units, and band order, before scoring. Use an independent reference or control appropriate to the claim. Follow with the relevant existing tests, larger paired comparisons, performance checks, and independent review before promotion.
-4. Save exact commands, revision and configuration identifiers, seeds and dataset provenance, raw output locations, metrics and uncertainty, and any failures or missing measurements. Use the existing index and result schema. Record a rejected, inconclusive, or blocked result with the same care as a successful result.
-5. Apply the existing acceptance rules, update the state with the evidence and next experiment, and preserve private logs, protected observations, and large artifacts in their authorized local locations.
+Batches live under `datasets/splat_realism_bench/loop_batches/` (gitignored). Each batch's `manifest.json` records the pixel scale and flux unit of every readback. A 12-target batch takes about 30 s on the GPU plus the build.

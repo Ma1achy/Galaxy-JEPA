@@ -1,16 +1,18 @@
 ---
 name: audit-physics
-description: Audit Galaxy Splat physics, optical response, numerical transport or LOD correctness against equations, independent reference tools, measured observables and matched scenes.
+description: Check a physics or transport claim in the renderer against an independent reference solver or analytic limit, in linear units.
 metadata:
-  version: 1
+  version: 2
 ---
 
 # Audit physics
 
-Pick a supervision regime for each claim. A covers population and global survey morphology, B covers resolved galactic structure, and C covers fine-scale astrophysical structure. Use the corresponding survey, direct high-resolution observation, resolved environment or independent reference. Mode A and Mode B remain the native and instrument-forwarded rendering paths.
-
-1. Define the claim, applicable regimes, observable, expected limits, uncertainty and acceptance tolerance before measuring. Recover the model from the [architecture ownership record](../../../docs/realism_architecture.md), [science audit](../../../docs/realism_science_audit.md), actual generator, shaders and configuration. Trace dimensions, coordinates, boundary conditions and stage ownership from intrinsic fields to linear output.
-2. Choose the smallest reference test that can falsify the claim. Use [Gaussian ray transport](../../../tools/realism_loop/gaussian_transport_reference.py) for optical-depth and mixed-emission limits, [detector pixel integration](../../../tools/realism_loop/detector_psf_reference.py) for subpixel optical sampling and support loss, and the [CPU peel-off reference](../../../tools/realism_loop/mcrt_reference.py) or a documented independent solver for the relevant transport regime. State which assumptions or implementation paths the reference shares with the candidate.
-3. Compare in the linear physical domain with matched seeds, inputs, camera and bands. Check the intrinsic hierarchy ledger and emergent observables independently. For refinement or replacement, audit stable component identities, parent-to-child material mass and intrinsic spectral luminosity, support and spatial moments. Separately compare attenuated per-band flux and spatial structure under matched cameras, wavelengths and sampling. Use dust-free and attenuated controls to distinguish emission redistribution from a change in effective optical depth, scattering or re-emission. Check both approach and retreat when testing LOD. Matching total mass or intrinsic luminosity alone cannot establish equivalent attenuated light. Separate pointwise error, conservation error and statistical uncertainty. Include limiting cases, convergence and viewing-angle or LOD tests where they can expose a numerical coincidence or a compensation error.
-4. Use the [physics validator](../../../tools/realism_loop/physics_validator.py), the [population and 3D consistency tests](../../../tools/realism_loop/population_and_3d_consistency.py) and the [WebGPU parity suite](../../../web/tests/webgpu-parity.spec.ts) for applicable broader checks. Treat [frozen cameras and tolerances](../../../docs/realism_goal.md) as fixed. Observational tuning uses verified DEV and matched encodings. If the argument invokes a rendered visual feature, inspect the actual image or sequence and identify the band and region used.
-5. Deliver a verdict for each check as correct, acceptable approximation, wrong or not modelled. State the evidence, units, quantitative result with tolerance, validity regime and implications for adjacent stages. Record failed and unmeasured checks with their causes. Link the minimal reproducer or reference outputs and recommend a discriminating follow-up in the assigned record. [Experiment methods](../../../docs/research/METHODOLOGY.md#experiment-record-template)
+1. State the claim as a number with a tolerance, e.g. "a τ_V = 1 slab transmits e^-1 in V within 1%". Find the code that implements it in `web/src`.
+2. Use the smallest reference that could prove it wrong:
+   - optical depth and mixed emission: `tools/realism_loop/gaussian_transport_reference.py`;
+   - pixel integration and PSF sampling: `tools/realism_loop/detector_psf_reference.py`;
+   - scattering: `tools/realism_loop/mcrt_reference.py` (CPU peel-off), or SKIRT benchmarks (`docs/realism_research/05_*`, `14_*`);
+   - broader checks: `tools/realism_loop/physics_validator.py`, `tools/realism_loop/population_and_3d_consistency.py`, `web/tests/webgpu-parity.spec.ts`.
+3. Compare in linear physical units (flux per band, not display pixels), with matched seeds, camera and bands. Run a dust-free and a dusty case so emission changes are not confused with attenuation changes.
+4. Test the limits: τ → 0, τ → ∞, face-on and edge-on, near and far LOD.
+5. Verdict per claim: correct, acceptable approximation, wrong, or not modelled, with the measured number beside its tolerance. A wrong result becomes a run-experiment hypothesis. The validation ladder for transport is in `docs/RENDERER_ARCHITECTURE.md` "Research amendments" (d).

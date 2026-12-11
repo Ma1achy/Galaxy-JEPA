@@ -1,29 +1,19 @@
 ---
 name: checkpoint-git
-description: Checkpoint validated Galaxy Splat work to its configured Git branch, preserve inherited changes, link experiment evidence and verify the exact remote commit.
+description: Commit and push validated renderer work on the Galaxy Splat branch without touching anyone else's changes.
 metadata:
-  version: 1
+  version: 2
 ---
 
-# Checkpoint Git
+# Checkpoint to git
 
-Use during sustained Galaxy Splat implementation about every 15–30 minutes when there is a coherent validated increment, and before a milestone, provider transition or expected interruption. Keep the private handoff current when a candidate is unfinished, validation is blocked or there is no substantive change. A cadence check alone does not need a commit. Checkpoint publication requires the user's existing authorisation.
-
-## Verify repository and destination
-
-1. Read the worktree's portable `.agent/repository.yaml` for the expected repository identity, named remote and branch. Use its verified values in every step. The current S0 renderer work is in the Galaxy-JEPA repository on `feat/s0-photometric-splats`. The separate `Ma1achy/Rosse` repository is the bridge boundary and is outside this checkpoint's destination. If portable configuration and the checkout disagree, resolve the identity before any commit or push.
-2. From the intended worktree, run `git rev-parse --show-toplevel`, `git branch --show-current`, `git status --short --branch` and `git worktree list`. Record the initial HEAD, modified/untracked paths and staged paths. Verify `git remote get-url --all "$remote"` and `git remote get-url --push --all "$remote"` against the configured host and repository owner/name. Check fetch and push URLs even if an upstream exists. Redact embedded credentials, private endpoints and tokens from logs and reports.
-3. Query the configured branch with `git ls-remote --exit-code --heads "$remote" "refs/heads/$branch"`. Fetch that branch explicitly with `git fetch --no-tags "$remote" "refs/heads/$branch"` and capture `git rev-parse FETCH_HEAD` immediately. Compare the returned remote ref and fetched commit. Refresh the comparison if the ref moved during inspection. Inspect ancestry against the fetched commit and the local commit range before publishing. A detached checkout, unexpected local branch, merge or rebase in progress, missing destination or unexpected ahead/behind state calls for diagnosis. Create a remote branch only if the user's configuration or instructions authorise its creation.
-
-## Stage and validate a coherent change
-
-1. Inspect unstaged and staged changes and identify the exact files and hunks which belong to the checkpoint. Preserve inherited and concurrent work. Stage the named paths with `git add -- path/to/file` and use path-scoped patch staging for mixed ownership. If the index already contains unrelated staged work, leave it intact and isolate the checkpoint in a clean, authorised workspace or report the conflict. Avoid broad staging, index resets, stashes and any operation that would override another edit.
-2. Review `git diff --cached --name-status`, `git diff --cached` and `git diff --cached --check`. Validate the version actually staged, accounting for unstaged changes in the same files. Run the appropriate tests, build or reproduction and record their commands, results and limitations. Apply the [frozen acceptance rules](../../../docs/realism_goal.md) for renderer/evaluator promotion. An unfinished or failed experiment can yield a reproducible evidence record when its status and limits are explicit.
-3. Use a scoped commit message that states the change. Link the stable `EXP-####` identifier in the body when the change has an experiment. Record the baseline, verification result and mitigation for an unresolved limitation when relevant. Link the shareable experiment in the [experiment index](../../../docs/research/EXPERIMENT_INDEX.md) and [results ledger](../../../docs/research/results.jsonl) if those records are part of this coherent increment. Record the resulting full SHA and push status in ignored working state. The same commit cannot contain its own SHA. Carry shareable backlinks forward with a later substantive update and keep local status, timestamps and acknowledgements out of recursive state-only commits. [Methods and retention](../../../docs/research/METHODOLOGY.md#retention-milestones-and-handoff)
-4. Inspect the entire outgoing commit range, including previous local commits. Check for private transcripts, credentials, HOLDOUT products or answer keys, checkpoint weights, restricted inputs and large generated artifacts. Keep only shareable evidence or safe artifact identifiers in Git. Verify the commit actually contains the intended paths before publishing.
-
-## Push and verify
-
-When the destination is authorised and the staged checkpoint is now committed, take the full local object ID with `git rev-parse HEAD`. Push ordinarily with `git push "$remote" "HEAD:refs/heads/$branch"`. Publish only the intended branch and avoid force options, tags, alternate remotes or implicit default destinations. Query `git ls-remote --exit-code --heads "$remote" "refs/heads/$branch"` again. Verify that the exact configured branch reports the same full object ID, then record commit, destination branch, UTC time and verification in the working record. If another push advanced the branch, fetch and check ancestry. Report that the checkpoint is contained when verified and distinguish that from exact tip equality.
-
-For authentication, network, hook, branch protection, non-fast-forward or verification failures, retain the local commit and all inherited work. Diagnose with the original remote, branch, fetch and status checks. Retry only recoverable operations within the existing authorisation. Reconcile a concurrent branch update only with an in-scope additive integration and revalidate; preserve conflicting work when that cannot be done safely. A successful local commit does not by itself establish remote publication. Report the local SHA, intended destination, the concrete error or observed remote SHA, and the remaining action without exposing secrets.
+1. Branch: `feat/s0-photometric-splats`, worktree `.worktrees/s0-splats`. Experiment worktrees branch from it and merge back. Never push to `main` and never force-push.
+2. Look before staging: `git status --short` and `git diff`. Other agents work in the same tree, so stage only your own paths with `git add -- <paths>`. Never use `git add -A`, `git stash`, `git reset` or `git checkout --` over changes you did not make.
+3. Validate the staged version:
+   - the relevant tests (`uv run python -m pytest -q tests/<file>`, `npm --prefix web run test:unit`);
+   - `uv run ruff check <your files>`;
+   - for renderer changes, a `loop.py` render + score.
+4. Before every commit and push, run `uv run python tools/credential_check.py`. It must print zero hits. Never commit `.env`, tokens, HOLDOUT products, encoder weights or anything under `datasets/`.
+5. Message: a scoped subject such as `feat(render): ...` or `fix(loop): ...`. The body says what changed and the evidence: the `loop.py compare` lines (metric, baseline → candidate, gain in noise units), the batch path and the tests run. A KEEP from the loop always carries its evidence in the message.
+6. Push: `git push origin HEAD:feat/s0-photometric-splats`. If the push is rejected because the branch moved, fetch, rebase your own commits onto it (no force), rerun the tests and push again.
+7. Commit each coherent, validated unit and push often. A dropped experiment gets no commit, only its line in `docs/loop_log.md`, which is committed with the next real change.
