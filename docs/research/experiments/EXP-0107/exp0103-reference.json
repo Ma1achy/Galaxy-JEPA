@@ -1,0 +1,216 @@
+{
+  "side": 1280,
+  "camera": {
+    "mode": "orbit",
+    "inclDeg": 22,
+    "azDeg": 0,
+    "paDeg": 0,
+    "winding": 1,
+    "zoom": 1,
+    "width": 1280,
+    "height": 1280,
+    "baseScale256": 58.32701158731756,
+    "persp": 0,
+    "panGal": [
+      0,
+      0,
+      0
+    ],
+    "autoPersp": false
+  },
+  "filters": [
+    "hst.wfc3.f657n",
+    "hst.wfc3.f657n",
+    "hst.acs.f814w"
+  ],
+  "sceneArcsecPerHr": 88.94869267065927,
+  "scenePixelArcsec": 0.305,
+  "captures": {
+    "7": {
+      "control": {
+        "sha256": "8437eab1ccdb6bbe864abe872dbf904495d7228c1801e518cc7f005ba6b7e17f",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+      },
+      "without-base": {
+        "sha256": "d5e26ee391f20f0ba38cfca2ca23a78a8d48a4a3071e43542b50456321f367e8",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+      },
+      "without-base-young": {
+        "sha256": "93c24512a1df65f87d72d58e33dede2a0e27f8b0848e873566c2f427d3ee4a0f",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+      },
+      "without-base-hii": {
+        "sha256": "a1727916e885b355e9f738ca202aa9a3d46775ed60079198e11dc2dc913a9849",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+      },
+      "without-base-young-hii": {
+        "sha256": "0079f1eefa14642c65c29315e5b6ad8e78993296db71064290cbf96e62ed6ff6",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+      },
+      "restore": {
+        "sha256": "8437eab1ccdb6bbe864abe872dbf904495d7228c1801e518cc7f005ba6b7e17f",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed"
+      }
+    },
+    "628": {
+      "control": {
+        "sha256": "0cfdf2cce972ce4e6592d57c169bc81eb8e19d94dea2a167ad89f8eb08495784",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "without-base": {
+        "sha256": "514c05cebfeeb034b0f6f54768142c6367af3332a2e566c99a11fc3f9e94881d",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "without-base-young": {
+        "sha256": "c4e75b4e608a647d19223a500c6cdc524063276615d97e9a411cbeeeca4e63b3",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "without-base-hii": {
+        "sha256": "adc265ccac557ab9b8d109b282135455a9c1a01efb2ceb9f0824111392e9a83e",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "without-base-young-hii": {
+        "sha256": "ff8950c10b63a350941646c55fa596ce197cc34af6ea4e7113e3cddb57d13d0d",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      },
+      "restore": {
+        "sha256": "0cfdf2cce972ce4e6592d57c169bc81eb8e19d94dea2a167ad89f8eb08495784",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645"
+      }
+    },
+    "941": {
+      "control": {
+        "sha256": "45b6a43aa40e274107d7cab092005064840b05ee6813f548f27fc188c696c824",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+      },
+      "without-base": {
+        "sha256": "88042ca053f9f779ed7494e94810f7d2dd7f08fbfe3e32f17298063b59a868a3",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+      },
+      "without-base-young": {
+        "sha256": "bffa9d2def85668fad168c8027e7b9f465adea5444d07423a66171f7c7e9478e",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+      },
+      "without-base-hii": {
+        "sha256": "4b638ba8273957876325ff66c8fffeaf13a257fd82e47fd02ea0c133058990fd",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+      },
+      "without-base-young-hii": {
+        "sha256": "000bf90380c576dba03e66ea9117ba2ba06c307227b8ccdd447be0cbbec6ce7f",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+      },
+      "restore": {
+        "sha256": "45b6a43aa40e274107d7cab092005064840b05ee6813f548f27fc188c696c824",
+        "slots": {
+          "macro": 8951,
+          "macroAndLodSlots": 41719,
+          "base": 26000,
+          "activeTotalSlots": 67719
+        },
+        "rootSha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f"
+      }
+    }
+  }
+}

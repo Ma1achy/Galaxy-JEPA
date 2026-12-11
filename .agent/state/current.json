@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0107",
+  "experiment": "EXP-0108",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1065,14 +1065,27 @@
     {
       "id": "calibrate-native-young-association-profiles",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-young-cluster-luminosity-footprints"
       ],
       "action": "Measure direct native F814W raster flux and spatial profiles for calibrated young association roots against the analytical basis and exact disabled controls. Bound taper, resolution and line of sight effects before testing a compact and extended representation in production.",
       "artifacts": [
         "docs/research/experiments/EXP-0103.md",
-        "docs/research/experiments/EXP-0106.md"
+        "docs/research/experiments/EXP-0106.md",
+        "docs/research/experiments/EXP-0107.md"
+      ]
+    },
+    {
+      "id": "separate-young-association-transfer-and-granulation",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "calibrate-native-young-association-profiles"
+      ],
+      "action": "Compare the paired direct F814W margin at fixed admitted roots with emitter-local transmittance and texture granulation toggles. Preserve exact masked controls. Check a product closure and explicitly handle occluded rays and unmatched native support before attributing the deficit.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0107.md"
       ]
     }
   ]

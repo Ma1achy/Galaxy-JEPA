@@ -106,6 +106,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0104 | Ground telescope PSF atlas cache identity. | WebGPU upload responds to a changed effective detector scale and restores exact bytes on return. [Report](experiments/EXP-0104.md) |
 | EXP-0105 | Young association luminosity, footprint and allocation. | The analytic shader radii are association-scale. Conditional area permutation increases isolated peak power at fixed light. [Report](experiments/EXP-0105.md) |
 | EXP-0106 | Flux-conserving association representation screen. | Same-moment split provides little leverage. Replacing extended associations with compact clusters increases peaks. [Report](experiments/EXP-0106.md) |
+| EXP-0107 | Isolated native young association profiles. | Six native F814W footprints match the tapered analytic width after resolution matching, with native-to-analytic flux ratios of 0.766–0.969. [Report](experiments/EXP-0107.md) |
 
 ## Other negative or invalid results from the takeover
 
