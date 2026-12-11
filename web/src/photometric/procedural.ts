@@ -561,12 +561,7 @@ function f16BitsToF32(h: number): number {
   return s * Math.pow(2, e - 15) * (1 + m / 1024);
 }
 
-const UNPACK_F32_BUF = new Float32Array(1);
-const UNPACK_U32_BUF = new Uint32Array(UNPACK_F32_BUF.buffer);
-
-function unpackHalf2x16FromF32(packedF32: number): [number, number] {
-  UNPACK_F32_BUF[0] = packedF32;
-  const bits = UNPACK_U32_BUF[0] ?? 0;
+function unpackHalf2x16Bits(bits: number): [number, number] {
   return [f16BitsToF32(bits & 0xffff), f16BitsToF32((bits >>> 16) & 0xffff)];
 }
 
@@ -808,7 +803,7 @@ export function generateProceduralSplats(params: ProceduralGalaxyParams): Genera
     const logAmp = writer.buf[o + 12] ?? -20;
     if (logAmp < -16) continue;
     const lr = logAmp > 20 ? logAmp : Math.log1p(Math.exp(logAmp));
-    const [u0Age, u1LogZ] = unpackHalf2x16FromF32(writer.buf[o + 13] ?? 0);
+    const [u0Age, u1LogZ] = unpackHalf2x16Bits(writer.words[o + 13] ?? 0);
     totalBolStellar += lr * bolometricUvNirPerLr(u0Age, u1LogZ, writer.buf[o + 7] ?? 0);
   }
   const effResAge = 9.9 * ctx.wEllip + (1.0 - ctx.wEllip) * (9.2 - 1.65 * sfActivity);

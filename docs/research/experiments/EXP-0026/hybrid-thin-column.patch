@@ -1,0 +1,214 @@
+diff --git a/web/src/photometric/renderer.ts b/web/src/photometric/renderer.ts
+--- a/web/src/photometric/renderer.ts
++++ b/web/src/photometric/renderer.ts
+@@ -280,7 +280,7 @@
+   camera: CameraState;
+   obs: ObsState;
+   /** Opt into the full-scene tiled transport approximations without the observation sky. */
+-  rasterMode?: 'physical' | 'physical-atlas-point';
++  rasterMode?: 'physical' | 'physical-atlas-point' | 'physical-hybrid-point';
+ }
+
+ /** The raster stage reads tiled transport before extra scattering and sky composition. */
+@@ -1228,7 +1228,7 @@
+     numTiles: number,
+     showCritCaustics = false,
+     linearStage: LinearSceneStage = 'scene',
+-    fixtureAtlasPoint = false,
++    fixtureAtlasPointMode: 0 | 2 | 3 = 0,
+   ): void {
+     if (!this.device || !this.obsBuf || !this.bandLutBuf || !this.skyExtraBuf || !this.volUniformBuf) {
+       return;
+@@ -1257,7 +1257,7 @@
+     const lensSky = compileLensAndSkyUniforms(params, effCamera, obs, showCritCaustics);
+     this.device.queue.writeBuffer(this.skyExtraBuf, 0, lensSky.extraUniformF32);
+
+-    if (fixtureAtlasPoint) {
++    if (fixtureAtlasPointMode !== 0) {
+       // Keep the manufactured atlas independent of the current viewer scene.
+       const volume = this.zeroVolUniform.slice();
+       volume[15] = 1 / 4.6;
+@@ -1319,7 +1319,7 @@
+     u32[61] = params.seed >>> 0;
+     u32[62] = obs.presentMode >>> 0;
+     // The last word selects display debug output or the mode-2 readback stage.
+-    u32[63] = fixtureAtlasPoint ? 2 : obs.presentMode === 2 && linearStage === 'raster' ? 1 : dbgMode >>> 0;
++    u32[63] = fixtureAtlasPointMode !== 0 ? fixtureAtlasPointMode : obs.presentMode === 2 && linearStage === 'raster' ? 1 : dbgMode >>> 0;
+
+     this.device.queue.writeBuffer(this.obsBuf, 0, this.obsBytes);
+     this.updateCameraOpticsAndAutoExposure(effCamera, obs, compiledLut.displayGain);
+@@ -2476,7 +2476,9 @@
+   }
+
+   async renderFixtureLinearReadback(fix: ParityFixtureInput, seed = 7): Promise<Float32Array> {
+-    const fixtureAtlasPoint = fix.rasterMode === 'physical-atlas-point';
++    const fixtureAtlasPointMode = fix.rasterMode === 'physical-atlas-point' ? 2
++      : fix.rasterMode === 'physical-hybrid-point' ? 3 : 0;
++    const fixtureAtlasPoint = fixtureAtlasPointMode !== 0;
+     if (fixtureAtlasPoint && (fix.numSplats < 1 || fix.numSplats > 8 ||
+         fix.camera.mode === 'fly' || fix.camera.persp !== 0)) {
+       throw new RangeError('Atlas point fixture requires one to eight splats and an orthographic camera');
+@@ -2525,7 +2527,7 @@
+       numTiles,
+       false,
+       'scene',
+-      fixtureAtlasPoint,
++      fixtureAtlasPointMode,
+     );
+
+     const readBytes = w * h * 16;
+diff --git a/web/src/shaders/photometric/splat-types.wgsl b/web/src/shaders/photometric/splat-types.wgsl
+--- a/web/src/shaders/photometric/splat-types.wgsl
++++ b/web/src/shaders/photometric/splat-types.wgsl
+@@ -115,6 +115,19 @@
+   lens_cfg1: vec4<f32>,       // x = cos_lens_pa, y = sin_lens_pa, z = shear_g1, w = shear_g2
+   sky_cfg: vec4<f32>,         // x = enable_deep_field, y = enable_mw_stars, z = spike_mode, w = spike_strength
+   counts_pad: vec4<u32>,      // active slots, seed, presentation mode, debug or readback stage
++}
++
++// In the manufactured hybrid fixture, route broad but under-resolved thin clouds
++// to analytic point columns. The exact same partition controls atlas deposition.
++fn use_fixture_thin_point_column(obs: ObsUniform, vol: VolumetricUniform, scales: vec3<f32>) -> bool {
++  if (obs.counts_pad.z != 2u || obs.counts_pad.w != 3u) {
++    return false;
++  }
++  let voxel_xy = 2.0 / (vol.casc0_center.w * f32(EXT_VOL_NX));
++  let voxel_z = 2.0 / (vol.casc_z_cfg.x * 30.0);
++  let min_scale = min(scales.x, min(scales.y, scales.z));
++  let max_scale = max(scales.x, max(scales.y, scales.z));
++  return min_scale <= 0.25 * voxel_z && max_scale >= 1.12 * voxel_xy;
+ }
+
+ fn camera_eye_world_3d(obs: ObsUniform) -> vec3<f32> {
+diff --git a/web/src/shaders/photometric/splat-ext-volume.wgsl b/web/src/shaders/photometric/splat-ext-volume.wgsl
+--- a/web/src/shaders/photometric/splat-ext-volume.wgsl
++++ b/web/src/shaders/photometric/splat-ext-volume.wgsl
+@@ -142,6 +142,9 @@
+     sp.scale_dust.xyz * exp(clamp(res.dscale_dtau.xyz, vec3<f32>(-4.0), vec3<f32>(4.0))),
+     vec3<f32>(obs.flux_cfg.z),
+   );
++  if (use_fixture_thin_point_column(obs, u_vol, s_raw)) {
++    return;
++  }
+   let rq = quat_to_mat3_ext(sp.quat + res.dquat);
+
+   // Multi-scale additive partition of unity:
+diff --git a/web/src/shaders/photometric/tile-cull-count.wgsl b/web/src/shaders/photometric/tile-cull-count.wgsl
+--- a/web/src/shaders/photometric/tile-cull-count.wgsl
++++ b/web/src/shaders/photometric/tile-cull-count.wgsl
+@@ -278,6 +278,45 @@
+   );
+ }
+
++// Integrate only the native Gaussians omitted from the fixture extinction atlas.
++fn fixture_thin_point_tau_v(pos: vec3<f32>) -> f32 {
++  if (obs.flux_cfg.w < 0.5) {
++    return 0.0;
++  }
++  let toward_camera = normalize(obs.cam_r2.xyz);
++  var column = 0.0;
++  for (var i: u32 = 0u; i < min(obs.counts_pad.x, 8u); i += 1u) {
++    let cloud = base_splats[i];
++    if (((bitcast<u32>(cloud.pos_pop.w) >> 14u) & 4u) == 0u) {
++      continue;
++    }
++    let residual = residuals[i];
++    let tau_v0 = max(unpack_u_scores(cloud.spec_parent.yz).z
++      + unpack_u_scores(residual.du_flags.xy).z, 0.0) * lod_weights[i];
++    if (tau_v0 <= 1e-4) {
++      continue;
++    }
++    let scales = max(
++      cloud.scale_dust.xyz * exp(clamp(residual.dscale_dtau.xyz, vec3<f32>(-4.0), vec3<f32>(4.0))),
++      vec3<f32>(obs.flux_cfg.z),
++    );
++    if (!use_fixture_thin_point_column(obs, u_vol, scales)) {
++      continue;
++    }
++    let centre = cloud.pos_pop.xyz + residual.dpos_da.xyz;
++    let rotation = transpose(quat_to_mat3(cloud.quat + residual.dquat));
++    let u = (rotation * (pos - centre)) / scales;
++    let v = (rotation * toward_camera) / scales;
++    let inv_rate = inverseSqrt(max(dot(v, v), 1e-12));
++    let along = dot(u, v) * inv_rate;
++    let closest = u - v * (along * inv_rate);
++    let fraction = 0.5 * (1.0 - erf_approx_f32(along * 0.70710678118));
++    let s_min = min(scales.x, min(scales.y, scales.z));
++    column += tau_v0 * (inv_rate / s_min) * exp(-0.5 * dot(closest, closest)) * fraction;
++  }
++  return column;
++}
++
+ fn pack_tile_i16(v: i32) -> u32 {
+   return u32(clamp(v, -16384, 16383) + 32768) & 0xffffu;
+ }
+@@ -486,8 +525,11 @@
+     let single_bit_s = select(0u, 1u << 23u, is_single_s);
+     let arch_flags_s = ARCHETYPE_POINT_STAR | ((flags & 0x7fffu) << 8u) | single_bit_s;
+     var projected_point_flux = star_tot_flux_2d;
+-    if (present_mode == 2u && obs.counts_pad.w == 2u) {
++    if (present_mode == 2u && (obs.counts_pad.w == 2u || obs.counts_pad.w == 3u)) {
+       projected_point_flux *= march_star_los_transmittance_3d(pos, true);
++      if (obs.counts_pad.w == 3u) {
++        projected_point_flux *= exp(-fixture_thin_point_tau_v(pos) * obs.k_ext_flags.xyz);
++      }
+     }
+     proj_prims[idx] = TileProjectedPrim(
+       vec4<f32>(cx_px_s, cy_px_s, inv_sqrt2_sig_s, ext_s * ext_s),
+diff --git a/web/src/shaders/photometric/tile-radiative-raster.wgsl b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -206,7 +206,7 @@
+   var overdraw: f32 = 0.0;
+
+   // An independently attenuated fixture point must survive both medium early-outs.
+-  let fixture_atlas_point = present_mode == 2u && obs.counts_pad.w == 2u;
++  let fixture_atlas_point = present_mode == 2u && (obs.counts_pad.w == 2u || obs.counts_pad.w == 3u);
+   let opaque_thresh = select(1.5e-3, 1.0e-2, present_mode == 1u);
+   var base: u32 = 0u;
+   while (base < tile_cnt) {
+diff --git a/tools/realism_loop/webgpu_transport_fixtures.mjs b/tools/realism_loop/webgpu_transport_fixtures.mjs
+--- a/tools/realism_loop/webgpu_transport_fixtures.mjs
++++ b/tools/realism_loop/webgpu_transport_fixtures.mjs
+@@ -74,6 +74,7 @@
+       const tilted = { ...cloud, qy: Math.sin(.32), qw: Math.cos(.32) };
+       const offset = { ...cloud, x: .13, y: -.08, z: .17, tauV0: .19, seedId: 721 };
+       const thin = { ...cloud, sz: .012, x: .4, y: .14 };
++      const small = { ...cloud, sx: .032, sy: .026, sz: .012, x: .2, y: .11, seedId: 722 };
+       const views = [
+         { name: 'face-on', camera: screenCamera },
+         { name: 'inclined', camera: { ...screenCamera, inclDeg: 57, azDeg: 35 } },
+@@ -83,6 +84,9 @@
+         { name: 'tilted', clouds: [tilted], x: .09, y: .06, step: .09 },
+         { name: 'overlap', clouds: [tilted, offset], x: .06, y: .025, step: .09 },
+         { name: 'thin-off-centre', clouds: [thin], x: .4, y: .14, step: .012 },
++        { name: 'broad-with-thin', clouds: [tilted, { ...thin, x: .09, y: .06 }],
++          x: .09, y: .06, step: .012, fixedRay: true },
++        { name: 'local-fine-only', clouds: [small], x: .2, y: .11, step: .012, fixedRay: true },
+       ];
+       const bandSums = frame => {
+         const plane = width * width;
+@@ -93,7 +97,7 @@
+       const cases = [];
+       for (const { name: view, camera } of views) {
+         const towardObserver = Array.from(cameraRotationMatrix(camera).subarray(6, 9));
+-        for (const { name: scene, clouds, x, y, step } of scenes) {
++        for (const { name: scene, clouds, x, y, step, fixedRay } of scenes) {
+           const packedClouds = pack(clouds);
+           const fields = new DataView(packedClouds.buf.buffer);
+           const materials = clouds.map((_, i) => {
+@@ -105,7 +109,13 @@
+             };
+           });
+           for (const depth of [-3, -1, -.2, 0, .2, 1, 3]) {
+-            const source = { ...star, x, y, z: depth * step };
++            const delta = depth * step;
++            const source = {
++              ...star,
++              x: x + (fixedRay ? delta * towardObserver[0] : 0),
++              y: y + (fixedRay ? delta * towardObserver[1] : 0),
++              z: fixedRay ? delta * towardObserver[2] : delta,
++            };
+             const clear = bandSums(await read(pack([source]), { ...obs, enableDust: false }, camera, pointMatrixMode));
+             const forward = bandSums(await read(pack([...clouds, source]), obs, camera, pointMatrixMode));
+             const reversed = bandSums(await read(pack([source, ...clouds.toReversed()]), obs, camera, pointMatrixMode));

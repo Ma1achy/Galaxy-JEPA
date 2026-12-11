@@ -19,12 +19,11 @@ import {
 import { randF32 } from '../rosse-core/rng';
 import { STREAM_PHOTO_LOD } from '../rosse-core/streams';
 import {
-  packHalf2x16AsF32,
+  packHalf2x16AsU32,
   RADIATIVE_SPLAT_3D_FLOATS,
   SplatComponent,
   SplatFlags,
   SplatProvenance,
-  u32BitsAsF32,
 } from './types';
 
 const EMPTY_KEY = 0xffffffff;
@@ -163,11 +162,6 @@ function invSoftplus(y: number): number {
 // Shared scratch views for 1-float bit-reinterpretation (zero heap allocations!)
 const SCRATCH_F32_1 = new Float32Array(1);
 const SCRATCH_U32_1 = new Uint32Array(SCRATCH_F32_1.buffer);
-
-function f32BitsToU32(v: number): number {
-  SCRATCH_F32_1[0] = v;
-  return SCRATCH_U32_1[0]!;
-}
 
 function f16ToF32(h: number): number {
   const s = (h & 0x8000) << 16;
@@ -503,8 +497,8 @@ export class FourArySplatHierarchy {
   /** CPU mirror of WGSL `synthesize_child_splat` so L1 -> L2/L3 needs zero GPU->CPU readback. */
   private synthesizeCpuMirror(
     parentBuf: Float32Array,
+    parentWords: Uint32Array,
     parentOffsetFloats: number,
-    _parentGlobalIdx: number,
     childSlotBase: number,
     key32: number,
     childLevel: number,
@@ -512,7 +506,7 @@ export class FourArySplatHierarchy {
     const px = parentBuf[parentOffsetFloats + 0] ?? 0;
     const py = parentBuf[parentOffsetFloats + 1] ?? 0;
     const pz = parentBuf[parentOffsetFloats + 2] ?? 0;
-    const popU = f32BitsToU32(parentBuf[parentOffsetFloats + 3] ?? 0);
+    const popU = parentWords[parentOffsetFloats + 3] ?? 0;
     const sx = parentBuf[parentOffsetFloats + 4] ?? 0.05;
     const sy = parentBuf[parentOffsetFloats + 5] ?? 0.05;
     const sz = parentBuf[parentOffsetFloats + 6] ?? 0.05;
@@ -522,8 +516,8 @@ export class FourArySplatHierarchy {
     const qz = parentBuf[parentOffsetFloats + 10] ?? 0;
     const qw = parentBuf[parentOffsetFloats + 11] ?? 1;
     const logAmp = parentBuf[parentOffsetFloats + 12] ?? 0;
-    const uPack0 = parentBuf[parentOffsetFloats + 13] ?? 0;
-    const uPack1 = parentBuf[parentOffsetFloats + 14] ?? 0;
+    const uPack0 = parentWords[parentOffsetFloats + 13] ?? 0;
+    const uPack1 = parentWords[parentOffsetFloats + 14] ?? 0;
 
     const clsId = popU & 0xff;
     const comp = (popU >>> 8) & 0xf;
@@ -537,7 +531,6 @@ export class FourArySplatHierarchy {
         lvlLo |
         lvlHi) >>>
       0;
-    const childPopF32 = u32BitsAsF32(childPopBits);
 
     const qNorm = Math.max(Math.hypot(qx, qy, qz, qw), 1e-8);
     const x = qx / qNorm;
@@ -623,7 +616,7 @@ export class FourArySplatHierarchy {
     const pArea = (sx * sy * sz) / pMin;
     const cArea = (cSx * cSy * cSz) / cMin;
     const areaRatio = Math.min(Math.max(cArea / Math.max(pArea, 1e-12), 0.25), 1.0);
-    const [parentTau, parentDetail] = unpackHalf2FromU32(f32BitsToU32(uPack1));
+    const [parentTau, parentDetail] = unpackHalf2FromU32(uPack1);
     const hasCustomZ = parentTau > 0 || (parentDetail > 0 && parentDetail < 1.45);
     const nextDetail = parentDetail > 0 && parentDetail < 1.45 ? Math.min(parentDetail * 1.08, 1.42) : parentDetail;
 
@@ -646,12 +639,12 @@ export class FourArySplatHierarchy {
         }
       }
       const zPacked = hasCustomZ
-        ? packHalf2x16AsF32(parentTau * (sh / areaRatio), nextDetail)
+        ? packHalf2x16AsU32(parentTau * (sh / areaRatio), nextDetail)
         : uPack1;
       this.cpuChildPool[dst + 0] = px + (dGalX[j] ?? 0) - meanX;
       this.cpuChildPool[dst + 1] = py + (dGalY[j] ?? 0) - meanY;
       this.cpuChildPool[dst + 2] = pz + (dGalZ[j] ?? 0) - meanZ;
-      this.cpuChildPool[dst + 3] = childPopF32;
+      this.cpuChildPoolU32[dst + 3] = childPopBits;
       this.cpuChildPool[dst + 4] = cSx;
       this.cpuChildPool[dst + 5] = cSy;
       this.cpuChildPool[dst + 6] = cSz;
@@ -661,9 +654,9 @@ export class FourArySplatHierarchy {
       this.cpuChildPool[dst + 10] = cqz;
       this.cpuChildPool[dst + 11] = cqw;
       this.cpuChildPool[dst + 12] = invSoftplus(lParent * sh);
-      this.cpuChildPool[dst + 13] = uPack0;
-      this.cpuChildPool[dst + 14] = zPacked;
-      this.cpuChildPool[dst + 15] = u32BitsAsF32((key32 ^ ((j * 2654435761) >>> 0)) >>> 0);
+      this.cpuChildPoolU32[dst + 13] = uPack0;
+      this.cpuChildPoolU32[dst + 14] = zPacked;
+      this.cpuChildPoolU32[dst + 15] = (key32 ^ Math.imul(j, 2654435761)) >>> 0;
     }
   }
 
@@ -736,9 +729,9 @@ export class FourArySplatHierarchy {
       };
     }
 
-    const recordDebugSplat = (buf: Float32Array, off: number, level: number, wVal: number): void => {
+    const recordDebugSplat = (buf: Float32Array, words: Uint32Array, off: number, level: number, wVal: number): void => {
       if (!collectDebug || wVal <= 1e-4) return;
-      const popU = f32BitsToU32(buf[off + 3] ?? 0);
+      const popU = words[off + 3] ?? 0;
       const comp = (popU >>> 8) & 0xf;
       const flags = (popU >>> 14) & 0x3ffff;
       dbgSplats.push({
@@ -776,7 +769,7 @@ export class FourArySplatHierarchy {
           });
         }
         for (let i = 0; i < nBase; i++) {
-          recordDebugSplat(this.baseSplats, i * 16, 0, 1.0);
+          recordDebugSplat(this.baseSplats, this.baseSplatsU32, i * 16, 0, 1.0);
         }
         this.lastDebugSnapshot = { bricks: dbgBricks, links: dbgLinks, activeSplats: dbgSplats };
       } else {
@@ -928,7 +921,7 @@ export class FourArySplatHierarchy {
         lodWeightsOut[globalIdx] = wIn;
         if (wIn > 1e-6) {
           addLevelCount(level);
-          recordDebugSplat(buf, off, level, wIn);
+          recordDebugSplat(buf, bufU32, off, level, wIn);
         }
         return;
       }
@@ -950,7 +943,7 @@ export class FourArySplatHierarchy {
             pinnedThisFrame++;
             this.blockSpawnFrame[blockIdx] = frameId;
             const childSlotBase = blockIdx * 4;
-            this.synthesizeCpuMirror(buf, off, globalIdx, childSlotBase, key32, level + 1);
+            this.synthesizeCpuMirror(buf, bufU32, off, childSlotBase, key32, level + 1);
             tasks.push({
               parentGlobalIndex: globalIdx,
               childSlotBase,
@@ -965,7 +958,7 @@ export class FourArySplatHierarchy {
         lodWeightsOut[globalIdx] = wIn;
         if (wIn > 1e-6) {
           addLevelCount(level);
-          recordDebugSplat(buf, off, level, wIn);
+          recordDebugSplat(buf, bufU32, off, level, wIn);
         }
         return;
       }
@@ -977,7 +970,7 @@ export class FourArySplatHierarchy {
       lodWeightsOut[globalIdx] = wSelf;
       if (wSelf > 1e-6) {
         addLevelCount(level);
-        recordDebugSplat(buf, off, level, wSelf);
+        recordDebugSplat(buf, bufU32, off, level, wSelf);
       }
 
       const slotBase = blockIdx * 4;
@@ -1130,7 +1123,7 @@ export class FourArySplatHierarchy {
           const idx = br.indices[k]!;
           lodWeightsOut[idx] = 1.0;
           activeL0++;
-          recordDebugSplat(this.baseSplats, idx * 16, 0, 1.0);
+          recordDebugSplat(this.baseSplats, this.baseSplatsU32, idx * 16, 0, 1.0);
         }
         continue;
       }

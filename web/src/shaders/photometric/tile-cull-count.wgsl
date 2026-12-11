@@ -807,7 +807,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let prio_tag = select(1u, 2u, is_single);
   let single_bit = select(0u, 1u << 23u, is_single);
 
-  let phase_u = bitcast<u32>(sp.spec_parent.w) ^ (idx * 747796405u + obs.counts_pad.y);
+  let phase_u = sp.seed_id ^ (idx * 747796405u + obs.counts_pad.y);
   // Pack exact pixel AABB into unused bits of `a_row1.w` (xmin/xmax i16) & `arch_flags_u` bits 3..22 (ymin4/ymax4 10b each, covering 0..4092 px Retina/4K!),
   // packing `(kappa_v_vol, micro_detail)` into `a_row0.w` via `pack2x16float` (zero struct layout change, 90% sub-tile reject!)
   let px_min_i = clamp(i32(floor(cx_bound_px - ext_x)), -8192, 16383);

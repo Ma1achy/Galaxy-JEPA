@@ -116,12 +116,8 @@ fn synthesize_child_splat(
   out.pos_pop = vec4<f32>(parent.pos_pop.xyz + (delta_gal - mean_shift), bitcast<f32>(pop_child));
   out.scale_dust = vec4<f32>(child_scale, parent.scale_dust.w);
   out.quat = child_quat;
-  out.spec_parent = vec4<f32>(
-    log_amp_child,
-    parent.spec_parent.y,
-    z_packed,
-    bitcast<f32>(task.key32 ^ (j * 2654435761u)),
-  );
+  out.spec_parent = vec3<f32>(log_amp_child, parent.spec_parent.y, z_packed);
+  out.seed_id = task.key32 ^ (j * 2654435761u);
   return out;
 }
 

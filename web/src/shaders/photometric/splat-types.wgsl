@@ -24,7 +24,8 @@ struct RadiativeSplat3D {
   pos_pop: vec4<f32>,     // xyz = 3D galaxy-frame pos; w = bitcast<f32>(cls_8 | comp_4 | prov_2 | flags_18)
   scale_dust: vec4<f32>,  // xyz = 3D semi-axes; w = f_neb (G_star) or gamma_pdr (G_dust)
   quat: vec4<f32>,        // unit quaternion (x, y, z, w)
-  spec_parent: vec4<f32>, // x = log_amp; yz = pack2x16float([u0, u1, tau_v0, micro_detail]); w = seed_or_parent_id
+  spec_parent: vec3<f32>, // x = log_amp; yz = pack2x16float([u0, u1, tau_v0, micro_detail])
+  seed_id: u32,          // raw integer at byte 60
 }
 
 // 64 bytes — Optional learned residual hook (bound to zeros in S0; populated in S2)

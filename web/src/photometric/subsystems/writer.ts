@@ -1,10 +1,9 @@
 import {
   RADIATIVE_SPLAT_3D_FLOATS,
   SplatProvenance,
-  packHalf2x16AsF32,
-  packPopulationWord,
+  packHalf2x16AsU32,
+  packPopulationBits,
   packSplatFlags,
-  u32BitsAsF32,
 } from '../types';
 
 export function invSoftplusF32(yIn: number): number {
@@ -42,12 +41,14 @@ export interface EmitPrimitiveArgs {
 
 export class SplatBufferWriter {
   readonly buf: Float32Array<ArrayBuffer>;
+  readonly words: Uint32Array<ArrayBuffer>;
   readonly capacity: number;
   count = 0;
 
   constructor(capacity: number) {
     this.capacity = Math.max(capacity, 1);
     this.buf = new Float32Array(new ArrayBuffer(this.capacity * RADIATIVE_SPLAT_3D_FLOATS * 4));
+    this.words = new Uint32Array(this.buf.buffer);
   }
 
   emit(a: EmitPrimitiveArgs): number {
@@ -62,7 +63,7 @@ export class SplatBufferWriter {
       hierarchyLevel: a.hierarchyLevel ?? 0,
       archetype: a.archetype,
     });
-    const popWord = packPopulationWord(
+    const popWord = packPopulationBits(
       a.clsId,
       a.component,
       a.provenance ?? SplatProvenance.PROCEDURAL_SCAFFOLD,
@@ -74,7 +75,7 @@ export class SplatBufferWriter {
     this.buf[o + 0] = a.x;
     this.buf[o + 1] = a.y;
     this.buf[o + 2] = a.z;
-    this.buf[o + 3] = popWord;
+    this.words[o + 3] = popWord;
 
     this.buf[o + 4] = Math.max(a.sx, 1e-4);
     this.buf[o + 5] = Math.max(a.sy, 1e-4);
@@ -87,9 +88,9 @@ export class SplatBufferWriter {
     this.buf[o + 11] = a.qw;
 
     this.buf[o + 12] = logAmp;
-    this.buf[o + 13] = packHalf2x16AsF32(a.u0, a.u1);
-    this.buf[o + 14] = packHalf2x16AsF32(a.tauV0, a.microDetail);
-    this.buf[o + 15] = u32BitsAsF32(a.seedId >>> 0);
+    this.words[o + 13] = packHalf2x16AsU32(a.u0, a.u1);
+    this.words[o + 14] = packHalf2x16AsU32(a.tauV0, a.microDetail);
+    this.words[o + 15] = a.seedId;
     return idx;
   }
 }

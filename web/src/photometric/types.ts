@@ -447,12 +447,14 @@ export function f32ToF16Bits(val: number): number {
   return sign | ((exp << 10) + roundedMant);
 }
 
-/** Pack two floats into a float32 bit-pattern matching WGSL pack2x16float (zero heap allocations!). */
+/** Raw uint32 matching the lane order of WGSL pack2x16float. */
+export function packHalf2x16AsU32(a: number, b: number): number {
+  return (f32ToF16Bits(a) | (f32ToF16Bits(b) << 16)) >>> 0;
+}
+
+/** Float32 carrier for canonical binary16 pairs. Use the integer form for packed storage. */
 export function packHalf2x16AsF32(a: number, b: number): number {
-  const ha = f32ToF16Bits(a);
-  const hb = f32ToF16Bits(b);
-  _CONV_U32[0] = (ha | (hb << 16)) >>> 0;
-  return _CONV_F32[0] ?? 0;
+  return u32BitsAsF32(packHalf2x16AsU32(a, b));
 }
 
 export function u32BitsAsF32(v: number): number {
@@ -460,17 +462,14 @@ export function u32BitsAsF32(v: number): number {
   return _CONV_F32[0] ?? 0;
 }
 
-export function packPopulationWord(
+export function packPopulationBits(
   clsId: number,
   component: number,
   provenance = 0,
   flags = 0,
 ): number {
-  return u32BitsAsF32(
-    ((clsId & 0xff) |
-      ((component & 0xf) << 8) |
-      ((provenance & 0x3) << 12) |
-      ((flags & 0x3ffff) << 14)) >>>
-      0,
-  );
+  return ((clsId & 0xff) |
+    ((component & 0xf) << 8) |
+    ((provenance & 0x3) << 12) |
+    ((flags & 0x3ffff) << 14)) >>> 0;
 }

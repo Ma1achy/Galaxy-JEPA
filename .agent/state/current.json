@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0025",
+  "experiment": "EXP-0029",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -188,38 +188,41 @@
     {
       "id": "audit-seed-raw-word-repacks",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "repair-cpu-binary16-packing",
         "check-deterministic-tile-selection"
       ],
       "action": "Reproduce bit mutation in GPU-facing seed lanes. Trace the JS Float32 carrier and worker boundaries, replace only affected raw writes with matching Uint32 views and verify seed-ID, normal render and rank equivalence.",
       "artifacts": [
-        "docs/realism_bugs.md"
+        "docs/realism_bugs.md",
+        "docs/research/experiments/EXP-0028.md"
       ]
     },
     {
       "id": "evaluate-depth-localised-reconstruction",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-point-cloud-finite-transfer"
       ],
       "action": "Test a local high-depth-resolution layer or bounded analytic correction for thin and broad overlap. Include true fine-cascade, fixed-ray monotonicity, point core and wings, full-scene photometry and S6 time and continuity.",
       "artifacts": [
-        "docs/research/experiments/EXP-0022.md"
+        "docs/research/experiments/EXP-0022.md",
+        "docs/research/experiments/EXP-0026.md"
       ]
     },
     {
       "id": "characterise-glimpse-projected-dust",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "design-resolved-disc-structure"
       ],
       "action": "Measure local PSFs and confirm coverage before combining GLIMPSE with independent extinction and projected source-dropout data. Retain distance and selection limitations.",
       "artifacts": [
-        "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json"
+        "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json",
+        "docs/research/experiments/EXP-0027.md"
       ]
     },
     {
@@ -231,6 +234,28 @@
       "artifacts": [
         "docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md",
         "docs/research/experiments/EXP-0024/glimpse-l030-provenance.json"
+      ]
+    },
+    {
+      "id": "measure-finer-point-cloud-depth",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "evaluate-depth-localised-reconstruction"
+      ],
+      "action": "Benchmark bounded fine-cloud opacity reconstruction that shares optical depth with diffuse transport. Exercise translated internal cameras, mono and mixed bands, continuity and actual renderer GPU timing.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0026.md"
+      ]
+    },
+    {
+      "id": "compare-mode-b-effective-psf",
+      "role": "instrument-optics",
+      "status": "pending",
+      "after": [],
+      "action": "Separate the physics of the space detector response from legacy blur. Compare controlled PSFs and Mode B outputs on independent approved instrument data and retain the frozen scoring procedure.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0029.md"
       ]
     }
   ]

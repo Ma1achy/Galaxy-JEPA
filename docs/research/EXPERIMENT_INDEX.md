@@ -30,6 +30,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0024 | RQ-03, RQ-04. Per-spur optical-depth sensitivity. | Steeper and flat treatments preserve per-spur budgets. Neither repairs S5 detail. Two split-screened GLIMPSE science bands are available for future resolved DEV comparisons. |
 | EXP-0025 | RQ-04, RQ-09. Binary16 input encoding. | Corrects hundreds of physical-field halving errors in the writer assay. Exact boundary checks, 12 native views, eight GPU parity scenes and paired S6 evidence. Engineering repair only. |
 
+| EXP-0026 | RQ-04, RQ-09. Thin analytic columns and a broad opacity atlas. | 84 paired GPU cases. Thin errors improve, 42 broad-only and 14 fine-only controls remain exact, and fine-cascade bias remains. Isolated diagnostic. |
+| EXP-0027 | RQ-03, RQ-05. Local IRAC profile and relative astrometry. | DEV l030 I1 and I4 fits with 21 and 10 selected stars. The native stamps distinguish point-source cores from local diffuse I4 emission. Provides projected calibration and a bounded distance-catalogue follow-up. |
+| EXP-0028 | RQ-04, RQ-09. Integer seed words. | Legacy CPU quiets signaling payloads. Actual WebGPU recovered all ten expected seed words and the clean build, unit, shader and browser suites passed. Engineering repair. |
+| EXP-0029 | RQ-05. ACS empirical PSFs and detector integration. | 90 empirical fields, separate charge response and sampling-phase diagnostics. The frozen cardinal contrast gate still fails. No profile promotion. |
+
 ## Other negative or invalid results from the takeover
 
 - Old headless native captures contained blank frames. The original six blank synthetic images cannot support the judge interpretation. A later Roman staging attempt passed HWC values to a CHW input. That corrupted batch was discarded and recorded before a pixel-verified repeat.

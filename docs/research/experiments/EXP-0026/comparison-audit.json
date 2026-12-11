@@ -1,0 +1,556 @@
+{
+  "overall": {
+    "atlas": {
+      "meanAbsoluteError": [
+        0.114556649716632,
+        0.06647786512717564,
+        0.0023982184488186946
+      ],
+      "maxAbsoluteError": [
+        0.670648236193062,
+        0.3770365674769893,
+        0.014554208442200123
+      ],
+      "maxOrderDelta": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hybrid": {
+      "meanAbsoluteError": [
+        0.07148069940544796,
+        0.0377275594946383,
+        0.0012818091140875492
+      ],
+      "maxAbsoluteError": [
+        0.5253658948553043,
+        0.3770365674769893,
+        0.014554208442200123
+      ],
+      "maxOrderDelta": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "byViewAndScene": {
+    "face-on/aligned": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.025452055063867975,
+          0.014296105381751427,
+          0.0004915421866333711
+        ],
+        "maxAbsoluteError": [
+          0.06696605441208225,
+          0.03332613531881401,
+          0.0012395108766984908
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.025452055063867975,
+          0.014296105381751427,
+          0.0004915421866333711
+        ],
+        "maxAbsoluteError": [
+          0.06696605441208225,
+          0.03332613531881401,
+          0.0012395108766984908
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.39338179466730816,
+        0.39338179466730816
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "face-on/tilted": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.043778224365420636,
+          0.018868639650437075,
+          0.0006009555701768088
+        ],
+        "maxAbsoluteError": [
+          0.10896587892981369,
+          0.03298871044256424,
+          0.0009449641979704104
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.043778224365420636,
+          0.018868639650437075,
+          0.0006009555701768088
+        ],
+        "maxAbsoluteError": [
+          0.10896587892981369,
+          0.03298871044256424,
+          0.0009449641979704104
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.4718983392907451,
+        0.4718983392907451
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "face-on/overlap": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.02122330428474831,
+          0.012617574336015625,
+          0.00048476456211692706
+        ],
+        "maxAbsoluteError": [
+          0.0805103831514512,
+          0.022669958105843713,
+          0.0008864601626816793
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.02122330428474831,
+          0.012617574336015625,
+          0.00048476456211692706
+        ],
+        "maxAbsoluteError": [
+          0.0805103831514512,
+          0.022669958105843713,
+          0.0008864601626816793
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.18535283670621705,
+        0.18535283670621705
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "face-on/thin-off-centre": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.17213424452618428,
+          0.0792853591044668,
+          0.002553157894572936
+        ],
+        "maxAbsoluteError": [
+          0.4698475677666917,
+          0.14626414324885495,
+          0.0046027818415870225
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          4.140065862753442e-08,
+          4.834709781726636e-08,
+          4.8983351946014457e-08
+        ],
+        "maxAbsoluteError": [
+          9.818960355900685e-08,
+          1.1326732995975419e-07,
+          1.0020563678825312e-07
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": false,
+      "measuredFUVAtCenter": [
+        0.39241130954501974,
+        0.37393408132063655
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "face-on/broad-with-thin": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.10458861524727972,
+          0.07180043369383986,
+          0.0026812601411351855
+        ],
+        "maxAbsoluteError": [
+          0.35016754583380455,
+          0.15707815602604414,
+          0.004877807325821548
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.02748141320502797,
+          0.01640381716662686,
+          0.0005852733708226239
+        ],
+        "maxAbsoluteError": [
+          0.0846578503436175,
+          0.03060778501166339,
+          0.0008816203017699697
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": false,
+      "measuredFUVAtCenter": [
+        0.18599776329583445,
+        0.17645886720461063
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "face-on/local-fine-only": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.24602396262481388,
+          0.11677332584515357,
+          0.0037519466203761137
+        ],
+        "maxAbsoluteError": [
+          0.377459585007067,
+          0.22193322597336773,
+          0.007809475916249253
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.24602396262481388,
+          0.11677332584515357,
+          0.0037519466203761137
+        ],
+        "maxAbsoluteError": [
+          0.377459585007067,
+          0.22193322597336773,
+          0.007809475916249253
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.6151018941403993,
+        0.6151018941403993
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "inclined/aligned": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.02984933006805062,
+          0.02258206091006032,
+          0.0008642311635315782
+        ],
+        "maxAbsoluteError": [
+          0.0852135930108191,
+          0.054350688182369544,
+          0.002395885592029523
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.02984933006805062,
+          0.02258206091006032,
+          0.0008642311635315782
+        ],
+        "maxAbsoluteError": [
+          0.0852135930108191,
+          0.054350688182369544,
+          0.002395885592029523
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.22253901930767309,
+        0.22253901930767309
+      ],
+      "monoSweepIncreasingAtlas": false,
+      "monoSweepIncreasingHybrid": false
+    },
+    "inclined/tilted": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.03399830278524416,
+          0.014825411706581628,
+          0.00046589755686296134
+        ],
+        "maxAbsoluteError": [
+          0.09758675854539056,
+          0.029649204510972527,
+          0.000876797572698429
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.03399830278524416,
+          0.014825411706581628,
+          0.00046589755686296134
+        ],
+        "maxAbsoluteError": [
+          0.09758675854539056,
+          0.029649204510972527,
+          0.000876797572698429
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.4941339518060465,
+        0.4941339518060465
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "inclined/overlap": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.028973274129095696,
+          0.018482298486538786,
+          0.0006748223845353753
+        ],
+        "maxAbsoluteError": [
+          0.09334686117287938,
+          0.031036641104373985,
+          0.0012781663526374443
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.028973274129095696,
+          0.018482298486538786,
+          0.0006748223845353753
+        ],
+        "maxAbsoluteError": [
+          0.09334686117287938,
+          0.031036641104373985,
+          0.0012781663526374443
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.1952731201435819,
+        0.1952731201435819
+      ],
+      "monoSweepIncreasingAtlas": false,
+      "monoSweepIncreasingHybrid": false
+    },
+    "inclined/thin-off-centre": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.1924055515158361,
+          0.12714245378552635,
+          0.0049155779195487114
+        ],
+        "maxAbsoluteError": [
+          0.670648236193062,
+          0.2427221841616295,
+          0.009393170876600299
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          6.072677442005094e-08,
+          4.072695423764015e-08,
+          6.298836622128537e-08
+        ],
+        "maxAbsoluteError": [
+          2.560613288071778e-07,
+          9.944855294818922e-08,
+          1.007092886862182e-07
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": false,
+      "measuredFUVAtCenter": [
+        0.2017192481331472,
+        0.1648616371557681
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "inclined/broad-with-thin": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.08434761770175912,
+          0.08976548396245633,
+          0.004098779075358161
+        ],
+        "maxAbsoluteError": [
+          0.37484857131579363,
+          0.2215813364714413,
+          0.009652388896191577
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.009083109924389713,
+          0.006586156715162566,
+          0.0002664776713004548
+        ],
+        "maxAbsoluteError": [
+          0.0424969805010878,
+          0.017420048760093287,
+          0.0005223901810161857
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": false,
+      "measuredFUVAtCenter": [
+        0.09989700330977123,
+        0.08146373578350993
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    },
+    "inclined/local-fine-only": {
+      "atlas": {
+        "meanAbsoluteError": [
+          0.3919053142872836,
+          0.2112952346632797,
+          0.007195686310976208
+        ],
+        "maxAbsoluteError": [
+          0.5253658948553043,
+          0.3770365674769893,
+          0.014554208442200123
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "meanAbsoluteError": [
+          0.3919053142872836,
+          0.2112952346632797,
+          0.007195686310976208
+        ],
+        "maxAbsoluteError": [
+          0.5253658948553043,
+          0.3770365674769893,
+          0.014554208442200123
+        ],
+        "maxOrderDelta": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bitwiseReadbackMatch": true,
+      "measuredFUVAtCenter": [
+        0.6848536021313774,
+        0.6848536021313774
+      ],
+      "monoSweepIncreasingAtlas": true,
+      "monoSweepIncreasingHybrid": true
+    }
+  }
+}

@@ -116,9 +116,10 @@ try {
           for (const depth of [-3, -1, -.2, 0, .2, 1, 3]) {
             const source = { ...star, x, y, z: depth * step };
             const position = [source.x, source.y, source.z].map(Math.fround);
-            const towardObserver = camera.flyPos ? camera.flyPos.map((v, i) => Math.fround(v) - position[i]) : backward;
+            const eye = camera.mode === 'fly' ? camera.flyPos : undefined;
+            const towardObserver = eye ? eye.map((v, i) => Math.fround(v) - position[i]) : backward;
             let rayStop = null;
-            if (camera.flyPos) {
+            if (eye) {
               const distance = Math.hypot(...towardObserver);
               const axialDepth = backward.reduce((sum, v, i) => sum + v * towardObserver[i], 0);
               rayStop = distance * (1 - Math.fround(camera.nearClip) / axialDepth);
