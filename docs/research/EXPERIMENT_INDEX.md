@@ -258,6 +258,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0257 | Native merger playback around stored snapshot seams. | Boundary differences shrink on sampled renders. Exact repeated and endpoint image gates fail under tile pressure and preclude promotion. [Report](experiments/EXP-0257/README.md) |
 | EXP-0258 | Merger reference eligibility and joint observable. | No admitted optical line–continuum pair metric. Antennae and Arp 256 archival routes establish exact metadata targets for the next acquisition. [Report](experiments/EXP-0258/README.md) |
 | EXP-0259 | Fail-closed legacy reference footprint preflight. | Reads the actual frozen coordinate rows before scheduling requests. Old supplemental labels still require revalidation. [Report](experiments/EXP-0259/README.md) |
+| EXP-0260 | Native merger raster and packed retained membership. | All differing repeats localize to tiles where surviving slots change. A held-list intervention is the causal follow-up. [Report](experiments/EXP-0260/README.md) |
+| EXP-0262 | Stable nested-grid merger gas enumeration. | Preserves the uncapped comparator and reduces distance checks and CPU cost in both runs. This does not establish the validity of the complete physical model. [Report](experiments/EXP-0262/README.md) |
 
 ## Other negative or invalid results from the takeover
 

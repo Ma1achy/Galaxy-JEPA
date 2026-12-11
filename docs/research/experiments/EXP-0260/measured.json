@@ -1,0 +1,1923 @@
+{
+  "errors": [],
+  "pairs": [
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-0-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        2.1482753961950505e-06,
+        1.9759683377337347e-06,
+        1.6920889720011548e-06
+      ],
+      "membership_tiles": [
+        41,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 8,
+      "raster_tiles": [
+        41,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-0-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        8.826676109152208e-07,
+        8.119301589963346e-07,
+        6.933931702073628e-07
+      ],
+      "membership_tiles": [
+        41,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 8,
+      "raster_tiles": [
+        41,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-0-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.079169730584261e-06,
+        9.74128346299407e-07,
+        8.178265041968528e-07
+      ],
+      "membership_tiles": [
+        41,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 8,
+      "raster_tiles": [
+        41,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "restore-0"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        9.840334022656309e-07,
+        9.027369565997091e-07,
+        7.717129702792076e-07
+      ],
+      "membership_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 10,
+      "raster_tiles": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        8.626731456583874e-07,
+        7.932883994557348e-07,
+        6.758895989878995e-07
+      ],
+      "membership_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 10,
+      "raster_tiles": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-10-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-10-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.529917152087176e-07,
+        8.977525594610697e-08,
+        9.052895512465556e-08
+      ],
+      "membership_tiles": [
+        318,
+        408
+      ],
+      "packed_tiles": [
+        318,
+        408
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        318,
+        408
+      ],
+      "raster_tiles_with_membership_change": [
+        318,
+        408
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-10-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "restore-10"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        2.6010887453096262e-11,
+        8.177369609396505e-12,
+        1.0306705899093012e-11
+      ],
+      "membership_tiles": [
+        408
+      ],
+      "packed_tiles": [
+        408
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        408
+      ],
+      "raster_tiles_with_membership_change": [
+        408
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-24-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.655316042470083e-07,
+        1.2106428241865773e-07,
+        1.1214747485389723e-07
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-24-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.4545791797119158e-08,
+        1.097917808599991e-08,
+        1.086697221585879e-08
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-24-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.4545791797119158e-08,
+        1.097917808599991e-08,
+        1.086697221585879e-08
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "restore-24"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.4545791797119158e-08,
+        1.097917808599991e-08,
+        1.086697221585879e-08
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.4545791797119158e-08,
+        1.097917808599991e-08,
+        1.086697221585879e-08
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        4.788214459953337e-07,
+        4.3434457502760844e-07,
+        3.787510998212718e-07
+      ],
+      "membership_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 12,
+      "raster_tiles": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        4.822275872460138e-06,
+        3.097458384663138e-06,
+        2.5266165996364367e-06
+      ],
+      "membership_tiles": [
+        41,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 6,
+      "raster_tiles": [
+        41,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        7.700577388244816e-07,
+        7.092158046277712e-07,
+        6.099336938506471e-07
+      ],
+      "membership_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_tiles": [
+        41,
+        71,
+        713
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 10,
+      "raster_tiles": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        71,
+        713
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "restore-0"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        2.827154221776465e-07,
+        2.289926815576439e-07,
+        1.7389843613478172e-07
+      ],
+      "membership_tiles": [
+        41,
+        71
+      ],
+      "packed_tiles": [
+        41,
+        71
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 8,
+      "raster_tiles": [
+        41,
+        71
+      ],
+      "raster_tiles_with_membership_change": [
+        41,
+        71
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        8.835031399321045e-09,
+        3.804521203550088e-09,
+        2.641952275324501e-09
+      ],
+      "membership_tiles": [
+        318,
+        408
+      ],
+      "packed_tiles": [
+        318,
+        408
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        318,
+        408
+      ],
+      "raster_tiles_with_membership_change": [
+        318,
+        408
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        8.835031399321045e-09,
+        3.804521203550088e-09,
+        2.641952275324501e-09
+      ],
+      "membership_tiles": [
+        318,
+        408
+      ],
+      "packed_tiles": [
+        318,
+        408
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        318,
+        408
+      ],
+      "raster_tiles_with_membership_change": [
+        318,
+        408
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.4420870558407367e-07,
+        8.598708948174463e-08,
+        8.790761626110212e-08
+      ],
+      "membership_tiles": [
+        408
+      ],
+      "packed_tiles": [
+        408
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        408
+      ],
+      "raster_tiles_with_membership_change": [
+        408
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "restore-10"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        408
+      ],
+      "packed_tiles": [
+        408
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.6386099715325923e-07,
+        1.2269501293955755e-07,
+        1.1645719932521735e-07
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.9202365269265724e-11,
+        0.0,
+        1.5772093115963637e-11
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        435
+      ],
+      "raster_tiles_with_membership_change": [
+        435
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "antennae_merger",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "restore-24"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        435
+      ],
+      "packed_tiles": [
+        435
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        3.8756083433574297e-07,
+        3.7467898656385474e-07,
+        3.347570252589804e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        3.8756083433574297e-07,
+        3.7467898656385474e-07,
+        3.347570252589804e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        5.564371588061326e-07,
+        5.115319983154997e-07,
+        4.383122813901083e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "restore-0"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        6.711128803772246e-07,
+        6.143633137093779e-07,
+        5.236899957525417e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        515
+      ],
+      "packed_tiles": [
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        515
+      ],
+      "packed_tiles": [
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        406,
+        407,
+        515
+      ],
+      "packed_tiles": [
+        406,
+        407,
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 8,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "restore-10"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        8.188707150370015e-07,
+        5.901120299183229e-07,
+        6.036755521274608e-07
+      ],
+      "membership_tiles": [
+        377,
+        406,
+        407,
+        515
+      ],
+      "packed_tiles": [
+        377,
+        406,
+        407,
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 10,
+      "raster_tiles": [
+        377
+      ],
+      "raster_tiles_with_membership_change": [
+        377
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        1.6746339587684634e-07,
+        1.1471096567938275e-07,
+        1.1363218081127546e-07
+      ],
+      "membership_tiles": [
+        319
+      ],
+      "packed_tiles": [
+        319
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        319
+      ],
+      "raster_tiles_with_membership_change": [
+        319
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        8.726587397696348e-07,
+        6.280602914751186e-07,
+        6.359644785289971e-07
+      ],
+      "membership_tiles": [
+        319
+      ],
+      "packed_tiles": [
+        319
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        319
+      ],
+      "raster_tiles_with_membership_change": [
+        319
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "restore-24"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-0-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        3.8756083433574297e-07,
+        3.7467898656385474e-07,
+        3.347570252589804e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-0-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        4.148386171727979e-07,
+        3.891872846239221e-07,
+        3.365655378380535e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-0-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        3.8756083433574297e-07,
+        3.7467898656385474e-07,
+        3.347570252589804e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "stock",
+        "restore-0"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-0"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-0"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        3.8756083433574297e-07,
+        3.7467898656385474e-07,
+        3.347570252589804e-07
+      ],
+      "membership_tiles": [
+        208
+      ],
+      "packed_tiles": [
+        208
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        208
+      ],
+      "raster_tiles_with_membership_change": [
+        208
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-10-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-10-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        515
+      ],
+      "packed_tiles": [
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 2,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-10-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        406,
+        407,
+        515
+      ],
+      "packed_tiles": [
+        406,
+        407,
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 10,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "stock",
+        "restore-10"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        515
+      ],
+      "packed_tiles": [
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-10"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-10"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [
+        515
+      ],
+      "packed_tiles": [
+        515
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 6,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-24-repeat-1"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        2.46940122829241e-07,
+        1.7545602162063333e-07,
+        1.7719865454195877e-07
+      ],
+      "membership_tiles": [
+        319
+      ],
+      "packed_tiles": [
+        319
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        319
+      ],
+      "raster_tiles_with_membership_change": [
+        319
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-24-repeat-2"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        7.252136546547262e-07,
+        5.220103729529605e-07,
+        5.272481886104986e-07
+      ],
+      "membership_tiles": [
+        319
+      ],
+      "packed_tiles": [
+        319
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        319
+      ],
+      "raster_tiles_with_membership_change": [
+        319
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "endpoint-24-repeat-3"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        7.252136546547262e-07,
+        5.220103729529605e-07,
+        5.272481886104986e-07
+      ],
+      "membership_tiles": [
+        319
+      ],
+      "packed_tiles": [
+        319
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        319
+      ],
+      "raster_tiles_with_membership_change": [
+        319
+      ],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "stock",
+        "restore-24"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": true,
+      "exact_raster": true,
+      "image_l1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "membership_tiles": [],
+      "packed_tiles": [],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 0,
+      "raster_tiles": [],
+      "raster_tiles_with_membership_change": [],
+      "raster_tiles_without_membership_change": []
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "source": [
+        "stock",
+        "endpoint-24"
+      ],
+      "comparison": [
+        "candidate",
+        "endpoint-24"
+      ],
+      "exact_macro": true,
+      "exact_residuals": true,
+      "exact_metadata": true,
+      "exact_packed_lists": false,
+      "exact_raster": false,
+      "image_l1": [
+        2.46940122829241e-07,
+        1.7545602162063333e-07,
+        1.7719865454195877e-07
+      ],
+      "membership_tiles": [
+        319
+      ],
+      "packed_tiles": [
+        319
+      ],
+      "packed_only_tiles": [],
+      "symmetric_slot_difference_count": 4,
+      "raster_tiles": [
+        319
+      ],
+      "raster_tiles_with_membership_change": [
+        319
+      ],
+      "raster_tiles_without_membership_change": []
+    }
+  ]
+}

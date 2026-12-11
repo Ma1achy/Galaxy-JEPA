@@ -1,0 +1,2712 @@
+{
+  "browser": "158.0.8127.108",
+  "size": 448,
+  "bands": [
+    "hst.acs.f814w",
+    "hst.wfc3.f657n",
+    "hst.wfc3.f555w"
+  ],
+  "captures": [
+    {
+      "scene": "antennae_merger",
+      "variant": "stock",
+      "pinned": {
+        "params": {
+          "seed": 4038,
+          "nStellar": 8400,
+          "nDustEmit": 4600,
+          "nFgStars": 0,
+          "bulge": 0.2,
+          "bulgeSize": 0.28,
+          "bulgeFlat": 0.78,
+          "sersicN": 2.1,
+          "thick": 0.1,
+          "halo": 0.05,
+          "arms": 2,
+          "pitchDeg": 17.5,
+          "armStrength": 0.86,
+          "armWidth": 0.28,
+          "flocc": 0.24,
+          "bar": 0.12,
+          "barLen": 0.55,
+          "barAngleDeg": 22,
+          "ring": 0,
+          "ringR": 1.05,
+          "nRings": 1,
+          "dust": 0.84,
+          "knots": 0.9,
+          "intrinsicLum1e6LsunR": 30000,
+          "photometricLit": true,
+          "scaffoldOnly": false,
+          "unrestricted": false,
+          "qualityTier": "desktop_96k",
+          "mergerActive": true,
+          "mTime": 0,
+          "mergerMassRatio": 0.96,
+          "mPeri": 1.05,
+          "mStage": 3.55,
+          "mSpin1": 38,
+          "mSpin2": 44,
+          "mTilt": 16,
+          "mEcc": 0.98,
+          "mFriction": 0.36,
+          "mType1": "spiral",
+          "mType2": "spiral",
+          "mArms1": 2,
+          "mArms2": 2,
+          "mBar1": 0,
+          "mBar2": 0,
+          "mNode1Deg": -32,
+          "mNode2Deg": 148,
+          "enableDiffuseStellar": true,
+          "enableFractalDust": true,
+          "enableHiiNebulae": true,
+          "enableStarClusters": true,
+          "enableCameraStars": true,
+          "bpPseudobulge": 0,
+          "warpStrength": 0,
+          "warpAngleDeg": 20,
+          "lopsidedM1": 0,
+          "quenchRadius": 0,
+          "agnStrength": 0,
+          "agnConeDeg": 30,
+          "clumpVdi": 0,
+          "tidalShells": 0,
+          "streamStrength": 0,
+          "mergerSep": 0,
+          "mergerAngleDeg": 36,
+          "collisionalRing": 0,
+          "polarRing": 0,
+          "polarTiltDeg": 84,
+          "ramPressure": 0,
+          "ramAngleDeg": 32,
+          "gcSwarm": 0,
+          "winding": 1,
+          "prolate": false,
+          "boxyA4": 0,
+          "isophoteTwistDeg": 0,
+          "coreBreak": 0,
+          "jetStrength": 0,
+          "jetTiltDeg": 22,
+          "shellTime": 72,
+          "shellAxisDeg": 25,
+          "outerTail": 0,
+          "companions": 0,
+          "ovStar": 0
+        },
+        "obs": {
+          "surveyPreset": "custom_bands",
+          "bandIds": [
+            "hst.acs.f814w",
+            "hst.wfc3.f657n",
+            "hst.wfc3.f555w"
+          ],
+          "bandWavelengthsUm": [
+            0.8057,
+            0.5308,
+            0.4326
+          ],
+          "bandLabels": [
+            "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+            "HST WFC3 F555W V (0.53 µm)",
+            "HST WFC3 F438W B + Hβ (0.43 µm)"
+          ],
+          "distanceMpc": 22,
+          "redshiftZ": 0,
+          "displayPsfSigmaPx": 0.52,
+          "exposureScale": 0.2,
+          "enableDust": true,
+          "presentMode": 2,
+          "viewSurveyMode": "mode_a",
+          "provenanceFilter": -1,
+          "displayGainMult": 1,
+          "halphaNarrowbandWeight": 1.95,
+          "shaderDebugMode": 0,
+          "enableDeepField": true,
+          "deepFieldDensity": 0.35,
+          "enableMilkyWayStars": true,
+          "spikeMode": "hst_4vane",
+          "spikeStrength": 0.9,
+          "enableLensing": false,
+          "einsteinRadius": 1.5,
+          "lensAxisRatioQ": 0.82,
+          "lensCoreRadius": 0.004,
+          "lensPaDeg": 18,
+          "shearGamma": 0.03,
+          "shearPhiDeg": 25,
+          "enableLensedSource": true,
+          "sourceOffsetX": 0.02,
+          "sourceOffsetY": 0.015,
+          "sourceScale": 0.14,
+          "sourceRedshiftZ": 1.85,
+          "lensMode": "single",
+          "lensLock": true,
+          "cirrusStrength": 0.14,
+          "artefactMode": "none",
+          "starRings": 0,
+          "ccdBleed": 0,
+          "luptonQ": 9.2,
+          "volumetricScattering": 0,
+          "godRayStrength": 0,
+          "dustAlbedo": 0.65,
+          "hgAnisotropyG": 0.65,
+          "multiScatterBoost": 1,
+          "tonemapMode": "lupton_asinh",
+          "autoExposure": false,
+          "meteringMode": "centre_weighted",
+          "adaptationTimeSec": 0.85,
+          "preferHdrDisplay": false,
+          "motionBlurStrength": 0,
+          "enableDetectorNoise": false,
+          "enableSaturationBleed": false,
+          "telescopeOptics": "off"
+        },
+        "camera": {
+          "inclDeg": 26,
+          "azDeg": 14,
+          "paDeg": 28,
+          "winding": 1,
+          "zoom": 0.88,
+          "width": 448,
+          "height": 448,
+          "baseScale256": 36,
+          "persp": 0,
+          "panGal": [
+            0,
+            0,
+            0
+          ],
+          "mode": "orbit",
+          "flyPos": [
+            0,
+            -5.2,
+            4.2
+          ],
+          "flyQuat": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "fovYDeg": 55,
+          "flySpeed": 1.8,
+          "nearClip": 0.015,
+          "flyBankRad": 0,
+          "freeZeroGFly": false,
+          "autoPersp": false
+        },
+        "gpu": {},
+        "format": "bgra8unorm",
+        "rafRequests": 116
+      },
+      "samples": [
+        {
+          "id": "endpoint-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "d233fc68b7b83215fe75afedc34225b720fdd7e2db464033bd9f06a6b802bb74",
+            "file": "antennae_merger_stock_endpoint-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_stock_endpoint-0.f32",
+          "sha256": "1c40bd380bb0e819e08050921891c9ee7976582bbacdcce7cb01b59f23310b97"
+        },
+        {
+          "id": "endpoint-0-repeat-1",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "1a4885a3dade3268f8b264260f72e2f1ed55625b04b14ec93120da934804ba29",
+            "file": "antennae_merger_stock_endpoint-0-repeat-1.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_stock_endpoint-0-repeat-1.f32",
+          "sha256": "5bab1fbf8218575f2130475cad8a414d86349330ddaef545351263a3b0dda1b8"
+        },
+        {
+          "id": "endpoint-0-repeat-2",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "92bc14b89e0278aa9eaa772a4f0b9df347dc8de67509c036a380935a9ffeb368",
+            "file": "antennae_merger_stock_endpoint-0-repeat-2.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_stock_endpoint-0-repeat-2.f32",
+          "sha256": "77c95efca2edf0f731409686270a2fa361f68d6fa21dc5e0ec1334ccbfc8601d"
+        },
+        {
+          "id": "endpoint-0-repeat-3",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "14beb883d8e34f0a6b7250d7476b4c7c58a3524be615e3d2df076cb8cc7d9c1a",
+            "file": "antennae_merger_stock_endpoint-0-repeat-3.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_stock_endpoint-0-repeat-3.f32",
+          "sha256": "4f2e66db31c3f72c4b53842a2ff84b11620df18126b4314434966e04cd4e5cab"
+        },
+        {
+          "id": "endpoint-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "294bd59e3a02abb48043bdf08e56741fc2759e3e0e1b0ac9242c537334803214",
+            "file": "antennae_merger_stock_endpoint-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-10.f32",
+          "sha256": "aacb7d2670a95a693fb10ccbee66b62d44c6fddc5a4138435296ff53ec86321a"
+        },
+        {
+          "id": "endpoint-10-repeat-1",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "294bd59e3a02abb48043bdf08e56741fc2759e3e0e1b0ac9242c537334803214",
+            "file": "antennae_merger_stock_endpoint-10-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-10-repeat-1.f32",
+          "sha256": "aacb7d2670a95a693fb10ccbee66b62d44c6fddc5a4138435296ff53ec86321a"
+        },
+        {
+          "id": "endpoint-10-repeat-2",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "0e88527cf1bee5bb9da1030c4a35f133ee466622bd5fdda752245d7e20320ddb",
+            "file": "antennae_merger_stock_endpoint-10-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-10-repeat-2.f32",
+          "sha256": "468335667627d235ef9d148f66f996099d9c92ca4a02d302ee2927e8c4c968ac"
+        },
+        {
+          "id": "endpoint-10-repeat-3",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "294bd59e3a02abb48043bdf08e56741fc2759e3e0e1b0ac9242c537334803214",
+            "file": "antennae_merger_stock_endpoint-10-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-10-repeat-3.f32",
+          "sha256": "aacb7d2670a95a693fb10ccbee66b62d44c6fddc5a4138435296ff53ec86321a"
+        },
+        {
+          "id": "endpoint-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "e0e14c2024286c553866b2cdc3ed2b4f2a82be15bb41959b17bc46d7bedbb24a",
+            "file": "antennae_merger_stock_endpoint-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-24.f32",
+          "sha256": "316308070661ad3812c68f1d1955453882f4515f4393b8deb1f91de8b5a561a6"
+        },
+        {
+          "id": "endpoint-24-repeat-1",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "91be1ff74576aa9ff039536769fc7e2779913556a91a0d6cd050b1247df968d3",
+            "file": "antennae_merger_stock_endpoint-24-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-24-repeat-1.f32",
+          "sha256": "bd3bc57f25d4c81e48ed6956e8c3578979875d7761f2bcbc682c7fd3c7d104eb"
+        },
+        {
+          "id": "endpoint-24-repeat-2",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "a54aec57359733ebba53bd9814d11ef5fd99a7aac497666e7cce5b3b7e823d68",
+            "file": "antennae_merger_stock_endpoint-24-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-24-repeat-2.f32",
+          "sha256": "216556040648f954fa3346d2eceda9dbf0c568c99b721647801cc532158cd03e"
+        },
+        {
+          "id": "endpoint-24-repeat-3",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "a54aec57359733ebba53bd9814d11ef5fd99a7aac497666e7cce5b3b7e823d68",
+            "file": "antennae_merger_stock_endpoint-24-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_endpoint-24-repeat-3.f32",
+          "sha256": "216556040648f954fa3346d2eceda9dbf0c568c99b721647801cc532158cd03e"
+        },
+        {
+          "id": "excursion",
+          "time": 8.3,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 10,
+            "capRaceRiskTiles": 4,
+            "maxDemand": 12303,
+            "totalKept": 336692,
+            "metadataHash": "a05c92a15105d45c28366e1b867b8302c001ef3efb7acf108d52e7b4a468bf89"
+          },
+          "membership": {
+            "words": 338260,
+            "sha256": "3175a2e8a1e8a69f6dfba6264c05ed6ed4ae0d878d990a62fb9a24b45adad9ca",
+            "file": "antennae_merger_stock_excursion.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "d1601cbf19052562da5ce7c216bc931c4bbe843ee58c681b44f67fa734c1a8d4",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_excursion.f32",
+          "sha256": "badfa4cf96247c174c62b04e122637ce125f79131d9511fb8038e9d7442dc9b3"
+        },
+        {
+          "id": "restore-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "a54aec57359733ebba53bd9814d11ef5fd99a7aac497666e7cce5b3b7e823d68",
+            "file": "antennae_merger_stock_restore-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_restore-24.f32",
+          "sha256": "216556040648f954fa3346d2eceda9dbf0c568c99b721647801cc532158cd03e"
+        },
+        {
+          "id": "restore-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "597fd893614523167b76148f2a42f10aeb83c9112785962bacf8231497bf0c9e",
+            "file": "antennae_merger_stock_restore-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_stock_restore-0.f32",
+          "sha256": "32e6fb425abf96f98973b146d0e6483f5947f8f1d9d0a43f65c70cd30b6b8a76"
+        },
+        {
+          "id": "restore-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "294bd59e3a02abb48043bdf08e56741fc2759e3e0e1b0ac9242c537334803214",
+            "file": "antennae_merger_stock_restore-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_stock_restore-10.f32",
+          "sha256": "aacb7d2670a95a693fb10ccbee66b62d44c6fddc5a4138435296ff53ec86321a"
+        }
+      ]
+    },
+    {
+      "scene": "antennae_merger",
+      "variant": "candidate",
+      "pinned": {
+        "params": {
+          "seed": 4038,
+          "nStellar": 8400,
+          "nDustEmit": 4600,
+          "nFgStars": 0,
+          "bulge": 0.2,
+          "bulgeSize": 0.28,
+          "bulgeFlat": 0.78,
+          "sersicN": 2.1,
+          "thick": 0.1,
+          "halo": 0.05,
+          "arms": 2,
+          "pitchDeg": 17.5,
+          "armStrength": 0.86,
+          "armWidth": 0.28,
+          "flocc": 0.24,
+          "bar": 0.12,
+          "barLen": 0.55,
+          "barAngleDeg": 22,
+          "ring": 0,
+          "ringR": 1.05,
+          "nRings": 1,
+          "dust": 0.84,
+          "knots": 0.9,
+          "intrinsicLum1e6LsunR": 30000,
+          "photometricLit": true,
+          "scaffoldOnly": false,
+          "unrestricted": false,
+          "qualityTier": "desktop_96k",
+          "mergerActive": true,
+          "mTime": 0,
+          "mergerMassRatio": 0.96,
+          "mPeri": 1.05,
+          "mStage": 3.55,
+          "mSpin1": 38,
+          "mSpin2": 44,
+          "mTilt": 16,
+          "mEcc": 0.98,
+          "mFriction": 0.36,
+          "mType1": "spiral",
+          "mType2": "spiral",
+          "mArms1": 2,
+          "mArms2": 2,
+          "mBar1": 0,
+          "mBar2": 0,
+          "mNode1Deg": -32,
+          "mNode2Deg": 148,
+          "enableDiffuseStellar": true,
+          "enableFractalDust": true,
+          "enableHiiNebulae": true,
+          "enableStarClusters": true,
+          "enableCameraStars": true,
+          "bpPseudobulge": 0,
+          "warpStrength": 0,
+          "warpAngleDeg": 20,
+          "lopsidedM1": 0,
+          "quenchRadius": 0,
+          "agnStrength": 0,
+          "agnConeDeg": 30,
+          "clumpVdi": 0,
+          "tidalShells": 0,
+          "streamStrength": 0,
+          "mergerSep": 0,
+          "mergerAngleDeg": 36,
+          "collisionalRing": 0,
+          "polarRing": 0,
+          "polarTiltDeg": 84,
+          "ramPressure": 0,
+          "ramAngleDeg": 32,
+          "gcSwarm": 0,
+          "winding": 1,
+          "prolate": false,
+          "boxyA4": 0,
+          "isophoteTwistDeg": 0,
+          "coreBreak": 0,
+          "jetStrength": 0,
+          "jetTiltDeg": 22,
+          "shellTime": 72,
+          "shellAxisDeg": 25,
+          "outerTail": 0,
+          "companions": 0,
+          "ovStar": 0
+        },
+        "obs": {
+          "surveyPreset": "custom_bands",
+          "bandIds": [
+            "hst.acs.f814w",
+            "hst.wfc3.f657n",
+            "hst.wfc3.f555w"
+          ],
+          "bandWavelengthsUm": [
+            0.8057,
+            0.5308,
+            0.4326
+          ],
+          "bandLabels": [
+            "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+            "HST WFC3 F555W V (0.53 µm)",
+            "HST WFC3 F438W B + Hβ (0.43 µm)"
+          ],
+          "distanceMpc": 22,
+          "redshiftZ": 0,
+          "displayPsfSigmaPx": 0.52,
+          "exposureScale": 0.2,
+          "enableDust": true,
+          "presentMode": 2,
+          "viewSurveyMode": "mode_a",
+          "provenanceFilter": -1,
+          "displayGainMult": 1,
+          "halphaNarrowbandWeight": 1.95,
+          "shaderDebugMode": 0,
+          "enableDeepField": true,
+          "deepFieldDensity": 0.35,
+          "enableMilkyWayStars": true,
+          "spikeMode": "hst_4vane",
+          "spikeStrength": 0.9,
+          "enableLensing": false,
+          "einsteinRadius": 1.5,
+          "lensAxisRatioQ": 0.82,
+          "lensCoreRadius": 0.004,
+          "lensPaDeg": 18,
+          "shearGamma": 0.03,
+          "shearPhiDeg": 25,
+          "enableLensedSource": true,
+          "sourceOffsetX": 0.02,
+          "sourceOffsetY": 0.015,
+          "sourceScale": 0.14,
+          "sourceRedshiftZ": 1.85,
+          "lensMode": "single",
+          "lensLock": true,
+          "cirrusStrength": 0.14,
+          "artefactMode": "none",
+          "starRings": 0,
+          "ccdBleed": 0,
+          "luptonQ": 9.2,
+          "volumetricScattering": 0,
+          "godRayStrength": 0,
+          "dustAlbedo": 0.65,
+          "hgAnisotropyG": 0.65,
+          "multiScatterBoost": 1,
+          "tonemapMode": "lupton_asinh",
+          "autoExposure": false,
+          "meteringMode": "centre_weighted",
+          "adaptationTimeSec": 0.85,
+          "preferHdrDisplay": false,
+          "motionBlurStrength": 0,
+          "enableDetectorNoise": false,
+          "enableSaturationBleed": false,
+          "telescopeOptics": "off"
+        },
+        "camera": {
+          "inclDeg": 26,
+          "azDeg": 14,
+          "paDeg": 28,
+          "winding": 1,
+          "zoom": 0.88,
+          "width": 448,
+          "height": 448,
+          "baseScale256": 36,
+          "persp": 0,
+          "panGal": [
+            0,
+            0,
+            0
+          ],
+          "mode": "orbit",
+          "flyPos": [
+            0,
+            -5.2,
+            4.2
+          ],
+          "flyQuat": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "fovYDeg": 55,
+          "flySpeed": 1.8,
+          "nearClip": 0.015,
+          "flyBankRad": 0,
+          "freeZeroGFly": false,
+          "autoPersp": false
+        },
+        "gpu": {},
+        "format": "bgra8unorm",
+        "rafRequests": 116
+      },
+      "samples": [
+        {
+          "id": "endpoint-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "f2d855936eda8557cabb33fc299ce0a93a0cf0d2bc20a4a95418084bdd00cc4c",
+            "file": "antennae_merger_candidate_endpoint-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_candidate_endpoint-0.f32",
+          "sha256": "7eed1e681328d45c2141293174ad0b13b66e5b1ad099d241cdcee46ab31809fb"
+        },
+        {
+          "id": "endpoint-0-repeat-1",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "a0faad5dd0f123e630234e9c156fd342502dbb4c72364c27b9a0cc423ff36cc6",
+            "file": "antennae_merger_candidate_endpoint-0-repeat-1.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_candidate_endpoint-0-repeat-1.f32",
+          "sha256": "72cd69bd83c31f8e70b240277dea6547da137526d5586d14422d230061f4db59"
+        },
+        {
+          "id": "endpoint-0-repeat-2",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "1e8c223f56ac2cc1ac0f7c8474aec480b41c47b7e3b8953968cb533f3ef9ef71",
+            "file": "antennae_merger_candidate_endpoint-0-repeat-2.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_candidate_endpoint-0-repeat-2.f32",
+          "sha256": "37902c46c4aa55708463a317af16a4e0590e050933094b94c273023709663e32"
+        },
+        {
+          "id": "endpoint-0-repeat-3",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "2061794bc10f3abdd95f3798edbd06cbbcc306eab5d11e8b825c0de8427771d4",
+            "file": "antennae_merger_candidate_endpoint-0-repeat-3.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_candidate_endpoint-0-repeat-3.f32",
+          "sha256": "6123b01c493ee36ffe7f98214b5cb842dff335f5ab20b430dd3dcc851f20c9eb"
+        },
+        {
+          "id": "endpoint-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "06a051a0408ab701307392b0567f35529a5700844aace79f502ddd840b91d345",
+            "file": "antennae_merger_candidate_endpoint-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-10.f32",
+          "sha256": "5274eeb7541906c1a734ad16291cbb4454ac1353596fe65ba7f29c8bf423e789"
+        },
+        {
+          "id": "endpoint-10-repeat-1",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "8b03a4fe9e651997cd927cf6c99e59d547914abe42ded79f132b766c98190cac",
+            "file": "antennae_merger_candidate_endpoint-10-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-10-repeat-1.f32",
+          "sha256": "77c2efa5a12bf704d937c231a89b98253f19f2c89e8c25fe7127803aa95df123"
+        },
+        {
+          "id": "endpoint-10-repeat-2",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "8b03a4fe9e651997cd927cf6c99e59d547914abe42ded79f132b766c98190cac",
+            "file": "antennae_merger_candidate_endpoint-10-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-10-repeat-2.f32",
+          "sha256": "77c2efa5a12bf704d937c231a89b98253f19f2c89e8c25fe7127803aa95df123"
+        },
+        {
+          "id": "endpoint-10-repeat-3",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "78c8ff4b328085c0f646bdcdc92990583c4be5c1707673313e639315e611eb27",
+            "file": "antennae_merger_candidate_endpoint-10-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-10-repeat-3.f32",
+          "sha256": "c9cf88504311488683f734a502e32e3ecfc0d64105e883124529195dc37d9775"
+        },
+        {
+          "id": "endpoint-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "f9b9829b6e6c35ddf8c4ce46c51da7da5169c3fe554efe4331a27e95ef5a9526",
+            "file": "antennae_merger_candidate_endpoint-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-24.f32",
+          "sha256": "216556040648f954fa3346d2eceda9dbf0c568c99b721647801cc532158cd03e"
+        },
+        {
+          "id": "endpoint-24-repeat-1",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "bf9f95c067fe861be98586989d20e5354dd3945cf79837bf3e2befdaa0edf20d",
+            "file": "antennae_merger_candidate_endpoint-24-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-24-repeat-1.f32",
+          "sha256": "40733595fbf22708a3a5fc30675c831d89670782ab6b971250d83ba49f3eab45"
+        },
+        {
+          "id": "endpoint-24-repeat-2",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "a54aec57359733ebba53bd9814d11ef5fd99a7aac497666e7cce5b3b7e823d68",
+            "file": "antennae_merger_candidate_endpoint-24-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-24-repeat-2.f32",
+          "sha256": "216556040648f954fa3346d2eceda9dbf0c568c99b721647801cc532158cd03e"
+        },
+        {
+          "id": "endpoint-24-repeat-3",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "33f35a2a50156b55f11973e225b11b29bb1a7acfef3a073487da66a0daf3b6c2",
+            "file": "antennae_merger_candidate_endpoint-24-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_endpoint-24-repeat-3.f32",
+          "sha256": "27099b66d7c64ab3e469b0f23729d59a8051aaf4fa1b0855642872dfc04dae2e"
+        },
+        {
+          "id": "excursion",
+          "time": 8.3,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 13,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 12745,
+            "totalKept": 341434,
+            "metadataHash": "65d5e9f1e48a7e949d679ea32d87c4d47dadcc55e52ef0ec47c4ef6563dad7cc"
+          },
+          "membership": {
+            "words": 343002,
+            "sha256": "5fdf6abc279974f708ac7496eea564289de578fd185ed547b43b7b39a239d811",
+            "file": "antennae_merger_candidate_excursion.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "eac1ccfa163572a537e52e4175b391159fe9e6c600a610d1dd5e81ddcc893450",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_excursion.f32",
+          "sha256": "24d0bdd4ccbb808e1c3bf3f1248d8fecf167fa3077e676c331622c39a80c8559"
+        },
+        {
+          "id": "restore-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 17586,
+            "totalKept": 320101,
+            "metadataHash": "6335abcb34bd91b302f47ae8b914bb2cc0982cbfc934802e99d62253ac271e37"
+          },
+          "membership": {
+            "words": 321669,
+            "sha256": "a54aec57359733ebba53bd9814d11ef5fd99a7aac497666e7cce5b3b7e823d68",
+            "file": "antennae_merger_candidate_restore-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "c048c4b1055d36e0cfda43368ee646c0618414306c3557009f709bb8c12d8e0b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_restore-24.f32",
+          "sha256": "216556040648f954fa3346d2eceda9dbf0c568c99b721647801cc532158cd03e"
+        },
+        {
+          "id": "restore-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 7,
+            "capRaceRiskTiles": 3,
+            "maxDemand": 7294,
+            "totalKept": 239698,
+            "metadataHash": "087b20c73e4b4a0b43712f46207c3a8639ba9fadb2614a50bf0edf002b6ec3af"
+          },
+          "membership": {
+            "words": 241266,
+            "sha256": "14beb883d8e34f0a6b7250d7476b4c7c58a3524be615e3d2df076cb8cc7d9c1a",
+            "file": "antennae_merger_candidate_restore-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "5e2df79901d52ddf48ee97bcdc94de6544fa1860f72764a3269c9fae57159d04",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "antennae_merger_candidate_restore-0.f32",
+          "sha256": "4f2e66db31c3f72c4b53842a2ff84b11620df18126b4314434966e04cd4e5cab"
+        },
+        {
+          "id": "restore-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 11,
+            "capRaceRiskTiles": 2,
+            "maxDemand": 11711,
+            "totalKept": 327160,
+            "metadataHash": "d020063030418961809e837feded81cd24e4f951ad05742bfdde00623d50d71b"
+          },
+          "membership": {
+            "words": 328728,
+            "sha256": "105a8f424dfdfb05e5a100e5ef62884f215f539c8909e5204a73aac739beff54",
+            "file": "antennae_merger_candidate_restore-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "78a570e76fbc124f5f468c14a658906131173016d69eea4bdda585fc807801ad",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "antennae_merger_candidate_restore-10.f32",
+          "sha256": "5274eeb7541906c1a734ad16291cbb4454ac1353596fe65ba7f29c8bf423e789"
+        }
+      ]
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "variant": "candidate",
+      "pinned": {
+        "params": {
+          "seed": 5194,
+          "nStellar": 8400,
+          "nDustEmit": 4600,
+          "nFgStars": 0,
+          "bulge": 0.2,
+          "bulgeSize": 0.28,
+          "bulgeFlat": 0.78,
+          "sersicN": 2.1,
+          "thick": 0.1,
+          "halo": 0.05,
+          "arms": 2,
+          "pitchDeg": 17.5,
+          "armStrength": 0.86,
+          "armWidth": 0.28,
+          "flocc": 0.24,
+          "bar": 0.12,
+          "barLen": 0.55,
+          "barAngleDeg": 22,
+          "ring": 0,
+          "ringR": 1.05,
+          "nRings": 1,
+          "dust": 0.84,
+          "knots": 0.9,
+          "intrinsicLum1e6LsunR": 30000,
+          "photometricLit": true,
+          "scaffoldOnly": false,
+          "unrestricted": false,
+          "qualityTier": "desktop_96k",
+          "mergerActive": true,
+          "mTime": 0,
+          "mergerMassRatio": 0.18,
+          "mPeri": 1.02,
+          "mStage": 2.15,
+          "mSpin1": 18,
+          "mSpin2": 32,
+          "mTilt": 22,
+          "mEcc": 0.64,
+          "mFriction": 0.42,
+          "mType1": "spiral",
+          "mType2": "spiral",
+          "mArms1": 2,
+          "mArms2": 2,
+          "mBar1": 0,
+          "mBar2": 0,
+          "mNode1Deg": -20,
+          "mNode2Deg": 140,
+          "enableDiffuseStellar": true,
+          "enableFractalDust": true,
+          "enableHiiNebulae": true,
+          "enableStarClusters": true,
+          "enableCameraStars": true,
+          "bpPseudobulge": 0,
+          "warpStrength": 0,
+          "warpAngleDeg": 20,
+          "lopsidedM1": 0,
+          "quenchRadius": 0,
+          "agnStrength": 0,
+          "agnConeDeg": 30,
+          "clumpVdi": 0,
+          "tidalShells": 0,
+          "streamStrength": 0,
+          "mergerSep": 0,
+          "mergerAngleDeg": 36,
+          "collisionalRing": 0,
+          "polarRing": 0,
+          "polarTiltDeg": 84,
+          "ramPressure": 0,
+          "ramAngleDeg": 32,
+          "gcSwarm": 0,
+          "winding": 1,
+          "prolate": false,
+          "boxyA4": 0,
+          "isophoteTwistDeg": 0,
+          "coreBreak": 0,
+          "jetStrength": 0,
+          "jetTiltDeg": 22,
+          "shellTime": 72,
+          "shellAxisDeg": 25,
+          "outerTail": 0,
+          "companions": 0,
+          "ovStar": 0
+        },
+        "obs": {
+          "surveyPreset": "custom_bands",
+          "bandIds": [
+            "hst.acs.f814w",
+            "hst.wfc3.f657n",
+            "hst.wfc3.f555w"
+          ],
+          "bandWavelengthsUm": [
+            0.8057,
+            0.5308,
+            0.4326
+          ],
+          "bandLabels": [
+            "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+            "HST WFC3 F555W V (0.53 µm)",
+            "HST WFC3 F438W B + Hβ (0.43 µm)"
+          ],
+          "distanceMpc": 22,
+          "redshiftZ": 0,
+          "displayPsfSigmaPx": 0.52,
+          "exposureScale": 0.2,
+          "enableDust": true,
+          "presentMode": 2,
+          "viewSurveyMode": "mode_a",
+          "provenanceFilter": -1,
+          "displayGainMult": 1,
+          "halphaNarrowbandWeight": 1.95,
+          "shaderDebugMode": 0,
+          "enableDeepField": true,
+          "deepFieldDensity": 0.35,
+          "enableMilkyWayStars": true,
+          "spikeMode": "hst_4vane",
+          "spikeStrength": 0.9,
+          "enableLensing": false,
+          "einsteinRadius": 1.5,
+          "lensAxisRatioQ": 0.82,
+          "lensCoreRadius": 0.004,
+          "lensPaDeg": 18,
+          "shearGamma": 0.03,
+          "shearPhiDeg": 25,
+          "enableLensedSource": true,
+          "sourceOffsetX": 0.02,
+          "sourceOffsetY": 0.015,
+          "sourceScale": 0.14,
+          "sourceRedshiftZ": 1.85,
+          "lensMode": "single",
+          "lensLock": true,
+          "cirrusStrength": 0.14,
+          "artefactMode": "none",
+          "starRings": 0,
+          "ccdBleed": 0,
+          "luptonQ": 9.2,
+          "volumetricScattering": 0,
+          "godRayStrength": 0,
+          "dustAlbedo": 0.65,
+          "hgAnisotropyG": 0.65,
+          "multiScatterBoost": 1,
+          "tonemapMode": "lupton_asinh",
+          "autoExposure": false,
+          "meteringMode": "centre_weighted",
+          "adaptationTimeSec": 0.85,
+          "preferHdrDisplay": false,
+          "motionBlurStrength": 0,
+          "enableDetectorNoise": false,
+          "enableSaturationBleed": false,
+          "telescopeOptics": "off"
+        },
+        "camera": {
+          "inclDeg": 28,
+          "azDeg": 15,
+          "paDeg": 10,
+          "winding": 1,
+          "zoom": 0.96,
+          "width": 448,
+          "height": 448,
+          "baseScale256": 36,
+          "persp": 0,
+          "panGal": [
+            0,
+            0,
+            0
+          ],
+          "mode": "orbit",
+          "flyPos": [
+            0,
+            -5.2,
+            4.2
+          ],
+          "flyQuat": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "fovYDeg": 55,
+          "flySpeed": 1.8,
+          "nearClip": 0.015,
+          "flyBankRad": 0,
+          "freeZeroGFly": false,
+          "autoPersp": false
+        },
+        "gpu": {},
+        "format": "bgra8unorm",
+        "rafRequests": 116
+      },
+      "samples": [
+        {
+          "id": "endpoint-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "127c318773ea8bf2eedfb1512c9ba2418fd13aee6e71462f5a7fe40fc0917715",
+            "file": "rosse_merger_minor_candidate_endpoint-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_candidate_endpoint-0.f32",
+          "sha256": "1cde8915f12281fcff2d23870e19bfbc707d358210f4c16136f176c355203016"
+        },
+        {
+          "id": "endpoint-0-repeat-1",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "90250abf2a70e7d3e164d08795b0bb3e1ea9564a87dbf1002ee9c3c198c79a52",
+            "file": "rosse_merger_minor_candidate_endpoint-0-repeat-1.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_candidate_endpoint-0-repeat-1.f32",
+          "sha256": "573352efdfdc02c3f3b957a8df730767dd0a0fbf24054da2d4c531eb2b407676"
+        },
+        {
+          "id": "endpoint-0-repeat-2",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "90250abf2a70e7d3e164d08795b0bb3e1ea9564a87dbf1002ee9c3c198c79a52",
+            "file": "rosse_merger_minor_candidate_endpoint-0-repeat-2.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_candidate_endpoint-0-repeat-2.f32",
+          "sha256": "573352efdfdc02c3f3b957a8df730767dd0a0fbf24054da2d4c531eb2b407676"
+        },
+        {
+          "id": "endpoint-0-repeat-3",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "260d9c815f55e16e858912c0d4eab95ccab588d85996db5e9dead8905dcfa99e",
+            "file": "rosse_merger_minor_candidate_endpoint-0-repeat-3.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_candidate_endpoint-0-repeat-3.f32",
+          "sha256": "f204cf2e40e09d2c586287f72759684f89dd2bc2ef3981e3da352d36f6a7ff23"
+        },
+        {
+          "id": "endpoint-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "432f5eac3296a5031934dc839a0d7216e26a51269ceca71b7b0d358bb9cfe63a",
+            "file": "rosse_merger_minor_candidate_endpoint-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-10.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-10-repeat-1",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "bc1d955e15586b94e04e44b200d4d01161fd54942ccfdb22e90126355505e03c",
+            "file": "rosse_merger_minor_candidate_endpoint-10-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-10-repeat-1.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-10-repeat-2",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "bc1d955e15586b94e04e44b200d4d01161fd54942ccfdb22e90126355505e03c",
+            "file": "rosse_merger_minor_candidate_endpoint-10-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-10-repeat-2.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-10-repeat-3",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "6d58b8d4d3b643ebd62145ad5202c88b053b3cc18d0309f969c419b5556c529d",
+            "file": "rosse_merger_minor_candidate_endpoint-10-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-10-repeat-3.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "254d628ea098b3dd4596b0f73f1b08aa6aa2f53077c03cd2c3812e8df4b17da2",
+            "file": "rosse_merger_minor_candidate_endpoint-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-24.f32",
+          "sha256": "9a3981b2af241a2552e001e69b8a7e2c1a49e76b8de80c6ccd75aa589e780467"
+        },
+        {
+          "id": "endpoint-24-repeat-1",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "254d628ea098b3dd4596b0f73f1b08aa6aa2f53077c03cd2c3812e8df4b17da2",
+            "file": "rosse_merger_minor_candidate_endpoint-24-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-24-repeat-1.f32",
+          "sha256": "9a3981b2af241a2552e001e69b8a7e2c1a49e76b8de80c6ccd75aa589e780467"
+        },
+        {
+          "id": "endpoint-24-repeat-2",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "1d19728ccdc7fac7a0864e171eac87d8259fb320e2cabd5b3f4aceec02a012a6",
+            "file": "rosse_merger_minor_candidate_endpoint-24-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-24-repeat-2.f32",
+          "sha256": "db685ce373287ad1615fa89ddb1903146e58dcfcfb2ed88ff774690eaaba7339"
+        },
+        {
+          "id": "endpoint-24-repeat-3",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "5f70e63a7395d8dd0a81c69519a945253d5255e67a58f496b8bc01096079ef18",
+            "file": "rosse_merger_minor_candidate_endpoint-24-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_endpoint-24-repeat-3.f32",
+          "sha256": "e5107bb3c941b5a7a0638a106f8697f9cb6304b2ddea0729e0f926d12627fe47"
+        },
+        {
+          "id": "excursion",
+          "time": 8.3,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 14,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 8128,
+            "totalKept": 333143,
+            "metadataHash": "4c14509efcc60615014d7f4c947a77e10c01a6706b4ec27b6d01c53af856ac43"
+          },
+          "membership": {
+            "words": 334711,
+            "sha256": "b3182c70d1873eb119923762454f779d4c2936d01feaca6b16aa07e1a5e80458",
+            "file": "rosse_merger_minor_candidate_excursion.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "dbdb7d66c409c1e51c9d5eb2629936a6fb0cfc30eaa7861b98678a9737bf6716",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_excursion.f32",
+          "sha256": "4f62d21fa0600e525d1f9b8f660abd73390dd56c3db5bde1c8ed2fd56e0adb58"
+        },
+        {
+          "id": "restore-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "254d628ea098b3dd4596b0f73f1b08aa6aa2f53077c03cd2c3812e8df4b17da2",
+            "file": "rosse_merger_minor_candidate_restore-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_restore-24.f32",
+          "sha256": "9a3981b2af241a2552e001e69b8a7e2c1a49e76b8de80c6ccd75aa589e780467"
+        },
+        {
+          "id": "restore-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "7b8751cbdb4636b92a0e2f004bbadadbb6cdca7be9b9024fd9a957aeb41b4253",
+            "file": "rosse_merger_minor_candidate_restore-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_candidate_restore-0.f32",
+          "sha256": "3b971e9dfe4acaef52f5a0b705a8139060d75fed585a022569334270b97da3e1"
+        },
+        {
+          "id": "restore-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "819132d1f3e906e471d33decc96d6544ebde8df02cf7c9366cb2e34d3096380f",
+            "file": "rosse_merger_minor_candidate_restore-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_candidate_restore-10.f32",
+          "sha256": "d44ba9c6869448b91b0bb87ee5c9389aa6e03edd1c84861350ff38c053ad86e9"
+        }
+      ]
+    },
+    {
+      "scene": "rosse_merger_minor",
+      "variant": "stock",
+      "pinned": {
+        "params": {
+          "seed": 5194,
+          "nStellar": 8400,
+          "nDustEmit": 4600,
+          "nFgStars": 0,
+          "bulge": 0.2,
+          "bulgeSize": 0.28,
+          "bulgeFlat": 0.78,
+          "sersicN": 2.1,
+          "thick": 0.1,
+          "halo": 0.05,
+          "arms": 2,
+          "pitchDeg": 17.5,
+          "armStrength": 0.86,
+          "armWidth": 0.28,
+          "flocc": 0.24,
+          "bar": 0.12,
+          "barLen": 0.55,
+          "barAngleDeg": 22,
+          "ring": 0,
+          "ringR": 1.05,
+          "nRings": 1,
+          "dust": 0.84,
+          "knots": 0.9,
+          "intrinsicLum1e6LsunR": 30000,
+          "photometricLit": true,
+          "scaffoldOnly": false,
+          "unrestricted": false,
+          "qualityTier": "desktop_96k",
+          "mergerActive": true,
+          "mTime": 0,
+          "mergerMassRatio": 0.18,
+          "mPeri": 1.02,
+          "mStage": 2.15,
+          "mSpin1": 18,
+          "mSpin2": 32,
+          "mTilt": 22,
+          "mEcc": 0.64,
+          "mFriction": 0.42,
+          "mType1": "spiral",
+          "mType2": "spiral",
+          "mArms1": 2,
+          "mArms2": 2,
+          "mBar1": 0,
+          "mBar2": 0,
+          "mNode1Deg": -20,
+          "mNode2Deg": 140,
+          "enableDiffuseStellar": true,
+          "enableFractalDust": true,
+          "enableHiiNebulae": true,
+          "enableStarClusters": true,
+          "enableCameraStars": true,
+          "bpPseudobulge": 0,
+          "warpStrength": 0,
+          "warpAngleDeg": 20,
+          "lopsidedM1": 0,
+          "quenchRadius": 0,
+          "agnStrength": 0,
+          "agnConeDeg": 30,
+          "clumpVdi": 0,
+          "tidalShells": 0,
+          "streamStrength": 0,
+          "mergerSep": 0,
+          "mergerAngleDeg": 36,
+          "collisionalRing": 0,
+          "polarRing": 0,
+          "polarTiltDeg": 84,
+          "ramPressure": 0,
+          "ramAngleDeg": 32,
+          "gcSwarm": 0,
+          "winding": 1,
+          "prolate": false,
+          "boxyA4": 0,
+          "isophoteTwistDeg": 0,
+          "coreBreak": 0,
+          "jetStrength": 0,
+          "jetTiltDeg": 22,
+          "shellTime": 72,
+          "shellAxisDeg": 25,
+          "outerTail": 0,
+          "companions": 0,
+          "ovStar": 0
+        },
+        "obs": {
+          "surveyPreset": "custom_bands",
+          "bandIds": [
+            "hst.acs.f814w",
+            "hst.wfc3.f657n",
+            "hst.wfc3.f555w"
+          ],
+          "bandWavelengthsUm": [
+            0.8057,
+            0.5308,
+            0.4326
+          ],
+          "bandLabels": [
+            "HST F814W + F657N Hα (0.81 + 0.66 µm)",
+            "HST WFC3 F555W V (0.53 µm)",
+            "HST WFC3 F438W B + Hβ (0.43 µm)"
+          ],
+          "distanceMpc": 22,
+          "redshiftZ": 0,
+          "displayPsfSigmaPx": 0.52,
+          "exposureScale": 0.2,
+          "enableDust": true,
+          "presentMode": 2,
+          "viewSurveyMode": "mode_a",
+          "provenanceFilter": -1,
+          "displayGainMult": 1,
+          "halphaNarrowbandWeight": 1.95,
+          "shaderDebugMode": 0,
+          "enableDeepField": true,
+          "deepFieldDensity": 0.35,
+          "enableMilkyWayStars": true,
+          "spikeMode": "hst_4vane",
+          "spikeStrength": 0.9,
+          "enableLensing": false,
+          "einsteinRadius": 1.5,
+          "lensAxisRatioQ": 0.82,
+          "lensCoreRadius": 0.004,
+          "lensPaDeg": 18,
+          "shearGamma": 0.03,
+          "shearPhiDeg": 25,
+          "enableLensedSource": true,
+          "sourceOffsetX": 0.02,
+          "sourceOffsetY": 0.015,
+          "sourceScale": 0.14,
+          "sourceRedshiftZ": 1.85,
+          "lensMode": "single",
+          "lensLock": true,
+          "cirrusStrength": 0.14,
+          "artefactMode": "none",
+          "starRings": 0,
+          "ccdBleed": 0,
+          "luptonQ": 9.2,
+          "volumetricScattering": 0,
+          "godRayStrength": 0,
+          "dustAlbedo": 0.65,
+          "hgAnisotropyG": 0.65,
+          "multiScatterBoost": 1,
+          "tonemapMode": "lupton_asinh",
+          "autoExposure": false,
+          "meteringMode": "centre_weighted",
+          "adaptationTimeSec": 0.85,
+          "preferHdrDisplay": false,
+          "motionBlurStrength": 0,
+          "enableDetectorNoise": false,
+          "enableSaturationBleed": false,
+          "telescopeOptics": "off"
+        },
+        "camera": {
+          "inclDeg": 28,
+          "azDeg": 15,
+          "paDeg": 10,
+          "winding": 1,
+          "zoom": 0.96,
+          "width": 448,
+          "height": 448,
+          "baseScale256": 36,
+          "persp": 0,
+          "panGal": [
+            0,
+            0,
+            0
+          ],
+          "mode": "orbit",
+          "flyPos": [
+            0,
+            -5.2,
+            4.2
+          ],
+          "flyQuat": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "fovYDeg": 55,
+          "flySpeed": 1.8,
+          "nearClip": 0.015,
+          "flyBankRad": 0,
+          "freeZeroGFly": false,
+          "autoPersp": false
+        },
+        "gpu": {},
+        "format": "bgra8unorm",
+        "rafRequests": 116
+      },
+      "samples": [
+        {
+          "id": "endpoint-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "90250abf2a70e7d3e164d08795b0bb3e1ea9564a87dbf1002ee9c3c198c79a52",
+            "file": "rosse_merger_minor_stock_endpoint-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_stock_endpoint-0.f32",
+          "sha256": "573352efdfdc02c3f3b957a8df730767dd0a0fbf24054da2d4c531eb2b407676"
+        },
+        {
+          "id": "endpoint-0-repeat-1",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "127c318773ea8bf2eedfb1512c9ba2418fd13aee6e71462f5a7fe40fc0917715",
+            "file": "rosse_merger_minor_stock_endpoint-0-repeat-1.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_stock_endpoint-0-repeat-1.f32",
+          "sha256": "1cde8915f12281fcff2d23870e19bfbc707d358210f4c16136f176c355203016"
+        },
+        {
+          "id": "endpoint-0-repeat-2",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "889f98dac3856ebd3a6e71f4a6d5cc15148ac215a2d6dbe3abb0dbdad6fee1aa",
+            "file": "rosse_merger_minor_stock_endpoint-0-repeat-2.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_stock_endpoint-0-repeat-2.f32",
+          "sha256": "6069bc2cd8d0b92ecaf12e72e771a450e9da6232eb16247665acaa96b4647710"
+        },
+        {
+          "id": "endpoint-0-repeat-3",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "127c318773ea8bf2eedfb1512c9ba2418fd13aee6e71462f5a7fe40fc0917715",
+            "file": "rosse_merger_minor_stock_endpoint-0-repeat-3.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_stock_endpoint-0-repeat-3.f32",
+          "sha256": "1cde8915f12281fcff2d23870e19bfbc707d358210f4c16136f176c355203016"
+        },
+        {
+          "id": "endpoint-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "1954a77958ab511369b749b5c0fcb9384e75bd7cd2cbcee4401f14a3befee481",
+            "file": "rosse_merger_minor_stock_endpoint-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-10.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-10-repeat-1",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "1954a77958ab511369b749b5c0fcb9384e75bd7cd2cbcee4401f14a3befee481",
+            "file": "rosse_merger_minor_stock_endpoint-10-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-10-repeat-1.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-10-repeat-2",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "5fc67cc2a073faf9a992c3f4a4b14a88e45a13f3e8f3a7a765cd707826a46255",
+            "file": "rosse_merger_minor_stock_endpoint-10-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-10-repeat-2.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-10-repeat-3",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "9b1b96744e13ecef38e297e27c05f981e0af0103c41e98752123222f4d0c2e22",
+            "file": "rosse_merger_minor_stock_endpoint-10-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-10-repeat-3.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        },
+        {
+          "id": "endpoint-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "7ffcbbd61f3b2c17115096c9ce728fef4488aebe43224128b49a3da73494badd",
+            "file": "rosse_merger_minor_stock_endpoint-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-24.f32",
+          "sha256": "dead7bf87f468768c4a67941039fbbd8f9b94f1dfc50f6a96f50e1039af9f9ce"
+        },
+        {
+          "id": "endpoint-24-repeat-1",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "254d628ea098b3dd4596b0f73f1b08aa6aa2f53077c03cd2c3812e8df4b17da2",
+            "file": "rosse_merger_minor_stock_endpoint-24-repeat-1.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-24-repeat-1.f32",
+          "sha256": "9a3981b2af241a2552e001e69b8a7e2c1a49e76b8de80c6ccd75aa589e780467"
+        },
+        {
+          "id": "endpoint-24-repeat-2",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "e5418e5dd12d125a7c0d217f7574df8e380c6c09a428bf58813036a629009663",
+            "file": "rosse_merger_minor_stock_endpoint-24-repeat-2.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-24-repeat-2.f32",
+          "sha256": "931fef03072485354e009a89fcb73688bf47b1b668684e6376e32e70b0b3d930"
+        },
+        {
+          "id": "endpoint-24-repeat-3",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "e5418e5dd12d125a7c0d217f7574df8e380c6c09a428bf58813036a629009663",
+            "file": "rosse_merger_minor_stock_endpoint-24-repeat-3.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_endpoint-24-repeat-3.f32",
+          "sha256": "931fef03072485354e009a89fcb73688bf47b1b668684e6376e32e70b0b3d930"
+        },
+        {
+          "id": "excursion",
+          "time": 8.3,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 8275,
+            "totalKept": 333834,
+            "metadataHash": "d227f57729af8cad2a171fff9c07004fb048e3a7da51a8689f417a156e66f63f"
+          },
+          "membership": {
+            "words": 335402,
+            "sha256": "5b540a09fe89309fe57fcee02892e900eab1e31c6fa3e058d3d6d7ca057b83cb",
+            "file": "rosse_merger_minor_stock_excursion.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "9ca5f0d17487e286ca89e038e040274791c90602ff5bf878dca3a5e65c6918ce",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_excursion.f32",
+          "sha256": "32535b5952ff1f1efbae71481cbb24cf7b377a5127beb6736b8e6d3c6338b471"
+        },
+        {
+          "id": "restore-24",
+          "time": 24,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 15181,
+            "totalKept": 308133,
+            "metadataHash": "d138b4b0be10b84f9327d26ea2964c1ed6bfd7d3433ba57f795b1052508b06e8"
+          },
+          "membership": {
+            "words": 309701,
+            "sha256": "7ffcbbd61f3b2c17115096c9ce728fef4488aebe43224128b49a3da73494badd",
+            "file": "rosse_merger_minor_stock_restore-24.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "e3db41e3d1f9a1e21ad7bbe69582848a6475ed7a8fa91dee00e0af879bd3a69b",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_restore-24.f32",
+          "sha256": "dead7bf87f468768c4a67941039fbbd8f9b94f1dfc50f6a96f50e1039af9f9ce"
+        },
+        {
+          "id": "restore-0",
+          "time": 0,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 6,
+            "capRaceRiskTiles": 1,
+            "maxDemand": 7211,
+            "totalKept": 299299,
+            "metadataHash": "198b40f22118f96e9e8c22b152e97d237734b9c9892bdf4ae2f7b2af81a3039c"
+          },
+          "membership": {
+            "words": 300867,
+            "sha256": "90250abf2a70e7d3e164d08795b0bb3e1ea9564a87dbf1002ee9c3c198c79a52",
+            "file": "rosse_merger_minor_stock_restore-0.u32"
+          },
+          "macroCount": 13563,
+          "macroHash": "b0a7edb3b3045a95be796763178b8535bc782908a5f3dfdeb73055f09eb092c2",
+          "residualHash": "c30c5a72fff0922b2fcf9ca990654a99f92a7a75af95567bc81aafec64b0f8ec",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 562,
+          "file": "rosse_merger_minor_stock_restore-0.f32",
+          "sha256": "573352efdfdc02c3f3b957a8df730767dd0a0fbf24054da2d4c531eb2b407676"
+        },
+        {
+          "id": "restore-10",
+          "time": 10,
+          "shape": [
+            3,
+            448,
+            448
+          ],
+          "pressure": {
+            "overDemandTiles": 15,
+            "capRaceRiskTiles": 5,
+            "maxDemand": 8409,
+            "totalKept": 336534,
+            "metadataHash": "f39a226d0354a396cab36c9c21f3bdb0aef7c848f98ac2aeda7b000e6ae23f77"
+          },
+          "membership": {
+            "words": 338102,
+            "sha256": "4242c09f78b3fa9b0127f6ac58b6a3e04c959693958d3eb9689baf928caa0e57",
+            "file": "rosse_merger_minor_stock_restore-10.u32"
+          },
+          "macroCount": 14856,
+          "macroHash": "3c5df83cd93afb36481703685fdf757479b88e591e987008345e28dbfa5a6fa5",
+          "residualHash": "3ce57ffef1b443f91e15f74ecb040f9bf18aea60a580e15cc51a52d54c986984",
+          "baseStarCount": 26000,
+          "rAF": 116,
+          "liveFrames": false,
+          "anchorCount": 1600,
+          "file": "rosse_merger_minor_stock_restore-10.f32",
+          "sha256": "bb244d0cde80bd66ca46b0388995276477f04aa76eca35e78c73a2abedf5d806"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

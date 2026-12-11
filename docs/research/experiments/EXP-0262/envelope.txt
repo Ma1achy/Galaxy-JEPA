@@ -1,0 +1,12 @@
+
+      const expanded=hColl+1e-12;
+      const width=invCell*2;
+      const minX=Math.floor((xi-expanded-midBx+HASH_GRID_SPAN)*width)+2-gx*2;
+      const maxX=Math.floor((xi+expanded-midBx+HASH_GRID_SPAN)*width)+2-gx*2;
+      const minY=Math.floor((yi-expanded-midBy+HASH_GRID_SPAN)*width)+2-gy*2;
+      const maxY=Math.floor((yi+expanded-midBy+HASH_GRID_SPAN)*width)+2-gy*2;
+      const minZ=Math.floor((zi-expanded-midBz+HASH_GRID_SPAN)*width)+2-gz*2;
+      const maxZ=Math.floor((zi+expanded-midBz+HASH_GRID_SPAN)*width)+2-gz*2;
+      const maskX=((1<<(maxX-minX+1))-1)<<minX;
+      const maskY=((1<<(maxY-minY+1))-1)<<minY;
+      const maskZ=((1<<(maxZ-minZ+1))-1)<<minZ;

@@ -1,0 +1,29 @@
+--- a/web/src/photometric/renderer.ts
++++ b/web/src/photometric/renderer.ts
+@@ -818,7 +818,7 @@
+     });
+     this.tileEntriesBuf = device.createBuffer({
+       size: this.maxTilePairs * TILE_ENTRY_BYTES,
+-      usage: GPUBufferUsage.STORAGE,
++      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
+     });
+     this.brightSpikesBuf = device.createBuffer({
+       size: (MAX_BRIGHT_SPIKES + 4096 * 4) * 4,
+@@ -934,7 +934,7 @@
+         });
+         this.tileOffsetsBuf = this.device.createBuffer({
+           size: capTiles * 4,
+-          usage: GPUBufferUsage.STORAGE,
++          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
+         });
+         this.tileCapsBuf = this.device.createBuffer({
+           size: capTiles * 4,
+@@ -942,7 +942,7 @@
+         });
+         this.tileCursorsBuf = this.device.createBuffer({
+           size: capTiles * 4,
+-          usage: GPUBufferUsage.STORAGE,
++          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
+         });
+         this.allocatedTiles = capTiles;
+         changed = true;

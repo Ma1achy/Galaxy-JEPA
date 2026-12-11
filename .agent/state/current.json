@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0260",
+  "experiment": "EXP-0263",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2697,13 +2697,13 @@
     {
       "id": "attribute-merger-native-repeat-selection",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-native-merger-playback-continuity"
       ],
       "action": "Capture exact sorted survivors and eligible cursors for pressure tiles in same-time native A/A, then isolate timeline effects only if restoration matches.",
       "artifacts": [
-        "docs/research/experiments/EXP-0257/README.md"
+        "docs/research/experiments/EXP-0260/README.md"
       ]
     },
     {
@@ -2721,13 +2721,37 @@
     {
       "id": "screen-order-preserving-fine-gas-index",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-merger-dense-gas-exact-cpu-index"
       ],
       "action": "Test deterministic finer indexing against the full same-order reference. Reject changes that slow the work or implicitly change gas physics.",
       "artifacts": [
-        "docs/research/experiments/EXP-0256/README.md"
+        "docs/research/experiments/EXP-0262/README.md"
+      ]
+    },
+    {
+      "id": "intervene-on-held-merger-tile-membership",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "attribute-merger-native-repeat-selection"
+      ],
+      "action": "Reinstate exact sorted tile survivors and verify native raster replay and restoration under fixed same-time scene state. Keep the temporal candidate isolated until exact attribution.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0260/README.md"
+      ]
+    },
+    {
+      "id": "audit-merger-gas-pair-physics",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "screen-order-preserving-fine-gas-index"
+      ],
+      "action": "Independently test gas momentum, kinetic response and timestep sensitivity with manufactured pairs and dense groups. Separate the model from exact scheduling.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0262/README.md"
       ]
     }
   ]

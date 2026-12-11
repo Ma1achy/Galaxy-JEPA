@@ -1,0 +1,41 @@
+
+            let h=cellHead[cid]!;
+            let links=nextGas;
+            let multi=0;
+            if(h>g){
+              const slot=fineOwner[cid]!, all=fineMask[slot]!;
+              const matching=all & xSelect[(maskX>>>((dx+1)*2))&3]! &
+                ySelect[(maskY>>>((dy+1)*2))&3]! & zSelect[(maskZ>>>((dz+1)*2))&3]!;
+              if(matching===0){ AUDIT_EMPTY continue; }
+              if(matching===all){ AUDIT_FULL }
+              else if((matching&(matching-1))===0){
+                AUDIT_ONE
+                links=fineNext;
+                h=fineHead[slot*8+(31-Math.clz32(matching))]!;
+              }else{
+                AUDIT_MULTI
+                multi=matching;
+                for(let bits=matching;bits;bits&=bits-1){
+                  const i=31-Math.clz32(bits&-bits);
+                  fineCursor[i]=fineHead[slot*8+i]!;
+                }
+              }
+            }
+            while(h>g || multi!==0){
+              let subsequent=-1;
+              if(multi!==0){
+                h=g;
+                let select=0;
+                for(let bits=multi;bits;bits&=bits-1){
+                  const i=31-Math.clz32(bits&-bits);
+                  const head=fineCursor[i]!;
+                  AUDIT_SCAN
+                  if(head>h){h=head;select=i;}
+                }
+                if(h<=g)break;
+                const next=fineNext[h]!;
+                fineCursor[select]=next;
+                if(next<=g)multi&=~(1<<select);
+              }else{
+                subsequent=links[h]!;
+              }
