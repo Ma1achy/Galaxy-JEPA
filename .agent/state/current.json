@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0289",
+  "experiment": "EXP-0291",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3055,13 +3055,13 @@
     {
       "id": "compare-eligible-native-choice-distributions",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-held-packed-choice-native-sensitivity"
       ],
       "action": "Compare candidate representation of actual eligible classes and q16 against repeated native admission and the controlled common-cap selection. Offline orientation and ordering sensitivity first.",
       "artifacts": [
-        "docs/research/experiments/EXP-0284/README.md"
+        "docs/research/experiments/EXP-0289/README.md"
       ]
     },
     {
@@ -3086,6 +3086,18 @@
       "action": "Compare radial covariance and winding on native optical recovery rasters and isolate the extent attributable to known tile pressure. Use exact scene witness and earlier evidence.",
       "artifacts": [
         "docs/research/experiments/EXP-0284/README.md"
+      ]
+    },
+    {
+      "id": "native-shader-module-preflight",
+      "role": "gpu-performance",
+      "status": "done",
+      "after": [
+        "measure-held-packed-choice-native-sensitivity"
+      ],
+      "action": "Check archived shader failure and repair with opt-in Chrome module compiler, then verify current module inventory.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0292/README.md"
       ]
     }
   ]

@@ -1,0 +1,8 @@
+test_edge_and_invalid_states (test_audit.SamplingTests.test_edge_and_invalid_states) ... ok
+test_exact_marginals_of_integer_lattice (test_audit.SamplingTests.test_exact_marginals_of_integer_lattice) ... ok
+test_permutation_invariance_seen_across_a_seed_ladder (test_audit.SamplingTests.test_permutation_invariance_seen_across_a_seed_ladder) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.025s
+
+OK

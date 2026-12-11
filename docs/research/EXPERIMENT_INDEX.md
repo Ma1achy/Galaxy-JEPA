@@ -288,6 +288,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0286 | Replay exact moving-gas scheduling on source-derived neighborhoods. | Reject the performance candidate. All 36 paths agree exactly, but medium speed-up misses the locked 5% threshold. [Report](experiments/EXP-0286/README.md) |
 | EXP-0287 | Attempt one independently screened Arp 256 South ZIP staging request. | Blocked on pre-header read timeout. Zero archive bytes and no observed FITS member evidence. [Report](experiments/EXP-0287/README.md) |
 | EXP-0288 | Inspect the optical peak ranking of two admitted DEV merger cutouts. | Rank and identity depend on band and smoothing. The heuristic cannot identify both nuclei. [Report](experiments/EXP-0288/README.md) |
+| EXP-0289 | Compare stratified tile omissions with actual packed eligibility and atomic admissions. | Offline caps and marginal balance pass across 8,192 seeds. Joint neighboring-tile behavior changes. [Report](experiments/EXP-0289/README.md) |
+| EXP-0292 | Add optional native compilation to the shader validator. | Catches the archived reserved identifier, passes its repaired control and all 15 current modules. [Report](experiments/EXP-0292/README.md) |
 
 ## Other negative or invalid results from the takeover
 

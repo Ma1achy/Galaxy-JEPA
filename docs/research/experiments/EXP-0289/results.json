@@ -1,0 +1,1476 @@
+{
+  "seed_ladder_sha256": "9d4c38d5632beb9e80ebd0a21b5e79fc692c13b8cdd2d8099203f7b0b807a24e",
+  "seed_ladder_unique": 8192,
+  "stock_labels": [
+    "stock/endpoint-0",
+    "stock/endpoint-0-repeat-1",
+    "stock/endpoint-0-repeat-2",
+    "stock/endpoint-0-repeat-3",
+    "stock/restore-0",
+    "candidate/endpoint-0",
+    "candidate/endpoint-0-repeat-1",
+    "candidate/endpoint-0-repeat-2",
+    "candidate/endpoint-0-repeat-3",
+    "candidate/restore-0",
+    "EXP-0269/ordinary"
+  ],
+  "unique_stock_full": 10,
+  "tiles": {
+    "41": {
+      "eligible": 4098,
+      "cap": 4096,
+      "omissions": 2,
+      "strata_counts": [
+        807,
+        753,
+        784,
+        711,
+        418,
+        465,
+        160,
+        0
+      ],
+      "exploratory_fixed_sorted_prefix": {
+        "depth_then_slot": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q16_cdf_rmse": 0.6131472401389549,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 52671.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 5831.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 13.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "q16_then_slot": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q16_cdf_rmse": 0.6131472401389549,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 64146.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 4613.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 27.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        }
+      },
+      "expected_single": 0.509028794533919,
+      "gates": {
+        "single_draw_floor_or_ceil": true,
+        "single_mean_close": true,
+        "q16_mean_close": true,
+        "cdf_vs_uniform": true
+      },
+      "summaries": {
+        "stock": {
+          "draws": 11,
+          "unique_omission_sets": 10,
+          "unique_omitted_slots": 16,
+          "omission_frequency_max": 3,
+          "single_mean_n": 1.2727272727272727,
+          "single_mean_stderr": 0.26003525161243424,
+          "single_count_histogram": [
+            3,
+            2,
+            6
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.5454545454545454,
+            0.6818181818181818,
+            0.8636363636363636
+          ],
+          "q16_cdf_rmse": 0.3959468234452165,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 23732.409090909092,
+            "draw_std": 16223.796306125292,
+            "mean_stderr": 4891.658638415592
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 4842.5,
+            "draw_std": 177.63957380555206,
+            "mean_stderr": 53.56034674833288
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 72.95454545454545,
+            "draw_std": 89.7236805028372,
+            "mean_stderr": 27.052707548876118
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 0.6363636363636364,
+            "draw_std": 0.4312196809320517,
+            "mean_stderr": 0.13001762580621712
+          }
+        },
+        "incoming_prefix": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 2.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            0,
+            0,
+            1
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "q16_cdf_rmse": 0.27906506003752235,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 11228.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 4722.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 3.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 1.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "balanced": {
+          "draws": 8192,
+          "unique_omission_sets": 8177,
+          "unique_omitted_slots": 4024,
+          "omission_frequency_max": 13,
+          "single_mean_n": 0.51318359375,
+          "single_mean_stderr": 0.00552235107835395,
+          "single_count_histogram": [
+            3988,
+            4204,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.2962646484375,
+            0.5948486328125,
+            0.82806396484375
+          ],
+          "q16_cdf_rmse": 0.2550705050154397,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 28987.106018066406,
+            "draw_std": 8469.062417782045,
+            "mean_stderr": 93.57080415477846
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 4778.5018310546875,
+            "draw_std": 139.0840390941005,
+            "mean_stderr": 1.5366760499727083
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 17.09735107421875,
+            "draw_std": 28.119245532224927,
+            "mean_stderr": 0.3106767062138402
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 0.256591796875,
+            "draw_std": 0.249913081318203,
+            "mean_stderr": 0.002761175539176975
+          }
+        },
+        "uniform": {
+          "draws": 8192,
+          "unique_omission_sets": 8188,
+          "unique_omitted_slots": 4021,
+          "omission_frequency_max": 12,
+          "single_mean_n": 0.508056640625,
+          "single_mean_stderr": 0.006760831237716466,
+          "single_count_histogram": [
+            4540,
+            3142,
+            510
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.299560546875,
+            0.59375,
+            0.8255615234375
+          ],
+          "q16_cdf_rmse": 0.312217536725895,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 29007.008728027344,
+            "draw_std": 12489.548274967648,
+            "mean_stderr": 137.99131686228705
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 4776.435607910156,
+            "draw_std": 136.06963911850582,
+            "mean_stderr": 1.5033713208484651
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 17.76544189453125,
+            "draw_std": 29.098796107188644,
+            "mean_stderr": 0.3214993133087156
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 0.2540283203125,
+            "draw_std": 0.30596029533741775,
+            "mean_stderr": 0.003380415618858233
+          }
+        },
+        "balanced4038": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2989263055148853,
+            0.5961444607125427,
+            0.8265007320644217
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "q16_cdf_rmse": 0.26153611700431706,
+          "q16": {
+            "population": 28903.86530014641,
+            "omissions_mean": 44106.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4776.158613958029,
+            "omissions_mean": 4774.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 17.636163982430453,
+            "omissions_mean": 5.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2545143972669595,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        }
+      },
+      "balanced4038_omitted_words": [
+        [
+          2498240930,
+          27771
+        ],
+        [
+          2508204180,
+          60441
+        ]
+      ],
+      "balanced4038_winners_sha256": "208ef46dcf0609d80caaa67b23943eeb292d68eb1418fff309ef6f21839401e9",
+      "archived_pcg": {
+        "single_omission_mean": 0.5111083984375,
+        "q16_omission_mean": 28701.882202148438
+      }
+    },
+    "71": {
+      "eligible": 3546,
+      "cap": 3544,
+      "omissions": 2,
+      "strata_counts": [
+        618,
+        622,
+        606,
+        674,
+        273,
+        273,
+        277,
+        203
+      ],
+      "exploratory_fixed_sorted_prefix": {
+        "depth_then_slot": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "q16_cdf_rmse": 0.35621266406796176,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 56364.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 5821.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 19.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "q16_then_slot": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q16_cdf_rmse": 0.5426298496339483,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 65484.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 4876.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 78.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        }
+      },
+      "expected_single": 0.5786802030456852,
+      "gates": {
+        "single_draw_floor_or_ceil": true,
+        "single_mean_close": true,
+        "q16_mean_close": true,
+        "cdf_vs_uniform": true
+      },
+      "summaries": {
+        "stock": {
+          "draws": 11,
+          "unique_omission_sets": 3,
+          "unique_omitted_slots": 6,
+          "omission_frequency_max": 6,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            11,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.13636363636363635,
+            0.22727272727272727,
+            0.6363636363636364
+          ],
+          "q16_cdf_rmse": 0.2968068141474255,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 40725.77272727273,
+            "draw_std": 10142.652628120059,
+            "mean_stderr": 3058.124831489667
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 4794.363636363636,
+            "draw_std": 210.7012200539698,
+            "mean_stderr": 63.528808162647685
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 221.4090909090909,
+            "draw_std": 30.061919570520825,
+            "mean_stderr": 9.06400979029632
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "incoming_prefix": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "q16_cdf_rmse": 0.2057476475979815,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 44453.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 4637.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 176.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "balanced": {
+          "draws": 8192,
+          "unique_omission_sets": 8160,
+          "unique_omitted_slots": 3514,
+          "omission_frequency_max": 13,
+          "single_mean_n": 0.5833740234375,
+          "single_mean_stderr": 0.005446929371410033,
+          "single_count_histogram": [
+            3413,
+            4779,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.2503662109375,
+            0.502685546875,
+            0.7471923828125
+          ],
+          "q16_cdf_rmse": 0.2964042600199682,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 32737.921752929688,
+            "draw_std": 10452.814838610406,
+            "mean_stderr": 115.48837898232476
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 4760.235900878906,
+            "draw_std": 158.90471567426647,
+            "mean_stderr": 1.7556656564967825
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 19.70111083984375,
+            "draw_std": 31.295840245725255,
+            "mean_stderr": 0.3457734509481749
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.29168701171875,
+            "draw_std": 0.24649988449076563,
+            "mean_stderr": 0.0027234646857050163
+          }
+        },
+        "uniform": {
+          "draws": 8192,
+          "unique_omission_sets": 8187,
+          "unique_omitted_slots": 3515,
+          "omission_frequency_max": 13,
+          "single_mean_n": 0.57177734375,
+          "single_mean_stderr": 0.007088276211001962,
+          "single_count_histogram": [
+            4191,
+            3318,
+            683
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.25079345703125,
+            0.5050048828125,
+            0.75018310546875
+          ],
+          "q16_cdf_rmse": 0.319953873064834,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 32741.124633789062,
+            "draw_std": 13199.813200773286,
+            "mean_stderr": 145.83870976035152
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 4754.579162597656,
+            "draw_std": 160.05181671820162,
+            "mean_stderr": 1.7683394522291687
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 20.39788818359375,
+            "draw_std": 31.99729685517635,
+            "mean_stderr": 0.3535235247802217
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.285888671875,
+            "draw_std": 0.3207787632462576,
+            "mean_stderr": 0.003544138105500981
+          }
+        },
+        "balanced4038": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 2,
+          "omission_frequency_max": 1,
+          "single_mean_n": 1.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            0,
+            1,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.2512690355329949,
+            0.5036661026508742,
+            0.7526790750141004
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "q16_cdf_rmse": 0.3514973237505207,
+          "q16": {
+            "population": 32662.833333333332,
+            "omissions_mean": 25796.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 4754.586012408347,
+            "omissions_mean": 4732.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 20.30738860688099,
+            "omissions_mean": 2.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2893401015228426,
+            "omissions_mean": 0.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        }
+      },
+      "balanced4038_omitted_words": [
+        [
+          2478842216,
+          30681
+        ],
+        [
+          2483086472,
+          86448
+        ]
+      ],
+      "balanced4038_winners_sha256": "b51ec5dd91b6390f0eda22f82fa6817b6b7edcb5a8fe692ae07d9353fe742a1a",
+      "archived_pcg": {
+        "single_omission_mean": 0.5740966796875,
+        "q16_omission_mean": 32647.95831298828
+      }
+    },
+    "713": {
+      "eligible": 3761,
+      "cap": 3753,
+      "omissions": 8,
+      "strata_counts": [
+        647,
+        696,
+        662,
+        724,
+        624,
+        408,
+        0,
+        0
+      ],
+      "exploratory_fixed_sorted_prefix": {
+        "depth_then_slot": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 8,
+          "omission_frequency_max": 1,
+          "single_mean_n": 1.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.25,
+            0.5,
+            0.75
+          ],
+          "q16_cdf_rmse": 0.09717179458503689,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 34791.875,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 4024.75,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 297.125,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.125,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "q16_then_slot": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 8,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q16_cdf_rmse": 0.6231709474421179,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 65423.375,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 3534.875,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 78.375,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        }
+      },
+      "expected_single": 2.1951608614730125,
+      "gates": {
+        "single_draw_floor_or_ceil": true,
+        "single_mean_close": true,
+        "q16_mean_close": true,
+        "cdf_vs_uniform": true
+      },
+      "summaries": {
+        "stock": {
+          "draws": 11,
+          "unique_omission_sets": 4,
+          "unique_omitted_slots": 11,
+          "omission_frequency_max": 11,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.125,
+            0.3522727272727273,
+            0.4772727272727273
+          ],
+          "q16_cdf_rmse": 0.2810688287022919,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 45022.079545454544,
+            "draw_std": 1994.0353146326333,
+            "mean_stderr": 601.2242688504292
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 3611.9772727272725,
+            "draw_std": 33.18024202358689,
+            "mean_stderr": 10.0042193859473
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 343.42045454545456,
+            "draw_std": 1.182582794613427,
+            "mean_stderr": 0.35656212847842367
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "incoming_prefix": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 8,
+          "omission_frequency_max": 1,
+          "single_mean_n": 0.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.125,
+            0.25,
+            0.375
+          ],
+          "q16_cdf_rmse": 0.35493031292455857,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 49214.875,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 3656.625,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 344.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        },
+        "balanced": {
+          "draws": 8192,
+          "unique_omission_sets": 8192,
+          "unique_omitted_slots": 3761,
+          "omission_frequency_max": 32,
+          "single_mean_n": 2.19677734375,
+          "single_mean_stderr": 0.004392487660066304,
+          "single_count_histogram": [
+            0,
+            0,
+            6580,
+            1612,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.34033203125,
+            0.6308746337890625,
+            0.80889892578125
+          ],
+          "q16_cdf_rmse": 0.06361012985797751,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 27895.79672241211,
+            "draw_std": 2790.3722358745936,
+            "mean_stderr": 30.829548906587398
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 3466.6507263183594,
+            "draw_std": 27.67176936877338,
+            "mean_stderr": 0.30573274637640385
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 26.96942138671875,
+            "draw_std": 22.421585762255127,
+            "mean_stderr": 0.24772586464759913
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.27117919921875,
+            "draw_std": 0.05336047186778336,
+            "mean_stderr": 0.0005895554922659939
+          }
+        },
+        "uniform": {
+          "draws": 8192,
+          "unique_omission_sets": 8192,
+          "unique_omitted_slots": 3761,
+          "omission_frequency_max": 32,
+          "single_mean_n": 2.2060546875,
+          "single_mean_stderr": 0.013890389220260944,
+          "single_count_histogram": [
+            599,
+            1921,
+            2499,
+            1930,
+            907,
+            286,
+            46,
+            3,
+            1
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.3399200439453125,
+            0.631866455078125,
+            0.805633544921875
+          ],
+          "q16_cdf_rmse": 0.15868128512100996,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 27959.446060180664,
+            "draw_std": 6584.853302668563,
+            "mean_stderr": 72.75303786618085
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 3467.2940368652344,
+            "draw_std": 27.72292420402698,
+            "mean_stderr": 0.3062979327966898
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 27.154373168945312,
+            "draw_std": 23.1988048152377,
+            "mean_stderr": 0.2563130031293392
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.272003173828125,
+            "draw_std": 0.1562754580500564,
+            "mean_stderr": 0.0017266161893785736
+          }
+        },
+        "balanced4038": {
+          "draws": 1,
+          "unique_omission_sets": 1,
+          "unique_omitted_slots": 8,
+          "omission_frequency_max": 1,
+          "single_mean_n": 2.0,
+          "single_mean_stderr": 0.0,
+          "single_count_histogram": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "q16_cdf_points": [
+            16384,
+            32768,
+            49152
+          ],
+          "q16_population_cdf": [
+            0.33794203669236905,
+            0.631480989098644,
+            0.8074980058495081
+          ],
+          "q16_mean_cdf": [
+            0.25,
+            0.625,
+            0.75
+          ],
+          "q16_cdf_rmse": 0.06077780766576125,
+          "q16": {
+            "population": 27951.29407072587,
+            "omissions_mean": 32103.5,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "depth": {
+            "population": 3466.830098378091,
+            "omissions_mean": 3420.0,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "bbox_area": {
+            "population": 26.85695293804839,
+            "omissions_mean": 54.125,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          },
+          "camera_star_proxy": {
+            "population": 0.2706726934325977,
+            "omissions_mean": 0.25,
+            "draw_std": 0.0,
+            "mean_stderr": 0.0
+          }
+        }
+      },
+      "balanced4038_omitted_words": [
+        [
+          1801980933,
+          16282
+        ],
+        [
+          1811944608,
+          27754
+        ],
+        [
+          1562903539,
+          16849
+        ],
+        [
+          1937768950,
+          39502
+        ],
+        [
+          1821904796,
+          60803
+        ],
+        [
+          1771569527,
+          63892
+        ],
+        [
+          1816714842,
+          78125
+        ],
+        [
+          1819865031,
+          84693
+        ]
+      ],
+      "balanced4038_winners_sha256": "d4ac78640d10f7066175052214835b91eadb360b7eecf3f8ee01a1d4d79ecfdc",
+      "archived_pcg": {
+        "single_omission_mean": 2.1953125,
+        "q16_omission_mean": 27869.00473022461
+      }
+    }
+  },
+  "tile_pairs": {
+    "41/71": {
+      "eligible": 1222,
+      "stock": {
+        "mean": 0.5454545454545454,
+        "nonzero": 4,
+        "draws": 11
+      },
+      "incoming_prefix": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 1
+      },
+      "balanced": {
+        "mean": 0.1483154296875,
+        "nonzero": 1169,
+        "draws": 8192
+      },
+      "uniform": {
+        "mean": 0.0003662109375,
+        "nonzero": 3,
+        "draws": 8192
+      },
+      "balanced4038": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 1
+      }
+    },
+    "41/713": {
+      "eligible": 0,
+      "stock": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 11
+      },
+      "incoming_prefix": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 1
+      },
+      "balanced": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 8192
+      },
+      "uniform": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 8192
+      },
+      "balanced4038": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 1
+      }
+    },
+    "71/713": {
+      "eligible": 0,
+      "stock": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 11
+      },
+      "incoming_prefix": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 1
+      },
+      "balanced": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 8192
+      },
+      "uniform": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 8192
+      },
+      "balanced4038": {
+        "mean": 0.0,
+        "nonzero": 0,
+        "draws": 1
+      }
+    }
+  },
+  "prior_native_recovery": {
+    "bands": [
+      "hst.acs.f814w",
+      "hst.wfc3.f657n",
+      "hst.wfc3.f555w"
+    ],
+    "selected_raster_sha256": "4538f9b257f9ee0fdf7e6ec8b8414191a5e99a1fc04dd95f0a3d4fb54aca8e4c",
+    "selected_arenas_sha256": "b92493714696317a740a61a1b5d2a45b0fa7e433c39d5535a474136820143caf",
+    "previous_candidate_only": {
+      "ordinary-before": {
+        "relative_l1": [
+          7.302273545085583e-05,
+          6.469370227642476e-05,
+          5.323100626696348e-05
+        ],
+        "relative_flux": [
+          -7.103721837663144e-05,
+          -6.311382139662487e-05,
+          -5.2761094278113506e-05
+        ],
+        "changed_tiles": [
+          41,
+          71,
+          713
+        ]
+      },
+      "ordinary-after": {
+        "relative_l1": [
+          7.25781004816176e-05,
+          6.439896499408871e-05,
+          5.305576865641407e-05
+        ],
+        "relative_flux": [
+          -7.007514678356539e-05,
+          -6.222963877182487e-05,
+          -5.2002863138027084e-05
+        ],
+        "changed_tiles": [
+          41,
+          71,
+          713
+        ]
+      },
+      "observation-mismatch": {
+        "relative_l1": [
+          7.33766676783902e-05,
+          6.50298798588414e-05,
+          5.352841888774007e-05
+        ],
+        "relative_flux": [
+          -7.138410805107782e-05,
+          -6.342774125168613e-05,
+          -5.302341413759711e-05
+        ],
+        "changed_tiles": [
+          41,
+          71,
+          713
+        ]
+      }
+    },
+    "stock_max_pair_l1_from_verified_bytes": [
+      5.946606071096362e-06,
+      4.133584966255761e-06,
+      3.4263303489394037e-06
+    ],
+    "stock_recalculated_pair_count": 55
+  }
+}

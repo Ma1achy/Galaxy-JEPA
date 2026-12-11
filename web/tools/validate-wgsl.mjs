@@ -35,7 +35,15 @@ const EXPECTED_STRUCT_SIZES = {
   RosseSample: 32,
 };
 
-const files = collectWgsl(shadersRoot);
+const args = process.argv.slice(2);
+if (args.some((arg) => arg.startsWith('-') && arg !== '--native')) {
+  console.error('Usage: node tools/validate-wgsl.mjs [--native] [shader.wgsl ...]');
+  process.exit(2);
+}
+const requestedFiles = args.filter((arg) => arg !== '--native');
+const files = requestedFiles.length ? requestedFiles.map((file) => path.resolve(file)) : collectWgsl(shadersRoot);
+const native = args.includes('--native');
+const modules = [];
 let failed = 0;
 for (const f of files) {
   const rel = path.relative(shadersRoot, f);
@@ -54,10 +62,65 @@ for (const f of files) {
       ...reflect.entry.vertex.map((e) => `vertex:${e.name}`),
       ...reflect.entry.fragment.map((e) => `fragment:${e.name}`),
     ];
+    if (native) modules.push({ label: rel, code });
     console.log(`OK  ${rel}  [${eps.join(', ') || 'library'}]`);
   } catch (err) {
     failed++;
     console.error(`ERR ${rel}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+if (native && modules.length) {
+  const { chromium } = await import('@playwright/test');
+  const browser = await chromium.launch({
+    channel: 'chrome',
+    headless: true,
+    timeout: 30_000,
+    args: ['--enable-unsafe-webgpu', '--ignore-gpu-blocklist'],
+  });
+  let deadline;
+  try {
+    const page = await browser.newPage();
+    const url = 'http://localhost/shader-validation';
+    await page.route(url, (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }));
+    await page.goto(url);
+    const compilationCheck = page.evaluate(async (sources) => {
+      const adapter = await navigator.gpu?.requestAdapter();
+      if (!adapter) throw new Error('No WebGPU adapter available for native shader validation');
+      const device = await adapter.requestDevice();
+      try {
+        const results = [];
+        for (const { label, code } of sources) {
+          device.pushErrorScope('validation');
+          const module = device.createShaderModule({ label, code });
+          const compilation = await module.getCompilationInfo();
+          const validationError = await device.popErrorScope();
+          const errors = compilation.messages
+            .filter((message) => message.type === 'error')
+            .map((message) => `${message.lineNum}:${message.linePos} ${message.message}`);
+          if (!errors.length && validationError) errors.push(validationError.message);
+          results.push({ label, errors });
+        }
+        return results;
+      } finally {
+        device.destroy();
+      }
+    }, modules);
+    const timeout = new Promise((_, reject) => {
+      deadline = setTimeout(() => reject(new Error('Native shader validation timed out after 30 seconds')), 30_000);
+    });
+    const report = await Promise.race([compilationCheck, timeout]);
+    for (const { label, errors } of report) {
+      if (errors.length) {
+        failed++;
+        for (const error of errors) console.error(`ERR native ${label}: ${error}`);
+      } else {
+        console.log(`OK  native ${label}`);
+      }
+    }
+  } finally {
+    clearTimeout(deadline);
+    await browser.close();
   }
 }
 
