@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ALMA00000004",
+    "filename": "Antennae_North.CO3_2Line.Clean.pcal1.image.mom0.fits",
+    "band": "Band7",
+    "dimensions": "500x500x1x1",
+    "pixel_scale_arcsec": 0.13,
+    "registered_date": "2012-04-27",
+    "catalogue_file_type": "IMAGE",
+    "catalogue_nominal_reference_frequency_ghz": "344.025 -- 344.037",
+    "archive_polygon_icrs_deg": [
+      [
+        180.4802,
+        -18.87650000000002
+      ],
+      [
+        180.4802,
+        -18.85850000000002
+      ],
+      [
+        180.46110000000007,
+        -18.85850000000002
+      ],
+      [
+        180.46110000000007,
+        -18.87650000000002
+      ]
+    ]
+  },
+  {
+    "id": "ALMA00000009",
+    "filename": "Antennae_South.CO3_2Line.Clean.pcal1.image.mom0.fits",
+    "band": "Band7",
+    "dimensions": "750x750x1x1",
+    "pixel_scale_arcsec": 0.13,
+    "registered_date": "2012-04-27",
+    "catalogue_file_type": "IMAGE",
+    "catalogue_nominal_reference_frequency_ghz": "344.268 -- 344.279",
+    "archive_polygon_icrs_deg": [
+      [
+        180.48939999999982,
+        -18.899099999999983
+      ],
+      [
+        180.48939999999982,
+        -18.872000000000007
+      ],
+      [
+        180.46079999999984,
+        -18.872000000000007
+      ],
+      [
+        180.46079999999984,
+        -18.899099999999983
+      ]
+    ]
+  },
+  {
+    "id": "ALMA00000053",
+    "filename": "Antennae_North.CO2_1Line.Clean.image.mom0.fits",
+    "band": "Band6",
+    "dimensions": "300x300x1x1",
+    "pixel_scale_arcsec": 0.3,
+    "registered_date": "2012-05-02",
+    "catalogue_file_type": "IMAGE",
+    "catalogue_nominal_reference_frequency_ghz": "229.377 -- 229.392",
+    "archive_polygon_icrs_deg": [
+      [
+        180.4838999999998,
+        -18.879999999999978
+      ],
+      [
+        180.4838999999998,
+        -18.85500000000001
+      ],
+      [
+        180.45750000000015,
+        -18.85500000000001
+      ],
+      [
+        180.45750000000015,
+        -18.879999999999978
+      ]
+    ]
+  },
+  {
+    "id": "ALMA00000057",
+    "filename": "Antennae_South.CO2_1Line.Clean.image.mom0.fits",
+    "band": "Band6",
+    "dimensions": "400x400x1x1",
+    "pixel_scale_arcsec": 0.3,
+    "registered_date": "2012-05-02",
+    "catalogue_file_type": "IMAGE",
+    "catalogue_nominal_reference_frequency_ghz": "229.515 -- 229.531",
+    "archive_polygon_icrs_deg": [
+      [
+        180.49270000000004,
+        -18.90219999999999
+      ],
+      [
+        180.49270000000004,
+        -18.8689
+      ],
+      [
+        180.45750000000015,
+        -18.8689
+      ],
+      [
+        180.45750000000015,
+        -18.90219999999999
+      ]
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+Pinned source EXP-0284 identifier-recovery web, unchanged native WGSL plus captured fixture and archive CPU hashes.
+Adapted gas-sheet-continuity.patch is the exact archived 434b1b87e0631d11320945fa940ea54e5270b6dd6fb89bb32f4bc0c2693bf8ad source patch.
+Unchanged historical postimage prefixes matched: fractal-dust.ts 9d95e2b and hii-nebulae.ts 03e684f.
+Pinned adapted postimages before opting in: merger-sim.ts 8669b97b (corrected timing), camera-starfield.ts 5f95d6bf, star-clusters.ts e0d0aa09.
+Unflagged exact patch active output and combined opt-in output compare byte-for-byte on pinned times 0 and 10.
+Historical test crossings do not straddle in the pinned producer, including an attempted analytical remapping. CPU witness records new independently bracketed crossings without modifying thresholds.

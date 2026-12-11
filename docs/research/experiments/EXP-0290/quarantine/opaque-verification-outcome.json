@@ -1,0 +1,11 @@
+{
+  "approved_entrypoint": "verify_completed.py",
+  "exit_code": 1,
+  "failure_stage": "validate_grid",
+  "failure_type": "ValueError",
+  "failure_text": "member does not cover all intended circle pixel centres",
+  "archive_sha256": "6d97ad7a05b14904989610dcf54b599a0f69dc49c14578f07dd139beae48e5b5",
+  "completed_member_results": false,
+  "archive_science_eligibility": false,
+  "science_samples_interpreted": 0
+}

@@ -1,0 +1,43 @@
+
+ RUN  v3.2.7 /private/tmp/rosse-exp0294.0ZU494/web
+
+ ❯ tests/unit/merger-gas-sheet.test.ts (5 tests | 2 failed) 687ms
+   ✓ Bound merger gas sheet sampling > removes the radial comb in quiescent gas at the initial snapshot  662ms
+   ✓ Bound merger gas sheet sampling > preserves the original chords and points for shocks and disrupted cells 9ms
+   × Bound merger gas sheet sampling > adds continuous displacement across the captured scrub crossing at 2.957567835 8ms
+     → expected 0.0000062267878707919085 to be less than 0
+   × Bound merger gas sheet sampling > adds continuous displacement across the captured scrub crossing at 3.230687666 5ms
+     → expected 0.000011688878213853558 to be less than 0
+   ✓ Bound merger gas sheet sampling > samples both sides of an interior band from the same centre chord 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/merger-gas-sheet.test.ts > Bound merger gas sheet sampling > adds continuous displacement across the captured scrub crossing at 2.957567835
+AssertionError: expected 0.0000062267878707919085 to be less than 0
+ ❯ tests/unit/merger-gas-sheet.test.ts:74:56
+     72|     const before = early.gasTracers[iCross]!.segLen / early.scaleFacto…
+     73|     const after = late.gasTracers[iCross]!.segLen / late.scaleFactor;
+     74|     expect((before - threshold) * (after - threshold)).toBeLessThan(0);
+       |                                                        ^
+     75|
+     76|     function displacement(state: typeof early): [number, number, numbe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/merger-gas-sheet.test.ts > Bound merger gas sheet sampling > adds continuous displacement across the captured scrub crossing at 3.230687666
+AssertionError: expected 0.000011688878213853558 to be less than 0
+ ❯ tests/unit/merger-gas-sheet.test.ts:74:56
+     72|     const before = early.gasTracers[iCross]!.segLen / early.scaleFacto…
+     73|     const after = late.gasTracers[iCross]!.segLen / late.scaleFactor;
+     74|     expect((before - threshold) * (after - threshold)).toBeLessThan(0);
+       |                                                        ^
+     75|
+     76|     function displacement(state: typeof early): [number, number, numbe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  12:14:49
+   Duration  1.04s (transform 154ms, setup 0ms, collect 192ms, tests 687ms, environment 0ms, prepare 35ms)

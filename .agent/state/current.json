@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0294",
+  "experiment": "EXP-0296",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3067,13 +3067,13 @@
     {
       "id": "design-bounded-arp-read-timeout-recovery",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "stage-single-arp-native-window-zip"
       ],
       "action": "Investigate exact single-response recovery after a pre-header timeout and test strict absolute deadlines offline before independent review.",
       "artifacts": [
-        "docs/research/experiments/EXP-0287/README.md"
+        "docs/research/experiments/EXP-0290/README.md"
       ]
     },
     {
@@ -3103,26 +3103,61 @@
     {
       "id": "admit-resolved-antennae-co-structure",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-merger-optical-peak-repeatability"
       ],
       "action": "Verify exact available public Antennae molecular line products, scope and matched spatial-transfer limits before staged science use.",
       "artifacts": [
-        "docs/research/experiments/EXP-0258/README.md",
-        "docs/research/experiments/EXP-0291/README.md"
+        "docs/research/experiments/EXP-0293/README.md"
       ]
     },
     {
       "id": "render-held-gas-sheet-opacity-controls",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "distinguish-annular-render-and-physical-causes"
       ],
       "action": "Port and independently gate the archived tapered source treatment on the pinned annular fixture with unchanged native camera, plus a scoped dust-only control if available.",
       "artifacts": [
-        "docs/research/experiments/EXP-0291/README.md"
+        "docs/research/experiments/EXP-0294/README.md"
+      ]
+    },
+    {
+      "id": "explain-native-dust-placement-flux-redistribution",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "render-held-gas-sheet-opacity-controls"
+      ],
+      "action": "Assess the masked flux reduction under fixed intrinsic budgets using controlled transport cases.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0294/README.md"
+      ]
+    },
+    {
+      "id": "render-held-gas-sheet-emitter-factorial",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "render-held-gas-sheet-opacity-controls"
+      ],
+      "action": "Isolate moving emitters with exact legacy dust. Include central collar and signed inter-ring inversion alongside RMS.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0294/README.md"
+      ]
+    },
+    {
+      "id": "qualify-north-antennae-co-headers",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "admit-resolved-antennae-co-structure"
+      ],
+      "action": "Independently review exact small North object header qualification. Confirm physical WCS and original scope before any scientific use.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0293/README.md"
       ]
     }
   ]

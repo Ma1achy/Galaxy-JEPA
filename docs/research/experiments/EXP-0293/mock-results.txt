@@ -1,0 +1,7 @@
+valid mock header, beam, units and full sky extent passed
+wrong layout rejected
+shifted WCS rejected
+pixel scale rejected
+wrong integrated unit rejected
+wrong rest frequency rejected
+truncated header rejected

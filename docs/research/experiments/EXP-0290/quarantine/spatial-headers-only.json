@@ -1,0 +1,85 @@
+{
+  "archive_sha256": "6d97ad7a05b14904989610dcf54b599a0f69dc49c14578f07dd139beae48e5b5",
+  "intended_circle_centres": 31431,
+  "intended_circle_native_xy_bbox_half_open": [
+    93,
+    134,
+    293,
+    334
+  ],
+  "members": {
+    "ADP.2017-06-13T09:14:28.967_cut0.fits": {
+      "data_native_xy_bbox_half_open": [
+        93,
+        133,
+        293,
+        333
+      ],
+      "spatial_native_alignment_max_error_px": 7.712799288128735e-10,
+      "missing_intended_circle_centres": 18,
+      "missing_y_native_range_inclusive": [
+        333,
+        333
+      ],
+      "missing_y_distinct_rows": 1,
+      "inside_predeclared_transport_xy": true,
+      "missing_x_native_range_inclusive": [
+        184,
+        201
+      ],
+      "primary_data_header_bytes_inflated": 115200,
+      "primary_header_sha256": "dea915ef4dc087dafb09065f15691f1bdf540c9a9419c6493040c87bfd38370e",
+      "data_header_sha256": "9af27ba5244bb2e079c6e6a80990fafabb3a93b461de87d6eb3187b00dbbcea4"
+    },
+    "ADP.2017-06-13T09:14:28.967_cut1.fits": {
+      "data_native_xy_bbox_half_open": [
+        186,
+        266,
+        386,
+        466
+      ],
+      "spatial_native_alignment_max_error_px": 5.71731106902007e-10,
+      "missing_intended_circle_centres": 26248,
+      "missing_y_native_range_inclusive": [
+        134,
+        333
+      ],
+      "missing_y_distinct_rows": 200,
+      "inside_predeclared_transport_xy": false,
+      "missing_x_native_range_inclusive": [
+        93,
+        292
+      ],
+      "primary_data_header_bytes_inflated": 115200,
+      "primary_header_sha256": "d49afbe10cc7d6b9ba8ed36986806d56a7c9f58ca8973489104a5e04c65ef17e",
+      "data_header_sha256": "7957cf8ef88c7f5359625852df978093b152c4bac7e4b4495176db3e5c28afee"
+    },
+    "ADP.2017-06-13T09:14:28.967_cut2.fits": {
+      "data_native_xy_bbox_half_open": [
+        279,
+        399,
+        479,
+        599
+      ],
+      "spatial_native_alignment_max_error_px": 5.472884367918596e-10,
+      "missing_intended_circle_centres": 31431,
+      "missing_y_native_range_inclusive": [
+        134,
+        333
+      ],
+      "missing_y_distinct_rows": 200,
+      "inside_predeclared_transport_xy": false,
+      "missing_x_native_range_inclusive": [
+        93,
+        292
+      ],
+      "primary_data_header_bytes_inflated": 115200,
+      "primary_header_sha256": "b98ee56db1ca0adf56b58cf9e056292e3bf3b3d32fb31ceea75dc5ce1283d258",
+      "data_header_sha256": "76f46fd91b16f52bce9732bb86f87b16807048dbcb403924f80b9e347ff528b2"
+    }
+  },
+  "extent_gate_failed": true,
+  "science_payload_bytes_decompressed_by_this_diagnostic": 0,
+  "science_samples_interpreted": 0,
+  "spectral_variance_and_parent_checks_not_claimed": true
+}

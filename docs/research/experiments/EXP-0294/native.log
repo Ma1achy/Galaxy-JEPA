@@ -1,0 +1,36 @@
+web/src/photometric/types.ts: OK
+web/src/photometric/renderer.ts: OK
+web/src/photometric/sim/merger-sim.ts: OK
+web/src/photometric/subsystems/camera-starfield.ts: OK
+web/src/photometric/subsystems/fractal-dust.ts: OK
+web/src/photometric/subsystems/hii-nebulae.ts: OK
+web/src/photometric/subsystems/star-clusters.ts: OK
+web/dist/index.html: OK
+web/dist/assets/index-BWaU_QmH.js: OK
+web/dist/assets/lod-worker-CRQU-IW5.js: OK
+web/src/shaders/photometric/auto-exposure-hist.wgsl: OK
+web/src/shaders/photometric/bake-turbulence-3d.wgsl: OK
+web/src/shaders/photometric/bilateral-godrays.wgsl: OK
+web/src/shaders/photometric/inherited-overflow-observer.wgsl: OK
+web/src/shaders/photometric/inherited-overflow-replay.wgsl: OK
+web/src/shaders/photometric/inherited-tile-overlap.wgsl: OK
+web/src/shaders/photometric/precompute-splat-lighting.wgsl: OK
+web/src/shaders/photometric/resolve-ext-volume.wgsl: OK
+web/src/shaders/photometric/sky-and-lensing.wgsl: OK
+web/src/shaders/photometric/specials/splats-to-samples.wgsl: OK
+web/src/shaders/photometric/splat-ext-volume.wgsl: OK
+web/src/shaders/photometric/splat-lod.wgsl: OK
+web/src/shaders/photometric/splat-types.wgsl: OK
+web/src/shaders/photometric/tile-cull-count.wgsl: OK
+web/src/shaders/photometric/tile-prefix-scatter.wgsl: OK
+web/src/shaders/photometric/tile-radiative-raster.wgsl: OK
+web/src/shaders/photometric/tile-sort.wgsl: OK
+web/src/shaders/photometric/volumetric-godrays.wgsl: OK
+off 40373b7b2a5b655d59e288a375112f394fb56a0c31f8a2a10f01daab38a9bad5 41,71,713
+combined 8e966f96f5bcddd6e24077d3b20fa5d8e04d608cd7b4ddd2044cf1aaa595416a 41,69,71
+dust-only fb3a5f9ec7737a182b3ef4c00f3e959d00ec1da5f0ddc45a81f1de93f76f9a0e 41,69,71,713
+dust-only-repeat 7062b706cf85677fba9515d541442e77f080b0c30ece563090d065df4c8c3aa3 41,69,71,713
+combined-repeat c9396544d8dbd346d705898f80c6520f19ca5b40fd079976b2d48ec733e3f0a5 41,69,71
+restore 5bab1fbf8218575f2130475cad8a414d86349330ddaef545351263a3b0dda1b8 41,71,713
+active-off 663901a026bfe30294e645bd42d03315c0a41bc351860c37b9e249cbb428a8d8 318,408
+active-on 48f0c0a6962c56f568ec30caf0bb311d310c24ff404f70935cd448cdc871c0e6 318,408

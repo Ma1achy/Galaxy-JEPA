@@ -1,0 +1,33 @@
+{
+  "science_bytes_read": 0,
+  "tap": {
+    "endpoint": "https://almascience.eso.org/tap/sync",
+    "params": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv"
+    },
+    "queries": {
+      "2011.0.00003.SV": "SELECT TOP 40 proposal_id,target_name,obs_id,obs_publisher_did,member_ous_uid,s_ra,s_dec,s_fov,s_resolution,s_region,em_min,em_max,data_rights,access_format,access_url FROM ivoa.obscore WHERE proposal_id='2011.0.00003.SV' AND 1=CONTAINS(POINT('ICRS',s_ra,s_dec),CIRCLE('ICRS',180.475,-18.875,0.06)) ORDER BY s_ra,s_dec,obs_id",
+      "2018.1.00272.S": "SELECT TOP 40 proposal_id,target_name,obs_id,obs_publisher_did,member_ous_uid,s_ra,s_dec,s_fov,s_resolution,s_region,em_min,em_max,data_rights,access_format,access_url FROM ivoa.obscore WHERE proposal_id='2018.1.00272.S' AND 1=CONTAINS(POINT('ICRS',s_ra,s_dec),CIRCLE('ICRS',180.475,-18.875,0.06)) ORDER BY s_ra,s_dec,obs_id"
+    },
+    "matched_target_scoped_rows": {
+      "2011.0.00003.SV": 4,
+      "2018.1.00272.S": 32
+    }
+  },
+  "datalink": {
+    "endpoint": "https://almascience.eso.org/datalink/sync",
+    "query_parameter": "ID",
+    "members": {
+      "uid://A002/X1fd4e7/X650": "SV south",
+      "uid://A002/X1fd4e7/X652": "SV north",
+      "uid://A001/X133d/X96f": "Cycle 6 12m extended, CO(2\u20131) SPW25",
+      "uid://A001/X133d/X971": "Cycle 6 12m compact, CO(2\u20131) SPW25",
+      "uid://A001/X133d/X973": "Cycle 6 ACA, CO(2\u20131) SPW16",
+      "uid://A001/X133d/X975": "Cycle 6 total power, CO(2\u20131) SPW17"
+    },
+    "result": "HTTP 200 on each. Dataset packaging linked. No matched combined paper derivative or bounded cutout service advertised in these scoped rows."
+  },
+  "jvo": "https://jvo.nao.ac.jp/portal/alma/sv.do?action=target.info&target=Antennae_Galaxies&orderBy=dataset_id&order=desc&limit=20&offset=0&showAll=false"
+}
