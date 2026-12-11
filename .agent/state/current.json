@@ -270,6 +270,26 @@
       "artifacts": [
         "docs/research/experiments/EXP-0030.md"
       ]
+    },
+    {
+      "id": "audit-spiral-arm-regularity",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [],
+      "action": "Review fixed user visual fixtures and actual canonical arm, diffuse stellar and star formation paths. Measure radial pitch and width, branch and interarm contrast in matched resolved DEV observations and in physical and instrument-forwarded controls before editing generation.",
+      "artifacts": [
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
+      ]
+    },
+    {
+      "id": "recover-longitudinal-render-settings",
+      "role": "research-record",
+      "status": "pending",
+      "after": [],
+      "action": "Recover independently evidenced camera and scene configurations for the seven immutable user PNG captures if companion state exists. Preserve future exact setting sidecars in the existing capture workflow and keep seed-only replays explicitly approximate.",
+      "artifacts": [
+        "docs/research/benchmarks/rosse-user-2026-12-11.json"
+      ]
     }
   ]
 }

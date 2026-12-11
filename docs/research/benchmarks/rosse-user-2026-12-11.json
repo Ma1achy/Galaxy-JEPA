@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "id": "rosse-user-2026-12-11",
+  "cohort": "longitudinal synthetic DEV",
+  "source": "Seven matching same-stem canvas PNG downloads in the local Downloads directory",
+  "images": [
+    {
+      "id": "galaxy-jepa-s0-v4-69366",
+      "requested_image": "galaxy-jepa-s0-v4-69366.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-69366.png",
+      "sha256": "f3625563cd5daedd088cd0031bd9e06446a3e416d6f255cea4e25c73c68c0c79",
+      "bytes": 3388162,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 69366,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    },
+    {
+      "id": "galaxy-jepa-s0-v4-45130",
+      "requested_image": "galaxy-jepa-s0-v4-45130.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-45130.png",
+      "sha256": "c4a9c717e1175bc00f80b7f61a8b683e921e7cbef8c33e7f933ab46c340cb856",
+      "bytes": 3358208,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 45130,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    },
+    {
+      "id": "galaxy-jepa-s0-v4-50569",
+      "requested_image": "galaxy-jepa-s0-v4-50569.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-50569.png",
+      "sha256": "e14049c0ce18e0db0ba136b2bfe914e13c665b58ab584f5e4683f6ec849a5c62",
+      "bytes": 3420490,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 50569,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    },
+    {
+      "id": "galaxy-jepa-s0-v4-71839",
+      "requested_image": "galaxy-jepa-s0-v4-71839.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-71839.png",
+      "sha256": "aa0548a43f077777072a1f67b4e725f56aed4cb82d6bc75162c4bfe965346da8",
+      "bytes": 3422916,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 71839,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    },
+    {
+      "id": "galaxy-jepa-s0-v4-34470",
+      "requested_image": "galaxy-jepa-s0-v4-34470.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-34470.png",
+      "sha256": "526cc1281239ef1984483919d7e19970167b56cd7d2544d27e234c6e66ed85ad",
+      "bytes": 3417161,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 34470,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    },
+    {
+      "id": "galaxy-jepa-s0-v4-69837",
+      "requested_image": "galaxy-jepa-s0-v4-69837.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-69837.png",
+      "sha256": "9739bcfd0378dcf457b7c069aa423ecb95f9730fbecf6a7e0efa55bd79d527b2",
+      "bytes": 3378316,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 69837,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    },
+    {
+      "id": "galaxy-jepa-s0-v4-40216",
+      "requested_image": "galaxy-jepa-s0-v4-40216.webp",
+      "available_original": "datasets/splat_realism_bench/longitudinal/rosse_user_2026-12-11/originals/galaxy-jepa-s0-v4-40216.png",
+      "sha256": "b25046216b2bed2097bfd7557ab587ca53d4c8d36ae9ee5f1df1b6e50171f8b5",
+      "bytes": 3404976,
+      "size_px": [
+        1512,
+        859
+      ],
+      "format": "PNG",
+      "pixel_mode": "RGBA",
+      "embedded_metadata_keys": [
+        "exif",
+        "srgb"
+      ],
+      "seed_from_filename": 40216,
+      "generator_commit": null,
+      "physical_parameters": null,
+      "camera": null,
+      "instrument": null,
+      "wavelengths": null,
+      "feature_flags": null,
+      "performance": null,
+      "exact_replay_status": "unverified"
+    }
+  ]
+}
