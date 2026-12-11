@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0103",
+  "experiment": "EXP-0105",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1035,7 +1035,7 @@
     {
       "id": "attribute-residual-native-knots",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-native-point-source-attribution",
         "test-local-young-light-redistribution"
@@ -1043,7 +1043,21 @@
       "action": "Trace residual macro H II and young-cluster emission in the same native raster at fixed visibility and opacity. Require a stable parent/child representation assignment, exact restored frames and line/continuum comparisons before changing source geometry.",
       "artifacts": [
         "docs/research/experiments/EXP-0098.md",
-        "docs/research/experiments/EXP-0100.md"
+        "docs/research/experiments/EXP-0100.md",
+        "docs/research/experiments/EXP-0103.md"
+      ]
+    },
+    {
+      "id": "audit-young-cluster-luminosity-footprints",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "attribute-residual-native-knots"
+      ],
+      "action": "Audit young-cluster source luminosities, age and footprint against independent resolved measurements. Separate individual clusters, aggregate stellar associations and H II emission. Propose a flux-conserving controlled candidate with matched recovery and optical transport checks.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0103.md",
+        "docs/research/experiments/EXP-0099.md"
       ]
     }
   ]
