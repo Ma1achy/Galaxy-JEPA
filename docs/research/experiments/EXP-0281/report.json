@@ -1,0 +1,54 @@
+{
+  "public_archive_publisher_id": "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967",
+  "native_windows_half_open": {
+    "blue": [
+      1517,
+      1542
+    ],
+    "line": [
+      1565,
+      1624
+    ],
+    "red": [
+      1649,
+      1673
+    ]
+  },
+  "admitted_native_channels_if_future_scope_checks_clear": 108,
+  "contiguous_envelope_channels": 156,
+  "outside_windows_in_envelope": 48,
+  "observed_blue_footprint_npix_only": 40000,
+  "xy_bound_npix": 42436,
+  "raw_expected_bytes_two_planes_if_same_xy_as_prior_blue": 34560000,
+  "locked_raw_sample_ceiling": 36664704,
+  "frozen_absolute_upper_sample_bytes": 41943040,
+  "raw_envelope_bytes_at_prior_blue_xy": 49920000,
+  "raw_envelope_bytes_at_guarded_rectangle_xy": 52960128,
+  "sum_of_three_previous_head_bytes": 35890560,
+  "head_replies": {
+    "blue-line-red": {
+      "strict_http_metadata": false,
+      "status": null,
+      "error_class": "ReadTimeout",
+      "filename_type_from_http_only": null,
+      "total_bytes": null,
+      "matching_preexisting_single_band": [],
+      "insufficient_for_all_exact_windows_at_prior_spatial_shape": null,
+      "difference_from_sum_of_three_preexisting_lengths": null
+    },
+    "red-line-blue": {
+      "strict_http_metadata": true,
+      "status": 206,
+      "error_class": null,
+      "filename_type_from_http_only": "zip-label",
+      "total_bytes": 35896565,
+      "matching_preexisting_single_band": [],
+      "insufficient_for_all_exact_windows_at_prior_spatial_shape": false,
+      "difference_from_sum_of_three_preexisting_lengths": 6005
+    }
+  },
+  "single_response_zip_advertised": true,
+  "exact_requested_zip_qualified": false,
+  "science_access_allowed_by_this_design": false,
+  "science_bytes_read": 0
+}

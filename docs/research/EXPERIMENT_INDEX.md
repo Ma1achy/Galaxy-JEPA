@@ -279,6 +279,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0278 | Coupled moving-contact scope and operation caps. | The next-coarser tier passes numerical labels. The tightest tier exhausts its budget on two four-body workloads and finite slot-order sensitivity remains. [Report](experiments/EXP-0278/README.md) |
 | EXP-0279 | Arp 256 SODA single-response ZIP metadata. | One response can advertise a gapped band bundle below the size cap. Exact member WCS, authorized channel windows and detector support remain pending. [Report](experiments/EXP-0279/README.md) |
 | EXP-0280 | Held inherited gas-state quadratic-force test. | Accurate reciprocal quadratic forces fail the work gate across all 192 actual synthetic frozen-state comparisons. [Report](experiments/EXP-0280/README.md) |
+| EXP-0281 | Arp 256 SODA native spectrum-bound prediction. | Four HEAD templates support numeric-air bounds. Exact member channels and scientific validity remain unverified. [Report](experiments/EXP-0281/README.md) |
+| EXP-0282 | Exact broad-phase certification for moving gas contacts. | Preserves exact results under the tested solver and budget, saves mixed CPU time and adds dense overhead. [Report](experiments/EXP-0282/README.md) |
 
 ## Other negative or invalid results from the takeover
 

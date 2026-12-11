@@ -1,0 +1,89 @@
+{
+  "metadata_bytes": 123840,
+  "science_bytes": 0,
+  "counts": {
+    "PRIMARY": 38,
+    "DATA": 2,
+    "STAT": 2,
+    "PRIMARY repeat": 1
+  },
+  "first_byte_zero_receipt": {
+    "kind": "PRIMARY",
+    "range": [
+      0,
+      2879
+    ],
+    "bytes_read": 2880,
+    "header_attempt": true,
+    "status": 206,
+    "headers": {
+      "content-range": "bytes 0-2879/8760960",
+      "content-disposition": "attachment; filename=\"ADP.2017-06-13T09:14:28.967_cut0.fits\"",
+      "content-length": "2880",
+      "content-type": "application/octet-stream"
+    },
+    "sha256": "7e02ddbda4887b0d71120923c027f46ef354577cf39d499c99474df358c3b55f"
+  },
+  "failed_repeat_byte_zero_receipt": {
+    "kind": "PRIMARY repeat",
+    "range": [
+      0,
+      2879
+    ],
+    "bytes_read": 2880,
+    "header_attempt": true,
+    "status": 206,
+    "headers": {
+      "content-range": "bytes 0-2879/8760960",
+      "content-disposition": "attachment; filename=\"ADP.2017-06-13T09:14:28.967_cut0.fits\"",
+      "content-length": "2880",
+      "content-type": "application/octet-stream"
+    },
+    "sha256": "fab6ef5ff34dbb7072cdaf636c29ecba780b59171684f059bef67a751821563b"
+  },
+  "first_byte_zero_card_samples": {
+    "DATE": "DATE    = '2026-12-11T11:43:20' / file creation date (YYYY-MM-DDThh:mm:ss UT)",
+    "CHECKSUM": "CHECKSUM= '7AaKA7ZH0AaH77WH'   / HDU checksum updated 2026-12-11T11:43:20",
+    "DATASUM": "DATASUM = '0       '           / data unit checksum updated 2026-12-11T11:43:20",
+    "DATE-OBS": "DATE-OBS= '2016-08-24T06:32:34.531' / Observing date",
+    "ARCFILE": "ARCFILE = 'ADP.2017-06-13T09:14:28.967.fits' / Archive File Name",
+    "DATAMD5": "DATAMD5 = 'Not computed'       / MD5 checksum"
+  },
+  "failed_repeat_raw_preserved": false,
+  "identified_differing_cards": null,
+  "cutout_generation_cards_explain_diff": "untested hypothesis",
+  "datalink_main": {
+    "ID": "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967",
+    "access_url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-06-13T09:14:28.967",
+    "service_def": null,
+    "error_message": null,
+    "semantics": "#this",
+    "description": "Requested file",
+    "content_type": "application/fits",
+    "content_length": "4479137280",
+    "eso_origfile": "MU_SCBD_1340048_2016-08-24T06:32:34.531_WFM-NOAO-N_OBJ.fits",
+    "eso_category": "SCIENCE.CUBE.IFS",
+    "eso_datalink": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967"
+  },
+  "datalink_cutout": {
+    "ID": "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967",
+    "access_url": null,
+    "service_def": "ADP.2017-06-13T09:14:28.967_soda",
+    "error_message": null,
+    "semantics": "#cutout",
+    "description": "Cutout of #this (SODA-sync)",
+    "content_type": "application/fits",
+    "content_length": null,
+    "eso_origfile": null,
+    "eso_category": null,
+    "eso_datalink": null
+  },
+  "cutout_endpoint": "https://dataportal.eso.org/dataPortal/soda/sync",
+  "cutout_standard": "ivo://ivoa.net/std/SODA#sync-1.0",
+  "datalink_related_categories": {
+    "SCIENCE.CUBE.IFS": 1,
+    "ANCILLARY.IMAGE.WHITELIGHT": 1,
+    "ANCILLARY.README": 1,
+    "ANCILLARY.PREVIEW": 7
+  }
+}

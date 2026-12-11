@@ -2949,7 +2949,7 @@
     {
       "id": "independently-review-packed-held-replay",
       "role": "architecture-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-parity-of-pressure-only-packed-choice"
       ],
@@ -2961,25 +2961,25 @@
     {
       "id": "bound-moving-contact-broadphase-work",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-coupled-moving-pair-contacts"
       ],
       "action": "Test exact moving encounter scheduling against the same computed trajectory and cutoff. Reject altered event order or computational costs beyond the locked budget.",
       "artifacts": [
-        "docs/research/experiments/EXP-0278/README.md"
+        "docs/research/experiments/EXP-0282/README.md"
       ]
     },
     {
       "id": "verify-soda-native-spectral-window-descriptor",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-single-snapshot-soda-retrieval-metadata"
       ],
       "action": "Preflight exact authorized native channel edges in an official bounded ZIP descriptor. Metadata only, preserve the earlier identity rejection.",
       "artifacts": [
-        "docs/research/experiments/EXP-0279/README.md"
+        "docs/research/experiments/EXP-0281/README.md"
       ]
     },
     {
@@ -2992,6 +2992,42 @@
       "action": "Compare pair-force support models on fresh exact synthetic gas states. Preserve mass-weighted linear and angular closure, local tail force gradients and scientific scope.",
       "artifacts": [
         "docs/research/experiments/EXP-0280/README.md"
+      ]
+    },
+    {
+      "id": "measure-held-packed-choice-native-sensitivity",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "independently-review-packed-held-replay"
+      ],
+      "action": "Verify pinned fixture records, complete native pre/post/replay arena and selected raster under bounded same-command diagnostic. Do not accept the policy.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0275/README.md"
+      ]
+    },
+    {
+      "id": "verify-exact-native-window-zip-head",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "verify-soda-native-spectral-window-descriptor"
+      ],
+      "action": "Issue bounded public HEAD of the exact candidate three-window ZIP recipe after independent native axis, guard and byte-budget preflight. No science payload.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0281/README.md"
+      ]
+    },
+    {
+      "id": "measure-moving-contact-broadphase-on-galaxy-state",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "bound-moving-contact-broadphase-work"
+      ],
+      "action": "Reuse exact protected-data-free synthetic merger neighborhoods and compare per-contact ordering, cap and dense vs mixed timing as an isolated model.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0282/README.md"
       ]
     }
   ]

@@ -1,0 +1,62 @@
+{
+  "exact": true,
+  "tiles": [
+    {
+      "sample": "antennae-clock-fixed-endpoint-0",
+      "tile": 41,
+      "counts_expected": [
+        3138,
+        1731
+      ],
+      "counts_observed": [
+        3138,
+        1731
+      ],
+      "eligible_expected": 4098,
+      "eligible_native": 4098,
+      "cursor": 4098,
+      "retained": 4096,
+      "cpu_only": [],
+      "gpu_only": [],
+      "missing_survivors": []
+    },
+    {
+      "sample": "antennae-clock-fixed-endpoint-0",
+      "tile": 71,
+      "counts_expected": [
+        2520,
+        1068
+      ],
+      "counts_observed": [
+        2520,
+        1068
+      ],
+      "eligible_expected": 3546,
+      "eligible_native": 3546,
+      "cursor": 3546,
+      "retained": 3544,
+      "cpu_only": [],
+      "gpu_only": [],
+      "missing_survivors": []
+    },
+    {
+      "sample": "antennae-clock-fixed-endpoint-0",
+      "tile": 713,
+      "counts_expected": [
+        2729,
+        2514
+      ],
+      "counts_observed": [
+        2729,
+        2514
+      ],
+      "eligible_expected": 3761,
+      "eligible_native": 3761,
+      "cursor": 3761,
+      "retained": 3753,
+      "cpu_only": [],
+      "gpu_only": [],
+      "missing_survivors": []
+    }
+  ]
+}

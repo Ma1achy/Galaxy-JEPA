@@ -1,0 +1,10 @@
+{
+  "exact_state_and_impulse_traces": 1248,
+  "capped_traces": 96,
+  "mixed_primary_wall_speedup_fraction": 0.1479,
+  "mixed_repeat_wall_speedup_fraction": 0.1499,
+  "dense_primary_wall_regression_fraction": 0.0586,
+  "dense_repeat_wall_regression_fraction": 0.0542,
+  "root_checks_skipped_fraction": 0.355,
+  "live_checks_skipped_fraction": 0.472
+}
