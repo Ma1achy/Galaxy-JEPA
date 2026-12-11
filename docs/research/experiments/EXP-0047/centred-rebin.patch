@@ -1,0 +1,30 @@
+--- a/tools/realism_loop/forward_model.py
++++ b/tools/realism_loop/forward_model.py
+@@ -31,6 +31,8 @@
+ from scipy.signal import fftconvolve
+ import yaml
+
++from .detector_psf_reference import integrate_detector_pixels
++
+ REPO_ROOT = Path(__file__).resolve().parents[2]
+ BAND_REGISTRY_PATH = REPO_ROOT / "configs" / "bands" / "registry.yaml"
+
+@@ -535,15 +537,9 @@
+             psf_m = np.maximum(np.real(np.fft.ifft2(np.fft.fft2(psf_m) * otf_atm)), 0.0)
+
+         if oversamp > 1:
+-            # Block-bin oversampled centre region back onto requested dtheta_arcsec grid
+-            psf_m /= max(float(np.sum(psf_m)), 1e-18)
+-            psf_resamp = nd_zoom(psf_m, 1.0 / oversamp, order=1, prefilter=False)
+-            out_m = np.zeros((n, n), dtype=np.float64)
+-            mh, mw = psf_resamp.shape
+-            y0 = (n - mh) // 2
+-            x0 = (n - mw) // 2
+-            out_m[y0 : y0 + mh, x0 : x0 + mw] = np.maximum(psf_resamp, 0.0)
+-            psf_m = out_m
++            # The FFT optical axis is at n // 2. Integrate fine cells around
++            # the corresponding coarse centres, including partial edge cells.
++            psf_m = integrate_detector_pixels(psf_m, float(oversamp))
+
+         s_m = float(np.sum(psf_m))
+         if s_m > 1e-18:

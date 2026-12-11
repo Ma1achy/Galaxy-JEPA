@@ -100,6 +100,10 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 | Abrupt colour transition from large soft golden bulge to blue outer arms + faint scattered outer blue points (`g-r` ~0.25 mag too blue) + overly round small-scale HII/dust blobs | Iter 10 | 3/8 -> 3/12 renders | **fixed in code** (champagne-blister HII `non_circular = 0.812`, 3-tier Soneira–Peebles SF, `unres_fade`, 3D star extinction; confirm @ M1) | Iter 14–15 |
 | Missing foreground Milky Way point stars in GALEX NUV wide cutouts & slightly blue outer tips on edge-on discs | Iter 11 | 2/4 UV + 2/4 edge-on renders | **fixed in code** (4-layer sky with sparse MW Fraunhofer stars + `galex_uv` 0.50 m 3-vane MCP camera sync; confirm @ M1) | Iter 15 |
 
+### Iteration 16 diagnostic checkpoint
+
+EXP-0045 independently checked 36 projected overlapping-emission rays in WebGPU. Reversing the input order preserved all results bitwise. EXP-0046 measured extractor and completeness sensitivity on bounded NGC 300 Field D DEV data. EXP-0047 improved phase-centroid accuracy in a centred PSF candidate and left the frozen cardinal gate open. EXP-0048 isolated a viewing-angle bias in the H II boundary-wall term and established a clipped analytic reference. EXP-0049 advances the wall to isolated GPU and paired native-view tests. The accepted generator, frozen gates and HOLDOUT access status are unchanged. See the [experiment index](research/EXPERIMENT_INDEX.md).
+
 ## Next target
 
 [EXP-0040](research/experiments/EXP-0040.md) bounds the fast diffuse threshold contribution to the two S5 lanes below 0.03% recovered flux. Evaluate overlapping distributed source transport with [EXP-0042](research/experiments/EXP-0042.md). [EXP-0041](research/experiments/EXP-0041.md) identifies source-extraction sensitivity, and [EXP-0044](research/experiments/EXP-0044.md) establishes an approved bounded NGC 300 Hα image for injection and matched masks. [EXP-0043](research/experiments/EXP-0043.md) corrects unequal-footprint angular registration and preserves the six measured matched-field cases. The frozen cardinal PSF gate remains open.

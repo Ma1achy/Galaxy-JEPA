@@ -50,6 +50,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0043 | RQ-05. Unequal angular footprint registration. | Corrects two mismatched fields and finite area loss, with unchanged six matched-footprint controls. Independent validation confirms the known cardinal PSF gate remains open. |
 | EXP-0044 | RQ-03, RQ-05. Bounded NGC 300 Field D Hα image. | Verified 0.20″ subcube, real Hα proxy and 0.701″ continuum PSF header estimate. Same-source aperture flux depends strongly on extraction. |
 
+| EXP-0045 | RQ-04. Projected diffuse emission overlapping dust. | Isolated WebGPU fixture agrees with the analytic reference in 36 cases, with bitwise agreement on input reversal. Whole-scene effects and cost remain open. |
+| EXP-0046 | RQ-03, RQ-05. NGC 300 Field D source recovery. | Peak counts, spacing and conditional injection recovery vary with extraction, source width and crowding. The data support a selection-function experiment. |
+| EXP-0047 | RQ-05. Exact centred PSF rebinning. | Improves phase centroids and the ACS empirical comparison. The cardinal threshold remains open. |
+| EXP-0048 | RQ-04. Finite line integral of an H II boundary wall. | Finds a strong viewing-angle bias in the isolated midpoint wall term and supplies analytic references for clip handling. |
+
 ## Other negative or invalid results from the takeover
 
 - Old headless native captures contained blank frames. The original six blank synthetic images cannot support the judge interpretation. A later Roman staging attempt passed HWC values to a CHW input. That corrupted batch was discarded and recorded before a pixel-verified repeat.

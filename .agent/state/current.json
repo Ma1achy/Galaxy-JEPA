@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0044",
+  "experiment": "EXP-0049",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -343,25 +343,39 @@
     {
       "id": "validate-overlapping-emission-gpu",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-pre-attenuation-admission"
       ],
       "action": "Reproject packed diffuse emitter plus dust in a test-only compute fixture. Compare conditional finite attenuation and visible absolute flux with the one-ray numerical control before promising a transport representation.",
       "artifacts": [
-        "docs/research/experiments/EXP-0042.md"
+        "docs/research/experiments/EXP-0042.md",
+        "docs/research/experiments/EXP-0045.md"
       ]
     },
     {
       "id": "measure-field-d-source-recovery",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-arm-width-and-association-clustering"
       ],
       "action": "Use the approved bounded real Halpha proxy for source-extraction and injection/recovery under empirically bracketing PSF widths. Report conditional completeness and masked comparisons before adjusting H II priors.",
       "artifacts": [
-        "docs/research/experiments/EXP-0044.md"
+        "docs/research/experiments/EXP-0044.md",
+        "docs/research/experiments/EXP-0046.md"
+      ]
+    },
+    {
+      "id": "measure-hii-wall-gpu-profile",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "validate-overlapping-emission-gpu"
+      ],
+      "action": "Evaluate the finite H II wall integral against clipped rays, paired native DEV synthetic views and full-frame GPU cost in an isolated candidate.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0048.md"
       ]
     }
   ]
