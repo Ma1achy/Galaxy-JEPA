@@ -1,4 +1,0 @@
-e70a290985207f02cb26e76b3d16cf1891cae45eae6dba408182acc51e7d24c7  web/src/shaders/photometric/splat-types.wgsl
-df2b489ba3d9a6d7d704f8b341b0bf04d40c8fb098467328fa58757f2c323d72  web/src/shaders/photometric/tile-cull-count.wgsl
-0845409ba72f1536582a9c24beb26ff441ed674a1dd9e842e20b039152236b21  web/src/shaders/photometric/tile-prefix-scatter.wgsl
-fe89639133c6070b2af4391478462a3a3ecb2bbe29231c7d45aad7c89a3d7847  web/src/shaders/photometric/tile-sort.wgsl

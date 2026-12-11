@@ -1,9 +1,0 @@
-{
-  "manifest_sha256": "665a9013a608de2189cdb6a57e9f4fad4c90ddfa15dcb181aec29a1488ad3d4f",
-  "stock_AA_exact_snapshot_triples": 10,
-  "first_failure": "candidate orbit full linear scene",
-  "stock_scene_sha256": "8071ccce91d5734d8356528e0cc1d9223c3bee07dc7f574ad8f99dafe83c4bf6",
-  "candidate_scene_sha256": "2535521a7d8956ab51d5a4e53e4cfba568f798dc6c68decfea1d55f2aae3c494",
-  "candidate_native_raster_and_display_match": true,
-  "timing_pairs": 0
-}

@@ -1,9 +1,0 @@
-{
-  "local_ignored_worktree_relative_directory": "datasets/splat_realism_bench/iteration16_takeover/exp0219-orion-wht-con",
-  "raw_range_subdirectory": "ranges",
-  "raw_sha256_manifest": "raw.sha256",
-  "raw_sha256_manifest_sha256": "779991c813a23e23762378fac81dbca9c0b664f97350114fd0d6e5f4b847a1e2",
-  "receipts_sha256": "6915e3d3dfe228177c53980ca5f9f2bcb13022c510d189dacf9a03361fccc92e",
-  "verified_payload_count": 768,
-  "bytes": 656064
-}

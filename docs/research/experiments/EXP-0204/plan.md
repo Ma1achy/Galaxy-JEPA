@@ -1,3 +1,0 @@
-# EXP-0204 · Source-level census of faint LOD risk
-
-Use a predeclared ten-preset panel and the fixed seeds 7, 628 and 941. Export via the canonical production generator at existing preset budgets. Count raw packed roots at the writer sentinel and below the stock band emissivity cutoff, distinguish extinction ownership and record the static root class that can split. Then use the existing hierarchy to count actual offered root split tasks in three fixed camera zooms at the preset centre. No outputs or parameters reselected after looking. This is an exposure census before native cull and transfer. It cannot establish visibility, runtime or absence on non-centred and low-budget views. Any scenario missing or unsupported explicitly aborts.

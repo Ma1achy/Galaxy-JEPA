@@ -1,11 +1,67 @@
-# Working on Rosse and Galaxy Splat
+# Galaxy Splat — agent brief
 
-Start with the [frozen realism rules](docs/realism_goal.md), the [current research state](docs/realism_state.md), and the active experiment in [portable state](.agent/state/current.json). Read the concise local `.agent/CURRENT_TASK.md` when present for running jobs and exact next actions. Use the [master research programme](docs/research/MASTER_RESEARCH_PROGRAMME.md), [agent operations](.agent/README.md), and [experiment index](docs/research/EXPERIMENT_INDEX.md) for relevant context.
+Shared by Claude, Codex and Gemini. Read this file, then `git log --oneline -20`. That is the whole handoff.
+The Galaxy-JEPA ML research code (`src/galaxy_jepa/` outside `splats/` and `observation/`) follows `CLAUDE.md`.
 
-Use the [screening loop](.agent/skills/run-experiment/SKILL.md) for small trials. Reuse compatible evidence, test the cheapest discriminating change and record it once. Apply the applicable frozen tests and independent review before promotion, and follow the separate milestone schedule.
+## What we are building
 
-Use native subagents for independent work when the harness supports them and the work justifies delegation. Aim for three to five active specialists when there are enough independent tasks. Point each agent to the applicable canonical role and skills, use a fresh context and scoped evidence when independence requires it, and continue implementation while they work. Keep GPU experiments exclusive and concurrent edits isolated. Record actual invocation evidence with the experiment.
+A procedural, physically grounded WebGPU galaxy engine (`web/`). It is a take on the owner's Rosse engine (`web/src/rosse-core/`, upstream `Ma1achy/Rosse`).
 
-Preserve user changes and protect source datasets and HOLDOUT. Validate scientific and engineering changes under the frozen rules. Record substantive experiments, including negative results, before promotion. Update the state and local handoff, then continue the next authorised investigation. The Galaxy-JEPA research code has its own existing instructions.
+- **Photorealistic and scientifically accurate.** Procedural code and physical simulation only for now. Keep a clean seam for learned/neural splats later.
+- **Any technique that looks most real.** Splats where they fit, volumetrics, billboards, noise.
+- **Real light transport** through dust and gas, wavelength-dependent.
+- **Multi-wavelength views** from gamma and X-ray through UV, optical and IR to radio, from physical emitters.
+- **A physical camera that emulates a real telescope:** exposure, aperture, focal length, HDR/auto-exposure, PSF, diffraction spikes, pixel scale, noise, survey palette. Choosing JWST should look like JWST.
+- **Survey artefacts each at the correct pipeline stage:** satellite trails, ghosts, bleed, cosmic rays.
+- **SpaceEngine-like scale:** orbit one star, pull out to the whole galaxy, then to groups and clusters.
+- **Many morphologies, all built by one component model.** Mergers included; no separate code paths that look different.
+- **Galaxy Zoo 2 goal:** super-resolved 3D splat versions of GZ2 galaxies (`from-votes-photometric.ts`).
 
-Use the [scale-dependent validation protocol](docs/research/SCALE_DEPENDENT_VALIDATION.md) to choose evidence for each experiment. The frozen LeJEPA model measures broad SDSS-like morphology. Independent resolved and fine-scale scientific evidence governs physical refinement. For close-up and internal observations, follow the [internal Galactic reference programme](docs/research/INTERNAL_GALACTIC_OBSERVATIONS.md) and dispatch the independent internal-view critic when applicable.
+## The loop
+
+Fast, parallel, and judged by evidence. No preregistrations, no per-experiment write-ups, no checksum files.
+
+1. **Pick a hypothesis.** The highest-impact gap between renders and reality, or between the code and the physics.
+2. **Fan out.** 3–5 subagents work on independent hypotheses, each in its own git worktree. GPU renders run one at a time; batch them.
+3. **Change the renderer**, then render a batch headless (`tools/realism_loop/webgpu_batch_render.mjs`, which always builds the current tree).
+4. **Judge:**
+   - **Look at the images** against real references, always.
+   - **Survey match:** forward-model (`tools/realism_loop/forward_model.py`), then compare against real DEV galaxies with the C4 LeJEPA distance, statmorph shape and colour.
+   - **Performance:** `perf_benchmark.mjs`.
+   - **Critics:** subagents shown shuffled real/render galleries try to pick the render.
+5. **Keep or drop.** Commit winners with a message that says what changed and the evidence. Losers get one line in `docs/loop_log.md`, so they are not retried blind.
+
+The skills in `.agent/skills/` describe how to do each step. The skills plus git history are the record.
+
+## Judges and data
+
+- **Real reference galaxies:** `datasets/splat_realism_bench/manifest.json` (DEV and HOLDOUT split; cutouts in `cutouts_f32/`, untracked). Source: `/Volumes/X10 Pro/galaxy-jepa/raw/probe_v2`.
+- **C4 LeJEPA encoder:** `/Volumes/X10 Pro/galaxy-jepa/runs/exp_v1/c4_lejepa_d4/encoder.pt`, sha256 `a2f0df46…`.
+  - Load with `galaxy_jepa.models.vit.load_frozen_encoder`, embed with `encoder.encode(x)`, which gives 384 dimensions (mean_b11).
+  - Input: SDSS g,r,i in nMgy at 0.396″/px, 256², asinh(q=4), normalised per `configs/pretrain_v2.yaml`.
+  - MPS runs about 150 images/s.
+  - C4 measures coarse SDSS morphology only. It is not evidence for fine-scale physics.
+- **Pre-encoded real stamps:** `/Volumes/X10 Pro/galaxy-jepa/runs/m_v2/cache/eab81d17…/` holds 1.06M stamps (`galaxy_jepa.data.cache.TensorCache`).
+  - It **contains HOLDOUT and probe-test galaxies.** Filter by objID against the bench manifest and the probe split before using any row.
+- **Every judge needs a real-vs-real control** before its numbers are trusted. Small-n FID and the old "Mode A detail" metrics are not trusted.
+
+## Rules
+
+- Work on branch `feat/s0-photometric-splats`, worktree `.worktrees/s0-splats`. Commit each coherent, validated unit and push often. Never push to `main` or force-push.
+- `/Volumes/X10 Pro` and the HOLDOUT set are read-only. Routine loop agents never see HOLDOUT.
+- Don't stash, reset or blindly `git add` over someone else's uncommitted work.
+- Test and benchmark builds must come from the current tree. A Vite dev server on :5173 is the owner's live view; leave it running.
+
+## Now
+
+- **2026-12-11.** The process machinery was removed; everything before it is at tag `archive/realism-loop-iter17`.
+- **Current work:** architecture restructure (see `docs/ARCHITECTURE.md` once written), then the loop resumes.
+- **Known gaps:**
+  - Merger galaxies look unlike isolated ones (separate code path).
+  - Renders are too compact and too blue against SDSS.
+  - Detector artefacts are added after noise.
+  - The PSF is never convolved over extended light.
+  - f32 absolute positions and galaxy-sized hard bounds block star-to-cluster scale.
+  - There is no X-ray, gamma or radio.
+  - 0/6 perf budgets are met at 1080p.
+- The old Codex handoff (`.agent/CURRENT_TASK.md`, `HANDOFF.md`) is superseded. Ignore it.

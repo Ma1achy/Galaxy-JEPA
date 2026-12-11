@@ -1,9 +1,0 @@
-
- RUN  v3.2.7 /private/tmp/rosse-exp0249.nIDOYJ/web
-
- ✓ tests/unit/tile-overflow.test.ts (20 tests) 13ms
-
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  11:20:05
-   Duration  462ms (transform 238ms, setup 0ms, collect 308ms, tests 13ms, environment 0ms, prepare 29ms)

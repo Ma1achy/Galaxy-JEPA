@@ -1,9 +1,0 @@
-SELECT TOP 30 o.proposal_id,o.observationID,o.target_name,o.instrument_name,p.productID,
-       p.calibrationLevel,p.energy_bandpassName,p.position_bounds,p.position_resolution,
-       p.time_exposure,p.dataRelease
-FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID
-WHERE o.collection='HST' AND o.proposal_id IN ('17126','15654')
-  AND p.energy_bandpassName IN ('F657N','F555W','F814W')
-  AND p.calibrationLevel>=2
-  AND INTERSECTS(p.position_bounds,CIRCLE('ICRS',53.401542,-36.140389,0.001666666667))=1
-ORDER BY o.proposal_id,o.observationID,p.productID

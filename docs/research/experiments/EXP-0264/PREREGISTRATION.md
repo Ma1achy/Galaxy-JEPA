@@ -1,5 +1,0 @@
-# EXP-0264 controls
-
-Freeze the inherited merger closure, current integration constants, complete ordered sweep and production Float32 storage. Test exact isolated impulses over mass ratios 0.12, 0.33 and 1, several separations, Mach number on both sides of the same-galaxy and inter-galaxy sound thresholds, receding and transverse controls, and the inactive tidal case. Compare to a separate reduced-mass analytical reference and report momentum, kinetic energy, angular momentum, and shock-proxy boundary.
-
-Test all six slot permutations of a three-record interacting group and rotated copies of a fixed mixed-mass outer group near a coarse seam. Use separate dissipation-only, coarse only, and joint tests where appropriate. Hold positions fixed for nominal, half and quarter cadence diagnostic comparisons, labelled as operator splitting controls rather than entire orbital integrations. Inspect the pressure and vertical cooling paths in the production force code. Calibrate no model coefficients and use no external data, GPU, or shared writes.

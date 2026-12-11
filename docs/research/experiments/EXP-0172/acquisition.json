@@ -1,7 +1,0 @@
-{
-  "tap": "https://datalab.noirlab.edu/tap/sync",
-  "query": "SELECT sourceid,ra,dec,epoch,priorsec,framesetid,mergedclass,japermag3,japermag3err,jpperrbits,hapermag3,hapermag3err,hpperrbits,k_1apermag3,k_1apermag3err,k_1pperrbits FROM ukidss_dr11plus.gpssource WHERE ra BETWEEN 281.502142 AND 281.541142 AND dec BETWEEN -2.628642 AND -2.589642 AND (priorsec = 0 OR priorsec = framesetid) AND mergedclass IN (-1,-2) AND k_1apermag3 BETWEEN 9 AND 17 AND k_1apermag3err > 0 AND k_1apermag3err < 0.15 AND k_1pperrbits BETWEEN 0 AND 255 ORDER BY sourceid",
-  "rows": 763,
-  "bytes": 126230,
-  "sha256": "f2ff9b39b11e6d920ceb932392c96601208ff65921436107e6f3c4ee2768059f"
-}

@@ -1,5 +1,0 @@
---- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
-+++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
-@@ -208 +208 @@
--  let opaque_thresh = select(1.5e-3, 1.0e-2, present_mode == 1u);
-+  let opaque_thresh = select(select(1.5e-3, 1.0e-2, present_mode == 1u), 0.0, present_mode == 2u);

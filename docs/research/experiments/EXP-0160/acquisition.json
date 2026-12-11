@@ -1,8 +1,0 @@
-{
-  "table_url": "https://archive.stsci.edu/hlsps/legus/mosaics/ngc5194_ngc5195/cluster_catalogs/deterministic/hlsp_legus_hst_acs-wfc3_ngc5194-ngc5195-mosaic_multiband_v1_padagb-mwext-avgapcor.tab",
-  "bytes": 12583392,
-  "sha256": "f4d936bafbdf8725fd1ad0cfd64b455e4b5f3e2c3187ae714fb60e5e5ad33e49",
-  "gate_sha256": "e2c23e7f8fa11ff2f6d1774af7722f12879d7e78826f15bd76dcf5a52ddf9f87",
-  "frozen_design_sha256": "b2e1fb02045db854ef94a07ef01c992f16204c92b4c5fe7c2bb77ee370c5fefb",
-  "all_product_position_footprint_screened": true
-}

@@ -1,5 +1,0 @@
-# EXP-0127 run history
-
-- The first implementation omitted the separable (e^{-q_perp/2}) term from per-ray integrated units. The raw exploratory 128/256, 512/1024, and 2048/4096 outputs and the code snapshot remain locally under the invalid prefix. Their ray-to-ray weighting was wrong and their candidate results are invalid.
-- The corrected disk integrals use the same transverse Gaussian factor for all arms, including the piecewise-linear reconstruction. The corrected 128/256 exploratory rule still failed reference convergence. The primary run uses the corrected code and a composite four-point Gauss–Legendre reference on 512 and 1,024 axial subintervals. It uses the first 64 points of the same predetermined Sobol disk sample for each case.
-- validate.py independently exercises the actual candidate evaluation functions using manufactured positive linear source profiles at center and outer rays. The check requires their analytic transverse-weighted Gaussian masses and zero piecewise-linear interpolation error.

@@ -1,7 +1,0 @@
-SELECT TOP 12 obs_publisher_did, proposal_id, target_name, instrument_name,
-       dataproduct_type, calib_level, s_ra, s_dec, s_region,
-       s_resolution, t_exptime, em_min, em_max
-FROM ivoa.ObsCore
-WHERE proposal_id LIKE '106.2155%'
-  AND instrument_name = 'MUSE'
-  AND INTERSECTS(CIRCLE('ICRS',100.770875,-74.24122222222222,0.0361111111),s_region) = 1

@@ -1,3 +1,0 @@
-# Additional source-usage witness
-
-After observing the large below-tip geometric difference, check whether anisotropic diffuse disc packets actually use the response in that range. Keep the same six preset/seed pairs. Read position, axis ratio and positive intrinsic r-band carrier from actual packed arrays. Count regions below the centreline radius clamp with strictly positive returned ridge, and similarly the non-clamped comparison above it. Report additional 0.20 ridge and 1.20 axis-ratio cuts as a pre-run screen. Trace the geometry consumer. Treat the clamped radial continuation as an extrapolation hypothesis, so mere agreement with its derivative is not physical validation. No rotations are applied in this witness.

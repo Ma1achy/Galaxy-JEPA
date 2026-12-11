@@ -1,6 +1,0 @@
-NADC version 1.0 DOI 10.12149/101847
-Official product https://nadc.china-vo.org/res/r101847/
-ReadMe only https://nadc.china-vo.org/res/file_upload/download?id=1539015
-Full FITS, quarantine until footprint approval https://nadc.china-vo.org/res/file_upload/download?id=1539014
-
-Approved-DEV candidate subset. Confirm exact existing PHAT polygon and split digest before access. Request a server-side or archivist-supplied subset, since the published archive listing only advertises the whole parent FITS. If unavailable, the parent product needs independent split adjudication before acquisition. A requested subset must keep only effective HEALPix cells fully contained in the approved footprint. All IDs are Galactic RING at nside=131072. Convert via high-resolution RING to NESTED and collapse to the actual parent indicated by nside_eff, deduplicating there. Mark unavailable pixels. Reproject surface brightness as an area-weighted mean onto these effective cells. Report A_V contrast at 6.44 arcsec or coarser common resolution if tier mixing is material. Priority PHAT northern optical+NIR fields beyond 3 arcmin of M31 centre. Foreground remains in A_V. A_V within cell uses the upper half of model A_V values over 0.1 mag, and av_scatter represents tracer spread.

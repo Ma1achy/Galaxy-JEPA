@@ -1,7 +1,0 @@
-SELECT TOP 16 o.observationID,o.proposal_id,o.target_name,p.productID,p.publisherID,
-p.calibrationLevel,p.position_bounds,p.position_resolution,p.energy_bandpassName,p.time_exposure,p.dataRelease
-FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID
-WHERE o.collection='CFHT' AND o.instrument_name='SITELLE'
-AND p.calibrationLevel>=2 AND p.energy_bandpassName='SN3'
-AND INTERSECTS(p.position_bounds,CIRCLE('ICRS',202.521273125,47.169700750,0.002777777778))=1
-ORDER BY p.calibrationLevel DESC,o.observationID

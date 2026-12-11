@@ -1,8 +1,0 @@
-SELECT TOP 24 o.observationID,p.productID,a.uri,a.contentLength,a.contentType,a.productType,a.releaseType
-FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID
-JOIN caom2.Artifact AS a ON a.planeID=p.planeID
-WHERE o.collection='HST' AND p.calibrationLevel=3
-  AND o.observationID IN ('hst_17126_04_wfc3_uvis_f657n_if0404',
-                         'hst_15654_09_wfc3_uvis_f555w_idxr09',
-                         'hst_15654_09_wfc3_uvis_f814w_idxr09')
-ORDER BY o.observationID,a.productType,a.uri
