@@ -240,6 +240,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0239 | Positive Gaussian coarse extinction representation. | One Gaussian passes the filtered target check. Filtering changes held columns much more than the approximation. [Report](experiments/EXP-0239/README.md) |
 | EXP-0240 | Fresh manufactured subpixel contour and level uniqueness. | The geometry score chooses flat backgrounds and misses coverage. The PAWS data stay unopened. [Report](experiments/EXP-0240/README.md) |
 | EXP-0241 | Bounded partial-column transfer for embedded emitters. | The locked one-veil correction passes all 16 CPU cases. Multi-owner, oblique and native cost tests remain open. [Report](experiments/EXP-0241/README.md) |
+| EXP-0242 | Resolved optical compactness and clustering audit. | Existing controls distinguish base camera points and young-root light. Current observation products lack a calibrated joint size and clustering distribution for associations. [Report](experiments/EXP-0242/README.md) |
+| EXP-0244 | Short-list workgroup sorting census. | Both archived ABIs pass CPU ordering and guard checks. The modeled dispatch opportunity is scene-dependent and native timings remain open. [Report](experiments/EXP-0244/README.md) |
 
 ## Other negative or invalid results from the takeover
 

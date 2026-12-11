@@ -2521,13 +2521,37 @@
     {
       "id": "audit-resolved-compact-source-evidence",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-subpixel-contour-geometry"
       ],
       "action": "Complete the resolved LEGUS and PHAT availability and selection audit, then test clustering metrics using matched-scale controlled populations.",
       "artifacts": [
-        "docs/research/experiments/EXP-0240/README.md"
+        "docs/research/experiments/EXP-0242/README.md"
+      ]
+    },
+    {
+      "id": "validate-multibeam-stellar-attribution",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "audit-resolved-compact-source-evidence"
+      ],
+      "action": "On new manufactured injections test fixed 52/104 pc support, aperture growth and marked pair counts. Preserve observational abstention when blends and hierarchical sources are indistinguishable.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0242/README.md"
+      ]
+    },
+    {
+      "id": "time-exact-short-tile-sort-native",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "prepare-opt-in-production-overflow"
+      ],
+      "action": "Check the pinned ABI and exact outputs under mixed short and remaining tile cohorts. Time matched alternating native stages with router costs in full. Preserve stock sort and avoid assuming benefit on dense views.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0244/README.md"
       ]
     }
   ]
