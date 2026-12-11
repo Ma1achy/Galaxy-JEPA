@@ -3,56 +3,105 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Galaxy-JEPA · Photometric 3DGRT, Rosse & TNG50 Engine (S0 v4)</title>
+    <title>Rosse · Galaxy viewer</title>
   </head>
   <body>
-    <div id="viewport-root">
-      <canvas id="galaxy-canvas"></canvas>
-      <canvas id="debug-overlay"></canvas>
+    <main id="viewport-root" aria-label="Galaxy viewer">
+      <canvas id="galaxy-canvas" aria-label="Rendered galaxy"></canvas>
+      <canvas id="debug-overlay" aria-hidden="true"></canvas>
 
-      <!-- Dear-ImGui-style floating telemetry & camera-mode HUD window -->
-      <div id="imgui-hud" class="imgui-window">
-        <div class="imgui-titlebar">
-          <span class="imgui-dot"></span>
-          <span class="imgui-title">Galaxy-JEPA :: 3DGRT Radiative Engine (S0 v4)</span>
-          <span id="stat-backend" class="imgui-badge">Init…</span>
+      <aside id="imgui-hud" class="viewer-panel" aria-label="Viewer controls">
+        <header class="panel-header">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <h1>Rosse</h1>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-help" class="icon-btn" type="button" aria-label="Keyboard and mouse controls" title="Controls (?)">?</button>
+            <button id="btn-toggle-gui" class="icon-btn" type="button" aria-label="Enter presentation mode" title="Presentation mode (H)">
+              <span class="fullscreen-icon" aria-hidden="true"></span>
+            </button>
+            <button id="btn-collapse-panel" class="icon-btn" type="button" aria-label="Close settings" title="Close settings (Shift+H)">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="panel-search">
+          <label class="visually-hidden" for="viewer-search">Search settings</label>
+          <input id="viewer-search" type="search" placeholder="Search settings" autocomplete="off" />
         </div>
-        <div class="imgui-body">
-          <div class="mode-strip">
-            <button id="btn-mode-orbit" type="button" class="mode-btn active">Orbit + Zoom</button>
-            <button id="btn-mode-fly" type="button" class="mode-btn">6-DOF Fly (WASD+QE)</button>
-            <button id="btn-surprise" type="button" class="mode-btn subtle" title="Rosse Surprise Me Randomiser (R)">Surprise</button>
-            <button id="btn-toggle-gui" type="button" class="mode-btn subtle" title="Hide All UI Chrome (H) / Inspector Only (Shift+H)">Hide UI [H]</button>
+        <nav class="panel-nav" aria-label="Settings categories">
+          <button class="mode-btn" type="button" data-panel="galaxy" aria-pressed="true">Galaxy</button>
+          <button class="mode-btn" type="button" data-panel="observation" aria-pressed="false">Observe</button>
+          <button class="mode-btn" type="button" data-panel="navigation" aria-pressed="false">Navigate</button>
+          <button class="mode-btn" type="button" data-panel="analysis" aria-pressed="false">Tools</button>
+        </nav>
+
+        <div class="panel-scroll">
+          <p id="search-status" class="search-status" role="status" hidden></p>
+          <div id="navigation-actions" class="segmented-control" aria-label="Camera mode" hidden>
+            <button id="btn-mode-orbit" type="button" class="mode-btn active" aria-pressed="true">Orbit</button>
+            <button id="btn-mode-fly" type="button" class="mode-btn" aria-pressed="false">Fly</button>
           </div>
-          <div class="kv-grid">
-            <span class="k">Frame (rAF)</span><span id="stat-fps" class="v">—</span>
-            <span class="k">GPU Passes</span><span id="stat-gpu" class="v">—</span>
-            <span class="k">CPU / Drops</span><span id="stat-drops" class="v">—</span>
-            <span class="k">LOD Splats</span><span id="stat-splats" class="v">—</span>
-            <span class="k">Pool / Octree</span><span id="stat-pool" class="v">—</span>
-            <span class="k">Morton Bricks</span><span id="stat-bricks" class="v">—</span>
-            <span class="k">Camera</span><span id="stat-camera" class="v">—</span>
-            <span class="k">Spectrum / λ</span><span id="stat-band" class="v">—</span>
+          <div id="performance-panel" class="performance-panel" hidden>
+            <h2>Performance</h2>
+            <dl class="kv-grid">
+              <dt>Frame rate</dt><dd id="stat-fps">—</dd>
+              <dt>GPU passes</dt><dd id="stat-gpu">—</dd>
+              <dt>CPU / long frames</dt><dd id="stat-drops">—</dd>
+              <dt>Splats by level</dt><dd id="stat-splats">—</dd>
+              <dt>Cache / octree</dt><dd id="stat-pool">—</dd>
+              <dt>Morton bricks</dt><dd id="stat-bricks">—</dd>
+            </dl>
+            <canvas id="perf-sparkline" width="360" height="42" class="perf-sparkline" aria-label="Recent frame times"></canvas>
           </div>
-          <canvas id="perf-sparkline" width="374" height="42" class="perf-sparkline" title="Rolling 240-frame rAF frame-time graph (green <=16.7ms 60FPS, amber <=25ms, red >50ms)"></canvas>
+          <div id="gui-dock"></div>
+        </div>
+
+        <div id="timeline-bar" class="timeline-bar hidden">
+          <label id="timeline-label" for="timeline-slider">Dynamical epoch t = 0.00</label>
+          <input id="timeline-slider" type="range" min="0" max="24" step="0.05" value="0" />
+          <div class="timeline-actions">
+            <button id="btn-time-play" type="button" class="mode-btn">Play</button>
+            <button id="btn-time-reset" type="button" class="mode-btn">Reset</button>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <div class="observation-status">
+            <span id="stat-backend" class="backend-status">Initialising…</span>
+            <span id="stat-camera">—</span>
+          </div>
+          <div id="stat-band" class="band-status">—</div>
           <div id="debug-legend" class="debug-legend hidden"></div>
-          <div id="controls-hint" class="controls-hint">
-            L-Drag: Orbit · R-Drag / Shift+Drag: Pan · Wheel: Zoom (4096×) · [F]: Fly · [H]: Hide All UI
+        </footer>
+      </aside>
+
+      <button id="btn-open-panel" type="button" class="reopen-panel" aria-controls="imgui-hud" aria-expanded="false" hidden>Settings</button>
+
+      <dialog id="help-dialog" aria-labelledby="help-title">
+        <form method="dialog">
+          <div class="help-header">
+            <h2 id="help-title">Keyboard and mouse</h2>
+            <button type="submit" class="icon-btn" aria-label="Close help" autofocus>×</button>
           </div>
-        </div>
-      </div>
-
-      <!-- Dynamical Merger & Quasar Time-Delay Scrubber Bar -->
-      <div id="timeline-bar" class="timeline-bar hidden">
-        <button id="btn-time-play" type="button" class="mode-btn subtle">▶ Play</button>
-        <span id="timeline-label" class="timeline-label">Dynamical Epoch t = 0.0</span>
-        <input id="timeline-slider" type="range" min="0" max="24" step="0.05" value="0" />
-        <button id="btn-time-reset" type="button" class="mode-btn subtle">Reset</button>
-      </div>
-
-      <!-- Dock container for lil-gui immediate-mode-style collapsible dev inspector -->
-      <div id="gui-dock"></div>
-    </div>
+          <p id="controls-hint"></p>
+          <dl class="shortcut-list">
+            <dt>Toggle orbit / fly</dt><dd><kbd>F</kbd></dd>
+            <dt>Lock or release pointer in fly mode</dt><dd><kbd>L</kbd> / <kbd>Esc</kbd></dd>
+            <dt>Move and strafe in fly mode</dt><dd><kbd>W A S D</kbd></dd>
+            <dt>Rise, descend, and roll</dt><dd><kbd>Space</kbd> / <kbd>Shift</kbd> / <kbd>Q E</kbd></dd>
+            <dt>Go to the point under the cursor</dt><dd><kbd>G</kbd></dd>
+            <dt>Generate a new scene</dt><dd><kbd>R</kbd></dd>
+            <dt>Toggle presentation mode</dt><dd><kbd>H</kbd></dd>
+            <dt>Exit presentation mode</dt><dd><kbd>Esc</kbd> or tap the scene</dd>
+            <dt>Open or close settings</dt><dd><kbd>Shift</kbd> <kbd>H</kbd></dd>
+            <dt>Open help</dt><dd><kbd>?</kbd></dd>
+          </dl>
+        </form>
+      </dialog>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

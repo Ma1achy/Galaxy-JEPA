@@ -1,5 +1,6 @@
 import GUI from 'lil-gui';
 import './style.css';
+import { setupInspector } from './viewer-inspector';
 import {
   defaultCamera,
   enterFlyFromOrbit,
@@ -30,7 +31,7 @@ import {
   resolveCameraPresetForState,
   type PhysicalCameraPresetId,
 } from './photometric/camera-optics';
-import { ALL_SCENARIOS, findScenario } from './photometric/presets';
+import { ALL_SCENARIOS, findScenario, type ScenarioFamilyId } from './photometric/presets';
 import {
   FramePerformanceMonitor,
   type PerfMonitorSnapshot,
@@ -283,9 +284,13 @@ async function boot(): Promise<void> {
   const canvas = document.getElementById('galaxy-canvas') as HTMLCanvasElement;
   const overlayCanvas = document.getElementById('debug-overlay') as HTMLCanvasElement;
   const guiDock = document.getElementById('gui-dock') as HTMLDivElement;
+  const panel = document.getElementById('imgui-hud') as HTMLElement;
+  const openPanel = document.getElementById('btn-open-panel') as HTMLButtonElement;
+  const closePanel = document.getElementById('btn-collapse-panel') as HTMLButtonElement;
+  const help = document.getElementById('help-dialog') as HTMLDialogElement;
   const timelineBar = document.getElementById('timeline-bar') as HTMLDivElement;
   const timelineSlider = document.getElementById('timeline-slider') as HTMLInputElement;
-  const timelineLabel = document.getElementById('timeline-label') as HTMLSpanElement;
+  const timelineLabel = document.getElementById('timeline-label') as HTMLLabelElement;
   const btnTimePlay = document.getElementById('btn-time-play') as HTMLButtonElement;
   const btnTimeReset = document.getElementById('btn-time-reset') as HTMLButtonElement;
 
@@ -303,17 +308,14 @@ async function boot(): Promise<void> {
   const controlsHint = document.getElementById('controls-hint') as HTMLElement;
   const btnModeOrbit = document.getElementById('btn-mode-orbit') as HTMLButtonElement;
   const btnModeFly = document.getElementById('btn-mode-fly') as HTMLButtonElement;
-  const btnSurprise = document.getElementById('btn-surprise') as HTMLButtonElement;
   const btnToggleGui = document.getElementById('btn-toggle-gui') as HTMLButtonElement;
 
   const renderer = new PhotometricGalaxyRenderer(canvas);
   const backendKind = await renderer.init();
   window.__galaxyRenderer = renderer;
 
-  statBackend.textContent = backendKind === 'webgpu' ? 'WebGPU 3DGRT' : 'Canvas2D';
-  if (backendKind !== 'webgpu') {
-    statBackend.style.color = '#fbbf24';
-  }
+  statBackend.textContent = backendKind === 'webgpu' ? 'WebGPU' : 'Canvas 2D';
+  statBackend.classList.toggle('ready', backendKind === 'webgpu');
 
   let activeScenario = findScenario('spiral');
   let params: ProceduralGalaxyParams = ensureParamDefaults(structuredClone(activeScenario.params));
@@ -386,7 +388,8 @@ async function boot(): Promise<void> {
 
   const gui = new GUI({
     container: guiDock,
-    title: 'Galaxy-JEPA S0 v5: 3DGRT, Rosse & TNG50 Engine',
+    title: 'Viewer settings',
+    closeFolders: true,
   });
 
   const markDirty = (): void => {
@@ -430,23 +433,54 @@ async function boot(): Promise<void> {
         obs.enableLensing && obs.lensMode === 'quasar_cross'
           ? 'Fermat Delay'
           : 'Dynamical Epoch';
-      timelineLabel.textContent = `${tag} t = ${tVal.toFixed(2)}`;
+      timelineLabel.textContent = `${tag} · ${tVal.toFixed(2)}`;
     } else {
       timelinePlaying = false;
     }
-    btnTimePlay.textContent = timelinePlaying ? '⏸ Pause' : '▶ Play';
+    btnTimePlay.textContent = timelinePlaying ? 'Pause' : 'Play';
+  };
+
+  let interactivePresentation = false;
+  let presentationFocus: HTMLElement | null = null;
+  const setInspectorOpen = (open: boolean, moveFocus = false): void => {
+    panel.hidden = !open;
+    openPanel.hidden = open;
+    openPanel.setAttribute('aria-expanded', String(open));
+    if (moveFocus) (open ? closePanel : openPanel).focus();
   };
 
   const setAllGuiVisible = (visible: boolean): void => {
+    interactivePresentation = false;
     viewportRoot.classList.toggle('ui-cinema-hidden', !visible);
-    if (visible) {
-      guiDock.classList.remove('hidden');
+    if (!visible && help.open) {
+      help.close();
     }
   };
 
+  setInspectorOpen(!window.matchMedia('(max-width: 580px)').matches);
+  closePanel.addEventListener('click', () => setInspectorOpen(false, true));
+  openPanel.addEventListener('click', () => setInspectorOpen(true, true));
+
+  const toggleHelp = (): void => {
+    if (help.open) {
+      help.close();
+    } else if (!viewportRoot.classList.contains('ui-cinema-hidden')) {
+      help.showModal();
+    }
+  };
+  document.getElementById('btn-help')?.addEventListener('click', toggleHelp);
+
   const toggleAllGui = (): void => {
     const currentlyHidden = viewportRoot.classList.contains('ui-cinema-hidden');
-    setAllGuiVisible(currentlyHidden);
+    if (currentlyHidden) {
+      setAllGuiVisible(true);
+      if (presentationFocus?.getClientRects().length) presentationFocus.focus({preventScroll: true});
+      presentationFocus = null;
+    } else {
+      presentationFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setAllGuiVisible(false);
+      interactivePresentation = true;
+    }
   };
 
   const syncModeUi = (): void => {
@@ -455,10 +489,12 @@ async function boot(): Promise<void> {
     uiBridge.cameraMode = isFly ? 'fly' : 'orbit';
     btnModeOrbit.classList.toggle('active', !isFly);
     btnModeFly.classList.toggle('active', isFly);
+    btnModeFly.setAttribute('aria-pressed', String(isFly));
+    btnModeOrbit.setAttribute('aria-pressed', String(!isFly));
     canvas.classList.toggle('fly-cursor', isFly);
     controlsHint.textContent = isFly
-      ? `${isLocked ? 'FPS Lock [L/Esc]' : 'Drag: Look · [L]: Lock'} · WASD: Fly · Space/Shift: Up/Dn · Q/E: Roll · Wheel: Speed · [H]: Hide UI`
-      : 'L-Drag: Orbit · R-Drag/Shift: Pan · Wheel: Zoom (4096×) · Dbl-Click: 3D Pivot · [F]: Fly · [R]: Surprise · [H]: Hide UI';
+      ? `${isLocked ? 'Pointer locked.' : 'Drag to look around.'} Use WASD to fly, Space or Shift to move up or down, and Q or E to roll. Scroll to change speed.`
+      : 'Drag to orbit. Right-drag or Shift-drag to pan. Scroll to zoom, or double-click to set the orbit centre.';
     syncTimelineUi();
   };
 
@@ -476,6 +512,8 @@ async function boot(): Promise<void> {
     uiBridge.flySpeed = camera.flySpeed ?? 2.2;
     uiBridge.fovYDeg = camera.fovYDeg ?? 55;
     syncModeUi();
+    // The switch can render only one frame. Refresh the HUD even if that frame is inside the throttle window.
+    lastHudUpdateMs = -Infinity;
     markDirty();
   };
 
@@ -636,7 +674,6 @@ async function boot(): Promise<void> {
     const surp = generateSurpriseGalaxy();
     applyScenarioSpec(surp.params, surp.camera, surp.obsPatch, surp.baseScenario.id);
   };
-  btnSurprise.addEventListener('click', () => runSurprise());
 
   const camOptBridge = {
     instrumentPreset: 'auto_survey',
@@ -736,29 +773,61 @@ async function boot(): Promise<void> {
   // =========================================================================
   // Folder 1: All 45 Rosse + 8 TNG50 + 10 GZ2 Scenarios & Subsystems
   // =========================================================================
-  const fPreset = gui.addFolder('1. Scenarios (45 Rosse + TNG50 + GZ2)');
-  const scenarioOptions: Record<string, string> = {};
-  for (const sc of ALL_SCENARIOS) {
-    scenarioOptions[sc.label] = sc.id;
-  }
-  fPreset
+  const galaxyPanel = gui.addFolder('Galaxy');
+  const observationPanel = gui.addFolder('Observe');
+  const navigationPanel = gui.addFolder('Navigate');
+  const analysisPanel = gui.addFolder('Tools');
+  for (const category of [galaxyPanel, observationPanel, navigationPanel, analysisPanel]) category.open();
+  const fPreset = galaxyPanel.addFolder('Scene').open();
+  const fSceneAdvanced = fPreset.addFolder('Advanced');
+  const fStars = galaxyPanel.addFolder('Stars & populations');
+  const fGas = galaxyPanel.addFolder('Dust & gas');
+  const scenariosByLabel = new Map(ALL_SCENARIOS.map(scenario => [scenario.label, scenario]));
+  const scenarioOptions = Object.fromEntries(Array.from(scenariosByLabel, ([label, scenario]) => [label, scenario.id]));
+  const presetControl = fPreset
     .add(uiBridge, 'scenarioId', scenarioOptions)
-    .name('Scenario (63 Built-in)')
+    .name('Preset')
     .listen()
     .onChange((id: string) => applyPreset(id));
+  presetControl.domElement.classList.add('wide-control');
+  const familyLabels: Record<ScenarioFamilyId, string> = {
+    rosse_galaxies: 'Galaxies',
+    rosse_mergers: 'Galaxy mergers',
+    rosse_lenses: 'Gravitational lenses',
+    rosse_layered: 'Multi-plane scenes',
+    rosse_stars_artefacts: 'Stars & detector effects',
+    rosse_creative: 'Peculiar galaxies',
+    tng50_benchmarks: 'IllustrisTNG references',
+    gz2_archetypes: 'Galaxy Zoo morphologies',
+  };
+  const presetSelect = presetControl.domElement.querySelector('select')!;
+  let presetGroup: HTMLOptGroupElement | undefined;
+  for (const option of Array.from(presetSelect.options)) {
+    const scenario = scenariosByLabel.get(option.text);
+    if (!scenario) continue;
+    const family = familyLabels[scenario.family];
+    if (presetGroup?.label !== family) {
+      presetGroup = document.createElement('optgroup');
+      presetGroup.label = family;
+      presetSelect.append(presetGroup);
+    }
+    presetGroup.append(option);
+  }
+  presetControl.updateDisplay();
   fPreset
     .add({ surprise: () => runSurprise() }, 'surprise')
-    .name('Surprise Me! (Rosse Randomiser [R])');
-  fPreset
+    .name('Random galaxy');
+  const fPerformanceSettings = analysisPanel.addFolder('Rendering quality');
+  fPerformanceSettings
     .add(uiBridge, 'qualityTier', {
       'Laptop Balanced (~32k Prims)': 'laptop_32k',
       'Desktop High (~96k Prims, Default)': 'desktop_96k',
       'Workstation Ultra (~180k Prims)': 'ultra_180k',
     })
-    .name('Quality Tier')
+    .name('Quality')
     .onChange((t: QualityTierId) => applyQualityTier(t));
-  fPreset.add(params, 'seed', 1, 999999, 1).name('RNG Seed').listen().onChange(markScrubDirty);
-  fPreset
+  fSceneAdvanced.add(params, 'seed', 1, 999999, 1).name('Scene seed').listen().onChange(markScrubDirty);
+  fSceneAdvanced
     .add(
       {
         reroll: () => {
@@ -769,49 +838,52 @@ async function boot(): Promise<void> {
       },
       'reroll',
     )
-    .name('Randomise Galaxy Seed');
-  fPreset
+    .name('New seed');
+  fStars
     .add(params, 'enableDiffuseStellar')
-    .name('Subsystem: 15-Shell MGE & Disc')
+    .name('Diffuse stellar light')
     .listen()
     .onChange(markModelDirty);
-  fPreset
+  fGas
     .add(params, 'enableFractalDust')
-    .name('Subsystem: 7-Oct Curl-FBM Dust')
+    .name('Dust structure')
     .listen()
     .onChange(markModelDirty);
-  fPreset
+  fGas
     .add(params, 'enableHiiNebulae')
-    .name('Subsystem: Strömgren H II + PDR')
+    .name('Emission nebulae')
     .listen()
     .onChange(markModelDirty);
-  fPreset
+  fStars
     .add(params, 'enableStarClusters')
-    .name('Subsystem: OB & GCLF Globulars')
+    .name('Star clusters')
     .listen()
     .onChange(markModelDirty);
-  fPreset
+  fStars
     .add(params, 'enableCameraStars')
-    .name('Subsystem: 15-Lvl Point-PSF Stars')
+    .name('Resolved sources')
     .listen()
     .onChange(markModelDirty);
 
   // =========================================================================
   // Folder 2: Authentic Survey Palettes (HST, PHANGS-JWST, SDSS, Euclid, Roman)
   // =========================================================================
-  const fBands = gui.addFolder('2. Survey Palettes, Wavelength & Obs');
-  fBands
+  const fBands = observationPanel.addFolder('Observation').open();
+  const fSpectral = fBands.addFolder('Advanced filters');
+  const fPresentation = observationPanel.addFolder('Display');
+  const fTransport = fGas.addFolder('Advanced transport');
+  const observingModeControl = fBands
     .add(obs, 'viewSurveyMode', {
-      'Mode A: Native Super-Resolved (Default)': 'mode_a',
-      'Mode B: View as SDSS DR17': 'sdss',
-      'Mode B: View as DESI Legacy DR10': 'decals',
-      'Mode B: View as HST WFC3/ACS': 'hst',
-      'Mode B: View as JWST NIRCam/MIRI': 'jwst',
-      'Mode B: View as ESA Euclid': 'euclid',
-      'Mode B: View as Roman WFI': 'roman',
-      'Mode B: View as GALEX UV': 'galex',
+      'Native render': 'mode_a',
+      'SDSS DR17': 'sdss',
+      'DESI Legacy DR10': 'decals',
+      'Hubble WFC3 / ACS': 'hst',
+      'JWST NIRCam / MIRI': 'jwst',
+      'Euclid': 'euclid',
+      'Roman WFI': 'roman',
+      'GALEX ultraviolet': 'galex',
     })
-    .name('Render Mode (A/B)')
+    .name('Observing mode')
     .listen()
     .onChange((vm: ViewSurveyModeId) => {
       const mapPreset: Partial<Record<ViewSurveyModeId, SurveyPresetId>> = {
@@ -830,7 +902,7 @@ async function boot(): Promise<void> {
       obs.viewSurveyMode = vm;
       markDirty();
     });
-  fBands
+  const filterSetControl = fBands
     .add(obs, 'surveyPreset', {
       'HST Heritage + F657N Hα (Default)': 'hst_true_halpha',
       'PHANGS-JWST (NIRCam + MIRI PAH 5-Band)': 'phangs_jwst',
@@ -844,77 +916,77 @@ async function boot(): Promise<void> {
       'Custom 3-Filter SVO Selection': 'custom_bands',
       'Continuous Wavelength Scrubber (λ)': 'custom_lambda',
     })
-    .name('Survey / Palette')
+    .name('Filter set')
     .listen()
     .onChange((pid: SurveyPresetId) => applySurveyPreset(pid));
-  fBands
+  fSpectral
     .add(uiBridge, 'log10LambdaUm', -0.92, 2.7, 0.005)
     .name('Log10 λ (0.12–500 µm)')
     .listen()
     .onChange((lg: number) => applyContinuousWavelength(Math.pow(10, lg)));
-  fBands.add(uiBridge, 'lambdaReadout').name('Active λ Regime').listen().disable();
+  fSpectral.add(uiBridge, 'lambdaReadout').name('Active λ Regime').listen().disable();
 
   const bandSelectMap: Record<string, string> = {};
   for (const b of REGISTERED_BANDS) {
     bandSelectMap[`${b.id} (${b.effectiveWavelengthUm.toFixed(2)} µm)`] = b.id;
   }
   const onCustomChannelChange = (): void => applySurveyPreset('custom_bands');
-  fBands
+  fSpectral
     .add(uiBridge, 'bandR', bandSelectMap)
-    .name('Red Ch Filter')
+    .name('Red channel')
     .listen()
     .onChange(onCustomChannelChange);
-  fBands
+  fSpectral
     .add(uiBridge, 'bandG', bandSelectMap)
-    .name('Green Ch Filter')
+    .name('Green channel')
     .listen()
     .onChange(onCustomChannelChange);
-  fBands
+  fSpectral
     .add(uiBridge, 'bandB', bandSelectMap)
-    .name('Blue Ch Filter')
+    .name('Blue channel')
     .listen()
     .onChange(onCustomChannelChange);
 
-  fBands.add(obs, 'distanceMpc', 15, 500, 5).name('Distance D_L (Mpc)').listen().onChange(markDirty);
-  fBands.add(obs, 'redshiftZ', 0.0, 2.0, 0.005).name('Redshift z').listen().onChange(markDirty);
-  fBands
+  fSpectral.add(obs, 'distanceMpc', 15, 500, 5).name('Distance (Mpc)').listen().onChange(markDirty);
+  fSpectral.add(obs, 'redshiftZ', 0.0, 2.0, 0.005).name('Redshift').listen().onChange(markDirty);
+  fPresentation
     .add(obs, 'displayPsfSigmaPx', 0.0, 3.0, 0.05)
     .name('Display PSF σ (px)')
     .listen()
     .onChange(markDirty);
-  fBands
+  fPresentation
     .add(obs, 'displayGainMult', 0.15, 4.0, 0.05)
-    .name('Display Gain ×')
+    .name('Brightness gain')
     .listen()
     .onChange(markDirty);
-  fBands.add(obs, 'luptonQ', 1.5, 16.0, 0.25).name('Lupton Stretch Q').listen().onChange(markDirty);
-  fBands.add(obs, 'enableDust').name('3D Dust Extinction').listen().onChange(markDirty);
-  fBands
+  fPresentation.add(obs, 'luptonQ', 1.5, 16.0, 0.25).name('Lupton Stretch Q').listen().onChange(markDirty);
+  fGas.add(obs, 'enableDust').name('Dust extinction').listen().onChange(markDirty);
+  fTransport
     .add(obs, 'volumetricScattering', 0.0, 2.5, 0.02)
     .name('3D Volumetric Scattering')
     .listen()
     .onChange(markDirty);
-  fBands
+  fTransport
     .add(obs, 'godRayStrength', 0.0, 2.5, 0.02)
     .name('3D Crepuscular God-Rays')
     .listen()
     .onChange(markDirty);
-  fBands
+  fTransport
     .add(obs, 'dustAlbedo', 0.0, 0.92, 0.01)
     .name('Dust Albedo ω_V (Draine 03)')
     .listen()
     .onChange(markDirty);
-  fBands
+  fTransport
     .add(obs, 'hgAnisotropyG', -0.5, 0.9, 0.01)
     .name('Forward Scattering g_HG')
     .listen()
     .onChange(markDirty);
-  fBands
+  fTransport
     .add(obs, 'multiScatterBoost', 0.2, 1.6, 0.02)
     .name('Multi-Scatter Cloud Glow')
     .listen()
     .onChange(markDirty);
-  fBands
+  fPresentation
     .add(uiBridge, 'linearCanonical')
     .name('Canonical Linear (nMgy)')
     .listen()
@@ -926,8 +998,8 @@ async function boot(): Promise<void> {
   // =========================================================================
   // Folder 3: [0..2.5] Zero-Floor Sky, Spikes, Artefacts & Calibrated Lensing
   // =========================================================================
-  const fLens = gui.addFolder('3. Deep Field [0–2.5], Lensing & Spikes');
-  fLens.add(obs, 'enableDeepField').name('4π Cosmological Deep Field').listen().onChange(markDirty);
+  const fLens = observationPanel.addFolder('Sky, lensing & artefacts');
+  fLens.add(obs, 'enableDeepField').name('Background galaxies').listen().onChange(markDirty);
   fLens
     .add(obs, 'deepFieldDensity', 0.0, 2.5, 0.01)
     .name('Deep-Field Density (0 = Off)')
@@ -938,7 +1010,7 @@ async function boot(): Promise<void> {
     .name('Galactic IFN Dust Cirrus')
     .listen()
     .onChange(markDirty);
-  fLens.add(obs, 'enableMilkyWayStars').name('Subtle 3D Milky Way Stars').listen().onChange(markDirty);
+  fLens.add(obs, 'enableMilkyWayStars').name('Foreground stars').listen().onChange(markDirty);
   fLens
     .add(obs, 'spikeMode', {
       'HST 4-Vane Cross Spikes': 'hst_4vane',
@@ -1108,15 +1180,7 @@ async function boot(): Promise<void> {
     syncModeUi();
   });
 
-  const fCam = gui.addFolder('4. Camera: 4096× Orbit & 6-DOF Fly');
-  fCam
-    .add(uiBridge, 'cameraMode', {
-      'Orbit + 3D Ray Pivot Zoom (4096×)': 'orbit',
-      '6-DOF Fly (WASD + QE + Space/Shift)': 'fly',
-    })
-    .name('Camera Mode [F]')
-    .listen()
-    .onChange((m: CameraControlMode) => switchCameraMode(m));
+  const fCam = navigationPanel.addFolder('Camera movement').open();
   fCam
     .add(uiBridge, 'freeZeroGFly')
     .name('Unconstrained Zero-G Roll')
@@ -1127,9 +1191,6 @@ async function boot(): Promise<void> {
   fCam
     .add({ lock: () => togglePointerLock() }, 'lock')
     .name('Toggle FPS Pointer Lock [L]');
-  fCam
-    .add({ hideAll: () => toggleAllGui() }, 'hideAll')
-    .name('Hide All UI Chrome [H]');
   fCam
     .add(uiBridge, 'flySpeed', 0.005, 45.0, 0.02)
     .name('Fly Speed (Scroll)')
@@ -1171,11 +1232,11 @@ async function boot(): Promise<void> {
     .listen()
     .onChange(markDirty);
 
-  const fOptics = fCam.addFolder('Fourier Optics, Detector & Auto-Exposure');
-  fOptics.add(camOptBridge, 'activeCameraLabel').name('Active Telescope').listen().disable();
-  fOptics
+  const fOptics = observationPanel.addFolder('Telescope & exposure');
+  const activeInstrumentControl = fOptics.add(camOptBridge, 'activeCameraLabel').name('Active telescope').listen().disable();
+  const instrumentControl = fOptics
     .add(camOptBridge, 'instrumentPreset', {
-      'Auto (Follow Active Survey)': 'auto_survey',
+      'Automatic from filter set': 'auto_survey',
       'Ideal Space Telescope (0-PSF Clean)': 'ideal_space',
       'Hubble ACS/WFC (2.4 m, 4-vane)': 'hst_acs',
       'JWST NIRCam (6.5 m, 18-hex 6+2)': 'jwst_nircam',
@@ -1188,7 +1249,7 @@ async function boot(): Promise<void> {
       'Amateur 200 mm f/4 Newtonian + CMOS': 'amateur_cmos',
       'Human Naked Eye (7 mm Scotopic)': 'human_eye',
     })
-    .name('Camera Instrument')
+    .name('Instrument')
     .listen()
     .onChange((val: string) => {
       obs.cameraPreset =
@@ -1206,9 +1267,13 @@ async function boot(): Promise<void> {
       gui.controllersRecursive().forEach((c) => c.updateDisplay());
       markDirty();
     });
+  observationPanel.$children.insertBefore(fOptics.domElement, fPresentation.domElement);
+  for (const control of [observingModeControl, filterSetControl, activeInstrumentControl, instrumentControl]) {
+    control.domElement.classList.add('wide-control');
+  }
   fOptics
     .add(camOptBridge, 'apertureDiameterM', 0.007, 15.0, 0.01)
-    .name('Aperture D (m)')
+    .name('Aperture (m)')
     .listen()
     .onChange((d: number) => {
       obs.apertureDiameterM = d;
@@ -1216,7 +1281,7 @@ async function boot(): Promise<void> {
     });
   fOptics
     .add(camOptBridge, 'exposureTimeSec', 0.05, 3600.0, 1.0)
-    .name('Exposure t_exp (s)')
+    .name('Exposure (s)')
     .listen()
     .onChange((t: number) => {
       obs.exposureTimeSec = t;
@@ -1224,7 +1289,7 @@ async function boot(): Promise<void> {
     });
   fOptics
     .add(camOptBridge, 'stackCount', 1, 64, 1)
-    .name('Stacked Frames N')
+    .name('Stacked exposures')
     .listen()
     .onChange((n: number) => {
       obs.stackCount = Math.max(1, Math.round(n));
@@ -1240,20 +1305,20 @@ async function boot(): Promise<void> {
     .name('CCD Full-Well Bleed')
     .listen()
     .onChange(markDirty);
-  fOptics
+  fPresentation
     .add(obs, 'tonemapMode', {
       'Astronomical (Lupton 2004 Asinh)': 'lupton_asinh',
       'Cinematic (Filmic / ACES HDR)': 'filmic_aces',
     })
-    .name('HDR Tonemap')
+    .name('Tone mapping')
     .listen()
     .onChange(markDirty);
-  fOptics
+  fPresentation
     .add(obs, 'autoExposure')
-    .name('GPU Auto-Exposure')
+    .name('Auto exposure')
     .listen()
     .onChange(markDirty);
-  fOptics
+  fPresentation
     .add(obs, 'meteringMode', {
       'Centre-Weighted': 'centre_weighted',
       'Whole Frame': 'whole_frame',
@@ -1262,17 +1327,17 @@ async function boot(): Promise<void> {
     .name('Exposure Metering')
     .listen()
     .onChange(markDirty);
-  fOptics
+  fPresentation
     .add(obs, 'adaptationTimeSec', 0.1, 4.0, 0.05)
     .name('Eye Adaptation τ (s)')
     .listen()
     .onChange(markDirty);
-  fOptics
+  fPresentation
     .add(obs, 'preferHdrDisplay')
     .name('HDR Display (float16)')
     .listen()
     .onChange(markDirty);
-  fOptics
+  fCam
     .add(obs, 'motionBlurStrength', 0.0, 1.0, 0.05)
     .name('Flight Motion Blur')
     .listen()
@@ -1343,23 +1408,23 @@ async function boot(): Promise<void> {
       'resetCam',
     )
     .name('Reset Camera');
-  fCam.close();
 
   // =========================================================================
   // Folder 5: Morphology — MGE Spheroids, Prolate Cigars, Disc, Bar & ISM
   // =========================================================================
-  const fMorph1 = gui.addFolder('5. Morphology: MGE, Disc, Bar & ISM');
-  fMorph1.add(params, 'bulge', 0, 1, 0.01).name('Bulge / Elliptical (B/T)').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'bulgeSize', 0.1, 1.4, 0.02).name('Spheroid R_e (h_R)').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'bulgeFlat', 0.25, 1.0, 0.01).name('Spheroid Axis Ratio q').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'prolate').name('Prolate 3D Cigar (E6/E7)').listen().onChange(markModelDirty);
-  fMorph1.add(params, 'sersicN', 0.7, 8.0, 0.05).name('Sérsic Index n (MGE)').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'boxyA4', -0.06, 0.08, 0.005).name('Boxy (<0) / Discy (>0) a4').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'isophoteTwistDeg', -45, 45, 1).name('Radial Isophote Twist (°)').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'thick', 0.04, 0.35, 0.01).name('Disc Thickness h_z').listen().onChange(markScrubDirty);
+  const fMorph1 = galaxyPanel.addFolder('Structure').open();
+  const fShapeAdvanced = fMorph1.addFolder('Advanced shape');
+  fMorph1.add(params, 'bulge', 0, 1, 0.01).name('Bulge fraction').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'bulgeSize', 0.1, 1.4, 0.02).name('Spheroid R_e (h_R)').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'bulgeFlat', 0.25, 1.0, 0.01).name('Spheroid Axis Ratio q').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'prolate').name('Prolate 3D Cigar (E6/E7)').listen().onChange(markModelDirty);
+  fShapeAdvanced.add(params, 'sersicN', 0.7, 8.0, 0.05).name('Sérsic Index n (MGE)').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'boxyA4', -0.06, 0.08, 0.005).name('Boxy (<0) / Discy (>0) a4').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'isophoteTwistDeg', -45, 45, 1).name('Radial Isophote Twist (°)').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'thick', 0.04, 0.35, 0.01).name('Disc Thickness h_z').listen().onChange(markScrubDirty);
   fMorph1
     .add(params, 'arms', 0, 24, 1)
-    .name('Spiral Arm Count m')
+    .name('Spiral arms')
     .listen()
     .onChange((m: number) => {
       if (m > 6) params.unrestricted = true;
@@ -1367,29 +1432,28 @@ async function boot(): Promise<void> {
     });
   fMorph1
     .add(params, 'winding', { 'S-Wise (+1 CCW)': 1, 'Z-Wise (-1 CW)': -1 })
-    .name('Spiral Chirality')
+    .name('Spiral winding')
     .listen()
     .onChange((w: number) => {
       params.winding = Number(w) < 0 ? -1 : 1;
       markModelDirty();
     });
-  fMorph1.add(params, 'pitchDeg', 5, 52, 0.5).name('Pitch Angle (°)').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'armStrength', 0, 1, 0.02).name('Arm Wave Contrast').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'flocc', 0, 1, 0.02).name('Flocculence').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'bar', 0, 1, 0.02).name('C1 Hooked Bar Prominence').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'barLen', 0.3, 2.2, 0.05).name('Bar Half-Length').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'ring', 0, 1, 0.02).name('Inner + R1/R2 OLR Rings').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'dust', 0, 1.6, 0.02).name('Dust Optical Depth τ_V').listen().onChange(markScrubDirty);
-  fMorph1.add(params, 'knots', 0, 1, 0.02).name('Star-Forming H II / OB').listen().onChange(markScrubDirty);
-  fMorph1.close();
+  fMorph1.add(params, 'pitchDeg', 5, 52, 0.5).name('Pitch angle (°)').listen().onChange(markScrubDirty);
+  fMorph1.add(params, 'armStrength', 0, 1, 0.02).name('Arm contrast').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'flocc', 0, 1, 0.02).name('Flocculence').listen().onChange(markScrubDirty);
+  fMorph1.add(params, 'bar', 0, 1, 0.02).name('Bar strength').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'barLen', 0.3, 2.2, 0.05).name('Bar Half-Length').listen().onChange(markScrubDirty);
+  fShapeAdvanced.add(params, 'ring', 0, 1, 0.02).name('Inner + R1/R2 OLR Rings').listen().onChange(markScrubDirty);
+  fGas.add(params, 'dust', 0, 1.6, 0.02).name('Dust optical depth').listen().onChange(markScrubDirty);
+  fGas.add(params, 'knots', 0, 1, 0.02).name('Star formation').listen().onChange(markScrubDirty);
 
   // =========================================================================
   // Folder 6: Dynamical KDK Mergers, Radio Jets, Shells, Streams & Feedback
   // =========================================================================
-  const fTng = gui.addFolder('6. KDK Mergers, Jets, Shells & TNG50');
+  const fTng = galaxyPanel.addFolder('Interactions & dynamics');
   fTng
     .add(params, 'mergerActive')
-    .name('Enable KDK 2-Galaxy Merger')
+    .name('Galaxy merger')
     .listen()
     .onChange(() => {
       syncTimelineUi();
@@ -1397,12 +1461,12 @@ async function boot(): Promise<void> {
     });
   fTng
     .add(params, 'mStage', -1.5, 5.5, 0.05)
-    .name('Merger Stage (Pericentre)')
+    .name('Encounter stage')
     .listen()
     .onChange(markScrubDirty);
   fTng
     .add(params, 'mTime', 0, MERGER_MAX_MTIME, 0.05)
-    .name('Timeline Epoch mTime')
+    .name('Merger epoch')
     .listen()
     .onChange(() => {
       syncTimelineUi();
@@ -1430,7 +1494,7 @@ async function boot(): Promise<void> {
   // =========================================================================
   // Folder 7: Debug Shaders, 12-Level Octree Wireframes & 4-Ary Hierarchy LOD
   // =========================================================================
-  const fDebug = gui.addFolder('7. Debug Shaders, Octree & LOD');
+  const fDebug = analysisPanel.addFolder('Diagnostics');
   fDebug
     .add(debugCfg, 'shaderDebugMode', {
       '0: Photometric Radiative + Sky': 0,
@@ -1526,7 +1590,7 @@ async function boot(): Promise<void> {
   // =========================================================================
   // Folder 8: History & Scene Export
   // =========================================================================
-  const fExport = gui.addFolder('8. History & Export (.PLY / .SPLAT)');
+  const fExport = analysisPanel.addFolder('History & export');
   const restoreJson = (snap: string): void => {
     const parsed = JSON.parse(snap) as PersistentGalaxyState;
     Object.assign(params, ensureParamDefaults(parsed.params));
@@ -1637,6 +1701,10 @@ async function boot(): Promise<void> {
     )
     .name('Copy Permalink URL');
   fExport.close();
+  for (const advanced of [fSceneAdvanced, fShapeAdvanced, fSpectral, fTransport]) {
+    advanced.parent.$children.append(advanced.domElement);
+  }
+  setupInspector({galaxy: galaxyPanel, observation: observationPanel, navigation: navigationPanel, analysis: analysisPanel});
 
   // =========================================================================
   // Mouse, Optional Pointer-Lock [L] & Keyboard Input (Zero-Roll-Drift Fly + 4096x Orbit)
@@ -1648,6 +1716,7 @@ async function boot(): Promise<void> {
   let lastMouseY = 0;
   let accumYawRad = 0;
   let accumPitchRad = 0;
+  let presentationTap: {id: number; x: number; y: number} | null = null;
 
   window.addEventListener('resize', () => {
     camera.width = Math.max(256, window.innerWidth);
@@ -1658,6 +1727,9 @@ async function boot(): Promise<void> {
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (interactivePresentation && e.pointerType === 'touch') {
+      presentationTap = {id: e.pointerId, x: e.clientX, y: e.clientY};
+    }
     if (
       document.activeElement instanceof HTMLElement &&
       document.activeElement !== document.body
@@ -1670,7 +1742,16 @@ async function boot(): Promise<void> {
     lastMouseY = e.clientY;
   });
 
-  window.addEventListener('pointerup', () => {
+  window.addEventListener('pointerup', (e) => {
+    dragging = false;
+    if (presentationTap?.id !== e.pointerId) return;
+    const {x, y} = presentationTap;
+    presentationTap = null;
+    if (interactivePresentation && Math.hypot(e.clientX - x, e.clientY - y) < 8) toggleAllGui();
+  });
+
+  canvas.addEventListener('pointercancel', () => {
+    presentationTap = null;
     dragging = false;
   });
 
@@ -1768,13 +1849,25 @@ async function boot(): Promise<void> {
   window.addEventListener('keydown', (e) => {
     if (isTypingInInput(e.target)) return;
     const code = e.code;
-    if (code === 'KeyH') {
+    if (e.key === '?' && !e.repeat) {
+      toggleHelp();
+      return;
+    }
+    if (help.open) return;
+    if (e.key === 'Escape' && interactivePresentation) {
+      toggleAllGui();
+      return;
+    }
+    if (code === 'Space' && e.target instanceof HTMLButtonElement) return;
+    if (code === 'KeyH' && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) {
       if (e.shiftKey) {
-        // Shift+H toggles only the right-side inspector dock
-        viewportRoot.classList.remove('ui-cinema-hidden');
-        guiDock.classList.toggle('hidden');
+        if (viewportRoot.classList.contains('ui-cinema-hidden')) {
+          setAllGuiVisible(true);
+          setInspectorOpen(true, true);
+        } else {
+          setInspectorOpen(panel.hidden, true);
+        }
       } else {
-        // H hides 100% of UI chrome (HUD + Inspector + Timeline) for pure fullscreen viewport!
         toggleAllGui();
       }
       return;

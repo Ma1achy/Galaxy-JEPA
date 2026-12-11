@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: 'webgpu-parity.spec.ts',
+  testMatch: ['webgpu-parity.spec.ts', 'viewer-inspector.spec.ts'],
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,
