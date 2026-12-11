@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0171",
+  "experiment": "EXP-0175",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1686,6 +1686,52 @@
       "action": "Preregister a red-clump feasibility screen for the exact admitted UKIDSS footprint. Evaluate completeness and foreground/background brackets using eligibility counts and uncertainty before interpreting host opacity.",
       "artifacts": [
         "docs/research/experiments/EXP-0170/README.md"
+      ]
+    },
+    {
+      "id": "check-spiral-covariance-centreline",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [],
+      "action": "Compare selected main-arm centreline derivatives with actual packed covariance consumers. Distinguish clamped extrapolation from ordinary winding.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0174/README.md"
+      ]
+    },
+    {
+      "id": "test-local-bar-tip-covariance-rotation",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "check-spiral-covariance-centreline"
+      ],
+      "action": "Test a bounded rotation-only diagnostic at the full-bar tip. Preserve all other packed fields, covariance eigenvalues and scene identity. Audit the join and compare native local crops after CPU controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0174/README.md"
+      ]
+    },
+    {
+      "id": "extend-held-hii-profile-interpolation",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "replicate-fixed-profile-hii-table"
+      ],
+      "action": "Compare fresh packed phases across three galaxy seeds and independent QMC scrambles. Evaluate both targets and the 15-knot build cost before native integration.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0173/README.md"
+      ]
+    },
+    {
+      "id": "screen-hii-table-fit-cost-and-detail",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "extend-held-hii-profile-interpolation"
+      ],
+      "action": "Measure fixed-budget convergence and held packed-detail cases for the frozen 15-knot CPU table before applying it in native replay.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0173/README.md"
       ]
     }
   ]

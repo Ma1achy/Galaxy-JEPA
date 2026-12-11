@@ -1,0 +1,874 @@
+{
+  "interior": {
+    "eight_linear": {
+      "assigned": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          59,
+          59,
+          60
+        ],
+        "six_band_pass_mean_a_b": [
+          59,
+          58,
+          59
+        ],
+        "primary_pass_all_three": 57,
+        "six_band_pass_all_three": 55,
+        "worst_primary_mean": 0.01595110033710534,
+        "worst_six_band_mean": 0.01595110033710534,
+        "worst_six_band_mean_locator": [
+          628,
+          2810,
+          64,
+          0.8057
+        ],
+        "qmc_error_half_range_p95": 0.005611714874398366,
+        "qmc_error_half_range_max": 0.005949486405984139,
+        "pooled_failed_band_values": [
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 64,
+            "wavelength_um": 0.19,
+            "signed_error": 0.014394265064706202
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 64,
+            "wavelength_um": 0.498,
+            "signed_error": 0.01419700612575503
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 64,
+            "wavelength_um": 0.6567,
+            "signed_error": 0.011869805086551333
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 64,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.01595110033710534
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 64,
+            "wavelength_um": 2.1,
+            "signed_error": 0.01584840593779413
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 64,
+            "wavelength_um": 7.7,
+            "signed_error": 0.012632984391330426
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 0.19,
+            "signed_error": 0.013874055409957231
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 0.498,
+            "signed_error": 0.01379170785545214
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 0.6567,
+            "signed_error": 0.01146290052353982
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.014788296292797432
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 2.1,
+            "signed_error": 0.01474224725021811
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 7.7,
+            "signed_error": 0.012148775414574153
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 64,
+            "wavelength_um": 0.19,
+            "signed_error": 0.014633575652384767
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 64,
+            "wavelength_um": 0.498,
+            "signed_error": 0.014658114816951562
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 64,
+            "wavelength_um": 0.6567,
+            "signed_error": 0.010513659980181389
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 64,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.015288399125433783
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 64,
+            "wavelength_um": 2.1,
+            "signed_error": 0.01529205217135332
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 64,
+            "wavelength_um": 7.7,
+            "signed_error": 0.011624696261897771
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 69,
+            "wavelength_um": 0.19,
+            "signed_error": 0.013858364636647469
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 69,
+            "wavelength_um": 0.498,
+            "signed_error": 0.013988621049698668
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 69,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.01391075630936367
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 69,
+            "wavelength_um": 2.1,
+            "signed_error": 0.01396687537693797
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2662,
+            "q8_code": 69,
+            "wavelength_um": 7.7,
+            "signed_error": 0.010928205459436846
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 64,
+            "wavelength_um": 0.19,
+            "signed_error": 0.011050445248729668
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 64,
+            "wavelength_um": 0.498,
+            "signed_error": 0.010859635323859251
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 64,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.012582590199303967
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 64,
+            "wavelength_um": 2.1,
+            "signed_error": 0.012482983850668594
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 69,
+            "wavelength_um": 0.19,
+            "signed_error": 0.010472794917810946
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 69,
+            "wavelength_um": 0.498,
+            "signed_error": 0.010386012246028642
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 69,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.011403266827977543
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3284,
+            "q8_code": 69,
+            "wavelength_um": 2.1,
+            "signed_error": 0.011355122062771672
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 64,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.010223506826384732
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 64,
+            "wavelength_um": 2.1,
+            "signed_error": 0.010204122600300458
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 102,
+            "wavelength_um": 0.19,
+            "signed_error": -0.011594369010473282
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 102,
+            "wavelength_um": 0.498,
+            "signed_error": -0.011644091206773788
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 102,
+            "wavelength_um": 0.6567,
+            "signed_error": -0.01135103417602712
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 102,
+            "wavelength_um": 0.8057,
+            "signed_error": -0.011378429530229828
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 102,
+            "wavelength_um": 2.1,
+            "signed_error": -0.01140166172138568
+          },
+          {
+            "galaxy_seed": 7,
+            "slot": 3218,
+            "q8_code": 102,
+            "wavelength_um": 7.7,
+            "signed_error": -0.011395095700933222
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 64,
+            "wavelength_um": 0.19,
+            "signed_error": 0.011907982291448738
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 64,
+            "wavelength_um": 0.498,
+            "signed_error": 0.011734663944295454
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 64,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.013359999888567398
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 64,
+            "wavelength_um": 2.1,
+            "signed_error": 0.013268892148508016
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 64,
+            "wavelength_um": 7.7,
+            "signed_error": 0.010039562133032476
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 69,
+            "wavelength_um": 0.19,
+            "signed_error": 0.011227053420525213
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 69,
+            "wavelength_um": 0.498,
+            "signed_error": 0.011169302849353135
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 69,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.01203559509313945
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 4009,
+            "q8_code": 69,
+            "wavelength_um": 2.1,
+            "signed_error": 0.012001489441835655
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 64,
+            "wavelength_um": 0.19,
+            "signed_error": 0.010329561594710546
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 64,
+            "wavelength_um": 0.498,
+            "signed_error": 0.010235229833946091
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 64,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.011473093663623146
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 64,
+            "wavelength_um": 2.1,
+            "signed_error": 0.01141976041239312
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 69,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.01016234711108921
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 69,
+            "wavelength_um": 2.1,
+            "signed_error": 0.010154461422252625
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 102,
+            "wavelength_um": 0.19,
+            "signed_error": -0.011702074666433027
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 102,
+            "wavelength_um": 0.498,
+            "signed_error": -0.011674722970486107
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 102,
+            "wavelength_um": 0.6567,
+            "signed_error": -0.012179120542781363
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 102,
+            "wavelength_um": 0.8057,
+            "signed_error": -0.011750509462599257
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 102,
+            "wavelength_um": 2.1,
+            "signed_error": -0.01173815737829409
+          },
+          {
+            "galaxy_seed": 941,
+            "slot": 3660,
+            "q8_code": 102,
+            "wavelength_um": 7.7,
+            "signed_error": -0.012067216258729418
+          }
+        ]
+      },
+      "signed_compatibility": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "six_band_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "primary_pass_all_three": 72,
+        "six_band_pass_all_three": 72,
+        "worst_primary_mean": 0.00667277596569904,
+        "worst_six_band_mean": 0.0070152546160520135,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          102,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012760797381587863,
+        "qmc_error_half_range_max": 0.0013385142536617711,
+        "pooled_failed_band_values": []
+      }
+    },
+    "eight_pchip": {
+      "assigned": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          71,
+          70,
+          71
+        ],
+        "six_band_pass_mean_a_b": [
+          71,
+          70,
+          71
+        ],
+        "primary_pass_all_three": 70,
+        "six_band_pass_all_three": 70,
+        "worst_primary_mean": 0.010207518449822262,
+        "worst_six_band_mean": 0.010207518449822262,
+        "worst_six_band_mean_locator": [
+          628,
+          2810,
+          69,
+          0.8057
+        ],
+        "qmc_error_half_range_p95": 0.005616807086724965,
+        "qmc_error_half_range_max": 0.0059515426632585355,
+        "pooled_failed_band_values": [
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 0.8057,
+            "signed_error": 0.010207518449822262
+          },
+          {
+            "galaxy_seed": 628,
+            "slot": 2810,
+            "q8_code": 69,
+            "wavelength_um": 2.1,
+            "signed_error": 0.010118080365471904
+          }
+        ]
+      },
+      "signed_compatibility": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "six_band_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "primary_pass_all_three": 72,
+        "six_band_pass_all_three": 72,
+        "worst_primary_mean": 0.0024123533930417995,
+        "worst_six_band_mean": 0.0024313300419029904,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          102,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012731862176631025,
+        "qmc_error_half_range_max": 0.001338528265981409,
+        "pooled_failed_band_values": []
+      }
+    },
+    "fifteen_linear": {
+      "assigned": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "six_band_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "primary_pass_all_three": 72,
+        "six_band_pass_all_three": 72,
+        "worst_primary_mean": 0.005980363751269535,
+        "worst_six_band_mean": 0.006262508049615478,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          94,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0056161820876710926,
+        "qmc_error_half_range_max": 0.005949980655160281,
+        "pooled_failed_band_values": []
+      },
+      "signed_compatibility": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "six_band_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "primary_pass_all_three": 72,
+        "six_band_pass_all_three": 72,
+        "worst_primary_mean": 0.0028040145405388017,
+        "worst_six_band_mean": 0.0030007999491050708,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          102,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012736184275590422,
+        "qmc_error_half_range_max": 0.0013384923508875102,
+        "pooled_failed_band_values": []
+      }
+    },
+    "direct_control": {
+      "assigned": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "six_band_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "primary_pass_all_three": 72,
+        "six_band_pass_all_three": 72,
+        "worst_primary_mean": 0.0038125654778610185,
+        "worst_six_band_mean": 0.0038125654778610185,
+        "worst_six_band_mean_locator": [
+          941,
+          4009,
+          116,
+          0.6567
+        ],
+        "qmc_error_half_range_p95": 0.0056078409230000455,
+        "qmc_error_half_range_max": 0.005934612735829958,
+        "pooled_failed_band_values": []
+      },
+      "signed_compatibility": {
+        "cells": 72,
+        "primary_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "six_band_pass_mean_a_b": [
+          72,
+          72,
+          72
+        ],
+        "primary_pass_all_three": 72,
+        "six_band_pass_all_three": 72,
+        "worst_primary_mean": 0.0013312209786331408,
+        "worst_six_band_mean": 0.0014709057652717572,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          119,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012746156723456525,
+        "qmc_error_half_range_max": 0.0013397091019135554,
+        "pooled_failed_band_values": []
+      }
+    }
+  },
+  "tail": {
+    "eight_linear": {
+      "assigned": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0037759133245474086,
+        "worst_six_band_mean": 0.004410478450126876,
+        "worst_six_band_mean_locator": [
+          628,
+          2662,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.005401552117395645,
+        "qmc_error_half_range_max": 0.005650116449034126,
+        "pooled_failed_band_values": []
+      },
+      "signed_compatibility": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0015926692287979716,
+        "worst_six_band_mean": 0.0017698819040767866,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012262079000002202,
+        "qmc_error_half_range_max": 0.0012611598546324876,
+        "pooled_failed_band_values": []
+      }
+    },
+    "eight_pchip": {
+      "assigned": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0037759133245474086,
+        "worst_six_band_mean": 0.004410478450126876,
+        "worst_six_band_mean_locator": [
+          628,
+          2662,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.005401552117395645,
+        "qmc_error_half_range_max": 0.005650116449034126,
+        "pooled_failed_band_values": []
+      },
+      "signed_compatibility": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0015926692287979716,
+        "worst_six_band_mean": 0.0017698819040767866,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012262079000002202,
+        "qmc_error_half_range_max": 0.0012611598546324876,
+        "pooled_failed_band_values": []
+      }
+    },
+    "fifteen_linear": {
+      "assigned": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0037759133245474086,
+        "worst_six_band_mean": 0.004410478450126876,
+        "worst_six_band_mean_locator": [
+          628,
+          2662,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.005401552117395645,
+        "qmc_error_half_range_max": 0.005650116449034126,
+        "pooled_failed_band_values": []
+      },
+      "signed_compatibility": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0015926692287979716,
+        "worst_six_band_mean": 0.0017698819040767866,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012262079000002202,
+        "qmc_error_half_range_max": 0.0012611598546324876,
+        "pooled_failed_band_values": []
+      }
+    },
+    "direct_control": {
+      "assigned": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.003550937514004593,
+        "worst_six_band_mean": 0.003550937514004593,
+        "worst_six_band_mean_locator": [
+          941,
+          4009,
+          155,
+          0.6567
+        ],
+        "qmc_error_half_range_p95": 0.00539811667961744,
+        "qmc_error_half_range_max": 0.005636671214549804,
+        "pooled_failed_band_values": []
+      },
+      "signed_compatibility": {
+        "cells": 12,
+        "primary_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "six_band_pass_mean_a_b": [
+          12,
+          12,
+          12
+        ],
+        "primary_pass_all_three": 12,
+        "six_band_pass_all_three": 12,
+        "worst_primary_mean": 0.0013088788169997034,
+        "worst_six_band_mean": 0.001451280898868701,
+        "worst_six_band_mean_locator": [
+          7,
+          3218,
+          155,
+          0.498
+        ],
+        "qmc_error_half_range_p95": 0.0012271488594961634,
+        "qmc_error_half_range_max": 0.001262682283314831,
+        "pooled_failed_band_values": []
+      }
+    }
+  }
+}

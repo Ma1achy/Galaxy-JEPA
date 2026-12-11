@@ -170,6 +170,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0168 | Packed optical-depth occupancy search sizing. | Conservative four-cell bricks use fewer packed words than eight-cell bricks under the tested lookup policy. [Report](experiments/EXP-0168/README.md) |
 | EXP-0169 | Native extinction re-integration of fixed CPU-authored atlas texels. | The focused rule reduces the maximum same-atlas transmission difference to 0.00372. Atlas bake and runtime remain open. [Report](experiments/EXP-0169/README.md) |
 | EXP-0170 | Internal Galactic opacity-reference feasibility. | Gaia XP has zero strict or nominal far-side support. 243 conservative UKIDSS proxy detections support a follow-up selection test. [Report](experiments/EXP-0170/README.md) |
+| EXP-0173 | Held assigned and signed H II budget interpolation. | Fifteen linear knots pass on all 72 fresh interior cases under both validation scrambles. Runtime and detail coverage remain open. [Report](experiments/EXP-0173/README.md) |
+| EXP-0174 | Spiral centreline and covariance orientation at bar tip. | A full-bar alignment discrepancy reaches active packed diffuse light in a narrow region. Native leverage is open. [Report](experiments/EXP-0174/README.md) |
 
 ## Other negative or invalid results from the takeover
 
