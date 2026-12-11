@@ -1,0 +1,30 @@
+{
+  "pairs": 6,
+  "stamps": 12,
+  "smaller_synthetic": 12,
+  "synthetic_minus_observed_r50_arcsec": {
+    "median": -1.418227782085748,
+    "range": [
+      -2.533877914393966,
+      -0.5292471164858426
+    ]
+  },
+  "median_synthetic_minus_observed_fixed_aperture_magnitude": {
+    "g": -0.42373538762424195,
+    "r": -0.039829146033697124,
+    "i": 0.09999754922802623
+  },
+  "median_synthetic_minus_observed_g_minus_r_magnitude": -0.3227338353751563,
+  "blinded_full_field_correct": 12,
+  "blinded_full_field_calls": 12,
+  "blind_sheet_sha256": {
+    "centre-crops.png": "2aa728b2ce34d5d8c69bf3f8fac307047125a84bf8c2bc19ab0c586681934713",
+    "full-fields.png": "03b676500a942f6c7c6682a8974755fee11c14553f06896738fc635f52fef782"
+  },
+  "confounds": [
+    "common aperture normalisation",
+    "structured foreground sources and trails",
+    "fixed survey response",
+    "selected small-radius DEV galaxies"
+  ]
+}

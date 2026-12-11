@@ -49,3 +49,22 @@ The scratch render and forward packet is archived locally under
 `datasets/splat_realism_bench/iteration17/EXP-0381`. No real observation
 images, model weights or protected partitions were read to create these
 synthetic products.
+
+### EXP-0382 · Paired photometry and blind DEV description
+
+All original and generated FITS passed their hash and shape checks. The
+synthetic r-band half-light radius was smaller in all 12 stamps, with median
+paired difference −1.42 arcsec. Synthetic g−r was bluer by a median 0.323 mag.
+The same trend persisted in the subset without prior foreground or trail
+annotations. Central brightness normalization therefore needs to be treated
+separately from apparent size and colour.
+
+A separate native visual critic opened both blinded contact sheets and
+identified the observational panel correctly in all 12 comparisons. The
+critic chiefly used field sources, spikes and streaks in the full frames.
+The central crops also showed systematic differences in compactness,
+elongation and colour. This is one exploratory DEV critic on six matched
+pairs. It does not supply an independent milestone or distinguish an
+intrinsic morphology gap from observational differences. Observe the
+target-only and field-context metrics separately in follow-up work.
+[Aggregate measurements and image hashes](second-dev-blind-audit.json)

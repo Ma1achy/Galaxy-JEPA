@@ -164,3 +164,19 @@ Require bit-exact stock controls for full-resolution optics and all opt-outs.
 Native error, compute cost and path continuity remain open. The complete CPU
 packet is archived under `datasets/splat_realism_bench/iteration17/EXP-0380`
 with seal `5d532c40ebdea577e66d648d57ab78946aa893a8bdecc8353238f65cbc670436`.
+
+### EXP-0383 · Native aperture observer stopped before physical validation
+
+The first sealed aperture replay completed six held sideband captures. A
+separate verifier confirmed stock, compiled-disabled and restoration image
+hashes, and the stock and candidate MW-off image hashes, for all six.
+The mandatory full-resolution opt-out stopped the run before numerical
+acceptance with `No real full-resolution linear residency`.
+
+The full-resolution observer had awaited the renderer outside the viewer's
+render lock, leaving the display loop able to replace the resident uniforms.
+The failed receipt does not identify the changed word. The observer-only
+repair uses the accepted public API lock and preserves the original
+comparison and shader bytes. Native validation of the repair is pending.
+The original receipts and repair diagnosis are archived under
+`datasets/splat_realism_bench/iteration17/EXP-0383`.
