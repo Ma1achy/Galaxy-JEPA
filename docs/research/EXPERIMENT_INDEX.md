@@ -24,6 +24,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0018 | RQ-04, RQ-09. S6 transport ablations and finite point–cloud distances. | Most failing flux excursions survive at the raster stage. Camera-cell tau ablation changes absolute flux and reduces p95 from 0.323 to 0.258 in the matched snapshots. A manufactured optical-depth-2 cloud switches between full and zero foreground optical depth as a point crosses its centre. At the tie transmission is 0.1353 or 1 depending on input order, versus an analytic 0.3679. |
 | EXP-0019 | RQ-03, RQ-08. Diffuse merger centre correction. | At epoch 1 the luminosity in strongly inward-biased centres drops from 14.4–16.1% to 0.75–0.84%. In actual native images, texture changes around the annulus, while the broad ring and peripheral ovals persist. Keep isolated. |
 | EXP-0020 | RQ-08, RQ-09. Single-panel viewer redesign. | Reuses render entry points and separates scene, observation, navigation and diagnostics. Independent desktop/mobile screenshots and browser input tests guide the interaction improvements. |
+| EXP-0021 | RQ-03, RQ-06. Compact old diffuse stellar disc sensitivity. | Moves 6.59–10.45 percentage points of intrinsic r-band light inside R=1 across three seeds, with exact packed non-position data. Native light changes are broad. S5 gradient remains below its floor, and independent images show no fine-structure improvement. Reject as an S5 fix. |
 
 ## Other negative or invalid results from the takeover
 

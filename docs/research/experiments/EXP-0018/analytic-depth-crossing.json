@@ -1,0 +1,124 @@
+{
+  "expected": {
+    "analyticModel": "unbounded native circular Gaussian in orthographic star-to-observer half-line",
+    "compiledKextFuvF32": 4.919579982757568,
+    "packedTauVF16": 0.406494140625,
+    "dustSigmaZF32": 0.09000000357627869,
+    "depthCrossing": [
+      {
+        "offsetSigma": -4,
+        "opticalDepthFuv": 1.9997171017971462,
+        "transmission": 0.1353735747610694
+      },
+      {
+        "offsetSigma": -2,
+        "opticalDepthFuv": 1.9542851685104135,
+        "transmission": 0.14166570761709696
+      },
+      {
+        "offsetSigma": -1,
+        "opticalDepthFuv": 1.6825047642357163,
+        "transmission": 0.18590773732254892
+      },
+      {
+        "offsetSigma": -0.25,
+        "opticalDepthFuv": 1.1972811978046325,
+        "transmission": 0.30201421360286623
+      },
+      {
+        "offsetSigma": -0.05,
+        "opticalDepthFuv": 1.0397634501480832,
+        "transmission": 0.35353830150116206
+      },
+      {
+        "offsetSigma": 0,
+        "opticalDepthFuv": 0.999890218663495,
+        "transmission": 0.36791982968507875
+      },
+      {
+        "offsetSigma": 0.05,
+        "opticalDepthFuv": 0.9600169871789067,
+        "transmission": 0.38288638176040013
+      },
+      {
+        "offsetSigma": 0.25,
+        "opticalDepthFuv": 0.8024992395223576,
+        "transmission": 0.44820738554211115
+      },
+      {
+        "offsetSigma": 1,
+        "opticalDepthFuv": 0.31727567309127386,
+        "transmission": 0.7281300016074093
+      },
+      {
+        "offsetSigma": 2,
+        "opticalDepthFuv": 0.04549526881657656,
+        "transmission": 0.9555241233211531
+      },
+      {
+        "offsetSigma": 4,
+        "opticalDepthFuv": 6.33355298437255e-05,
+        "transmission": 0.9999366664758086
+      }
+    ]
+  },
+  "measured": [
+    {
+      "offsetSigma": -4,
+      "forward": 0.13537359446810218,
+      "reversed": 0.13537359446810218
+    },
+    {
+      "offsetSigma": -2,
+      "forward": 0.14166571799326358,
+      "reversed": 0.14166571799326358
+    },
+    {
+      "offsetSigma": -1,
+      "forward": 0.18590779041059355,
+      "reversed": 0.18590779041059355
+    },
+    {
+      "offsetSigma": -0.25,
+      "forward": 0.3020143130716141,
+      "reversed": 0.3020143130716141
+    },
+    {
+      "offsetSigma": -0.05,
+      "forward": 0.3535381989865636,
+      "reversed": 0.3535381989865636
+    },
+    {
+      "offsetSigma": 0,
+      "forward": 0.36791985801824817,
+      "reversed": 0.36791985801824817
+    },
+    {
+      "offsetSigma": 0.05,
+      "forward": 0.38288651200782586,
+      "reversed": 0.38288651200782586
+    },
+    {
+      "offsetSigma": 0.25,
+      "forward": 0.4482073236706629,
+      "reversed": 0.4482073236706629
+    },
+    {
+      "offsetSigma": 1,
+      "forward": 0.7281299727916387,
+      "reversed": 0.7281299727916387
+    },
+    {
+      "offsetSigma": 2,
+      "forward": 0.9555241999757939,
+      "reversed": 0.9555241999757939
+    },
+    {
+      "offsetSigma": 4,
+      "forward": 0.9999366748687526,
+      "reversed": 0.9999366748687526
+    }
+  ],
+  "max_absolute_error": 1.3024742573364279e-07,
+  "other_fixture_cases_exact": true
+}

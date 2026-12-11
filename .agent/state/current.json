@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0018",
+  "experiment": "EXP-0021",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -69,20 +69,22 @@
       "action": "Isolate support, normalization and opaque rejection. Record the validated fixture and continue absolute photometry separately from this diagnostic.",
       "artifacts": [
         "docs/research/EXPERIMENT_INDEX.md",
-        "tools/realism_loop/gaussian_transport_reference.py"
+        "tools/realism_loop/gaussian_transport_reference.py",
+        "docs/research/experiments/EXP-0018.md"
       ]
     },
     {
       "id": "next-s5-physical-candidate",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "profile-resolved-disc-light"
       ],
-      "action": "Use the rejected SSP packet experiment and matched PHAT/2MASS scale controls to design a larger physically justified S5 detail intervention. Preserve native detail, spectral mass budgets and independent transport evidence.",
+      "action": "Compare the old diffuse radial candidate using native and linear matched views and independent scientific-image inspection. Reject as a fine-structure fix.",
       "artifacts": [
         "docs/research/SCALE_DEPENDENT_VALIDATION.md",
-        "docs/research/EXPERIMENT_INDEX.md"
+        "docs/research/EXPERIMENT_INDEX.md",
+        "docs/research/experiments/EXP-0021.md"
       ]
     },
     {
@@ -105,7 +107,7 @@
       "after": [
         "record-s6-transport-attribution"
       ],
-      "action": "Prototype a physically bounded partial dust column for point sources. Compare depth crossing through a fixed cloud, finite detector coverage and the S6 path against independent analytic checks and matched hardware timings. Preserve the frozen benchmark.",
+      "action": "Use the validated two-splat analytic WebGPU control to design bounded partial columns for resolved scenes. Benchmark a tile-local and atlas candidate against absolute flux, the S6 path and timing. Keep the frozen benchmark.",
       "artifacts": [
         "docs/research/experiments/EXP-0018.md",
         "tools/realism_loop/gaussian_transport_reference.py"
@@ -126,13 +128,37 @@
     {
       "id": "compare-combined-merger-refinement",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "review-stellar-merger-centres"
       ],
-      "action": "Run the position-only experiment on both arms of the tested gas-sheet substrate. Audit rapid stellar motion and gas\u2013star alignment near first pericentre, then distinguish outer footprint sparsity from dynamical tidal light.",
+      "action": "Compare both arms on the common tapered gas baseline. Review actual ring and overlap images and three near-transition frames. Keep the correction isolated.",
       "artifacts": [
         "docs/research/experiments/EXP-0019.md"
+      ]
+    },
+    {
+      "id": "redesign-viewer-inspector",
+      "role": "implementation",
+      "status": "done",
+      "after": [],
+      "action": "Group viewer settings and run independent desktop and mobile visual criticism plus browser validation.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0020.md",
+        "web/tests/viewer-inspector.spec.ts"
+      ]
+    },
+    {
+      "id": "design-resolved-disc-structure",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "next-s5-physical-candidate"
+      ],
+      "action": "Follow the scale-dependent refinement protocol. Compare a physically motivated resolved structure hypothesis against provenance-checked high-resolution DEV images and native S5 photometry, with the original camera and persistent seeds. Preserve statistical fine-scale provenance and independent acceptance gates.",
+      "artifacts": [
+        "docs/research/SCALE_DEPENDENT_VALIDATION.md",
+        "docs/research/experiments/EXP-0021.md"
       ]
     }
   ]

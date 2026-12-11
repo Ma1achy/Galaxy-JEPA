@@ -1,0 +1,40 @@
+--- a/web/src/photometric/subsystems/diffuse-stellar.ts
++++ b/web/src/photometric/subsystems/diffuse-stellar.ts
+@@ -1137,6 +1137,10 @@
+     const lop = p.lopsidedM1 ?? 0;
+     const vdi = p.clumpVdi ?? 0;
+     const ram = Math.min(Math.max(p.ramPressure ?? 0, 0), 1.0);
++    // Test a more concentrated old population in regular two-arm spirals.
++    const compactOldDisc = ctx.armsEff === 2 && aStr >= 0.5 && ctx.wEllip < 0.2 && barVal <= 0.2
++      && ringVal <= 1e-3 && (p.irregularMode ?? 0) <= 1e-3 && vdi <= 1e-3 && lop <= 1e-3 && ram <= 1e-3
++      && sepVal <= 1e-3 && polarVal <= 1e-3 && collVal <= 1e-3;
+
+     const nIrrCenters = 7;
+     const irrCenters: [number, number, number, number][] = [];
+@@ -1159,7 +1163,8 @@
+       const u1 = Math.max(randF32(seed, STREAM_PHOTO_STELLAR, id, 0), 1e-6);
+       const u2 = Math.max(randF32(seed, STREAM_PHOTO_STELLAR, id, 1), 1e-6);
+       const hR = isThick ? 1.18 : 1.0;
+-      let r = Math.min(-(Math.log(u1) + Math.log(u2)) * 0.55 * hR, 4.75);
++      const radiusDraw = -(Math.log(u1) + Math.log(u2)) * 0.55;
++      let r = Math.min(radiusDraw * hR, 4.75);
+       let phi = 2.0 * Math.PI * randF32(seed, STREAM_PHOTO_STELLAR, id, 2);
+
+       if (lop > 1e-3) {
+@@ -1260,6 +1265,16 @@
+       const sy = Math.min(Math.max(syBase * densScale * mScale, 0.025), 0.32);
+       const sz = Math.max(zThick * 0.76, 0.015);
+
++      // Keep the original SSP assignment and kernel. Move the old packet to the
++      // same radial quantile on the shorter disc and retain its vertical draw.
++      if (isThick && compactOldDisc) {
++        const compactRadius = Math.min(radiusDraw, 4.75);
++        const compactFlare = 1.0 + 0.16 * Math.max(compactRadius - 1.5, 0);
++        x = compactRadius * Math.cos(phi);
++        y = compactRadius * Math.sin(phi);
++        z = evalDiscWarpZ(ctx, compactRadius, phi) + gZ * zThick * compactFlare;
++      }
++
+       dWeights[i] = normW;
+       dWSum += normW;
+       const o = i * 12;
