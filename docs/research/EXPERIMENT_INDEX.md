@@ -58,6 +58,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0052 | RQ-07. Native S5 raster workload. | All six fixed views retain all raw admitted pairs. Pillars reach 545 million accepted contributions and 108.51 ms median raster. |
 | EXP-0055 | RQ-05. Native ACS detector order and finite fields. | Validates isolated optical, pixel and charge sequence; mixed composites require a separate profile. Shows optical clipping before the detector and distinguishes ROI and physical boundaries. |
 | EXP-0056 | RQ-03, RQ-06. Base-star radius clipping. | A deterministic truncated sampling candidate removes two artificial rings of points. Three matched native views show sparse point changes. The archived near-circular strands remain unresolved. |
+| EXP-0057 | RQ-07. Native raster stage counters. | Pixel- and foreground-exact sidecar counts partition the rejected and material workload. Pillars has 132.76 million analytic Gaussian misses. |
 | EXP-0058 | RQ-05. Optical support on wider detector fields. | Preserves known PSF wings before detector sampling, with eight bitwise-equal controls and independent tests. Engineering correction only. |
 
 ## Other negative or invalid results from the takeover

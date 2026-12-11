@@ -1,0 +1,661 @@
+{
+  "host": {
+    "chip": "Apple M3 Pro",
+    "os": "27.0.0"
+  },
+  "resolution": [
+    1920,
+    1080
+  ],
+  "seed": 628,
+  "views": [
+    {
+      "id": "s4_hii_starforming_complex",
+      "result": {
+        "totals": {
+          "upper_bound": 187140608,
+          "accepted_overdraw": 157183841,
+          "live_known_slots": 187140608,
+          "lane_pair_visits": 187140608,
+          "point_path_visits": 242176,
+          "point_in_support": 6779,
+          "nonpoint_aabb_pass": 182575392,
+          "nonpoint_gaussian_support": 164527000,
+          "nonpoint_near_plane_pass": 164527000,
+          "simple_diffuse_enter": 114767133,
+          "simple_diffuse_emit": 114767112,
+          "resolved_enter": 49209488,
+          "resolved_survives_energy_floor": 41859571,
+          "resolved_fractal_dust": 28638660,
+          "resolved_hii": 13158638,
+          "resolved_agn": 62273,
+          "scattering_light_calls": 14123706,
+          "fallback_accepted": 550379,
+          "fallback_superellipsoid": 0,
+          "resolved_tau_step": 34057133,
+          "opaque_breaks": 0,
+          "staged_entries": 735392
+        },
+        "rejects": {
+          "workgroup_untouched_entries_times_valid_lanes": 0,
+          "dead_lanes_at_batch_begin": 0,
+          "active_lanes_stopped_mid_batch": 0,
+          "point_outside_pixel_support": 235397,
+          "nonpoint_aabb_miss": 4323040,
+          "nonpoint_true_gaussian_miss": 18048392,
+          "nonpoint_behind_near_plane": 0,
+          "simple_diffuse_below_energy_floor": 21,
+          "resolved_below_energy_floor": 7349917
+        },
+        "rejects_fraction_of_gap": {
+          "workgroup_untouched_entries_times_valid_lanes": 0.0,
+          "dead_lanes_at_batch_begin": 0.0,
+          "active_lanes_stopped_mid_batch": 0.0,
+          "point_outside_pixel_support": 0.007857890672915405,
+          "nonpoint_aabb_miss": 0.14430929746190568,
+          "nonpoint_true_gaussian_miss": 0.6024813024716585,
+          "nonpoint_behind_near_plane": 0.0,
+          "simple_diffuse_below_energy_floor": 7.01010225836453e-07,
+          "resolved_below_energy_floor": 0.2453508083832945
+        },
+        "accepted_fractions": {
+          "point_in_support": 4.312784289321445e-05,
+          "simple_diffuse_emit": 0.7301457406171923,
+          "resolved_fractal_dust": 0.1821984996536635,
+          "resolved_hii": 0.08371495388002384,
+          "resolved_agn": 0.0003961794011637621,
+          "fallback_accepted": 0.0035014986050633536,
+          "fallback_superellipsoid": 0.0,
+          "resolved_tau_step": 0.2166707009023911,
+          "scattering_light_calls": 0.08985469441480311
+        },
+        "hot_tiles": [
+          {
+            "tile_xy": [
+              59,
+              31
+            ],
+            "retained": 175,
+            "overdraw": 32958,
+            "counters": {
+              "live_known_slots": 44800,
+              "lane_pair_visits": 44800,
+              "point_path_visits": 1024,
+              "point_in_support": 30,
+              "nonpoint_aabb_pass": 41360,
+              "nonpoint_gaussian_support": 37186,
+              "nonpoint_near_plane_pass": 37186,
+              "simple_diffuse_enter": 13824,
+              "simple_diffuse_emit": 13824,
+              "resolved_enter": 23362,
+              "resolved_survives_energy_floor": 19104,
+              "resolved_fractal_dust": 2816,
+              "resolved_hii": 16288,
+              "resolved_agn": 0,
+              "scattering_light_calls": 2738,
+              "fallback_accepted": 0,
+              "fallback_superellipsoid": 0,
+              "resolved_tau_step": 8471,
+              "opaque_breaks": 0,
+              "staged_entries": 175
+            }
+          },
+          {
+            "tile_xy": [
+              59,
+              32
+            ],
+            "retained": 187,
+            "overdraw": 32850,
+            "counters": {
+              "live_known_slots": 47872,
+              "lane_pair_visits": 47872,
+              "point_path_visits": 3584,
+              "point_in_support": 113,
+              "nonpoint_aabb_pass": 41424,
+              "nonpoint_gaussian_support": 37240,
+              "nonpoint_near_plane_pass": 37240,
+              "simple_diffuse_enter": 13742,
+              "simple_diffuse_emit": 13742,
+              "resolved_enter": 23498,
+              "resolved_survives_energy_floor": 18995,
+              "resolved_fractal_dust": 2816,
+              "resolved_hii": 16179,
+              "resolved_agn": 0,
+              "scattering_light_calls": 3684,
+              "fallback_accepted": 0,
+              "fallback_superellipsoid": 0,
+              "resolved_tau_step": 8302,
+              "opaque_breaks": 0,
+              "staged_entries": 187
+            }
+          },
+          {
+            "tile_xy": [
+              61,
+              32
+            ],
+            "retained": 172,
+            "overdraw": 32719,
+            "counters": {
+              "live_known_slots": 44032,
+              "lane_pair_visits": 44032,
+              "point_path_visits": 1280,
+              "point_in_support": 52,
+              "nonpoint_aabb_pass": 41088,
+              "nonpoint_gaussian_support": 37413,
+              "nonpoint_near_plane_pass": 37413,
+              "simple_diffuse_enter": 13417,
+              "simple_diffuse_emit": 13417,
+              "resolved_enter": 23996,
+              "resolved_survives_energy_floor": 19250,
+              "resolved_fractal_dust": 2816,
+              "resolved_hii": 16434,
+              "resolved_agn": 0,
+              "scattering_light_calls": 3056,
+              "fallback_accepted": 0,
+              "fallback_superellipsoid": 0,
+              "resolved_tau_step": 8745,
+              "opaque_breaks": 0,
+              "staged_entries": 172
+            }
+          },
+          {
+            "tile_xy": [
+              60,
+              32
+            ],
+            "retained": 174,
+            "overdraw": 32660,
+            "counters": {
+              "live_known_slots": 44544,
+              "lane_pair_visits": 44544,
+              "point_path_visits": 768,
+              "point_in_support": 13,
+              "nonpoint_aabb_pass": 41264,
+              "nonpoint_gaussian_support": 37542,
+              "nonpoint_near_plane_pass": 37542,
+              "simple_diffuse_enter": 13568,
+              "simple_diffuse_emit": 13568,
+              "resolved_enter": 23974,
+              "resolved_survives_energy_floor": 19079,
+              "resolved_fractal_dust": 2816,
+              "resolved_hii": 16263,
+              "resolved_agn": 0,
+              "scattering_light_calls": 3420,
+              "fallback_accepted": 0,
+              "fallback_superellipsoid": 0,
+              "resolved_tau_step": 8421,
+              "opaque_breaks": 0,
+              "staged_entries": 174
+            }
+          },
+          {
+            "tile_xy": [
+              60,
+              31
+            ],
+            "retained": 171,
+            "overdraw": 32395,
+            "counters": {
+              "live_known_slots": 43776,
+              "lane_pair_visits": 43776,
+              "point_path_visits": 512,
+              "point_in_support": 20,
+              "nonpoint_aabb_pass": 41584,
+              "nonpoint_gaussian_support": 37458,
+              "nonpoint_near_plane_pass": 37458,
+              "simple_diffuse_enter": 13555,
+              "simple_diffuse_emit": 13555,
+              "resolved_enter": 23903,
+              "resolved_survives_energy_floor": 18820,
+              "resolved_fractal_dust": 2816,
+              "resolved_hii": 16004,
+              "resolved_agn": 0,
+              "scattering_light_calls": 2604,
+              "fallback_accepted": 0,
+              "fallback_superellipsoid": 0,
+              "resolved_tau_step": 8349,
+              "opaque_breaks": 0,
+              "staged_entries": 171
+            }
+          }
+        ]
+      },
+      "passes_prefix_byte_equality": true,
+      "repeatable": true
+    },
+    {
+      "id": "s5_towards_galactic_centre",
+      "result": {
+        "totals": {
+          "upper_bound": 504058496,
+          "accepted_overdraw": 299366633,
+          "live_known_slots": 476349301,
+          "lane_pair_visits": 475296655,
+          "point_path_visits": 5362702,
+          "point_in_support": 138348,
+          "nonpoint_aabb_pass": 417334850,
+          "nonpoint_gaussian_support": 346114072,
+          "nonpoint_near_plane_pass": 346084860,
+          "simple_diffuse_enter": 200869052,
+          "simple_diffuse_emit": 198229666,
+          "resolved_enter": 144298207,
+          "resolved_survives_energy_floor": 100081018,
+          "resolved_fractal_dust": 46024701,
+          "resolved_hii": 42370424,
+          "resolved_agn": 11685893,
+          "scattering_light_calls": 47056062,
+          "fallback_accepted": 917601,
+          "fallback_superellipsoid": 570851,
+          "resolved_tau_step": 80747723,
+          "opaque_breaks": 33632,
+          "staged_entries": 1940298
+        },
+        "rejects": {
+          "workgroup_untouched_entries_times_valid_lanes": 8959232,
+          "dead_lanes_at_batch_begin": 18749963,
+          "active_lanes_stopped_mid_batch": 1052646,
+          "point_outside_pixel_support": 5224354,
+          "nonpoint_aabb_miss": 52599103,
+          "nonpoint_true_gaussian_miss": 71220778,
+          "nonpoint_behind_near_plane": 29212,
+          "simple_diffuse_below_energy_floor": 2639386,
+          "resolved_below_energy_floor": 44217189
+        },
+        "rejects_fraction_of_gap": {
+          "workgroup_untouched_entries_times_valid_lanes": 0.04376936077815658,
+          "dead_lanes_at_batch_begin": 0.09160092015968412,
+          "active_lanes_stopped_mid_batch": 0.005142588398836352,
+          "point_outside_pixel_support": 0.025523017492883927,
+          "nonpoint_aabb_miss": 0.2569672395819662,
+          "nonpoint_true_gaussian_miss": 0.3479414225664652,
+          "nonpoint_behind_near_plane": 0.0001427120725360734,
+          "simple_diffuse_below_energy_floor": 0.012894435378703842,
+          "resolved_below_energy_floor": 0.21601830357076773
+        },
+        "accepted_fractions": {
+          "point_in_support": 0.0004621356716130752,
+          "simple_diffuse_emit": 0.6621635284250266,
+          "resolved_fractal_dust": 0.153740250003079,
+          "resolved_hii": 0.14153355561172376,
+          "resolved_agn": 0.03903538909094121,
+          "fallback_accepted": 0.003065141197616369,
+          "fallback_superellipsoid": 0.001906862479226267,
+          "resolved_tau_step": 0.2697285338409775,
+          "scattering_light_calls": 0.1571853934703538
+        },
+        "hot_tiles": [
+          {
+            "tile_xy": [
+              60,
+              35
+            ],
+            "retained": 1353,
+            "overdraw": 189589,
+            "counters": {
+              "live_known_slots": 346368,
+              "lane_pair_visits": 346368,
+              "point_path_visits": 20992,
+              "point_in_support": 644,
+              "nonpoint_aabb_pass": 273996,
+              "nonpoint_gaussian_support": 198161,
+              "nonpoint_near_plane_pass": 198161,
+              "simple_diffuse_enter": 154846,
+              "simple_diffuse_emit": 154654,
+              "resolved_enter": 35804,
+              "resolved_survives_energy_floor": 26780,
+              "resolved_fractal_dust": 19320,
+              "resolved_hii": 6180,
+              "resolved_agn": 1280,
+              "scattering_light_calls": 15848,
+              "fallback_accepted": 7511,
+              "fallback_superellipsoid": 7327,
+              "resolved_tau_step": 23767,
+              "opaque_breaks": 0,
+              "staged_entries": 1353
+            }
+          },
+          {
+            "tile_xy": [
+              61,
+              32
+            ],
+            "retained": 1837,
+            "overdraw": 186747,
+            "counters": {
+              "live_known_slots": 403385,
+              "lane_pair_visits": 402145,
+              "point_path_visits": 28910,
+              "point_in_support": 667,
+              "nonpoint_aabb_pass": 273084,
+              "nonpoint_gaussian_support": 199856,
+              "nonpoint_near_plane_pass": 199856,
+              "simple_diffuse_enter": 132917,
+              "simple_diffuse_emit": 130175,
+              "resolved_enter": 58456,
+              "resolved_survives_energy_floor": 47422,
+              "resolved_fractal_dust": 38149,
+              "resolved_hii": 7455,
+              "resolved_agn": 1818,
+              "scattering_light_calls": 26004,
+              "fallback_accepted": 8483,
+              "fallback_superellipsoid": 6699,
+              "resolved_tau_step": 43696,
+              "opaque_breaks": 66,
+              "staged_entries": 1837
+            }
+          },
+          {
+            "tile_xy": [
+              59,
+              35
+            ],
+            "retained": 1372,
+            "overdraw": 185805,
+            "counters": {
+              "live_known_slots": 347188,
+              "lane_pair_visits": 347038,
+              "point_path_visits": 25954,
+              "point_in_support": 703,
+              "nonpoint_aabb_pass": 270646,
+              "nonpoint_gaussian_support": 194757,
+              "nonpoint_near_plane_pass": 194757,
+              "simple_diffuse_enter": 153711,
+              "simple_diffuse_emit": 153162,
+              "resolved_enter": 34228,
+              "resolved_survives_energy_floor": 25122,
+              "resolved_fractal_dust": 18171,
+              "resolved_hii": 5672,
+              "resolved_agn": 1279,
+              "scattering_light_calls": 15158,
+              "fallback_accepted": 6818,
+              "fallback_superellipsoid": 6744,
+              "resolved_tau_step": 22636,
+              "opaque_breaks": 5,
+              "staged_entries": 1372
+            }
+          },
+          {
+            "tile_xy": [
+              61,
+              35
+            ],
+            "retained": 1338,
+            "overdraw": 183458,
+            "counters": {
+              "live_known_slots": 338724,
+              "lane_pair_visits": 338601,
+              "point_path_visits": 20149,
+              "point_in_support": 506,
+              "nonpoint_aabb_pass": 267257,
+              "nonpoint_gaussian_support": 193079,
+              "nonpoint_near_plane_pass": 193079,
+              "simple_diffuse_enter": 150262,
+              "simple_diffuse_emit": 149311,
+              "resolved_enter": 36354,
+              "resolved_survives_energy_floor": 27178,
+              "resolved_fractal_dust": 19344,
+              "resolved_hii": 6554,
+              "resolved_agn": 1280,
+              "scattering_light_calls": 15432,
+              "fallback_accepted": 6463,
+              "fallback_superellipsoid": 6340,
+              "resolved_tau_step": 23506,
+              "opaque_breaks": 5,
+              "staged_entries": 1338
+            }
+          },
+          {
+            "tile_xy": [
+              58,
+              35
+            ],
+            "retained": 1334,
+            "overdraw": 183325,
+            "counters": {
+              "live_known_slots": 341504,
+              "lane_pair_visits": 341504,
+              "point_path_visits": 20736,
+              "point_in_support": 557,
+              "nonpoint_aabb_pass": 266840,
+              "nonpoint_gaussian_support": 191810,
+              "nonpoint_near_plane_pass": 191810,
+              "simple_diffuse_enter": 152080,
+              "simple_diffuse_emit": 151940,
+              "resolved_enter": 33151,
+              "resolved_survives_energy_floor": 24249,
+              "resolved_fractal_dust": 17441,
+              "resolved_hii": 5501,
+              "resolved_agn": 1307,
+              "scattering_light_calls": 15744,
+              "fallback_accepted": 6579,
+              "fallback_superellipsoid": 6507,
+              "resolved_tau_step": 21753,
+              "opaque_breaks": 0,
+              "staged_entries": 1334
+            }
+          }
+        ]
+      },
+      "passes_prefix_byte_equality": true,
+      "repeatable": true
+    },
+    {
+      "id": "s5_inside_arm_nebula_pillars",
+      "result": {
+        "totals": {
+          "upper_bound": 870188416,
+          "accepted_overdraw": 544968814,
+          "live_known_slots": 790531315,
+          "lane_pair_visits": 786968851,
+          "point_path_visits": 3204171,
+          "point_in_support": 85731,
+          "nonpoint_aabb_pass": 723829120,
+          "nonpoint_gaussian_support": 591069694,
+          "nonpoint_near_plane_pass": 591068321,
+          "simple_diffuse_enter": 378129009,
+          "simple_diffuse_emit": 371003171,
+          "resolved_enter": 208572711,
+          "resolved_survives_energy_floor": 169513311,
+          "resolved_fractal_dust": 97817883,
+          "resolved_hii": 70604091,
+          "resolved_agn": 1091337,
+          "scattering_light_calls": 66107186,
+          "fallback_accepted": 4366601,
+          "fallback_superellipsoid": 1953073,
+          "resolved_tau_step": 130117731,
+          "opaque_breaks": 113705,
+          "staged_entries": 3287262
+        },
+        "rejects": {
+          "workgroup_untouched_entries_times_valid_lanes": 32284160,
+          "dead_lanes_at_batch_begin": 47372941,
+          "active_lanes_stopped_mid_batch": 3562464,
+          "point_outside_pixel_support": 3118440,
+          "nonpoint_aabb_miss": 59935560,
+          "nonpoint_true_gaussian_miss": 132759426,
+          "nonpoint_behind_near_plane": 1373,
+          "simple_diffuse_below_energy_floor": 7125838,
+          "resolved_below_energy_floor": 39059400
+        },
+        "rejects_fraction_of_gap": {
+          "workgroup_untouched_entries_times_valid_lanes": 0.09926880114686322,
+          "dead_lanes_at_batch_begin": 0.14566447012625025,
+          "active_lanes_stopped_mid_batch": 0.010954026073742013,
+          "point_outside_pixel_support": 0.009588720916028918,
+          "nonpoint_aabb_miss": 0.1842925814785297,
+          "nonpoint_true_gaussian_miss": 0.40821471148593313,
+          "nonpoint_behind_near_plane": 4.221762746022917e-06,
+          "simple_diffuse_below_energy_floor": 0.02191085025680586,
+          "resolved_below_energy_floor": 0.12010161675310088
+        },
+        "accepted_fractions": {
+          "point_in_support": 0.0001573135889570371,
+          "simple_diffuse_emit": 0.6807787188350928,
+          "resolved_fractal_dust": 0.17949262505872493,
+          "resolved_hii": 0.12955620429318732,
+          "resolved_agn": 0.0020025678019806835,
+          "fallback_accepted": 0.008012570422057216,
+          "fallback_superellipsoid": 0.0035838252572008645,
+          "resolved_tau_step": 0.23876179270691258,
+          "scattering_light_calls": 0.12130453028088319
+        },
+        "hot_tiles": [
+          {
+            "tile_xy": [
+              66,
+              41
+            ],
+            "retained": 1247,
+            "overdraw": 213992,
+            "counters": {
+              "live_known_slots": 319232,
+              "lane_pair_visits": 319232,
+              "point_path_visits": 6912,
+              "point_in_support": 132,
+              "nonpoint_aabb_pass": 279548,
+              "nonpoint_gaussian_support": 219606,
+              "nonpoint_near_plane_pass": 219606,
+              "simple_diffuse_enter": 158291,
+              "simple_diffuse_emit": 158052,
+              "resolved_enter": 46747,
+              "resolved_survives_energy_floor": 41240,
+              "resolved_fractal_dust": 30254,
+              "resolved_hii": 10730,
+              "resolved_agn": 256,
+              "scattering_light_calls": 21372,
+              "fallback_accepted": 14568,
+              "fallback_superellipsoid": 13092,
+              "resolved_tau_step": 35178,
+              "opaque_breaks": 0,
+              "staged_entries": 1247
+            }
+          },
+          {
+            "tile_xy": [
+              65,
+              41
+            ],
+            "retained": 1250,
+            "overdraw": 212172,
+            "counters": {
+              "live_known_slots": 316630,
+              "lane_pair_visits": 316615,
+              "point_path_visits": 7043,
+              "point_in_support": 192,
+              "nonpoint_aabb_pass": 278174,
+              "nonpoint_gaussian_support": 217418,
+              "nonpoint_near_plane_pass": 217418,
+              "simple_diffuse_enter": 156573,
+              "simple_diffuse_emit": 156339,
+              "resolved_enter": 46027,
+              "resolved_survives_energy_floor": 40823,
+              "resolved_fractal_dust": 29977,
+              "resolved_hii": 10590,
+              "resolved_agn": 256,
+              "scattering_light_calls": 19986,
+              "fallback_accepted": 14818,
+              "fallback_superellipsoid": 13719,
+              "resolved_tau_step": 34990,
+              "opaque_breaks": 5,
+              "staged_entries": 1250
+            }
+          },
+          {
+            "tile_xy": [
+              67,
+              41
+            ],
+            "retained": 1222,
+            "overdraw": 211923,
+            "counters": {
+              "live_known_slots": 311918,
+              "lane_pair_visits": 311854,
+              "point_path_visits": 6365,
+              "point_in_support": 187,
+              "nonpoint_aabb_pass": 274952,
+              "nonpoint_gaussian_support": 219128,
+              "nonpoint_near_plane_pass": 219128,
+              "simple_diffuse_enter": 157817,
+              "simple_diffuse_emit": 156771,
+              "resolved_enter": 47480,
+              "resolved_survives_energy_floor": 41134,
+              "resolved_fractal_dust": 30157,
+              "resolved_hii": 10693,
+              "resolved_agn": 284,
+              "scattering_light_calls": 20646,
+              "fallback_accepted": 13831,
+              "fallback_superellipsoid": 11886,
+              "resolved_tau_step": 35054,
+              "opaque_breaks": 3,
+              "staged_entries": 1222
+            }
+          },
+          {
+            "tile_xy": [
+              63,
+              36
+            ],
+            "retained": 1386,
+            "overdraw": 211537,
+            "counters": {
+              "live_known_slots": 333568,
+              "lane_pair_visits": 333055,
+              "point_path_visits": 10249,
+              "point_in_support": 270,
+              "nonpoint_aabb_pass": 282067,
+              "nonpoint_gaussian_support": 221639,
+              "nonpoint_near_plane_pass": 221639,
+              "simple_diffuse_enter": 146877,
+              "simple_diffuse_emit": 143696,
+              "resolved_enter": 58677,
+              "resolved_survives_energy_floor": 51486,
+              "resolved_fractal_dust": 41092,
+              "resolved_hii": 9882,
+              "resolved_agn": 512,
+              "scattering_light_calls": 24702,
+              "fallback_accepted": 16085,
+              "fallback_superellipsoid": 14969,
+              "resolved_tau_step": 46462,
+              "opaque_breaks": 32,
+              "staged_entries": 1386
+            }
+          },
+          {
+            "tile_xy": [
+              62,
+              36
+            ],
+            "retained": 1375,
+            "overdraw": 210060,
+            "counters": {
+              "live_known_slots": 333148,
+              "lane_pair_visits": 332341,
+              "point_path_visits": 7260,
+              "point_in_support": 215,
+              "nonpoint_aabb_pass": 282171,
+              "nonpoint_gaussian_support": 220775,
+              "nonpoint_near_plane_pass": 220775,
+              "simple_diffuse_enter": 147584,
+              "simple_diffuse_emit": 144739,
+              "resolved_enter": 59111,
+              "resolved_survives_energy_floor": 51026,
+              "resolved_fractal_dust": 40572,
+              "resolved_hii": 9952,
+              "resolved_agn": 502,
+              "scattering_light_calls": 24866,
+              "fallback_accepted": 14080,
+              "fallback_superellipsoid": 13423,
+              "resolved_tau_step": 45876,
+              "opaque_breaks": 28,
+              "staged_entries": 1375
+            }
+          }
+        ]
+      },
+      "passes_prefix_byte_equality": true,
+      "repeatable": true
+    }
+  ]
+}
