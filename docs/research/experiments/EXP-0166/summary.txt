@@ -1,0 +1,14 @@
+in_domain
+  exp0165_frozen_profile_linear   assigned              46/52 primary, 45/52 all-six,  1.603/ 1.615% worst, slot 2842, q8 101, 0.498 um, 29 failed band values
+  exp0165_frozen_profile_linear   signed_compatibility  52/52 primary, 52/52 all-six,  0.806/ 0.841% worst, slot 2842, q8 101, 0.498 um, 0 failed band values
+  exp0165_original_linear         assigned              31/52 primary, 30/52 all-six,  2.882/ 2.895% worst, slot 2842, q8 101, 0.498 um, 110 failed band values
+  exp0165_original_linear         signed_compatibility  47/52 primary, 47/52 all-six,  1.655/ 1.729% worst, slot 2842, q8 101, 0.498 um, 28 failed band values
+  direct_fixed_profile_cpu_control assigned              52/52 primary, 52/52 all-six,  0.797/ 0.835% worst, slot 2842, q8 109, 0.498 um, 0 failed band values
+  direct_fixed_profile_cpu_control signed_compatibility  52/52 primary, 52/52 all-six,  0.276/ 0.301% worst, slot 2842, q8 114, 0.498 um, 0 failed band values
+tail
+  exp0165_frozen_profile_linear   assigned               8/8  primary,  8/8  all-six,  0.729/ 0.779% worst, slot 2842, q8 153, 0.498 um, 0 failed band values
+  exp0165_frozen_profile_linear   signed_compatibility   8/8  primary,  8/8  all-six,  0.267/ 0.292% worst, slot 2842, q8 153, 0.498 um, 0 failed band values
+  exp0165_original_linear         assigned               8/8  primary,  8/8  all-six,  0.729/ 0.779% worst, slot 2842, q8 153, 0.498 um, 0 failed band values
+  exp0165_original_linear         signed_compatibility   8/8  primary,  8/8  all-six,  0.267/ 0.292% worst, slot 2842, q8 153, 0.498 um, 0 failed band values
+  direct_fixed_profile_cpu_control assigned               8/8  primary,  8/8  all-six,  0.729/ 0.779% worst, slot 2842, q8 153, 0.498 um, 0 failed band values
+  direct_fixed_profile_cpu_control signed_compatibility   8/8  primary,  8/8  all-six,  0.267/ 0.292% worst, slot 2842, q8 153, 0.498 um, 0 failed band values

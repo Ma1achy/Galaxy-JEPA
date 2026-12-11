@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/private/tmp/rosse-exp0166.2446bS/replicate.py", line 183, in <module>
+    main()
+  File "/private/tmp/rosse-exp0166.2446bS/replicate.py", line 107, in main
+    assert set(size_keys).isdisjoint((*frozen, *original, *prior["held_profiles"]))
+AssertionError
+real 0.60
+user 0.38
+sys 0.09

@@ -1,0 +1,84 @@
+{
+  "links": {
+    "hst_overview": [
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-jwst/footprints/ngc1672_footprint_cropped.pdf",
+        "label": ""
+      },
+      {
+        "link": "https://archive.stsci.edu/cgi-bin/hla/display?image=/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_acs-wfc_ngc1672mosaic_f814w_v1_exp-drc-sci.fits,/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_wfc3-uvis_ngc1672mosaic_f555w_v1_exp-drc-sci.fits,/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_acs-wfc_ngc1672mosaic_f435w_v1_exp-drc-sci.fits,/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_wfc3-uvis_ngc1672mosaic_f336w_v1_exp-drc-sci.fits,/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_wfc3-uvis_ngc1672mosaic_f275w_v1_exp-drc-sci.fits&initfilters=0,1,2&izoom=0.5&title=PHANGS+NGC1672MOSAIC",
+        "label": "HLA Interactive Display"
+      },
+      {
+        "link": "https://neloura.com/open/PHANGS-HST/hlsp_phangs-hst_hst_wfc3-uvis_ngc1672mosaic_f555w_v1_exp-drc-sci.fits?hdu=0&catalog=hlsp_phangs-cat_hst_multi_dr5-supplemental.fits&ra_col=PHANGS_RA&dec_col=PHANGS_DEC&size_col=0.06&size_unit=arcsec",
+        "label": "Neloura Display"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_acs-wfc-wfc3-uvis_ngc1672mosaic_multi_v1_drc-bundle.tar.gz",
+        "label": "HST science images (drz)"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-hst/ngc1672mosaic/hlsp_phangs-hst_hst_acs-wfc-wfc3-uvis_ngc1672mosaic_multi_v1_flc-bundle.tar.gz",
+        "label": "HST exposures (flc)"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-jwst/v1p1/ngc1672/hlsp_phangs-jwst_jwst_miri-nircam_ngc1672_multi_v1p1_img.tar.gz",
+        "label": "JWST science images"
+      }
+    ],
+    "phangs_cat": [
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_dr5-targets_v1_primary-readme.txt",
+        "label": "Read Me (DR5 - Primary Catalogs)"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_dr5-targets_v1_supplemental-readme.txt",
+        "label": "Read Me (DR5 - Supplemental\u00a0Catalogs)"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/dr4/hlsp_phangs-cat_hst_multi_all_multi_v2_readme.txt",
+        "label": "Read Me (DR4)"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/hlsp_phangs-cat_hst_wfc3_all_multi_v1_readme.txt",
+        "label": "Read Me (DR3)"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_machine-class1+2-primary.fits",
+        "label": "hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_machine-class1+2-primary.fits"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_machine-class3-primary.fits",
+        "label": "hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_machine-class3-primary.fits"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_supplemental.fits",
+        "label": "hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_supplemental.fits"
+      },
+      {
+        "link": "http://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_human-class1+2-primary.fits",
+        "label": "hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_human-class1+2-primary.fits"
+      },
+      {
+        "link": "http://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_human-class3-primary.fits",
+        "label": "hlsp_phangs-cat_hst_acs-uvis_dr5-targets_v1_human-class3-primary.fits"
+      },
+      {
+        "link": "http://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_dr5-targets_v1_supplemental-readme.txt",
+        "label": "hlsp_phangs-cat_dr5-targets_v1_supplemental-readme.txt"
+      },
+      {
+        "link": "http://archive.stsci.edu/hlsps/phangs-cat/dr5/hlsp_phangs-cat_dr5-targets_v1_primary-readme.txt",
+        "label": "hlsp_phangs-cat_dr5-targets_v1_primary-readme.txt"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/hlsp_phangs-cat_hst_wfc3_all_multi_v1_compact-cluster-readme.txt",
+        "label": "hlsp_phangs-cat_hst_wfc3_all_multi_v1_compact-cluster-readme.txt"
+      },
+      {
+        "link": "https://archive.stsci.edu/hlsps/phangs-cat/hlsp_phangs-cat_hst_wfc3_all_multi_v1_assoc-readme.txt",
+        "label": "hlsp_phangs-cat_hst_wfc3_all_multi_v1_assoc-readme.txt"
+      }
+    ]
+  }
+}

@@ -161,7 +161,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0159 | Transfer an SDSS width calibration between the two fields. | Centre-measured width-to-QA ratio reduces core distances in both held-field directions. Population and subpixel claims remain open. [Report](experiments/EXP-0159/README.md) |
 | EXP-0160 | M51 LEGUS resolved-cluster age feasibility. | Exact admitted catalogue yields 38 strictly selected cluster candidates and uneven age/arm support. [Report](experiments/EXP-0160/README.md) |
 | EXP-0161 | Native root-only positive H II at the held 48× pose. | Optical transfer remains exact. Viewport clipping and scale-dependent signed changes limit promotion. [Report](experiments/EXP-0161/README.md) |
+| EXP-0162 | Internal finite star column, opacity atlas and ray sampling. | Separates fine-camera ray misses from residual atlas column bias. [Report](experiments/EXP-0162/README.md) |
+| EXP-0163 | Exact split and profile prospects for PHANGS age references. | One barred DEV candidate passes the header-only footprint check. Target-only photometric release remains unverified. [Report](experiments/EXP-0163/README.md) |
 | EXP-0164 | Shared angular footprint at two H II zooms. | Native compatibility differences remain aperture-dependent after matching coverage. [Report](experiments/EXP-0164/README.md) |
+| EXP-0165 | Held H II profile interpolation. | Eight transition knots improve the tested signed budget. Assigned source amplitude still misses the screen. [Report](experiments/EXP-0165/README.md) |
+| EXP-0166 | Independent eight-knot H II budget replication. | The signed target passes on four fresh phases. Assigned amplitude still has failures. [Report](experiments/EXP-0166/README.md) |
+| EXP-0167 | Cell-aware optical-depth integration on the same atlas. | Focused samples recover same-atlas transmission with an explicit occupancy cost. [Report](experiments/EXP-0167/README.md) |
+| EXP-0168 | Packed optical-depth occupancy search sizing. | Conservative four-cell bricks use fewer packed words than eight-cell bricks under the tested lookup policy. [Report](experiments/EXP-0168/README.md) |
 
 ## Other negative or invalid results from the takeover
 

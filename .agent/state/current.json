@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0162",
+  "experiment": "EXP-0169",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -240,13 +240,16 @@
     {
       "id": "measure-finer-point-cloud-depth",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "evaluate-depth-localised-reconstruction"
       ],
       "action": "Benchmark bounded fine-cloud opacity reconstruction that shares optical depth with diffuse transport. Exercise translated internal cameras, mono and mixed bands, continuity and actual renderer GPU timing.",
       "artifacts": [
-        "docs/research/experiments/EXP-0026.md"
+        "docs/research/experiments/EXP-0026.md",
+        "docs/research/experiments/EXP-0162/README.md",
+        "docs/research/experiments/EXP-0167/README.md",
+        "docs/research/experiments/EXP-0168/README.md"
       ]
     },
     {
@@ -1610,13 +1613,53 @@
     {
       "id": "screen-independent-resolved-age-field",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "acquire-resolved-stellar-age-anchor"
       ],
       "action": "Screen published age-sensitive cluster fields using both frozen footprints, and identify a resolved comparison with an adequately characterized selection. Persist exact exclusions and use only admitted DEV data.",
       "artifacts": [
-        "docs/research/experiments/EXP-0160/README.md"
+        "docs/research/experiments/EXP-0160/README.md",
+        "docs/research/experiments/EXP-0163/README.md"
+      ]
+    },
+    {
+      "id": "replicate-fixed-profile-hii-table",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "validate-native-hii-positivity-at-48x"
+      ],
+      "action": "Discriminate signed compatibility from assigned intrinsic amplitude for a compact interpolated source normalization.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0165/README.md",
+        "docs/research/experiments/EXP-0166/README.md"
+      ]
+    },
+    {
+      "id": "prepare-cell-aware-native-atlas-fixture",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "measure-finer-point-cloud-depth"
+      ],
+      "action": "Expose actual GPU native atlas texels and fixed point-depth reference. Stage a controlled cell-aware integration witness with exact disabled behavior and density cost reported independently.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0167/README.md",
+        "docs/research/experiments/EXP-0168/README.md"
+      ]
+    },
+    {
+      "id": "screen-distance-resolved-glimpse-reference",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "screen-independent-resolved-age-field"
+      ],
+      "action": "Seek eligible distance-resolved stellar or dust reference for the approved GLIMPSE field. Apply exact split geometry and require measured uncertainties before opening scientific arrays.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0162/README.md",
+        "docs/research/experiments/EXP-0163/README.md"
       ]
     }
   ]
