@@ -99,6 +99,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0097 | Exact merger trajectory cache identity. | [Report](experiments/EXP-0097.md) |
 | EXP-0098 | Native F814W compact stellar attribution. | Base points account for 15.1–15.9% of flux and masking reduces compact counts from 246 to 137. [Report](experiments/EXP-0098.md) |
 | EXP-0099 | M51 LEGUS compact-source scale and luminosity envelope. | The tested 2.1–10 pc half-light radii lower isolated Gaussian-equivalent peaks by 0.16–3.53% at 104 pc FWHM. Test finite redistribution at association scales. [Report](experiments/EXP-0099.md) |
+| EXP-0100 | Limited redistribution of very young camera-point light. | Strongest conserving proxy bracket reduces compact peaks 224→198. Excess persists. [Report](experiments/EXP-0100.md) |
+| EXP-0101 | Browser noise and detector forwarding attribution. | Confirms the preview grain floor and measures browser-only block, directional and edge noise bias. [Report](experiments/EXP-0101.md) |
 
 ## Other negative or invalid results from the takeover
 

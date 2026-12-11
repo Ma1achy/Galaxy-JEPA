@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0100",
+  "experiment": "EXP-0102",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -998,7 +998,7 @@
     {
       "id": "test-local-young-light-redistribution",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-native-point-source-attribution",
         "validate-compact-luminosity-envelope"
@@ -1006,7 +1006,29 @@
       "action": "Measure paired F814W peak and arm responses for a centroid-preserving redistribution of 25% or 50% of young camera-source light with 20\u201345 pc added dispersion. Retain the exact null and test cluster scale, side corridors and recovery risk. Use the thin proxy to screen for a native test.",
       "artifacts": [
         "docs/research/experiments/EXP-0098.md",
-        "docs/research/experiments/EXP-0099.md"
+        "docs/research/experiments/EXP-0099.md",
+        "docs/research/experiments/EXP-0100.md"
+      ]
+    },
+    {
+      "id": "audit-sky-noise-stages",
+      "role": "detector-acquisition",
+      "status": "done",
+      "after": [],
+      "action": "Separate viewer grain, detector sampling and scientific forwarding, then measure default controls and the actual noise statistics.",
+      "artifacts": [
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0101.md"
+      ]
+    },
+    {
+      "id": "verify-zero-preview-grain",
+      "role": "implementation",
+      "status": "pending",
+      "after": [],
+      "action": "Use a clean browser regression to verify explicit zero preview grain, preset defaults and scientific readback invariance.",
+      "artifacts": [
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
       ]
     }
   ]
