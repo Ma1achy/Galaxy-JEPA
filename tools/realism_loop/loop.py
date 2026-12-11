@@ -72,6 +72,9 @@ SPIRAL_BANK = "c4_bank_n5000_seed0_t04_spiral_a08_spiral_fraction_ge0.8.npz"
 SDSS_PX = 0.396
 STAMP = 256
 RENDER_PX = 1024
+# LOD hierarchy and camera starfield fill in over frames; J0 found 3 reads an unsettled scene and
+# 60 a fixed point (byte-identical at 120).
+SETTLE_FRAMES = 60
 #: The readback spans the SDSS stamp's field, so its scale is fixed by declaration.
 RENDER_PX_ARCSEC = SDSS_PX * STAMP / RENDER_PX
 BANDS = ["sdss.g", "sdss.r", "sdss.i"]
@@ -373,6 +376,7 @@ def build_job(
         "linearWidth": RENDER_PX,
         "linearHeight": RENDER_PX,
         "linearOutPath": str(out_path),
+        "settleFrames": SETTLE_FRAMES,
     }
     return job
 

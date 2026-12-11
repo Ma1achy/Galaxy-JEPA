@@ -5,21 +5,38 @@ import { createServer } from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
-function sourceIdentity(repo) {
-  const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' });
-  const files = new Set(git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'web')
+// The renderer package is `web/` in this repo unless a caller names another root, e.g. Rosse's
+// `photoreal/` (GALAXY_WEB_ROOT or --web-root). Identity is taken from the git repo that holds the
+// root, with the pathspec relative to its toplevel, so the default hashes exactly as before.
+export function resolveWebRoot(repo, webRoot) {
+  return path.resolve(repo, webRoot ?? process.env.GALAXY_WEB_ROOT ?? 'web');
+}
+
+function webCheckout(repo, webRoot) {
+  if (webRoot === path.resolve(repo, 'web')) return { gitRoot: repo, spec: 'web' };
+  const gitRoot = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: webRoot, encoding: 'utf8' }).trim();
+  const spec = path.relative(fs.realpathSync(gitRoot), fs.realpathSync(webRoot)) || '.';
+  return { gitRoot, spec };
+}
+
+function sourceIdentity(repo, webRoot) {
+  const { gitRoot, spec } = webCheckout(repo, webRoot);
+  const git = (...args) => execFileSync('git', args, { cwd: gitRoot, encoding: 'utf8' });
+  const files = new Set(git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', spec)
     .split('\0').filter(Boolean));
   const hash = createHash('sha256');
   for (const file of [...files].sort()) {
-    const filename = path.join(repo, file);
+    const filename = path.join(gitRoot, file);
     hash.update(file).update('\0');
     hash.update(fs.existsSync(filename) ? createHash('sha256').update(fs.readFileSync(filename)).digest('hex') : 'deleted');
     hash.update('\0');
   }
   return {
     commit: git('rev-parse', 'HEAD').trim(),
-    webDirty: Boolean(git('status', '--porcelain', '--', 'web').trim()),
+    webDirty: Boolean(git('status', '--porcelain', '--', spec).trim()),
     webInputSha256: hash.digest('hex'),
+    // Only a foreign root is named, so default identities stay byte-identical to older captures.
+    ...(gitRoot === repo ? {} : { webRoot, webGitRoot: gitRoot }),
   };
 }
 
@@ -38,20 +55,21 @@ export function readFrozenCameraCheckpoints(repo) {
   return { spec: JSON.parse(contents), fileSha256 };
 }
 
-export async function startBenchmarkApp(repo, url) {
+export async function startBenchmarkApp(repo, url, webRoot) {
   if (url != null) {
     return { url, source: { role: 'caller-supplied-url', url }, assertCurrent() {}, async close() {} };
   }
 
-  const source = sourceIdentity(repo);
+  const root = resolveWebRoot(repo, webRoot);
+  const source = sourceIdentity(repo, root);
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rosse-current-benchmark-'));
   let server;
   try {
-    execFileSync('npm', ['--prefix', 'web', 'run', 'build', '--', '--outDir', out], {
+    execFileSync('npm', ['--prefix', root, 'run', 'build', '--', '--outDir', out], {
       cwd: repo, stdio: ['ignore', 2, 2],
     });
     const assertCurrent = () => {
-      if (JSON.stringify(sourceIdentity(repo)) !== JSON.stringify(source)) {
+      if (JSON.stringify(sourceIdentity(repo, root)) !== JSON.stringify(source)) {
         throw new Error('Current worktree changed during the benchmark. Rerun against the new source.');
       }
     };

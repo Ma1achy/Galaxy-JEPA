@@ -265,6 +265,40 @@ def test_capture_id_separates_dirty_trees():
     assert g.capture_id({**clean, "webDirty": True}) == "a" * 12 + "-dirty-ffffffff"
 
 
+def test_capture_id_names_a_foreign_web_root():
+    src = {"commit": "b" * 40, "webDirty": False, "webInputSha256": "f" * 64}
+    assert g.capture_id({**src, "webRoot": "/x/Rosse/photoreal"}) == "photoreal-" + "b" * 12
+
+
+def test_render_passes_web_root_only_when_given(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        (tmp_path / "batch_report.json").write_text('{"ok": true}')
+
+    monkeypatch.setattr(g.subprocess, "run", fake_run)
+    cfg = g.load_config()
+    g._render([], cfg, tmp_path)
+    g._render([], cfg, tmp_path, tmp_path / "photoreal")
+    assert "--web-root" not in calls[0]
+    i = calls[1].index("--web-root")
+    assert calls[1][i + 1] == str((tmp_path / "photoreal").resolve())
+    assert calls[1][-2:] == calls[0][-2:]
+
+
+def test_render_names_the_headless_entry_only_when_asked(tmp_path, monkeypatch):
+    def fake_run(cmd, **kw):
+        (tmp_path / "batch_report.json").write_text('{"ok": true}')
+
+    monkeypatch.setattr(g.subprocess, "run", fake_run)
+    cfg = g.load_config()
+    g._render([], cfg, tmp_path)
+    assert "entry" not in json.loads((tmp_path / "batch_spec.json").read_text())
+    g._render([], cfg, tmp_path, entry="headless")
+    assert json.loads((tmp_path / "batch_spec.json").read_text())["entry"] == "headless"
+
+
 # --------------------------------------------------------------------------- diff end to end
 
 

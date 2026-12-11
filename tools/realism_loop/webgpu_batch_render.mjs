@@ -27,7 +27,14 @@
  *     ]
  *   }
  * Writes raw little-endian float32 `(3, H, W)` files + optional Mode A viewport PNGs and outputs
- * per-job telemetry JSON with the selected state mode. `echoState` adds the resolved
+ * per-job telemetry JSON with the selected state mode. The renderer built is this repo's web/
+ * unless `--web-root DIR` or GALAXY_WEB_ROOT names another package (e.g. Rosse photoreal/).
+ *
+ * `"entry": "headless"` drives the package's headless.html through window.__galaxySession (a
+ * RendererSession with no UI; Rosse photoreal/ from J1) instead of the app's window.__galaxyViewer.
+ * Jobs, settle cadence and outputs are the same; a job's `pixelScaleArcsec` is passed to the
+ * readback, and readbacks that carry units add linearFluxUnit / linearPixelScaleArcsec /
+ * linearPixelScaleBasis to the job's result. The default entry ("app") is unchanged. `echoState` adds the resolved
  * params/camera/obs and the GPU adapter info to that job's result. Jobs start from independent
  * viewer sessions by default. Use "sequential" for authored jobs that apply patches
  * to the same viewer across multiple steps.
@@ -42,7 +49,7 @@ import { startBenchmarkApp } from './current_benchmark_app.mjs';
 const require = createRequire(new URL('../../web/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
 
-async function openRenderPage(browser, contextOptions, url, gpuWarnings) {
+async function openRenderPage(browser, contextOptions, url, gpuWarnings, entry = 'app') {
   const context = await browser.newContext(contextOptions);
   try {
     const page = await context.newPage();
@@ -52,6 +59,11 @@ async function openRenderPage(browser, contextOptions, url, gpuWarnings) {
       }
     });
     page.on('pageerror', (err) => gpuWarnings.push(`[pageerror] ${String(err)}`));
+    if (entry === 'headless') {
+      await page.goto(new URL('headless.html', url).href, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => Boolean(window.__galaxySession), null, { timeout: 15000 });
+      return { context, page };
+    }
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => Boolean(window.__galaxyViewer && window.__galaxyRenderer), null, {
       timeout: 15000,
@@ -63,11 +75,57 @@ async function openRenderPage(browser, contextOptions, url, gpuWarnings) {
   }
 }
 
+// One job against the headless entry, in the app path's order and cadence: preset, survey,
+// params, scene conditioning, obs, camera mode, camera; settle; readback; one clean display frame.
+async function renderHeadlessJob(j) {
+  const s = window.__galaxySession;
+  s.setScene({ preset: j.preset, params: j.params, sceneConditioning: j.sceneConditioning });
+  s.setInstrument({ surveyPreset: j.surveyPreset, obs: j.obs });
+  if (j.cameraMode) s.setCameraMode(j.cameraMode);
+  if (j.camera) s.setCamera(j.camera);
+  for (let k = 0; k < (j.settleFrames ?? 3); k++) {
+    await new Promise((r) => requestAnimationFrame(r));
+  }
+  let lin = null;
+  if (j.linearOutPath) {
+    lin = await s.readback({
+      width: j.linearWidth ?? 512,
+      height: j.linearHeight ?? 512,
+      bandIds: j.bandIds,
+      bandWavelengthsUm: j.bandWavelengthsUm,
+      stage: j.linearStage,
+      geometryPolicy: j.geometryPolicy,
+      pixelScaleArcsec: j.pixelScaleArcsec,
+    });
+  }
+  if (j.pngOutPath) {
+    s.setInstrument({ obs: {} });
+    await new Promise((r) => requestAnimationFrame(r));
+    await new Promise((r) => requestAnimationFrame(r));
+  }
+  const st = s.state();
+  let adapter = null;
+  if (j.echoState) {
+    const info = (await navigator.gpu?.requestAdapter())?.info;
+    adapter = info ? { vendor: info.vendor, architecture: info.architecture,
+      device: info.device, description: info.description } : null;
+  }
+  return {
+    telemetry: s.telemetry(),
+    lin,
+    state: j.echoState ? JSON.parse(JSON.stringify({ params: st.params, camera: st.camera, obs: st.obs })) : undefined,
+    adapter,
+  };
+}
+
 async function main() {
-  const specPath = process.argv[2];
-  const outReportPath = process.argv[3];
-  if (!specPath) {
-    console.error('Usage: node webgpu_batch_render.mjs <batch_spec.json> [report_out.json]');
+  // `--web-root DIR` (or GALAXY_WEB_ROOT) builds another renderer package, e.g. Rosse photoreal/.
+  const argv = process.argv.slice(2);
+  const rootFlag = argv.indexOf('--web-root');
+  const webRoot = rootFlag >= 0 ? argv.splice(rootFlag, 2)[1] : undefined;
+  const [specPath, outReportPath] = argv;
+  if (!specPath || (rootFlag >= 0 && !webRoot)) {
+    console.error('Usage: node webgpu_batch_render.mjs [--web-root DIR] <batch_spec.json> [report_out.json]');
     process.exit(2);
   }
   const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
@@ -75,13 +133,17 @@ async function main() {
   if (stateMode !== 'independent' && stateMode !== 'sequential') {
     throw new RangeError('stateMode must be "independent" or "sequential"');
   }
+  const entry = spec.entry === undefined ? 'app' : spec.entry;
+  if (entry !== 'app' && entry !== 'headless') {
+    throw new RangeError('entry must be "app" or "headless"');
+  }
   const jobs = spec.jobs ?? [];
   const contextOptions = {
     viewport: { width: spec.viewportWidth ?? 1280, height: spec.viewportHeight ?? 720 },
     deviceScaleFactor: 1,
   };
 
-  const app = await startBenchmarkApp(fileURLToPath(new URL('../..', import.meta.url)), spec.url);
+  const app = await startBenchmarkApp(fileURLToPath(new URL('../..', import.meta.url)), spec.url, webRoot);
   console.error(`Renderer source: ${JSON.stringify(app.source)}`);
   let browser;
   try {
@@ -97,14 +159,14 @@ async function main() {
     });
     const gpuWarnings = [];
     const shared = stateMode === 'sequential' && jobs.length
-      ? await openRenderPage(browser, contextOptions, app.url, gpuWarnings)
+      ? await openRenderPage(browser, contextOptions, app.url, gpuWarnings, entry)
       : null;
     const results = [];
     for (const job of jobs) {
-      const { context, page } = shared ?? await openRenderPage(browser, contextOptions, app.url, gpuWarnings);
+      const { context, page } = shared ?? await openRenderPage(browser, contextOptions, app.url, gpuWarnings, entry);
       try {
         const t0 = Date.now();
-        const meta = await page.evaluate(async (j) => {
+        const meta = entry === 'headless' ? await page.evaluate(renderHeadlessJob, job) : await page.evaluate(async (j) => {
           const v = window.__galaxyViewer;
           v.setGuiVisible(false);
           if (j.preset) v.setPreset(j.preset);
@@ -129,6 +191,7 @@ async function main() {
               bandWavelengthsUm: j.bandWavelengthsUm,
               stage: j.linearStage,
               geometryPolicy: j.geometryPolicy,
+              pixelScaleArcsec: j.pixelScaleArcsec,
             });
           }
           // Re-render display frame cleanly if screenshot requested
@@ -166,6 +229,11 @@ async function main() {
           id: job.id,
           elapsedMs: Date.now() - t0,
           linearShape: meta.lin ? meta.lin.shape : null,
+          ...(meta.lin?.fluxUnit ? {
+            linearFluxUnit: meta.lin.fluxUnit,
+            linearPixelScaleArcsec: meta.lin.pixelScaleArcsec,
+            linearPixelScaleBasis: meta.lin.pixelScaleBasis,
+          } : {}),
           telemetry: meta.telemetry,
           ...(job.echoState ? { state: meta.state, adapter: meta.adapter } : {}),
         });

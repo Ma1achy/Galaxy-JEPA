@@ -6,6 +6,11 @@
     golden.py diff A B [--out DIR]         # per scene and tap, A is the reference
     golden.py check                        # capture the current tree and diff it against the anchor
 
+capture, variance and check take `--web-root DIR` to render another renderer package than this
+repo's web/ (e.g. Rosse's photoreal/); the capture's renderer_source then names that root and its
+repo, and its commit is that repo's. `--entry headless` drives the package's headless entry (a
+RendererSession with no UI, Rosse photoreal/ from J1) instead of the app; metadata records it.
+
 Scenes live in configs/golden_scenes.yaml and render headless through
 tools/realism_loop/webgpu_batch_render.mjs, which builds the current tree. Each scene is two
 batch jobs in fresh browser sessions: the 'raster' readback plus a screenshot of the display
@@ -607,25 +612,38 @@ def capture_id(source: dict[str, Any]) -> str:
     cid = str(source["commit"])[:12]
     if source.get("webDirty"):
         cid += f"-dirty-{str(source['webInputSha256'])[:8]}"
+    # Another repo's commit must never pass for one of ours (an anchor is a bare commit id).
+    if source.get("webRoot"):
+        cid = f"{Path(str(source['webRoot'])).name}-{cid}"
     return cid
 
 
-def _render(jobs: list[dict[str, Any]], cfg: GoldenConfig, work: Path) -> dict[str, Any]:
+Entry = Literal["app", "headless"]
+
+
+def _render(
+    jobs: list[dict[str, Any]],
+    cfg: GoldenConfig,
+    work: Path,
+    web_root: Path | None = None,
+    entry: Entry = "app",
+) -> dict[str, Any]:
     spec_path = work / "batch_spec.json"
     report_path = work / "batch_report.json"
-    spec_path.write_text(
-        json.dumps(
-            {
-                "stateMode": "independent",
-                "viewportWidth": cfg.resolution,
-                "viewportHeight": cfg.resolution,
-                "jobs": jobs,
-            },
-            indent=1,
-        )
-    )
+    spec: dict[str, Any] = {
+        "stateMode": "independent",
+        "viewportWidth": cfg.resolution,
+        "viewportHeight": cfg.resolution,
+        "jobs": jobs,
+    }
+    if entry != "app":
+        spec["entry"] = entry
+    spec_path.write_text(json.dumps(spec, indent=1))
+    root = ["--web-root", str(web_root.resolve())] if web_root is not None else []
     subprocess.run(
-        ["node", str(BATCH_RENDERER), str(spec_path), str(report_path)], cwd=REPO_ROOT, check=True
+        ["node", str(BATCH_RENDERER), *root, str(spec_path), str(report_path)],
+        cwd=REPO_ROOT,
+        check=True,
     )
     return json.loads(report_path.read_text())
 
@@ -636,6 +654,8 @@ def capture(
     cfg: GoldenConfig | None = None,
     root: Path = GOLDEN_DIR,
     lock_path: Path = GPU_LOCK_PATH,
+    web_root: Path | None = None,
+    entry: Entry = "app",
 ) -> Path:
     """Render every scene once and return the capture directory. An existing capture is never
     overwritten."""
@@ -649,7 +669,7 @@ def capture(
         jobs = build_jobs(cfg, checkpoints, staging)
         t0 = time.monotonic()
         with gpu_lock(lock_path, owner="golden capture"):
-            report = _render(jobs, cfg, staging)
+            report = _render(jobs, cfg, staging, web_root, entry)
         elapsed = time.monotonic() - t0
         if not report.get("ok"):
             raise RuntimeError("Batch renderer reported failure")
@@ -693,6 +713,7 @@ def capture(
             "capture_id": capture_id(source),
             "captured_utc": datetime.now(UTC).isoformat(),
             "renderer_source": source,
+            **({"entry": entry} if entry != "app" else {}),
             "browser_version": report.get("browserVersion"),
             "gpu_adapter": first.get("adapter"),
             "host": {"platform": sys.platform, "machine": os.uname().machine},
@@ -986,12 +1007,28 @@ def _anchor_dir(cfg: GoldenConfig) -> Path:
     return path
 
 
+def _web_root_arg(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--web-root",
+        type=Path,
+        help="renderer package to build instead of this repo's web/ (e.g. Rosse photoreal/)",
+    )
+    p.add_argument(
+        "--entry",
+        choices=("app", "headless"),
+        default="app",
+        help="drive the app page (default) or the package's headless entry",
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("capture", help="render every scene at every tap")
     p.add_argument("--out", type=Path)
+    _web_root_arg(p)
     p = sub.add_parser("variance", help="capture N times, measure spread, write tolerances")
+    _web_root_arg(p)
     p.add_argument("--runs", type=int, default=5)
     p.add_argument("--factor", type=float, default=DEFAULT_FACTOR)
     p.add_argument("--reuse", type=Path, nargs="+", help="existing captures instead of rendering")
@@ -1000,18 +1037,24 @@ def main(argv: Sequence[str] | None = None) -> None:
     p.add_argument("a", type=Path)
     p.add_argument("b", type=Path)
     p.add_argument("--out", type=Path)
-    sub.add_parser("check", help="capture the current tree and diff against the anchor")
+    p = sub.add_parser("check", help="capture the current tree and diff against the anchor")
+    _web_root_arg(p)
     args = parser.parse_args(argv)
 
     if args.command == "capture":
-        capture(args.out)
+        capture(args.out, web_root=args.web_root, entry=args.entry)
     elif args.command == "variance":
         if args.reuse:
             runs = list(args.reuse)
         else:
             stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
             runs = [
-                capture(GOLDEN_DIR / "_variance" / stamp / f"run{i + 1}") for i in range(args.runs)
+                capture(
+                    GOLDEN_DIR / "_variance" / stamp / f"run{i + 1}",
+                    web_root=args.web_root,
+                    entry=args.entry,
+                )
+                for i in range(args.runs)
             ]
         doc = variance(
             runs, factor=args.factor, tolerances_out=None if args.no_write else TOLERANCES_PATH
@@ -1024,7 +1067,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         cfg = load_config()
         anchor = _anchor_dir(cfg)
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-        new = capture(GOLDEN_DIR / "_checks" / stamp, cfg=cfg)
+        new = capture(
+            GOLDEN_DIR / "_checks" / stamp, cfg=cfg, web_root=args.web_root, entry=args.entry
+        )
         ok, _ = diff(anchor, new, tolerances=load_tolerances())
         sys.exit(0 if ok else 1)
 

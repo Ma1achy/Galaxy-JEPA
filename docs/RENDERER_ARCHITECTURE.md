@@ -294,7 +294,7 @@ These come first. Their purpose is to make everything after them parallel.
 | # | Step | Gate | Status |
 |---|---|---|---|
 | J0 | Golden harness covering isolated, barred, elliptical and irregular galaxies, merger stages, star, artefacts, lensing, sky layers, S3–S5 close range, S6 frames, and each survey. Captures the `raster`, `scene` and **display** taps with exposure pinned. Records the rerun variance and the current test baseline (tsc, WGSL, vitest, pytest splats, Playwright parity). | Tolerances come from the measured variance | in progress |
-| J1 | `RendererSession` + headless entry. The readback also carries pixel scale and flux unit (additive only). | Goldens unchanged | todo |
+| J1 | `RendererSession` + headless entry. The readback also carries pixel scale and flux unit (additive only). | Goldens unchanged | done 2026-12-11: Rosse `feat/photoreal-splats` @ `2a2c407`; goldens pass via app and headless entry (`golden.py check --web-root <Rosse>/photoreal [--entry headless]`) |
 | J2 | `P/renderer.ts` → pass graph, with no behaviour change | Goldens unchanged; perf within noise | todo |
 | J3 | Split `W/sky-and-lensing.wgsl` into stage passes with taps, keeping the current ordering. Check that each sampled or blended rgba32float intermediate is legal on core WebGPU; use an optional feature or another format if not. | Display within tolerance | todo |
 | J4 | Config codegen; ABI v2 (u32 meta word: frame id, emitter family, component, level, flags; wider index). The Python twin and `parity_v1` fixtures are regenerated for ABI v2 in the same step. | Goldens unchanged; drift test and parity pass | todo |
