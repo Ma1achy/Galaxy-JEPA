@@ -1,0 +1,35 @@
+{
+  "fixture_sha": "de0752acf49889e4f4e67987671c620f3707820c376e87e32b04f20e4568abff",
+  "source_head": "3f2a2d7e0af91bf6e1849d4056e26efb28f2aeac",
+  "tile": [
+    24,
+    6
+  ],
+  "tile_index": 204,
+  "tile_bounds": [
+    [
+      18,
+      2
+    ],
+    [
+      29,
+      9
+    ]
+  ],
+  "exact_depth_word": 2147487809,
+  "texture_sha": "23c35b70e82687172a0e62d4c248900fdbb4609b9b3a90171b17b60595bd54dc",
+  "source_sha": {
+    "types.wgsl": "7bb3d5fc63e6fba6fd9e9d76a3d084c91ba049fa3f1726d4ed0fce06b5852ca2",
+    "raster.wgsl": "4ec9a943af3b0653a85547abb2be17a2e876061e1c3e91523e83a00da79ead87",
+    "instrumented-raster.wgsl": "1800435188bfead6fb5ff85570e057df91762128ee76941958b8b56893cf97e4"
+  },
+  "stable_slot": 66001,
+  "screen": [
+    480,
+    270
+  ],
+  "pixel": [
+    394,
+    103
+  ]
+}

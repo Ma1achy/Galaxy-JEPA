@@ -217,6 +217,14 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0215 | Inner PAWS footprint admission and synthetic connection test. | The bounded published-panel footprint is admitted. The straight-corridor ranks distinguish all paired synthetic attachments but fail the reversing control. [Report](experiments/EXP-0215/README.md) |
 | EXP-0216 | Native periodic texture and material coefficient probe. | Repeated WebGPU texture bakes match exactly. The native coefficient fails unit mean under chart sampling. Phase-weighted quadrature remains unconverged. [Report](experiments/EXP-0216/README.md) |
 | EXP-0219 | Orion Bar observed quality-only support. | All guarded MAST requests pass. Only DF2 has the required two complete cuts across the frozen instrument and registration sensitivities. [Report](experiments/EXP-0219/README.md) |
+| EXP-0217 | Sparse inverse overflow selection design. | Static clean-quota design fits the binding model. The inverse collector's work rises above existing traversal under settled pressure. [Report](experiments/EXP-0217/README.md) |
+| EXP-0218 | Bounded PAWS CO and SINGS line comparisons. | At 104 pc, 14 of 21 spur-labelled H II points show both tracer contrasts. The published detached S8 region also contains dual-positive points. [Report](experiments/EXP-0218/README.md) |
+| EXP-0220 | Exact science acquisition for two supported DF2 cuts. | The quality gate leads to an exact bounded SCI and ERR plan for only the two fixed DF2 cuts. [Report](experiments/EXP-0220/README.md) |
+| EXP-0221 | Converged Gaussian material expectation and isolated chord prediction. | All 21 numerical estimates pass. The locked finite chord prediction is higher than stock midpoint. [Report](experiments/EXP-0221/README.md) |
+| EXP-0222 | Forward overflow collection and global validation gate. | Reuse the exact stock overlap loop. Forward collection has lower modelled visit count in the settled pressure fixture. Native timing remains pending. [Report](experiments/EXP-0222/README.md) |
+| EXP-0223 | Native historical isolated dust chord. | Two native repeats confirm the predicted midpoint extinction. Camera, projection, zero-opacity transmission and restoration checks pass. [Report](experiments/EXP-0223/README.md) |
+| EXP-0224 | Verified DF2 dual-ridge rejection. | All SCI and ERR ranges verify. The fixed second cut shows competing peaks under every condition, withholding any two-cut result. [Report](experiments/EXP-0224/README.md) |
+| EXP-0226 | Compact clean overflow admission record. | Two words preserve every selected native replay membership and reduce estimated scratch roughly in half. Native integration remains pending. [Report](experiments/EXP-0226/README.md) |
 
 ## Other negative or invalid results from the takeover
 

@@ -1,0 +1,175 @@
+{
+  "nativeData": "/tmp/rosse-exp0206.QWOsEy",
+  "quotaFixtures": {
+    "both-oversubscribed": {
+      "raw": [
+        5920,
+        1900
+      ],
+      "eligible": [
+        3650,
+        800
+      ],
+      "retained": [
+        3456,
+        640
+      ]
+    },
+    "effective-cap-uses-quarter": {
+      "raw": [
+        3290,
+        680
+      ],
+      "eligible": [
+        1530,
+        515
+      ],
+      "retained": [
+        1350,
+        450
+      ]
+    },
+    "sparse-single-donates-unused-allowance": {
+      "raw": [
+        6300,
+        1500
+      ],
+      "eligible": [
+        3900,
+        565
+      ],
+      "retained": [
+        3531,
+        565
+      ]
+    },
+    "sparse-multi-donates-unused-allowance": {
+      "raw": [
+        6300,
+        1500
+      ],
+      "eligible": [
+        3420,
+        750
+      ],
+      "retained": [
+        3420,
+        676
+      ]
+    }
+  },
+  "workload": [
+    {
+      "case": "fixed-a",
+      "stage": "raster",
+      "activeSlots": 33428,
+      "visibleTiles": 1600,
+      "pressureTiles": 0,
+      "eligibleRecords": 0,
+      "reservedWords": 0,
+      "maxPerTileCursor": 0,
+      "maxCapExcess": 0,
+      "inverseSlotTileTests": 0,
+      "stockTraversalCandidateVisits": 1780300,
+      "rankRecordBytes": 0,
+      "stagedPackedBytes": 0,
+      "descriptorCountersArgsTelemetryBytes": 48,
+      "sparseScratchBytes": 48,
+      "nativeStockListUsedBytes": 14242400,
+      "collectorDispatch": [
+        523,
+        0,
+        1
+      ],
+      "selectorDispatch": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "fixed-a",
+      "stage": "scene",
+      "activeSlots": 33428,
+      "visibleTiles": 1600,
+      "pressureTiles": 31,
+      "eligibleRecords": 127236,
+      "reservedWords": 126976,
+      "maxPerTileCursor": 4118,
+      "maxCapExcess": 22,
+      "inverseSlotTileTests": 1036268,
+      "stockTraversalCandidateVisits": 2937085,
+      "rankRecordBytes": 2544720,
+      "stagedPackedBytes": 507904,
+      "descriptorCountersArgsTelemetryBytes": 1908,
+      "sparseScratchBytes": 3054532,
+      "nativeStockListUsedBytes": 23366896,
+      "collectorDispatch": [
+        523,
+        31,
+        1
+      ],
+      "selectorDispatch": [
+        31,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "rewarm-a",
+      "stage": "raster",
+      "activeSlots": 33428,
+      "visibleTiles": 1600,
+      "pressureTiles": 210,
+      "eligibleRecords": 865158,
+      "reservedWords": 860160,
+      "maxPerTileCursor": 4168,
+      "maxCapExcess": 72,
+      "inverseSlotTileTests": 7019880,
+      "stockTraversalCandidateVisits": 5159130,
+      "rankRecordBytes": 17303160,
+      "stagedPackedBytes": 3440640,
+      "descriptorCountersArgsTelemetryBytes": 12648,
+      "sparseScratchBytes": 20756448,
+      "nativeStockListUsedBytes": 37496944,
+      "collectorDispatch": [
+        523,
+        210,
+        1
+      ],
+      "selectorDispatch": [
+        210,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "rewarm-a",
+      "stage": "scene",
+      "activeSlots": 33428,
+      "visibleTiles": 1600,
+      "pressureTiles": 210,
+      "eligibleRecords": 865158,
+      "reservedWords": 860160,
+      "maxPerTileCursor": 4168,
+      "maxCapExcess": 72,
+      "inverseSlotTileTests": 7019880,
+      "stockTraversalCandidateVisits": 5159130,
+      "rankRecordBytes": 17303160,
+      "stagedPackedBytes": 3440640,
+      "descriptorCountersArgsTelemetryBytes": 12648,
+      "sparseScratchBytes": 20756448,
+      "nativeStockListUsedBytes": 37496944,
+      "collectorDispatch": [
+        523,
+        210,
+        1
+      ],
+      "selectorDispatch": [
+        210,
+        1,
+        1
+      ]
+    }
+  ]
+}

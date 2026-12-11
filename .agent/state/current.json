@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0217",
+  "experiment": "EXP-0228",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2254,13 +2254,16 @@
     {
       "id": "design-production-overflow-selection",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-full-scene-faint-lod-repair"
       ],
       "action": "Design a bounded GPU-resident stage with the current per-pool policy and explicit failure and capacity handling. Establish independent correctness and production timing gates.",
       "artifacts": [
-        "docs/research/experiments/EXP-0213/README.md"
+        "docs/research/experiments/EXP-0213/README.md",
+        "docs/research/experiments/EXP-0217/README.md",
+        "docs/research/experiments/EXP-0222/README.md",
+        "docs/research/experiments/EXP-0226/README.md"
       ]
     },
     {
@@ -2279,37 +2282,92 @@
     {
       "id": "test-bounded-inner-paws-moment",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-inner-paws-co-geometry"
       ],
       "action": "Reuse the verified local moment product only within its admitted crop and independently evaluate fixed line versus CO point comparisons. Keep topology claims pending independent anchors.",
       "artifacts": [
-        "docs/research/experiments/EXP-0215/README.md"
+        "docs/research/experiments/EXP-0215/README.md",
+        "docs/research/experiments/EXP-0218/README.md"
       ]
     },
     {
       "id": "prepare-orion-df2-exact-science-plan",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "fetch-admitted-orion-support-only"
       ],
       "action": "Verify exact SCI/ERR intervals only for the two supported fixed DF2 cuts. Preserve the original controls and lock interpretation before retrieval.",
       "artifacts": [
-        "docs/research/experiments/EXP-0219/README.md"
+        "docs/research/experiments/EXP-0219/README.md",
+        "docs/research/experiments/EXP-0220/README.md",
+        "docs/research/experiments/EXP-0224/README.md"
       ]
     },
     {
       "id": "check-converged-dust-cloud-quadrature",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-native-dust-coefficient"
       ],
       "action": "Test independently scrambled importance samples with native texels and a pinned material function. Record true historical size gates and finite-ray limits.",
       "artifacts": [
-        "docs/research/experiments/EXP-0216/README.md"
+        "docs/research/experiments/EXP-0216/README.md",
+        "docs/research/experiments/EXP-0221/README.md",
+        "docs/research/experiments/EXP-0223/README.md"
+      ]
+    },
+    {
+      "id": "register-independent-paws-vector-anchors",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-bounded-inner-paws-moment"
+      ],
+      "action": "Use independently published vector components verified against fixed coordinate ticks and held fiducials for responsible connected and detached comparison.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0218/README.md"
+      ]
+    },
+    {
+      "id": "test-competing-resolved-ridge-models",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "prepare-orion-df2-exact-science-plan"
+      ],
+      "action": "Preserve the DF2 rejection and measure identifiability of resolved synthetic profiles under the unchanged beam, continuum and noise scope.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0224/README.md"
+      ]
+    },
+    {
+      "id": "verify-native-sparse-tile-selector",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "design-production-overflow-selection"
+      ],
+      "action": "Exercise isolated compiled clean stock sparse passes, one-failure global fallback, actual 31/210 pressure inputs and parity between 20-byte and 8-byte stream layouts before timing.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0222/README.md",
+        "docs/research/experiments/EXP-0226/README.md"
+      ]
+    },
+    {
+      "id": "compare-budgeted-native-texture-rays",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "check-converged-dust-cloud-quadrature"
+      ],
+      "action": "Compare symmetric bounded material sample rules against held native-texture finite-ray integrals, using exact archived cloud geometry and embedded endpoints.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0221/README.md",
+        "docs/research/experiments/EXP-0223/README.md"
       ]
     }
   ]

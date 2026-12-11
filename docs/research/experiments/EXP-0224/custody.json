@@ -1,0 +1,9 @@
+{
+  "local_ignored_worktree_relative_directory": "datasets/splat_realism_bench/iteration16_takeover/exp0224-orion-df2-sci-err",
+  "raw_range_subdirectory": "ranges",
+  "raw_sha256_manifest": "raw.sha256",
+  "raw_sha256_manifest_sha256": "f0a0ea171a13b58d74d34696f55d0c5b4e1fe118868cf09d4b3bb5fb1c475975",
+  "receipts_sha256": "3aca27eb3fceeee3ddfc0eb708e179efebd4349cc3a9f2d080e4a4d220f9ad7e",
+  "verified_payload_count": 422,
+  "bytes": 143904
+}

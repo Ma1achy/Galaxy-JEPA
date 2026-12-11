@@ -1,0 +1,672 @@
+{
+  "pressure_cases": [
+    {
+      "capture": "a",
+      "tile": 685,
+      "record_count": 4101,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 686,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 723,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 724,
+      "record_count": 4099,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 766,
+      "record_count": 4098,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 802,
+      "record_count": 4102,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 803,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 804,
+      "record_count": 4098,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 805,
+      "record_count": 4105,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 806,
+      "record_count": 4116,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 807,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 842,
+      "record_count": 4106,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 843,
+      "record_count": 4111,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 844,
+      "record_count": 4100,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 845,
+      "record_count": 4114,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 846,
+      "record_count": 4112,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 882,
+      "record_count": 4111,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 883,
+      "record_count": 4111,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 884,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 885,
+      "record_count": 4109,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 886,
+      "record_count": 4118,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 887,
+      "record_count": 4107,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 922,
+      "record_count": 4102,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 923,
+      "record_count": 4109,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 925,
+      "record_count": 4101,
+      "selected": 4096,
+      "tied_at_boundary_rank": 2,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 926,
+      "record_count": 4117,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 962,
+      "record_count": 4104,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 963,
+      "record_count": 4108,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 964,
+      "record_count": 4098,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 965,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "a",
+      "tile": 1003,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 685,
+      "record_count": 4101,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 686,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 723,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 724,
+      "record_count": 4099,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 766,
+      "record_count": 4098,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 802,
+      "record_count": 4102,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 803,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 804,
+      "record_count": 4098,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 805,
+      "record_count": 4105,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 806,
+      "record_count": 4116,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 807,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 842,
+      "record_count": 4106,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 843,
+      "record_count": 4111,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 844,
+      "record_count": 4100,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 845,
+      "record_count": 4114,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 846,
+      "record_count": 4112,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 882,
+      "record_count": 4111,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 883,
+      "record_count": 4111,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 884,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 885,
+      "record_count": 4109,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 886,
+      "record_count": 4118,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 887,
+      "record_count": 4107,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 922,
+      "record_count": 4102,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 923,
+      "record_count": 4109,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 925,
+      "record_count": 4101,
+      "selected": 4096,
+      "tied_at_boundary_rank": 2,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 926,
+      "record_count": 4117,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 962,
+      "record_count": 4104,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 963,
+      "record_count": 4108,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 964,
+      "record_count": 4098,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 965,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    },
+    {
+      "capture": "b",
+      "tile": 1003,
+      "record_count": 4097,
+      "selected": 4096,
+      "tied_at_boundary_rank": 1,
+      "rank_tie_at_selection_boundary": false
+    }
+  ],
+  "unique_pressure_tile_ids": 31,
+  "pool_records total": {
+    "0": 270754
+  },
+  "maximum_raw_field_values": [
+    4448,
+    19091,
+    65530,
+    0
+  ],
+  "underfill_controls": [
+    {
+      "capture": "a",
+      "tile": 927,
+      "cursor": 4089,
+      "allocated": 4096
+    },
+    {
+      "capture": "a",
+      "tile": 968,
+      "cursor": 4052,
+      "allocated": 4052
+    },
+    {
+      "capture": "b",
+      "tile": 927,
+      "cursor": 4089,
+      "allocated": 4096
+    },
+    {
+      "capture": "b",
+      "tile": 968,
+      "cursor": 4052,
+      "allocated": 4052
+    }
+  ],
+  "exhaustive_tie_permutations": 720,
+  "all_selected_max_key_sha": "d226b82240e694c01be3011b094f1ff61cf1fad386ae952d68c25ab32846ff15",
+  "mixed_clean_quota_cases": [
+    {
+      "case": "both-oversubscribed",
+      "clean_quota": [
+        3456,
+        640
+      ],
+      "inherited_quota": [
+        3296,
+        800
+      ],
+      "orders_checked": 12,
+      "retained_hash": "2fbec5c6da2756cc2c4ec031b4e6391f3c11dfd71c8785d954eb99bfc7aecd5b"
+    },
+    {
+      "case": "effective-cap-uses-quarter",
+      "clean_quota": [
+        1350,
+        450
+      ],
+      "inherited_quota": [
+        1285,
+        515
+      ],
+      "orders_checked": 12,
+      "retained_hash": "34230c7bfbf9136d4198e396e1bc52d1a5abbe6b879888f31068a3bb1a0e3a8d"
+    },
+    {
+      "case": "sparse-single-donates-unused-allowance",
+      "clean_quota": [
+        3531,
+        565
+      ],
+      "inherited_quota": [
+        3531,
+        565
+      ],
+      "orders_checked": 12,
+      "retained_hash": "94a6becaf63d5ff784fe5a72d5711260d979c9e997b227c23a2e9b6c5a4b5585"
+    },
+    {
+      "case": "sparse-multi-donates-unused-allowance",
+      "clean_quota": [
+        3420,
+        676
+      ],
+      "inherited_quota": [
+        3346,
+        750
+      ],
+      "orders_checked": 12,
+      "retained_hash": "bb9ee6c1bca889756640a3b091907fb4d4edbf39fa08fa895b784c7cd42dcff8"
+    }
+  ],
+  "checked_input_contract_cases": [
+    {
+      "test": "negative_target",
+      "rejected": "ValueError",
+      "message": "invalid selection quota"
+    },
+    {
+      "test": "negative_singles",
+      "rejected": "ValueError",
+      "message": "invalid selection quota"
+    },
+    {
+      "test": "singles_above_target",
+      "rejected": "ValueError",
+      "message": "invalid selection quota"
+    },
+    {
+      "test": "valid_demand_underfilled",
+      "rejected": "ValueError",
+      "message": "packed selection underfilled"
+    },
+    {
+      "test": "negative_first_word",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    },
+    {
+      "test": "negative_second_word",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    },
+    {
+      "test": "negative_pack_0",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    },
+    {
+      "test": "negative_pack_1",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    },
+    {
+      "test": "negative_pack_2",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    },
+    {
+      "test": "negative_pack_3",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    },
+    {
+      "test": "signed_i32_max_key",
+      "rejected": "ValueError",
+      "message": "expected little-endian unsigned record columns"
+    }
+  ],
+  "packed_selector_count_for_unsupported_clean_cap_4097": 4097,
+  "scratch_estimates": [
+    {
+      "case": "fixed-a",
+      "stage": "raster",
+      "compact_scratch_bytes": 48
+    },
+    {
+      "case": "fixed-a",
+      "stage": "scene",
+      "compact_scratch_bytes": 1527700
+    },
+    {
+      "case": "rewarm-a",
+      "stage": "raster",
+      "compact_scratch_bytes": 10374552
+    },
+    {
+      "case": "rewarm-a",
+      "stage": "scene",
+      "compact_scratch_bytes": 10374552
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "state": "preregistered before any SCI/ERR access",
+  "selection_basis": "EXP-0219 WHT/CON only",
+  "report_eligible_template": "DF2",
+  "report_eligible_template_relative_x_arcsec": [0.0, 0.5],
+  "excluded_fixed_cut_relative_x_arcsec": {"DF1": [-0.5, 0.0, 0.5], "DF2": [-0.5], "DF3": [-0.5, 0.0, 0.5]},
+  "excluded_completed_cut_reason": {"DF1 +0.5": "only one support-complete cut; template fails preregistered minimum of two"},
+  "preregistered_paired_comparison": "F770W relative to signed matched F212N minus alpha F210M; include F212N/F210M controls",
+  "width": "observed projected FWHM along fixed transverse transect, in arcsec",
+  "offset": "peak_y(F770W) minus peak_y(signed contrast), positive toward DF3",
+  "alpha_values_primary_first": [1.0, 0.9, 1.1],
+  "nominal_psf_fwhm_arcsec": [0.30, 0.34],
+  "registration": "same EXP-0208 nominal shifts, fixed original WCS, no diffuse ridge alignment",
+  "median_requirement": "both fixed DF2 cuts independently pass of original two and remain comparable across the entire stress grid",
+  "uncertainty": "retain EXP-0208 correlated marginal-error scenarios, sign/width sensitivity, retention, and qualification as conditional, not formal calibration or independent replication",
+  "forbidden_inference": ["survey-wide Orion Bar comparison", "claim about DF1 or DF3 emission from missing coverage", "pure H2 line flux", "calibrated opacity, extinction or deprojected layer widths"],
+  "transfer_scope": "exact positive stencil contributors only, SCI and ERR existing matched native products; independent approval required to fetch the 422 previously unaccessed ranges"
+}

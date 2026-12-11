@@ -1,0 +1,109 @@
+{
+  "scope": "CPU work model over exact EXP-0206 cursor/cap/count observations",
+  "cases": [
+    {
+      "case": "fixed-a",
+      "stage": "raster",
+      "activeSubmittedSlots": 33428,
+      "pressureTiles": 0,
+      "activeEligibilityReadsInverse": 0,
+      "forwardTraversedTileVisits": 0,
+      "forwardPerPoolRankGateVisits": 0,
+      "forwardNativeWrites": 0,
+      "exactEligibleRecords": 0,
+      "allocatedMembershipWords": 0,
+      "noOverflowAllocatedUnderfillTiles": 0,
+      "inverseScratchBytes": 48,
+      "forwardScratchBytesWithGlobalGate": 6464,
+      "forwardCollectorDispatch": [
+        0,
+        1,
+        1
+      ],
+      "indirectSelectionValidateAndCommit": [
+        0,
+        1,
+        1
+      ],
+      "singleTileValidationFailureKeepsAllNativeWritesDisabled": true
+    },
+    {
+      "case": "fixed-a",
+      "stage": "scene",
+      "activeSubmittedSlots": 33428,
+      "pressureTiles": 31,
+      "activeEligibilityReadsInverse": 1036268,
+      "forwardTraversedTileVisits": 2937085,
+      "forwardPerPoolRankGateVisits": 137638,
+      "forwardNativeWrites": 0,
+      "exactEligibleRecords": 127236,
+      "allocatedMembershipWords": 126976,
+      "noOverflowAllocatedUnderfillTiles": 30,
+      "inverseScratchBytes": 3054532,
+      "forwardScratchBytesWithGlobalGate": 3060948,
+      "forwardCollectorDispatch": [
+        523,
+        1,
+        1
+      ],
+      "indirectSelectionValidateAndCommit": [
+        31,
+        1,
+        1
+      ],
+      "singleTileValidationFailureKeepsAllNativeWritesDisabled": true
+    },
+    {
+      "case": "rewarm-a",
+      "stage": "raster",
+      "activeSubmittedSlots": 33428,
+      "pressureTiles": 210,
+      "activeEligibilityReadsInverse": 7019880,
+      "forwardTraversedTileVisits": 5159130,
+      "forwardPerPoolRankGateVisits": 1180308,
+      "forwardNativeWrites": 0,
+      "exactEligibleRecords": 865158,
+      "allocatedMembershipWords": 860160,
+      "noOverflowAllocatedUnderfillTiles": 232,
+      "inverseScratchBytes": 20756448,
+      "forwardScratchBytesWithGlobalGate": 20762864,
+      "forwardCollectorDispatch": [
+        523,
+        1,
+        1
+      ],
+      "indirectSelectionValidateAndCommit": [
+        210,
+        1,
+        1
+      ],
+      "singleTileValidationFailureKeepsAllNativeWritesDisabled": true
+    },
+    {
+      "case": "rewarm-a",
+      "stage": "scene",
+      "activeSubmittedSlots": 33428,
+      "pressureTiles": 210,
+      "activeEligibilityReadsInverse": 7019880,
+      "forwardTraversedTileVisits": 5159130,
+      "forwardPerPoolRankGateVisits": 1180308,
+      "forwardNativeWrites": 0,
+      "exactEligibleRecords": 865158,
+      "allocatedMembershipWords": 860160,
+      "noOverflowAllocatedUnderfillTiles": 232,
+      "inverseScratchBytes": 20756448,
+      "forwardScratchBytesWithGlobalGate": 20762864,
+      "forwardCollectorDispatch": [
+        523,
+        1,
+        1
+      ],
+      "indirectSelectionValidateAndCommit": [
+        210,
+        1,
+        1
+      ],
+      "singleTileValidationFailureKeepsAllNativeWritesDisabled": true
+    }
+  ]
+}
