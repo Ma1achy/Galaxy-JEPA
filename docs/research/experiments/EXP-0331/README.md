@@ -27,3 +27,25 @@ The native contact sheet shows foreground sources in pair 2, a vertical streak a
 The read-only CPU run verified the documented completed local training deployment and repeated a fresh process scan before reading the frozen C4 checkpoint. The checkpoint, exact native stamp hashes, original transform and float16 cache round trip all passed. Six distinct matched pairs yielded two 6×384 penultimate-mean banks. The fixed pairing gives sliced Wasserstein **1.44248** and squared energy distance **17.03388**. Swapping arm orientation within the six pairs gives descriptive ranges 1.27768–1.66288 and 13.90481–21.93345 across 32 complementary allocations. An independent sorted-projection and pairwise-distance calculation reproduced both metrics and the allocation ranges to 10⁻¹².
 
 The independent cohort is restricted to small apparent radii and includes the known foreground and streak nuisance annotations. This is an additional within-domain control, distinct from the original pilot and no test of renderer improvement, cross-scale detail or independence of cases inside the 32 reallocations. No model training or protected data access occurred. The bank, exact image-receipt chain, clearance, mock and dry-run tests, and runner remain local under EXP-0369. [Aggregate and reproducibility hashes](independent-real-c4.json)
+
+### EXP-0381 · Synthetic SDSS comparison bank
+
+The frozen six-pair real-only control now has 12 bound synthetic observations.
+They were rendered in separate browser contexts from the clean committed
+renderer tree `23cc6c019eec7fc2c3709fac569b3be30f5e40fd`, with an exact
+independent-context repeat of the first native frame. The clean production
+build passed TypeScript and Vite. Its usual chunk-size warning and the local
+static server's missing optional favicon did not affect the native arrays.
+
+The stock SDSS forward operator produced 12 checksummed g/r/i FITS with 256 ×
+256 samples at 0.396 arcsec/pixel. The known PSF centroid offset remains
+documented in [EXP-0379](../EXP-0047.md#exp-0379--sdss-pre-detector-centring-check).
+Brightness closure verifies the prescribed common-band amplitude. Size,
+measured brightness agreement, background differences and frozen C4 synthetic
+comparisons require separate checks.
+[Native and forward receipt](second-dev-synthetic-receipt.json)
+
+The scratch render and forward packet is archived locally under
+`datasets/splat_realism_bench/iteration17/EXP-0381`. No real observation
+images, model weights or protected partitions were read to create these
+synthetic products.
