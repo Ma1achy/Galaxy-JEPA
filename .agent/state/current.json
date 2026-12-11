@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "iteration": 16,
+  "iteration": 17,
   "workflow": "optimisation",
-  "step": "select-hypothesis",
+  "step": "run-ablation",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
   "experiment": "EXP-0320",
   "tasks": [
@@ -3372,7 +3372,8 @@
       "action": "Prove isolated evaluator I/O, independently pinned provenance, distinct actual judge identities and per-scope inventory on manufactured data.",
       "status": "pending",
       "artifacts": [
-        "docs/research/INFRASTRUCTURE_AUDIT.md"
+        "docs/research/INFRASTRUCTURE_AUDIT.md",
+        "docs/research/experiments/EXP-0325/README.md"
       ]
     },
     {
@@ -3397,9 +3398,10 @@
       "role": "adjudication",
       "after": [],
       "action": "Record the frozen-gate candidate disposition and schedule deferred work without treating the milestone as a success prerequisite.",
-      "status": "pending",
+      "status": "done",
       "artifacts": [
-        "docs/research/INFRASTRUCTURE_AUDIT.md"
+        "docs/research/INFRASTRUCTURE_AUDIT.md",
+        "docs/research/experiments/EXP-0323/README.md"
       ]
     },
     {
@@ -3453,6 +3455,18 @@
       "status": "pending",
       "artifacts": [
         "docs/research/experiments/EXP-0321/README.md"
+      ]
+    },
+    {
+      "id": "witness-accepted-s6-transport-input-provenance",
+      "role": "gpu-performance",
+      "after": [
+        "adjudicate-iteration-16-closeout"
+      ],
+      "action": "Stage exact stock mirrored S6 windows and validate pressure-clean source and transfer identity before any physical intervention.",
+      "status": "pending",
+      "artifacts": [
+        "docs/research/experiments/EXP-0324/README.md"
       ]
     }
   ],

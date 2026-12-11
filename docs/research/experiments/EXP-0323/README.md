@@ -1,0 +1,11 @@
+# EXP-0323 · Iteration 16 closeout without scientific promotion
+
+**Decision.** Close the aggregate Iteration 16 candidate without promotion and open Iteration 17. The accepted renderer remains Iteration 15 at `37d8abbf4a1469e869b31002a9cc1ce6476d3344`.
+
+Independent adjudication found that the last registered candidate screen satisfied 15 of 16 native detail checks. The best reported S5 position-only trial reached 0.00053309 combined gradient energy against the applicable 0.00055273 floor. No matched full-gate candidate report established a performance or S6 continuity pass. The exact clean accepted-source replay separately measured zero of six full 1080p budgets and S6 p95 linear flux second difference of 0.23417 against 0.12. This retains the accepted renderer as the comparison baseline and records its remaining deficits. [Independent adjudication](DISPOSITION.md) · [Accepted-source performance](../EXP-0318/README.md)
+
+Preserve the independently verified fixed-starfield and multiband dust experiments as diagnostics. Keep accepted narrow engineering repairs on the branch. The pending inherited renderer overlay stays uncommitted and unchanged. Its 25 renderer, source and test paths were copied to the ignored local artefact directory `datasets/splat_realism_bench/iteration16_takeover/EXP-0323/inherited-renderer-overlay.patch` against checkpoint `c29d91c57641a6159eb5eb6d51ddb2bb43286a29`. Patch SHA-256 `7f21ce36a164b4624a1b944014e5649898e21a27458a61bd30ef735e70b50caa`. This local archive contains the previously existing candidate work, with no scientific promotion or protected data.
+
+Iteration 17 starts with the signed source observer, stock S6 crossing diagnosis and independent batch-state correction. Continue raster and compose performance investigation in parallel. Milestone 1 remains overdue and separately blocked on verified evaluator isolation and corpus scope. No HOLDOUT scoring, parity decision or ratchet occurred here.
+
+Run `python3 audit.py /path/to/worktree` in this directory to reproduce the historical S6 mirror-window selection and accepted performance summary. The replay matched [the archived evidence](evidence.json) byte for byte. Historical excursion anchors nominate prospective stock diagnostics. Their contribution to the current S6 metric has not been established.

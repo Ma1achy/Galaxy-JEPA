@@ -1,15 +1,17 @@
 # Realism loop state
-Last updated: 2026-12-10 | Iteration: 15 | Last milestone: none
+Last updated: 2026-12-11 | Iteration: 17 in progress | Last milestone: none
 
 ## Current research checkpoint
 
-Iteration 16 is under evaluation. The accepted science baseline remains Iteration 15 at `37d8abb`. The [experiment index](research/EXPERIMENT_INDEX.md), [scale-dependent protocol](research/SCALE_DEPENDENT_VALIDATION.md) and [workflow checkpoint](../.agent/state/current.json) describe current evidence and next actions. The verified `2a1c4fd` integrates the viewer redesign in [EXP-0020](research/experiments/EXP-0020.md). The current scientific failure modes include an S5 native detail shortfall and S6 flux discontinuities. [EXP-0018](research/experiments/EXP-0018.md) validates an isolated analytic point–cloud case for transport follow-up.
+Iteration 16 closed without scientific promotion. Iteration 17 is active. The accepted science baseline remains Iteration 15 at `37d8abb`. The [experiment index](research/EXPERIMENT_INDEX.md), [scale-dependent protocol](research/SCALE_DEPENDENT_VALIDATION.md) and [workflow checkpoint](../.agent/state/current.json) describe current evidence and next actions. The verified `2a1c4fd` integrates the viewer redesign in [EXP-0020](research/experiments/EXP-0020.md). The current scientific failure modes include an S5 native detail shortfall and S6 flux discontinuities. [EXP-0018](research/experiments/EXP-0018.md) validates an isolated analytic point–cloud case for transport follow-up.
 
 The current checkpoint also records the broader point-column and tile capacity controls, the rejected optical dust-spur refinement and the independently verified CPU binary16 repair. [EXP-0022](research/experiments/EXP-0022.md), [EXP-0023](research/experiments/EXP-0023.md), [EXP-0024](research/experiments/EXP-0024.md), [EXP-0025](research/experiments/EXP-0025.md)
 
 [EXP-0318](research/experiments/EXP-0318/README.md) finishes a fresh clean accepted-source S1–S6 run on Apple Metal-3. Zero of six full 1080p budgets pass, and S6 linear p95 second-difference remains 0.23417. Keep raster and compose optimisation active alongside unresolved transport. [EXP-0319](research/experiments/EXP-0319/README.md) removes process-salted DEV scene, detector and classifier seeds under a versioned schedule. Historical FID values remain a separate measurement record.
 
 A clean-context agent independently recovered the portable checkpoint and replayed the seed proof in [EXP-0316](research/experiments/EXP-0316/README.md). The new portable renderer job passed on GitHub. The separate Python workflow failed at lint on both compared revisions, so that hosted suite remains unverified. [EXP-0321](research/experiments/EXP-0321/README.md) independently identifies observation state inherited between batch jobs and a native-versus-literal projection mismatch in the continuity diagnostic. [EXP-0320](research/experiments/EXP-0320/README.md) now stages the detached observer against native stock transport.
+
+[EXP-0323](research/experiments/EXP-0323/README.md) closes Iteration 16 without promoting the aggregate candidate. S5 detail remains below its frozen floor and the separate accepted-source S6 flux and performance deficits remain. Iteration 17 stages a [stock S6 provenance witness](research/experiments/EXP-0324/README.md), alongside the native signed observer and headless batch-state fix. Milestone 1 stays pending under the independent evaluator readiness gate.
 
 ## Setup checklist (do these before any tuning, in order)
 - [x] Research notes (one file per topic under docs/realism_research/)

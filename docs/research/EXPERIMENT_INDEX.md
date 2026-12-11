@@ -325,6 +325,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0319 | Reproducible DEV baseline seed schedule. | Versioned DEV-only seed streams reproduce across three process hash seeds. Historical metrics stay separate. [Report](experiments/EXP-0319/README.md) |
 | EXP-0320 | Native signed transport observer integration. | Active isolated runtime wiring. Native terminal comparison remains open. [Record](experiments/EXP-0320/README.md) |
 | EXP-0321 | Source-level audit of capture, camera and bridge. | A CPU replay reproduces batch observation leakage and native/literal camera differences. Child opacity and phase contracts diverge. [Report](experiments/EXP-0321/README.md) |
+| EXP-0323 | Iteration 16 scientific disposition. | Aggregate renderer candidate remains unpromoted. The accepted baseline is Iteration 15, and Iteration 17 opens scoped transport, performance and batch work. [Report](experiments/EXP-0323/README.md) |
+| EXP-0324 | Accepted-source S6 transport provenance. | Active fixed-window stock capture preflight. No point and absorber pair selected. [Record](experiments/EXP-0324/README.md) |
+| EXP-0325 | Manufactured private evaluator boundary. | Anonymous synthetic request, read restrictions, tamper rejection and replay checks pass. Live judge isolation remains unverified. [Report](experiments/EXP-0325/README.md) |
 
 ## Other negative or invalid results from the takeover
 
