@@ -1,0 +1,33 @@
+{
+  "tap": "https://dc.g-vo.org/tap/sync",
+  "results": {
+    "all": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777))",
+      "n": 2
+    },
+    "basic_reliable": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777)) AND quality_flags < 8 AND err_mod_parallax > 0 AND mod_parallax > 5 * err_mod_parallax AND err_ext > 0 AND err_ext < 0.5",
+      "n": 2
+    },
+    "strict_reliable": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777)) AND quality_flags < 8 AND err_mod_parallax > 0 AND mod_parallax > 5 * err_mod_parallax AND err_ext > 0 AND err_ext < 0.5 AND quality_flags = 0",
+      "n": 0
+    },
+    "basic_nominal_lt_1kpc": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777)) AND quality_flags < 8 AND err_mod_parallax > 0 AND mod_parallax > 5 * err_mod_parallax AND err_ext > 0 AND err_ext < 0.5 AND mod_parallax > 1.0",
+      "n": 2
+    },
+    "basic_nominal_1_to_3kpc": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777)) AND quality_flags < 8 AND err_mod_parallax > 0 AND mod_parallax > 5 * err_mod_parallax AND err_ext > 0 AND err_ext < 0.5 AND mod_parallax > 0.3333333333333333 AND mod_parallax <= 1.0",
+      "n": 0
+    },
+    "basic_nominal_gt_3kpc": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777)) AND quality_flags < 8 AND err_mod_parallax > 0 AND mod_parallax > 5 * err_mod_parallax AND err_ext > 0 AND err_ext < 0.5 AND mod_parallax <= 0.3333333333333333",
+      "n": 0
+    },
+    "basic_nominal_4p8_to_6p1kpc": {
+      "query": "SELECT COUNT(*) AS n FROM xpparams2.main WHERE 1 = CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.521642,-2.609142,0.0277777777777777)) AND quality_flags < 8 AND err_mod_parallax > 0 AND mod_parallax > 5 * err_mod_parallax AND err_ext > 0 AND err_ext < 0.5 AND mod_parallax BETWEEN 0.1639344262295082 AND 0.2083333333333333",
+      "n": 0
+    }
+  }
+}

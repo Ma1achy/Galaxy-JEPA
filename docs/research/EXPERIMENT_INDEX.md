@@ -168,6 +168,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0166 | Independent eight-knot H II budget replication. | The signed target passes on four fresh phases. Assigned amplitude still has failures. [Report](experiments/EXP-0166/README.md) |
 | EXP-0167 | Cell-aware optical-depth integration on the same atlas. | Focused samples recover same-atlas transmission with an explicit occupancy cost. [Report](experiments/EXP-0167/README.md) |
 | EXP-0168 | Packed optical-depth occupancy search sizing. | Conservative four-cell bricks use fewer packed words than eight-cell bricks under the tested lookup policy. [Report](experiments/EXP-0168/README.md) |
+| EXP-0169 | Native extinction re-integration of fixed CPU-authored atlas texels. | The focused rule reduces the maximum same-atlas transmission difference to 0.00372. Atlas bake and runtime remain open. [Report](experiments/EXP-0169/README.md) |
+| EXP-0170 | Internal Galactic opacity-reference feasibility. | Gaia XP has zero strict or nominal far-side support. 243 conservative UKIDSS proxy detections support a follow-up selection test. [Report](experiments/EXP-0170/README.md) |
 
 ## Other negative or invalid results from the takeover
 

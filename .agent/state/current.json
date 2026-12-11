@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0169",
+  "experiment": "EXP-0171",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1639,27 +1639,53 @@
     {
       "id": "prepare-cell-aware-native-atlas-fixture",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "measure-finer-point-cloud-depth"
       ],
       "action": "Expose actual GPU native atlas texels and fixed point-depth reference. Stage a controlled cell-aware integration witness with exact disabled behavior and density cost reported independently.",
       "artifacts": [
         "docs/research/experiments/EXP-0167/README.md",
-        "docs/research/experiments/EXP-0168/README.md"
+        "docs/research/experiments/EXP-0168/README.md",
+        "docs/research/experiments/EXP-0169/README.md"
       ]
     },
     {
       "id": "screen-distance-resolved-glimpse-reference",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "screen-independent-resolved-age-field"
       ],
       "action": "Seek eligible distance-resolved stellar or dust reference for the approved GLIMPSE field. Apply exact split geometry and require measured uncertainties before opening scientific arrays.",
       "artifacts": [
         "docs/research/experiments/EXP-0162/README.md",
-        "docs/research/experiments/EXP-0163/README.md"
+        "docs/research/experiments/EXP-0163/README.md",
+        "docs/research/experiments/EXP-0170/README.md"
+      ]
+    },
+    {
+      "id": "capture-renderer-authored-extinction-atlas",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "prepare-cell-aware-native-atlas-fixture"
+      ],
+      "action": "Capture renderer-authored atlas texels after resolve and before cull. Preserve exact frame and atlas controls, then test fixed finite rays using the archived canonical sampler.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0169/README.md"
+      ]
+    },
+    {
+      "id": "assess-bounded-infrared-distance-selection",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "screen-distance-resolved-glimpse-reference"
+      ],
+      "action": "Preregister a red-clump feasibility screen for the exact admitted UKIDSS footprint. Evaluate completeness and foreground/background brackets using eligibility counts and uncertainty before interpreting host opacity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0170/README.md"
       ]
     }
   ]
