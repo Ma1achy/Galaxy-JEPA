@@ -1,0 +1,233 @@
+{
+  "pinned_head": "8142fd0cd0040932019a65c010a1ffe935d16c78",
+  "scenes": [
+    [
+      628,
+      9.25
+    ],
+    [
+      941,
+      7.0
+    ]
+  ],
+  "directions": [
+    [
+      2.0,
+      -3.0,
+      5.0
+    ],
+    [
+      -4.0,
+      1.0,
+      2.0
+    ],
+    [
+      3.0,
+      4.0,
+      -2.0
+    ],
+    [
+      1.0,
+      -4.0,
+      -3.0
+    ]
+  ],
+  "first_volume_scramble_power": 20,
+  "initial_reference_map_split_l1": 0.06172381710004617,
+  "refined_volume_scramble_power": 21,
+  "refined_reference_map_split_l1": 0.04201479862318689,
+  "reference_pencil_ray_max_l1": 0.003258318155263647,
+  "reference_pencil_ray_max_abs_flux_bias": 0.0011138254588622335,
+  "initial_low_subpixel_grid": {
+    "32_s1": {
+      "max_abs_map_map_l1": 0.28195065316227497,
+      "max_abs_map_map_gradient_l1": 1.2815560734793494,
+      "max_abs_map_band_flux_bias": 0.00029245234183062594,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.10993860470605545,
+      "max_abs_ray_ray_l1": 0.4213048676896799,
+      "max_abs_ray_band_flux_bias": 0.20191527933950074,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": false,
+      "dense_rg16_bytes": 131072,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 131328,
+      "mean_crossed_cells_range": [
+        47.421875,
+        51.203125
+      ],
+      "p95_crossed_cells_worst": 72.0
+    },
+    "32_s8": {
+      "max_abs_map_map_l1": 0.12565518416375288,
+      "max_abs_map_map_gradient_l1": 0.6287706012408143,
+      "max_abs_map_band_flux_bias": 0.00016160410535480277,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.05722214713955998,
+      "max_abs_ray_ray_l1": 0.3131430070215711,
+      "max_abs_ray_band_flux_bias": 0.08422617106384675,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": false,
+      "dense_rg16_bytes": 131072,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 131328,
+      "mean_crossed_cells_range": [
+        47.421875,
+        51.203125
+      ],
+      "p95_crossed_cells_worst": 72.0
+    },
+    "64_s1": {
+      "max_abs_map_map_l1": 0.12893703696848133,
+      "max_abs_map_map_gradient_l1": 0.6121809602559003,
+      "max_abs_map_band_flux_bias": 0.0006279056330785781,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.05807040169500338,
+      "max_abs_ray_ray_l1": 0.40757237495194953,
+      "max_abs_ray_band_flux_bias": 0.2313509538728773,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": false,
+      "dense_rg16_bytes": 1048576,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 833536,
+      "mean_crossed_cells_range": [
+        95.0,
+        102.359375
+      ],
+      "p95_crossed_cells_worst": 144.0
+    },
+    "64_s8": {
+      "max_abs_map_map_l1": 0.05003550586004651,
+      "max_abs_map_map_gradient_l1": 0.26268255960887354,
+      "max_abs_map_band_flux_bias": 0.0003157654580554756,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.014389742961776718,
+      "max_abs_ray_ray_l1": 0.18578988212825573,
+      "max_abs_ray_band_flux_bias": 0.05655986546279971,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": true,
+      "dense_rg16_bytes": 1048576,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 837632,
+      "mean_crossed_cells_range": [
+        95.0,
+        102.359375
+      ],
+      "p95_crossed_cells_worst": 144.0
+    },
+    "96_s1": {
+      "max_abs_map_map_l1": 0.06902811867796783,
+      "max_abs_map_map_gradient_l1": 0.35187834876475843,
+      "max_abs_map_band_flux_bias": 0.0021593240605661955,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.02485882073828128,
+      "max_abs_ray_ray_l1": 0.2618517070947924,
+      "max_abs_ray_band_flux_bias": 0.0962212905405309,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": true,
+      "dense_rg16_bytes": 3538944,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 2452224,
+      "mean_crossed_cells_range": [
+        142.65625,
+        153.5
+      ],
+      "p95_crossed_cells_worst": 216.0
+    },
+    "96_s8": {
+      "max_abs_map_map_l1": 0.0374458564194295,
+      "max_abs_map_map_gradient_l1": 0.2135313517613944,
+      "max_abs_map_band_flux_bias": 0.0009285051103067201,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.010663124367729395,
+      "max_abs_ray_ray_l1": 0.15127203531898936,
+      "max_abs_ray_band_flux_bias": 0.06543851348189507,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": true,
+      "dense_rg16_bytes": 3538944,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 2558720,
+      "mean_crossed_cells_range": [
+        142.65625,
+        153.5
+      ],
+      "p95_crossed_cells_worst": 216.0
+    },
+    "128_s1": {
+      "max_abs_map_map_l1": 0.048978265354880805,
+      "max_abs_map_map_gradient_l1": 0.25763805398061473,
+      "max_abs_map_band_flux_bias": 0.0008332917219339983,
+      "max_abs_map_map_1_pixel_smoothed_l1": 0.014760995059620134,
+      "max_abs_ray_ray_l1": 0.19057674004239183,
+      "max_abs_ray_band_flux_bias": 0.104120470214306,
+      "worst_map_l1_both_bands_all_cases_lt_10pct": true,
+      "dense_rg16_bytes": 8388608,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 5486592,
+      "mean_crossed_cells_range": [
+        190.203125,
+        204.8125
+      ],
+      "p95_crossed_cells_worst": 288.0
+    }
+  },
+  "refined_cell_averages": {
+    "64_s8": {
+      "worst_map_l1": 0.046067683802386315,
+      "worst_map_gradient_l1": 0.24338589291588544,
+      "worst_single_pixel_blurred_map_l1": 0.013016195739535155,
+      "worst_map_band_flux_bias": 0.00018517004743619851,
+      "worst_pencil_ray_l1": 0.18562301813757975,
+      "worst_pencil_band_flux_bias": 0.0571097224298247,
+      "worst_integrated_subpixel_resample_l1": 0.0064339143988938596,
+      "p95_crossed_cells_worst": 144.0,
+      "minimum_mean_crossed_cells": 95.0,
+      "maximum_mean_crossed_cells": 102.359375,
+      "maximum_mean_nonempty_cells": 64.640625,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 837632,
+      "dense_rg16_bytes": 1048576,
+      "worst_raw_cell_integral_fraction_before_normalization": 0.020532505253345823,
+      "min_det_subpixel_count": 8,
+      "max_det_subpixel_count": 8
+    },
+    "96_s8": {
+      "worst_map_l1": 0.027960042002503207,
+      "worst_map_gradient_l1": 0.1546465411754641,
+      "worst_single_pixel_blurred_map_l1": 0.00798462175822674,
+      "worst_map_band_flux_bias": 0.0006247752225599782,
+      "worst_pencil_ray_l1": 0.1512121231565292,
+      "worst_pencil_band_flux_bias": 0.06498880609819589,
+      "worst_integrated_subpixel_resample_l1": 0.011579613484883873,
+      "p95_crossed_cells_worst": 216.0,
+      "minimum_mean_crossed_cells": 142.65625,
+      "maximum_mean_crossed_cells": 153.5,
+      "maximum_mean_nonempty_cells": 89.890625,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 2558720,
+      "dense_rg16_bytes": 3538944,
+      "worst_raw_cell_integral_fraction_before_normalization": 0.008401963252723688,
+      "min_det_subpixel_count": 8,
+      "max_det_subpixel_count": 8
+    },
+    "128_s8": {
+      "worst_map_l1": 0.02458896120229231,
+      "worst_map_gradient_l1": 0.1287956798923593,
+      "worst_single_pixel_blurred_map_l1": 0.007170528126149107,
+      "worst_map_band_flux_bias": 0.00015720998170043856,
+      "worst_pencil_ray_l1": 0.11644772245675734,
+      "worst_pencil_band_flux_bias": 0.04012231960428541,
+      "worst_integrated_subpixel_resample_l1": 0.009609758768922548,
+      "p95_crossed_cells_worst": 288.0,
+      "minimum_mean_crossed_cells": 190.203125,
+      "maximum_mean_crossed_cells": 204.8125,
+      "maximum_mean_nonempty_cells": 113.46875,
+      "worst_sparse_8_cube_bytes_including_32bit_index": 5572608,
+      "dense_rg16_bytes": 8388608,
+      "worst_raw_cell_integral_fraction_before_normalization": 0.002593032133553219,
+      "min_det_subpixel_count": 8,
+      "max_det_subpixel_count": 8
+    }
+  },
+  "raw_artifacts": {
+    "quick.json": {
+      "sha256": "a9b4076556640990c3d434830f02413d5cb159dd894eb3d8fe03a59aeb7383bb",
+      "bytes": 42006
+    },
+    "first-sweep.json": {
+      "sha256": "0350a68a87b040a3254ffc056805ef625113cd775f019eca7aece5d868fd9c36",
+      "bytes": 94671
+    },
+    "first-maps.npz": {
+      "sha256": "0f10122ae9b50b8537f3c0722c1fae7cc2b79e2ec33aa3f30e7c66967e1392a1",
+      "bytes": 108100
+    },
+    "report.json": {
+      "sha256": "fc2b8e7d47818ab9b90a0c3458c6e8aea3b6f6754e494cab102573e9bf1a35ed",
+      "bytes": 54229
+    },
+    "refined-maps.npz": {
+      "sha256": "edf080c31362571e710b35e4bf535f0c7302d368a7e3c9cc7053089a9256e7f5",
+      "bytes": 54202
+    }
+  }
+}

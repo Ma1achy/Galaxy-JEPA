@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0135",
+  "experiment": "EXP-0137",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1324,14 +1324,15 @@
     {
       "id": "compare-baked-positive-hii-field",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "compare-low-node-hii-ray-integrals"
       ],
       "action": "Compare an intrinsic finite-volume shape representation against the positive high-order ray reference. Measure detailed projection fidelity and storage and sampling costs separately.",
       "artifacts": [
         "docs/research/experiments/EXP-0127.md",
-        "docs/research/experiments/EXP-0129.md"
+        "docs/research/experiments/EXP-0129.md",
+        "docs/research/experiments/EXP-0132.md"
       ]
     },
     {
@@ -1350,13 +1351,14 @@
     {
       "id": "isolate-orbit-sky-component-cost",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "localise-sky-composition-critical-path"
       ],
       "action": "Attribute deep field, stellar shells and cirrus using exact stock and restoration images. Select a feature-preserving sky shader optimisation only after measured critical-path evidence.",
       "artifacts": [
-        "docs/research/experiments/EXP-0131.md"
+        "docs/research/experiments/EXP-0131.md",
+        "docs/research/experiments/EXP-0135.md"
       ]
     },
     {
@@ -1369,6 +1371,30 @@
       "action": "Check exact eligible footprints and response before opening CO science products around the fixed M51 trough. Record a specific coverage or sensitivity blocker if no source qualifies.",
       "artifacts": [
         "docs/research/experiments/EXP-0133.md"
+      ]
+    },
+    {
+      "id": "test-exact-stellar-shell-pruning",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "isolate-orbit-sky-component-cost"
+      ],
+      "action": "Evaluate conservative early star-candidate rejection without changing the retained hash draw or later predicate. Compare native, linear and display output exactly across views, then benchmark paired full-feature motion.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0135.md"
+      ]
+    },
+    {
+      "id": "measure-adaptive-hii-volume-error",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "compare-baked-positive-hii-field"
+      ],
+      "action": "Compare view-independent adaptive volumes with the converged held reference and existing 128³ control. Measure visited leaves, storage, gradient and fine-ray accuracy without changing transfer or relaxing the screen.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0132.md"
       ]
     }
   ]
