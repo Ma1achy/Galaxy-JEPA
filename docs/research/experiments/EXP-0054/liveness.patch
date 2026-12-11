@@ -1,0 +1,34 @@
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -33,7 +33,7 @@
+ var<workgroup> sh_dhat_chord: array<vec4<f32>, 64>;
+ var<workgroup> sh_tile_meta: vec2<u32>;
+ var<workgroup> sh_tile_mult: vec2<f32>;
+-var<workgroup> sh_any_alive: atomic<u32>;
++var<workgroup> sh_alive_votes: array<u32, 256>;
+ var<workgroup> sh_alive_flag: u32;
+
+ fn misses_perspective_tile(
+@@ -210,12 +210,18 @@
+   while (base < tile_cnt) {
+     let batch_len = min(CHUNK_SIZE, tile_cnt - base);
+     let pixel_alive = inside && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) > opaque_thresh;
+-    if (pixel_alive) {
+-      atomicStore(&sh_any_alive, 1u);
+-    }
++    sh_alive_votes[tid] = u32(pixel_alive);
+     workgroupBarrier();
+     if (tid == 0u) {
+-      sh_alive_flag = atomicExchange(&sh_any_alive, 0u);
++      sh_alive_flag = 0u;
++      for (var lane = 0u; lane < 256u; lane += 4u) {
++        let votes = sh_alive_votes[lane] | sh_alive_votes[lane + 1u] |
++          sh_alive_votes[lane + 2u] | sh_alive_votes[lane + 3u];
++        if (votes != 0u) {
++          sh_alive_flag = 1u;
++          break;
++        }
++      }
+     }
+     if (workgroupUniformLoad(&sh_alive_flag) == 0u) {
+       break;

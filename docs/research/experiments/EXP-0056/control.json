@@ -1,0 +1,74 @@
+{
+  "url": "http://127.0.0.1:5254/",
+  "jobs": [
+    {
+      "seed": 69366,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 12,
+        "azDeg": 18.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 0.68,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "autoPersp": true
+      },
+      "view": "69366_controlled_faceon_wide",
+      "pngOutPath": "control/69366_controlled_faceon_wide.png"
+    },
+    {
+      "seed": 628,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 88.5,
+        "azDeg": 15.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 0.68,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "autoPersp": true
+      },
+      "view": "628_edgeon_wide",
+      "pngOutPath": "control/628_edgeon_wide.png"
+    },
+    {
+      "seed": 628,
+      "camera": {
+        "mode": "orbit",
+        "inclDeg": 38.0,
+        "azDeg": 25.0,
+        "paDeg": 0.0,
+        "winding": 1,
+        "zoom": 4.6,
+        "width": 1920,
+        "height": 1080,
+        "baseScale256": 75.9375,
+        "persp": 0.0,
+        "panGal": [
+          1.15,
+          0.45,
+          0.0
+        ],
+        "autoPersp": true
+      },
+      "view": "628_s3_spiral_arm_segment",
+      "pngOutPath": "control/628_s3_spiral_arm_segment.png"
+    }
+  ]
+}

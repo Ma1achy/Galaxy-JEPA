@@ -56,8 +56,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0050 | RQ-03, RQ-06. Intrinsic parent-hub confinement to spiral ridges. | Main-arm GMA parents lie on the shock ridge; children extend principally along it. Re-reviewed real local DEV images and separated the archived beading and annular cases. |
 | EXP-0051 | RQ-05. ACS F814W charge-response transfer. | Fixed tabulated detector kernel lowers median normalized shape error across field and phase. Per-chip scalar fitting gives inconsistent transfer gains. |
 | EXP-0052 | RQ-07. Native S5 raster workload. | All six fixed views retain all raw admitted pairs. Pillars reach 545 million accepted contributions and 108.51 ms median raster. |
+| EXP-0055 | RQ-05. Native ACS detector order and finite fields. | Validates isolated optical, pixel and charge sequence; mixed composites require a separate profile. Shows optical clipping before the detector and distinguishes ROI and physical boundaries. |
+| EXP-0056 | RQ-03, RQ-06. Base-star radius clipping. | A deterministic truncated sampling candidate removes two artificial rings of points. Three matched native views show sparse point changes. The archived near-circular strands remain unresolved. |
+| EXP-0058 | RQ-05. Optical support on wider detector fields. | Preserves known PSF wings before detector sampling, with eight bitwise-equal controls and independent tests. Engineering correction only. |
 
 ## Other negative or invalid results from the takeover
+
+- **EXP-0054** · RQ-07. Shared raster liveness vote preserved complete outputs bitwise but gave no repeatable speed-up. [Experiment record](experiments/EXP-0054.md)
 
 - **EXP-0053** · RQ-03, RQ-06. Wider main-arm parent placement shifted local knots, with no consistent relief of beading or the narrow winding. Edge-on band flux differed by up to 2.13%. Keep isolated. [Experiment record](experiments/EXP-0053.md)
 

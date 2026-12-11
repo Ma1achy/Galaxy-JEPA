@@ -1,0 +1,1538 @@
+{
+  "production_sha256": "c8e3b1eb92238e2af92538c0f36d900752fa4ec0fe963e2d7d87ac151088e6ab",
+  "phase_matrix": [
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.5,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        -4.106475733532159e-05,
+        -5.858369298044748e-13
+      ],
+      "charge_centroid_shift_arcsec": [
+        -2.0387360446768102e-10,
+        -5.858646853800904e-13
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 1.7539556735010608e-08,
+        "max_absolute": 1.348670425338483e-09,
+        "flux": 1.0000000080476399,
+        "peak": 0.12369994074106216
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.2564664997956747,
+        "max_absolute": 0.028217815262813903,
+        "flux": 1.0000000000000004,
+        "peak": 0.15191775465520568
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.2503783917506006,
+        "max_absolute": 0.0276225893275103,
+        "flux": 0.9999999758055228,
+        "peak": 0.15132252871990204
+      },
+      "aligned_native_offsets_on_fine_l1": 1.1037377052839759e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.5,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        -4.106448862576786e-05,
+        4.2981372031479503e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        6.483589216183493e-11,
+        -4.6254058048977864e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.46390145707172e-08,
+        "max_absolute": 6.438559824184509e-09,
+        "flux": 0.9999999879927215,
+        "peak": 0.1496376395225525
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.24576364199220896,
+        "max_absolute": 0.0437388305947598,
+        "flux": 1.0000000000000007,
+        "peak": 0.1932554542545694
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.23985810018351666,
+        "max_absolute": 0.0426354672265952,
+        "flux": 0.9999999933330632,
+        "peak": 0.1921536773443222
+      },
+      "aligned_native_offsets_on_fine_l1": 9.179348327209571e-17
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.5,
+        0.0
+      ],
+      "point_error_arcsec": [
+        -4.1064105518020975e-05,
+        1.7051707268400662e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        4.47943685020092e-10,
+        1.7051256240296908e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 1.665249258319405e-08,
+        "max_absolute": 2.6077169035243486e-09,
+        "flux": 1.0000000096504356,
+        "peak": 0.15945519506931305
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.23311669452160505,
+        "max_absolute": 0.050038030462252886,
+        "flux": 1.0000000000000004,
+        "peak": 0.20948364188871305
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.22658639983157425,
+        "max_absolute": 0.048714967778099166,
+        "flux": 0.9999999960826362,
+        "peak": 0.20816057920455933
+      },
+      "aligned_native_offsets_on_fine_l1": 2.2649141043846945e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.5,
+        0.25
+      ],
+      "point_error_arcsec": [
+        -4.106448862577501e-05,
+        -4.298137205871466e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        6.483598248265216e-11,
+        4.6254030466874596e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.4639014482198593e-08,
+        "max_absolute": 6.438559796428933e-09,
+        "flux": 0.9999999879927216,
+        "peak": 0.1496376395225525
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.2457636419922089,
+        "max_absolute": 0.04373883059475983,
+        "flux": 1.0000000000000009,
+        "peak": 0.19325545425456936
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.239858100183062,
+        "max_absolute": 0.0426354672265952,
+        "flux": 0.9999999933344275,
+        "peak": 0.1921536773443222
+      },
+      "aligned_native_offsets_on_fine_l1": 1.7152771049765637e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.25,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        -4.072419570055712e-05,
+        1.452854546325312e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        -4.898898179478417e-10,
+        1.4527990351740807e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 3.813009640615335e-08,
+        "max_absolute": 7.2600674638767515e-09,
+        "flux": 0.9999999704337488,
+        "peak": 0.14982832968235016
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.24992729848119363,
+        "max_absolute": 0.043930886341127046,
+        "flux": 1.0000000000000004,
+        "peak": 0.19375922328354467
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.24381510605357393,
+        "max_absolute": 0.0428131001112628,
+        "flux": 1.0000000121393389,
+        "peak": 0.19264143705368042
+      },
+      "aligned_native_offsets_on_fine_l1": 1.2051659550661565e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.25,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        -4.072376382940543e-05,
+        4.299628651206755e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        -5.801859166709722e-11,
+        -3.133958335899134e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.6517574408641602e-08,
+        "max_absolute": 6.410811007051542e-09,
+        "flux": 0.9999999961005809,
+        "peak": 0.1812199503183365
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.23678989747889606,
+        "max_absolute": 0.06401990346596881,
+        "flux": 1.0000000000000004,
+        "peak": 0.2452398569843658
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.23041530542768224,
+        "max_absolute": 0.062216040272229545,
+        "flux": 1.0000000138574596,
+        "peak": 0.24343599379062653
+      },
+      "aligned_native_offsets_on_fine_l1": 1.1137246455942165e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.25,
+        0.0
+      ],
+      "point_error_arcsec": [
+        -4.0723376135726186e-05,
+        -1.2279448291518946e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        3.2967504420833293e-10,
+        -1.2280003403031259e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 3.4485860128335395e-08,
+        "max_absolute": 7.662564555088736e-09,
+        "flux": 1.0000000216466636,
+        "peak": 0.19307675957679749
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21707483592889143,
+        "max_absolute": 0.07177121185549754,
+        "flux": 1.0000000000000004,
+        "peak": 0.26484796376973047
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.21020309642885554,
+        "max_absolute": 0.06969553998449449,
+        "flux": 0.9999999933239113,
+        "peak": 0.2627722918987274
+      },
+      "aligned_native_offsets_on_fine_l1": 1.4304202722307998e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        -0.25,
+        0.25
+      ],
+      "point_error_arcsec": [
+        -4.072376170926109e-05,
+        -4.299631893300848e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        -5.589848896259131e-11,
+        3.1307150621939783e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.651595872942516e-08,
+        "max_absolute": 6.4108109931737545e-09,
+        "flux": 0.9999999960973978,
+        "peak": 0.1812199503183365
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.23678989747889598,
+        "max_absolute": 0.06401990346596878,
+        "flux": 1.0000000000000007,
+        "peak": 0.2452398569843658
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.23041530542950112,
+        "max_absolute": 0.06221604027222952,
+        "flux": 1.0000000138556406,
+        "peak": 0.24343599379062653
+      },
+      "aligned_native_offsets_on_fine_l1": 1.0019915369051667e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.0,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        -4.120116299224236e-05,
+        1.3981399784128777e-10
+      ],
+      "charge_centroid_shift_arcsec": [
+        2.747142027748062e-10,
+        1.398139367790214e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.4131824794554178e-08,
+        "max_absolute": 2.8756697162402034e-09,
+        "flux": 1.0000000101971431,
+        "peak": 0.15944606065750122
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.23275900143825318,
+        "max_absolute": 0.04982447593211364,
+        "flux": 1.0000000000000004,
+        "peak": 0.20927053397480194
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.22625070345883175,
+        "max_absolute": 0.04851053916628845,
+        "flux": 1.0000000091391645,
+        "peak": 0.20795659720897675
+      },
+      "aligned_native_offsets_on_fine_l1": 7.560021675203709e-17
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.0,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        -4.1201118886734917e-05,
+        4.302276221893747e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        3.1881968939884153e-10,
+        -4.8638704175374414e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 3.221837246860313e-08,
+        "max_absolute": 1.0630646501974539e-08,
+        "flux": 0.9999999866200685,
+        "peak": 0.1929783970117569
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.2149831863535567,
+        "max_absolute": 0.07183001883477977,
+        "flux": 1.0000000000000004,
+        "peak": 0.26480842647718317
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.20871936202298197,
+        "max_absolute": 0.06975382993503496,
+        "flux": 1.0000000073570168,
+        "peak": 0.26273223757743835
+      },
+      "aligned_native_offsets_on_fine_l1": 1.0288554515251328e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.0,
+        0.0
+      ],
+      "point_error_arcsec": [
+        -4.1201578566667924e-05,
+        -1.3643322582801432e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        -1.408601846275559e-10,
+        -1.36441552500699e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.203765352175788e-08,
+        "max_absolute": 4.135283060424655e-09,
+        "flux": 1.0000000063933503,
+        "peak": 0.20564453303813934
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.18350422217730405,
+        "max_absolute": 0.08031254179971917,
+        "flux": 1.0000000000000007,
+        "peak": 0.2859570789442344
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.17838086445687756,
+        "max_absolute": 0.07793505079188615,
+        "flux": 1.0000000107978626,
+        "peak": 0.28357958793640137
+      },
+      "aligned_native_offsets_on_fine_l1": 1.7482265046450212e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.0,
+        0.25
+      ],
+      "point_error_arcsec": [
+        -4.120111640862692e-05,
+        -4.3022827617839043e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        3.2129784596768296e-10,
+        4.798465097488602e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 3.2219274000228216e-08,
+        "max_absolute": 1.0630646529730114e-08,
+        "flux": 0.9999999866141569,
+        "peak": 0.1929783970117569
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21498318635355668,
+        "max_absolute": 0.0718300188347798,
+        "flux": 1.0000000000000009,
+        "peak": 0.2648084264771832
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.20871936202298194,
+        "max_absolute": 0.06975382993503493,
+        "flux": 1.0000000073570168,
+        "peak": 0.26273223757743835
+      },
+      "aligned_native_offsets_on_fine_l1": 1.162479001770337e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.25,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        -4.1570579845003064e-05,
+        1.3630596576161234e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        -1.4310828216901328e-10,
+        1.362998595349769e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.8364004299467932e-08,
+        "max_absolute": 6.431904897574725e-09,
+        "flux": 1.000000005518499,
+        "peak": 0.1491822451353073
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.24133055764617278,
+        "max_absolute": 0.04343608159827905,
+        "flux": 1.0000000000000009,
+        "peak": 0.19261832030168147
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.23592809211305066,
+        "max_absolute": 0.04234864460882293,
+        "flux": 1.0000000106576015,
+        "peak": 0.19153088331222534
+      },
+      "aligned_native_offsets_on_fine_l1": 1.1495563395635028e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.25,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        -4.157024653447111e-05,
+        4.2998770348467996e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.9020228447796939e-10,
+        -2.885574175437444e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.188399422935322e-08,
+        "max_absolute": 2.8403733531856545e-09,
+        "flux": 1.0000000027417397,
+        "peak": 0.18088217079639435
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.23028333118891614,
+        "max_absolute": 0.06394941581403937,
+        "flux": 1.0000000000000007,
+        "peak": 0.24483158377006037
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.22424001304718977,
+        "max_absolute": 0.0621540276797746,
+        "flux": 1.0000000063870407,
+        "peak": 0.2430361956357956
+      },
+      "aligned_native_offsets_on_fine_l1": 1.2441846601303238e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.25,
+        0.0
+      ],
+      "point_error_arcsec": [
+        -4.157099100572659e-05,
+        2.45553577471469e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        -5.542690265092354e-10,
+        2.4554802635634587e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.7971338601020792e-08,
+        "max_absolute": 7.823177661236969e-09,
+        "flux": 1.0000000134737097,
+        "peak": 0.19288285076618195
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21631027631828526,
+        "max_absolute": 0.0718843555853837,
+        "flux": 1.0000000000000007,
+        "peak": 0.264767198528388
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.21025678738923503,
+        "max_absolute": 0.0698076713830913,
+        "flux": 0.999999990796255,
+        "peak": 0.2626905143260956
+      },
+      "aligned_native_offsets_on_fine_l1": 1.0763828672422657e-16
+    },
+    {
+      "fine_scale_arcsec": 0.00625,
+      "phase_xy_native_px": [
+        0.25,
+        0.25
+      ],
+      "point_error_arcsec": [
+        -4.157024962678918e-05,
+        -4.299862031223456e-07
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.8710995253190532e-10,
+        2.900578041642454e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.9857032344665879,
+      "normal_order": {
+        "absolute_l1": 2.188356466309348e-08,
+        "max_absolute": 2.84037338094123e-09,
+        "flux": 1.0000000027408302,
+        "peak": 0.18088217079639435
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.23028333118891622,
+        "max_absolute": 0.06394941581403946,
+        "flux": 1.0000000000000007,
+        "peak": 0.24483158377006042
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.22424001304900876,
+        "max_absolute": 0.062154027679774626,
+        "flux": 1.0000000063924976,
+        "peak": 0.2430361956357956
+      },
+      "aligned_native_offsets_on_fine_l1": 1.9219093531649844e-16
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.5,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        -1.503553185545057e-05,
+        3.857664174099377e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.8084907436515332e-10,
+        3.857691929674993e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 1.4478059610221143e-08,
+        "max_absolute": 1.1400432819996809e-09,
+        "flux": 1.000000003626557,
+        "peak": 0.11556418240070343
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21696754792848788,
+        "max_absolute": 0.02490053989220646,
+        "flux": 1.0000000000000002,
+        "peak": 0.14046472118382056
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16845940770140008,
+        "max_absolute": 0.019728423274006326,
+        "flux": 1.0000000108269664,
+        "peak": 0.13529260456562042
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.5,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        -1.5035609181822324e-05,
+        0.0004459655125235804
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.0352271078269354e-10,
+        1.0165530917038978e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.2657392820291864e-08,
+        "max_absolute": 3.5666090636432557e-09,
+        "flux": 1.0000000073399387,
+        "peak": 0.14049595594406128
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21452467994530472,
+        "max_absolute": 0.039162035044651294,
+        "flux": 1.0000000000000004,
+        "peak": 0.17953844105401842
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16578118013103618,
+        "max_absolute": 0.029844044341197168,
+        "flux": 0.999999999961675,
+        "peak": 0.1702522486448288
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.5,
+        0.0
+      ],
+      "point_error_arcsec": [
+        -1.5035570347917062e-05,
+        0.000603977988195753
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.4235661786915932e-10,
+        2.8826737524800805e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.933108142514075e-08,
+        "max_absolute": 7.508382554588522e-09,
+        "flux": 1.0000000183567548,
+        "peak": 0.1483956128358841
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.1991594047701015,
+        "max_absolute": 0.0439997164873073,
+        "flux": 1.0000000000000002,
+        "peak": 0.19237015375355243
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.1467957324142547,
+        "max_absolute": 0.03321073210059142,
+        "flux": 1.0000000026483336,
+        "peak": 0.18158116936683655
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.5,
+        0.25
+      ],
+      "point_error_arcsec": [
+        -1.503619825960835e-05,
+        0.00041698922406802064
+      ],
+      "charge_centroid_shift_arcsec": [
+        -4.855550357791438e-10,
+        8.934782774749905e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.2874958344649148e-08,
+        "max_absolute": 7.856086475799273e-09,
+        "flux": 1.000000004940856,
+        "peak": 0.13977645337581635
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21748848588799607,
+        "max_absolute": 0.038570184942595565,
+        "flux": 1.0000000000000004,
+        "peak": 0.17827028809741424
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16837950736721685,
+        "max_absolute": 0.029473625529006703,
+        "flux": 1.0000000080999318,
+        "peak": 0.16918353736400604
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.25,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        0.00042400305511338353,
+        -3.1047831887718385e-12
+      ],
+      "charge_centroid_shift_arcsec": [
+        -2.7567901607350453e-10,
+        -3.104766535426469e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 3.629642260700127e-08,
+        "max_absolute": 6.331831586825487e-09,
+        "flux": 0.9999999705336581,
+        "peak": 0.14064888656139374
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.2166891668560008,
+        "max_absolute": 0.03931820167456465,
+        "flux": 1.0000000000000004,
+        "peak": 0.17996709456778998
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16387704966937164,
+        "max_absolute": 0.029910394178002703,
+        "flux": 1.0000000051695896,
+        "peak": 0.17055928707122803
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.25,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        0.0004240037744454861,
+        0.00044596540719448775
+      ],
+      "charge_centroid_shift_arcsec": [
+        4.436530691431795e-10,
+        -3.673783499635874e-12
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.398205960681697e-08,
+        "max_absolute": 2.9969709908206354e-09,
+        "flux": 1.0000000019846529,
+        "peak": 0.17115746438503265
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.21264194144982285,
+        "max_absolute": 0.058094513417879384,
+        "flux": 1.0000000000000004,
+        "peak": 0.22925197657848237
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16062164999119016,
+        "max_absolute": 0.04305119934931523,
+        "flux": 0.9999999939765511,
+        "peak": 0.2142086625099182
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.25,
+        0.0
+      ],
+      "point_error_arcsec": [
+        0.0004240039205680359,
+        0.0006039777526849685
+      ],
+      "charge_centroid_shift_arcsec": [
+        5.897757091727351e-10,
+        5.275660810988292e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.1373768423118053e-08,
+        "max_absolute": 2.489660366755686e-09,
+        "flux": 1.0000000071558124,
+        "peak": 0.18081076443195343
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.19412980077864395,
+        "max_absolute": 0.06419541181083821,
+        "flux": 1.0000000000000004,
+        "peak": 0.24500617566271574
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.1482845653481859,
+        "max_absolute": 0.04728256223988883,
+        "flux": 0.9999999833358709,
+        "peak": 0.22809332609176636
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        -0.25,
+        0.25
+      ],
+      "point_error_arcsec": [
+        0.00042400351164864625,
+        0.00041698941870299544
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.808562986871376e-10,
+        2.8398278173469294e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.3516329802486127e-08,
+        "max_absolute": 3.633605971664622e-09,
+        "flux": 1.0000000036388494,
+        "peak": 0.17030276358127594
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.2141858777563401,
+        "max_absolute": 0.05740587848200593,
+        "flux": 1.0000000000000002,
+        "peak": 0.2277086384296759
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.1633010361081839,
+        "max_absolute": 0.04261237746249391,
+        "flux": 0.9999999960989431,
+        "peak": 0.21291513741016388
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.0,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        0.000555346125731597,
+        -5.790343181936489e-11
+      ],
+      "charge_centroid_shift_arcsec": [
+        2.985982780479013e-10,
+        -5.790338185932878e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 1.984804400885303e-08,
+        "max_absolute": 1.777526681401298e-09,
+        "flux": 1.0000000039683246,
+        "peak": 0.14833219349384308
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.19865486344364364,
+        "max_absolute": 0.04382926710236587,
+        "flux": 1.0000000000000002,
+        "peak": 0.19216145881868227
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.14540832004250592,
+        "max_absolute": 0.033114882100936716,
+        "flux": 0.9999999926459007,
+        "peak": 0.1814470738172531
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.0,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        0.000555345715682741,
+        0.00044596557987018615
+      ],
+      "charge_centroid_shift_arcsec": [
+        -1.1145056058592395e-10,
+        1.6900189234170249e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.9271373652485124e-08,
+        "max_absolute": 8.950398588947195e-09,
+        "flux": 1.0000000051453886,
+        "peak": 0.18067792057991028
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.19221440812258095,
+        "max_absolute": 0.06421009019456847,
+        "flux": 1.0000000000000004,
+        "peak": 0.24488800182408016
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.14756480793873955,
+        "max_absolute": 0.04731295407788577,
+        "flux": 1.0000000012095922,
+        "peak": 0.22799086570739746
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.0,
+        0.0
+      ],
+      "point_error_arcsec": [
+        0.0005553457952335861,
+        0.0006039779489889208
+      ],
+      "charge_centroid_shift_arcsec": [
+        -3.189971203854114e-11,
+        2.4906057771723056e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.4039743723569742e-08,
+        "max_absolute": 7.715591582302395e-09,
+        "flux": 1.0000000034009562,
+        "peak": 0.19091634452342987
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.16905114081924444,
+        "max_absolute": 0.07082823825932441,
+        "flux": 1.0000000000000004,
+        "peak": 0.2617445750671627
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.13448825743095932,
+        "max_absolute": 0.051882766452201995,
+        "flux": 1.0000000052448081,
+        "peak": 0.24279910326004028
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.0,
+        0.25
+      ],
+      "point_error_arcsec": [
+        0.000555346146374619,
+        0.0004169889877118707
+      ],
+      "charge_centroid_shift_arcsec": [
+        3.1924133822580636e-10,
+        -1.4700834299885557e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 1.8247069580787328e-08,
+        "max_absolute": 3.3010185002124715e-09,
+        "flux": 1.0000000028846616,
+        "peak": 0.1797695755958557
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.1932411374508627,
+        "max_absolute": 0.06346731960428967,
+        "flux": 1.0000000000000004,
+        "peak": 0.24323689511302238
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.14833225869619096,
+        "max_absolute": 0.046840772119860735,
+        "flux": 0.9999999880915084,
+        "peak": 0.22661034762859344
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.25,
+        -0.5
+      ],
+      "point_error_arcsec": [
+        0.0003490168357239837,
+        -1.1895184622731605e-11
+      ],
+      "charge_centroid_shift_arcsec": [
+        -9.171972903398995e-11,
+        -1.1895151316040866e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.9652875869989212e-08,
+        "max_absolute": 4.3425825019260955e-09,
+        "flux": 1.000000018023931,
+        "peak": 0.13944590091705322
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.2149995240631134,
+        "max_absolute": 0.03837443906069307,
+        "flux": 1.0000000000000004,
+        "peak": 0.17782033666688868
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.168389243659389,
+        "max_absolute": 0.029371533128438793,
+        "flux": 0.9999999889274992,
+        "peak": 0.1688174307346344
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.25,
+        -0.25
+      ],
+      "point_error_arcsec": [
+        0.0003490170235805265,
+        0.0004459653734797016
+      ],
+      "charge_centroid_shift_arcsec": [
+        9.613679990971846e-11,
+        -3.7388580079178446e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 1.7905746906279226e-08,
+        "max_absolute": 2.3630724044210183e-09,
+        "flux": 1.0000000068720605,
+        "peak": 0.17003512382507324
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.20840142367410097,
+        "max_absolute": 0.05734252716339616,
+        "flux": 1.0000000000000004,
+        "peak": 0.2273776489543164
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16258645137280636,
+        "max_absolute": 0.04260780120655444,
+        "flux": 0.9999999974674566,
+        "peak": 0.21264292299747467
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.25,
+        0.0
+      ],
+      "point_error_arcsec": [
+        0.00034901643747649314,
+        0.0006039773202882633
+      ],
+      "charge_centroid_shift_arcsec": [
+        -4.899672473301919e-10,
+        -3.796401179534392e-10
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.7467365324855907e-08,
+        "max_absolute": 5.298094879480075e-09,
+        "flux": 1.0000000174767314,
+        "peak": 0.17973458766937256
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.19503980150911737,
+        "max_absolute": 0.06352542303768557,
+        "flux": 1.0000000000000004,
+        "peak": 0.24326000540896325
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.14880903153185931,
+        "max_absolute": 0.04688275390191568,
+        "flux": 1.000000010847994,
+        "peak": 0.22661733627319336
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    },
+    {
+      "fine_scale_arcsec": 0.02,
+      "phase_xy_native_px": [
+        0.25,
+        0.25
+      ],
+      "point_error_arcsec": [
+        0.0003490170504552581,
+        0.00041698906413704245
+      ],
+      "charge_centroid_shift_arcsec": [
+        1.230115870276549e-10,
+        -7.058315737440424e-11
+      ],
+      "finite_optical_kernel_mass_before_norm": 0.978665475244906,
+      "normal_order": {
+        "absolute_l1": 2.4497903028108634e-08,
+        "max_absolute": 8.212668933804679e-09,
+        "flux": 0.9999999857949731,
+        "peak": 0.16915246844291687
+      },
+      "uncharged_detector": {
+        "absolute_l1": 0.20943302407186556,
+        "max_absolute": 0.056631036557556386,
+        "flux": 1.0000000000000002,
+        "peak": 0.2257835132131422
+      },
+      "wrong_fine_cell_charge": {
+        "absolute_l1": 0.16470720934067193,
+        "max_absolute": 0.04215756727542158,
+        "flux": 1.0000000023536448,
+        "peak": 0.21131004393100739
+      },
+      "aligned_native_offsets_on_fine_l1": null
+    }
+  ],
+  "finite_fields": [
+    {
+      "case": "physical_detector_edge",
+      "input_size": 544,
+      "xy_arcsec": [
+        1.575,
+        0.025
+      ],
+      "blurred_flux": 1.0000000000000033,
+      "collected_flux_before_charge": 0.7437197001165043,
+      "physical_edge_charge_loss": 0.05211563003057862,
+      "roi_vs_physical_edge_flux_delta": 0.0156815751430448,
+      "same_vs_full_angular_retained_roi_delta": 0.0,
+      "candidate": {
+        "absolute_l1": 2.0783668946421546e-08,
+        "max_absolute": 1.1219444095988962e-08,
+        "flux": 0.6916040644193665,
+        "peak": 0.19968201220035553
+      }
+    },
+    {
+      "case": "roi_center_on_physical_inner_edge",
+      "input_size": 544,
+      "xy_arcsec": [
+        1.575,
+        0.025
+      ],
+      "blurred_flux": 1.0000000000000033,
+      "collected_flux_before_charge": 0.7437197001165043,
+      "physical_edge_charge_loss": 0.05211563003057862,
+      "roi_vs_physical_edge_flux_delta": 0.0156815751430448,
+      "same_vs_full_angular_retained_roi_delta": 0.0,
+      "candidate": {
+        "absolute_l1": 1.721950242531146e-08,
+        "max_absolute": 4.135283074302443e-09,
+        "flux": 0.7072856486656329,
+        "peak": 0.20564453303813934
+      }
+    },
+    {
+      "case": "roi_just_outside",
+      "input_size": 544,
+      "xy_arcsec": [
+        1.625,
+        0.025
+      ],
+      "blurred_flux": 1.0000000000000036,
+      "collected_flux_before_charge": 0.26994124529306157,
+      "physical_edge_charge_loss": 0.01779181241608463,
+      "roi_vs_physical_edge_flux_delta": 0.05211563003057873,
+      "same_vs_full_angular_retained_roi_delta": 0.0,
+      "candidate": {
+        "absolute_l1": 7.734122209228264e-09,
+        "max_absolute": 4.135283074302443e-09,
+        "flux": 0.30426506881333737,
+        "peak": 0.07580278813838959
+      }
+    },
+    {
+      "case": "source_crop_inside_detector",
+      "input_size": 480,
+      "xy_arcsec": [
+        1.48125,
+        0.025
+      ],
+      "blurred_flux": 1.0000000000000036,
+      "collected_flux_before_charge": 0.9437541526336685,
+      "physical_edge_charge_loss": 0.00695748548408337,
+      "roi_vs_physical_edge_flux_delta": 0.002427676471292939,
+      "same_vs_full_angular_retained_roi_delta": -0.2453410521270496,
+      "candidate": {
+        "absolute_l1": 2.293390191724449e-08,
+        "max_absolute": 7.4473604227964785e-09,
+        "flux": 0.9392243348758751,
+        "peak": 0.20234008133411407
+      }
+    },
+    {
+      "case": "cropped_input_edge_far_inside_detector",
+      "input_size": 384,
+      "xy_arcsec": [
+        1.18125,
+        0.025
+      ],
+      "blurred_flux": 1.0000000000000027,
+      "collected_flux_before_charge": 0.9887128295049478,
+      "physical_edge_charge_loss": 0.00021506772960144804,
+      "roi_vs_physical_edge_flux_delta": 0.00019061851895640913,
+      "same_vs_full_angular_retained_roi_delta": -0.29487112975933005,
+      "candidate": {
+        "absolute_l1": 2.3760119785588655e-08,
+        "max_absolute": 7.447360506063205e-09,
+        "flux": 0.9886883718153151,
+        "peak": 0.20234008133411407
+      }
+    }
+  ],
+  "gating_and_byte_parity": {
+    "hst_archival_default_bytes_unchanged": "faa4c3908883d06834b665333d574c5a962e3eb1df2c1767c2504ad04785cc65",
+    "hst_archival_native_admission_rejected": "Native charge requires a verified ACS/WFC F814W detector",
+    "hst_phat_default_bytes_unchanged": "43d80a43d4e497403909466ff0a6f1dcb39c6c0da6f187ed9ad28c8e938de148",
+    "hst_phat_native_admission_rejected": "Native charge requires a verified ACS/WFC F814W detector",
+    "sdss_dr17_default_bytes_unchanged": "8f933df7384ac4408df69208a06602b8a90213c551bbd37414b59d135094abdd",
+    "sdss_dr17_native_admission_rejected": "Native charge requires a verified ACS/WFC F814W detector",
+    "missing_scene_provenance_rejected": "Native expected signal requires one pristine linear scene channel",
+    "detector_effective_rejected": "Native expected signal requires one pristine linear scene channel",
+    "already_drizzled_rejected": "Native expected signal requires one pristine linear scene channel",
+    "unverified_instrument_rejected": "Native charge requires a verified ACS/WFC F814W detector",
+    "unverified_filter_rejected": "Native charge requires a verified ACS/WFC F814W detector"
+  },
+  "point_pair": {
+    "input_total": 1.800000011920929,
+    "output_total": 1.7995287697147693,
+    "measured_x_separation_arcsec": 0.9,
+    "superposition_max_absolute": 1.4901161193847656e-08
+  },
+  "fractional_congruent_compatibility": [
+    {
+      "xy_arcsec": [
+        0.0,
+        0.0
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.25
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 5.960464477539063e-08,
+        "max_absolute": 1.4901161193847656e-08,
+        "flux": 0.9999999403953552,
+        "peak": 0.2499999850988388
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0,
+        0.0125
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0,
+        0.025
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0,
+        0.0375
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.40625
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.3749999403953552,
+        "max_absolute": 0.09375,
+        "flux": 0.9999999403953552,
+        "peak": 0.4999999701976776
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0125,
+        0.0
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0125,
+        0.0125
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0125,
+        0.025
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0125,
+        0.0375
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.8125
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.375,
+        "max_absolute": 0.1875,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.025,
+        0.0
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.5
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.025,
+        0.0125
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.025,
+        0.025
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.025,
+        0.0375
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.8125
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.375,
+        "max_absolute": 0.1875,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0375,
+        0.0
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.40625
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.3749999403953552,
+        "max_absolute": 0.09375,
+        "flux": 0.9999999403953552,
+        "peak": 0.4999999701976776
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0375,
+        0.0125
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.8125
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.375,
+        "max_absolute": 0.1875,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0375,
+        0.025
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.8125
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.375,
+        "max_absolute": 0.1875,
+        "flux": 1.0,
+        "peak": 1.0
+      }
+    },
+    {
+      "xy_arcsec": [
+        0.0375,
+        0.0375
+      ],
+      "prototype": {
+        "absolute_l1": 0.0,
+        "max_absolute": 0.0,
+        "flux": 1.0,
+        "peak": 0.66015625
+      },
+      "calibrated_compatibility": {
+        "absolute_l1": 0.6796874403953552,
+        "max_absolute": 0.3398436903953552,
+        "flux": 0.9999999403953552,
+        "peak": 0.9999999403953552
+      }
+    }
+  ],
+  "noise_order_witness": {
+    "raw_mean": 1000.0,
+    "charge_centroid_mean": 640.0,
+    "deterministic_sharing_centre_var": 409.6,
+    "independent_poisson_at_diffused_mean_var": 640.0,
+    "deterministic_sharing_centre_to_axial_covariance": 44.800000000000004
+  }
+}

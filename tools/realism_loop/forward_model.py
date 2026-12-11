@@ -673,6 +673,7 @@ def _downsample_flux_conserving(img_hi: np.ndarray, out_px: int) -> np.ndarray:
 
 def _integrate_detector_image(
     image: np.ndarray, out_px: int, input_scale_arcsec: float, output_scale_arcsec: float,
+    *, preserve_congruent_response: bool = True,
 ) -> np.ndarray:
     """Integrate cell flux onto a centred, axis-aligned detector footprint.
 
@@ -690,7 +691,7 @@ def _integrate_detector_image(
         raise ValueError("Detector pixel width on the input grid must be finite and positive")
     height, width = image.shape
     output_span = out_px * step
-    if math.isclose(height, output_span) and math.isclose(width, output_span):
+    if preserve_congruent_response and math.isclose(height, output_span) and math.isclose(width, output_span):
         # Congruent fields use the established calibrated sampling response.
         return _downsample_flux_conserving(image, out_px)
 
@@ -792,7 +793,8 @@ def apply_mode_b_forward_model(
 
     Returns a calibrated ``(C_survey, cutout_px, cutout_px)`` float32 cutout at the survey's native
     angular sampling. The grids are centred and axis-aligned. Source emission outside the
-    input footprint is zero and flux outside the detector footprint is excluded.
+    input footprint is zero before applying optics. The detector receives PSF
+    wings from the known source field and excludes flux beyond its own edges.
     """
     if survey_id not in SURVEY_PROFILES:
         raise KeyError(f"Unknown survey_id {survey_id!r}; known: {sorted(SURVEY_PROFILES)}")
@@ -808,6 +810,12 @@ def apply_mode_b_forward_model(
 
     n_bands = len(prof.band_ids)
     out_planes: list[np.ndarray] = []
+    detector_span = prof.cutout_px * prof.pixel_scale_arcsec / mode_a_pixel_scale_arcsec
+    if not math.isfinite(detector_span) or detector_span <= 0.0:
+        raise ValueError("Detector span on the input grid must be finite and positive")
+    extends_source = any(
+        size < detector_span and not math.isclose(size, detector_span) for size in src.shape[1:]
+    )
 
     for b_idx, bid in enumerate(prof.band_ids):
         src_plane = src[min(b_idx, src.shape[0] - 1)].astype(np.float64, copy=True)
@@ -821,7 +829,12 @@ def apply_mode_b_forward_model(
             moffat_beta=prof.moffat_beta,
             spike_energy_frac=prof.spike_energy_frac,
         )
-        blurred_hi = fftconvolve(np.maximum(src_plane, 0.0), psf_hi.astype(np.float64), mode="same")
+        # The full convolution retains the optical wings where the detector
+        # extends beyond the source image. Its odd PSF support keeps the centre.
+        blurred_hi = fftconvolve(
+            np.maximum(src_plane, 0.0), psf_hi.astype(np.float64),
+            mode="full" if extends_source else "same",
+        )
         blurred_hi = np.maximum(blurred_hi, 0.0)
 
         # 2. Integrate onto the centred native grid at its actual angular sampling.
@@ -830,6 +843,9 @@ def apply_mode_b_forward_model(
             prof.cutout_px,
             mode_a_pixel_scale_arcsec,
             prof.pixel_scale_arcsec,
+            # The optical support can extend to the exact detector footprint
+            # even when the input field and detector differ.
+            preserve_congruent_response=not extends_source,
         )
 
         # 3. Survey zero-point unit conversion + sky pedestal

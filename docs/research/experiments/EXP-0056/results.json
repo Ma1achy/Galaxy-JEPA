@@ -1,0 +1,201 @@
+{
+  "sourceSHA": "aaf7ed4b84bdb24702fc4e18a0ff961ddf05453701dec299a9bc1586c179562e",
+  "cases": [
+    {
+      "preset": "spiral",
+      "seed": 628,
+      "count": 26000,
+      "moved": 117,
+      "maxMove": 5.023178066576361,
+      "matchOrder": true,
+      "packedFlagsEqual": false,
+      "resolvedPackedLuminosity": [
+        4398.000947268178,
+        4398.00094345602
+      ],
+      "cutoffs": {
+        "3.55": {
+          "oldN": 86,
+          "newN": 0,
+          "oldLum": 22.267662803448182,
+          "newLum": 0,
+          "oldAdjacent": [
+            18,
+            17
+          ],
+          "newAdjacent": [
+            18,
+            17
+          ]
+        },
+        "4.4": {
+          "oldN": 31,
+          "newN": 0,
+          "oldLum": 1.395151125758918,
+          "newLum": 0,
+          "oldAdjacent": [
+            0,
+            3
+          ],
+          "newAdjacent": [
+            0,
+            3
+          ]
+        }
+      },
+      "bandRelativeChange": {
+        "galex.fuv": -0.0002628224548431035,
+        "hst.wfc3.f657n": 0.00004168299562934408,
+        "hst.acs.f814w": 0.0004857693509259242,
+        "jwst.nircam.f200w": 0.001770261854173727
+      }
+    },
+    {
+      "preset": "spiral",
+      "seed": 7,
+      "count": 26000,
+      "moved": 124,
+      "maxMove": 5.128269841244803,
+      "matchOrder": true,
+      "packedFlagsEqual": false,
+      "resolvedPackedLuminosity": [
+        4398.000950271472,
+        4398.000945887294
+      ],
+      "cutoffs": {
+        "3.55": {
+          "oldN": 89,
+          "newN": 0,
+          "oldLum": 25.330671696800948,
+          "newLum": 0,
+          "oldAdjacent": [
+            22,
+            26
+          ],
+          "newAdjacent": [
+            22,
+            26
+          ]
+        },
+        "4.4": {
+          "oldN": 35,
+          "newN": 0,
+          "oldLum": 2.1725829520893236,
+          "newLum": 0,
+          "oldAdjacent": [
+            3,
+            2
+          ],
+          "newAdjacent": [
+            3,
+            2
+          ]
+        }
+      },
+      "bandRelativeChange": {
+        "galex.fuv": -0.0003183917903226696,
+        "hst.wfc3.f657n": 0.00007125138796171271,
+        "hst.acs.f814w": 0.0006938404913949814,
+        "jwst.nircam.f200w": 0.002562822334885917
+      }
+    },
+    {
+      "preset": "spiral",
+      "seed": 941,
+      "count": 26000,
+      "moved": 122,
+      "maxMove": 5.002044375989753,
+      "matchOrder": true,
+      "packedFlagsEqual": true,
+      "resolvedPackedLuminosity": [
+        4398.000944849865,
+        4398.0009479814025
+      ],
+      "cutoffs": {
+        "3.55": {
+          "oldN": 101,
+          "newN": 0,
+          "oldLum": 33.00767050481199,
+          "newLum": 0,
+          "oldAdjacent": [
+            19,
+            8
+          ],
+          "newAdjacent": [
+            19,
+            8
+          ]
+        },
+        "4.4": {
+          "oldN": 21,
+          "newN": 0,
+          "oldLum": 2.4448564302681843,
+          "newLum": 0,
+          "oldAdjacent": [
+            2,
+            0
+          ],
+          "newAdjacent": [
+            2,
+            0
+          ]
+        }
+      },
+      "bandRelativeChange": {
+        "galex.fuv": -0.0008898345781365169,
+        "hst.wfc3.f657n": 0.00005176446776089527,
+        "hst.acs.f814w": 0.000659419303000286,
+        "jwst.nircam.f200w": 0.0025769296166999744
+      }
+    },
+    {
+      "preset": "spiral",
+      "seed": 69366,
+      "count": 26000,
+      "moved": 104,
+      "maxMove": 5.026723697959367,
+      "matchOrder": true,
+      "packedFlagsEqual": true,
+      "resolvedPackedLuminosity": [
+        4398.000946348919,
+        4398.000945580794
+      ],
+      "cutoffs": {
+        "3.55": {
+          "oldN": 76,
+          "newN": 0,
+          "oldLum": 18.923635018498597,
+          "newLum": 0,
+          "oldAdjacent": [
+            13,
+            19
+          ],
+          "newAdjacent": [
+            13,
+            19
+          ]
+        },
+        "4.4": {
+          "oldN": 28,
+          "newN": 0,
+          "oldLum": 1.668796034622332,
+          "newLum": 0,
+          "oldAdjacent": [
+            1,
+            2
+          ],
+          "newAdjacent": [
+            1,
+            2
+          ]
+        }
+      },
+      "bandRelativeChange": {
+        "galex.fuv": -0.00029225757711670575,
+        "hst.wfc3.f657n": 0.00003558697990779791,
+        "hst.acs.f814w": 0.0003679028246734717,
+        "jwst.nircam.f200w": 0.0013935319751889885
+      }
+    }
+  ]
+}

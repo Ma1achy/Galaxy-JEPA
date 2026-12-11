@@ -176,3 +176,50 @@ def test_detector_integration_preserves_shared_pixel_area() -> None:
 
     more_detector_area = _integrate_detector_image(np.ones((3, 3), dtype=np.float32), 5, 1, 1)
     np.testing.assert_array_equal(more_detector_area, np.pad(np.ones((3, 3), dtype=np.float32), 1))
+
+
+@pytest.mark.parametrize(
+    ("shape", "detector_size", "detector_scale"),
+    [((4, 4), 4, 1.5), ((6, 4), 6, 1.0), ((3, 3), 9, 1.0), ((4, 5), 4, 1.25)],
+)
+def test_mode_b_integrates_optical_wings_outside_source_grid(
+    monkeypatch, shape: tuple[int, int], detector_size: int, detector_scale: float,
+) -> None:
+    from scipy.signal import convolve2d
+
+    from realism_loop import forward_model
+
+    survey_id = "hst_archival"
+    profile = SURVEY_PROFILES[survey_id]
+    monkeypatch.setitem(
+        SURVEY_PROFILES, survey_id,
+        replace(
+            profile, cutout_px=detector_size, pixel_scale_arcsec=detector_scale,
+            sky_pedestal=(0.0,) * len(profile.band_ids), ccd_full_well=None,
+            nmgy_to_survey_unit=(1.0,) * len(profile.band_ids),
+        ),
+    )
+    monkeypatch.setattr(
+        forward_model, "generate_correlated_sky_noise",
+        lambda **kwargs: np.zeros(kwargs["shape"], dtype=np.float32),
+    )
+    # An asymmetric, normalised kernel catches axis swaps and shifts.
+    kernel = np.array([[0, 0, 1], [1, 3, 1], [0, 2, 0]], dtype=np.float64) / 8
+    monkeypatch.setattr(forward_model, "build_instrument_psf_kernel", lambda **kwargs: kernel)
+    source = np.zeros(shape, dtype=np.float32)
+    source[0, -1] = 1
+    source[-1, 0] = 0.5
+
+    # Independent dense overlap matrices integrate a direct full convolution.
+    full = convolve2d(source, kernel, mode="full")
+    detector_edges = (np.arange(detector_size + 1) - detector_size / 2) * detector_scale
+    weights = []
+    for size in full.shape:
+        input_edges = np.arange(size + 1) - size / 2
+        overlap = np.minimum(detector_edges[1:, None], input_edges[None, 1:]) - np.maximum(
+            detector_edges[:-1, None], input_edges[None, :-1],
+        )
+        weights.append(np.maximum(overlap, 0))
+    expected = weights[0] @ full @ weights[1].T
+    result = apply_mode_b_forward_model(source[None], 1.0, survey_id)
+    np.testing.assert_allclose(result[0], expected, atol=1e-7, rtol=1e-7)

@@ -1,0 +1,15 @@
+--- a/web/src/main.ts
++++ b/web/src/main.ts
+@@ -2163,5 +2163,12 @@
+     },
+   };
+
++  Object.assign(window.__galaxyViewer!, {
++    async pauseNativeRafForDiagnostics(): Promise<void> {
++      scriptedRafActive = true;
++      await renderer.waitForGpuIdle();
++    },
++  });
++
+   syncModeUi();
+   updateDebugLegend();
