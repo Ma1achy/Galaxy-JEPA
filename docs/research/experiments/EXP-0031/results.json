@@ -1,0 +1,92 @@
+[
+  {
+    "view_id": "s1_distant_incl48",
+    "enableDust": true,
+    "stage": "scene",
+    "shape": [
+      3,
+      540,
+      960
+    ],
+    "name": "s1_distant_incl48-dust-scene.f32",
+    "fingerprint": {
+      "count": 8951,
+      "packed": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "anchors": "597834121431dd47ec739ccdb2dffba406951d080aae4daeef013e92a570d37b"
+    },
+    "frame_sha256": "ed6665444f3d4fdfde10690c413531aabf9601378d5b69a3d5dd523e5ea6e541",
+    "relative_l1_to_first_external": 0.0
+  },
+  {
+    "view_id": "external_same_pose",
+    "enableDust": true,
+    "stage": "scene",
+    "shape": [
+      3,
+      540,
+      960
+    ],
+    "name": "external_same_pose-dust-scene.f32",
+    "fingerprint": {
+      "count": 8951,
+      "packed": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "anchors": "597834121431dd47ec739ccdb2dffba406951d080aae4daeef013e92a570d37b"
+    },
+    "frame_sha256": "d48066c06e6672284d83544b2c3e3d76ad7fd06824bde0a34352000d8e047a73",
+    "relative_l1_to_first_external": 6.459513099289669e-05
+  },
+  {
+    "view_id": "s5_towards_galactic_centre",
+    "enableDust": true,
+    "stage": "scene",
+    "shape": [
+      3,
+      540,
+      960
+    ],
+    "name": "s5_towards_galactic_centre-dust-scene.f32",
+    "fingerprint": {
+      "count": 8951,
+      "packed": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "anchors": "597834121431dd47ec739ccdb2dffba406951d080aae4daeef013e92a570d37b"
+    },
+    "frame_sha256": "ed744cd3dd55bae709f70604c7e1d7e7422da138f7f85fcb890b2b1de0cdcde7",
+    "relative_l1_to_first_external": null
+  },
+  {
+    "view_id": "return_external",
+    "enableDust": true,
+    "stage": "scene",
+    "shape": [
+      3,
+      540,
+      960
+    ],
+    "name": "return_external-dust-scene.f32",
+    "fingerprint": {
+      "count": 8951,
+      "packed": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "anchors": "597834121431dd47ec739ccdb2dffba406951d080aae4daeef013e92a570d37b"
+    },
+    "frame_sha256": "84f4d9ba68ae0d8eb7f005db859f759e9a042011dd0e66a2a812c5517dcf4725",
+    "relative_l1_to_first_external": 0.00013486362113106763
+  },
+  {
+    "view_id": "return_external_repeat",
+    "enableDust": true,
+    "stage": "scene",
+    "shape": [
+      3,
+      540,
+      960
+    ],
+    "name": "return_external_repeat-dust-scene.f32",
+    "fingerprint": {
+      "count": 8951,
+      "packed": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+      "anchors": "597834121431dd47ec739ccdb2dffba406951d080aae4daeef013e92a570d37b"
+    },
+    "frame_sha256": "a8b49ba9ef6e8b0cb04087e394e6e23cb65d9958c83b03698fccbcb0f08d6f18",
+    "relative_l1_to_first_external": 0.00015540736083503656
+  }
+]

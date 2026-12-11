@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0030",
+  "experiment": "EXP-0032",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -268,7 +268,8 @@
       ],
       "action": "Isolate compact stellar, diffuse stellar and gas emissivity in the internal centre and arm controls without changing shared opacity. Run a same-pose A/A and stable packed scene fingerprints through the exterior return. Use separate real constraints for extinction versus infrared emission.",
       "artifacts": [
-        "docs/research/experiments/EXP-0030.md"
+        "docs/research/experiments/EXP-0030.md",
+        "docs/research/experiments/EXP-0031.md"
       ]
     },
     {
@@ -278,7 +279,8 @@
       "after": [],
       "action": "Review fixed user visual fixtures and actual canonical arm, diffuse stellar and star formation paths. Measure radial pitch and width, branch and interarm contrast in matched resolved DEV observations and in physical and instrument-forwarded controls before editing generation.",
       "artifacts": [
-        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0032.md"
       ]
     },
     {

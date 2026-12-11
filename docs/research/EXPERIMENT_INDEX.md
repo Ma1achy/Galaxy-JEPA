@@ -35,6 +35,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0028 | RQ-04, RQ-09. Integer seed words. | Legacy CPU quiets signaling payloads. Actual WebGPU recovered all ten expected seed words and the clean build, unit, shader and browser suites passed. Engineering repair. |
 | EXP-0029 | RQ-05. ACS empirical PSFs and detector integration. | 90 empirical fields, separate charge response and sampling-phase diagnostics. The frozen cardinal contrast gate still fails. No profile promotion. |
 | EXP-0030 | RQ-03, RQ-04. Interior native photos and fixed-scene optical stage controls. | Five views independently inspected. Centre and arm show midplane anisotropy in raster and with extinction disabled. The external return is close but differs, and image matching to IRAC remains pending. |
+| EXP-0031 | RQ-04, RQ-08. Fixed scene exterior/internal return. | Exact packed macro and anchor fingerprints across five camera reads. Consecutive exterior frames already show a small nonzero linear difference. No defect attribution from one sequence. |
+| EXP-0032 | RQ-03, RQ-06. Spiral main-arm pitch control. | Canonical centreline ranges for six arms span 0.24–1.79° individually. The existing branch and spur counts survive independently. Use tracer-matched width and pitch controls before attributing the visual regularity. |
 
 ## Other negative or invalid results from the takeover
 
