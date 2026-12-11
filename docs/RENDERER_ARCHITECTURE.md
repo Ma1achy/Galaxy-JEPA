@@ -331,6 +331,119 @@ After the joints, four tracks run in separate worktrees on disjoint files.
 | S6 popping from the exterior foreground star term | Point-source list in O2 |
 | Raster cost | J2 + U2 |
 
+## Research amendments (2026-12-11)
+
+These come from notes 14–19 in `docs/realism_research/`, and they override the sections above wherever the two conflict.
+
+### (a) Scale (note 17)
+
+- **Frame table precision.** A bare camera-relative mat3x4 jitters by about 1.2 px when the camera is 1 pc from splats sitting 15 kpc from their node origin, because the f32 step there is about 256 AU. Each frame entry therefore carries R plus the camera's node-local position as an f32 high/low pair. The shader computes `R·((p − cam_hi) − cam_lo)`.
+- **Building camera-relative transforms.** Never go through a root-absolute f64 position: that is only 0.03 AU precise at 1 Gpc. Walk the tree from the camera's node to the lowest common ancestor instead, as OpenSpace's dynamic scene graph does. Re-parenting the camera needs hysteresis so it doesn't flip back and forth at a node boundary.
+- **Shell sort key.** The key is (shell, node depth rank, log depth normalised to the node's own range). A single global 13-bit log key would put a whole galaxy at 10 Mpc into one depth bucket.
+- **Shell extinction (closes the open point).** Shells are camera-centred spheres, so Porter–Duff compositing stays associative across them.
+  - Splats that straddle a boundary are split there with the existing erf chord factors.
+  - Each shell accumulates eye-to-splat extinction starting from its own inner radius.
+  - Test: a dust slab must render identically with shells on and off.
+- **Procedural consistency.**
+  - Counter-based Philox RNG, keyed by (parentSeed, genVersion), with the u32x4 hierarchical child key as the counter. The CPU and GPU then produce bit-identical results.
+  - Stars are sampled brightest-first within each cell's flux budget. The unresolved remainder is emitted as the expectation, which conserves flux.
+- **Point stars.** A star is a unit-integral PSF. Its brightness is flux only; its size never grows with magnitude.
+- **Browser limits.**
+  - 128 MiB per storage binding, about 2.1M splats.
+  - No f64.
+  - Chrome quantises GPU timestamps to 100 µs unless a developer flag is set.
+
+### (b) Galaxy model and dynamics (notes 18, 19)
+
+- **Physical sizes. This is the root cause of "too compact".**
+  - Today a galaxy's angular size is a framing knob (`baseScale256`), and `distanceMpc` only scales flux.
+  - Instead, `GalaxySpec` carries a physical h_R in kpc, drawn from size–luminosity relations by type (Shen 2003).
+  - The survey telescope sets angular size from D_A(z).
+  - The PSF is applied before r50 is measured.
+  - A preset's intrinsic size is never compared with SDSS `petroR50`, because Petrosian photometry misses about 17% of the light for n = 4.
+- **Colour priors ("too blue").**
+  - g−r rises with B/T: 0.54 at 0, 0.71 at 0.2, 0.87 at 0.5 (Mendel 2014).
+  - Dust adds 0.09–0.17 mag to g−r between face-on and edge-on (Masters 2010).
+  - Milky Way reddening is E(g−r) = 1.018·E(B−V)_SFD, because the real stamps are not de-reddened.
+  - Redshift is already handled by the per-z SED tables.
+- **Reference-state map.** Each tracer is integrated twice with the same integrator, once with companions and once with them zeroed. The map is the difference, so integrator phase error cancels and zero companion mass gives J = I to round-off. Ω(R) comes from the same potential the tracers are integrated in.
+- **Dynamical friction.**
+  - The Chandrasekhar timescale runs 1.7–3.3× too short for minor mergers (Boylan-Kolchin 2008). Use their fit, with lnΛ = ln(1 + M_host(<r)/M_sat).
+  - Fit one scale factor per mass-ratio bin, using these first-pericentre-to-coalescence times (Privon 2013): Antennae 330 Myr, Mice 950 Myr, NGC 5257/8 about 1.43 Gyr.
+  - Never reuse JSPAM's lnΛ.
+- **Presets.** Use the JSPAM best-fit states for the 62 Galaxy Zoo: Mergers systems (`github.com/jfwallin/JSPAM`, `archive/data.txt`), with Privon 2013 Identikit fits overriding for the Antennae and Arp 240.
+- **Satellites.**
+  - Jacobi radius from Küpper 2010.
+  - Particle-spray streams (Fardal 2015) rather than a test-particle disc per dwarf.
+  - Stripping dials from Peñarrubia 2008.
+  - SAGA counts: 0–13 satellites per host, mean 3.7.
+- **Shock modulation (G5).**
+  - Star formation scales with ρ_g·max(compression rate, 0), with the compression rate taken as −d ln det J/dt.
+  - Enhancement is capped at ×3.5 galaxy-wide and ×10 locally (Ellison 2008/2013).
+  - Remnants target outer n ≈ 2–4, plus extra light for wet mergers and a regrown disc.
+
+### (c) Spectra and opacity (notes 14, 15)
+
+- **Dust curve (S1).** `attenuationKLambda` is a hand-made λ^-1.25 law, and the band LUT builder (`tools/build_sed_table.py`) uses it too.
+  - Its A_FUV/A_V is 4.95 against Draine's 2.45; it is about 20% high in K and fine in SDSS gri.
+  - Replace it with Draine 2003 MW R_V = 3.1 (`kext_albedo_WD_MW_3.1_60_D03.all`), which gives C_ext, albedo, ⟨cos⟩ and ⟨cos²⟩ from 10⁻⁴ to 10⁴ µm.
+  - Normalisation is N_H/A_V = 1.93×10²¹ cm⁻² mag⁻¹.
+- **X-ray absorption.** Use tbabs σ(E)·N_H, baked into per-band transmission-vs-N_H tables. Never add the Draine table's X-ray extinction on top.
+- **Radio absorption.** τ_ff applies to HII regions only.
+- **Phase function and clumping.**
+  - The phase function is Draine's single-lobe φ_α. Note 06's "dual-lobe 0.86/0.14" has no source.
+  - Young emitters (under 10 Myr) get a birth-cloud term, τ_V = 1.0 (Charlot & Fall 2000).
+  - Sub-voxel clumping uses T = exp[−n̄(1−e^{−τ_c})].
+  - Published attenuation curves (Calzetti and the like) are used to validate output, never as inputs.
+- **One ionising budget.** Q(H⁰) drives Hα, the other lines (Byler 2017 grids), free-free and the DIG (about 60% of Hα). They therefore cannot disagree.
+- **X-ray emitters.**
+  - XRBs are sampled as point sources from the Lehmer 2019 XLFs, with metallicity dependence from Lehmer 2021.
+  - Hot gas uses the thermal-only Mineo 2012b relation, so the unresolved compact sources aren't counted twice.
+  - Ellipticals follow Goulding 2016 and clusters follow Pratt 2009, all from one APEC table.
+- **Radio.** Synchrotron is the SFR map blurred by a cosmic-ray transport kernel: l = 2.4 kpc at 1.4 GHz and 3.5 kpc at 144 MHz (Heesen 2024). Use non-thermal index about 0.97 and check against q_TIR = 2.64.
+- **HI.** Σ_HI saturates at about 9 M☉/pc². Disc diameter follows Wang 2016's D_HI–M_HI relation.
+- **Gamma.** At Fermi resolution this is almost always a point source (0.85° at 1 GeV, about 150 kpc at 10 Mpc). Use Ajello 2020's L_γ–L_IR relation, tagged `illustrative`.
+
+### (d) Scattering (note 14)
+
+About 10⁹ stars light the scene, so per-light shadow methods do not transfer. Diffuse scattering uses a probe cache instead:
+
+- Each probe stores band J with an L1 SH dipole (DDGI-style), gathered from coarse emissivity and τ mips.
+- Multiple scattering uses Hillaire's 1/(1−f_ms) term.
+- Scattering switches off above 5 µm.
+- The same probes give the starlight intensity U that drives DL07 IR emission, with an L_IR = L_abs check.
+
+Validation ladder:
+1. Pure absorption.
+2. TRUST I slab.
+3. Tuffs 2004 discs.
+4. Pinte 2009.
+5. Energy balance.
+
+### (e) Observation (notes 16, 19)
+
+- **Survey display.**
+  - GZ2: asinh(αQx)/Q with Q = 3.5, α = 0.06, and g/r/i scales 1.000/1.176/1.818.
+  - Legacy Surveys: g/r/z scales 6.0/3.4/2.2, Q = 20, m = 0.03.
+  - Both apply Lupton's hue-preserving rule.
+- **SDSS pipeline effects.**
+  - Saturation is interpolated, so there are no bleed trails.
+  - Sky subtraction with a 100″ median leaves dark moats around large galaxies (Blanton 2011).
+  - The extended PSF falls as r⁻²·⁴⁹ out to 8′, with a reflection ring at about 25″ in g and r.
+- **Artefacts.**
+  - Ghosts sit at a per-filter polynomial offset from their source star (Euclid NISP model).
+  - JWST has 6+2 spikes on V3 PA, with core and wing spikes rotated 30°, plus wisps and claws.
+  - MIRI's cruciform belongs to the detector stage.
+  - Satellite trails are defocused and double-peaked (Tyson 2020).
+- **Detector.**
+  - CTI uses Massey 2010's two trap species.
+  - Bleed moves overflow charge to the nearest unfilled pixel along the column.
+  - Cosmic rays: about 0.04 cm⁻²s⁻¹ on the ground, about 1 cm⁻²s⁻¹ in orbit.
+  - H2RG noise follows Rauscher's components.
+  - Drizzle correlated noise has a closed form.
+- **Readback contract.** Every readback carries its pixel scale and flux unit. The current renderer writes bare float32, and the judges now refuse to score it without both.
+- **Field content.** Survey-matched renders must include field stars and background galaxies. Embedding and visual judges see the whole stamp, so an empty field is a tell.
+
 ## Corrections and risks
 
 ### Corrections to the earlier survey
