@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0102",
+  "experiment": "EXP-0103",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1024,11 +1024,26 @@
     {
       "id": "verify-zero-preview-grain",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Use a clean browser regression to verify explicit zero preview grain, preset defaults and scientific readback invariance.",
       "artifacts": [
-        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md"
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0102.md"
+      ]
+    },
+    {
+      "id": "attribute-residual-native-knots",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "measure-native-point-source-attribution",
+        "test-local-young-light-redistribution"
+      ],
+      "action": "Trace residual macro H II and young-cluster emission in the same native raster at fixed visibility and opacity. Require a stable parent/child representation assignment, exact restored frames and line/continuum comparisons before changing source geometry.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0098.md",
+        "docs/research/experiments/EXP-0100.md"
       ]
     }
   ]

@@ -684,6 +684,16 @@ describe('Stage S0 v5 Zero-Deadzone C1 Slider Continuity, Merger Isolation, 2nd-
     expect(volU[44]! + volU[45]! + volU[46]!).toBeGreaterThan(0); // positive calibrated nMgy/ref-px irradiance
   });
 
+  it('preserves the default preview grain and passes through explicit strengths', () => {
+    const camera = defaultCamera(512, 512);
+    const observation = makeTestObs();
+    for (const input of [undefined, 0, 0.25, 0.6]) {
+      const params = { ...PRESETS.spiral, sbfStrength: input };
+      const { extraUniformF32 } = compileLensAndSkyUniforms(params, camera, observation);
+      expect(extraUniformF32[24]).toBe(Math.fround(input ?? 0.55));
+    }
+  });
+
   it('scales SpaceEngine flight speed across 100 kpc -> 1 pc, glides smoothly, supports Go-To autopilot, and toggles Mode A Telescope Optics', () => {
     const anchors = [{ x: 1.2, y: 0.4, z: 0.01, radius: 0.02 }];
     const d100kpc = estimateNearestStructureDistanceHr([0, 28.5, 12.0], anchors);

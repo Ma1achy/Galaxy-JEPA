@@ -261,7 +261,7 @@ export function compileLensAndSkyUniforms(
   const tArm = Math.min(Math.max(armAct / 0.28, 0.0), 1.0);
   const wEll = tBulge * tBulge * (3.0 - 2.0 * tBulge) * (1.0 - tArm * tArm * (3.0 - 2.0 * tArm));
   const isEllip = wEll;
-  const sbfStrength = params.sbfStrength ?? 0.55 * wEll;
+  const sbfStrength = params.sbfStrength ?? 0.55;
 
   const effLambdas = resolveBandWavelengthsUm(obs);
   const extra = new Float32Array(new ArrayBuffer(128));

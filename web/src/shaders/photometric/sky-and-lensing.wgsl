@@ -1446,7 +1446,7 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
 
   // World-Locked 3D Tonry & Schneider (1988) Poisson SBF micro-star granulation on old spheroids & S5 nuclear bulges!
   // Silhouetted cleanly behind foreground dark dust (`t_fg`), giving S5 Galactic Centre views (`roman_30`) rich micro-star texture!
-  let sbf_str = max(u_sky.sky_fx_cfg.x, 0.55);
+  let sbf_str = u_sky.sky_fx_cfg.x;
   if (debug_mode == 0u && obs.counts_pad.z == 1u && sbf_str > 0.01) {
     let fg_sum = i_fg.x + i_fg.y + i_fg.z;
     if (fg_sum > 2e-4) {
