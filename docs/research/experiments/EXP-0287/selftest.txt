@@ -1,0 +1,8 @@
+valid_complete_circle_and_channels: PASS
+y_origin: rejected as expected
+duplicate: rejected as expected
+off_band: rejected as expected
+variance_shift: rejected as expected
+corrupt: rejected as expected
+valid_deflated_snapshot: PASS
+trailing_unlinked_bytes: rejected as expected

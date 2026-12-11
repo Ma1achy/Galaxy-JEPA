@@ -1,0 +1,65 @@
+{
+  "wrong-status": {
+    "calls": 1,
+    "raw_reads": 0,
+    "disposition": "stopped_quarantine_only",
+    "bytes_staged": 0,
+    "exception": "ValueError",
+    "complete_file": false,
+    "mode": "0o700"
+  },
+  "wrong-length": {
+    "calls": 1,
+    "raw_reads": 0,
+    "disposition": "stopped_quarantine_only",
+    "bytes_staged": 0,
+    "exception": "ValueError",
+    "complete_file": false,
+    "mode": "0o700"
+  },
+  "redirect": {
+    "calls": 1,
+    "raw_reads": 0,
+    "disposition": "stopped_quarantine_only",
+    "bytes_staged": 0,
+    "exception": "ValueError",
+    "complete_file": false,
+    "mode": "0o700"
+  },
+  "unexpected-http-encoding": {
+    "calls": 1,
+    "raw_reads": 0,
+    "disposition": "stopped_quarantine_only",
+    "bytes_staged": 0,
+    "exception": "ValueError",
+    "complete_file": false,
+    "mode": "0o700"
+  },
+  "short-response": {
+    "calls": 1,
+    "raw_reads": 2,
+    "disposition": "stopped_quarantine_only",
+    "bytes_staged": 100,
+    "exception": "ValueError",
+    "complete_file": false,
+    "mode": "0o700"
+  },
+  "raw-error": {
+    "calls": 1,
+    "raw_reads": 2,
+    "disposition": "stopped_quarantine_only",
+    "bytes_staged": 1048576,
+    "exception": "ProtocolError",
+    "complete_file": false,
+    "mode": "0o700"
+  },
+  "complete": {
+    "calls": 1,
+    "raw_reads": 35,
+    "disposition": "complete_quarantine_only",
+    "bytes_staged": 34934495,
+    "exception": null,
+    "complete_file": true,
+    "mode": "0o700"
+  }
+}

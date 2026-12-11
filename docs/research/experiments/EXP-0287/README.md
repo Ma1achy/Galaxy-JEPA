@@ -1,0 +1,9 @@
+# EXP-0287 · Authorized one-shot staging result
+
+**Blocked before transfer.** Independent geometry and adversarial local review authorized one opaque request for the already screened DEV Arp 256 South corrected ZIP. One GET was attempted using the frozen staging implementation. During the initial TLS response status read, the server connection did not produce a status line within the frozen 30-second read timeout. There was no received HTTP status, response header, or body. The client staged zero bytes and created neither a partial archive nor a complete archive. No retry, range request, opaque FITS check, scientific sample interpretation, or protected dataset access followed. [Staging receipt](quarantine/staging-receipt.json)
+
+The earlier HEAD had advertised 34,934,495 bytes for the same exact query. This attempt provides no evidence about the GET object's actual ZIP members, full footprint, native axes, checksums or server-side generation outcome. The strict full-circle test was never applied to observation content. The separate geometric recount still shows the old nominal blue header would omit 18 locked centres if its rectangle were reproduced, while the corrected output remains unobserved. EXP-0272 remains a failed cross-response identity experiment. Actual mask validity and chromatic effective PSF remain unresolved.
+
+The original review-ready inputs and code retain the checksums recorded in `manifest.sha256`. The final `execution-manifest.sha256` adds this report and the untouched operational receipt without recasting the earlier preflight as an executed validation.
+
+Artifact custody. The exact operational report is stored as `EXECUTION.md` in the ignored Iteration 16 `EXP-0287/` directory, along with each file in both original manifests. The independent review archive is in the same directory, SHA-256 `2c8685389a9774705990fbafa5904ad37284df879f7294677a142727fa2f03f9`.

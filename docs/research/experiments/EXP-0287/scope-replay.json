@@ -1,0 +1,27 @@
+{
+  "locked_circle_centres": 31431,
+  "exact_circle_centres_bbox_half_open": [
+    93,
+    134,
+    293,
+    334
+  ],
+  "old_nominal_diagnostic_footprint": [
+    93,
+    133,
+    293,
+    333
+  ],
+  "old_footprint_missing_locked_centres": 18,
+  "missed_y": [
+    333
+  ],
+  "missed_x_inclusive": [
+    184,
+    201
+  ],
+  "required_complete_circle_for_all_actual_members": true,
+  "corrected_bundle_footprint_unknown": true,
+  "protected_data_read": false,
+  "science_body_retrieved": false
+}

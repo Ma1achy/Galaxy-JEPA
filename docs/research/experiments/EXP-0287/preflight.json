@@ -1,0 +1,70 @@
+{
+  "endpoint": "https://dataportal.eso.org/dataPortal/soda/sync",
+  "ordered_query": [
+    [
+      "ID",
+      "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967"
+    ],
+    [
+      "CIRCLE",
+      "4.711308322721476 -10.372470834230176 0.005555555555555556"
+    ],
+    [
+      "BAND",
+      "6.8111489257812503e-07 6.8405239257812501e-07"
+    ],
+    [
+      "BAND",
+      "6.7061489257812498e-07 6.7792739257812503e-07"
+    ],
+    [
+      "BAND",
+      "6.6461489257812506e-07 6.6767739257812500e-07"
+    ]
+  ],
+  "expected_zip_disposition": "attachment; filename=\"ADP.2017-06-13T09:14:28.967.zip\"",
+  "ranges_half_open_model_predictions": {
+    "red": [
+      1649,
+      1673
+    ],
+    "line": [
+      1565,
+      1624
+    ],
+    "blue": [
+      1517,
+      1542
+    ]
+  },
+  "channel_counts": {
+    "red": 24,
+    "line": 59,
+    "blue": 25
+  },
+  "total_channels": 108,
+  "geometry_guard": [
+    50,
+    50,
+    341,
+    339
+  ],
+  "preapproved_metadata_footprint": [
+    90,
+    131,
+    296,
+    337
+  ],
+  "held_aliases_in_exact_parent_snapshot": 0,
+  "source_split_metadata_reused_without_reclassification": true,
+  "model_member_bytes_if_200x200": {
+    "red": 7804800,
+    "line": 19002240,
+    "blue": 8121600
+  },
+  "model_total_zip_bytes_if_200x200_add_6005": 34934645,
+  "model_total_zip_bytes_if_206x206_add_6005": 37042805,
+  "locked_raw_sample_ceiling": 36664704,
+  "absolute_40_MiB_cap": 41943040,
+  "science_acquisition_admitted": false
+}

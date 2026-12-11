@@ -1,0 +1,36 @@
+{
+  "independent_raster_sha256": "4538f9b257f9ee0fdf7e6ec8b8414191a5e99a1fc04dd95f0a3d4fb54aca8e4c",
+  "same_command_full_selected_sha256": "b92493714696317a740a61a1b5d2a45b0fa7e433c39d5535a474136820143caf",
+  "ordinary_before_vs_selected_per_band": [
+    {
+      "relative_l1": 7.302273545085583e-05,
+      "relative_flux": -7.103721837663144e-05,
+      "changed_pixels": 528,
+      "changed_tiles": [
+        41,
+        71,
+        713
+      ]
+    },
+    {
+      "relative_l1": 6.469370227642476e-05,
+      "relative_flux": -6.311382139662487e-05,
+      "changed_pixels": 525,
+      "changed_tiles": [
+        41,
+        71,
+        713
+      ]
+    },
+    {
+      "relative_l1": 5.323100626696348e-05,
+      "relative_flux": -5.2761094278113506e-05,
+      "changed_pixels": 523,
+      "changed_tiles": [
+        41,
+        71,
+        713
+      ]
+    }
+  ]
+}

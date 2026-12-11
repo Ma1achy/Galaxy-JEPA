@@ -1,0 +1,21 @@
+evidence/held-4038.patch.u32: OK
+evidence/native-meta.u32: OK
+evidence/native-bounds.u32: OK
+evidence/observed-exchange.u32: OK
+fixture.json: OK
+evidence/archived-render-state.json: OK
+evidence/result.json: OK
+evidence/geometry.json: OK
+ordinary-before f7baaf09efad66dc5312c1c6622aaaabbf6d256156cf113da41e688f8979067c undefined
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+page.evaluate: GPUPipelineError: [Invalid ShaderModule (unlabeled)] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule (unlabeled)], entryPoint: "verify_inputs").
+
+    at /private/tmp/rosse-exp0284.aCgssw/runner.mjs:67:31 {
+  log: []
+}
+
+Node.js v22.14.0

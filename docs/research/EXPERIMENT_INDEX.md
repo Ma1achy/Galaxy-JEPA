@@ -283,8 +283,11 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0282 | Exact broad-phase certification for moving gas contacts. | Preserves exact results under the tested solver and budget, saves mixed CPU time and adds dense overhead. [Report](experiments/EXP-0282/README.md) |
 
 | EXP-0283 | Compare reciprocal gas force support and source masks on held merger states. | Numerical closure persists across the tested branches. Tail force differences depend on support and source selection. [Report](experiments/EXP-0283/README.md) |
+| EXP-0284 | Measure held native tile winner sensitivity after recovering from a shader compile failure. | All arena bounds, restoration and repeat gates pass. Raster changes exceed ordinary repeat variation in three tiles. [Report](experiments/EXP-0284/README.md) |
 | EXP-0285 | Verify the exact Arp 256 South native three-window ZIP descriptor. | Exact HEAD reports 34,934,495 bytes. FITS membership and science eligibility are pending. [Report](experiments/EXP-0285/README.md) |
 | EXP-0286 | Replay exact moving-gas scheduling on source-derived neighborhoods. | Reject the performance candidate. All 36 paths agree exactly, but medium speed-up misses the locked 5% threshold. [Report](experiments/EXP-0286/README.md) |
+| EXP-0287 | Attempt one independently screened Arp 256 South ZIP staging request. | Blocked on pre-header read timeout. Zero archive bytes and no observed FITS member evidence. [Report](experiments/EXP-0287/README.md) |
+| EXP-0288 | Inspect the optical peak ranking of two admitted DEV merger cutouts. | Rank and identity depend on band and smoothing. The heuristic cannot identify both nuclei. [Report](experiments/EXP-0288/README.md) |
 
 ## Other negative or invalid results from the takeover
 

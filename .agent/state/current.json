@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0284",
+  "experiment": "EXP-0289",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2997,13 +2997,13 @@
     {
       "id": "measure-held-packed-choice-native-sensitivity",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "independently-review-packed-held-replay"
       ],
       "action": "Verify pinned fixture records, complete native pre/post/replay arena and selected raster under bounded same-command diagnostic. Do not accept the policy.",
       "artifacts": [
-        "docs/research/experiments/EXP-0275/README.md"
+        "docs/research/experiments/EXP-0284/README.md"
       ]
     },
     {
@@ -3033,13 +3033,59 @@
     {
       "id": "stage-single-arp-native-window-zip",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-exact-native-window-zip-head"
       ],
       "action": "Validate independent preflight before a bounded single-response familiar DEV parent download. Stage opaque bytes, then separately gate archive integrity, member geometry and scientific use.",
       "artifacts": [
-        "docs/research/experiments/EXP-0285/README.md"
+        "docs/research/experiments/EXP-0287/README.md"
+      ]
+    },
+    {
+      "id": "screen-merger-optical-peak-repeatability",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [],
+      "action": "Measure admitted broadband structure sensitivity to smoothing and channel, with manufactured and independent visual controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0288/README.md"
+      ]
+    },
+    {
+      "id": "compare-eligible-native-choice-distributions",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "measure-held-packed-choice-native-sensitivity"
+      ],
+      "action": "Compare candidate representation of actual eligible classes and q16 against repeated native admission and the controlled common-cap selection. Offline orientation and ordering sensitivity first.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0284/README.md"
+      ]
+    },
+    {
+      "id": "design-bounded-arp-read-timeout-recovery",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "stage-single-arp-native-window-zip"
+      ],
+      "action": "Investigate exact single-response recovery after a pre-header timeout and test strict absolute deadlines offline before independent review.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0287/README.md"
+      ]
+    },
+    {
+      "id": "distinguish-annular-render-and-physical-causes",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "measure-held-packed-choice-native-sensitivity"
+      ],
+      "action": "Compare radial covariance and winding on native optical recovery rasters and isolate the extent attributable to known tile pressure. Use exact scene witness and earlier evidence.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0284/README.md"
       ]
     }
   ]

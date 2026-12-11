@@ -1,0 +1,13 @@
+evidence/held-4038.patch.u32: OK
+evidence/native-meta.u32: OK
+evidence/native-bounds.u32: OK
+evidence/observed-exchange.u32: OK
+fixture.json: OK
+evidence/archived-render-state.json: OK
+evidence/result.json: OK
+evidence/geometry.json: OK
+ordinary-before eb7b5e864432e63e5fe218b78f34648abc200ffa1c77d9548c86124fff61f849 undefined
+selected 4538f9b257f9ee0fdf7e6ec8b8414191a5e99a1fc04dd95f0a3d4fb54aca8e4c {"fullWords":33554432,"outsideDifferences":0,"wrongSelected":0,"revertedDifferences":0,"selectedDifferences":6123,"passed":true}
+selected-repeat 4538f9b257f9ee0fdf7e6ec8b8414191a5e99a1fc04dd95f0a3d4fb54aca8e4c {"fullWords":33554432,"outsideDifferences":0,"wrongSelected":0,"revertedDifferences":0,"selectedDifferences":6814,"passed":true}
+observation-mismatch 90421b010c2e567472c2dcc431a0299ce8f6295182450ec3d32633103335bad8 {"fullWords":33554432,"outsideDifferences":0,"wrongSelected":0,"revertedDifferences":0,"selectedDifferences":0,"passed":true}
+ordinary-after 5bab1fbf8218575f2130475cad8a414d86349330ddaef545351263a3b0dda1b8 undefined
