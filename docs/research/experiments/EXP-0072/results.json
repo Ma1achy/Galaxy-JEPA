@@ -1,0 +1,2591 @@
+{
+  "recipe": {
+    "preset": "spiral",
+    "fixedSeeds": [
+      628,
+      7,
+      941
+    ],
+    "observations": {
+      "presentMode": 2,
+      "surveyPreset": "custom_bands",
+      "distanceMpc": 8.58,
+      "redshiftZ": 0,
+      "bandIds": [
+        "hst.wfc3.f657n",
+        "hst.wfc3.f657n",
+        "hst.acs.f814w"
+      ],
+      "bandWavelengthsUm": [
+        0.6567,
+        0.6567,
+        0.8057
+      ]
+    },
+    "camera": {
+      "mode": "orbit",
+      "inclDeg": 22,
+      "azDeg": 0,
+      "paDeg": 0,
+      "winding": 1,
+      "zoom": 1,
+      "width": 1280,
+      "height": 1280,
+      "baseScale256": 58.32701158731756,
+      "persp": 0,
+      "panGal": [
+        0,
+        0,
+        0
+      ],
+      "autoPersp": false
+    }
+  },
+  "lutSha256": "ddb5af71f0365bb2a4a4870558c5cb54a788ce4fdd0d9ffa9b4ff310d0da087a",
+  "cases": [
+    {
+      "seed": 628,
+      "variant": "baseline",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k"
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2354.134829408876
+        },
+        {
+          "count": 313,
+          "lrAmp": 640.226556661959
+        }
+      ],
+      "macro": {
+        "count": 8951,
+        "sha256": "fe81a7adc35a39df34899b9fcf2c382704535879f52264b7b61eb4a2eedb8645",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4505.328206288861,
+            "continuumF657N": 92352.49974453822,
+            "nebularF657N": 0,
+            "continuumF814W": 139765.97920983285,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 23,
+            "nebularNonzeroCount": 23,
+            "lrAmp": 11995.288124322891,
+            "continuumF657N": 227673.76648330688,
+            "nebularF657N": 89.96430742740631,
+            "continuumF814W": 284069.24182891846,
+            "nebularF814W": 1.867856914177537,
+            "nebularF657NDouble": 89.96430927895992,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              89.96430742740631,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 23
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 746.9298634682782,
+            "continuumF657N": 12561.447928115726,
+            "nebularF657N": 322348.9929461479,
+            "continuumF814W": 9259.770733982325,
+            "nebularF814W": 12600.839730262756,
+            "nebularF657NDouble": 322348.99733545195,
+            "nebularF657NByLogAge": [
+              300389.9394373894,
+              21959.053508758545,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 220,
+            "nebularNonzeroCount": 220,
+            "lrAmp": 2354.4528220063075,
+            "continuumF657N": 42656.591174691916,
+            "nebularF657N": 13128.11136507988,
+            "continuumF814W": 50780.39023132622,
+            "nebularF814W": 486.10986788384616,
+            "nebularF657NDouble": 13128.111410260188,
+            "nebularF657NByLogAge": [
+              6223.187757968903,
+              6891.353042513132,
+              13.570564597845078,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 220
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4575,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "f19e756626da6092bcf589f01986c47933978c67f96b2432ec314f53945653bb",
+          "macroDiffuseDisc": "058c32a7eda3e2884eed287eec8b890fc41dda76116b9e42600ff6f95464ee5e",
+          "macroHii": "265c9b3ce7cd942fdf7338e607500c2bded4c130a5ca48ac173e273555f7398b",
+          "macroYoungCluster": "a4caa2e924759d09e00c1eaeec37c893f61be3e846fc2690d1a3a4a8aa5a185e",
+          "macroDust": "3be427be7c99e7d89c414666fb320c13ecb528bb14a19732fb9f91376a1afa7f"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000956813048,
+            "continuumF657N": 78601.27987681516,
+            "nebularF657N": 0,
+            "continuumF814W": 83213.84752444737,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "9368eb86f05c4a4737d00d2513b63aa58a5b86bbf07ea3075bbb720bf2c9ab42"
+        }
+      },
+      "dynamic": {
+        "exp0067": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "groups": {},
+          "positionHashes": {},
+          "continuumF657N": 0,
+          "nebularF657N": 0,
+          "continuumF814W": 0,
+          "nebularF814W": 0,
+          "capacity": 76000,
+          "weightsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "activeOctreeLevels": 0
+        },
+        "zoom14": {
+          "count": 3114,
+          "sha256": "ee217b3c27724122c243d7c6e924ff03890ea3d334595d53c70f36a21ed00fcf",
+          "groups": {
+            "dynamicPoint": {
+              "count": 2954,
+              "activeCount": 2074,
+              "fNebNonzeroCount": 0,
+              "nebularNonzeroCount": 0,
+              "lrAmp": 3.8756373011173806,
+              "continuumF657N": 72.67382851730122,
+              "nebularF657N": 0,
+              "continuumF814W": 88.84435847429675,
+              "nebularF814W": 0,
+              "nebularF657NDouble": 0,
+              "nebularF657NByLogAge": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {}
+            },
+            "dynamicDust": {
+              "count": 32,
+              "activeCount": 24,
+              "fNebNonzeroCount": 0,
+              "nebularNonzeroCount": 0,
+              "lrAmp": 0,
+              "continuumF657N": 0,
+              "nebularF657N": 0,
+              "continuumF814W": 0,
+              "nebularF814W": 0,
+              "nebularF657NDouble": 0,
+              "nebularF657NByLogAge": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {}
+            },
+            "dynamicHii": {
+              "count": 128,
+              "activeCount": 84,
+              "fNebNonzeroCount": 84,
+              "nebularNonzeroCount": 84,
+              "lrAmp": 0.06859151532754515,
+              "continuumF657N": 1.1576025823852873,
+              "nebularF657N": 30.224606393855993,
+              "continuumF814W": 0.8487524361435348,
+              "nebularF814W": 1.177303728254742,
+              "nebularF657NDouble": 30.224613227680653,
+              "nebularF657NByLogAge": [
+                30.224606393855993,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {
+                "0.9800": 84
+              }
+            }
+          },
+          "positionHashes": {
+            "dynamicPoint": "eca781fb29c2e2fafaa9eee762a77e8c6a2b960c254e886179277626405f8dc0",
+            "dynamicDust": "64427fc6b4f03869001d938ccf921c4bd46f22e43568e5c63953935a7bc8d89f",
+            "dynamicHii": "618d00a16759269c3dd95fb57d3ddbaf090667734f102e6c21924c57f59ec786"
+          },
+          "continuumF657N": 73.83143109968651,
+          "nebularF657N": 30.224606393855993,
+          "continuumF814W": 89.69311091044028,
+          "nebularF814W": 1.177303728254742,
+          "capacity": 76000,
+          "weightsSha256": "dd32b0bdef367484cb0b5390f8250563a2b5889b4c57e32468a8178787c4c3ff",
+          "activeOctreeLevels": 4
+        }
+      },
+      "totalMacro": {
+        "continuumF657N": 375244.30533065274,
+        "nebularF657N": 335567.0686186552,
+        "continuumF814W": 483875.38200405985,
+        "nebularF814W": 13088.81745506078
+      },
+      "totalBase": {
+        "continuumF657N": 78601.27987681516,
+        "nebularF657N": 0,
+        "continuumF814W": 83213.84752444737,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 628,
+      "variant": "noCompactHii",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableHiiNebulae": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2354.134829408876
+        },
+        {
+          "count": 0,
+          "lrAmp": 0
+        }
+      ],
+      "macro": {
+        "count": 8247,
+        "sha256": "ef74597d0d2f51948f95d1ef9f326a7ca9936ef9a8427bd1a331b92f19f285ad",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4709.270021367818,
+            "continuumF657N": 96533.00233442709,
+            "nebularF657N": 0,
+            "continuumF814W": 146092.738864325,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 23,
+            "nebularNonzeroCount": 23,
+            "lrAmp": 12538.276288032532,
+            "continuumF657N": 237979.82709121704,
+            "nebularF657N": 94.03670412302017,
+            "continuumF814W": 296928.14389801025,
+            "nebularF814W": 1.9524089004844427,
+            "nebularF657NDouble": 94.03670574327737,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              94.03670412302017,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 23
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 220,
+            "nebularNonzeroCount": 220,
+            "lrAmp": 2354.4528220063075,
+            "continuumF657N": 42656.591174691916,
+            "nebularF657N": 13128.11136507988,
+            "continuumF814W": 50780.39023132622,
+            "nebularF814W": 486.10986788384616,
+            "nebularF657NDouble": 13128.111410260188,
+            "nebularF657NByLogAge": [
+              6223.187757968903,
+              6891.353042513132,
+              13.570564597845078,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 220
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4575,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "f19e756626da6092bcf589f01986c47933978c67f96b2432ec314f53945653bb",
+          "macroDiffuseDisc": "058c32a7eda3e2884eed287eec8b890fc41dda76116b9e42600ff6f95464ee5e",
+          "macroYoungCluster": "a4caa2e924759d09e00c1eaeec37c893f61be3e846fc2690d1a3a4a8aa5a185e",
+          "macroDust": "3be427be7c99e7d89c414666fb320c13ecb528bb14a19732fb9f91376a1afa7f"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000956813048,
+            "continuumF657N": 78601.27987681516,
+            "nebularF657N": 0,
+            "continuumF814W": 83213.84752444737,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "9368eb86f05c4a4737d00d2513b63aa58a5b86bbf07ea3075bbb720bf2c9ab42"
+        }
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 377169.42060033605,
+        "nebularF657N": 13222.1480692029,
+        "continuumF814W": 493801.27299366146,
+        "nebularF814W": 488.0622767843306
+      },
+      "totalBase": {
+        "continuumF657N": 78601.27987681516,
+        "nebularF657N": 0,
+        "continuumF814W": 83213.84752444737,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 628,
+      "variant": "noClusters",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableStarClusters": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 313,
+          "lrAmp": 640.226556661959
+        }
+      ],
+      "macro": {
+        "count": 7950,
+        "sha256": "58498367f54c35a885be2de58889b7ea3db8f9a2f97042d4fa23984ab6ef68ed",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 5148.188120550476,
+            "continuumF657N": 105530.16778082773,
+            "nebularF657N": 0,
+            "continuumF814W": 159709.0206592232,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 23,
+            "nebularNonzeroCount": 23,
+            "lrAmp": 13706.881074428558,
+            "continuumF657N": 260160.2570991516,
+            "nebularF657N": 102.8012101650238,
+            "continuumF814W": 324602.7328681946,
+            "nebularF814W": 2.1343792658299208,
+            "nebularF657NDouble": 102.80120882724344,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              102.8012101650238,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 23
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 746.9298634682782,
+            "continuumF657N": 12561.447928115726,
+            "nebularF657N": 322348.9929461479,
+            "continuumF814W": 9259.770733982325,
+            "nebularF814W": 12600.839730262756,
+            "nebularF657NDouble": 322348.99733545195,
+            "nebularF657NByLogAge": [
+              300389.9394373894,
+              21959.053508758545,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4575,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "f19e756626da6092bcf589f01986c47933978c67f96b2432ec314f53945653bb",
+          "macroDiffuseDisc": "058c32a7eda3e2884eed287eec8b890fc41dda76116b9e42600ff6f95464ee5e",
+          "macroHii": "265c9b3ce7cd942fdf7338e607500c2bded4c130a5ca48ac173e273555f7398b",
+          "macroDust": "3be427be7c99e7d89c414666fb320c13ecb528bb14a19732fb9f91376a1afa7f"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "ad65e3854678e02cefa419430cc823820cdc7353b85b4e1e109e5a68cc5c0e8e",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000956813048,
+            "continuumF657N": 78601.27987681516,
+            "nebularF657N": 0,
+            "continuumF814W": 83213.84752444737,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "9368eb86f05c4a4737d00d2513b63aa58a5b86bbf07ea3075bbb720bf2c9ab42"
+        }
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 378251.87280809507,
+        "nebularF657N": 322451.79415631294,
+        "continuumF814W": 493571.5242614001,
+        "nebularF814W": 12602.974109528586
+      },
+      "totalBase": {
+        "continuumF657N": 78601.27987681516,
+        "nebularF657N": 0,
+        "continuumF814W": 83213.84752444737,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 628,
+      "variant": "noCamera",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 0,
+      "effectiveParams": {
+        "seed": 628,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableCameraStars": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2882.320101806001
+        },
+        {
+          "count": 313,
+          "lrAmp": 783.8709367552109
+        }
+      ],
+      "macro": {
+        "count": 8951,
+        "sha256": "5921f641e16c0b42b0b006d9d40ddc72f51b37203e5e926f97deb37fb24a51e8",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 5516.165852051694,
+            "continuumF657N": 113073.16167888418,
+            "nebularF657N": 0,
+            "continuumF814W": 171124.5633868724,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 23,
+            "nebularNonzeroCount": 23,
+            "lrAmp": 14686.609967470169,
+            "continuumF657N": 278755.7726135254,
+            "nebularF657N": 110.14914643764496,
+            "continuumF814W": 347804.4136047363,
+            "nebularF814W": 2.2869385899975896,
+            "nebularF657NDouble": 110.14914588917048,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              110.14914643764496,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 23
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 914.5147280590609,
+            "continuumF657N": 15379.796301960945,
+            "nebularF657N": 394672.80339479446,
+            "continuumF814W": 11337.338491812348,
+            "nebularF814W": 15428.026230037212,
+            "nebularF657NDouble": 394672.804625663,
+            "nebularF657NByLogAge": [
+              367786.9087305069,
+              26885.894664287567,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 220,
+            "nebularNonzeroCount": 220,
+            "lrAmp": 2882.7094460185617,
+            "continuumF657N": 52227.23404023051,
+            "nebularF657N": 16073.599000662565,
+            "continuumF814W": 62173.72850129008,
+            "nebularF814W": 595.175861960277,
+            "nebularF657NDouble": 16073.599002100496,
+            "nebularF657NByLogAge": [
+              7619.4527378082275,
+              8437.530938953161,
+              16.615323901176453,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 220
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4575,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "f19e756626da6092bcf589f01986c47933978c67f96b2432ec314f53945653bb",
+          "macroDiffuseDisc": "058c32a7eda3e2884eed287eec8b890fc41dda76116b9e42600ff6f95464ee5e",
+          "macroHii": "265c9b3ce7cd942fdf7338e607500c2bded4c130a5ca48ac173e273555f7398b",
+          "macroYoungCluster": "a4caa2e924759d09e00c1eaeec37c893f61be3e846fc2690d1a3a4a8aa5a185e",
+          "macroDust": "3be427be7c99e7d89c414666fb320c13ecb528bb14a19732fb9f91376a1afa7f"
+        }
+      },
+      "base": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "groups": {},
+        "positionHashes": {}
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 459435.964634601,
+        "nebularF657N": 410856.5515418947,
+        "continuumF814W": 592440.0439847112,
+        "nebularF814W": 16025.489030587487
+      },
+      "totalBase": {
+        "continuumF657N": 0,
+        "nebularF657N": 0,
+        "continuumF814W": 0,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "baseline",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 7,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k"
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2354.231744542747
+        },
+        {
+          "count": 295,
+          "lrAmp": 633.3374587402567
+        }
+      ],
+      "macro": {
+        "count": 8951,
+        "sha256": "7ce3b697d9bebb45ebb6c48cebf0965d8976d0c0d020a8a09c28002b3eb0f4ed",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4505.328206467675,
+            "continuumF657N": 92322.62926686183,
+            "nebularF657N": 0,
+            "continuumF814W": 139585.9699286744,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 11995.288101911545,
+            "continuumF657N": 227312.86450958252,
+            "nebularF657N": 54.086921751499176,
+            "continuumF814W": 283522.2553024292,
+            "nebularF814W": 1.021992564201355,
+            "nebularF657NDouble": 54.08692198013214,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              54.086921751499176,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 746.9298637799802,
+            "continuumF657N": 12558.17210367322,
+            "nebularF657N": 310976.4270039201,
+            "continuumF814W": 9254.295454819687,
+            "nebularF814W": 12174.42794288788,
+            "nebularF657NDouble": 310976.4292283441,
+            "nebularF657NByLogAge": [
+              292659.83778101206,
+              18316.58922290802,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 243,
+            "nebularNonzeroCount": 243,
+            "lrAmp": 2354.452837066725,
+            "continuumF657N": 42448.52131587267,
+            "nebularF657N": 18670.92117100954,
+            "continuumF814W": 49684.456914424896,
+            "nebularF814W": 692.7760904729366,
+            "nebularF657NDouble": 18670.921397349968,
+            "nebularF657NByLogAge": [
+              7254.922397613525,
+              11393.68379098177,
+              22.314982414245605,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 243
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4579,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "30e19feb4bc37fcee84ea9ad8d75017387df0d9da149d4ef79e314df8080b47b",
+          "macroDiffuseDisc": "fbe9063fe2ac11937ff42f557552aa90ff6f5c89036d136cee6c45adc8d26e53",
+          "macroHii": "29262f171e21940e7d702f7418481b0651994017dd4b10394f251ecf2f6dec93",
+          "macroYoungCluster": "4eceee713d710a0af02a8d0a749c1c8773687f47b1cc498eb73fc9f21e12116b",
+          "macroDust": "b74d0b227e0bd01fbaf53a58e0cf8acdbcd90fb8aa9e6b0ae8865664f66d7b5a"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000944315223,
+            "continuumF657N": 78544.49369397946,
+            "nebularF657N": 0,
+            "continuumF814W": 83153.80878785253,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "8f7bc3f55fd6fb9ec8700496e455094c49e8f281adc9679d5465753d4a8d3c9d"
+        }
+      },
+      "dynamic": {
+        "exp0067": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "groups": {},
+          "positionHashes": {},
+          "continuumF657N": 0,
+          "nebularF657N": 0,
+          "continuumF814W": 0,
+          "nebularF814W": 0,
+          "capacity": 76000,
+          "weightsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "activeOctreeLevels": 0
+        },
+        "zoom14": {
+          "count": 3189,
+          "sha256": "11c81a668658a312d3c96fd6c4f1e3220275c03e418c3c6e3689a304a2c6abe1",
+          "groups": {
+            "dynamicPoint": {
+              "count": 3051,
+              "activeCount": 2151,
+              "fNebNonzeroCount": 0,
+              "nebularNonzeroCount": 0,
+              "lrAmp": 4.0314687576365476,
+              "continuumF657N": 76.14759079844823,
+              "nebularF657N": 0,
+              "continuumF814W": 94.65475530899815,
+              "nebularF814W": 0,
+              "nebularF657NDouble": 0,
+              "nebularF657NByLogAge": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {}
+            },
+            "dynamicDust": {
+              "count": 32,
+              "activeCount": 23,
+              "fNebNonzeroCount": 0,
+              "nebularNonzeroCount": 0,
+              "lrAmp": 0,
+              "continuumF657N": 0,
+              "nebularF657N": 0,
+              "continuumF814W": 0,
+              "nebularF814W": 0,
+              "nebularF657NDouble": 0,
+              "nebularF657NByLogAge": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {}
+            },
+            "dynamicHii": {
+              "count": 106,
+              "activeCount": 69,
+              "fNebNonzeroCount": 69,
+              "nebularNonzeroCount": 69,
+              "lrAmp": 0.05887077639073368,
+              "continuumF657N": 0.9934135936391613,
+              "nebularF657N": 25.412533076829277,
+              "continuumF814W": 0.7283098757370681,
+              "nebularF814W": 0.9889995860303316,
+              "nebularF657NDouble": 25.41255020267749,
+              "nebularF657NByLogAge": [
+                25.412533076829277,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {
+                "0.9800": 69
+              }
+            }
+          },
+          "positionHashes": {
+            "dynamicPoint": "04a7e4dc4d099feec5ad9ee6417b08aaaadbf9ce6f76f7d1253e97e44d8d4a2c",
+            "dynamicDust": "7adb2cba8d4d60fae95bc3f69f28484f9b5804f0e04a67f536ed1bda4558a7b1",
+            "dynamicHii": "4c7288553cb11320eb5cc30028b33f54e13a1fcb5d053aeb4561020dafdce6e5"
+          },
+          "continuumF657N": 77.1410043920874,
+          "nebularF657N": 25.412533076829277,
+          "continuumF814W": 95.38306518473522,
+          "nebularF814W": 0.9889995860303316,
+          "capacity": 76000,
+          "weightsSha256": "60d51b608bbd2233f2360b70264e9f7c95b75423fee87c8800e50f27f4ac49a7",
+          "activeOctreeLevels": 4
+        }
+      },
+      "totalMacro": {
+        "continuumF657N": 374642.18719599023,
+        "nebularF657N": 329701.4350966811,
+        "continuumF814W": 482046.9776003482,
+        "nebularF814W": 12868.226025925018
+      },
+      "totalBase": {
+        "continuumF657N": 78544.49369397946,
+        "nebularF657N": 0,
+        "continuumF814W": 83153.80878785253,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "noCompactHii",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 7,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableHiiNebulae": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2354.231744542747
+        },
+        {
+          "count": 0,
+          "lrAmp": 0
+        }
+      ],
+      "macro": {
+        "count": 8247,
+        "sha256": "bc6c6ea7b82c133cf0d88ee1820e16374b1f9fd29fa7d19ee7121d5bcc59bf15",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4709.270022321492,
+            "continuumF657N": 96501.77992803976,
+            "nebularF657N": 0,
+            "continuumF814W": 145904.5807985291,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 12538.276278972626,
+            "continuumF657N": 237602.5876159668,
+            "nebularF657N": 56.53526395559311,
+            "continuumF814W": 296356.39737319946,
+            "nebularF814W": 1.0682548731565475,
+            "nebularF657NDouble": 56.535263790118194,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              56.53526395559311,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 243,
+            "nebularNonzeroCount": 243,
+            "lrAmp": 2354.452837066725,
+            "continuumF657N": 42448.52131587267,
+            "nebularF657N": 18670.92117100954,
+            "continuumF814W": 49684.456914424896,
+            "nebularF814W": 692.7760904729366,
+            "nebularF657NDouble": 18670.921397349968,
+            "nebularF657NByLogAge": [
+              7254.922397613525,
+              11393.68379098177,
+              22.314982414245605,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 243
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4579,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "30e19feb4bc37fcee84ea9ad8d75017387df0d9da149d4ef79e314df8080b47b",
+          "macroDiffuseDisc": "fbe9063fe2ac11937ff42f557552aa90ff6f5c89036d136cee6c45adc8d26e53",
+          "macroYoungCluster": "4eceee713d710a0af02a8d0a749c1c8773687f47b1cc498eb73fc9f21e12116b",
+          "macroDust": "b74d0b227e0bd01fbaf53a58e0cf8acdbcd90fb8aa9e6b0ae8865664f66d7b5a"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000944315223,
+            "continuumF657N": 78544.49369397946,
+            "nebularF657N": 0,
+            "continuumF814W": 83153.80878785253,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "8f7bc3f55fd6fb9ec8700496e455094c49e8f281adc9679d5465753d4a8d3c9d"
+        }
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 376552.8888598792,
+        "nebularF657N": 18727.456434965134,
+        "continuumF814W": 491945.43508615345,
+        "nebularF814W": 693.8443453460932
+      },
+      "totalBase": {
+        "continuumF657N": 78544.49369397946,
+        "nebularF657N": 0,
+        "continuumF814W": 83153.80878785253,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "noClusters",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 7,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableStarClusters": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 295,
+          "lrAmp": 633.3374587402567
+        }
+      ],
+      "macro": {
+        "count": 7950,
+        "sha256": "231381892f81f4951df766e34360d87d2fbe4bbdc69a0081700c0e8a7bf2676e",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 5148.188120252453,
+            "continuumF657N": 105496.03521628305,
+            "nebularF657N": 0,
+            "continuumF814W": 159503.32564236224,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 13706.881063222885,
+            "continuumF657N": 259747.85836791992,
+            "nebularF657N": 61.80451840162277,
+            "continuumF814W": 323977.6980628967,
+            "nebularF814W": 1.1678193984553218,
+            "nebularF657NDouble": 61.804518059986535,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              61.80451840162277,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 746.9298637799802,
+            "continuumF657N": 12558.17210367322,
+            "nebularF657N": 310976.4270039201,
+            "continuumF814W": 9254.295454819687,
+            "nebularF814W": 12174.42794288788,
+            "nebularF657NDouble": 310976.4292283441,
+            "nebularF657NByLogAge": [
+              292659.83778101206,
+              18316.58922290802,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4579,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "30e19feb4bc37fcee84ea9ad8d75017387df0d9da149d4ef79e314df8080b47b",
+          "macroDiffuseDisc": "fbe9063fe2ac11937ff42f557552aa90ff6f5c89036d136cee6c45adc8d26e53",
+          "macroHii": "29262f171e21940e7d702f7418481b0651994017dd4b10394f251ecf2f6dec93",
+          "macroDust": "b74d0b227e0bd01fbaf53a58e0cf8acdbcd90fb8aa9e6b0ae8865664f66d7b5a"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "60933a3f69561293af30187d7e7af5d50f95ed0863abc90d20846104cd79dbff",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000944315223,
+            "continuumF657N": 78544.49369397946,
+            "nebularF657N": 0,
+            "continuumF814W": 83153.80878785253,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "8f7bc3f55fd6fb9ec8700496e455094c49e8f281adc9679d5465753d4a8d3c9d"
+        }
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 377802.0656878762,
+        "nebularF657N": 311038.2315223217,
+        "continuumF814W": 492735.31916007865,
+        "nebularF814W": 12175.595762286335
+      },
+      "totalBase": {
+        "continuumF657N": 78544.49369397946,
+        "nebularF657N": 0,
+        "continuumF814W": 83153.80878785253,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "noCamera",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 0,
+      "effectiveParams": {
+        "seed": 7,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableCameraStars": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2882.4387612961164
+        },
+        {
+          "count": 295,
+          "lrAmp": 775.4361669302299
+        }
+      ],
+      "macro": {
+        "count": 8951,
+        "sha256": "0ebd62fbbc379b928fbb36b5bde80473f32fb4028945b449be3f072ea0f6b86a",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 5516.165849548299,
+            "continuumF657N": 113036.58934840932,
+            "nebularF657N": 0,
+            "continuumF814W": 170904.16617389023,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 14686.610033035278,
+            "continuumF657N": 278313.89848327637,
+            "nebularF657N": 66.22212839126587,
+            "continuumF814W": 347134.705039978,
+            "nebularF814W": 1.2512918151915073,
+            "nebularF657NDouble": 66.22212973785906,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              66.22212839126587,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 914.5147205774556,
+            "continuumF657N": 15375.785340246744,
+            "nebularF657N": 380748.62957957387,
+            "continuumF814W": 11330.634726236574,
+            "nebularF814W": 14905.942524883896,
+            "nebularF657NDouble": 380748.62980341795,
+            "nebularF657NByLogAge": [
+              358322.44026759267,
+              22426.1893119812,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 243,
+            "nebularNonzeroCount": 243,
+            "lrAmp": 2882.7094595991075,
+            "continuumF657N": 51972.480484604836,
+            "nebularF657N": 22860.020974099636,
+            "continuumF814W": 60831.90623438358,
+            "nebularF814W": 848.2107420582324,
+            "nebularF657NDouble": 22860.021148321463,
+            "nebularF657NByLogAge": [
+              8882.672607421875,
+              13950.026684701443,
+              27.32168197631836,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 243
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4579,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "30e19feb4bc37fcee84ea9ad8d75017387df0d9da149d4ef79e314df8080b47b",
+          "macroDiffuseDisc": "fbe9063fe2ac11937ff42f557552aa90ff6f5c89036d136cee6c45adc8d26e53",
+          "macroHii": "29262f171e21940e7d702f7418481b0651994017dd4b10394f251ecf2f6dec93",
+          "macroYoungCluster": "4eceee713d710a0af02a8d0a749c1c8773687f47b1cc498eb73fc9f21e12116b",
+          "macroDust": "b74d0b227e0bd01fbaf53a58e0cf8acdbcd90fb8aa9e6b0ae8865664f66d7b5a"
+        }
+      },
+      "base": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "groups": {},
+        "positionHashes": {}
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 458698.7536565373,
+        "nebularF657N": 403674.8726820648,
+        "continuumF814W": 590201.4121744884,
+        "nebularF814W": 15755.40455875732
+      },
+      "totalBase": {
+        "continuumF657N": 0,
+        "nebularF657N": 0,
+        "continuumF814W": 0,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 941,
+      "variant": "baseline",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 941,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k"
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2353.6392210582594
+        },
+        {
+          "count": 294,
+          "lrAmp": 625.882596933646
+        }
+      ],
+      "macro": {
+        "count": 8951,
+        "sha256": "525c4e68b535272ba68da432f27fbb87d14353224d30ec25907c00a4d576515f",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4505.328204917954,
+            "continuumF657N": 92360.95217335597,
+            "nebularF657N": 0,
+            "continuumF814W": 139796.5515288636,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 11995.288183927536,
+            "continuumF657N": 227616.47862243652,
+            "nebularF657N": 24.306796848773956,
+            "continuumF814W": 283785.87686538696,
+            "nebularF814W": 0.4522903710603714,
+            "nebularF657NDouble": 24.30679656858173,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              24.306796848773956,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 746.9298661544453,
+            "continuumF657N": 12565.842477295548,
+            "nebularF657N": 312251.5924975276,
+            "continuumF814W": 9254.339909959584,
+            "nebularF814W": 12202.704388387501,
+            "nebularF657NDouble": 312251.5932353138,
+            "nebularF657NByLogAge": [
+              282918.56400841475,
+              29333.028489112854,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 242,
+            "nebularNonzeroCount": 242,
+            "lrAmp": 2354.4528362713754,
+            "continuumF657N": 42444.06178800762,
+            "nebularF657N": 19204.933292627335,
+            "continuumF814W": 49590.150800690055,
+            "nebularF814W": 713.3443561317399,
+            "nebularF657NDouble": 19204.933324507605,
+            "nebularF657NByLogAge": [
+              8483.137825876474,
+              10712.302172273397,
+              9.493294477462769,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 242
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4578,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "a41543c77012a3c736f62016acccb4923f45f1c10d00944e9a862eec474f217c",
+          "macroDiffuseDisc": "9dc86f5099f9b9f54d4921f989dc6caa0357ae21e3040d87d65eb202d9d159fe",
+          "macroHii": "b14c0f94d3add77f299615d2b7710c40e8399601febcf42ebb816a0bed1948d3",
+          "macroYoungCluster": "8b7e977a86e7852be0d1e914e9cbc9cb7b698f9a7ff3f69b91e8afe8fb9be053",
+          "macroDust": "d46f98a69d03970a07d729b9219821412c1f64b30690e90b39612aebbdd9a638"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000947559951,
+            "continuumF657N": 78419.45641676895,
+            "nebularF657N": 0,
+            "continuumF814W": 82070.74067525752,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "802059de1550f3540d6ccebda60ea1083e3eb1e409141305aaf617e63106ba79"
+        }
+      },
+      "dynamic": {
+        "exp0067": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "groups": {},
+          "positionHashes": {},
+          "continuumF657N": 0,
+          "nebularF657N": 0,
+          "continuumF814W": 0,
+          "nebularF814W": 0,
+          "capacity": 76000,
+          "weightsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "activeOctreeLevels": 0
+        },
+        "zoom14": {
+          "count": 3105,
+          "sha256": "cff378ebd63cf3e31a3f0a00731ceb608b641faae8788b21f6fe419de73e51ff",
+          "groups": {
+            "dynamicPoint": {
+              "count": 2961,
+              "activeCount": 2062,
+              "fNebNonzeroCount": 0,
+              "nebularNonzeroCount": 0,
+              "lrAmp": 3.791669748616181,
+              "continuumF657N": 71.21999084714244,
+              "nebularF657N": 0,
+              "continuumF814W": 87.42433590112486,
+              "nebularF814W": 0,
+              "nebularF657NDouble": 0,
+              "nebularF657NByLogAge": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {}
+            },
+            "dynamicDust": {
+              "count": 32,
+              "activeCount": 26,
+              "fNebNonzeroCount": 0,
+              "nebularNonzeroCount": 0,
+              "lrAmp": 0,
+              "continuumF657N": 0,
+              "nebularF657N": 0,
+              "continuumF814W": 0,
+              "nebularF814W": 0,
+              "nebularF657NDouble": 0,
+              "nebularF657NByLogAge": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {}
+            },
+            "dynamicHii": {
+              "count": 112,
+              "activeCount": 68,
+              "fNebNonzeroCount": 68,
+              "nebularNonzeroCount": 68,
+              "lrAmp": 0.052313756561190417,
+              "continuumF657N": 0.8817295466781445,
+              "nebularF657N": 23.44837615860115,
+              "continuumF814W": 0.6480863459164681,
+              "nebularF814W": 0.9167659563854187,
+              "nebularF657NDouble": 23.448286145678363,
+              "nebularF657NByLogAge": [
+                23.44837615860115,
+                0,
+                0,
+                0
+              ],
+              "effectiveFNebValues": {
+                "0.9800": 68
+              }
+            }
+          },
+          "positionHashes": {
+            "dynamicPoint": "a219998338da12fb34964f5809b81eb73096f3575f275b04d45e196bc7453bbb",
+            "dynamicDust": "1194e7cdd6c22262825d6f94f086df43f7c13ded3e8ed92ef2c0113ac9d4e21c",
+            "dynamicHii": "ab485d960ec0ed043a1d0ee6a951cb9e92859461146306d93ac44ff673998e3a"
+          },
+          "continuumF657N": 72.10172039382059,
+          "nebularF657N": 23.44837615860115,
+          "continuumF814W": 88.07242224704133,
+          "nebularF814W": 0.9167659563854187,
+          "capacity": 76000,
+          "weightsSha256": "fd169ac770a8f18dc3db5810a0c47ad449240345b86134b8a82c906560bcac64",
+          "activeOctreeLevels": 4
+        }
+      },
+      "totalMacro": {
+        "continuumF657N": 374987.33506109565,
+        "nebularF657N": 331480.8325870037,
+        "continuumF814W": 482426.9191049002,
+        "nebularF814W": 12916.501034890302
+      },
+      "totalBase": {
+        "continuumF657N": 78419.45641676895,
+        "nebularF657N": 0,
+        "continuumF814W": 82070.74067525752,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 941,
+      "variant": "noCompactHii",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 941,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableHiiNebulae": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2353.6392210582594
+        },
+        {
+          "count": 0,
+          "lrAmp": 0
+        }
+      ],
+      "macro": {
+        "count": 8247,
+        "sha256": "2976ddff31644d423be3f1bc6565876574cb2a5cf89d4f6c1470b52f4099f249",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4709.2700167782605,
+            "continuumF657N": 96541.83710653707,
+            "nebularF657N": 0,
+            "continuumF814W": 146124.69535961002,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 12538.276300668716,
+            "continuumF657N": 237919.9446144104,
+            "nebularF657N": 25.407087326049805,
+            "continuumF814W": 296631.95067977905,
+            "nebularF814W": 0.4727640887722373,
+            "nebularF657NDouble": 25.407087167719144,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              25.407087326049805,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 242,
+            "nebularNonzeroCount": 242,
+            "lrAmp": 2354.4528362713754,
+            "continuumF657N": 42444.06178800762,
+            "nebularF657N": 19204.933292627335,
+            "continuumF814W": 49590.150800690055,
+            "nebularF814W": 713.3443561317399,
+            "nebularF657NDouble": 19204.933324507605,
+            "nebularF657NByLogAge": [
+              8483.137825876474,
+              10712.302172273397,
+              9.493294477462769,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 242
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4578,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "a41543c77012a3c736f62016acccb4923f45f1c10d00944e9a862eec474f217c",
+          "macroDiffuseDisc": "9dc86f5099f9b9f54d4921f989dc6caa0357ae21e3040d87d65eb202d9d159fe",
+          "macroYoungCluster": "8b7e977a86e7852be0d1e914e9cbc9cb7b698f9a7ff3f69b91e8afe8fb9be053",
+          "macroDust": "d46f98a69d03970a07d729b9219821412c1f64b30690e90b39612aebbdd9a638"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000947559951,
+            "continuumF657N": 78419.45641676895,
+            "nebularF657N": 0,
+            "continuumF814W": 82070.74067525752,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "802059de1550f3540d6ccebda60ea1083e3eb1e409141305aaf617e63106ba79"
+        }
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 376905.8435089551,
+        "nebularF657N": 19230.340379953384,
+        "continuumF814W": 492346.7968400791,
+        "nebularF814W": 713.8171202205122
+      },
+      "totalBase": {
+        "continuumF657N": 78419.45641676895,
+        "nebularF657N": 0,
+        "continuumF814W": 82070.74067525752,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 941,
+      "variant": "noClusters",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 4398.00094708015,
+      "effectiveParams": {
+        "seed": 941,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableStarClusters": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 294,
+          "lrAmp": 625.882596933646
+        }
+      ],
+      "macro": {
+        "count": 7950,
+        "sha256": "a26cc144e6c6ded10ec9b41a117bc2de63ca913bab2b6ce277bb82e839d345ae",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 5148.188117272221,
+            "continuumF657N": 105539.8265084736,
+            "nebularF657N": 0,
+            "continuumF814W": 159743.95512081683,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 13706.881035327911,
+            "continuumF657N": 260094.79247283936,
+            "nebularF657N": 27.77510356903076,
+            "continuumF814W": 324278.93255996704,
+            "nebularF814W": 0.5168271269649267,
+            "nebularF657NDouble": 27.77510328273405,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              27.77510356903076,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 746.9298661544453,
+            "continuumF657N": 12565.842477295548,
+            "nebularF657N": 312251.5924975276,
+            "continuumF814W": 9254.339909959584,
+            "nebularF814W": 12202.704388387501,
+            "nebularF657NDouble": 312251.5932353138,
+            "nebularF657NByLogAge": [
+              282918.56400841475,
+              29333.028489112854,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4578,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "a41543c77012a3c736f62016acccb4923f45f1c10d00944e9a862eec474f217c",
+          "macroDiffuseDisc": "9dc86f5099f9b9f54d4921f989dc6caa0357ae21e3040d87d65eb202d9d159fe",
+          "macroHii": "b14c0f94d3add77f299615d2b7710c40e8399601febcf42ebb816a0bed1948d3",
+          "macroDust": "d46f98a69d03970a07d729b9219821412c1f64b30690e90b39612aebbdd9a638"
+        }
+      },
+      "base": {
+        "count": 26000,
+        "sha256": "0c3c760fed3cebac638fbab000d4de312a0cc15a040637ec1485f8f8261d6d6e",
+        "groups": {
+          "basePoint": {
+            "count": 26000,
+            "activeCount": 26000,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 4398.000947559951,
+            "continuumF657N": 78419.45641676895,
+            "nebularF657N": 0,
+            "continuumF814W": 82070.74067525752,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "basePoint": "802059de1550f3540d6ccebda60ea1083e3eb1e409141305aaf617e63106ba79"
+        }
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 378200.4614586085,
+        "nebularF657N": 312279.36760109663,
+        "continuumF814W": 493277.22759074345,
+        "nebularF814W": 12203.221215514466
+      },
+      "totalBase": {
+        "continuumF657N": 78419.45641676895,
+        "nebularF657N": 0,
+        "continuumF814W": 82070.74067525752,
+        "nebularF814W": 0
+      }
+    },
+    {
+      "seed": 941,
+      "variant": "noCamera",
+      "totalLrModel": 24000,
+      "resolvedStarLrAllocated": 0,
+      "effectiveParams": {
+        "seed": 941,
+        "nStellar": 8400,
+        "nDustEmit": 4600,
+        "nFgStars": 0,
+        "bulge": 0.2,
+        "bulgeSize": 0.28,
+        "bulgeFlat": 0.78,
+        "sersicN": 2.1,
+        "thick": 0.1,
+        "halo": 0.05,
+        "arms": 2,
+        "pitchDeg": 17.5,
+        "armStrength": 0.86,
+        "armWidth": 0.28,
+        "flocc": 0.24,
+        "bar": 0.12,
+        "barLen": 0.55,
+        "barAngleDeg": 22,
+        "ring": 0,
+        "ringR": 1.05,
+        "nRings": 1,
+        "dust": 0.74,
+        "knots": 0.84,
+        "intrinsicLum1e6LsunR": 24000,
+        "photometricLit": true,
+        "scaffoldOnly": false,
+        "unrestricted": false,
+        "qualityTier": "desktop_96k",
+        "enableCameraStars": false
+      },
+      "anchorsByKind": [
+        {
+          "count": 0,
+          "lrAmp": 0
+        },
+        {
+          "count": 1000,
+          "lrAmp": 2881.713296327506
+        },
+        {
+          "count": 294,
+          "lrAmp": 766.3086956516311
+        }
+      ],
+      "macro": {
+        "count": 8951,
+        "sha256": "782ad82da1dabb5e9854a691a266abd7dc7b0298205ddbff42c0bb5d543ec19a",
+        "groups": {
+          "macroOtherDiffuse": {
+            "count": 446,
+            "activeCount": 446,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 5516.1658477601595,
+            "continuumF657N": 113083.51047763601,
+            "nebularF657N": 0,
+            "continuumF814W": 171161.9951915294,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          },
+          "macroDiffuseDisc": {
+            "count": 2200,
+            "activeCount": 2200,
+            "fNebNonzeroCount": 13,
+            "nebularNonzeroCount": 13,
+            "lrAmp": 14686.609942913055,
+            "continuumF657N": 278685.6292953491,
+            "nebularF657N": 29.760389983654022,
+            "continuumF814W": 347457.4694595337,
+            "nebularF814W": 0.5537684708833694,
+            "nebularF657NDouble": 29.760389281084315,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              29.760389983654022,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.2200": 13
+            }
+          },
+          "macroHii": {
+            "count": 704,
+            "activeCount": 704,
+            "fNebNonzeroCount": 704,
+            "nebularNonzeroCount": 704,
+            "lrAmp": 914.5147237065248,
+            "continuumF657N": 15385.17667593807,
+            "nebularF657N": 382309.89565110207,
+            "continuumF814W": 11330.689106971025,
+            "nebularF814W": 14940.563123561442,
+            "nebularF657NDouble": 382309.89652090496,
+            "nebularF657NByLogAge": [
+              346395.56459879875,
+              35914.331052303314,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.9600": 704
+            }
+          },
+          "macroYoungCluster": {
+            "count": 1001,
+            "activeCount": 1001,
+            "fNebNonzeroCount": 242,
+            "nebularNonzeroCount": 242,
+            "lrAmp": 2882.7094533257186,
+            "continuumF657N": 51967.02027077973,
+            "nebularF657N": 23513.846371352673,
+            "continuumF814W": 60716.44096171111,
+            "nebularF814W": 873.3937963056378,
+            "nebularF657NDouble": 23513.8465942187,
+            "nebularF657NByLogAge": [
+              10386.45626360178,
+              13115.766850113869,
+              11.623257637023926,
+              0
+            ],
+            "effectiveFNebValues": {
+              "0.1600": 242
+            }
+          },
+          "macroDust": {
+            "count": 4600,
+            "activeCount": 4578,
+            "fNebNonzeroCount": 0,
+            "nebularNonzeroCount": 0,
+            "lrAmp": 0,
+            "continuumF657N": 0,
+            "nebularF657N": 0,
+            "continuumF814W": 0,
+            "nebularF814W": 0,
+            "nebularF657NDouble": 0,
+            "nebularF657NByLogAge": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "effectiveFNebValues": {}
+          }
+        },
+        "positionHashes": {
+          "macroOtherDiffuse": "a41543c77012a3c736f62016acccb4923f45f1c10d00944e9a862eec474f217c",
+          "macroDiffuseDisc": "9dc86f5099f9b9f54d4921f989dc6caa0357ae21e3040d87d65eb202d9d159fe",
+          "macroHii": "b14c0f94d3add77f299615d2b7710c40e8399601febcf42ebb816a0bed1948d3",
+          "macroYoungCluster": "8b7e977a86e7852be0d1e914e9cbc9cb7b698f9a7ff3f69b91e8afe8fb9be053",
+          "macroDust": "d46f98a69d03970a07d729b9219821412c1f64b30690e90b39612aebbdd9a638"
+        }
+      },
+      "base": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "groups": {},
+        "positionHashes": {}
+      },
+      "dynamic": {},
+      "totalMacro": {
+        "continuumF657N": 459121.33671970293,
+        "nebularF657N": 405853.5024124384,
+        "continuumF814W": 590666.5947197452,
+        "nebularF814W": 15814.510688337963
+      },
+      "totalBase": {
+        "continuumF657N": 0,
+        "nebularF657N": 0,
+        "continuumF814W": 0,
+        "nebularF814W": 0
+      }
+    }
+  ]
+}

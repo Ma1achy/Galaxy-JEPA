@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0071",
+  "experiment": "EXP-0074",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -637,13 +637,79 @@
     {
       "id": "validate-diffuse-tile-support-in-motion",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "benchmark-diffuse-tile-support"
       ],
       "action": "Benchmark the same predicate on the frozen 90-frame motion path with explicit weak perspective controls and exact keyframe buffers.",
       "artifacts": [
-        "docs/research/experiments/EXP-0068.md"
+        "docs/research/experiments/EXP-0068.md",
+        "docs/research/experiments/EXP-0071.md"
+      ]
+    },
+    {
+      "id": "audit-nebular-source-budget",
+      "role": "gas-dynamics",
+      "status": "done",
+      "after": [
+        "test-diffuse-ionization-response"
+      ],
+      "action": "Attribute pre-raster F657N flux to production source groups and record the missing ionizing photon ownership.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0072.md"
+      ]
+    },
+    {
+      "id": "check-3d-ionizing-receiver",
+      "role": "radiative-transfer",
+      "status": "done",
+      "after": [
+        "test-diffuse-ionization-response"
+      ],
+      "action": "Verify a manufactured ordered gas and dust absorption ledger with analytic and 3D receiver checks.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0073.md"
+      ]
+    },
+    {
+      "id": "deterministic-pressure-repair",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "validate-diffuse-tile-support-in-motion"
+      ],
+      "action": "Compare a sparse deterministic tile repair with stock on CPU references before isolated GPU parity and motion benchmarking.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0071.md"
+      ]
+    },
+    {
+      "id": "derive-ionizing-source-lookup",
+      "role": "stellar-populations",
+      "status": "pending",
+      "after": [
+        "audit-nebular-source-budget",
+        "check-3d-ionizing-receiver"
+      ],
+      "action": "Verify the original FSPS continuum source and evaluate whether its grid supports a dimensionally auditable ionizing yield per r-band luminosity.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0072.md",
+        "docs/research/experiments/EXP-0073.md"
+      ]
+    },
+    {
+      "id": "diagnose-annular-arm-coherence",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "measure-m51-arm-tracer-width",
+        "check-spiral-offset-window"
+      ],
+      "action": "Test radial confinement and arm winding on intrinsic and observed maps with common beam and coverage. Use fresh spiral strata and preserve edge-on lane controls.",
+      "artifacts": [
+        "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
+        "docs/research/experiments/EXP-0065.md",
+        "docs/research/experiments/EXP-0067.md"
       ]
     }
   ]

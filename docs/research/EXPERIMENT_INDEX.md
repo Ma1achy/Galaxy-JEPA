@@ -70,6 +70,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0068 | RQ-07. Diffuse whole-tile support rejection. | Untimed audit finds zero hit rejections; exact native buffers and output. Localised static speed-ups with slower centre. |
 | EXP-0069 | RQ-03, RQ-04. Leakage-motivated diffuse profile sensitivity. | A positive conserving redistribution broadens line profiles and decreases contrast but remains a projected diagnostic. |
 | EXP-0070 | RQ-03. Arm peak window sensitivity. | Relative median arm locations are stable when the peak search widens from ±13° to ±20°. |
+| EXP-0071 | RQ-09. Guarded diffuse support under camera motion. | Weak-perspective outputs are exact. Stock motion admission is nondeterministic under pressure and late GPU percentiles regress. Rejected for promotion. [Report](experiments/EXP-0071.md) |
+| EXP-0072 | RQ-03, RQ-04. Source-resolved nebular budget. | Compact H II supplies 94.20–96.06% of pre-raster nebular F657N. Diffuse disc sheets supply 0.0073–0.0268%. CPU census only. [Report](experiments/EXP-0072.md) |
+| EXP-0073 | RQ-04. Three-dimensional ionizing photon ledger. | Conserving manufactured absorption and escape reference. Centred Gaussian budget agrees with the closed form to 5.55e-17. Diagnostic. [Report](experiments/EXP-0073.md) |
 
 ## Other negative or invalid results from the takeover
 
