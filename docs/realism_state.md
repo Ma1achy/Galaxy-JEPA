@@ -21,6 +21,8 @@ A clean-context agent independently recovered the portable checkpoint and replay
 
 [EXP-0332 and its follow-ups](research/experiments/EXP-0332/README.md) establish an exact raster census and an eligible dust-aspect staging candidate. Its first timing attempt stops on held-input provenance before measurement. [EXP-0339](research/experiments/EXP-0339/README.md) acquires independent on-sky M51 optical data and rejects aperture-robust narrowband excess. The spectral LUT still needs a matched independent flux measurement.
 
+The [canonical S6 replay and fresh native performance baseline](research/experiments/EXP-0324/README.md#exp-0367-canonical-s6-coverage-and-fresh-performance-baseline) retain the complete 90-frame stock series. S6 p95 is 0.232894 against 0.12. Even setting all eight entries touched by the two held windows to zero leaves p95 0.190693. Zero of six full performance budgets pass. The [ordered emission-only raster candidate](research/experiments/EXP-0332/README.md#exp-0368-ordered-emission-only-run-candidate) preserves exact native output and slows both held S5 passes. Native S5 opacity and detail investigations continue from the [same-frame readback](research/experiments/EXP-0329/README.md#exp-0366-native-pre-display-optical-effect-at-s5-centre). The [second GZ2 cohort](research/experiments/EXP-0331/README.md#exp-0363-an-independent-six-pair-optical-dev-control) qualifies six independent DEV pairs for a future CPU-only diagnostic.
+
 ## Setup checklist (do these before any tuning, in order)
 - [x] Research notes (one file per topic under docs/realism_research/)
 - [x] Reference library + manifest (DEV / HOLDOUT splits per category)

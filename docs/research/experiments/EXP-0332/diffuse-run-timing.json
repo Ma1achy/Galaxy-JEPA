@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "rawTimestampSha256": "213e7c52411ae0c298972d4d07e4ed620cf63a8ceabfcd0fd4a20fd1fe23abac",
+  "rows": 64,
+  "field": "Serialized held native WebGPU raster computing pass",
+  "views": [
+    {
+      "valid": true,
+      "pairedDeltasMs": [
+        1.2731055,
+        3.2523045,
+        4.1488325,
+        3.5003635,
+        0.4253885,
+        3.028516,
+        2.9352265,
+        3.464177
+      ],
+      "medianPairedDeltaMs": 3.14041025,
+      "medianStockMs": 75.96391375,
+      "medianCandidateMs": 78.4432405,
+      "candidateFasterBlocks": 0,
+      "ties": 0,
+      "minPairedDeltaMs": 0.4253885,
+      "maxPairedDeltaMs": 4.1488325,
+      "id": "s5_towards_galactic_centre"
+    },
+    {
+      "valid": true,
+      "pairedDeltasMs": [
+        4.551577,
+        3.850149,
+        3.344783,
+        3.9460855,
+        2.7774155,
+        1.137087,
+        6.7143765,
+        2.5109825
+      ],
+      "medianPairedDeltaMs": 3.597466,
+      "medianStockMs": 117.83315025,
+      "medianCandidateMs": 121.560895,
+      "candidateFasterBlocks": 0,
+      "ties": 0,
+      "minPairedDeltaMs": 1.137087,
+      "maxPairedDeltaMs": 6.7143765,
+      "id": "s5_inside_arm_nebula_pillars"
+    }
+  ]
+}
