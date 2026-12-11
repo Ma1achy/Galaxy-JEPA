@@ -1,0 +1,34 @@
+{
+  "cases": 190465,
+  "failures": {
+    "control": 31805,
+    "proposed": 0
+  },
+  "examples": [
+    {
+      "input": 0.124999,
+      "control": 11264,
+      "proposed": 12288
+    },
+    {
+      "input": 0.249999,
+      "control": 13312,
+      "proposed": 13312
+    },
+    {
+      "input": 1.9999,
+      "control": 15360,
+      "proposed": 16384
+    },
+    {
+      "input": 1.00048828125,
+      "control": 15361,
+      "proposed": 15360
+    },
+    {
+      "input": 2.9802322387695312e-8,
+      "control": 1,
+      "proposed": 0
+    }
+  ]
+}

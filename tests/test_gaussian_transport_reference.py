@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import struct
 
 import numpy as np
 import pytest
@@ -14,6 +15,7 @@ from tools.realism_loop.gaussian_transport_reference import (
     mixed_emission_transmission,
     projected_gaussian_taper_moments,
 )
+from tools.realism_loop.point_column_audit import audit_point_columns
 
 
 @pytest.mark.unit
@@ -91,6 +93,29 @@ def test_central_source_in_gaussian_dust_first_interaction_matches_half_chords()
     np.testing.assert_allclose(escaped, np.exp(-np.array([5.0, 1.0, 1.0])))
     np.testing.assert_allclose(absorbed[:, 0], 0.75 * (1.0 - escaped))
     np.testing.assert_allclose(scattered[:, 0], 0.25 * (1.0 - escaped))
+
+
+@pytest.mark.unit
+def test_point_column_audit_distinguishes_packed_depth_and_render_order() -> None:
+    cloud = {
+        "centre": [0.0, 0.0, 0.0], "scale": [0.5, 0.4, 0.1],
+        "quaternion": [0.0, 0.0, 0.0, 1.0],
+        "tauV0Bits": int.from_bytes(struct.pack("<e", 0.5), "little"),
+    }
+    k = np.array([2.0, 1.0, 0.25])
+    clear = np.array([10.0, 2.0, 0.1])
+    transmission = np.exp(-0.5 * k)
+    result = audit_point_columns({
+        "rasterMode": "physical", "bands": ["FUV", "g", "test"], "kExt": k,
+        "cases": [{
+            "view": "aligned", "scene": "two coincident clouds", "depth": 0,
+            "towardObserver": [0.0, 0.0, 1.0], "materials": [cloud, cloud],
+            "position": [0.0, 0.0, 0.0], "clear": clear,
+            "forward": clear * transmission, "reversed": clear,
+        }],
+    })
+    np.testing.assert_allclose(result["cases"][0]["expected"], transmission, rtol=1e-13)
+    np.testing.assert_allclose(result["overall"]["maxOrderDelta"], 1.0 - transmission)
 
 
 @pytest.mark.unit

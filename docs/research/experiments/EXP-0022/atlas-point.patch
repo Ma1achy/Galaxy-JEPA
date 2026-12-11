@@ -1,0 +1,211 @@
+diff --git a/web/src/photometric/renderer.ts b/web/src/photometric/renderer.ts
+--- a/web/src/photometric/renderer.ts
++++ b/web/src/photometric/renderer.ts
+@@ -280,7 +280,7 @@
+   camera: CameraState;
+   obs: ObsState;
+   /** Opt into the full-scene tiled transport approximations without the observation sky. */
+-  rasterMode?: 'physical';
++  rasterMode?: 'physical' | 'physical-atlas-point';
+ }
+
+ /** The raster stage reads tiled transport before extra scattering and sky composition. */
+@@ -1228,6 +1228,7 @@
+     numTiles: number,
+     showCritCaustics = false,
+     linearStage: LinearSceneStage = 'scene',
++    fixtureAtlasPoint = false,
+   ): void {
+     if (!this.device || !this.obsBuf || !this.bandLutBuf || !this.skyExtraBuf || !this.volUniformBuf) {
+       return;
+@@ -1256,7 +1257,17 @@
+     const lensSky = compileLensAndSkyUniforms(params, effCamera, obs, showCritCaustics);
+     this.device.queue.writeBuffer(this.skyExtraBuf, 0, lensSky.extraUniformF32);
+
+-    if (obs.presentMode >= 1 && this.currentData) {
++    if (fixtureAtlasPoint) {
++      // Keep the manufactured atlas independent of the current viewer scene.
++      const volume = this.zeroVolUniform.slice();
++      volume[15] = 1 / 4.6;
++      volume[19] = 1 / 1.85;
++      volume[20] = 1 / 1.65;
++      volume[21] = 1 / (0.58 * 1.85);
++      volume[22] = 1.85;
++      volume[23] = 2 * 1.85 / EXT_VOL_NX;
++      this.device.queue.writeBuffer(this.volUniformBuf, 0, volume);
++    } else if (obs.presentMode >= 1 && this.currentData) {
+       const volBytes = this.volCompiler.compile(
+         params,
+         this.currentData.structureCtx,
+@@ -1308,7 +1319,7 @@
+     u32[61] = params.seed >>> 0;
+     u32[62] = obs.presentMode >>> 0;
+     // The last word selects display debug output or the mode-2 readback stage.
+-    u32[63] = obs.presentMode === 2 && linearStage === 'raster' ? 1 : dbgMode >>> 0;
++    u32[63] = fixtureAtlasPoint ? 2 : obs.presentMode === 2 && linearStage === 'raster' ? 1 : dbgMode >>> 0;
+
+     this.device.queue.writeBuffer(this.obsBuf, 0, this.obsBytes);
+     this.updateCameraOpticsAndAutoExposure(effCamera, obs, compiledLut.displayGain);
+@@ -2465,6 +2476,11 @@
+   }
+
+   async renderFixtureLinearReadback(fix: ParityFixtureInput, seed = 7): Promise<Float32Array> {
++    const fixtureAtlasPoint = fix.rasterMode === 'physical-atlas-point';
++    if (fixtureAtlasPoint && (fix.numSplats < 1 || fix.numSplats > 8 ||
++        fix.camera.mode === 'fly' || fix.camera.persp !== 0)) {
++      throw new RangeError('Atlas point fixture requires one to eight splats and an orthographic camera');
++    }
+     if (!this.device || !this.cullCountPipe || !this.rasterTilesPipe || !this.skyLinearPipe) {
+       throw new Error('WebGPU device not initialised for linear parity readback');
+     }
+@@ -2491,7 +2507,7 @@
+     const dummyParams = { seed } as ProceduralGalaxyParams;
+     const linearObs: ObsState = {
+       ...fix.obs,
+-      presentMode: fix.rasterMode === 'physical' ? 2 : 0,
++      presentMode: fix.rasterMode === 'physical' || fixtureAtlasPoint ? 2 : 0,
+       displayPsfSigmaPx: 0,
+       enableDeepField: false,
+       enableMilkyWayStars: false,
+@@ -2508,6 +2524,8 @@
+       tilesY,
+       numTiles,
+       false,
++      'scene',
++      fixtureAtlasPoint,
+     );
+
+     const readBytes = w * h * 16;
+@@ -2527,7 +2545,7 @@
+       halfH,
+       w,
+       h,
+-      false,
++      fixtureAtlasPoint && linearObs.enableDust,
+       false,
+       false,
+       false,
+diff --git a/web/src/shaders/photometric/tile-cull-count.wgsl b/web/src/shaders/photometric/tile-cull-count.wgsl
+--- a/web/src/shaders/photometric/tile-cull-count.wgsl
++++ b/web/src/shaders/photometric/tile-cull-count.wgsl
+@@ -52,13 +52,21 @@
+   return depth13 | ((h & 0xffffu) << 13u);
+ }
+
+-// 6-Point Gauss-Legendre 3D Line-of-Sight Dust Transmittance T_los(eye -> pos_star) through Dual-Cascade t_ext3d.
++// Stratified 5+2+2 point quadrature through the dual-cascade extinction atlas.
+ // Clipped analytically to Cascade-0 dust AABB so stars in front of the galaxy dust volume do ZERO 3D texture taps!
+-fn march_star_los_transmittance_3d(pos_gal: vec3<f32>) -> vec3<f32> {
++fn march_star_los_transmittance_3d(pos_gal: vec3<f32>, fixture_ortho: bool) -> vec3<f32> {
+   if (obs.flux_cfg.w < 0.5 || obs.counts_pad.z == 0u || u_vol.casc0_center.w <= 1e-5) {
+     return vec3<f32>(1.0);
+   }
+-  let eye_gal = camera_eye_world_3d(obs);
++  let e0_xy = 1.0 / max(u_vol.casc0_center.w, 1e-5);
++  let e0_z = 1.0 / max(u_vol.casc_z_cfg.x, 1e-5);
++  let box_half = vec3<f32>(e0_xy, e0_xy, e0_z);
++  var eye_gal = camera_eye_world_3d(obs);
++  if (fixture_ortho) {
++    // Start the parallel ray outside the AABB for any orthographic fixture inclination.
++    let span = length(pos_gal - u_vol.casc0_center.xyz) + length(box_half);
++    eye_gal = pos_gal + normalize(obs.cam_r2.xyz) * span;
++  }
+   let to_star = pos_gal - eye_gal;
+   let d_star = length(to_star);
+   if (d_star <= 1e-5) {
+@@ -66,10 +74,8 @@
+   }
+   let dir = to_star / d_star;
+
+-  let e0_xy = 1.0 / max(u_vol.casc0_center.w, 1e-5);
+-  let e0_z = 1.0 / max(u_vol.casc_z_cfg.x, 1e-5);
+-  let b_min = u_vol.casc0_center.xyz - vec3<f32>(e0_xy, e0_xy, e0_z);
+-  let b_max = u_vol.casc0_center.xyz + vec3<f32>(e0_xy, e0_xy, e0_z);
++  let b_min = u_vol.casc0_center.xyz - box_half;
++  let b_max = u_vol.casc0_center.xyz + box_half;
+
+   let inv_d = vec3<f32>(
+     1.0 / select(min(dir.x, -1e-6), max(dir.x, 1e-6), dir.x >= 0.0),
+@@ -84,7 +90,6 @@
+     return vec3<f32>(1.0);
+   }
+
+-  let span = t_exit - t_enter;
+   // Midplane-stratified quadrature: analytically intersect the thin dust disc slab |z - z0| <= 0.20 h_R
+   // and evaluate 5 midpoint-inclusive nodes (including u = 0.5 right through z = 0!) so thin dust lanes are NEVER straddled!
+   let z0 = u_vol.casc0_center.z;
+@@ -421,7 +426,7 @@
+       let sp_lo = select(select(34.0, 6.0, is_agn_point), 12.0, is_fg_star);
+       let sp_hi = select(select(96.0, 17.0, is_agn_point), 38.0, is_fg_star);
+       if (pre_peak > sp_lo) {
+-        let t_los_star = march_star_los_transmittance_3d(pos);
++        let t_los_star = march_star_los_transmittance_3d(pos, false);
+         let disp_rgb = disp_pre * t_los_star;
+         let app_peak = max(disp_rgb.x, max(disp_rgb.y, disp_rgb.z));
+         if (app_peak > sp_lo) {
+@@ -455,12 +460,16 @@
+     let is_single_s = (utx0_s == utx1_s) && (uty0_s == uty1_s);
+     let single_bit_s = select(0u, 1u << 23u, is_single_s);
+     let arch_flags_s = ARCHETYPE_POINT_STAR | ((flags & 0x7fffu) << 8u) | single_bit_s;
++    var projected_point_flux = star_tot_flux_2d;
++    if (present_mode == 2u && obs.counts_pad.w == 2u) {
++      projected_point_flux *= march_star_los_transmittance_3d(pos, true);
++    }
+     proj_prims[idx] = TileProjectedPrim(
+       vec4<f32>(cx_px_s, cy_px_s, inv_sqrt2_sig_s, ext_s * ext_s),
+       vec4<f32>(0.0),
+       vec4<f32>(0.0),
+       vec4<f32>(0.0),
+-      vec4<f32>(star_tot_flux_2d, bitcast<f32>(arch_flags_s)),
++      vec4<f32>(projected_point_flux, bitcast<f32>(arch_flags_s)),
+     );
+
+     let depth13_s = encode_view_depth13(select(mu_v.z, depth_sort_s, is_pinhole), is_pinhole, is_fg_2d);
+@@ -832,7 +841,7 @@
+       let c_thresh_hi = select(105.0, 28.0, is_ssc);
+       let compact_w = smoothstep(8.5, 2.2, diam_px);
+       if (pre_tot_peak * compact_w > c_thresh_lo) {
+-        let t_los_c = march_star_los_transmittance_3d(pos);
++        let t_los_c = march_star_los_transmittance_3d(pos, false);
+         let disp_tot_post = disp_tot_pre * t_los_c;
+         let post_tot_peak = max(disp_tot_post.x, max(disp_tot_post.y, disp_tot_post.z)) * compact_w;
+         if (post_tot_peak > c_thresh_lo) {
+diff --git a/web/src/shaders/photometric/tile-radiative-raster.wgsl b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+--- a/web/src/shaders/photometric/tile-radiative-raster.wgsl
++++ b/web/src/shaders/photometric/tile-radiative-raster.wgsl
+@@ -205,11 +205,14 @@
+   var accum_tau_v: f32 = 0.0;
+   var overdraw: f32 = 0.0;
+
++  // An independently attenuated fixture point must survive both medium early-outs.
++  let fixture_atlas_point = present_mode == 2u && obs.counts_pad.w == 2u;
+   let opaque_thresh = select(1.5e-3, 1.0e-2, present_mode == 1u);
+   var base: u32 = 0u;
+   while (base < tile_cnt) {
+     let batch_len = min(CHUNK_SIZE, tile_cnt - base);
+-    let pixel_alive = inside && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) > opaque_thresh;
++    let pixel_alive = inside && (fixture_atlas_point ||
++      max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) > opaque_thresh);
+     if (pixel_alive) {
+       atomicStore(&sh_any_alive, 1u);
+     }
+@@ -289,7 +292,8 @@
+     let px_i = i32(px);
+     if (pixel_alive) {
+       for (var k: u32 = 0u; k < batch_len; k = k + 1u) {
+-        if (is_full_scene && max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) < opaque_thresh) {
++        if (is_full_scene && !fixture_atlas_point &&
++            max(trans_rgb.x, max(trans_rgb.y, trans_rgb.z)) < opaque_thresh) {
+           break;
+         }
+         // Read ONLY 8-byte `sh_aabb_arch[k]` before touching payload arrays!
+@@ -315,7 +319,8 @@
+               let is_single_s = (arch_word & (1u << 23u)) != 0u;
+               let s_mult = select(1.0, tile_mult.y, is_single_s);
+               let env_s = max(px_frac_x * px_frac_y, 0.0);
+-              accum_rgb = accum_rgb + trans_rgb * (fq_s.xyz * (env_s * s_mult));
++              let core_trans = select(trans_rgb, vec3<f32>(1.0), fixture_atlas_point);
++              accum_rgb = accum_rgb + core_trans * (fq_s.xyz * (env_s * s_mult));
+               overdraw = overdraw + 1.0;
+             }
+           }

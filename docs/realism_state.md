@@ -5,6 +5,8 @@ Last updated: 2026-12-10 | Iteration: 15 | Last milestone: none
 
 Iteration 16 is under evaluation. The accepted science baseline remains Iteration 15 at `37d8abb`. The [experiment index](research/EXPERIMENT_INDEX.md), [scale-dependent protocol](research/SCALE_DEPENDENT_VALIDATION.md) and [workflow checkpoint](../.agent/state/current.json) describe current evidence and next actions. The verified `2a1c4fd` integrates the viewer redesign in [EXP-0020](research/experiments/EXP-0020.md). The current scientific failure modes include an S5 native detail shortfall and S6 flux discontinuities. [EXP-0018](research/experiments/EXP-0018.md) validates an isolated analytic point–cloud case for transport follow-up.
 
+The current checkpoint also records the broader point-column and tile capacity controls, the rejected optical dust-spur refinement and the independently verified CPU binary16 repair. [EXP-0022](research/experiments/EXP-0022.md), [EXP-0023](research/experiments/EXP-0023.md), [EXP-0024](research/experiments/EXP-0024.md), [EXP-0025](research/experiments/EXP-0025.md)
+
 ## Setup checklist (do these before any tuning, in order)
 - [x] Research notes (one file per topic under docs/realism_research/)
 - [x] Reference library + manifest (DEV / HOLDOUT splits per category)

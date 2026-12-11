@@ -425,20 +425,26 @@ const _CONV_BUF = new ArrayBuffer(4);
 const _CONV_F32 = new Float32Array(_CONV_BUF);
 const _CONV_U32 = new Uint32Array(_CONV_BUF);
 
-/** Float32 -> IEEE-754 float16 (uint16) matching WGSL pack2x16float (zero heap allocations!). */
+/** Float32 to IEEE-754 binary16 with round-to-nearest, ties-to-even. */
 export function f32ToF16Bits(val: number): number {
   _CONV_F32[0] = val;
   const x = _CONV_U32[0] ?? 0;
   const sign = (x >>> 16) & 0x8000;
-  const exp = ((x >>> 23) & 0xff) - 127 + 15;
+  const exp32 = (x >>> 23) & 0xff;
+  const exp = exp32 - 127 + 15;
   const mant = x & 0x7fffff;
-  if (exp <= 0) {
-    if (exp < -10) return sign;
-    const m = (mant | 0x800000) >>> (1 - exp);
-    return sign | ((m + 0x1000) >>> 13);
-  }
+  if (exp32 === 255) return sign | (mant ? 0x7e00 : 0x7c00);
   if (exp >= 31) return sign | 0x7c00;
-  return sign | (exp << 10) | ((mant + 0x1000) >>> 13);
+  if (exp < -10) return sign;
+  if (exp <= 0) {
+    const sig = mant | 0x800000;
+    const shift = 14 - exp;
+    const bias = (1 << (shift - 1)) - 1;
+    return sign | ((sig + bias + ((sig >>> shift) & 1)) >>> shift);
+  }
+  const roundedMant = (mant + 0x0fff + ((mant >>> 13) & 1)) >>> 13;
+  // When rounding yields 0x400, the carry increments the exponent.
+  return sign | ((exp << 10) + roundedMant);
 }
 
 /** Pack two floats into a float32 bit-pattern matching WGSL pack2x16float (zero heap allocations!). */

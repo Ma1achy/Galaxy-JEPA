@@ -25,6 +25,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0019 | RQ-03, RQ-08. Diffuse merger centre correction. | At epoch 1 the luminosity in strongly inward-biased centres drops from 14.4–16.1% to 0.75–0.84%. In actual native images, texture changes around the annulus, while the broad ring and peripheral ovals persist. Keep isolated. |
 | EXP-0020 | RQ-08, RQ-09. Single-panel viewer redesign. | Reuses render entry points and separates scene, observation, navigation and diagnostics. Independent desktop/mobile screenshots and browser input tests guide the interaction improvements. |
 | EXP-0021 | RQ-03, RQ-06. Compact old diffuse stellar disc sensitivity. | Moves 6.59–10.45 percentage points of intrinsic r-band light inside R=1 across three seeds, with exact packed non-position data. Native light changes are broad. S5 gradient remains below its floor, and independent images show no fine-structure improvement. Reject as an S5 fix. |
+| EXP-0022 | RQ-04, RQ-09. Orthographic and fly point-cloud matrix. | The existing atlas removes order dependence. Dense integration leaves a large thin-cloud bias. Narrow depth improves thin clouds and degrades broad clouds. The native analytic WebGPU fixture agrees with independent finite rays within 2.74e-7. |
+| EXP-0023 | RQ-09. Pressure-only tile histogram. | Eight GPU cases match the CPU oracle and retain membership across reversed invocation order. Underfill and cross-tile rejection remain. Full renderer time and flux are unmeasured. |
+| EXP-0024 | RQ-03, RQ-04. Per-spur optical-depth sensitivity. | Steeper and flat treatments preserve per-spur budgets. Neither repairs S5 detail. Two split-screened GLIMPSE science bands are available for future resolved DEV comparisons. |
+| EXP-0025 | RQ-04, RQ-09. Binary16 input encoding. | Corrects hundreds of physical-field halving errors in the writer assay. Exact boundary checks, 12 native views, eight GPU parity scenes and paired S6 evidence. Engineering repair only. |
 
 ## Other negative or invalid results from the takeover
 

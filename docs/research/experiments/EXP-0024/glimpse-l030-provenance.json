@@ -1,0 +1,101 @@
+{
+  "state": "DEV projected morphology development only",
+  "parent_uid": "s5_mw_twomass_mw_plane_l030_bp00",
+  "split_checks": {
+    "manifest.json": {
+      "sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "min_bounding_circle_separation_arcsec": 46441.438184150815,
+      "coordinate_records_checked": 2151
+    },
+    "manifest_iter13_extended.json": {
+      "sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "min_bounding_circle_separation_arcsec": 235360.02668641545,
+      "coordinate_records_checked": 129
+    }
+  },
+  "products": {
+    "I1": {
+      "source_url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_PBzkkp_3245205/Cutouts/281.521642_-2.609142_eq.v0001/results/IRAC1_0.6ResMos/0001_281.52164000_-2.60914000_GLM_03050+0000_mosaic_I1.fits",
+      "bytes": 656640,
+      "sha256": "537c715b254faba560d469bc3035d1300abafe20028cf4f488d4c95aa40a1241",
+      "mosaic": "GLM_03050+0000_mosaic_I1.fits",
+      "shape": [
+        402,
+        402
+      ],
+      "units": "MJy/sr",
+      "channel": 1,
+      "sampling_arcsec": [
+        0.5999999939999999,
+        0.5999999939999999
+      ],
+      "icrs_corners_deg": [
+        [
+          281.56663809453346,
+          -2.5945494827663356
+        ],
+        [
+          281.53602478023384,
+          -2.65416314108929
+        ],
+        [
+          281.47634892847276,
+          -2.6235797865939987
+        ],
+        [
+          281.5069643272909,
+          -2.5639675784315044
+        ]
+      ],
+      "max_parent_separation_deg": 0.04749445945232235,
+      "finite_fraction": 1.0
+    },
+    "I4": {
+      "source_url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_PBzkkp_3245205/Cutouts/281.521642_-2.609142_eq.v0001/results/IRAC4_0.6ResMos/0001_281.52164000_-2.60914000_GLM_03050+0000_mosaic_I4.fits",
+      "bytes": 656640,
+      "sha256": "8041ba4c5bedf16379ab19b3c3e1e573da57385ae60a170e4437f0ebdc570b74",
+      "mosaic": "GLM_03050+0000_mosaic_I4.fits",
+      "shape": [
+        402,
+        402
+      ],
+      "units": "MJy/sr",
+      "channel": 4,
+      "sampling_arcsec": [
+        0.5999999939999999,
+        0.5999999939999999
+      ],
+      "icrs_corners_deg": [
+        [
+          281.56663809453346,
+          -2.5945494827663356
+        ],
+        [
+          281.53602478023384,
+          -2.65416314108929
+        ],
+        [
+          281.47634892847276,
+          -2.6235797865939987
+        ],
+        [
+          281.5069643272909,
+          -2.5639675784315044
+        ]
+      ],
+      "max_parent_separation_deg": 0.04749445945232235,
+      "finite_fraction": 1.0
+    }
+  },
+  "bands_um": [
+    3.6,
+    8.0
+  ],
+  "site": "https://irsa.ipac.caltech.edu/data/SPITZER/GLIMPSE/",
+  "cutout_service": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts",
+  "limitations": [
+    "Coverage maps and local PSFs are not verified",
+    "Projection has no foreground distance assignment",
+    "IRAC 8 \u00b5m traces emission, not a calibrated extinction or CO column"
+  ]
+}

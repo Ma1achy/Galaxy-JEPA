@@ -1,0 +1,3 @@
+f1ab32de72bf8798b12dc82daa135bc1d7ea09b400a2e155f9cb62f4279314f9 web/src/photometric/renderer.ts
+69e7a8c59024a355b4f2363cd6573afa03c163f75322cb524887f72cae84a08e web/src/shaders/photometric/tile-cull-count.wgsl
+b2d4a21147137717f3df9416d964140032adc8959d32caa01838d65c8e6f99c8 web/src/shaders/photometric/tile-radiative-raster.wgsl

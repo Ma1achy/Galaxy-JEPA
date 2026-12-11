@@ -1,0 +1,105 @@
+--- a/web/src/photometric/subsystems/fractal-dust.ts
++++ b/web/src/photometric/subsystems/fractal-dust.ts
+@@ -1,7 +1,7 @@
+ import { randF32 } from '../../rosse-core/rng';
+ import { STREAM_PHOTO_DUST, STREAM_PHOTO_VARIATION } from '../../rosse-core/streams';
+ import { evaluateDynamicalMerger, isDynamicalMergerEnabled } from '../sim/merger-sim';
+-import { SplatArchetype, SplatComponent } from '../types';
++import { packHalf2x16AsF32, SplatArchetype, SplatComponent } from '../types';
+ import {
+   barHook,
+   barTipRadius,
+@@ -28,6 +28,22 @@
+ let dustF32 = new Float32Array(0);
+ const DUST_STRIDE = 17;
+
++const referencePack = new Float32Array(1);
++const referenceBits = new Uint32Array(referencePack.buffer);
++
++function decodeReferenceTau(tau: number): number {
++  referencePack[0] = packHalf2x16AsF32(tau, 0);
++  const word = referenceBits[0]! & 0xffff;
++  const exponent = (word >>> 10) & 31;
++  const fraction = word & 1023;
++  return exponent === 0 ? fraction * 2 ** -24 : (1 + fraction / 1024) * 2 ** (exponent - 15);
++}
++
++function roundTauToRepresentableHalf(tau: number): number {
++  const halfStep = 2 ** (Math.max(-14, Math.floor(Math.log2(tau))) - 10);
++  return Math.round(tau / halfStep) * halfStep;
++}
++
+ function ensureDustScratch(n: number): Float32Array {
+   if (n > dustScratchCap) {
+     dustScratchCap = Math.max(n, 8192);
+@@ -112,6 +128,16 @@
+   };
+
+   const scratch = ensureDustScratch(nMaxPool);
++  // Sensitivity test for narrow spurs rooted in the primary lane of a regular spiral.
++  const testSpurColumn = !dynMerger && ctx.armsEff === 2 && ctx.spurs.length > 0
++    && p.armStrength >= 0.5 && ctx.wEllip < 0.2 && p.bar <= 0.2 && (p.ring ?? 0) <= 1e-3
++    && (p.irregularMode ?? 0) <= 1e-3 && (p.clumpVdi ?? 0) <= 1e-3 && (p.lopsidedM1 ?? 0) <= 1e-3
++    && (p.ramPressure ?? 0) <= 1e-3 && (p.polarRing ?? 0) <= 1e-3
++    && (p.mergerSep ?? 0) <= 1e-3 && (p.collisionalRing ?? 0) <= 1e-3;
++  const spurGroups = testSpurColumn ? new Int32Array(nActive) : null;
++  const spurRatios = testSpurColumn ? new Float64Array(nActive) : null;
++  const baselineSpurColumns = testSpurColumn ? new Float64Array(ctx.spurs.length + 1) : null;
++  const candidateSpurColumns = testSpurColumn ? new Float64Array(ctx.spurs.length + 1) : null;
+   let irWMaxSum = 0.0;
+
+   for (let i = 0; i < nMaxPool; i++) {
+@@ -140,6 +166,7 @@
+     let logUmin = 0.2;
+     let gammaPdr = 0.08;
+     let detail = 1.28;
++    let spurGroup = 0;
+
+     if (dynMerger) {
+       // KDK Collisional Sticky-Gas Shock Lanes & Self-Gravitating TDG Dust Filaments (zero hardcoded 2D parabola!):
+@@ -513,6 +540,7 @@
+           detail = 1.44;
+         } else if (isSpur) {
+           const sIdx = i % ctx.spurs.length;
++          spurGroup = sIdx + 1;
+           const sp = ctx.spurs[sIdx]!;
+           const pt = evalSpurPoint(ctx, sIdx, u1, 0.0);
+           const phiDisc = 2.0 * Math.PI * u2;
+@@ -720,6 +748,19 @@
+     if (i < nActive) {
+       const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
+       irWMaxSum += entrance * irWeight;
++      if (spurGroup > 0 && spurGroups && spurRatios && baselineSpurColumns && candidateSpurColumns) {
++        // Keep the old intrinsic IR emission and normalize only cold opacity.
++        // The normal column integrates to 2π tauV sx sy for a planar Gaussian.
++        const baselineTau = decodeReferenceTau(entrance * Math.fround(tauV0));
++        const column = baselineTau * Math.fround(sx) * Math.fround(sy);
++        const oldTaper = 1.0 - 0.48 * Math.pow(u1, 1.25);
++        const newTaper = 1.0;
++        const ratio = newTaper / oldTaper;
++        spurGroups[i] = spurGroup;
++        spurRatios[i] = ratio;
++        baselineSpurColumns[spurGroup] = baselineSpurColumns[spurGroup]! + column;
++        candidateSpurColumns[spurGroup] = candidateSpurColumns[spurGroup]! + column * ratio;
++      }
+       const o = i * DUST_STRIDE;
+       scratch[o + 0] = x;
+       scratch[o + 1] = y;
+@@ -747,7 +788,16 @@
+     const entrance = exactBudgetMode ? 1.0 : Math.min(Math.max(nEff - i, 0.0), 1.0);
+     const irWeight = scratch[o + 11] ?? 0;
+     const irBolLum = entrance * ((absorbedBolLum1e6Lsun * irWeight) / denom);
+-    const tauEff = entrance * (scratch[o + 10] ?? 0);
++    const spurGroup = spurGroups?.[i] ?? 0;
++    const baselineColumn = baselineSpurColumns?.[spurGroup] ?? 0;
++    const candidateColumn = candidateSpurColumns?.[spurGroup] ?? 0;
++    const opacityScale = baselineColumn > 0 && candidateColumn > 0
++      ? (spurRatios?.[i] ?? 1) * baselineColumn / candidateColumn
++      : 1;
++    const oldTau = entrance * (scratch[o + 10] ?? 0);
++    // Feeding an exactly representable half prevents the existing packer's
++    // mantissa carry at an exponent boundary from losing a candidate bit.
++    const tauEff = opacityScale === 1 ? oldTau : roundTauToRepresentableHalf(decodeReferenceTau(oldTau) * opacityScale);
+     writer.emit({
+       x: scratch[o + 0] ?? 0,
+       y: scratch[o + 1] ?? 0,

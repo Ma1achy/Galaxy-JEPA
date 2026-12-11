@@ -2451,6 +2451,9 @@ export class PhotometricGalaxyRenderer {
   }
 
   async renderFixtureLinearReadback(fix: ParityFixtureInput, seed = 7): Promise<Float32Array> {
+    if (fix.rasterMode !== undefined && fix.rasterMode !== 'physical') {
+      throw new RangeError(`Unsupported fixture raster mode: ${fix.rasterMode}`);
+    }
     if (!this.device || !this.cullCountPipe || !this.rasterTilesPipe || !this.skyLinearPipe) {
       throw new Error('WebGPU device not initialised for linear parity readback');
     }

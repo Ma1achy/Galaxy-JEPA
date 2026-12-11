@@ -1,0 +1,198 @@
+{
+  "executed": "CPU oracle + WGSL reflection",
+  "sourceSha256": "74d63d45d627da99cf48582a4fea47822e04299527c2b878e38b5c0a30fd7dfc",
+  "fixtures": [
+    {
+      "name": "cap-one-arrival",
+      "budgets": [
+        1,
+        0
+      ],
+      "localRetained": [
+        1,
+        0
+      ],
+      "coherentRetained": [
+        1
+      ],
+      "stockEligible": [
+        2,
+        0
+      ],
+      "coherentPackedSha256": [
+        "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2"
+      ]
+    },
+    {
+      "name": "protected-crossing-all-or-none",
+      "budgets": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "localRetained": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "coherentRetained": [
+        0,
+        1
+      ],
+      "stockEligible": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "coherentPackedSha256": [
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fe0cd5545ca1296d70bcecee5821b36c25ba5f50f9a86307e11801566d22f1f2"
+      ]
+    },
+    {
+      "name": "cap-one-mixed-priority",
+      "budgets": [
+        1,
+        0
+      ],
+      "localRetained": [
+        1,
+        0
+      ],
+      "coherentRetained": [
+        1
+      ],
+      "stockEligible": [
+        1,
+        0
+      ],
+      "coherentPackedSha256": [
+        "507877a693716ce6d0c70fe8b02f9b969a8c9b85426136400037982bec9871b9"
+      ]
+    },
+    {
+      "name": "unsaturated-mixed-pools",
+      "budgets": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "localRetained": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "coherentRetained": [
+        2,
+        2
+      ],
+      "stockEligible": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "coherentPackedSha256": [
+        "6f5bc891ffc37f23ab742c8a6cb6278108286fe504aca6d57a9437420fc23d0f",
+        "d69df7e58da0f001c3697e81e30fbb924234097c975e75c0cf87c8a6fd7449ae"
+      ]
+    },
+    {
+      "name": "multi-slot-crossing-with-local-loose-neighbor",
+      "budgets": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "localRetained": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "coherentRetained": [
+        3,
+        2
+      ],
+      "stockEligible": [
+        4,
+        0,
+        3,
+        0
+      ],
+      "coherentPackedSha256": [
+        "84328e780149b91a780c7adea93eae5c220ce375fff50cbac7b1a141cbd0f3ef",
+        "5433e23ec5abc0be59db85a91000c5ee3de226ae2f6ad2e6258a727aeaf9b1c7"
+      ]
+    },
+    {
+      "name": "mixed-pool-pressure",
+      "budgets": [
+        3072,
+        1024
+      ],
+      "localRetained": [
+        3005,
+        996
+      ],
+      "coherentRetained": [
+        4001
+      ],
+      "stockEligible": [
+        3047,
+        1046
+      ],
+      "coherentPackedSha256": [
+        "1e4f314db0ea38d833467e35e6e15672476df9866adc6fd1fdfa2eea25df49e5"
+      ]
+    },
+    {
+      "name": "maximum-index-pressure",
+      "budgets": [
+        4096,
+        0
+      ],
+      "localRetained": [
+        4054,
+        0
+      ],
+      "coherentRetained": [
+        4054
+      ],
+      "stockEligible": [
+        32919,
+        0
+      ],
+      "coherentPackedSha256": [
+        "a222b38a4435c8f5fead2abbb0a9fc4d46f4e2eece1472f0b1f0199dfdf5672a"
+      ]
+    },
+    {
+      "name": "equal-rank-boundary-underfill",
+      "budgets": [
+        32,
+        0
+      ],
+      "localRetained": [
+        0,
+        0
+      ],
+      "coherentRetained": [
+        0
+      ],
+      "stockEligible": [
+        120,
+        0
+      ],
+      "coherentPackedSha256": [
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    }
+  ]
+}
