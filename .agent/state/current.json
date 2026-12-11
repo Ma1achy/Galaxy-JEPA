@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0035",
+  "experiment": "EXP-0039",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -292,7 +292,8 @@
       "after": [],
       "action": "Recover independently evidenced camera and scene configurations for the seven immutable user PNG captures if companion state exists. Preserve future exact setting sidecars in the existing capture workflow and keep seed-only replays explicitly approximate.",
       "artifacts": [
-        "docs/research/benchmarks/rosse-user-2026-12-11.json"
+        "docs/research/benchmarks/rosse-user-2026-12-11.json",
+        "docs/research/experiments/EXP-0037.md"
       ]
     },
     {
@@ -302,23 +303,38 @@
       "after": [
         "audit-spiral-arm-regularity"
       ],
-      "action": "Check projected and intrinsic arm widths, interarm contrast and young-source clustering against positive DEV tracers, with separately matched PSF. Use geometry diagnostic as control, then vary one physical mechanism at a time.",
+      "action": "Use the positive bounded NGC 300 DEV aperture and the macro null measurements. Match projected PSF, footprint and line/emitter extraction before tuning intrinsic arm widths or young-source clustering. Retain separate central and arm regimes.",
       "artifacts": [
         "docs/research/experiments/EXP-0034.md",
         "docs/research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md",
-        "docs/research/experiments/EXP-0035.md"
+        "docs/research/experiments/EXP-0035.md",
+        "docs/research/experiments/EXP-0038.md",
+        "docs/research/experiments/EXP-0039.md"
       ]
     },
     {
       "id": "isolate-diffuse-star-density-projection",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "isolate-internal-emitting-components"
       ],
       "action": "Measure why diffuse stellar emissivity yields directional strips with dusty internal views. Vary finite-ray attenuation and intrinsic vertical light structure independently, preserving shared geometry and conservation.",
       "artifacts": [
-        "docs/research/experiments/EXP-0033.md"
+        "docs/research/experiments/EXP-0033.md",
+        "docs/research/experiments/EXP-0036.md"
+      ]
+    },
+    {
+      "id": "audit-pre-attenuation-admission",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "isolate-diffuse-star-density-projection"
+      ],
+      "action": "Record unattenuated diffuse emission before transmission-dependent admission and early termination with identical observer paths. Compare selection, same-admitted attenuation, and width/texture by band against EXP-0036.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0036.md"
       ]
     }
   ]

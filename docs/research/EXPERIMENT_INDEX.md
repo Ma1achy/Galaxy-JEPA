@@ -40,6 +40,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0033 | RQ-03, RQ-04. Fixed-illumination interior emission attribution. | Standard raster equals diagnostic total in four captures. Diffuse light dominates dusty centre and arm anisotropy, while compact emission carries much of the absolute clear-scene structure. Isolated diagnostic. |
 | EXP-0034 | RQ-03, RQ-06. Bounded arm-pitch variation. | Local pitch varies at preserved coarse winding, with small intrinsic budget changes. Five actual image pairs show subtle bends and prominent knot beading remains. Keep isolated. |
 | EXP-0035 | RQ-03, RQ-05. Bounded PHANGS MUSE nebular centroids. | Twenty-one verified central NGC 1365 centroids, six strict star-forming common-footprint cases. Supports local geometric controls and leaves a broader approved spiral sample outstanding. |
+| EXP-0036 | RQ-03, RQ-04. Diffuse midplane before and after foreground attenuation. | Exact standard and instrumented total rasters. Fixed admitted profiles broaden. Dust-dependent source selection already leaves a lane in the pre-foreground plane. |
+| EXP-0037 | Engineering. Reproducible viewer PNGs. | Browser capture includes scoped frame settings, checks for nonblank pixels and filters unknown imported state. The standard eight-scene browser parity fixture passes. |
+| EXP-0038 | RQ-03, RQ-05. NGC 300 arm-field H II spacing. | Positive DEV aperture enclosed by all seven coverage polygons. Thirteen H II peaks, median 7.88″, with boundary and line-selection sensitivity quantified. |
+| EXP-0039 | RQ-03, RQ-06. Intrinsic H II and young cluster placement. | Three seeds with unchanged packed source hashes, six annulus comparisons and an arm-conditioned null. H II close pairs extend beyond shared parent links. Rendered extraction and completeness need matching. |
 
 ## Other negative or invalid results from the takeover
 

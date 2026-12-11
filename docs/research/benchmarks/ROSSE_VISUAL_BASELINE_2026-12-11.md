@@ -8,6 +8,22 @@ The current screenshot export names each PNG using the actual `params.seed`. Tre
 
 Review this fixed synthetic DEV set about every ten optimisation iterations when exact configurations are recoverable, alongside a fresh stratified synthetic population and suitable independent real DEV observations. Keep baseline and candidate crops, display transforms and field scales comparable. Track changes separately at global, resolved and fine scales. These images do not enter HOLDOUT or the blind real-versus-synthetic packs.
 
+### New viewport exports
+
+Use **Save Viewport PNG** to capture the next rendered frame. New PNGs include a `Rosse viewport` international text chunk with documented scene controls, camera, observation, image dimensions, backend and frame CPU submission time. A Vite build records the checkout revision and Git dirty flag when available. Development runs are labelled as such. The selected preset identifies the viewer selection. Custom state may change its settings. There is no saved GPU working set or temporal auto-exposure history, so use matched warm-up for replay. The metadata excludes extra imported fields outside the documented export schema.
+
+Use Pillow to read the record:
+
+```python
+import json
+from PIL import Image
+
+with Image.open("viewport.png") as image:
+    settings = json.loads(image.info["Rosse viewport"])
+```
+
+These settings describe the display capture. Use linear calibrated outputs for photometric comparisons. [PNG text metadata specification](https://www.w3.org/TR/png-3/#11iTXt)
+
 ## Initial visual observations and protected strengths
 
 The user noted that diffuse stellar light, dust, foreground stars, diffraction and noise are beginning to work together. Preserve morphology and orientation diversity, diffuse stellar light, the broad old-bulge to young-disc transition and foreground star integration. In particular, retain the thin, dusty geometry and asymmetric midplane contrast in the near-edge-on 40216 and the highly inclined 45130. The contact sheet shows multiple narrow near-annular arcs around 69366, an extended narrow luminous arm in 50569, concentrated blue/pink knots and ring-like structure in 71839 and 34470, and a largely smooth warm light distribution with bright foreground stars in 69837. These are visual descriptions of presentation outputs. They do not establish physical causes, intrinsic stellar types, exact inclinations or calibrated photometry.

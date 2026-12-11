@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 test('organises settings, searches hidden controls and preserves viewer actions', async ({ page }) => {
@@ -101,4 +102,66 @@ test('fits the settings and keeps the scene available on a narrow viewport', asy
   await controls.getByRole('button', { name: 'Close settings' }).click();
   await expect(settings).toBeVisible();
   await expect(page.locator('#galaxy-canvas')).toBeVisible();
+});
+
+test('downloads the rendered viewport with its scene and observation settings', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 960, height: 540 });
+  await page.goto('/');
+  await expect(page.locator('#stat-backend')).toContainText('WebGPU');
+  const controls = page.getByRole('complementary', { name: 'Viewer controls' });
+  await controls.getByRole('searchbox', { name: 'Search settings' }).fill('Save Viewport PNG');
+  const save = controls.getByRole('button', { name: 'Save Viewport PNG' });
+  await expect(save).toBeVisible();
+
+  // Schedule an edited scene without waiting for its next animation frame.
+  const pendingDownload = page.waitForEvent('download');
+  await save.evaluate(button => {
+    window.__galaxyViewer!.setParams({ ...{ privateNote: 'do not export' }, seed: 70325 });
+    window.__galaxyViewer!.setCamera({ inclDeg: 44 });
+    window.__galaxyViewer!.setObs({ enableDust: false });
+    (button as HTMLButtonElement).click();
+  });
+  const download = await pendingDownload;
+  expect(download.suggestedFilename()).toBe('galaxy-jepa-s0-v4-70325.png');
+  const artifact = testInfo.outputPath(download.suggestedFilename());
+  await download.saveAs(artifact);
+  const png = await readFile(artifact);
+  const canvasSize = await page.locator('#galaxy-canvas').evaluate((el: HTMLCanvasElement) => [el.width, el.height]);
+  let metadata;
+  for (let offset = 8; offset + 12 <= png.length;) {
+    const length = png.readUInt32BE(offset);
+    const end = offset + length + 12;
+    expect(end).toBeLessThanOrEqual(png.length);
+    if (png.toString('ascii', offset + 4, offset + 8) === 'iTXt') {
+      const text = png.toString('utf8', offset + 8, end - 4);
+      const header = 'Rosse viewport\0\0\0\0\0';
+      if (text.startsWith(header)) metadata = JSON.parse(text.slice(header.length));
+    }
+    offset = end;
+  }
+  expect(metadata).toMatchObject({
+    version: 1,
+    viewport: { width: canvasSize[0], height: canvasSize[1] },
+    scene: { params: { seed: 70325 }, camera: { inclDeg: 44 }, obs: { enableDust: false } },
+    render: { backend: 'webgpu', interactiveScrub: false },
+    source: { mode: 'build' },
+  });
+  expect(metadata.scene.params).not.toHaveProperty('privateNote');
+  const colourfulPixels = await page.evaluate(async pngBase64 => {
+    const bytes = Uint8Array.from(atob(pngBase64), character => character.charCodeAt(0));
+    const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const target = document.createElement('canvas');
+    target.width = image.width;
+    target.height = image.height;
+    const context = target.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, target.width, target.height).data;
+    let illuminated = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i]! > 16 || pixels[i + 1]! > 16 || pixels[i + 2]! > 16) illuminated++;
+    }
+    image.close();
+    return illuminated;
+  }, png.toString('base64'));
+  expect(colourfulPixels).toBeGreaterThan(100);
 });

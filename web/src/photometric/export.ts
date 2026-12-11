@@ -1,11 +1,119 @@
+import type { CameraState, GoToFlightState } from '../rosse-core/camera';
 import {
   RADIATIVE_SPLAT_3D_FLOATS,
+  type DebugOverlayConfig,
+  type ObsState,
   type PersistentGalaxyState,
+  type ProceduralGalaxyParams,
 } from './types';
 
 /** Serialise persistent galaxy state cleanly to formatted JSON. */
 export function serializeGalaxyState(state: PersistentGalaxyState): string {
   return JSON.stringify(state, null, 2);
+}
+
+const sceneFields = [
+  'seed', 'nStellar', 'nDustEmit', 'nFgStars', 'bulge', 'bulgeSize', 'bulgeFlat', 'sersicN', 'thick',
+  'halo', 'arms', 'pitchDeg', 'armStrength', 'armWidth', 'flocc', 'bar', 'barLen', 'barAngleDeg', 'ring',
+  'ringR', 'nRings', 'dust', 'knots', 'intrinsicLum1e6LsunR', 'photometricLit', 'scaffoldOnly',
+  'unrestricted', 'qualityTier', 'enableDiffuseStellar', 'enableFractalDust', 'enableHiiNebulae',
+  'enableStarClusters', 'enableCameraStars', 'bpPseudobulge', 'warpStrength', 'warpAngleDeg', 'lopsidedM1',
+  'quenchRadius', 'agnStrength', 'agnConeDeg', 'clumpVdi', 'tidalShells', 'streamStrength', 'mergerSep',
+  'mergerAngleDeg', 'mergerMassRatio', 'collisionalRing', 'polarRing', 'polarTiltDeg', 'ramPressure',
+  'ramAngleDeg', 'gcSwarm', 'winding', 'vary', 'prolate', 'boxyA4', 'isophoteTwistDeg', 'coreBreak',
+  'sbfStrength', 'jetStrength', 'jetTiltDeg', 'shellTime', 'shellAxisDeg', 'streamCount', 'outerTail',
+  'irregularMode', 'mergerActive', 'mStage', 'mTime', 'mPeri', 'mSpin1', 'mSpin2', 'mTilt', 'mEcc',
+  'mFriction', 'mType1', 'mType2', 'mArms1', 'mArms2', 'mBar1', 'mBar2', 'companions', 'ovStar',
+  'ovStarDist', 'ovStarAngleDeg', 'subjectMode', 'starSubjectBright',
+] as const satisfies readonly (keyof ProceduralGalaxyParams)[];
+
+const observationFields = [
+  'surveyPreset', 'bandIds', 'bandWavelengthsUm', 'bandLabels', 'distanceMpc', 'redshiftZ',
+  'displayPsfSigmaPx', 'exposureScale', 'enableDust', 'presentMode', 'viewSurveyMode', 'telescopeOptics',
+  'provenanceFilter', 'dustStepsPerSlab', 'displayGainMult', 'halphaNarrowbandWeight', 'shaderDebugMode',
+  'enableDeepField', 'deepFieldDensity', 'enableMilkyWayStars', 'spikeMode', 'spikeStrength',
+  'enableLensing', 'einsteinRadius', 'lensAxisRatioQ', 'lensCoreRadius', 'lensPaDeg', 'shearGamma',
+  'shearPhiDeg', 'enableLensedSource', 'sourceOffsetX', 'sourceOffsetY', 'sourceScale', 'sourceRedshiftZ',
+  'lensMode', 'lensLock', 'cirrusStrength', 'artefactMode', 'starRings', 'ccdBleed', 'luptonQ',
+  'volumetricScattering', 'godRayStrength', 'dustAlbedo', 'hgAnisotropyG', 'multiScatterBoost',
+  'cameraPreset', 'apertureDiameterM', 'focalLengthM', 'exposureTimeSec', 'stackCount',
+  'fullWellElectrons', 'readNoiseElectrons', 'skyMagArcsec2', 'enableDetectorNoise',
+  'enableSaturationBleed', 'tonemapMode', 'autoExposure', 'meteringMode', 'adaptationTimeSec',
+  'preferHdrDisplay', 'motionBlurStrength',
+] as const satisfies readonly (keyof ObsState)[];
+
+const cameraFields = [
+  'inclDeg', 'azDeg', 'paDeg', 'winding', 'zoom', 'width', 'height', 'baseScale256', 'persp', 'panGal',
+  'mode', 'flyPos', 'flyQuat', 'fovYDeg', 'flySpeed', 'nearClip', 'flyBankRad', 'freeZeroGFly',
+  'autoPersp', 'flyVel', 'autoDistanceSpeed', 'goToFlight',
+] as const satisfies readonly (keyof CameraState)[];
+
+const flightFields = [
+  'startPos', 'endPos', 'targetPos', 'startQuat', 'endQuat', 'startBankRad', 'elapsedSec', 'durationSec',
+] as const satisfies readonly (keyof GoToFlightState)[];
+
+const overlayFields = [
+  'shaderDebugMode', 'showAxesAndDustBox', 'showDepthSlabPlanes', 'showMortonBricks', 'showHierarchyTree',
+  'showSplatEllipses', 'ellipseColorBy', 'maxEllipses', 'ellipseSigma', 'showFlyReticle',
+  'showCriticalCaustics',
+] as const satisfies readonly (keyof DebugOverlayConfig)[];
+
+function capturePrimitive(value: unknown): boolean {
+  return value === null || typeof value === 'number' || typeof value === 'string' || typeof value === 'boolean';
+}
+
+function captureFields<T extends object>(state: T, fields: readonly (keyof T)[]): Partial<T> {
+  const result: Partial<T> = {};
+  for (const key of fields) {
+    const value = state[key];
+    if (capturePrimitive(value)) result[key] = value;
+    else if (Array.isArray(value) && value.every(capturePrimitive)) result[key] = value.slice() as T[typeof key];
+  }
+  return result;
+}
+
+/** Export only the documented viewport settings, including from an imported share link. */
+export function snapshotViewportState(state: PersistentGalaxyState, overlay: DebugOverlayConfig | null) {
+  const camera = captureFields(state.camera, cameraFields);
+  if (state.camera.goToFlight && typeof state.camera.goToFlight === 'object') {
+    Object.assign(camera, { goToFlight: captureFields(state.camera.goToFlight, flightFields) });
+  }
+  return {
+    scene: {
+      version: state.version,
+      params: captureFields(state.params, sceneFields),
+      camera,
+      obs: captureFields(state.obs, observationFields),
+    },
+    debugOverlay: overlay ? captureFields(overlay, overlayFields) : null,
+  };
+}
+
+/** Add uncompressed UTF-8 provenance before IEND, preserving the existing PNG chunks. */
+export async function embedViewportMetadata(png: Blob, json: string): Promise<Blob> {
+  // A canvas-created PNG ends with the fixed, zero-length IEND chunk.
+  const iend = Uint8Array.of(0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130);
+  const endStart = png.size - iend.length;
+  const end = new Uint8Array(await png.slice(endStart).arrayBuffer());
+  if (endStart < 8 || end.length !== iend.length || !iend.every((byte, i) => end[i] === byte)) {
+    throw new Error('Viewport PNG has no terminal IEND chunk');
+  }
+
+  const data = new TextEncoder().encode('Rosse viewport\0\0\0\0\0' + json);
+  const chunk = new Uint8Array(data.length + 12);
+  const view = new DataView(chunk.buffer);
+  view.setUint32(0, data.length);
+  chunk.set([105, 84, 88, 116], 4); // iTXt
+  chunk.set(data, 8);
+  let crc = 0xffffffff;
+  for (const byte of chunk.subarray(4, -4)) {
+    crc ^= byte;
+    for (let i = 0; i < 8; i++) {
+      crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+  }
+  view.setUint32(chunk.length - 4, (crc ^ 0xffffffff) >>> 0);
+  return new Blob([png.slice(0, endStart), chunk, end], { type: 'image/png' });
 }
 
 /** Encode state into a shareable URL hash string. */

@@ -102,6 +102,8 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 
 ## Next target
 
+[EXP-0036](research/experiments/EXP-0036.md) separates same-selected diffuse emission from downstream foreground attenuation and identifies an unresolved admission effect. [EXP-0037](research/experiments/EXP-0037.md) makes new viewport captures self-describing. [EXP-0038](research/experiments/EXP-0038.md) provides a bounded NGC 300 DEV arm-field reference. [EXP-0039](research/experiments/EXP-0039.md) demonstrates shorter intrinsic H II centroid spacing than arm-conditioned controls. Match observational measurement and source extraction before treating those centroid results as evidence for an intrinsic model change.
+
 The [seven-image visual cohort](research/benchmarks/ROSSE_VISUAL_BASELINE_2026-12-11.md) now anchors longitudinal controls. Bounded local pitch variation changes nearby ridges but leaves obvious two-arm regularity and bright knots in [EXP-0034](research/experiments/EXP-0034.md). [EXP-0033](research/experiments/EXP-0033.md) identifies attenuated diffuse light as a major carrier of dusty S5 midplane structure. Work next on tracer-matched arm width and association clustering and on diffuse emissivity versus attenuation. [EXP-0035](research/experiments/EXP-0035.md) admits the local NGC 1365 centroid comparison and documents the open non-barred comparison dependency.
 
 [EXP-0030](research/experiments/EXP-0030.md) establishes independent native inside/outside comparisons. The centre and arm midplane directional signal persists in the linear raster with extinction disabled. Route the follow-up to component emission at fixed shared opacity, then repeat camera return and matched observations.

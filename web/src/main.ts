@@ -21,9 +21,11 @@ import { anyVectorOverlayActive, renderDebugOverlay } from './photometric/debug-
 import {
   decodeStateFromHash,
   encodeStateToHash,
+  embedViewportMetadata,
   exportSplatsToDotSplat,
   exportSplatsToPly,
   serializeGalaxyState,
+  snapshotViewportState,
 } from './photometric/export';
 import {
   PHYSICAL_CAMERA_PRESETS,
@@ -353,6 +355,7 @@ async function boot(): Promise<void> {
   };
 
   let dirty = true;
+  let viewportCapturePending = false;
   let continuousRender = false;
   let scriptedRafActive = false;
   let paramsEpoch = 1;
@@ -1637,17 +1640,8 @@ async function boot(): Promise<void> {
     .add(
       {
         savePng: () => {
-          const out = document.createElement('canvas');
-          out.width = canvas.width;
-          out.height = canvas.height;
-          const ctx2d = out.getContext('2d');
-          if (ctx2d) {
-            ctx2d.drawImage(canvas, 0, 0);
-            ctx2d.drawImage(overlayCanvas, 0, 0);
-            out.toBlob((blob) => {
-              if (blob) downloadBlob(blob, `galaxy-jepa-s0-v4-${params.seed}.png`, 'image/png');
-            }, 'image/png');
-          }
+          viewportCapturePending = true;
+          markDirty();
         },
       },
       'savePng',
@@ -2174,6 +2168,41 @@ async function boot(): Promise<void> {
 
   let lastFrameTime = performance.now();
 
+  const saveViewportPng = (telemetry: FrameTelemetry): void => {
+    const out = document.createElement('canvas');
+    out.width = canvas.width;
+    out.height = canvas.height;
+    const context = out.getContext('2d');
+    if (!context) return;
+    context.drawImage(canvas, 0, 0);
+    const overlayVisible = !viewportRoot.classList.contains('ui-cinema-hidden');
+    if (overlayVisible) context.drawImage(overlayCanvas, 0, 0);
+    const filename = `galaxy-jepa-s0-v4-${params.seed}.png`;
+    const metadata = JSON.stringify({
+      version: 1,
+      viewport: { width: out.width, height: out.height },
+      ...snapshotViewportState({ version: 'galaxy-jepa-s0-v4', params, camera, obs }, overlayVisible ? debugCfg : null),
+      selectedPresetId: activeScenario.id,
+      source: __ROSSE_BUILD_SOURCE__,
+      render: {
+        backend: telemetry.backend,
+        activeSplats: telemetry.activeSplatCount,
+        cpuSubmitMs: telemetry.cpuMs,
+        interactiveScrub,
+      },
+    });
+    out.toBlob((png) => {
+      if (!png) return;
+      void embedViewportMetadata(png, metadata).then(
+        result => downloadBlob(result, filename, 'image/png'),
+        error => {
+          console.warn('Viewport metadata could not be saved', error);
+          downloadBlob(png, filename, 'image/png');
+        },
+      );
+    }, 'image/png');
+  };
+
   const tick = (now: number): void => {
     if (scriptedRafActive) {
       requestAnimationFrame(tick);
@@ -2255,6 +2284,15 @@ async function boot(): Promise<void> {
         0.6,
         renderer.getDebugOctreeBoxes(),
       );
+
+      if (viewportCapturePending) {
+        viewportCapturePending = false;
+        try {
+          saveViewportPng(tel);
+        } catch (error) {
+          console.warn('Viewport PNG could not be saved', error);
+        }
+      }
 
       dirty =
         tel.hierarchy.spawnsThisFrame > 0 ||

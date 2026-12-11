@@ -1,0 +1,140 @@
+{
+  "replay": {
+    "catalogue_query": "#INFO\trequest=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fA%2bA%2f668%2fA74%2fngc300&-c=13.654650+-37.681180&-c.rs=25&Field=D&-out.add=_RAJ2000%2c_DEJ2000&-out=Type%2cField%2cNpix%2cXpeak%2cYpeak%2cgaldist%2cgasV%2ce_gasV%2cHalpha%2ce_Halpha%2cHbeta%2ce_Hbeta%2cNII6583%2ce_NII6583%2cSII6716%2ce_SII6716%2cSII6731%2ce_SII6731&-out.max=unlimited\t  Full request URL",
+    "eso_endpoint": "https://archive.eso.org/tap_obs/sync",
+    "eso_query": "SELECT TOP 100 target_name,obs_id,obs_publisher_did,s_ra,s_dec,s_region,t_min,t_exptime,instrument_name FROM ivoa.obscore WHERE instrument_name='MUSE' AND 1=CONTAINS(POINT('ICRS',s_ra,s_dec),CIRCLE('ICRS',13.7228,-37.6844,0.085))"
+  },
+  "data_sha256": {
+    "cds": "7aa0e12196ff16dca53d07cdb78900f71879c2a49220ff69b0860e2362d8231b",
+    "eso": "dc0694e4779001400d5b8e5470bbe7ca9b009135f7f4d492e269c673ac9d4aab"
+  },
+  "manifest_sha256": {
+    "frozen": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+    "extended": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53"
+  },
+  "dev_object": "NGC300_Spiral",
+  "positive_extended_dev_rows": 4,
+  "protected_alias_matches": 0,
+  "parent_bounding_margin_arcsec": {
+    "frozen": 74003.479,
+    "extended": 41244.573
+  },
+  "cds_release": "https://doi.org/10.26093/cds/vizier.36680074",
+  "sources": [
+    "https://arxiv.org/html/2210.04786",
+    "https://arxiv.org/html/1806.04280"
+  ],
+  "aperture_fk5_j2000_deg": [
+    13.65465,
+    -37.68118
+  ],
+  "aperture_arcsec": 25,
+  "minimum_aperture_polygon_clearance_arcsec": 5.241857294229156,
+  "parent_angular_separation_arcsec": 194.50955968558168,
+  "covers_exposure_polygons": 7,
+  "archive_field_d_combined_product": "ADP.2017-03-28T15:28:24.124",
+  "type_counts": {
+    "HII": 13,
+    "DIG": 57
+  },
+  "archive_hii_ha_sii_snr_ge_5": {
+    "n": 13,
+    "sky_nn_arcsec_min_q25_median_q75": [
+      3.4234485191146624,
+      3.7363083209893455,
+      7.8816241817095944,
+      10.186265225966034
+    ],
+    "disk_nn_pc_min_q25_median_q75": [
+      34.3286119081756,
+      39.84676803592686,
+      72.80573878879518,
+      117.228169276103
+    ],
+    "leave_one_peak_out_sensitivity_arcsec": [
+      7.748698636673705,
+      8.3189277623563
+    ],
+    "positional_sensitivity_q025_q975_arcsec_at_assumed_0p2_arcsec_per_axis": [
+      7.300549166475299,
+      8.144299085690404
+    ],
+    "sky_median_arcsec": 7.8816241817095944,
+    "anchors_for_which_observed_nearest_neighbor_beats_cone_boundary": 6,
+    "interior_anchor_descriptive_median_arcsec": 3.8706525863191867
+  },
+  "low_sii_secondary_cut": {
+    "n": 1,
+    "spacing_status": "fewer than three detections"
+  },
+  "sii_over_ha_below_0p4": {
+    "n": 4,
+    "sky_nn_arcsec_min_q25_median_q75": [
+      13.579396094821647,
+      13.579396094821647,
+      14.211288119504943,
+      14.843180144188237
+    ],
+    "disk_nn_pc_min_q25_median_q75": [
+      136.77080116156634,
+      136.77080116156634,
+      147.82498357370866,
+      158.87916598585096
+    ],
+    "leave_one_peak_out_sensitivity_arcsec": [
+      13.579396094821647,
+      14.843180144188237
+    ],
+    "positional_sensitivity_q025_q975_arcsec_at_assumed_0p2_arcsec_per_axis": [
+      13.823299985440629,
+      14.599217573763688
+    ],
+    "sky_median_arcsec": 14.211288119504943,
+    "anchors_for_which_observed_nearest_neighbor_beats_cone_boundary": 0,
+    "interior_anchor_descriptive_median_arcsec": null
+  },
+  "catalogue_hii_inner_22arcsec": {
+    "n": 10,
+    "sky_nn_arcsec_min_q25_median_q75": [
+      3.7363083209893455,
+      4.97415368416417,
+      7.94580895480239,
+      10.186265225966034
+    ],
+    "disk_nn_pc_min_q25_median_q75": [
+      34.3286119081756,
+      47.49257102764042,
+      81.84207593611774,
+      117.228169276103
+    ],
+    "leave_one_peak_out_sensitivity_arcsec": [
+      7.8816241817095944,
+      10.186265225966034
+    ],
+    "positional_sensitivity_q025_q975_arcsec_at_assumed_0p2_arcsec_per_axis": [
+      7.634336008400122,
+      8.2760723105597
+    ],
+    "sky_median_arcsec": 7.94580895480239,
+    "anchors_for_which_observed_nearest_neighbor_beats_cone_boundary": 3,
+    "interior_anchor_descriptive_median_arcsec": 3.7363083209893455
+  },
+  "archive_hii_sii_ha_quantiles": [
+    0.29705479380856653,
+    0.37421763823630444,
+    0.640537372382907,
+    0.8240756732841017,
+    0.9244911153074983
+  ],
+  "low_sii_inner_22arcsec": {
+    "n": 0,
+    "spacing_status": "fewer than three detections"
+  },
+  "notes": [
+    "Catalogue peak pixel positions and HII designations, not centroids or stellar single objects.",
+    "DIG rings can share peaks with HII. Excluded DIG. The secondary cut applies [S II]/Halpha < 0.316 as a conservative shock-line sensitivity, not a guaranteed pure HII classification.",
+    "Dendrogram HII peak distributions conditional on one deliberately selected arm field, proximity to robust local coverage, and no empirical completeness weights.",
+    "Exposure polygons are archive footprints, not a pixel weight map or proof of equal completeness. No FITS cube accessed.",
+    "Point jitter intervals assume independent positional perturbation for sensitivity only. Neither jitter nor peak deletion ranges describe field-to-field population uncertainty."
+  ]
+}

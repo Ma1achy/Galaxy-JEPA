@@ -1,0 +1,69 @@
+{
+  "archive_dist_mpc": 19.57,
+  "pa_deg_east_of_north": 201.1,
+  "inclination_deg": 55.4,
+  "beam_arcsec": 0.8853471489013797,
+  "disk_projected_minor_fwhm_pc": 147.92801845892453,
+  "wcs_roundtrip_max_arcsec": 9.159997482614928e-11,
+  "valid_population": {
+    "n": 20,
+    "sky_min_q25_median_q75_arcsec": [
+      1.8071861428541833,
+      2.0838103893505147,
+      2.601660106233409,
+      3.4867521170599014
+    ],
+    "disk_min_q25_median_q75_pc": [
+      191.91866630595274,
+      233.67148168793292,
+      267.1248914340887,
+      385.45437444321374
+    ],
+    "leave_one_out_sky_median_range_arcsec": [
+      2.5883279870251523,
+      2.6149922254416658
+    ],
+    "anchors_for_which_observed_nearest_neighbor_beats_mask_and_cone_boundary": 8
+  },
+  "strict_sf": {
+    "n": 6,
+    "sky_min_q25_median_q75_arcsec": [
+      1.8071861428541833,
+      2.0300402608588466,
+      3.0749658860085365,
+      3.673624058817672
+    ],
+    "disk_min_q25_median_q75_pc": [
+      233.67148168793292,
+      240.25487931377853,
+      309.51931759886463,
+      411.47963052191415
+    ],
+    "leave_one_out_sky_median_range_arcsec": [
+      2.6986026148728364,
+      3.747722359375484
+    ],
+    "anchors_for_which_observed_nearest_neighbor_beats_mask_and_cone_boundary": 3
+  },
+  "strict_sf_padded_mask_and_query": {
+    "n": 6,
+    "sky_min_q25_median_q75_arcsec": [
+      1.8071861428541833,
+      2.0300402608588466,
+      3.0749658860085365,
+      3.673624058817672
+    ],
+    "disk_min_q25_median_q75_pc": [
+      233.67148168793292,
+      240.25487931377853,
+      309.51931759886463,
+      411.47963052191415
+    ],
+    "leave_one_out_sky_median_range_arcsec": [
+      2.6986026148728364,
+      3.747722359375484
+    ],
+    "anchors_for_which_observed_nearest_neighbor_beats_mask_and_cone_boundary": 3
+  },
+  "scope": "Centroids only. JWST common mask is an analysis selection, not Halpha completeness. LOO ranges are sensitivity, not confidence intervals."
+}
