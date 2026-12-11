@@ -147,3 +147,20 @@ Two samples per axis left up to 5.37% integrated flux error versus the
 48-node reference. Four left up to 0.074%. The trial supports screening an
 offset- and support-aware aperture approximation. Exact full-resolution optics,
 native performance and path-wide continuity require their own validation.
+
+### EXP-0380 · Compact aperture lookup screen
+
+A native specialist context tested a CPU implementation of a 56,592-byte R16F
+table at the frozen 256 × 144 compact PSF footprint. It used mirrored bilinear
+offset lookup and linear support interpolation. The maximum held frame
+relative L1 error was 0.064% against converged direct integration. Across
+144 subpixel phases and six support radii, maximum full-source flux error
+was 0.099% and maximum clipping error was 0.077% of full-source flux.
+[Held results](mw-aperture-lut-held.json) · [Phase results](mw-aperture-lut-phase.json)
+
+The proposed native trial needs frame-wide opt-in for the validated compact
+Mode A exterior foreground path and proven square-overlap source discovery.
+Require bit-exact stock controls for full-resolution optics and all opt-outs.
+Native error, compute cost and path continuity remain open. The complete CPU
+packet is archived under `datasets/splat_realism_bench/iteration17/EXP-0380`
+with seal `5d532c40ebdea577e66d648d57ab78946aa893a8bdecc8353238f65cbc670436`.

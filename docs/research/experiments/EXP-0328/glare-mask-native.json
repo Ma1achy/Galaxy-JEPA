@@ -1,0 +1,77 @@
+{
+  "target": "s5_inside_arm_nebula_pillars",
+  "stockControlsExact": 10,
+  "originalOuterGates": 1922863,
+  "originalRequests": 12149,
+  "trueDestinationGates": 12042,
+  "requestsPerDestination": {
+    "0": 1910821,
+    "1": 11937,
+    "2": 103,
+    "3": 2
+  },
+  "shadowSha256": "3fde453b9c1dd326189ef0dd4e1c792a1e4c9f07b7b34b9fc94a0b99b969a00b",
+  "decision": "exact-and-timed",
+  "rows": 32,
+  "durationBasis": "earliest-pass-begin-to-latest-pass-end-per-serialized-submission",
+  "blocks": [
+    {
+      "stockMs": 12.6774515,
+      "candidateMs": 12.872387,
+      "deltaMs": 0.1949354999999997
+    },
+    {
+      "stockMs": 12.680453,
+      "candidateMs": 12.9274695,
+      "deltaMs": 0.24701650000000086
+    },
+    {
+      "stockMs": 12.9969895,
+      "candidateMs": 13.1409455,
+      "deltaMs": 0.14395600000000108
+    },
+    {
+      "stockMs": 12.8200965,
+      "candidateMs": 12.7983675,
+      "deltaMs": -0.021729000000000553
+    },
+    {
+      "stockMs": 12.6712235,
+      "candidateMs": 12.8158045,
+      "deltaMs": 0.14458100000000051
+    },
+    {
+      "stockMs": 12.6757235,
+      "candidateMs": 12.8033675,
+      "deltaMs": 0.1276440000000001
+    },
+    {
+      "stockMs": 12.6548075,
+      "candidateMs": 12.840283,
+      "deltaMs": 0.18547549999999902
+    },
+    {
+      "stockMs": 13.060134,
+      "candidateMs": 12.7777425,
+      "deltaMs": -0.28239149999999924
+    }
+  ],
+  "medianStockMs": 12.67895225,
+  "medianCandidateMs": 12.828043749999999,
+  "medianDeltaMs": 0.1442685000000008,
+  "deltaRangeMs": [
+    -0.28239149999999924,
+    0.24701650000000086
+  ],
+  "candidateFasterBlocks": 2,
+  "medianPassMs": {
+    "A": {
+      "compose": 12.680682000000001
+    },
+    "B": {
+      "clear": 0.0025,
+      "prepare": 0.26997499999999997,
+      "compose": 12.803013
+    }
+  }
+}

@@ -21,3 +21,23 @@ The ignored checkpoint also preserves `timestamp-seal/` and `timestamp-capture/`
 ### EXP-0374 native Fourier glare sample demand
 
 The stock-only counter pass reproduces the held native color exactly. All four glare directions exercise the same GPU-provided coefficient words without any mismatches. Direct native display requests total 76 at S1, 9,568 at S2 and 12,149 at S5 pillars. Mode 2 has zero requests. At S5 pillars 1,922,863 pixels enter the local brightness gate, but few proceed to a texture sample. These measured counts oppose optimizing coefficient prefetch in these views. Earlier source-neighbour gate work is a separate question. No timing or candidate sampling substitution ran. [Native census](native-glare-demand.json)
+
+### EXP-0378 native HST glare destination mask
+
+The held 1920 × 1080 S5 pillars candidate matched the stock image in both
+native epochs, including post-timing checks. Both shadow buffers reproduce
+the archived per-pixel gate and request counts. The unchanged S1/S2 and Mode 2
+controls passed. Foreground emission and transmission digests were stable.
+The timing envelope includes clearing and filling the bitmap followed by
+compose.
+
+The independent replay verified all 32 serialized GPU envelopes. The
+candidate was slower in six of eight blocks, with a paired median increase
+of 0.144 ms and an observed range from −0.282 to +0.247 ms. Reject the
+bitmap for this held screen. These intervals cover one camera and device.
+Full colour and foreground equality use the native comparisons and
+hashes. Independent per-pixel parsing covers both shadow buffers.
+[Timing reduction](glare-mask-native.json) · [Raw timestamps](glare-mask-timestamps.ndjson)
+
+The local EXP-0378 archive preserves both native receipts and the sealed
+packet. Seal `b1361667f82028b2bd7dd0fd4bc1066431ecbf8c774d204bbcaabc541119819f`.

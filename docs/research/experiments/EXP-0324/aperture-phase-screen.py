@@ -1,7 +1,5 @@
 """Cheap aperture quadrature trial for the S6 compact star PSF."""
 import json
-from math import erf, pi, sqrt
-from pathlib import Path
 import numpy as np
 
 from numpy.polynomial.legendre import leggauss
