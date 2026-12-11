@@ -3,12 +3,14 @@ name: profile-gpu
 description: Measure Rosse WebGPU latency, pass timing, and memory under comparable workloads and verify rendered output.
 metadata:
   version: 1
-  revision: 4
+  revision: 5
 ---
 
 # Profile WebGPU
 
 Start with [the performance requirements](../../../docs/realism_goal.md#performance-requirements) and [the current evidence](../../../docs/realism_state.md#performance). Inspect the arguments and output schema of [the current benchmark](../../../tools/realism_loop/perf_benchmark.mjs) before running it.
+
+Run automated cameras and fly-throughs without a URL to build and exercise the current renderer worktree, including local web edits. Check the report's `rendererSource` commit, dirty flag and web input digest before using the results. A supplied URL is a separate, caller-supplied renderer and requires independently verified build provenance. Use that override only for deliberate reference or candidate isolation. Never present that path as the current viewer. The interactive preview and a scripted benchmark can use different camera/settings even when they load the same source.
 
 1. Identify the workload and suspected cost center, then pin device, OS, browser, backend, build, viewport, render settings, paths, and warmup. Use the unchanged checkpoint configuration for frozen results and label any exploratory workload with its actual resolution, bands, camera, stage, and scene.
 2. Record cold costs where relevant and measure warmed passes and frame times separately. Alternate paired baseline and candidate runs where feasible. Distinguish measured GPU timestamp intervals, browser frame or rAF times, and CPU preparation. Record missing GPU timing as unavailable and report the observed workload conditions.

@@ -80,7 +80,6 @@ def run_webgpu_batch_jobs(jobs: list[dict[str, Any]], viewport_w: int = 512, vie
         spec_path.write_text(
             json.dumps(
                 {
-                    "url": "http://127.0.0.1:5173/",
                     "viewportWidth": viewport_w,
                     "viewportHeight": viewport_h,
                     "jobs": jobs,

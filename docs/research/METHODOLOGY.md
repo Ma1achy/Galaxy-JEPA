@@ -32,6 +32,8 @@ Use the [screening procedure](../../.agent/skills/run-experiment/SKILL.md) for p
 
 Use the exact configuration and camera hash for performance comparisons. Report resolution, hardware, adapter, browser and versions, warm-up, frame count, repeats, timing method and whether GPU timestamp queries succeeded. Keep GPU per-pass and CPU or wall-frame measurements individually identifiable. State p50, p95 and p99 where meaningful and retain raw timings or a trace for material decisions. Account separately for compilation, uploads, cold start and steady state when relevant. Describe observed background work and invalid captures that affect comparability. [Performance requirements](../realism_goal.md#performance-requirements), [implemented measurement path](../../tools/realism_loop/perf_benchmark.mjs)
 
+The automated camera, fly-through and batch runners default to a fresh build of the current renderer worktree on an isolated loopback server. The report identifies the Git commit and exact web inputs, including local edits. Run comparison or archived builds as explicit reference arms and preserve their own build provenance. A reused server URL cannot certify the current worktree. The frozen camera file also has its bytes verified before a scripted performance run.
+
 ## Experiment record template
 
 Use this table for substantive scientific results, accepted changes and milestone evidence. Routine screens can use the compact ledger entry. Use explicit units, sample denominators and artifact paths. Use “unmeasured” or “unavailable” for missing values. The state log can link the full record and retain the decision and deltas.

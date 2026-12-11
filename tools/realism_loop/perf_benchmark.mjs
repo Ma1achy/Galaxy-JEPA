@@ -11,14 +11,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { readFrozenCameraCheckpoints, startBenchmarkApp } from './current_benchmark_app.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '../..');
-const CHECKPOINTS_PATH = path.join(REPO_ROOT, 'configs/realism_checkpoints_s1_s6.json');
-const EXPECTED_CHECKPOINTS_SHA256 =
-  '3df7b051fb5649b1b356936fc6136b1da1ec37cd87ebad756ac02f2e18bd6aa2';
-
 const require = createRequire(new URL('../../web/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
 
@@ -206,7 +203,7 @@ function summarizeSamples(samples, continuity = null, monitorSnapshots = []) {
 
 function parseArgs(argv) {
   const opts = {
-    url: 'http://127.0.0.1:5173/',
+    url: null,
     outPath: null,
     framesPerView: 32,
     warmupFrames: 8,
@@ -237,34 +234,31 @@ function parseArgs(argv) {
 
 async function main() {
   const opts = parseArgs(process.argv);
-  const spec = JSON.parse(fs.readFileSync(CHECKPOINTS_PATH, 'utf8'));
-  if (spec.checkpoints_sha256 !== EXPECTED_CHECKPOINTS_SHA256) {
-    throw new Error(
-      `Frozen checkpoints SHA-256 mismatch: got ${spec.checkpoints_sha256}, expected ${EXPECTED_CHECKPOINTS_SHA256}`,
-    );
-  }
-
+  const { spec, fileSha256: checkpointsFileSha256 } = readFrozenCameraCheckpoints(REPO_ROOT);
   const width = spec.benchmark_resolution.width;
   const height = spec.benchmark_resolution.height;
   const presetName = opts.preset ?? spec.default_reference_preset;
 
-  const browser = await chromium.launch({
-    channel: 'chrome',
-    headless: opts.headless,
-    args: [
-      '--enable-unsafe-webgpu',
-      '--enable-dawn-features=allow_unsafe_apis',
-      '--use-angle=metal',
-      '--ignore-gpu-blocklist',
-      '--enable-gpu-rasterization',
-      '--disable-background-timer-throttling',
-      '--disable-renderer-backgrounding',
-      '--disable-backgrounding-occluded-windows',
-      '--window-size=1920,1080',
-    ],
-  });
+  const app = await startBenchmarkApp(REPO_ROOT, opts.url);
+  console.error(`Renderer source: ${JSON.stringify(app.source)}`);
+  let browser;
 
   try {
+    browser = await chromium.launch({
+      channel: 'chrome',
+      headless: opts.headless,
+      args: [
+        '--enable-unsafe-webgpu',
+        '--enable-dawn-features=allow_unsafe_apis',
+        '--use-angle=metal',
+        '--ignore-gpu-blocklist',
+        '--enable-gpu-rasterization',
+        '--disable-background-timer-throttling',
+        '--disable-renderer-backgrounding',
+        '--disable-backgrounding-occluded-windows',
+        '--window-size=1920,1080',
+      ],
+    });
     const context = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: 1,
@@ -287,7 +281,7 @@ async function main() {
       console.error(line);
     });
 
-    await page.goto(opts.url, { waitUntil: 'networkidle' });
+    await page.goto(app.url, { waitUntil: 'networkidle' });
     await page.waitForFunction(
       () => Boolean(window.__galaxyViewer && window.__galaxyRenderer),
       null,
@@ -389,10 +383,14 @@ async function main() {
       (c) => c.summary.hardFloor30Met,
     );
 
+    app.assertCurrent();
     const report = {
       ok: true,
+      rendererSource: app.source,
+      browserVersion: browser.version(),
       timestampUtc: new Date().toISOString(),
       checkpointsSha256: spec.checkpoints_sha256,
+      checkpointsFileSha256,
       preset: presetName,
       resolution: { width, height },
       budgetsMs: PER_PASS_BUDGETS_MS,
@@ -412,10 +410,14 @@ async function main() {
 
     if (opts.enforceBudgets && !all60Met) {
       console.error('Budget enforcement failed: one or more checkpoints missed 60 FPS / anti-pop budget.');
-      process.exit(1);
+      process.exitCode = 1;
     }
   } finally {
-    await browser.close();
+    try {
+      await browser?.close();
+    } finally {
+      await app.close();
+    }
   }
 }
 

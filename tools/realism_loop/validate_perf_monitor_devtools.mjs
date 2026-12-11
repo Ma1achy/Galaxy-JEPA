@@ -13,11 +13,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { readFrozenCameraCheckpoints, startBenchmarkApp } from './current_benchmark_app.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '../..');
-const CHECKPOINTS_PATH = path.join(REPO_ROOT, 'configs/realism_checkpoints_s1_s6.json');
 
 const require = createRequire(new URL('../../web/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
@@ -34,7 +34,7 @@ function percentile(values, q) {
 
 function parseArgs(argv) {
   const opts = {
-    url: 'http://127.0.0.1:5173/',
+    url: null,
     outPath: path.join(
       REPO_ROOT,
       'datasets/splat_realism_bench/perf_monitor_devtools_validation.json',
@@ -55,7 +55,7 @@ function parseArgs(argv) {
 
 async function main() {
   const opts = parseArgs(process.argv);
-  const spec = JSON.parse(fs.readFileSync(CHECKPOINTS_PATH, 'utf8'));
+  const { spec, fileSha256: checkpointsFileSha256 } = readFrozenCameraCheckpoints(REPO_ROOT);
   const width = spec.benchmark_resolution.width;
   const height = spec.benchmark_resolution.height;
 
@@ -75,30 +75,32 @@ async function main() {
   }
 
   // Launch a REAL (non-headless, non-throttled) Chrome window on macOS Metal WebGPU
-  const browser = await chromium.launch({
-    channel: 'chrome',
-    headless: false,
-    args: [
-      '--enable-unsafe-webgpu',
-      '--enable-dawn-features=allow_unsafe_apis',
-      '--use-angle=metal',
-      '--ignore-gpu-blocklist',
-      '--enable-gpu-rasterization',
-      '--disable-background-timer-throttling',
-      '--disable-renderer-backgrounding',
-      '--disable-backgrounding-occluded-windows',
-      '--window-size=1920,1080',
-    ],
-  });
-
+  const app = await startBenchmarkApp(REPO_ROOT, opts.url);
+  console.error(`Renderer source: ${JSON.stringify(app.source)}`);
+  let browser;
   try {
+    browser = await chromium.launch({
+      channel: 'chrome',
+      headless: false,
+      args: [
+        '--enable-unsafe-webgpu',
+        '--enable-dawn-features=allow_unsafe_apis',
+        '--use-angle=metal',
+        '--ignore-gpu-blocklist',
+        '--enable-gpu-rasterization',
+        '--disable-background-timer-throttling',
+        '--disable-renderer-backgrounding',
+        '--disable-backgrounding-occluded-windows',
+        '--window-size=1920,1080',
+      ],
+    });
     const context = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: 1,
     });
     const page = await context.newPage();
     await page.bringToFront();
-    await page.goto(opts.url, { waitUntil: 'networkidle' });
+    await page.goto(app.url, { waitUntil: 'networkidle' });
     await page.waitForFunction(
       () => Boolean(window.__galaxyViewer && window.__galaxyRenderer),
       null,
@@ -221,8 +223,12 @@ async function main() {
       relErrP50 <= opts.maxRelError &&
       relErrP95 <= opts.maxRelError;
 
+    app.assertCurrent();
     const report = {
       ok: passed,
+      rendererSource: app.source,
+      browserVersion: browser.version(),
+      checkpointsFileSha256,
       timestampUtc: new Date().toISOString(),
       windowMode: 'real_non_throttled_chrome_window (headless: false)',
       resolution: { width, height },
@@ -272,7 +278,11 @@ async function main() {
       );
     }
   } finally {
-    await browser.close();
+    try {
+      await browser?.close();
+    } finally {
+      await app.close();
+    }
   }
 }
 

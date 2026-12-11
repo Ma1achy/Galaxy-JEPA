@@ -33,6 +33,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { startBenchmarkApp } from './current_benchmark_app.mjs';
 
 const require = createRequire(new URL('../../web/package.json', import.meta.url));
 const { chromium } = require('@playwright/test');
@@ -66,7 +68,6 @@ async function main() {
     process.exit(2);
   }
   const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-  const url = spec.url ?? 'http://127.0.0.1:5173/';
   const stateMode = spec.stateMode === undefined ? 'independent' : spec.stateMode;
   if (stateMode !== 'independent' && stateMode !== 'sequential') {
     throw new RangeError('stateMode must be "independent" or "sequential"');
@@ -77,25 +78,27 @@ async function main() {
     deviceScaleFactor: 1,
   };
 
-  const browser = await chromium.launch({
-    channel: 'chrome',
-    headless: true,
-    args: [
-      '--enable-unsafe-webgpu',
-      '--use-angle=metal',
-      '--ignore-gpu-blocklist',
-      '--enable-gpu-rasterization',
-    ],
-  });
-
+  const app = await startBenchmarkApp(fileURLToPath(new URL('../..', import.meta.url)), spec.url);
+  console.error(`Renderer source: ${JSON.stringify(app.source)}`);
+  let browser;
   try {
+    browser = await chromium.launch({
+      channel: 'chrome',
+      headless: true,
+      args: [
+        '--enable-unsafe-webgpu',
+        '--use-angle=metal',
+        '--ignore-gpu-blocklist',
+        '--enable-gpu-rasterization',
+      ],
+    });
     const gpuWarnings = [];
     const shared = stateMode === 'sequential' && jobs.length
-      ? await openRenderPage(browser, contextOptions, url, gpuWarnings)
+      ? await openRenderPage(browser, contextOptions, app.url, gpuWarnings)
       : null;
     const results = [];
     for (const job of jobs) {
-      const { context, page } = shared ?? await openRenderPage(browser, contextOptions, url, gpuWarnings);
+      const { context, page } = shared ?? await openRenderPage(browser, contextOptions, app.url, gpuWarnings);
       try {
         const t0 = Date.now();
         const meta = await page.evaluate(async (j) => {
@@ -162,7 +165,9 @@ async function main() {
     if (wgslErrors.length > 0) {
       throw new Error(`WebGPU shader compilation failed:\n${wgslErrors.join('\n')}`);
     }
-    const report = { ok: true, stateMode, count: results.length, gpuWarnings, results };
+    app.assertCurrent();
+    const report = { ok: true, rendererSource: app.source, browserVersion: browser.version(),
+      stateMode, count: results.length, gpuWarnings, results };
     if (outReportPath) {
       fs.mkdirSync(path.dirname(outReportPath), { recursive: true });
       fs.writeFileSync(outReportPath, JSON.stringify(report, null, 2));
@@ -170,7 +175,11 @@ async function main() {
       console.log(JSON.stringify(report));
     }
   } finally {
-    await browser.close();
+    try {
+      await browser?.close();
+    } finally {
+      await app.close();
+    }
   }
 }
 
