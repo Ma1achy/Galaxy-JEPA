@@ -1,0 +1,38 @@
+{
+  "method": "HEAD",
+  "ordered_query": [
+    [
+      "ID",
+      "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967"
+    ],
+    [
+      "CIRCLE",
+      "4.711308322721476 -10.372470834230176 0.005555555555555556"
+    ],
+    [
+      "BAND",
+      "6.8111489257812503e-07 6.8405239257812501e-07"
+    ],
+    [
+      "BAND",
+      "6.7061489257812498e-07 6.7792739257812503e-07"
+    ],
+    [
+      "BAND",
+      "6.6461489257812506e-07 6.6767739257812500e-07"
+    ]
+  ],
+  "range": "bytes=0-2879",
+  "design_sha256": "eddec2b3fe42eb306231f7e20adb0504b751e987ca9b641fa060daef6c1da4ee",
+  "bytes_read": 0,
+  "science_acquisition_admitted": false,
+  "url": "https://dataportal.eso.org/dataPortal/soda/sync?ID=ivo%3A%2F%2Feso.org%2FID%3FADP.2017-06-13T09%3A14%3A28.967&CIRCLE=4.711308322721476+-10.372470834230176+0.005555555555555556&BAND=6.8111489257812503e-07+6.8405239257812501e-07&BAND=6.7061489257812498e-07+6.7792739257812503e-07&BAND=6.6461489257812506e-07+6.6767739257812500e-07",
+  "status": 206,
+  "headers": {
+    "content-type": "application/octet-stream",
+    "content-disposition": "attachment; filename=\"ADP.2017-06-13T09:14:28.967.zip\"",
+    "content-length": "2880",
+    "content-range": "bytes 0-2879/34934495",
+    "accept-ranges": "bytes"
+  }
+}

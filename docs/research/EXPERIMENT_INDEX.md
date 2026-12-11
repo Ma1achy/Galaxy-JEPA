@@ -282,6 +282,10 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0281 | Arp 256 SODA native spectrum-bound prediction. | Four HEAD templates support numeric-air bounds. Exact member channels and scientific validity remain unverified. [Report](experiments/EXP-0281/README.md) |
 | EXP-0282 | Exact broad-phase certification for moving gas contacts. | Preserves exact results under the tested solver and budget, saves mixed CPU time and adds dense overhead. [Report](experiments/EXP-0282/README.md) |
 
+| EXP-0283 | Compare reciprocal gas force support and source masks on held merger states. | Numerical closure persists across the tested branches. Tail force differences depend on support and source selection. [Report](experiments/EXP-0283/README.md) |
+| EXP-0285 | Verify the exact Arp 256 South native three-window ZIP descriptor. | Exact HEAD reports 34,934,495 bytes. FITS membership and science eligibility are pending. [Report](experiments/EXP-0285/README.md) |
+| EXP-0286 | Replay exact moving-gas scheduling on source-derived neighborhoods. | Reject the performance candidate. All 36 paths agree exactly, but medium speed-up misses the locked 5% threshold. [Report](experiments/EXP-0286/README.md) |
+
 ## Other negative or invalid results from the takeover
 
 - **EXP-0059** · RQ-07. Deferring perspective chord arithmetic preserves native pixels but provides no repeatable speed gain. [Experiment record](experiments/EXP-0059.md)

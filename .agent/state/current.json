@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0283",
+  "experiment": "EXP-0284",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2985,13 +2985,13 @@
     {
       "id": "compare-reciprocal-gravity-physical-support",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-quadratic-force-on-held-merger-states"
       ],
       "action": "Compare pair-force support models on fresh exact synthetic gas states. Preserve mass-weighted linear and angular closure, local tail force gradients and scientific scope.",
       "artifacts": [
-        "docs/research/experiments/EXP-0280/README.md"
+        "docs/research/experiments/EXP-0283/README.md"
       ]
     },
     {
@@ -3009,25 +3009,37 @@
     {
       "id": "verify-exact-native-window-zip-head",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-soda-native-spectral-window-descriptor"
       ],
       "action": "Issue bounded public HEAD of the exact candidate three-window ZIP recipe after independent native axis, guard and byte-budget preflight. No science payload.",
       "artifacts": [
-        "docs/research/experiments/EXP-0281/README.md"
+        "docs/research/experiments/EXP-0285/README.md"
       ]
     },
     {
       "id": "measure-moving-contact-broadphase-on-galaxy-state",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "bound-moving-contact-broadphase-work"
       ],
       "action": "Reuse exact protected-data-free synthetic merger neighborhoods and compare per-contact ordering, cap and dense vs mixed timing as an isolated model.",
       "artifacts": [
-        "docs/research/experiments/EXP-0282/README.md"
+        "docs/research/experiments/EXP-0286/README.md"
+      ]
+    },
+    {
+      "id": "stage-single-arp-native-window-zip",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "verify-exact-native-window-zip-head"
+      ],
+      "action": "Validate independent preflight before a bounded single-response familiar DEV parent download. Stage opaque bytes, then separately gate archive integrity, member geometry and scientific use.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0285/README.md"
       ]
     }
   ]

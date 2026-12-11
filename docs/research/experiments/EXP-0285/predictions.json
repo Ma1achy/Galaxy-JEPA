@@ -1,0 +1,425 @@
+{
+  "source_product": "ADP.2017-06-13T09:14:28.967",
+  "exact_publisher_id": "ivo://eso.org/ID?ADP.2017-06-13T09:14:28.967",
+  "exact_CIRCLE": "4.711308322721476 -10.372470834230176 0.005555555555555556",
+  "parent_spectral_cards": {
+    "NAXIS3": 3681,
+    "CTYPE3": "AWAV",
+    "CUNIT3": "Angstrom",
+    "CRVAL3": 4750.21142578125,
+    "CRPIX3": 1.0,
+    "CD3_3": 1.25
+  },
+  "parent_spectral_reference": "BARYCENT",
+  "old_blue_selection_observed_experiment_identity_failed_half_open": [
+    1516,
+    1543
+  ],
+  "old_blue_selection_predicted_half_open": {
+    "numeric-air/inclusive-outward": [
+      1516,
+      1543
+    ],
+    "numeric-air/centres-within": [
+      1517,
+      1542
+    ],
+    "numeric-air/inclusive-bin-overlap": [
+      1516,
+      1543
+    ],
+    "numeric-air/nearest-even": [
+      1516,
+      1543
+    ],
+    "vacuum-converted-to-native-air/inclusive-outward": [
+      1515,
+      1542
+    ],
+    "vacuum-converted-to-native-air/centres-within": [
+      1516,
+      1541
+    ],
+    "vacuum-converted-to-native-air/inclusive-bin-overlap": [
+      1515,
+      1541
+    ],
+    "vacuum-converted-to-native-air/nearest-even": [
+      1515,
+      1541
+    ]
+  },
+  "probes": {
+    "blue-lower-wide": {
+      "numeric_index_endpoints": [
+        1521.18,
+        1529.83
+      ],
+      "BAND_m": "6.6516864257812504e-07 6.6624989257812509e-07",
+      "predicted_indices_half_open": {
+        "numeric-air/inclusive-outward": [
+          1521,
+          1531
+        ],
+        "numeric-air/centres-within": [
+          1522,
+          1530
+        ],
+        "numeric-air/inclusive-bin-overlap": [
+          1521,
+          1531
+        ],
+        "numeric-air/nearest-even": [
+          1521,
+          1531
+        ],
+        "vacuum-converted-to-native-air/inclusive-outward": [
+          1519,
+          1530
+        ],
+        "vacuum-converted-to-native-air/centres-within": [
+          1520,
+          1529
+        ],
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": [
+          1520,
+          1529
+        ],
+        "vacuum-converted-to-native-air/nearest-even": [
+          1520,
+          1529
+        ]
+      },
+      "predicted_counts": {
+        "numeric-air/inclusive-outward": 10,
+        "numeric-air/centres-within": 8,
+        "numeric-air/inclusive-bin-overlap": 10,
+        "numeric-air/nearest-even": 10,
+        "vacuum-converted-to-native-air/inclusive-outward": 11,
+        "vacuum-converted-to-native-air/centres-within": 9,
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": 9,
+        "vacuum-converted-to-native-air/nearest-even": 9
+      }
+    },
+    "blue-upper-wide": {
+      "numeric_index_endpoints": [
+        1521.83,
+        1529.18
+      ],
+      "BAND_m": "6.6524989257812501e-07 6.6616864257812501e-07",
+      "predicted_indices_half_open": {
+        "numeric-air/inclusive-outward": [
+          1521,
+          1531
+        ],
+        "numeric-air/centres-within": [
+          1522,
+          1530
+        ],
+        "numeric-air/inclusive-bin-overlap": [
+          1522,
+          1530
+        ],
+        "numeric-air/nearest-even": [
+          1522,
+          1530
+        ],
+        "vacuum-converted-to-native-air/inclusive-outward": [
+          1520,
+          1529
+        ],
+        "vacuum-converted-to-native-air/centres-within": [
+          1521,
+          1528
+        ],
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": [
+          1520,
+          1529
+        ],
+        "vacuum-converted-to-native-air/nearest-even": [
+          1520,
+          1529
+        ]
+      },
+      "predicted_counts": {
+        "numeric-air/inclusive-outward": 10,
+        "numeric-air/centres-within": 8,
+        "numeric-air/inclusive-bin-overlap": 8,
+        "numeric-air/nearest-even": 8,
+        "vacuum-converted-to-native-air/inclusive-outward": 9,
+        "vacuum-converted-to-native-air/centres-within": 7,
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": 9,
+        "vacuum-converted-to-native-air/nearest-even": 9
+      }
+    },
+    "red-lower-wide": {
+      "numeric_index_endpoints": [
+        1653.18,
+        1661.83
+      ],
+      "BAND_m": "6.8166864257812501e-07 6.8274989257812505e-07",
+      "predicted_indices_half_open": {
+        "numeric-air/inclusive-outward": [
+          1653,
+          1663
+        ],
+        "numeric-air/centres-within": [
+          1654,
+          1662
+        ],
+        "numeric-air/inclusive-bin-overlap": [
+          1653,
+          1663
+        ],
+        "numeric-air/nearest-even": [
+          1653,
+          1663
+        ],
+        "vacuum-converted-to-native-air/inclusive-outward": [
+          1651,
+          1662
+        ],
+        "vacuum-converted-to-native-air/centres-within": [
+          1652,
+          1661
+        ],
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": [
+          1652,
+          1661
+        ],
+        "vacuum-converted-to-native-air/nearest-even": [
+          1652,
+          1661
+        ]
+      },
+      "predicted_counts": {
+        "numeric-air/inclusive-outward": 10,
+        "numeric-air/centres-within": 8,
+        "numeric-air/inclusive-bin-overlap": 10,
+        "numeric-air/nearest-even": 10,
+        "vacuum-converted-to-native-air/inclusive-outward": 11,
+        "vacuum-converted-to-native-air/centres-within": 9,
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": 9,
+        "vacuum-converted-to-native-air/nearest-even": 9
+      }
+    },
+    "red-upper-wide": {
+      "numeric_index_endpoints": [
+        1653.83,
+        1661.18
+      ],
+      "BAND_m": "6.8174989257812509e-07 6.8266864257812509e-07",
+      "predicted_indices_half_open": {
+        "numeric-air/inclusive-outward": [
+          1653,
+          1663
+        ],
+        "numeric-air/centres-within": [
+          1654,
+          1662
+        ],
+        "numeric-air/inclusive-bin-overlap": [
+          1654,
+          1662
+        ],
+        "numeric-air/nearest-even": [
+          1654,
+          1662
+        ],
+        "vacuum-converted-to-native-air/inclusive-outward": [
+          1652,
+          1661
+        ],
+        "vacuum-converted-to-native-air/centres-within": [
+          1653,
+          1660
+        ],
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": [
+          1652,
+          1661
+        ],
+        "vacuum-converted-to-native-air/nearest-even": [
+          1652,
+          1661
+        ]
+      },
+      "predicted_counts": {
+        "numeric-air/inclusive-outward": 10,
+        "numeric-air/centres-within": 8,
+        "numeric-air/inclusive-bin-overlap": 8,
+        "numeric-air/nearest-even": 8,
+        "vacuum-converted-to-native-air/inclusive-outward": 9,
+        "vacuum-converted-to-native-air/centres-within": 7,
+        "vacuum-converted-to-native-air/inclusive-bin-overlap": 9,
+        "vacuum-converted-to-native-air/nearest-even": 9
+      }
+    }
+  },
+  "full_window_candidates_for_future_metadata_only": {
+    "numeric-air/outward": {
+      "red": {
+        "BAND_m": "6.8117739257812506e-07 6.8398989257812498e-07",
+        "local_model_predictions": {
+          "inclusive-outward": [
+            1649,
+            1673
+          ]
+        }
+      },
+      "line": {
+        "BAND_m": "6.7067739257812501e-07 6.7786489257812499e-07",
+        "local_model_predictions": {
+          "inclusive-outward": [
+            1565,
+            1624
+          ]
+        }
+      },
+      "blue": {
+        "BAND_m": "6.6467739257812498e-07 6.6761489257812507e-07",
+        "local_model_predictions": {
+          "inclusive-outward": [
+            1517,
+            1542
+          ]
+        }
+      }
+    },
+    "numeric-air/other": {
+      "red": {
+        "BAND_m": "6.8111489257812503e-07 6.8405239257812501e-07",
+        "local_model_predictions": {
+          "centres-within": [
+            1649,
+            1673
+          ],
+          "inclusive-bin-overlap": [
+            1649,
+            1673
+          ],
+          "nearest-even": [
+            1649,
+            1673
+          ]
+        }
+      },
+      "line": {
+        "BAND_m": "6.7061489257812498e-07 6.7792739257812503e-07",
+        "local_model_predictions": {
+          "centres-within": [
+            1565,
+            1624
+          ],
+          "inclusive-bin-overlap": [
+            1565,
+            1624
+          ],
+          "nearest-even": [
+            1565,
+            1624
+          ]
+        }
+      },
+      "blue": {
+        "BAND_m": "6.6461489257812506e-07 6.6767739257812500e-07",
+        "local_model_predictions": {
+          "centres-within": [
+            1517,
+            1542
+          ],
+          "inclusive-bin-overlap": [
+            1517,
+            1542
+          ],
+          "nearest-even": [
+            1517,
+            1542
+          ]
+        }
+      }
+    },
+    "vacuum-converted-to-native-air/outward": {
+      "red": {
+        "BAND_m": "6.8136538779466669e-07 6.8417864477530745e-07",
+        "local_model_predictions": {
+          "inclusive-outward": [
+            1649,
+            1673
+          ]
+        }
+      },
+      "line": {
+        "BAND_m": "6.7086256250218301e-07 6.7805199634997173e-07",
+        "local_model_predictions": {
+          "inclusive-outward": [
+            1565,
+            1624
+          ]
+        }
+      },
+      "blue": {
+        "BAND_m": "6.6486094861076834e-07 6.6779923869296970e-07",
+        "local_model_predictions": {
+          "inclusive-outward": [
+            1517,
+            1542
+          ]
+        }
+      }
+    },
+    "vacuum-converted-to-native-air/other": {
+      "red": {
+        "BAND_m": "6.8130287097384635e-07 6.8424116159806685e-07",
+        "local_model_predictions": {
+          "centres-within": [
+            1649,
+            1673
+          ],
+          "inclusive-bin-overlap": [
+            1649,
+            1673
+          ],
+          "nearest-even": [
+            1649,
+            1673
+          ]
+        }
+      },
+      "line": {
+        "BAND_m": "6.7080004568867395e-07 6.7811451316856817e-07",
+        "local_model_predictions": {
+          "centres-within": [
+            1565,
+            1624
+          ],
+          "inclusive-bin-overlap": [
+            1565,
+            1624
+          ],
+          "nearest-even": [
+            1565,
+            1624
+          ]
+        }
+      },
+      "blue": {
+        "BAND_m": "6.6479843180160604e-07 6.6786175550432115e-07",
+        "local_model_predictions": {
+          "centres-within": [
+            1517,
+            1542
+          ],
+          "inclusive-bin-overlap": [
+            1517,
+            1542
+          ],
+          "nearest-even": [
+            1517,
+            1542
+          ]
+        }
+      }
+    }
+  },
+  "science_bytes_read": 0
+}
