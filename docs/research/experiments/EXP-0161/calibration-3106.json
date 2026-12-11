@@ -1,0 +1,89 @@
+{
+  "local_support_q": 11.2,
+  "restricted_wavelength_um": [
+    0.6567,
+    0.8057
+  ],
+  "point_count_calibration": 524288,
+  "point_count_validation": 1048576,
+  "runs": [
+    {
+      "source": {
+        "slot": 3106,
+        "seed": 628,
+        "phase_seed": 3373310306
+      },
+      "packed_detail": 1.3203125,
+      "fixed_dimensionless_profile": 9.4375,
+      "previous_budget_error": null,
+      "emission_positive_moments_f32": [
+        0.4358069598674774,
+        0.04699406400322914,
+        0.15415731072425842
+      ],
+      "emission_legacy_signed_moments_f32": [
+        0.36201053857803345,
+        0.03238264098763466,
+        0.1433836817741394
+      ],
+      "phase_relative_budget_scale_nominal": [
+        2.1122532254294364,
+        2.3457872624268807
+      ],
+      "phase_relative_budget_scale_signed_compatibility": [
+        0.8446675136510342,
+        0.8339471350843588
+      ],
+      "held_nominal_error": [
+        0.000907044954696401,
+        0.0009218391885490451
+      ],
+      "held_legacy_compatibility_error": [
+        0.0001444241614660946,
+        0.00014952932373857308
+      ],
+      "pass_1_percent_held_nominal": true,
+      "pass_1_percent_held_legacy": true,
+      "positive_pdr_tau_sha256_calibration": "47b4220d8b2c8a17a147085869ecb148773291871b750873907eaf75d9ab2447"
+    },
+    {
+      "source": {
+        "slot": 3106,
+        "seed": 628,
+        "phase_seed": 3373310306
+      },
+      "packed_detail": 1.3203125,
+      "fixed_dimensionless_profile": 5.400000095367432,
+      "previous_budget_error": null,
+      "emission_positive_moments_f32": [
+        0.47231850028038025,
+        0.04433712363243103,
+        0.12886132299900055
+      ],
+      "emission_legacy_signed_moments_f32": [
+        0.42223188281059265,
+        0.0361296720802784,
+        0.12322553247213364
+      ],
+      "phase_relative_budget_scale_nominal": [
+        1.9901364720988084,
+        2.158324552622301
+      ],
+      "phase_relative_budget_scale_signed_compatibility": [
+        0.9008751426744269,
+        0.8955457425035075
+      ],
+      "held_nominal_error": [
+        0.000447422701923772,
+        0.00046797912995888424
+      ],
+      "held_legacy_compatibility_error": [
+        0.0001003711638931648,
+        8.504050850777212e-05
+      ],
+      "pass_1_percent_held_nominal": true,
+      "pass_1_percent_held_legacy": true,
+      "positive_pdr_tau_sha256_calibration": "5283fc5cb604a76ba1a31e015cea52abd69dc7b745b40d478fff0df92496b611"
+    }
+  ]
+}

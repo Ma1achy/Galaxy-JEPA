@@ -1,0 +1,1722 @@
+{
+  "exact_gate_sha256": "e2c23e7f8fa11ff2f6d1774af7722f12879d7e78826f15bd76dcf5a52ddf9f87",
+  "source_sha256": "f4d936bafbdf8725fd1ad0cfd64b455e4b5f3e2c3187ae714fb60e5e5ad33e49",
+  "frozen_design_sha256": "b2e1fb02045db854ef94a07ef01c992f16204c92b4c5fe7c2bb77ee370c5fefb",
+  "format_columns": 35,
+  "verified_total_rows_in_release": 30176,
+  "verified_max_position_from_existing_M51_centre_arcsec": 405.50506828087316,
+  "catalogue_xy_pixel_origin_selected_using_independent_sky_columns": 1,
+  "catalogue_to_F555W_radec_residual_arcsec_q16_50_84": [
+    0.008347855151138754,
+    0.015407649349514309,
+    0.02285464420630996
+  ],
+  "catalogue_to_F555W_radec_max_residual_arcsec": 0.03726486042486377,
+  "candidate_rows_in_fixed_arm_support_before_quality": 5506,
+  "selections": {
+    "primary_human_class12": {
+      "0": {
+        "65-95": {
+          "n": 0,
+          "mass_quantiles": null,
+          "ebv_quantiles": null,
+          "Q_quantiles": null,
+          "n_full5_direct": 0,
+          "age_interval_width_dex_quantiles": null,
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        },
+        "95-125": {
+          "n": 10,
+          "mass_quantiles": [
+            6809.08,
+            9265.0,
+            26825.59999999999
+          ],
+          "ebv_quantiles": [
+            0.044,
+            0.295,
+            0.5356000000000001
+          ],
+          "Q_quantiles": [
+            0.028395999999999998,
+            0.074335,
+            0.6981111999999998
+          ],
+          "n_full5_direct": 9,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.12493873660829993,
+            0.2017154537696593
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ]
+            },
+            "10-50": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -0.8452508683124287,
+                2.0221424254600473,
+                10.186926902126133
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -0.8452508683124287,
+                2.0221424254600473,
+                10.186926902126133
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.008833679117525,
+                2.769905807802883,
+                10.585369836954717
+              ]
+            },
+            "50-200": {
+              "nominal_n": 2,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -10.403251657324637,
+                -9.08671839757828,
+                -7.770185137831923
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -11.022796720734688,
+                -11.022796720734688,
+                -11.022796720734688
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                7.770185137831922,
+                9.08671839757828,
+                10.403251657324637
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "65-95": {
+          "n": 21,
+          "mass_quantiles": [
+            5956.8,
+            9860.0,
+            24978.000000000007
+          ],
+          "ebv_quantiles": [
+            0.218,
+            0.39,
+            0.7000000000000002
+          ],
+          "Q_quantiles": [
+            0.0030220000000000012,
+            0.06314,
+            0.418358
+          ],
+          "n_full5_direct": 18,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.0,
+            0.2084593916902338
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 7,
+              "full68_interval_n": 7,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -1.866744344816111,
+                1.8393225618722855,
+                2.9633409015556973
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -1.866744344816111,
+                1.8393225618722855,
+                2.9633409015556973
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.5378088202181228,
+                2.5272047735886156,
+                9.786262154577397
+              ]
+            },
+            "10-50": {
+              "nominal_n": 6,
+              "full68_interval_n": 6,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.889898032975022,
+                -3.894199396797566,
+                -0.9855101936422982
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.889898032975022,
+                -3.894199396797566,
+                -0.9855101936422982
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.5209442777046487,
+                3.894199396797566,
+                6.889898032975023
+              ]
+            },
+            "50-200": {
+              "nominal_n": 8,
+              "full68_interval_n": 7,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -10.079018464215636,
+                -2.1156812617209413,
+                -0.9661383334983438
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -10.713872117506131,
+                -2.393113733347997,
+                -0.8825429099798813
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.9661383334983438,
+                2.1156812617209413,
+                10.079018464215636
+              ]
+            }
+          }
+        },
+        "95-125": {
+          "n": 7,
+          "mass_quantiles": [
+            7483.64,
+            8387.0,
+            15451.2
+          ],
+          "ebv_quantiles": [
+            0.1152,
+            0.24,
+            0.3416
+          ],
+          "Q_quantiles": [
+            0.0005859999999999999,
+            0.02675,
+            0.09918280000000002
+          ],
+          "n_full5_direct": 7,
+          "age_interval_width_dex_quantiles": [
+            0.09303361248773416,
+            0.2041199826559248,
+            0.3677356365050991
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -2.0885545968106016,
+                -1.022757992764918,
+                0.043038611280765915
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -2.0885545968106016,
+                -1.022757992764918,
+                0.043038611280765915
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.8718725120458617,
+                1.567347947126006,
+                2.26282338220615
+              ]
+            },
+            "10-50": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -5.01736639226766,
+                -3.8898334651508195,
+                -2.762300538033979
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -5.01736639226766,
+                -3.8898334651508195,
+                -2.762300538033979
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.762300538033979,
+                3.8898334651508195,
+                5.01736639226766
+              ]
+            },
+            "50-200": {
+              "nominal_n": 3,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -3.4000255670539987,
+                -2.3215447543132015,
+                -1.497234274946595
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -3.653785758287128,
+                -3.114545351916729,
+                -2.57530494554633
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.497234274946595,
+                2.3215447543132015,
+                3.4000255670539987
+              ]
+            }
+          }
+        }
+      }
+    },
+    "human_class12_mass10000": {
+      "0": {
+        "65-95": {
+          "n": 0,
+          "mass_quantiles": null,
+          "ebv_quantiles": null,
+          "Q_quantiles": null,
+          "n_full5_direct": 0,
+          "age_interval_width_dex_quantiles": null,
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        },
+        "95-125": {
+          "n": 5,
+          "mass_quantiles": [
+            13131.6,
+            17440.0,
+            39146.4
+          ],
+          "ebv_quantiles": [
+            0.2712,
+            0.4,
+            0.5336000000000001
+          ],
+          "Q_quantiles": [
+            0.048956400000000004,
+            0.38828,
+            0.9557412
+          ],
+          "n_full5_direct": 4,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.17609125905568124,
+            0.5577479053493356
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 3,
+              "full68_interval_n": 3,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.19080100051294585,
+                0.29216754712888043,
+                2.178922237301136
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.19080100051294585,
+                0.29216754712888043,
+                2.178922237301136
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.19080100051294585,
+                0.29216754712888043,
+                2.178922237301136
+              ]
+            },
+            "10-50": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                2.354861084023108,
+                2.354861084023108,
+                2.354861084023108
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                2.354861084023108,
+                2.354861084023108,
+                2.354861084023108
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.354861084023108,
+                2.354861084023108,
+                2.354861084023108
+              ]
+            },
+            "50-200": {
+              "nominal_n": 1,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -7.150640074421872,
+                -7.150640074421872,
+                -7.150640074421872
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": [
+                7.150640074421872,
+                7.150640074421872,
+                7.150640074421872
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "65-95": {
+          "n": 10,
+          "mass_quantiles": [
+            12909.6,
+            17905.0,
+            29862.399999999998
+          ],
+          "ebv_quantiles": [
+            0.29,
+            0.425,
+            0.9808
+          ],
+          "Q_quantiles": [
+            0.003811599999999999,
+            0.110285,
+            0.5314775999999999
+          ],
+          "n_full5_direct": 8,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.0,
+            0.2112172032953742
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -5.792587919044888,
+                0.4938070299791182,
+                2.5708936557714206
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -5.792587919044888,
+                0.4938070299791182,
+                2.5708936557714206
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.0136454624103326,
+                2.569213314149005,
+                6.306970866762816
+              ]
+            },
+            "10-50": {
+              "nominal_n": 3,
+              "full68_interval_n": 3,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -8.055921095411685,
+                -5.278755953060771,
+                -3.3957590365428123
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -8.055921095411685,
+                -5.278755953060771,
+                -3.3957590365428123
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                3.3957590365428123,
+                5.278755953060771,
+                8.055921095411685
+              ]
+            },
+            "50-200": {
+              "nominal_n": 3,
+              "full68_interval_n": 3,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -2.2155569515066813,
+                -1.8382487900938853,
+                -0.8376579814517169
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -2.2155569515066813,
+                -1.8382487900938853,
+                -0.8376579814517169
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.8376579814517169,
+                1.8382487900938853,
+                2.2155569515066813
+              ]
+            }
+          }
+        },
+        "95-125": {
+          "n": 3,
+          "mass_quantiles": [
+            12405.2,
+            14690.0,
+            27630.399999999998
+          ],
+          "ebv_quantiles": [
+            0.0768,
+            0.24,
+            0.28759999999999997
+          ],
+          "Q_quantiles": [
+            0.00020199999999999998,
+            0.00061,
+            0.0462176
+          ],
+          "n_full5_direct": 3,
+          "age_interval_width_dex_quantiles": [
+            0.03998039571465598,
+            0.12493873660829993,
+            0.36442284892402643
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.5445899543610879,
+                0.5445899543610879,
+                0.5445899543610879
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.5445899543610879,
+                0.5445899543610879,
+                0.5445899543610879
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.5445899543610879,
+                0.5445899543610879,
+                0.5445899543610879
+              ]
+            },
+            "10-50": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -2.231696807626054,
+                -2.231696807626054,
+                -2.231696807626054
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -2.231696807626054,
+                -2.231696807626054,
+                -2.231696807626054
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.231696807626054,
+                2.231696807626054,
+                2.231696807626054
+              ]
+            },
+            "50-200": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -3.9075459495202565,
+                -3.9075459495202565,
+                -3.9075459495202565
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -3.9075459495202565,
+                -3.9075459495202565,
+                -3.9075459495202565
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                3.9075459495202565,
+                3.9075459495202565,
+                3.9075459495202565
+              ]
+            }
+          }
+        }
+      }
+    },
+    "human_class12_mass68lower5000": {
+      "0": {
+        "65-95": {
+          "n": 0,
+          "mass_quantiles": null,
+          "ebv_quantiles": null,
+          "Q_quantiles": null,
+          "n_full5_direct": 0,
+          "age_interval_width_dex_quantiles": null,
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        },
+        "95-125": {
+          "n": 8,
+          "mass_quantiles": [
+            7225.28,
+            9265.0,
+            32188.8
+          ],
+          "ebv_quantiles": [
+            0.11440000000000002,
+            0.295,
+            0.5232
+          ],
+          "Q_quantiles": [
+            0.026588,
+            0.074335,
+            0.3566012
+          ],
+          "n_full5_direct": 8,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.062469368304149966,
+            0.17609125905568124
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ]
+            },
+            "10-50": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -0.8452508683124287,
+                2.0221424254600473,
+                10.186926902126133
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -0.8452508683124287,
+                2.0221424254600473,
+                10.186926902126133
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.008833679117525,
+                2.769905807802883,
+                10.585369836954717
+              ]
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        }
+      },
+      "1": {
+        "65-95": {
+          "n": 19,
+          "mass_quantiles": [
+            5986.72,
+            12120.0,
+            26702.399999999998
+          ],
+          "ebv_quantiles": [
+            0.2452,
+            0.39,
+            0.7567999999999999
+          ],
+          "Q_quantiles": [
+            0.0017304,
+            0.06314,
+            0.37163519999999994
+          ],
+          "n_full5_direct": 17,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.0,
+            0.15521452135081215
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 7,
+              "full68_interval_n": 7,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -1.866744344816111,
+                1.8393225618722855,
+                2.9633409015556973
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -1.866744344816111,
+                1.8393225618722855,
+                2.9633409015556973
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.5378088202181228,
+                2.5272047735886156,
+                9.786262154577397
+              ]
+            },
+            "10-50": {
+              "nominal_n": 6,
+              "full68_interval_n": 6,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.889898032975022,
+                -3.894199396797566,
+                -0.9855101936422982
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.889898032975022,
+                -3.894199396797566,
+                -0.9855101936422982
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.5209442777046487,
+                3.894199396797566,
+                6.889898032975023
+              ]
+            },
+            "50-200": {
+              "nominal_n": 6,
+              "full68_interval_n": 6,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -11.935255108085304,
+                -2.1156812617209413,
+                -0.7965843780767817
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -11.935255108085304,
+                -2.1156812617209413,
+                -0.7965843780767817
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.7965843780767818,
+                2.1156812617209413,
+                11.935255108085306
+              ]
+            }
+          }
+        },
+        "95-125": {
+          "n": 7,
+          "mass_quantiles": [
+            7483.64,
+            8387.0,
+            15451.2
+          ],
+          "ebv_quantiles": [
+            0.1152,
+            0.24,
+            0.3416
+          ],
+          "Q_quantiles": [
+            0.0005859999999999999,
+            0.02675,
+            0.09918280000000002
+          ],
+          "n_full5_direct": 7,
+          "age_interval_width_dex_quantiles": [
+            0.09303361248773416,
+            0.2041199826559248,
+            0.3677356365050991
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -2.0885545968106016,
+                -1.022757992764918,
+                0.043038611280765915
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -2.0885545968106016,
+                -1.022757992764918,
+                0.043038611280765915
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.8718725120458617,
+                1.567347947126006,
+                2.26282338220615
+              ]
+            },
+            "10-50": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -5.01736639226766,
+                -3.8898334651508195,
+                -2.762300538033979
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -5.01736639226766,
+                -3.8898334651508195,
+                -2.762300538033979
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.762300538033979,
+                3.8898334651508195,
+                5.01736639226766
+              ]
+            },
+            "50-200": {
+              "nominal_n": 3,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -3.4000255670539987,
+                -2.3215447543132015,
+                -1.497234274946595
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -3.653785758287128,
+                -3.114545351916729,
+                -2.57530494554633
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.497234274946595,
+                2.3215447543132015,
+                3.4000255670539987
+              ]
+            }
+          }
+        }
+      }
+    },
+    "human_class12_strong5band": {
+      "0": {
+        "65-95": {
+          "n": 0,
+          "mass_quantiles": null,
+          "ebv_quantiles": null,
+          "Q_quantiles": null,
+          "n_full5_direct": 0,
+          "age_interval_width_dex_quantiles": null,
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        },
+        "95-125": {
+          "n": 9,
+          "mass_quantiles": [
+            6695.96,
+            7600.0,
+            29507.199999999997
+          ],
+          "ebv_quantiles": [
+            0.028000000000000004,
+            0.29,
+            0.5008
+          ],
+          "Q_quantiles": [
+            0.027492,
+            0.06192,
+            0.31436279999999994
+          ],
+          "n_full5_direct": 9,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.12493873660829993,
+            0.17609125905568124
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.21465195265787163,
+                1.6794871722555391,
+                4.058418302465195
+              ]
+            },
+            "10-50": {
+              "nominal_n": 4,
+              "full68_interval_n": 4,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -0.8452508683124287,
+                2.0221424254600473,
+                10.186926902126133
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -0.8452508683124287,
+                2.0221424254600473,
+                10.186926902126133
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.008833679117525,
+                2.769905807802883,
+                10.585369836954717
+              ]
+            },
+            "50-200": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -11.022796720734688,
+                -11.022796720734688,
+                -11.022796720734688
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -11.022796720734688,
+                -11.022796720734688,
+                -11.022796720734688
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                11.022796720734688,
+                11.022796720734688,
+                11.022796720734688
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "65-95": {
+          "n": 18,
+          "mass_quantiles": [
+            5848.6,
+            9538.0,
+            17612.399999999998
+          ],
+          "ebv_quantiles": [
+            0.196,
+            0.335,
+            0.4895999999999999
+          ],
+          "Q_quantiles": [
+            0.0015576000000000001,
+            0.02885,
+            0.31337879999999996
+          ],
+          "n_full5_direct": 18,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.0,
+            0.14858473448433945
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 6,
+              "full68_interval_n": 6,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.8881165599331023,
+                2.1832636677304507,
+                4.371817088940907
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.8881165599331023,
+                2.1832636677304507,
+                4.371817088940907
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.5306812465690978,
+                2.1832636677304507,
+                4.371817088940907
+              ]
+            },
+            "10-50": {
+              "nominal_n": 6,
+              "full68_interval_n": 6,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.889898032975022,
+                -3.894199396797566,
+                -0.9855101936422982
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.889898032975022,
+                -3.894199396797566,
+                -0.9855101936422982
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.5209442777046487,
+                3.894199396797566,
+                6.889898032975023
+              ]
+            },
+            "50-200": {
+              "nominal_n": 6,
+              "full68_interval_n": 6,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -11.935255108085304,
+                -5.027870444747579,
+                -1.6514055406662393
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -11.935255108085304,
+                -5.027870444747579,
+                -1.6514055406662393
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.6514055406662396,
+                5.027870444747579,
+                11.935255108085306
+              ]
+            }
+          }
+        },
+        "95-125": {
+          "n": 7,
+          "mass_quantiles": [
+            7483.64,
+            8387.0,
+            15451.2
+          ],
+          "ebv_quantiles": [
+            0.1152,
+            0.24,
+            0.3416
+          ],
+          "Q_quantiles": [
+            0.0005859999999999999,
+            0.02675,
+            0.09918280000000002
+          ],
+          "n_full5_direct": 7,
+          "age_interval_width_dex_quantiles": [
+            0.09303361248773416,
+            0.2041199826559248,
+            0.3677356365050991
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -2.0885545968106016,
+                -1.022757992764918,
+                0.043038611280765915
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -2.0885545968106016,
+                -1.022757992764918,
+                0.043038611280765915
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.8718725120458617,
+                1.567347947126006,
+                2.26282338220615
+              ]
+            },
+            "10-50": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -5.01736639226766,
+                -3.8898334651508195,
+                -2.762300538033979
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -5.01736639226766,
+                -3.8898334651508195,
+                -2.762300538033979
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.762300538033979,
+                3.8898334651508195,
+                5.01736639226766
+              ]
+            },
+            "50-200": {
+              "nominal_n": 3,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -3.4000255670539987,
+                -2.3215447543132015,
+                -1.497234274946595
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -3.653785758287128,
+                -3.114545351916729,
+                -2.57530494554633
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.497234274946595,
+                2.3215447543132015,
+                3.4000255670539987
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ML_only_class12_sensitivity": {
+      "0": {
+        "65-95": {
+          "n": 41,
+          "mass_quantiles": [
+            8349.6,
+            17770.0,
+            28824.000000000004
+          ],
+          "ebv_quantiles": [
+            0.06,
+            0.24,
+            0.576
+          ],
+          "Q_quantiles": [
+            8.600000000000002e-05,
+            0.01163,
+            0.29440600000000006
+          ],
+          "n_full5_direct": 40,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.032184683371401235,
+            0.19730664693641267
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 9,
+              "full68_interval_n": 9,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -14.162105921612746,
+                0.5110658741259407,
+                3.6846905952602347
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -14.162105921612746,
+                0.5110658741259407,
+                3.6846905952602347
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.6070669031643534,
+                3.978700205887326,
+                14.162105921612744
+              ]
+            },
+            "10-50": {
+              "nominal_n": 18,
+              "full68_interval_n": 14,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -18.32979476320894,
+                -12.793929600415034,
+                -2.3243855605872716
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -19.22285999850557,
+                -14.349321463607842,
+                -4.952742955828846
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                3.3185172607632647,
+                12.793929600415034,
+                18.32979476320894
+              ]
+            },
+            "50-200": {
+              "nominal_n": 14,
+              "full68_interval_n": 13,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -9.217224252689952,
+                -2.000885122536646,
+                4.987317844753108
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -9.446429793616751,
+                -1.7256962638203732,
+                5.15499741152453
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.7697264812149769,
+                5.27572686946132,
+                9.271402686541407
+              ]
+            }
+          }
+        },
+        "95-125": {
+          "n": 19,
+          "mass_quantiles": [
+            8262.4,
+            13680.0,
+            28082.799999999992
+          ],
+          "ebv_quantiles": [
+            0.0488,
+            0.22,
+            0.41479999999999995
+          ],
+          "Q_quantiles": [
+            0.0012652,
+            0.01969,
+            0.1890143999999998
+          ],
+          "n_full5_direct": 18,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.04575749056067514,
+            0.23135049914207131
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 5,
+              "full68_interval_n": 5,
+              "signed_nearest_track_arcsec_16_50_84": [
+                0.3399062654728938,
+                3.44650887179641,
+                11.349348596474954
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                0.3399062654728938,
+                3.44650887179641,
+                11.349348596474954
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.3399062654728938,
+                3.44650887179641,
+                11.349348596474954
+              ]
+            },
+            "10-50": {
+              "nominal_n": 5,
+              "full68_interval_n": 5,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -1.665505319352079,
+                -0.526882629885795,
+                8.683052656976649
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -1.665505319352079,
+                -0.526882629885795,
+                8.683052656976649
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.7646337607288317,
+                3.0293036260614823,
+                8.683052656976649
+              ]
+            },
+            "50-200": {
+              "nominal_n": 9,
+              "full68_interval_n": 9,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.971665083757168,
+                -3.8427488089081554,
+                9.285450839124456
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.971665083757168,
+                -3.8427488089081554,
+                9.285450839124456
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                2.926517988398948,
+                6.752808901340321,
+                11.627948286475023
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "65-95": {
+          "n": 43,
+          "mass_quantiles": [
+            5938.76,
+            8814.0,
+            17620.8
+          ],
+          "ebv_quantiles": [
+            0.1072,
+            0.29,
+            0.6040000000000001
+          ],
+          "Q_quantiles": [
+            0.00012199999999999996,
+            0.01543,
+            0.4171492
+          ],
+          "n_full5_direct": 40,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.09691001300805642,
+            0.2592757938400468
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 12,
+              "full68_interval_n": 12,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -3.412092507917807,
+                6.653872495858134,
+                12.418319974191114
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -3.412092507917807,
+                6.653872495858134,
+                12.418319974191114
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.904864411679408,
+                8.964706652791964,
+                12.798538635764976
+              ]
+            },
+            "10-50": {
+              "nominal_n": 10,
+              "full68_interval_n": 9,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -11.058277061915756,
+                2.0385076116218412,
+                10.724476778213837
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -12.593464845414049,
+                -0.5985541487755772,
+                11.00364557192529
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                4.698083081501611,
+                7.716252909947741,
+                16.3910117718442
+              ]
+            },
+            "50-200": {
+              "nominal_n": 21,
+              "full68_interval_n": 19,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -10.3166232409796,
+                4.146316374715309,
+                16.027193310724943
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -10.79477214581169,
+                1.9460789844046762,
+                16.072155279053298
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                3.88552827241884,
+                10.74316958490889,
+                16.027193310724943
+              ]
+            }
+          }
+        },
+        "95-125": {
+          "n": 67,
+          "mass_quantiles": [
+            7057.24,
+            10900.0,
+            25318.8
+          ],
+          "ebv_quantiles": [
+            0.07,
+            0.18,
+            0.4775999999999999
+          ],
+          "Q_quantiles": [
+            0.0002056,
+            0.0445,
+            0.4857492
+          ],
+          "n_full5_direct": 66,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.06694678963061322,
+            0.21192064011851466
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 16,
+              "full68_interval_n": 16,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.7875232693480125,
+                -0.507532438260559,
+                0.930855596881828
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.7875232693480125,
+                -0.507532438260559,
+                0.930855596881828
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                0.4781132231365192,
+                1.8270336294524299,
+                8.48981917881783
+              ]
+            },
+            "10-50": {
+              "nominal_n": 16,
+              "full68_interval_n": 14,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -9.581827788857654,
+                -0.4381479850152955,
+                15.696414128664149
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -10.138294667990108,
+                -0.4381479850152955,
+                16.161199104725647
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                4.157420977235578,
+                12.262226543473155,
+                16.853197160771877
+              ]
+            },
+            "50-200": {
+              "nominal_n": 35,
+              "full68_interval_n": 29,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.421590527822362,
+                1.9576407500618165,
+                10.956280867501647
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.325811830301673,
+                1.9576407500618165,
+                10.907392953121782
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                1.516618047726327,
+                7.087267885535327,
+                11.503641757766413
+              ]
+            }
+          }
+        }
+      }
+    },
+    "human_association_class3_excluded_from_primary": {
+      "0": {
+        "65-95": {
+          "n": 0,
+          "mass_quantiles": null,
+          "ebv_quantiles": null,
+          "Q_quantiles": null,
+          "n_full5_direct": 0,
+          "age_interval_width_dex_quantiles": null,
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        },
+        "95-125": {
+          "n": 3,
+          "mass_quantiles": [
+            6369.28,
+            6423.0,
+            13975.759999999998
+          ],
+          "ebv_quantiles": [
+            0.16,
+            0.33,
+            0.5815999999999999
+          ],
+          "Q_quantiles": [
+            0.017506,
+            0.05392,
+            0.48058599999999996
+          ],
+          "n_full5_direct": 3,
+          "age_interval_width_dex_quantiles": [
+            0.0,
+            0.0,
+            0.06589880884547836
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -7.307341822697817,
+                -5.75395151635389,
+                -4.200561210009963
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -7.307341822697817,
+                -5.75395151635389,
+                -4.200561210009963
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                4.200561210009963,
+                5.75395151635389,
+                7.307341822697817
+              ]
+            },
+            "50-200": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -9.76371525874559,
+                -9.76371525874559,
+                -9.76371525874559
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -9.76371525874559,
+                -9.76371525874559,
+                -9.76371525874559
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                9.76371525874559,
+                9.76371525874559,
+                9.76371525874559
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "65-95": {
+          "n": 2,
+          "mass_quantiles": [
+            15794.8,
+            23455.0,
+            31115.2
+          ],
+          "ebv_quantiles": [
+            0.6076,
+            0.73,
+            0.8524
+          ],
+          "Q_quantiles": [
+            0.1376728,
+            0.14484,
+            0.15200719999999998
+          ],
+          "n_full5_direct": 2,
+          "age_interval_width_dex_quantiles": [
+            0.10139460878409538,
+            0.11092437480817818,
+            0.12045414083226097
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 2,
+              "full68_interval_n": 2,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -6.583378535577568,
+                -2.5527895058297743,
+                1.4777995239180184
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -6.583378535577568,
+                -2.5527895058297743,
+                1.4777995239180184
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                4.1914399444883905,
+                5.927336808452637,
+                7.663233672416884
+              ]
+            },
+            "10-50": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "50-200": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            }
+          }
+        },
+        "95-125": {
+          "n": 2,
+          "mass_quantiles": [
+            10489.24,
+            11930.5,
+            13371.76
+          ],
+          "ebv_quantiles": [
+            0.3296,
+            0.35,
+            0.3704
+          ],
+          "Q_quantiles": [
+            0.0541832,
+            0.16588,
+            0.27757679999999996
+          ],
+          "n_full5_direct": 2,
+          "age_interval_width_dex_quantiles": [
+            0.015505602081289028,
+            0.04845500650402821,
+            0.0814044109267674
+          ],
+          "ages": {
+            "1-10": {
+              "nominal_n": 0,
+              "full68_interval_n": 0,
+              "signed_nearest_track_arcsec_16_50_84": null,
+              "secure_signed_nearest_track_arcsec_16_50_84": null,
+              "absolute_nearest_track_arcsec_16_50_84": null
+            },
+            "10-50": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -9.567491097102671,
+                -9.567491097102671,
+                -9.567491097102671
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -9.567491097102671,
+                -9.567491097102671,
+                -9.567491097102671
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                9.567491097102671,
+                9.567491097102671,
+                9.567491097102671
+              ]
+            },
+            "50-200": {
+              "nominal_n": 1,
+              "full68_interval_n": 1,
+              "signed_nearest_track_arcsec_16_50_84": [
+                -9.893275915892708,
+                -9.893275915892708,
+                -9.893275915892708
+              ],
+              "secure_signed_nearest_track_arcsec_16_50_84": [
+                -9.893275915892708,
+                -9.893275915892708,
+                -9.893275915892708
+              ],
+              "absolute_nearest_track_arcsec_16_50_84": [
+                9.893275915892708,
+                9.893275915892708,
+                9.893275915892708
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

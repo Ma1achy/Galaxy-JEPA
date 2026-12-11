@@ -1,0 +1,177 @@
+{
+  "zoom_scale_ratio": 9.6,
+  "camera": {
+    "5": {
+      "mode": "orbit",
+      "inclDeg": 22,
+      "azDeg": 0,
+      "paDeg": 0,
+      "winding": 1,
+      "zoom": 5,
+      "width": 1280,
+      "height": 1280,
+      "baseScale256": 58.32701158731756,
+      "persp": 0,
+      "panGal": [
+        -0.8683227300643921,
+        -0.19533102214336395,
+        -0.03913310170173645
+      ],
+      "autoPersp": false
+    },
+    "48": {
+      "mode": "orbit",
+      "inclDeg": 22,
+      "azDeg": 0,
+      "paDeg": 0,
+      "winding": 1,
+      "zoom": 48,
+      "width": 1280,
+      "height": 1280,
+      "baseScale256": 58.32701158731756,
+      "persp": 0,
+      "panGal": [
+        -0.8683227300643921,
+        -0.19533102214336395,
+        -0.03913310170173645
+      ],
+      "autoPersp": false
+    }
+  },
+  "captures": {
+    "5": {
+      "source_difference_bbox_xyxy": [
+        577,
+        537,
+        665,
+        757
+      ],
+      "nonzero_border_pixels": 0,
+      "apertures": {
+        "full_capture": {
+          "F657N": {
+            "stock_root_aperture_sum": 31940.56368148583,
+            "fraction_full_stock_root": 1.0,
+            "floor_delta_fraction": 0.14328255507357585,
+            "compatibility_delta_fraction": -0.024015233027569517
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 1945.5974192619324,
+            "fraction_full_stock_root": 1.0,
+            "floor_delta_fraction": 0.15557899949206064,
+            "compatibility_delta_fraction": -0.02565507185164542
+          }
+        },
+        "shared_viewport": {
+          "F657N": {
+            "stock_root_aperture_sum": 30672.126686118616,
+            "fraction_full_stock_root": 0.9602875826483157,
+            "floor_delta_fraction": 0.14300294996971938,
+            "compatibility_delta_fraction": -0.02431006285802429
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 1869.348626931508,
+            "fraction_full_stock_root": 0.9608095736684573,
+            "floor_delta_fraction": 0.1551383594084225,
+            "compatibility_delta_fraction": -0.026091657120800867
+          }
+        },
+        "shared_inner_80pct": {
+          "F657N": {
+            "stock_root_aperture_sum": 28881.499674949882,
+            "fraction_full_stock_root": 0.9042263612802451,
+            "floor_delta_fraction": 0.1415154246556974,
+            "compatibility_delta_fraction": -0.025601606918300168
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 1759.588678254022,
+            "fraction_full_stock_root": 0.9043950515320516,
+            "floor_delta_fraction": 0.15353844982312842,
+            "compatibility_delta_fraction": -0.02746652423908027
+          }
+        },
+        "shared_inner_65pct": {
+          "F657N": {
+            "stock_root_aperture_sum": 26575.084423388547,
+            "fraction_full_stock_root": 0.8320167636488096,
+            "floor_delta_fraction": 0.13432186658820344,
+            "compatibility_delta_fraction": -0.031751061704862964
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 1617.7877367867372,
+            "fraction_full_stock_root": 0.8315120696451425,
+            "floor_delta_fraction": 0.1456455449483852,
+            "compatibility_delta_fraction": -0.034131761804148814
+          }
+        }
+      }
+    },
+    "48": {
+      "source_difference_bbox_xyxy": [
+        35,
+        0,
+        885,
+        1279
+      ],
+      "nonzero_border_pixels": 1275,
+      "apertures": {
+        "full_capture": {
+          "F657N": {
+            "stock_root_aperture_sum": 2101639.9443085315,
+            "fraction_full_stock_root": 1.0,
+            "floor_delta_fraction": 0.18823085597211386,
+            "compatibility_delta_fraction": 0.0037338972767757073
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 140417.3610906601,
+            "fraction_full_stock_root": 1.0,
+            "floor_delta_fraction": 0.1959258363301178,
+            "compatibility_delta_fraction": -0.0025822354136997034
+          }
+        },
+        "shared_viewport": {
+          "F657N": {
+            "stock_root_aperture_sum": 2101639.9443085315,
+            "fraction_full_stock_root": 1.0,
+            "floor_delta_fraction": 0.18823085597211386,
+            "compatibility_delta_fraction": 0.0037338972767757073
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 140417.3610906601,
+            "fraction_full_stock_root": 1.0,
+            "floor_delta_fraction": 0.1959258363301178,
+            "compatibility_delta_fraction": -0.0025822354136997034
+          }
+        },
+        "shared_inner_80pct": {
+          "F657N": {
+            "stock_root_aperture_sum": 1953508.1572023807,
+            "fraction_full_stock_root": 0.9295160964620474,
+            "floor_delta_fraction": 0.18673290186421226,
+            "compatibility_delta_fraction": 0.0024384290163814003
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 130768.00370311737,
+            "fraction_full_stock_root": 0.9312808807073889,
+            "floor_delta_fraction": 0.1943090662704626,
+            "compatibility_delta_fraction": -0.003963745401060916
+          }
+        },
+        "shared_inner_65pct": {
+          "F657N": {
+            "stock_root_aperture_sum": 1768098.4871824335,
+            "fraction_full_stock_root": 0.8412946717969629,
+            "floor_delta_fraction": 0.17888622002204885,
+            "compatibility_delta_fraction": -0.004201086279538702
+          },
+          "F814W": {
+            "stock_root_aperture_sum": 118555.75478363037,
+            "fraction_full_stock_root": 0.8443098051606679,
+            "floor_delta_fraction": 0.18579929504339457,
+            "compatibility_delta_fraction": -0.011073854300250211
+          }
+        }
+      }
+    }
+  }
+}

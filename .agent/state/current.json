@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0161",
+  "experiment": "EXP-0162",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -1582,26 +1582,41 @@
     {
       "id": "acquire-resolved-stellar-age-anchor",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-clock-assignment-with-fixed-marginals"
       ],
       "action": "Find resolved age-sensitive stars or clusters within verified DEV arm footprints. Check selection, completeness, independent geometry and uncertainties before adopting a phase\u2013age relation.",
       "artifacts": [
         "docs/research/experiments/EXP-0156/README.md",
-        "docs/research/experiments/EXP-0141/README.md"
+        "docs/research/experiments/EXP-0141/README.md",
+        "docs/research/experiments/EXP-0160/README.md"
       ]
     },
     {
       "id": "validate-native-hii-positivity-at-48x",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "calibrate-single-native-hii-profile"
       ],
       "action": "Trace the original high-zoom anchor for the same H II root if visible. Test positive emission and compatible intrinsic budget on held profiles with exact saved admission, signed readback and transfer invariants.",
       "artifacts": [
-        "docs/research/experiments/EXP-0157/README.md"
+        "docs/research/experiments/EXP-0157/README.md",
+        "docs/research/experiments/EXP-0161/README.md",
+        "docs/research/experiments/EXP-0164/README.md"
+      ]
+    },
+    {
+      "id": "screen-independent-resolved-age-field",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "acquire-resolved-stellar-age-anchor"
+      ],
+      "action": "Screen published age-sensitive cluster fields using both frozen footprints, and identify a resolved comparison with an adequately characterized selection. Persist exact exclusions and use only admitted DEV data.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0160/README.md"
       ]
     }
   ]

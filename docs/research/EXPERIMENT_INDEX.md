@@ -159,6 +159,9 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0157 | One-root positive native H II transfer at 5×. | Floor restores positivity while adding 14–16% isolated light. Intrinsic compatibility still leaves a 2–3% native root deficit. [Report](experiments/EXP-0157/README.md) |
 | EXP-0158 | Ground-survey optical centring against released field calibration. | The archived centred integration improves all six native-scale g/r/i signed core comparisons. [Report](experiments/EXP-0158/README.md) |
 | EXP-0159 | Transfer an SDSS width calibration between the two fields. | Centre-measured width-to-QA ratio reduces core distances in both held-field directions. Population and subpixel claims remain open. [Report](experiments/EXP-0159/README.md) |
+| EXP-0160 | M51 LEGUS resolved-cluster age feasibility. | Exact admitted catalogue yields 38 strictly selected cluster candidates and uneven age/arm support. [Report](experiments/EXP-0160/README.md) |
+| EXP-0161 | Native root-only positive H II at the held 48× pose. | Optical transfer remains exact. Viewport clipping and scale-dependent signed changes limit promotion. [Report](experiments/EXP-0161/README.md) |
+| EXP-0164 | Shared angular footprint at two H II zooms. | Native compatibility differences remain aperture-dependent after matching coverage. [Report](experiments/EXP-0164/README.md) |
 
 ## Other negative or invalid results from the takeover
 

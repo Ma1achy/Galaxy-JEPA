@@ -1,0 +1,6 @@
+172469717168b86fe2dffaf872bab271465996a94a88de4e0662193387d5298a  raw-compressed/compat.f32.gz
+2c0cce764bf8d1cc03dffd8e220dcba5907b750af20544b8462ef437ea51585e  raw-compressed/disabled-far-signed.f32.gz
+cc44b9e2746e1c7da0dac63631a05a5548bcd2f305756273bdcfefe5863d38fb  raw-compressed/floor.f32.gz
+352bf1c716310c2433b0502b6bc57be8ea872012398e14907c2eda2419595cfe  raw-compressed/removed.f32.gz
+f25b2bb4d5f4fd4b050629af71ddc7e21720ab55cbc9682181471b43edacb714  raw-compressed/restored.f32.gz
+f25b2bb4d5f4fd4b050629af71ddc7e21720ab55cbc9682181471b43edacb714  raw-compressed/stock.f32.gz
