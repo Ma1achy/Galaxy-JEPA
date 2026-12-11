@@ -1,0 +1,1343 @@
+{
+  "plan": {
+    "arm": {
+      "name": "c4_lejepa_d4",
+      "family": "lejepa",
+      "epochs": 4.0,
+      "seed": 0,
+      "grad_clip": 1.0,
+      "probe_every_ep": 0.5,
+      "batch_d4": false
+    },
+    "objective_config": {
+      "steps": 101200,
+      "batch_size": 32,
+      "lr": 0.000125,
+      "lr_final": 1.25e-07,
+      "weight_decay": 0.05,
+      "warmup_steps": 1250,
+      "proj_hidden": 2048,
+      "proj_dim": 256,
+      "n_global_views": 2,
+      "n_local_views": 2,
+      "global_window_min": 10,
+      "global_window_max": 14,
+      "local_window_min": 6,
+      "local_window_max": 8,
+      "view_d4": true,
+      "gain_global": 0.1,
+      "gain_band": 0.02,
+      "blur_sigma": [
+        0.1,
+        2.0
+      ],
+      "blur_p": 0.5,
+      "sky_sigma": [
+        0.395,
+        0.466,
+        0.598
+      ],
+      "noise_u_max": 1.0,
+      "sigreg_lambda": 0.05,
+      "sigreg_slices": 1024,
+      "sigreg_quad_points": 17,
+      "sigreg_domain": 5.0,
+      "monitor_every": 100,
+      "checkpoint_every": 6325,
+      "seed": 0
+    },
+    "n_train_raw": 810491,
+    "n_train_excluded_outliers": 871,
+    "n_train_clean": 809620,
+    "steps_per_epoch": 25300,
+    "total_steps": 101200,
+    "probe_points": [
+      {
+        "step": 12650,
+        "epoch": 0.5,
+        "lr_at_step": 0.000121034
+      },
+      {
+        "step": 25300,
+        "epoch": 1.0,
+        "lr_at_step": 0.000107994
+      },
+      {
+        "step": 37950,
+        "epoch": 1.5,
+        "lr_at_step": 8.7865e-05
+      },
+      {
+        "step": 50600,
+        "epoch": 2.0,
+        "lr_at_step": 6.3789e-05
+      },
+      {
+        "step": 63250,
+        "epoch": 2.5,
+        "lr_at_step": 3.9521e-05
+      },
+      {
+        "step": 75900,
+        "epoch": 3.0,
+        "lr_at_step": 1.8848e-05
+      },
+      {
+        "step": 88550,
+        "epoch": 3.5,
+        "lr_at_step": 4.996e-06
+      },
+      {
+        "step": 101200,
+        "epoch": 4.0,
+        "lr_at_step": 1.25e-07
+      }
+    ],
+    "out_dir": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4",
+    "doc_path": "/Users/malachy/Documents/Galaxy-JEPA/docs/exp_v1/c4_lejepa_d4_trajectory.json"
+  },
+  "config_hash": "395b5e8c075dc8e12fde685eedf6d3651eb397aae758cb4ed3ec4ad0a955998e",
+  "segments": [
+    {
+      "step": 12650,
+      "epoch": 0.5,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep0.5.pt",
+        "seconds": 725.8,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9125195130424499,
+            "median_binary_auc": 0.8274134229988708,
+            "median_physical_spearman": 0.8765158249947813,
+            "median_physical_partial": 0.8176533847418398,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9125195130424499
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9309294097242938
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7349837272929285
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8387731838701983
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8160536621275433
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9176992116081767
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.6895993006219184
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6494742572725349
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.8897050131152812,
+                "partial_spearman": 0.791661944103922,
+                "alpha": 1.0
+              },
+              "Simard disc inclination": {
+                "spearman": 0.8633266368742814,
+                "partial_spearman": 0.8538850821929809,
+                "alpha": 1.0
+              },
+              "concentration R90/R50": {
+                "spearman": 0.893683080088245,
+                "partial_spearman": 0.8436448253797576,
+                "alpha": 1.0
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.90201571141153,
+                "partial_spearman": 0.8666283184408908,
+                "alpha": 1.0
+              },
+              "statmorph gini": {
+                "spearman": 0.8285107768710076,
+                "partial_spearman": 0.7747547549769105,
+                "alpha": 1.0
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5352838016579751,
+                "partial_spearman": 0.44950610421576015,
+                "alpha": 3.1622776601683795
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9161237342783974,
+            "median_binary_auc": 0.8332859090538722,
+            "median_physical_spearman": 0.8739345469187593,
+            "median_physical_partial": 0.8205417743041672,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9161237342783974
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9281449321799483
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7305389208430693
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8381634800214838
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8284083380862607
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9133751326159929
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.6904464120492247
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6410089462013346
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.8947136996843452,
+                "partial_spearman": 0.7990000367301283,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.8531553941531733,
+                "partial_spearman": 0.842083511878206,
+                "alpha": 3.1622776601683795
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9009743820851183,
+                "partial_spearman": 0.8517807442600459,
+                "alpha": 3.1622776601683795
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9012211590907278,
+                "partial_spearman": 0.8650419516292713,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.8459234365879185,
+                "partial_spearman": 0.7932289947184852,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5304693610587737,
+                "partial_spearman": 0.4375972706980902,
+                "alpha": 10.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 25300,
+      "epoch": 1.0,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep1.0.pt",
+        "seconds": 713.9,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9246274294581013,
+            "median_binary_auc": 0.8533104343079678,
+            "median_physical_spearman": 0.9012316038619188,
+            "median_physical_partial": 0.8529274397990751,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9246274294581013
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9418605155041446
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7691453186812581
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.844545121657519
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8620757469584167
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9401165775377816
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7089688888283507
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6704581142500388
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9081553047167612,
+                "partial_spearman": 0.8258721341086098,
+                "alpha": 0.31622776601683794
+              },
+              "Simard disc inclination": {
+                "spearman": 0.8943079030070764,
+                "partial_spearman": 0.8866388005439417,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.920791438834032,
+                "partial_spearman": 0.8821427507981112,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9111131064862831,
+                "partial_spearman": 0.8799827454895404,
+                "alpha": 0.31622776601683794
+              },
+              "statmorph gini": {
+                "spearman": 0.862200437204663,
+                "partial_spearman": 0.8160895509390572,
+                "alpha": 1.0
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5821203167715127,
+                "partial_spearman": 0.5046730270653723,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9252131107366395,
+            "median_binary_auc": 0.852784123087736,
+            "median_physical_spearman": 0.9008862640139428,
+            "median_physical_partial": 0.8576545809023477,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9252131107366395
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9395700154005473
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7651733426602964
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8427632334903511
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.862805012685121
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9382600663124441
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7076637979172913
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6623206591537671
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9131882686928138,
+                "partial_spearman": 0.8350855302592796,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.8885842593350718,
+                "partial_spearman": 0.8802236315454157,
+                "alpha": 1.0
+              },
+              "concentration R90/R50": {
+                "spearman": 0.929666817947089,
+                "partial_spearman": 0.8956165876006963,
+                "alpha": 1.0
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9141813177677494,
+                "partial_spearman": 0.8850464102587747,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.8751244926466307,
+                "partial_spearman": 0.8334162673737288,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5568080005359304,
+                "partial_spearman": 0.4709068705278619,
+                "alpha": 10.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 37950,
+      "epoch": 1.5,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep1.5.pt",
+        "seconds": 702.9,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9311652513991345,
+            "median_binary_auc": 0.862484050515739,
+            "median_physical_spearman": 0.9105147649985902,
+            "median_physical_partial": 0.8653271937791966,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9311652513991345
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9453333353824399
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7867732443802105
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8470099237617004
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8779581772697777
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.947501292307887
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7144079609235856
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6793363310163898
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9151474273532517,
+                "partial_spearman": 0.8389673526437806,
+                "alpha": 0.31622776601683794
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9058821026439287,
+                "partial_spearman": 0.8990059929491994,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9326836810680385,
+                "partial_spearman": 0.8995557234336169,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9187301342326359,
+                "partial_spearman": 0.8916870349146125,
+                "alpha": 0.31622776601683794
+              },
+              "statmorph gini": {
+                "spearman": 0.8774313582013478,
+                "partial_spearman": 0.8360691048078407,
+                "alpha": 0.31622776601683794
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6053066661728811,
+                "partial_spearman": 0.5351144730093454,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9312025353056427,
+            "median_binary_auc": 0.8594297383222572,
+            "median_physical_spearman": 0.9079317513367811,
+            "median_physical_partial": 0.8692265741028968,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9312025353056427
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9428219537713503
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7865855871615093
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.844611972558915
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8742475040855995
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.945047459080541
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.712440647191908
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6691235917651286
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9201012848167289,
+                "partial_spearman": 0.8484017091210163,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.8978094511792716,
+                "partial_spearman": 0.8900514390847775,
+                "alpha": 3.1622776601683795
+              },
+              "concentration R90/R50": {
+                "spearman": 0.937699793263974,
+                "partial_spearman": 0.9072817888931727,
+                "alpha": 1.0
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9180540514942906,
+                "partial_spearman": 0.8912101310386882,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.8834750793955986,
+                "partial_spearman": 0.8444253544994657,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5714610867911344,
+                "partial_spearman": 0.4879804159326639,
+                "alpha": 3.1622776601683795
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 50600,
+      "epoch": 2.0,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep2.0.pt",
+        "seconds": 710.7,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9345932011305642,
+            "median_binary_auc": 0.8659902713790153,
+            "median_physical_spearman": 0.9161529986590031,
+            "median_physical_partial": 0.8730448449923197,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9345932011305642
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9467094972762335
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.792056448794522
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8486176247965173
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8833629179615134
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9524384994877223
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7156950650327666
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6796051737045153
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9206020886542328,
+                "partial_spearman": 0.8492248885529107,
+                "alpha": 0.31622776601683794
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9117039086637735,
+                "partial_spearman": 0.9051695370901847,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9370257245981426,
+                "partial_spearman": 0.9060028438103314,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9219403948556819,
+                "partial_spearman": 0.8968648014317288,
+                "alpha": 1.0
+              },
+              "statmorph gini": {
+                "spearman": 0.883721866631033,
+                "partial_spearman": 0.8446407968449693,
+                "alpha": 0.31622776601683794
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6178400828535769,
+                "partial_spearman": 0.5495182929047706,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9339929422656259,
+            "median_binary_auc": 0.8636768733361183,
+            "median_physical_spearman": 0.912532035650262,
+            "median_physical_partial": 0.8738453198019908,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9339929422656259
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.945032060035328
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7886768182254319
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8467536864157591
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8806000602564775
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9502256611723897
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7152348153701354
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6752018124275792
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9225496062093954,
+                "partial_spearman": 0.8527690636350707,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9047078865236162,
+                "partial_spearman": 0.897453683987809,
+                "alpha": 1.0
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9416106852219394,
+                "partial_spearman": 0.9130048509383973,
+                "alpha": 1.0
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9203561847769078,
+                "partial_spearman": 0.8949215759689109,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.888455212219859,
+                "partial_spearman": 0.8510875831478143,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5817548041999804,
+                "partial_spearman": 0.49880111409909134,
+                "alpha": 3.1622776601683795
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 63250,
+      "epoch": 2.5,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep2.5.pt",
+        "seconds": 717.3,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9371297140533175,
+            "median_binary_auc": 0.8711150714738034,
+            "median_physical_spearman": 0.919547441707883,
+            "median_physical_partial": 0.8779454839418906,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9371297140533175
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9481954543292449
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7994045558945129
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8497340185546653
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8924961243929413
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.954197275666717
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7240394130993861
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6830766850156649
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.922920230656758,
+                "partial_spearman": 0.8535783114718518,
+                "alpha": 1.0
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9161746527590082,
+                "partial_spearman": 0.9099663646885962,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9383284789617587,
+                "partial_spearman": 0.9082424503837311,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9253132720853982,
+                "partial_spearman": 0.9023126564119295,
+                "alpha": 1.0
+              },
+              "statmorph gini": {
+                "spearman": 0.8871528084845525,
+                "partial_spearman": 0.8492611860325742,
+                "alpha": 0.31622776601683794
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6325659229237558,
+                "partial_spearman": 0.5669095686114215,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9358340875612416,
+            "median_binary_auc": 0.8678222379699254,
+            "median_physical_spearman": 0.9161017237987596,
+            "median_physical_partial": 0.8772881192154378,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9358340875612416
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9461015235879708
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7938671021754647
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8475479411197466
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8880965348201043
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9526071646932984
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7201817970887343
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6765144982218327
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9239837288358843,
+                "partial_spearman": 0.8559415324547244,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9095086619369809,
+                "partial_spearman": 0.9026557870758197,
+                "alpha": 1.0
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9444464457551012,
+                "partial_spearman": 0.917419406320845,
+                "alpha": 1.0
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9226947856605385,
+                "partial_spearman": 0.8986347059761512,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.88941390093768,
+                "partial_spearman": 0.8524482590663383,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.5964067545383859,
+                "partial_spearman": 0.5178420844085897,
+                "alpha": 3.1622776601683795
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 75900,
+      "epoch": 3.0,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep3.0.pt",
+        "seconds": 722.6,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9396921856489355,
+            "median_binary_auc": 0.875276188294279,
+            "median_physical_spearman": 0.9227121545404264,
+            "median_physical_partial": 0.880018924465328,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9396921856489355
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9481704808433397
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.8031014109317618
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8506903449381853
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8998620316503726
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9568741389967815
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7319832492232059
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6857490621757523
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.924972410314844,
+                "partial_spearman": 0.8576408876633547,
+                "alpha": 1.0
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9204518987660089,
+                "partial_spearman": 0.9144806171802132,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9405854496515089,
+                "partial_spearman": 0.9116098342790057,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9256369474143769,
+                "partial_spearman": 0.9023969612673014,
+                "alpha": 0.31622776601683794
+              },
+              "statmorph gini": {
+                "spearman": 0.8900284083048242,
+                "partial_spearman": 0.8532479504753143,
+                "alpha": 1.0
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6427782309936636,
+                "partial_spearman": 0.5771726550580268,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9376793745583869,
+            "median_binary_auc": 0.8719775137346464,
+            "median_physical_spearman": 0.9187114828049665,
+            "median_physical_partial": 0.8785968326174227,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9376793745583869
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9467087792491483
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7987754697114202
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8483417884446884
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8956132390246043
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9555502859484472
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7244857069828897
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6800238860862562
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9253754933472536,
+                "partial_spearman": 0.8585639878132328,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9147536239608856,
+                "partial_spearman": 0.9082827705292393,
+                "alpha": 3.1622776601683795
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9460468243146548,
+                "partial_spearman": 0.9196915543103434,
+                "alpha": 3.1622776601683795
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9226693416490473,
+                "partial_spearman": 0.8986296774216125,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.8920236520938033,
+                "partial_spearman": 0.8559290120866493,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6088030048209389,
+                "partial_spearman": 0.5321020197403024,
+                "alpha": 3.1622776601683795
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 88550,
+      "epoch": 3.5,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep3.5.pt",
+        "seconds": 712.4,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9407136005658835,
+            "median_binary_auc": 0.87625132075,
+            "median_physical_spearman": 0.9234752653499709,
+            "median_physical_partial": 0.8817569360757613,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9407136005658835
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9485649674433922
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.8035346979058551
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8511647256155064
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.9013379158844936
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9573435961523521
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7308737138490748
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6869904509285494
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9258428619780492,
+                "partial_spearman": 0.8592132103065934,
+                "alpha": 1.0
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9211076687218925,
+                "partial_spearman": 0.9152384824324358,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9411526593650662,
+                "partial_spearman": 0.912515375687618,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9267915119394845,
+                "partial_spearman": 0.9043006618449293,
+                "alpha": 1.0
+              },
+              "statmorph gini": {
+                "spearman": 0.8915590682220421,
+                "partial_spearman": 0.855177172026455,
+                "alpha": 1.0
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6465993741086548,
+                "partial_spearman": 0.5817766414059293,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9390083967413229,
+            "median_binary_auc": 0.872865063958776,
+            "median_physical_spearman": 0.9195591308429212,
+            "median_physical_partial": 0.8796260483728094,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9390083967413229
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9473415185733706
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.7999241949387885
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8490124769365409
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8967176509810111
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.955930397433847
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7243643833847819
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6809330909601976
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9256120808150441,
+                "partial_spearman": 0.8589919753584118,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9153622568537896,
+                "partial_spearman": 0.9089518138659503,
+                "alpha": 3.1622776601683795
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9462892149496082,
+                "partial_spearman": 0.920002383193614,
+                "alpha": 3.1622776601683795
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9237560048320529,
+                "partial_spearman": 0.9002601213872071,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.8928672312608357,
+                "partial_spearman": 0.857011492597601,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6130749094961156,
+                "partial_spearman": 0.5370893539196308,
+                "alpha": 3.1622776601683795
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 101200,
+      "epoch": 4.0,
+      "probe": {
+        "checkpoint": "/Users/malachy/Documents/Galaxy-JEPA/runs/exp_v1/c4_lejepa_d4/encoder_ep4.0.pt",
+        "seconds": 1507.0,
+        "readouts": {
+          "mean_b11": {
+            "headline_featured_auc": 0.9408501693070874,
+            "median_binary_auc": 0.8765316801117,
+            "median_physical_spearman": 0.9238234838551267,
+            "median_physical_partial": 0.8821001984520369,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9408501693070874
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9486926251009772
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.8039166277103746
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8514564945618117
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.9016068656615883
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9575188676951493
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7296243005302381
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6872671114476865
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9261820354087185,
+                "partial_spearman": 0.8598921677514588,
+                "alpha": 1.0
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9214649323015348,
+                "partial_spearman": 0.9156224953160318,
+                "alpha": 0.31622776601683794
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9415566408428119,
+                "partial_spearman": 0.913123333746364,
+                "alpha": 0.31622776601683794
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9268857757753438,
+                "partial_spearman": 0.9043082291526149,
+                "alpha": 1.0
+              },
+              "statmorph gini": {
+                "spearman": 0.8918300825534874,
+                "partial_spearman": 0.8555472324025757,
+                "alpha": 1.0
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6484425034127551,
+                "partial_spearman": 0.5840212896616782,
+                "alpha": 1.0
+              }
+            }
+          },
+          "gmask15_b11": {
+            "headline_featured_auc": 0.9389686767925253,
+            "median_binary_auc": 0.872959093197565,
+            "median_physical_spearman": 0.91980735215291,
+            "median_physical_partial": 0.8797640389272203,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9389686767925253
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.94754055694111
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.8004000394698638
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.849018880935139
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8968993054599912
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9562509174644712
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.723677450540224
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.6811920060873793
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9258095970449374,
+                "partial_spearman": 0.8593888222965461,
+                "alpha": 3.1622776601683795
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9158829145140438,
+                "partial_spearman": 0.9095173412371672,
+                "alpha": 3.1622776601683795
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9464904174600649,
+                "partial_spearman": 0.920314921717865,
+                "alpha": 3.1622776601683795
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9237317897917761,
+                "partial_spearman": 0.9001392555578944,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph gini": {
+                "spearman": 0.892908696664893,
+                "partial_spearman": 0.8570845994670241,
+                "alpha": 3.1622776601683795
+              },
+              "statmorph asymmetry": {
+                "spearman": 0.6138544391805019,
+                "partial_spearman": 0.5384456948595964,
+                "alpha": 3.1622776601683795
+              }
+            }
+          },
+          "attentive_b11": {
+            "headline_featured_auc": 0.9358799062085053,
+            "median_binary_auc": 0.870697679259689,
+            "median_physical_spearman": 0.9264963061031442,
+            "median_physical_partial": 0.905913547843886,
+            "binary": {
+              "t01_smooth_or_features_a02_features_or_disk": {
+                "auc": 0.9358799062085053,
+                "wd": 1e-05
+              },
+              "t02_edgeon_a04_yes": {
+                "auc": 0.9470101018348842,
+                "wd": 0.001
+              },
+              "t03_bar_a06_bar": {
+                "auc": 0.8037516310598642,
+                "wd": 0.0001
+              },
+              "t04_spiral_a08_spiral": {
+                "auc": 0.8446035642554122,
+                "wd": 0.001
+              },
+              "t06_odd_a14_yes": {
+                "auc": 0.8967917942639659,
+                "wd": 0.001
+              },
+              "t07_rounded_a16_completely_round": {
+                "auc": 0.9510260875203285,
+                "wd": 0.001
+              },
+              "t08_odd_feature_a24_merger": {
+                "auc": 0.7041904169579336,
+                "wd": 0.001
+              },
+              "t10_arms_winding_a28_tight": {
+                "auc": 0.671536314406703,
+                "wd": 0.0001
+              }
+            },
+            "physical": {
+              "Simard B/T r": {
+                "spearman": 0.9286235636448,
+                "partial_spearman": 0.8639375511689086,
+                "wd": 1e-05
+              },
+              "Simard disc inclination": {
+                "spearman": 0.9179232563144224,
+                "partial_spearman": 0.9117429866392619,
+                "wd": 1e-05
+              },
+              "concentration R90/R50": {
+                "spearman": 0.9430247917122145,
+                "partial_spearman": 0.9150081129400072,
+                "wd": 1e-05
+              },
+              "g-r, k-corrected z=0": {
+                "spearman": 0.9243690485614882,
+                "partial_spearman": 0.9000841090485102,
+                "wd": 1e-05
+              }
+            },
+            "seconds": 765.3
+          }
+        }
+      }
+    }
+  ],
+  "losses_summary": [
+    {
+      "step": 12650,
+      "epoch": 0.5,
+      "mean_loss_last_200": 0.10346358366310597,
+      "mean_pred_loss_last_200": 0.023349940623156727,
+      "effective_rank": 24.38407241020318,
+      "segment_seconds": 21945.0,
+      "mean_sigreg_loss_last_200": 1.6256227803230285
+    },
+    {
+      "step": 25300,
+      "epoch": 1.0,
+      "mean_loss_last_200": 0.08686842754483223,
+      "mean_pred_loss_last_200": 0.016554731763899325,
+      "effective_rank": 28.813331369686605,
+      "segment_seconds": 19425.3,
+      "mean_sigreg_loss_last_200": 1.4228286224603652
+    },
+    {
+      "step": 37950,
+      "epoch": 1.5,
+      "mean_loss_last_200": 0.08120492350310088,
+      "mean_pred_loss_last_200": 0.01557876271661371,
+      "effective_rank": 31.075196172730433,
+      "segment_seconds": 19312.7,
+      "mean_sigreg_loss_last_200": 1.3281019550561906
+    },
+    {
+      "step": 50600,
+      "epoch": 2.0,
+      "mean_loss_last_200": 0.07726421834900975,
+      "mean_pred_loss_last_200": 0.013922185015399009,
+      "effective_rank": 32.55165265767075,
+      "segment_seconds": 19161.4,
+      "mean_sigreg_loss_last_200": 1.2807628294825555
+    },
+    {
+      "step": 63250,
+      "epoch": 2.5,
+      "mean_loss_last_200": 0.07583510216325522,
+      "mean_pred_loss_last_200": 0.013507634468842298,
+      "effective_rank": 33.110075669298936,
+      "segment_seconds": 20530.2,
+      "mean_sigreg_loss_last_200": 1.2600569680333138
+    },
+    {
+      "step": 75900,
+      "epoch": 3.0,
+      "mean_loss_last_200": 0.07220639280974865,
+      "mean_pred_loss_last_200": 0.011385640052612871,
+      "effective_rank": 33.96469905062547,
+      "segment_seconds": 20038.9,
+      "mean_sigreg_loss_last_200": 1.22780068308115
+    },
+    {
+      "step": 88550,
+      "epoch": 3.5,
+      "mean_loss_last_200": 0.07337046170607209,
+      "mean_pred_loss_last_200": 0.012400817922316492,
+      "effective_rank": 34.02218544846731,
+      "segment_seconds": 19765.5,
+      "mean_sigreg_loss_last_200": 1.2317936778068543
+    },
+    {
+      "step": 101200,
+      "epoch": 4.0,
+      "mean_loss_last_200": 0.07274126278236509,
+      "mean_pred_loss_last_200": 0.012540684496052563,
+      "effective_rank": 34.107642018694314,
+      "segment_seconds": 19886.8,
+      "mean_sigreg_loss_last_200": 1.2165522387623786
+    }
+  ]
+}
