@@ -1,0 +1,401 @@
+{
+  "accepted_native_capture": true,
+  "native_receipt_sha256": "1917c3457e545a0bdd0e5ebf6a9e6a739161bc01cda38d3c4254c7d4447091f3",
+  "metrics_modules_sha256": {
+    "tools/realism_loop/mode_a_detail_metrics.py": "c49cdd197c4d9f698582f48326c7047100af6f11b7b4871b702bdb96e1a5c1c6",
+    "tools/realism_loop/forward_model.py": "0402bae2ac40d203a5c28a8244e6bb9baa54738ad44da73246fab89e0a96d429"
+  },
+  "scope": "four registered representative native 1080p views of S4 and S5",
+  "candidate_vs_same_run_stock": {
+    "passes_selected_views": false,
+    "evaluated_checkpoints": [
+      "S4",
+      "S5"
+    ],
+    "rel_noise_tolerance": 0.03,
+    "per_checkpoint": {
+      "S4": {
+        "hf_power_ratio_f0125": {
+          "baseline": 0.201798,
+          "candidate": 0.205799,
+          "ratio": 1.0198,
+          "passed": true
+        },
+        "gradient_energy": {
+          "baseline": 0.00019416,
+          "candidate": 0.00020642,
+          "ratio": 1.0631,
+          "passed": true
+        },
+        "laplacian_variance": {
+          "baseline": 0.000984,
+          "candidate": 0.00105015,
+          "ratio": 1.0672,
+          "passed": true
+        },
+        "resolved_features_per_mpix": {
+          "baseline": 6613.86,
+          "candidate": 7719.184,
+          "ratio": 1.1671,
+          "passed": true
+        }
+      },
+      "S5": {
+        "hf_power_ratio_f0125": {
+          "baseline": 0.107826,
+          "candidate": 0.126875,
+          "ratio": 1.1767,
+          "passed": true
+        },
+        "gradient_energy": {
+          "baseline": 0.00052275,
+          "candidate": 0.00042797,
+          "ratio": 0.8187,
+          "passed": false
+        },
+        "laplacian_variance": {
+          "baseline": 0.00278986,
+          "candidate": 0.00223909,
+          "ratio": 0.8026,
+          "passed": false
+        },
+        "resolved_features_per_mpix": {
+          "baseline": 14691.841,
+          "candidate": 15551.697,
+          "ratio": 1.0585,
+          "passed": true
+        }
+      }
+    },
+    "regressions": [
+      {
+        "checkpoint": "S5",
+        "metric": "gradient_energy",
+        "baseline": 0.00052275,
+        "candidate": 0.00042797,
+        "ratio": 0.8187
+      },
+      {
+        "checkpoint": "S5",
+        "metric": "laplacian_variance",
+        "baseline": 0.00278986,
+        "candidate": 0.00223909,
+        "ratio": 0.8026
+      }
+    ]
+  },
+  "against_frozen_floor": {
+    "stock": {
+      "passes_selected_views": false,
+      "evaluated_checkpoints": [
+        "S4",
+        "S5"
+      ],
+      "rel_noise_tolerance": 0.03,
+      "per_checkpoint": {
+        "S4": {
+          "hf_power_ratio_f0125": {
+            "baseline": 0.180078,
+            "candidate": 0.201798,
+            "ratio": 1.1206,
+            "passed": true
+          },
+          "gradient_energy": {
+            "baseline": 9.595e-05,
+            "candidate": 0.00019416,
+            "ratio": 2.0236,
+            "passed": true
+          },
+          "laplacian_variance": {
+            "baseline": 0.00045782,
+            "candidate": 0.000984,
+            "ratio": 2.1493,
+            "passed": true
+          },
+          "resolved_features_per_mpix": {
+            "baseline": 832.537,
+            "candidate": 6613.86,
+            "ratio": 7.9442,
+            "passed": true
+          }
+        },
+        "S5": {
+          "hf_power_ratio_f0125": {
+            "baseline": 0.073625,
+            "candidate": 0.107826,
+            "ratio": 1.4645,
+            "passed": true
+          },
+          "gradient_energy": {
+            "baseline": 0.00056982,
+            "candidate": 0.00052275,
+            "ratio": 0.9174,
+            "passed": false
+          },
+          "laplacian_variance": {
+            "baseline": 0.00126344,
+            "candidate": 0.00278986,
+            "ratio": 2.2081,
+            "passed": true
+          },
+          "resolved_features_per_mpix": {
+            "baseline": 3813.993,
+            "candidate": 14691.841,
+            "ratio": 3.8521,
+            "passed": true
+          }
+        }
+      },
+      "regressions": [
+        {
+          "checkpoint": "S5",
+          "metric": "gradient_energy",
+          "baseline": 0.00056982,
+          "candidate": 0.00052275,
+          "ratio": 0.9174
+        }
+      ]
+    },
+    "candidate": {
+      "passes_selected_views": false,
+      "evaluated_checkpoints": [
+        "S4",
+        "S5"
+      ],
+      "rel_noise_tolerance": 0.03,
+      "per_checkpoint": {
+        "S4": {
+          "hf_power_ratio_f0125": {
+            "baseline": 0.180078,
+            "candidate": 0.205799,
+            "ratio": 1.1428,
+            "passed": true
+          },
+          "gradient_energy": {
+            "baseline": 9.595e-05,
+            "candidate": 0.00020642,
+            "ratio": 2.1513,
+            "passed": true
+          },
+          "laplacian_variance": {
+            "baseline": 0.00045782,
+            "candidate": 0.00105015,
+            "ratio": 2.2938,
+            "passed": true
+          },
+          "resolved_features_per_mpix": {
+            "baseline": 832.537,
+            "candidate": 7719.184,
+            "ratio": 9.2719,
+            "passed": true
+          }
+        },
+        "S5": {
+          "hf_power_ratio_f0125": {
+            "baseline": 0.073625,
+            "candidate": 0.126875,
+            "ratio": 1.7233,
+            "passed": true
+          },
+          "gradient_energy": {
+            "baseline": 0.00056982,
+            "candidate": 0.00042797,
+            "ratio": 0.7511,
+            "passed": false
+          },
+          "laplacian_variance": {
+            "baseline": 0.00126344,
+            "candidate": 0.00223909,
+            "ratio": 1.7722,
+            "passed": true
+          },
+          "resolved_features_per_mpix": {
+            "baseline": 3813.993,
+            "candidate": 15551.697,
+            "ratio": 4.0775,
+            "passed": true
+          }
+        }
+      },
+      "regressions": [
+        {
+          "checkpoint": "S5",
+          "metric": "gradient_energy",
+          "baseline": 0.00056982,
+          "candidate": 0.00042797,
+          "ratio": 0.7511
+        }
+      ]
+    }
+  },
+  "arms": {
+    "stock": {
+      "checkpoints": {
+        "S4": {
+          "hf_power_ratio_f0125": 0.201798,
+          "uhf_power_ratio_f0250": 0.081232,
+          "hf_power_abs_f0125": 0.00025466,
+          "uhf_power_abs_f0250": 0.00010244,
+          "gradient_energy": 0.00019416,
+          "laplacian_variance": 0.000984,
+          "resolved_features_per_mpix": 6613.86
+        },
+        "S5": {
+          "hf_power_ratio_f0125": 0.107826,
+          "uhf_power_ratio_f0250": 0.044928,
+          "hf_power_abs_f0125": 0.0013347,
+          "uhf_power_abs_f0250": 0.00055901,
+          "gradient_energy": 0.00052275,
+          "laplacian_variance": 0.00278986,
+          "resolved_features_per_mpix": 14691.841
+        }
+      },
+      "views": {
+        "s4_hii_starforming_complex": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.223742,
+          "uhf_power_ratio_f0250": 0.091528,
+          "hf_power_abs_f0125": 0.00027256,
+          "uhf_power_abs_f0250": 0.0001115,
+          "gradient_energy": 0.00014083,
+          "laplacian_variance": 0.0007383,
+          "resolved_clumps_per_mpix": 1989.776,
+          "resolved_filaments_per_mpix": 2101.659,
+          "resolved_features_per_mpix": 4091.435,
+          "resolved_features_count": 8484
+        },
+        "s4_concave_dust_filament": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.179854,
+          "uhf_power_ratio_f0250": 0.070936,
+          "hf_power_abs_f0125": 0.00023676,
+          "uhf_power_abs_f0250": 9.338e-05,
+          "gradient_energy": 0.00024748,
+          "laplacian_variance": 0.00122969,
+          "resolved_clumps_per_mpix": 4339.796,
+          "resolved_filaments_per_mpix": 4796.489,
+          "resolved_features_per_mpix": 9136.285,
+          "resolved_features_count": 18945
+        },
+        "s5_towards_galactic_centre": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.08551,
+          "uhf_power_ratio_f0250": 0.037544,
+          "hf_power_abs_f0125": 0.00121387,
+          "uhf_power_abs_f0250": 0.00053296,
+          "gradient_energy": 0.00035149,
+          "laplacian_variance": 0.00197409,
+          "resolved_clumps_per_mpix": 3599.055,
+          "resolved_filaments_per_mpix": 4773.341,
+          "resolved_features_per_mpix": 8372.396,
+          "resolved_features_count": 17361
+        },
+        "s5_inside_arm_nebula_pillars": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.130142,
+          "uhf_power_ratio_f0250": 0.052312,
+          "hf_power_abs_f0125": 0.00145554,
+          "uhf_power_abs_f0250": 0.00058507,
+          "gradient_energy": 0.00069401,
+          "laplacian_variance": 0.00360564,
+          "resolved_clumps_per_mpix": 9996.142,
+          "resolved_filaments_per_mpix": 11015.143,
+          "resolved_features_per_mpix": 21011.285,
+          "resolved_features_count": 43569
+        }
+      }
+    },
+    "candidate": {
+      "checkpoints": {
+        "S4": {
+          "hf_power_ratio_f0125": 0.205799,
+          "uhf_power_ratio_f0250": 0.083122,
+          "hf_power_abs_f0125": 0.00026901,
+          "uhf_power_abs_f0250": 0.00010854,
+          "gradient_energy": 0.00020642,
+          "laplacian_variance": 0.00105015,
+          "resolved_features_per_mpix": 7719.184
+        },
+        "S5": {
+          "hf_power_ratio_f0125": 0.126875,
+          "uhf_power_ratio_f0250": 0.05247,
+          "hf_power_abs_f0125": 0.00101213,
+          "uhf_power_abs_f0250": 0.00041748,
+          "gradient_energy": 0.00042797,
+          "laplacian_variance": 0.00223909,
+          "resolved_features_per_mpix": 15551.697
+        }
+      },
+      "views": {
+        "s4_hii_starforming_complex": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.223742,
+          "uhf_power_ratio_f0250": 0.091427,
+          "hf_power_abs_f0125": 0.00027061,
+          "uhf_power_abs_f0250": 0.00011058,
+          "gradient_energy": 0.00014245,
+          "laplacian_variance": 0.00074693,
+          "resolved_clumps_per_mpix": 2024.498,
+          "resolved_filaments_per_mpix": 2110.34,
+          "resolved_features_per_mpix": 4134.838,
+          "resolved_features_count": 8574
+        },
+        "s4_concave_dust_filament": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.187857,
+          "uhf_power_ratio_f0250": 0.074818,
+          "hf_power_abs_f0125": 0.0002674,
+          "uhf_power_abs_f0250": 0.0001065,
+          "gradient_energy": 0.0002704,
+          "laplacian_variance": 0.00135337,
+          "resolved_clumps_per_mpix": 5507.33,
+          "resolved_filaments_per_mpix": 5796.2,
+          "resolved_features_per_mpix": 11303.53,
+          "resolved_features_count": 23439
+        },
+        "s5_towards_galactic_centre": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.120773,
+          "uhf_power_ratio_f0250": 0.052814,
+          "hf_power_abs_f0125": 0.00091493,
+          "uhf_power_abs_f0250": 0.0004001,
+          "gradient_energy": 0.00026887,
+          "laplacian_variance": 0.00145635,
+          "resolved_clumps_per_mpix": 3930.845,
+          "resolved_filaments_per_mpix": 4706.308,
+          "resolved_features_per_mpix": 8637.153,
+          "resolved_features_count": 17910
+        },
+        "s5_inside_arm_nebula_pillars": {
+          "width": 1920,
+          "height": 1080,
+          "active_area_mpix": 2.0736,
+          "hf_power_ratio_f0125": 0.132977,
+          "uhf_power_ratio_f0250": 0.052126,
+          "hf_power_abs_f0125": 0.00110933,
+          "uhf_power_abs_f0250": 0.00043485,
+          "gradient_energy": 0.00058707,
+          "laplacian_variance": 0.00302184,
+          "resolved_clumps_per_mpix": 10490.934,
+          "resolved_filaments_per_mpix": 11975.309,
+          "resolved_features_per_mpix": 22466.242,
+          "resolved_features_count": 46586
+        }
+      }
+    }
+  }
+}

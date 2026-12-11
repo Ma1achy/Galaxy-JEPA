@@ -1,0 +1,94 @@
+{
+  "r2_capture_manifest_sha256": "c06aad3be17d0ba6500df2bd4781b9cf46afb571d0f806ec037f4af7762b6554",
+  "exact_observer_gate_passed": false,
+  "rows": [
+    {
+      "frame": 35,
+      "strict_pixels": 34304,
+      "stock_restoration_exact": true,
+      "fields": {
+        "scene": {
+          "changed_r2_words": 316,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 3.0517578125e-05
+        },
+        "foreground": {
+          "changed_r2_words": 381,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 7.62939453125e-06
+        },
+        "transmission": {
+          "changed_r2_words": 0,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 54,
+      "strict_pixels": 34304,
+      "stock_restoration_exact": true,
+      "fields": {
+        "scene": {
+          "changed_r2_words": 316,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 3.0517578125e-05
+        },
+        "foreground": {
+          "changed_r2_words": 381,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 7.62939453125e-06
+        },
+        "transmission": {
+          "changed_r2_words": 0,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 36,
+      "strict_pixels": 34560,
+      "stock_restoration_exact": true,
+      "fields": {
+        "scene": {
+          "changed_r2_words": 212,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 1.52587890625e-05
+        },
+        "foreground": {
+          "changed_r2_words": 266,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 3.814697265625e-06
+        },
+        "transmission": {
+          "changed_r2_words": 0,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 53,
+      "strict_pixels": 34560,
+      "stock_restoration_exact": true,
+      "fields": {
+        "scene": {
+          "changed_r2_words": 212,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 1.52587890625e-05
+        },
+        "foreground": {
+          "changed_r2_words": 266,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 3.814697265625e-06
+        },
+        "transmission": {
+          "changed_r2_words": 0,
+          "r1_r2_exact": true,
+          "r2_max_absolute_delta": 0.0
+        }
+      }
+    }
+  ]
+}
