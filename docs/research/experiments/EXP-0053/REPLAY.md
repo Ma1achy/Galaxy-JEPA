@@ -1,0 +1,5 @@
+# Replay
+
+Recover the live control source matching `control-source.sha256` into an isolated directory with the associated configuration and dependencies. The recorded Git tip is the checkpoint for the source overlay, which contains inherited local changes. Use `build.py` with that control's `galaxy-field.ts` to build the 0, 0.35 and 0.70 variants. Place them under the probe's directory as `shuffle00.ts`, `shuffle35.ts`, and `shuffle70.ts`; put the control source there as `legacy.ts`. From the worktree, run the isolated `node probe.mjs /absolute/path/to/control/web`, where the probe also needs the EXP-0034 spectral helpers from the control workspace.
+
+Copy the matching web source and Vite support files to `control/web` and `shuffle35/web` beside the isolated runner, with project dependencies available to both. Set the candidate's galaxy field source to the generated 0.35 version. Use `bash run.sh` on loopback with Chrome WebGPU. Run `compare.py` with the worktree on `PYTHONPATH`. Native captures, timings and raw raster pairs generated on the test system reside in the ignored `iteration16_takeover/arm_parent_width` evidence directory.

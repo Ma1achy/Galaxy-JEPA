@@ -54,8 +54,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0047 | RQ-05. Exact centred PSF rebinning. | Improves phase centroids and the ACS empirical comparison. The cardinal threshold remains open. |
 | EXP-0048 | RQ-04. Finite line integral of an H II boundary wall. | Finds a strong viewing-angle bias in the isolated midpoint wall term and supplies analytic references for clip handling. |
 | EXP-0050 | RQ-03, RQ-06. Intrinsic parent-hub confinement to spiral ridges. | Main-arm GMA parents lie on the shock ridge; children extend principally along it. Re-reviewed real local DEV images and separated the archived beading and annular cases. |
+| EXP-0051 | RQ-05. ACS F814W charge-response transfer. | Fixed tabulated detector kernel lowers median normalized shape error across field and phase. Per-chip scalar fitting gives inconsistent transfer gains. |
+| EXP-0052 | RQ-07. Native S5 raster workload. | All six fixed views retain all raw admitted pairs. Pillars reach 545 million accepted contributions and 108.51 ms median raster. |
 
 ## Other negative or invalid results from the takeover
+
+- **EXP-0053** · RQ-03, RQ-06. Wider main-arm parent placement shifted local knots, with no consistent relief of beading or the narrow winding. Edge-on band flux differed by up to 2.13%. Keep isolated. [Experiment record](experiments/EXP-0053.md)
 
 - **EXP-0049** · RQ-04. Clipped H II wall integral improved scalar integration in a numerical fixture. Three paired native views mainly changed emission intensity along existing filaments. Rejected for production given 5.28 ms additional S5 median GPU time. [Experiment record](experiments/EXP-0049.md)
 

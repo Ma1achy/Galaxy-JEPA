@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0053",
+  "experiment": "EXP-0054",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -393,33 +393,48 @@
     {
       "id": "check-acs-charge-response-transfer",
       "role": "instrument-optics",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Compare charge-response candidates across the ACS F814W ePSF phases and both chips.",
       "artifacts": [
-        "docs/research/experiments/EXP-0047.md"
+        "docs/research/experiments/EXP-0047.md",
+        "docs/research/experiments/EXP-0051.md"
       ]
     },
     {
       "id": "read-s5-raw-tile-pressure",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [],
       "action": "Measure native tile counts and allocation in a post-frame readback with fixed camera poses and untouched shader output.",
       "artifacts": [
-        "docs/research/experiments/EXP-0049.md"
+        "docs/research/experiments/EXP-0049.md",
+        "docs/research/experiments/EXP-0052.md"
       ]
     },
     {
       "id": "render-parent-hub-width",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "trace-spiral-ridge-regularity"
       ],
       "action": "Replay common GMA rotation at native face-on, edge-on and resolved scales. Compare settled matched linear outputs and direct images. Measure intrinsic spectral drift and seek independent review.",
       "artifacts": [
-        "docs/research/experiments/EXP-0050.md"
+        "docs/research/experiments/EXP-0050.md",
+        "docs/research/experiments/EXP-0053.md"
+      ]
+    },
+    {
+      "id": "compare-s5-workgroup-liveness",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "read-s5-raw-tile-pressure"
+      ],
+      "action": "Compare exact liveness reduction on fixed S4/S5 controls. Require bitwise linear output agreement and alternated GPU timings.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0052.md"
       ]
     }
   ]
