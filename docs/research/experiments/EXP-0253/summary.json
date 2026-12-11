@@ -1,0 +1,420 @@
+{
+  "held_geometric_configurations": 24,
+  "held_passing_exact160_by_format": {
+    "uniform-f32": 22,
+    "uniform-packed-half": 22,
+    "fine-uniform-packed-half": 24,
+    "adaptive-f32": 24,
+    "adaptive-packed-half": 24
+  },
+  "f32_half_max_relative_L1": {
+    "uniform_half_vs_same_grid_f32_roi_L1": 8.601019610317057e-06,
+    "adaptive_half_vs_same_knots_f32_roi_L1": 8.517328283765445e-06
+  },
+  "max_dropped_tau_bound": 7.726569417805718e-06,
+  "max_96_160_roi_L1": 9.527725992972928e-08,
+  "cases": {
+    "zero_owners": {
+      "reference_five_max_error_pct": 0.0,
+      "direct_exact_five_owner_operations": 0,
+      "active_native_sky_pixels": 3013,
+      "formats": {
+        "uniform-f32": {
+          "max_error_pct_exact160": 0.0,
+          "max_error_pct_exact5": 0.0,
+          "max_bytes": 1296,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 0,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        },
+        "uniform-packed-half": {
+          "max_error_pct_exact160": 0.0,
+          "max_error_pct_exact5": 0.0,
+          "max_bytes": 1296,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 0,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        },
+        "fine-uniform-packed-half": {
+          "max_error_pct_exact160": 0.0,
+          "max_error_pct_exact5": 0.0,
+          "max_bytes": 1296,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 0,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-f32": {
+          "max_error_pct_exact160": 0.0,
+          "max_error_pct_exact5": 0.0,
+          "max_bytes": 1296,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 0,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-packed-half": {
+          "max_error_pct_exact160": 0.0,
+          "max_error_pct_exact5": 0.0,
+          "max_bytes": 1296,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 0,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        }
+      }
+    },
+    "one_depth_needle": {
+      "reference_five_max_error_pct": 0.0038022964143306793,
+      "direct_exact_five_owner_operations": 190990,
+      "active_native_sky_pixels": 3013,
+      "formats": {
+        "uniform-f32": {
+          "max_error_pct_exact160": 0.7001119865775509,
+          "max_error_pct_exact5": 0.6981608132517896,
+          "max_bytes": 400624,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 99429,
+          "max_bound_owner_evaluations": 3013,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 381980,
+          "max_binary_comparisons_shared": 0
+        },
+        "uniform-packed-half": {
+          "max_error_pct_exact160": 0.7004652045973785,
+          "max_error_pct_exact5": 0.698514039776953,
+          "max_bytes": 201776,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 99429,
+          "max_bound_owner_evaluations": 3013,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 286492,
+          "max_binary_comparisons_shared": 0
+        },
+        "fine-uniform-packed-half": {
+          "max_error_pct_exact160": 0.11144559669057326,
+          "max_error_pct_exact5": 0.10943241618054762,
+          "max_bytes": 491024,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 244053,
+          "max_bound_owner_evaluations": 3013,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 286556,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-f32": {
+          "max_error_pct_exact160": 0.013025590676840896,
+          "max_error_pct_exact5": 0.013080996079404265,
+          "max_bytes": 1061760,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 262920,
+          "max_bound_owner_evaluations": 3013,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 381980,
+          "max_binary_comparisons_shared": 23457
+        },
+        "adaptive-packed-half": {
+          "max_error_pct_exact160": 0.013646727466942654,
+          "max_error_pct_exact5": 0.013869173139141919,
+          "max_bytes": 535920,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 262920,
+          "max_bound_owner_evaluations": 3013,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 278548,
+          "max_binary_comparisons_shared": 23457
+        }
+      }
+    },
+    "two_projected_needles": {
+      "reference_five_max_error_pct": 0.0009852924256086642,
+      "direct_exact_five_owner_operations": 381980,
+      "active_native_sky_pixels": 3013,
+      "formats": {
+        "uniform-f32": {
+          "max_error_pct_exact160": 0.04686847957176014,
+          "max_error_pct_exact5": 0.04726632839390809,
+          "max_bytes": 204432,
+          "max_resident_tiles": 6,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 50688,
+          "max_bound_owner_evaluations": 6026,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 241120,
+          "max_binary_comparisons_shared": 0
+        },
+        "uniform-packed-half": {
+          "max_error_pct_exact160": 0.0469236815303198,
+          "max_error_pct_exact5": 0.04732164626056629,
+          "max_bytes": 103056,
+          "max_resident_tiles": 6,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 50688,
+          "max_bound_owner_evaluations": 6026,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 180844,
+          "max_binary_comparisons_shared": 0
+        },
+        "fine-uniform-packed-half": {
+          "max_error_pct_exact160": 0.006175629760629971,
+          "max_error_pct_exact5": 0.006573956812923844,
+          "max_bytes": 250512,
+          "max_resident_tiles": 6,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 124416,
+          "max_bound_owner_evaluations": 6026,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 180899,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-f32": {
+          "max_error_pct_exact160": 0.0009431709341474502,
+          "max_error_pct_exact5": 0.0009744758306831043,
+          "max_bytes": 461232,
+          "max_resident_tiles": 6,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 114432,
+          "max_bound_owner_evaluations": 6026,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 241120,
+          "max_binary_comparisons_shared": 10168
+        },
+        "adaptive-packed-half": {
+          "max_error_pct_exact160": 0.0010568006164850417,
+          "max_error_pct_exact5": 0.001072295085719512,
+          "max_bytes": 232368,
+          "max_resident_tiles": 6,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 114432,
+          "max_bound_owner_evaluations": 6026,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 163643,
+          "max_binary_comparisons_shared": 10168
+        }
+      }
+    },
+    "four_oblique_widths": {
+      "reference_five_max_error_pct": 0.07100218859169674,
+      "direct_exact_five_owner_operations": 763960,
+      "active_native_sky_pixels": 3013,
+      "formats": {
+        "uniform-f32": {
+          "max_error_pct_exact160": 0.5711863103555265,
+          "max_error_pct_exact5": 0.5877176035263306,
+          "max_bytes": 400624,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 397716,
+          "max_bound_owner_evaluations": 12052,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 381980,
+          "max_binary_comparisons_shared": 0
+        },
+        "uniform-packed-half": {
+          "max_error_pct_exact160": 0.5713184149360606,
+          "max_error_pct_exact5": 0.5878400083554848,
+          "max_bytes": 201776,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 397716,
+          "max_bound_owner_evaluations": 12052,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 286492,
+          "max_binary_comparisons_shared": 0
+        },
+        "fine-uniform-packed-half": {
+          "max_error_pct_exact160": 0.08847862375410702,
+          "max_error_pct_exact5": 0.09842551120344567,
+          "max_bytes": 491024,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 976212,
+          "max_bound_owner_evaluations": 12052,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 286492,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-f32": {
+          "max_error_pct_exact160": 0.07100223256282304,
+          "max_error_pct_exact5": 1.4044424708138968e-07,
+          "max_bytes": 1680,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 24,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 12052,
+          "max_fallback_owner_evaluations": 763960,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-packed-half": {
+          "max_error_pct_exact160": 0.07100223256282304,
+          "max_error_pct_exact5": 1.4044424708138968e-07,
+          "max_bytes": 1680,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 24,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 12052,
+          "max_fallback_owner_evaluations": 763960,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        }
+      }
+    },
+    "eight_empty_corridors": {
+      "reference_five_max_error_pct": 1.2831912964635775e-05,
+      "direct_exact_five_owner_operations": 1162080,
+      "active_native_sky_pixels": 2770,
+      "formats": {
+        "uniform-f32": {
+          "max_error_pct_exact160": 0.00022825567485856697,
+          "max_error_pct_exact5": 0.00021857838965973024,
+          "max_bytes": 268032,
+          "max_resident_tiles": 9,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 214038,
+          "max_bound_owner_evaluations": 22160,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 245580,
+          "max_binary_comparisons_shared": 0
+        },
+        "uniform-packed-half": {
+          "max_error_pct_exact160": 0.00023577594252596735,
+          "max_error_pct_exact5": 0.0002260845684447205,
+          "max_bytes": 134992,
+          "max_resident_tiles": 9,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 214038,
+          "max_bound_owner_evaluations": 22160,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 184210,
+          "max_binary_comparisons_shared": 0
+        },
+        "fine-uniform-packed-half": {
+          "max_error_pct_exact160": 6.805896950505887e-05,
+          "max_error_pct_exact5": 5.7371098716148744e-05,
+          "max_bytes": 328528,
+          "max_resident_tiles": 9,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 525366,
+          "max_bound_owner_evaluations": 22160,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 184196,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-f32": {
+          "max_error_pct_exact160": 1.348267441215766e-05,
+          "max_error_pct_exact5": 3.3941937879907974e-06,
+          "max_bytes": 92496,
+          "max_resident_tiles": 2,
+          "max_fallback_tiles": 7,
+          "max_build_owner_evaluations": 38286,
+          "max_bound_owner_evaluations": 22160,
+          "max_fallback_owner_evaluations": 386125,
+          "max_prefix_u32_reads": 27980,
+          "max_binary_comparisons_shared": 1356
+        },
+        "adaptive-packed-half": {
+          "max_error_pct_exact160": 2.595636258533039e-05,
+          "max_error_pct_exact5": 1.6409087471411145e-05,
+          "max_bytes": 47280,
+          "max_resident_tiles": 2,
+          "max_fallback_tiles": 7,
+          "max_build_owner_evaluations": 38286,
+          "max_bound_owner_evaluations": 22160,
+          "max_fallback_owner_evaluations": 386125,
+          "max_prefix_u32_reads": 18482,
+          "max_binary_comparisons_shared": 1356
+        }
+      }
+    },
+    "twelve_narrow_overlaps": {
+      "reference_five_max_error_pct": 0.2720029049477247,
+      "direct_exact_five_owner_operations": 2291880,
+      "active_native_sky_pixels": 3013,
+      "formats": {
+        "uniform-f32": {
+          "max_error_pct_exact160": 1.1077508497490944,
+          "max_error_pct_exact5": 1.095722373310208,
+          "max_bytes": 400624,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 1193148,
+          "max_bound_owner_evaluations": 36156,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 381980,
+          "max_binary_comparisons_shared": 0
+        },
+        "uniform-packed-half": {
+          "max_error_pct_exact160": 1.1080338139657162,
+          "max_error_pct_exact5": 1.0957486812962862,
+          "max_bytes": 201776,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 1193148,
+          "max_bound_owner_evaluations": 36156,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 286556,
+          "max_binary_comparisons_shared": 0
+        },
+        "fine-uniform-packed-half": {
+          "max_error_pct_exact160": 0.3193741573358411,
+          "max_error_pct_exact5": 0.1716770086519482,
+          "max_bytes": 491024,
+          "max_resident_tiles": 24,
+          "max_fallback_tiles": 0,
+          "max_build_owner_evaluations": 2928636,
+          "max_bound_owner_evaluations": 36156,
+          "max_fallback_owner_evaluations": 0,
+          "max_prefix_u32_reads": 286492,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-f32": {
+          "max_error_pct_exact160": 0.2720028604806334,
+          "max_error_pct_exact5": 9.660452062415459e-07,
+          "max_bytes": 2448,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 24,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 36156,
+          "max_fallback_owner_evaluations": 2291880,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        },
+        "adaptive-packed-half": {
+          "max_error_pct_exact160": 0.2720028604806334,
+          "max_error_pct_exact5": 9.660452062415459e-07,
+          "max_bytes": 2448,
+          "max_resident_tiles": 0,
+          "max_fallback_tiles": 24,
+          "max_build_owner_evaluations": 0,
+          "max_bound_owner_evaluations": 36156,
+          "max_fallback_owner_evaluations": 2291880,
+          "max_prefix_u32_reads": 0,
+          "max_binary_comparisons_shared": 0
+        }
+      }
+    }
+  }
+}

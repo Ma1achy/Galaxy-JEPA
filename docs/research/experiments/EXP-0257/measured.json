@@ -1,0 +1,3948 @@
+{
+  "errors": [],
+  "bands": [
+    "hst.acs.f814w",
+    "hst.wfc3.f657n",
+    "hst.wfc3.f555w"
+  ],
+  "fixtures": {
+    "antennae_merger": {
+      "cross_variant": {
+        "endpoint-0": {
+          "flux_a": [
+            39439.37296778491,
+            28734.775201214456,
+            21802.329857752644
+          ],
+          "flux_b": [
+            39439.387770002395,
+            28734.784956587457,
+            21802.33610938581
+          ],
+          "flux_relative_delta": [
+            3.753156704052888e-07,
+            3.394970476305018e-07,
+            2.8674147725283483e-07
+          ],
+          "relative_l1": [
+            3.9845061557144874e-07,
+            3.597422463551988e-07,
+            3.0391288611611415e-07
+          ],
+          "positive_unit_flux_l1": [
+            7.564404434431383e-07,
+            6.84806378746349e-07,
+            5.81224441031878e-07
+          ],
+          "centroid_px_l2": [
+            4.98579513947805e-05,
+            4.494231884977831e-05,
+            3.664071786526029e-05
+          ],
+          "peak_absolute_difference": [
+            7.534027099609375e-05,
+            4.863739013671875e-05,
+            3.159046173095703e-05
+          ],
+          "changed_pixels": [
+            428,
+            425,
+            421
+          ],
+          "time_delta": 0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": true,
+          "same_residual_hash": true,
+          "same_tile_pressure": true,
+          "max_raw_tile_demand": [
+            7294,
+            7294
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 3,
+          "core_pixel_displacements": [
+            0.0,
+            0.0
+          ],
+          "core_model_displacement": 0.0,
+          "shock_delta": 0
+        },
+        "endpoint-10": {
+          "flux_a": [
+            27498.321419669428,
+            29155.901150871672,
+            17349.280802856796
+          ],
+          "flux_b": [
+            27498.32117743615,
+            29155.901040185847,
+            17349.280757199638
+          ],
+          "flux_relative_delta": [
+            -8.80902051209708e-09,
+            -3.796343833971736e-09,
+            -2.6316455694525318e-09
+          ],
+          "relative_l1": [
+            8.80902051209708e-09,
+            3.796343833971736e-09,
+            2.6316455694525318e-09
+          ],
+          "positive_unit_flux_l1": [
+            1.7571393599583656e-08,
+            7.569708201609012e-09,
+            5.248795844360386e-09
+          ],
+          "centroid_px_l2": [
+            6.708964492521853e-07,
+            2.9441940082707643e-07,
+            2.0521083337984838e-07
+          ],
+          "peak_absolute_difference": [
+            1.895427703857422e-05,
+            1.0728836059570312e-05,
+            5.602836608886719e-06
+          ],
+          "changed_pixels": [
+            33,
+            33,
+            33
+          ],
+          "time_delta": 0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": true,
+          "same_residual_hash": true,
+          "same_tile_pressure": true,
+          "max_raw_tile_demand": [
+            11711,
+            11711
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 1,
+          "core_pixel_displacements": [
+            0.0,
+            0.0
+          ],
+          "core_model_displacement": 0.0,
+          "shock_delta": 0.0
+        },
+        "endpoint-24": {
+          "flux_a": [
+            24832.205487852043,
+            22149.829541560714,
+            15116.481447667042
+          ],
+          "flux_b": [
+            24832.209549252933,
+            22149.832174476687,
+            15116.48310408012
+          ],
+          "flux_relative_delta": [
+            1.6355375925865682e-07,
+            1.18868446018411e-07,
+            1.0957662292581106e-07
+          ],
+          "relative_l1": [
+            1.6355375925865682e-07,
+            1.18868446018411e-07,
+            1.0957662292581106e-07
+          ],
+          "positive_unit_flux_l1": [
+            3.223217141119051e-07,
+            2.3366042586540742e-07,
+            2.1533929709251266e-07
+          ],
+          "centroid_px_l2": [
+            6.4159481868255394e-06,
+            4.28559555354318e-06,
+            4.126417819290574e-06
+          ],
+          "peak_absolute_difference": [
+            3.6716461181640625e-05,
+            2.47955322265625e-05,
+            1.609325408935547e-05
+          ],
+          "changed_pixels": [
+            155,
+            155,
+            155
+          ],
+          "time_delta": 0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": true,
+          "same_residual_hash": true,
+          "same_tile_pressure": true,
+          "max_raw_tile_demand": [
+            17586,
+            17586
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 1,
+          "core_pixel_displacements": [
+            0.0,
+            0.0
+          ],
+          "core_model_displacement": 0.0,
+          "shock_delta": 0.0
+        },
+        "terminal-0": {
+          "flux_a": [
+            27431.548982482615,
+            28739.812476038955,
+            17264.272394550666
+          ],
+          "flux_b": [
+            27568.965928969323,
+            29036.909503792973,
+            17384.66496530282
+          ],
+          "flux_relative_delta": [
+            0.004996933090824425,
+            0.01028431581347677,
+            0.006949279252162602
+          ],
+          "relative_l1": [
+            0.22895910571467365,
+            0.5114223483312548,
+            0.33925734240998034
+          ],
+          "positive_unit_flux_l1": [
+            0.22881877113937615,
+            0.511058879478845,
+            0.33897506294812324
+          ],
+          "centroid_px_l2": [
+            0.6478620288752032,
+            1.1337932973483664,
+            0.8934614724823974
+          ],
+          "peak_absolute_difference": [
+            20.028279304504395,
+            53.86470413208008,
+            16.224233984947205
+          ],
+          "changed_pixels": [
+            200704,
+            200703,
+            200704
+          ],
+          "time_delta": 0.0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": false,
+          "same_residual_hash": true,
+          "same_tile_pressure": false,
+          "max_raw_tile_demand": [
+            12017,
+            12228
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 784,
+          "core_pixel_displacements": [
+            1.1188795634585111,
+            1.1654995061461808
+          ],
+          "core_model_displacement": 0.03278571120682965,
+          "shock_delta": -0.003139520946302099
+        },
+        "terminal-1": {
+          "flux_a": [
+            24344.01815371165,
+            21012.601199116827,
+            14623.872186923374
+          ],
+          "flux_b": [
+            24352.853625871314,
+            20887.26764749749,
+            14647.856840297613
+          ],
+          "flux_relative_delta": [
+            0.0003628763752897527,
+            -0.00598252715673901,
+            0.001638758909795461
+          ],
+          "relative_l1": [
+            0.14729339215943774,
+            0.28532488592300637,
+            0.20447408379008286
+          ],
+          "positive_unit_flux_l1": [
+            0.14730268413707232,
+            0.2853599243590038,
+            0.2045194923753419
+          ],
+          "centroid_px_l2": [
+            0.43804193352759796,
+            0.26941968846582315,
+            0.6918893506824808
+          ],
+          "peak_absolute_difference": [
+            35.81376540660858,
+            40.18694055080414,
+            46.55755031108856
+          ],
+          "changed_pixels": [
+            200704,
+            200704,
+            200703
+          ],
+          "time_delta": 0.0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": false,
+          "same_residual_hash": true,
+          "same_tile_pressure": false,
+          "max_raw_tile_demand": [
+            18298,
+            18303
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 784,
+          "core_pixel_displacements": [
+            0.00203518321058296,
+            0.002119982542008621
+          ],
+          "core_model_displacement": 6.914223315264743e-05,
+          "shock_delta": 0.0004001979759529206
+        }
+      },
+      "within_variant_controls": {
+        "stock": {
+          "restore-0": {
+            "flux_a": [
+              39439.37296778491,
+              28734.775201214456,
+              21802.329857752644
+            ],
+            "flux_b": [
+              39439.386539881736,
+              28734.784220708512,
+              21802.335614369236
+            ],
+            "flux_relative_delta": [
+              3.4412551387365194e-07,
+              3.1388770498424895e-07,
+              2.640367277252775e-07
+            ],
+            "relative_l1": [
+              3.833225315890301e-07,
+              3.5321649317434264e-07,
+              3.0632415891656546e-07
+            ],
+            "positive_unit_flux_l1": [
+              7.147211488603932e-07,
+              6.561397604115815e-07,
+              5.631986201401552e-07
+            ],
+            "centroid_px_l2": [
+              5.7076623038017676e-05,
+              5.1016838695059996e-05,
+              4.223302128427297e-05
+            ],
+            "peak_absolute_difference": [
+              0.0007729530334472656,
+              0.0005650520324707031,
+              0.0004609823226928711
+            ],
+            "changed_pixels": [
+              257,
+              257,
+              257
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              7294,
+              7294
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 2,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0
+          },
+          "restore-10": {
+            "flux_a": [
+              27498.321419669428,
+              29155.901150871672,
+              17349.280802856796
+            ],
+            "flux_b": [
+              27498.321419669428,
+              29155.901150871672,
+              17349.280802856796
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              11711,
+              11711
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "restore-24": {
+            "flux_a": [
+              24832.205487852043,
+              22149.829541560714,
+              15116.481447667042
+            ],
+            "flux_b": [
+              24832.209549252933,
+              22149.832174476687,
+              15116.48310408012
+            ],
+            "flux_relative_delta": [
+              1.6355375925865682e-07,
+              1.18868446018411e-07,
+              1.0957662292581106e-07
+            ],
+            "relative_l1": [
+              1.6355375925865682e-07,
+              1.18868446018411e-07,
+              1.0957662292581106e-07
+            ],
+            "positive_unit_flux_l1": [
+              3.223217141119051e-07,
+              2.3366042586540742e-07,
+              2.1533929709251266e-07
+            ],
+            "centroid_px_l2": [
+              6.4159481868255394e-06,
+              4.28559555354318e-06,
+              4.126417819290574e-06
+            ],
+            "peak_absolute_difference": [
+              3.6716461181640625e-05,
+              2.47955322265625e-05,
+              1.609325408935547e-05
+            ],
+            "changed_pixels": [
+              155,
+              155,
+              155
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              17586,
+              17586
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "same-time-adjacent": {
+            "flux_a": [
+              24832.205487852043,
+              22149.829541560714,
+              15116.481447667042
+            ],
+            "flux_b": [
+              24832.209549252933,
+              22149.832174476687,
+              15116.48310408012
+            ],
+            "flux_relative_delta": [
+              1.6355375925865682e-07,
+              1.18868446018411e-07,
+              1.0957662292581106e-07
+            ],
+            "relative_l1": [
+              1.6355375925865682e-07,
+              1.18868446018411e-07,
+              1.0957662292581106e-07
+            ],
+            "positive_unit_flux_l1": [
+              3.223217141119051e-07,
+              2.3366042586540742e-07,
+              2.1533929709251266e-07
+            ],
+            "centroid_px_l2": [
+              6.4159481868255394e-06,
+              4.28559555354318e-06,
+              4.126417819290574e-06
+            ],
+            "peak_absolute_difference": [
+              3.6716461181640625e-05,
+              2.47955322265625e-05,
+              1.609325408935547e-05
+            ],
+            "changed_pixels": [
+              155,
+              155,
+              155
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              17586,
+              17586
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          }
+        },
+        "candidate": {
+          "restore-0": {
+            "flux_a": [
+              39439.387770002395,
+              28734.784956587457,
+              21802.33610938581
+            ],
+            "flux_b": [
+              39439.37436599067,
+              28734.775864614152,
+              21802.330117211663
+            ],
+            "flux_relative_delta": [
+              -3.398636429732466e-07,
+              -3.16410049940536e-07,
+              -2.748409593331336e-07
+            ],
+            "relative_l1": [
+              3.6299858772931624e-07,
+              3.366552484315325e-07,
+              2.9201236809423866e-07
+            ],
+            "positive_unit_flux_l1": [
+              6.993127026333337e-07,
+              6.503155132881007e-07,
+              5.650166540373996e-07
+            ],
+            "centroid_px_l2": [
+              8.23797167114308e-05,
+              7.850043249408999e-05,
+              7.074463335292229e-05
+            ],
+            "peak_absolute_difference": [
+              0.006451845169067383,
+              0.004498481750488281,
+              0.0030521154403686523
+            ],
+            "changed_pixels": [
+              180,
+              177,
+              173
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              7294,
+              7294
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 2,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0
+          },
+          "restore-10": {
+            "flux_a": [
+              27498.32117743615,
+              29155.901040185847,
+              17349.280757199638
+            ],
+            "flux_b": [
+              27498.32117743615,
+              29155.901040185847,
+              17349.280757199638
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              11711,
+              11711
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "restore-24": {
+            "flux_a": [
+              24832.209549252933,
+              22149.832174476687,
+              15116.48310408012
+            ],
+            "flux_b": [
+              24832.209549252933,
+              22149.832174476687,
+              15116.48310408012
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              17586,
+              17586
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "same-time-adjacent": {
+            "flux_a": [
+              24832.209549252933,
+              22149.832174476687,
+              15116.48310408012
+            ],
+            "flux_b": [
+              24832.209549252933,
+              22149.832174476687,
+              15116.48310408012
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              17586,
+              17586
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          }
+        }
+      },
+      "within_variant_probes": {
+        "stock": {
+          "left-0.0001": {
+            "flux_a": [
+              27752.867465442836,
+              29712.669232080843,
+              17588.625013677796
+            ],
+            "flux_b": [
+              27498.299031837025,
+              29155.88666218952,
+              17349.271724301987
+            ],
+            "flux_relative_delta": [
+              -0.009214952361896074,
+              -0.01891612802227796,
+              -0.013701642727429358
+            ],
+            "relative_l1": [
+              0.055674920700455495,
+              0.15865430795950147,
+              0.09020426217679353
+            ],
+            "positive_unit_flux_l1": [
+              0.05958128160104577,
+              0.16435766188215947,
+              0.09564549159271377
+            ],
+            "centroid_px_l2": [
+              0.1589285617707941,
+              0.6849916943015399,
+              0.22871301612925787
+            ],
+            "peak_absolute_difference": [
+              6.981385350227356,
+              22.896829187870026,
+              9.467393100261688
+            ],
+            "changed_pixels": [
+              200693,
+              200692,
+              200698
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11698,
+              11711
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.020680243359938816,
+              0.021541919443525178
+            ],
+            "core_model_displacement": 0.0006059780772035697,
+            "shock_delta": 5.802774429319868e-05
+          },
+          "right-0.0001": {
+            "flux_a": [
+              27498.31960977439,
+              29155.900046934046,
+              17349.28014830839
+            ],
+            "flux_b": [
+              27511.39234839722,
+              29044.293831668663,
+              17334.540521478702
+            ],
+            "flux_relative_delta": [
+              0.0004752883866315132,
+              -0.003835252353219911,
+              -0.0008499425118136803
+            ],
+            "relative_l1": [
+              0.06057830053180584,
+              0.17784614542953953,
+              0.09751982651786327
+            ],
+            "positive_unit_flux_l1": [
+              0.060636085341620675,
+              0.17821008980063213,
+              0.09748573369818307
+            ],
+            "centroid_px_l2": [
+              0.27576731877169447,
+              0.5098079112352845,
+              0.4033396498099303
+            ],
+            "peak_absolute_difference": [
+              5.533671140670776,
+              26.33854389190674,
+              7.518380403518677
+            ],
+            "changed_pixels": [
+              200703,
+              200697,
+              200702
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11711,
+              11670
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.04886884332260898,
+              0.05090504837560055
+            ],
+            "core_model_displacement": 0.0013572126126385727,
+            "shock_delta": 9.80093479139299e-05
+          },
+          "left-0.00001": {
+            "flux_a": [
+              27738.14220106463,
+              29701.9079067657,
+              17575.933743827896
+            ],
+            "flux_b": [
+              27498.317454887667,
+              29155.898644079127,
+              17349.27927790176
+            ],
+            "flux_relative_delta": [
+              -0.00868356689298137,
+              -0.018553503593950575,
+              -0.012979417808281669
+            ],
+            "relative_l1": [
+              0.05370751247235073,
+              0.1538802317050431,
+              0.08771603885768789
+            ],
+            "positive_unit_flux_l1": [
+              0.0574438409401912,
+              0.1595055742301186,
+              0.09297161513332246
+            ],
+            "centroid_px_l2": [
+              0.1874853529664114,
+              0.5179366787418063,
+              0.22927030615224536
+            ],
+            "peak_absolute_difference": [
+              6.980418920516968,
+              22.89687943458557,
+              9.471213638782501
+            ],
+            "changed_pixels": [
+              200696,
+              200690,
+              200695
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11702,
+              11711
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.01898822344870421,
+              0.019779398761762802
+            ],
+            "core_model_displacement": 0.0005563980527048934,
+            "shock_delta": 5.328001975968277e-05
+          },
+          "right-0.00001": {
+            "flux_a": [
+              27498.32117743615,
+              29155.901040185847,
+              17349.280757199638
+            ],
+            "flux_b": [
+              27540.37749316837,
+              29044.486034208163,
+              17352.16967379726
+            ],
+            "flux_relative_delta": [
+              0.0015282452800679815,
+              -0.0038286688999256612,
+              0.0001665012016351376
+            ],
+            "relative_l1": [
+              0.05595174313582466,
+              0.16859821868398667,
+              0.08977779749202021
+            ],
+            "positive_unit_flux_l1": [
+              0.056240090792131436,
+              0.1690081201934492,
+              0.08979319106900774
+            ],
+            "centroid_px_l2": [
+              0.3050143395914626,
+              0.47829671247708916,
+              0.4408422314321218
+            ],
+            "peak_absolute_difference": [
+              5.883419394493103,
+              27.521889686584473,
+              7.773137331008911
+            ],
+            "changed_pixels": [
+              200700,
+              200696,
+              200703
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11711,
+              11672
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.04487048341440678,
+              0.04674008987210957
+            ],
+            "core_model_displacement": 0.0012461679443314152,
+            "shock_delta": 8.999040126767e-05
+          },
+          "left-0.000001": {
+            "flux_a": [
+              27750.118931144323,
+              29726.343713766983,
+              17588.949230221173
+            ],
+            "flux_b": [
+              27498.31196050171,
+              29155.894751508393,
+              17349.276569645517
+            ],
+            "flux_relative_delta": [
+              -0.009115443337620259,
+              -0.019375926497597427,
+              -0.013719795730243995
+            ],
+            "relative_l1": [
+              0.05357013036465194,
+              0.15358587955953926,
+              0.08767129775691591
+            ],
+            "positive_unit_flux_l1": [
+              0.05750852931921521,
+              0.15944141259635197,
+              0.09324987367054485
+            ],
+            "centroid_px_l2": [
+              0.18066536014460988,
+              0.4928760079703754,
+              0.2208151847454687
+            ],
+            "peak_absolute_difference": [
+              6.979997277259827,
+              22.896884560585022,
+              9.471637904644012
+            ],
+            "changed_pixels": [
+              200693,
+              200687,
+              200698
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11701,
+              11711
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.01881902145754666,
+              0.01960314669357204
+            ],
+            "core_model_displacement": 0.0005514400502542509,
+            "shock_delta": 5.2805247305443004e-05
+          },
+          "right-0.000001": {
+            "flux_a": [
+              27498.30744753603,
+              29155.891737301507,
+              17349.274612363093
+            ],
+            "flux_b": [
+              27540.308989026562,
+              29044.873462337404,
+              17352.145436136583
+            ],
+            "flux_relative_delta": [
+              0.0015262571703248706,
+              -0.003815010836482657,
+              0.00016545857601663738
+            ],
+            "relative_l1": [
+              0.05585255564627938,
+              0.16808328214516546,
+              0.0896119923175497
+            ],
+            "positive_unit_flux_l1": [
+              0.05614137251062683,
+              0.1684923079248733,
+              0.08962720731906146
+            ],
+            "centroid_px_l2": [
+              0.3050222902374273,
+              0.4749411564632918,
+              0.4406581213177801
+            ],
+            "peak_absolute_difference": [
+              5.888469099998474,
+              27.56078815460205,
+              7.77869439125061
+            ],
+            "changed_pixels": [
+              200702,
+              200694,
+              200702
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11711,
+              11672
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.04447064742356836,
+              0.046323594021748724
+            ],
+            "core_model_displacement": 0.0012350634775003559,
+            "shock_delta": 8.918850660322164e-05
+          },
+          "normal-left": {
+            "flux_a": [
+              27486.095277354416,
+              29114.92705079588,
+              17290.44256858372
+            ],
+            "flux_b": [
+              27484.836142205044,
+              29099.85206724119,
+              17287.63358484442
+            ],
+            "flux_relative_delta": [
+              -4.581094468863212e-05,
+              -0.0005179091558218326,
+              -0.0001624719505408134
+            ],
+            "relative_l1": [
+              0.0007035057459683742,
+              0.0029460901398896486,
+              0.0011269434515912748
+            ],
+            "positive_unit_flux_l1": [
+              0.0007165361850508628,
+              0.0031675706460427056,
+              0.0011990626781141205
+            ],
+            "centroid_px_l2": [
+              0.008604118975946535,
+              0.05163678141156417,
+              0.01882907853887039
+            ],
+            "peak_absolute_difference": [
+              0.8467651009559631,
+              7.7051496505737305,
+              0.9455194473266602
+            ],
+            "changed_pixels": [
+              200343,
+              200315,
+              200299
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11715,
+              11714
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0003760044246682047,
+              0.0003916712625975475
+            ],
+            "core_model_displacement": 1.1017783221491606e-05,
+            "shock_delta": 1.0550498963368682e-06
+          },
+          "normal-right": {
+            "flux_a": [
+              27508.89881509878,
+              28993.709556617887,
+              17299.51601995103
+            ],
+            "flux_b": [
+              27509.812286088407,
+              28981.601111918346,
+              17293.339835419803
+            ],
+            "flux_relative_delta": [
+              3.320583021103366e-05,
+              -0.0004177103860216955,
+              -0.0003570786151364232
+            ],
+            "relative_l1": [
+              0.002682612913978554,
+              0.007824620437110737,
+              0.004034213761839603
+            ],
+            "positive_unit_flux_l1": [
+              0.00268850761478892,
+              0.007986657106639846,
+              0.004208943859208667
+            ],
+            "centroid_px_l2": [
+              0.005630805207856465,
+              0.012098792745302357,
+              0.005919147490550309
+            ],
+            "peak_absolute_difference": [
+              1.399949550628662,
+              4.717961311340332,
+              1.502654492855072
+            ],
+            "changed_pixels": [
+              200524,
+              200477,
+              200522
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11665,
+              11663
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0008885244239960658,
+              0.0009255463340545962
+            ],
+            "core_model_displacement": 2.467659295619511e-05,
+            "shock_delta": 1.7819881428238205e-06
+          },
+          "old-static-window": {
+            "flux_a": [
+              27498.334704114237,
+              29155.910607819118,
+              17349.287342365496
+            ],
+            "flux_b": [
+              27498.32117743615,
+              29155.901040185847,
+              17349.280757199638
+            ],
+            "flux_relative_delta": [
+              -4.919091122362192e-07,
+              -3.281542109846174e-07,
+              -3.795641272212191e-07
+            ],
+            "relative_l1": [
+              4.936084897985405e-07,
+              3.288697307080421e-07,
+              3.8003823560260254e-07
+            ],
+            "positive_unit_flux_l1": [
+              9.664368279352341e-07,
+              6.38380221884906e-07,
+              7.433592292436728e-07
+            ],
+            "centroid_px_l2": [
+              3.709767986079169e-05,
+              2.5335647786137967e-05,
+              2.9455656347032247e-05
+            ],
+            "peak_absolute_difference": [
+              9.199976921081543e-05,
+              6.22868537902832e-05,
+              4.1112303733825684e-05
+            ],
+            "changed_pixels": [
+              256,
+              256,
+              256
+            ],
+            "time_delta": 0.0010000000000012221,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              11711,
+              11711
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          }
+        },
+        "candidate": {
+          "left-0.0001": {
+            "flux_a": [
+              27697.68862335336,
+              29121.087012039992,
+              17488.44198922326
+            ],
+            "flux_b": [
+              27515.655558360788,
+              28970.65771438089,
+              17275.48917176058
+            ],
+            "flux_relative_delta": [
+              -0.006593806902674719,
+              -0.005179024949845759,
+              -0.01225136573171469
+            ],
+            "relative_l1": [
+              0.03483039113248476,
+              0.10266189026515143,
+              0.05792530083020423
+            ],
+            "positive_unit_flux_l1": [
+              0.03809417654416552,
+              0.1043352664389094,
+              0.06398187497701077
+            ],
+            "centroid_px_l2": [
+              0.18608856022744946,
+              0.16980938748044513,
+              0.4123744598718965
+            ],
+            "peak_absolute_difference": [
+              14.288328409194946,
+              25.539738059043884,
+              20.7062246799469
+            ],
+            "changed_pixels": [
+              200696,
+              200679,
+              200688
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11722,
+              11718
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.009287309290727812,
+              0.009674280186473818
+            ],
+            "core_model_displacement": 0.0002721392455807707,
+            "shock_delta": 2.605973243596793e-05
+          },
+          "right-0.0001": {
+            "flux_a": [
+              27487.773541426726,
+              29169.538764494224,
+              17327.033610172955
+            ],
+            "flux_b": [
+              27511.115595971838,
+              29044.37260759095,
+              17334.357337832975
+            ],
+            "flux_relative_delta": [
+              0.0008488191274845019,
+              -0.004300214637812258,
+              0.0004225870606869394
+            ],
+            "relative_l1": [
+              0.019109927279501896,
+              0.0605873580312458,
+              0.031225518124998027
+            ],
+            "positive_unit_flux_l1": [
+              0.019373745590120058,
+              0.06193974161202576,
+              0.03130439402794819
+            ],
+            "centroid_px_l2": [
+              0.16293851630943448,
+              0.29945426948988046,
+              0.21773209431776008
+            ],
+            "peak_absolute_difference": [
+              3.6144375801086426,
+              9.588410168886185,
+              8.319579124450684
+            ],
+            "changed_pixels": [
+              200683,
+              200670,
+              200689
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11673,
+              11670
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.008853511225292522,
+              0.00922240811478909
+            ],
+            "core_model_displacement": 0.00024588462267889904,
+            "shock_delta": 1.775623900535095e-05
+          },
+          "left-0.00001": {
+            "flux_a": [
+              27663.363134250176,
+              29091.30220088826,
+              17442.543246415167
+            ],
+            "flux_b": [
+              27553.6186642563,
+              28868.221817560683,
+              17306.405967504616
+            ],
+            "flux_relative_delta": [
+              -0.0039750260307362005,
+              -0.007697799010791409,
+              -0.007835476006625123
+            ],
+            "relative_l1": [
+              0.007500405162129387,
+              0.015191165509117302,
+              0.01275537294316681
+            ],
+            "positive_unit_flux_l1": [
+              0.010583717176981398,
+              0.01972745449785869,
+              0.018830235592369293
+            ],
+            "centroid_px_l2": [
+              0.11293582140594706,
+              0.2704337225762943,
+              0.2322543576920458
+            ],
+            "peak_absolute_difference": [
+              14.503148555755615,
+              25.38188862800598,
+              21.08627188205719
+            ],
+            "changed_pixels": [
+              200540,
+              200533,
+              200559
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11722,
+              11721
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0009287309290214033,
+              0.0009674280185844009
+            ],
+            "core_model_displacement": 2.7213924556647765e-05,
+            "shock_delta": 2.6059732434191574e-06
+          },
+          "right-0.00001": {
+            "flux_a": [
+              27519.781374029884,
+              28985.32750498203,
+              17329.667871386184
+            ],
+            "flux_b": [
+              27540.395354096927,
+              29044.94928066518,
+              17352.183641776028
+            ],
+            "flux_relative_delta": [
+              0.0007487800182273,
+              0.0020548506395508563,
+              0.0012984180144649394
+            ],
+            "relative_l1": [
+              0.0017636433139260616,
+              0.007334258535567547,
+              0.002938392117181096
+            ],
+            "positive_unit_flux_l1": [
+              0.002244694350729155,
+              0.00838544514792602,
+              0.0037655363441665025
+            ],
+            "centroid_px_l2": [
+              0.04839622428738275,
+              0.08650384673645012,
+              0.0849730967737883
+            ],
+            "peak_absolute_difference": [
+              1.3166728019714355,
+              3.4088961482048035,
+              0.7908891439437866
+            ],
+            "changed_pixels": [
+              200505,
+              200488,
+              200504
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11672,
+              11672
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0008853511224937673,
+              0.0009222408114340192
+            ],
+            "core_model_displacement": 2.458846226663581e-05,
+            "shock_delta": 1.7756239003574592e-06
+          },
+          "left-0.000001": {
+            "flux_a": [
+              27657.17135337343,
+              29048.90383745834,
+              17436.55977353557
+            ],
+            "flux_b": [
+              27657.619209562832,
+              29049.749532644175,
+              17438.045796770493
+            ],
+            "flux_relative_delta": [
+              1.619299955202368e-05,
+              2.911238511667139e-05,
+              8.522093429432505e-05
+            ],
+            "relative_l1": [
+              0.00011506254043448642,
+              0.0005554579048372245,
+              0.00024016633837713918
+            ],
+            "positive_unit_flux_l1": [
+              0.00012138541491485907,
+              0.0005644906018880448,
+              0.00028794235755555907
+            ],
+            "centroid_px_l2": [
+              0.001961226803834117,
+              0.003781985901204689,
+              0.004973089928543306
+            ],
+            "peak_absolute_difference": [
+              0.2799898386001587,
+              0.39978599548339844,
+              0.651679277420044
+            ],
+            "changed_pixels": [
+              198947,
+              199004,
+              199083
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11721,
+              11719
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              9.287309282803403e-05,
+              9.674280174700195e-05
+            ],
+            "core_model_displacement": 2.7213924524627142e-06,
+            "shock_delta": 2.6059732505245847e-07
+          },
+          "right-0.000001": {
+            "flux_a": [
+              27521.433948018326,
+              29021.43014631492,
+              17333.673820933996
+            ],
+            "flux_b": [
+              27524.41648692259,
+              29025.674034851712,
+              17335.524255138254
+            ],
+            "flux_relative_delta": [
+              0.00010836562177519907,
+              0.00014622223095045824,
+              0.00010674802458352956
+            ],
+            "relative_l1": [
+              0.00017417180362666455,
+              0.0005553169696459586,
+              0.00022477579705390536
+            ],
+            "positive_unit_flux_l1": [
+              0.0002479872883368515,
+              0.0006222825841181213,
+              0.00028853662530758473
+            ],
+            "centroid_px_l2": [
+              0.00651153725419295,
+              0.008204416208800969,
+              0.00603615949555726
+            ],
+            "peak_absolute_difference": [
+              0.22867441177368164,
+              0.3902735710144043,
+              0.24298763275146484
+            ],
+            "changed_pixels": [
+              198585,
+              198681,
+              198629
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11672,
+              11671
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              8.853511211243548e-05,
+              9.222408102283988e-05
+            ],
+            "core_model_displacement": 2.4588462237978937e-06,
+            "shock_delta": 1.7756238968047455e-07
+          },
+          "normal-left": {
+            "flux_a": [
+              27659.016303331875,
+              29392.169639962733,
+              17412.193926122774
+            ],
+            "flux_b": [
+              27713.65869469152,
+              29483.23984945385,
+              17455.887336148706
+            ],
+            "flux_relative_delta": [
+              0.0019736229597575004,
+              0.003093658635443998,
+              0.0025062124696381975
+            ],
+            "relative_l1": [
+              0.0043928762417826455,
+              0.011482767983615359,
+              0.006492879048773123
+            ],
+            "positive_unit_flux_l1": [
+              0.005793432608471955,
+              0.012981463807355516,
+              0.008157538828397244
+            ],
+            "centroid_px_l2": [
+              0.06803851633836074,
+              0.09307530264145661,
+              0.08286675096046536
+            ],
+            "peak_absolute_difference": [
+              4.6913416385650635,
+              8.544920206069946,
+              3.7960870265960693
+            ],
+            "changed_pixels": [
+              200530,
+              200539,
+              200523
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11756,
+              11758
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0009287309290221996,
+              0.0009674280186128115
+            ],
+            "core_model_displacement": 2.7213924556744805e-05,
+            "shock_delta": 2.6059732434191574e-06
+          },
+          "normal-right": {
+            "flux_a": [
+              27512.389805290655,
+              29028.96540239673,
+              17303.619082255656
+            ],
+            "flux_b": [
+              27511.069911286544,
+              28995.53388108169,
+              17298.977658467415
+            ],
+            "flux_relative_delta": [
+              -4.797568204216242e-05,
+              -0.0011523243363707719,
+              -0.0002682702586178693
+            ],
+            "relative_l1": [
+              0.0026782394051583394,
+              0.012869927734604235,
+              0.0044076136205194166
+            ],
+            "positive_unit_flux_l1": [
+              0.0026852613225834213,
+              0.013406863638702114,
+              0.004522612393786336
+            ],
+            "centroid_px_l2": [
+              0.016845961636983018,
+              0.13066975403459416,
+              0.038201449876510855
+            ],
+            "peak_absolute_difference": [
+              2.1110512614250183,
+              34.744534373283386,
+              3.769207000732422
+            ],
+            "changed_pixels": [
+              200497,
+              200502,
+              200519
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11665,
+              11664
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0008853511224937673,
+              0.0009222408114059632
+            ],
+            "core_model_displacement": 2.458846226639673e-05,
+            "shock_delta": 1.7756239003574592e-06
+          },
+          "old-static-window": {
+            "flux_a": [
+              27603.302379460518,
+              29289.244576735276,
+              17413.99403794112
+            ],
+            "flux_b": [
+              27509.5665429281,
+              29144.24062137417,
+              17379.565357116968
+            ],
+            "flux_relative_delta": [
+              -0.0034015952486312873,
+              -0.004963043189003464,
+              -0.001979026085445132
+            ],
+            "relative_l1": [
+              0.06337824452837204,
+              0.19929914542960542,
+              0.1063287023333172
+            ],
+            "positive_unit_flux_l1": [
+              0.0639242326550769,
+              0.19990386528252302,
+              0.10643608182343227
+            ],
+            "centroid_px_l2": [
+              0.1646791152422565,
+              0.7390640772889691,
+              0.26789970704567434
+            ],
+            "peak_absolute_difference": [
+              7.4392969608306885,
+              33.14702892303467,
+              9.710777282714844
+            ],
+            "changed_pixels": [
+              200702,
+              200696,
+              200704
+            ],
+            "time_delta": 0.0010000000000012221,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              11693,
+              11687
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.04515067095596719,
+              0.047031949506560894
+            ],
+            "core_model_displacement": 0.0012878878299538822,
+            "shock_delta": 0.00010953992860507356
+          }
+        }
+      }
+    },
+    "rosse_merger_minor": {
+      "cross_variant": {
+        "endpoint-0": {
+          "flux_a": [
+            63300.07592764085,
+            47007.25369517079,
+            36525.05532726279
+          ],
+          "flux_b": [
+            63300.06866865938,
+            47007.248861353306,
+            36525.05220883718
+          ],
+          "flux_relative_delta": [
+            -1.1467572157110272e-07,
+            -1.0283131539388629e-07,
+            -8.537771436243836e-08
+          ],
+          "relative_l1": [
+            1.1467572157110272e-07,
+            1.0283131539388629e-07,
+            8.537771436243836e-08
+          ],
+          "positive_unit_flux_l1": [
+            2.2836463096680531e-07,
+            2.0480215749764104e-07,
+            1.7018405185899748e-07
+          ],
+          "centroid_px_l2": [
+            1.368060989479223e-05,
+            1.2337696481828149e-05,
+            1.039305018866955e-05
+          ],
+          "peak_absolute_difference": [
+            5.072355270385742e-05,
+            3.3795833587646484e-05,
+            2.1785497665405273e-05
+          ],
+          "changed_pixels": [
+            256,
+            256,
+            256
+          ],
+          "time_delta": 0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": true,
+          "same_residual_hash": true,
+          "same_tile_pressure": true,
+          "max_raw_tile_demand": [
+            7211,
+            7211
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 1,
+          "core_pixel_displacements": [
+            0.0,
+            0.0
+          ],
+          "core_model_displacement": 0.0,
+          "shock_delta": 0
+        },
+        "endpoint-10": {
+          "flux_a": [
+            27711.1754873855,
+            26285.71618046786,
+            17013.811693847772
+          ],
+          "flux_b": [
+            27711.17547236513,
+            26285.716173553723,
+            17013.81169098675
+          ],
+          "flux_relative_delta": [
+            -5.420329604677608e-10,
+            -2.6303786997412473e-10,
+            -1.6815884652666366e-10
+          ],
+          "relative_l1": [
+            8.517660807350526e-10,
+            3.537405837583057e-10,
+            1.8217208373721898e-10
+          ],
+          "positive_unit_flux_l1": [
+            1.390955952369244e-09,
+            6.157798703319538e-10,
+            3.500024644028458e-10
+          ],
+          "centroid_px_l2": [
+            6.406430388320765e-09,
+            4.797563587175622e-09,
+            2.926172141683662e-09
+          ],
+          "peak_absolute_difference": [
+            4.291534423828125e-06,
+            1.9073486328125e-06,
+            7.152557373046875e-07
+          ],
+          "changed_pixels": [
+            15,
+            11,
+            7
+          ],
+          "time_delta": 0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": true,
+          "same_residual_hash": true,
+          "same_tile_pressure": true,
+          "max_raw_tile_demand": [
+            8409,
+            8409
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 1,
+          "core_pixel_displacements": [
+            0.0,
+            0.0
+          ],
+          "core_model_displacement": 0.0,
+          "shock_delta": 0.0
+        },
+        "endpoint-24": {
+          "flux_a": [
+            36701.68578811599,
+            35890.294217318726,
+            24251.05614015394
+          ],
+          "flux_b": [
+            36701.7287916751,
+            35890.32498368664,
+            24251.077472000656
+          ],
+          "flux_relative_delta": [
+            1.171704595998134e-06,
+            8.572332825978622e-07,
+            8.796250855518666e-07
+          ],
+          "relative_l1": [
+            1.171704595998134e-06,
+            8.572332825978622e-07,
+            8.796250855518666e-07
+          ],
+          "positive_unit_flux_l1": [
+            2.284955486510175e-06,
+            1.6526414240722176e-06,
+            1.7135252154581875e-06
+          ],
+          "centroid_px_l2": [
+            6.784924475794023e-05,
+            4.55850317306167e-05,
+            5.043844500183549e-05
+          ],
+          "peak_absolute_difference": [
+            0.00024390220642089844,
+            0.00016450881958007812,
+            0.00010955333709716797
+          ],
+          "changed_pixels": [
+            256,
+            256,
+            256
+          ],
+          "time_delta": 0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": true,
+          "same_residual_hash": true,
+          "same_tile_pressure": true,
+          "max_raw_tile_demand": [
+            15181,
+            15181
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 1,
+          "core_pixel_displacements": [
+            0.0,
+            0.0
+          ],
+          "core_model_displacement": 0.0,
+          "shock_delta": 0.0
+        },
+        "terminal-0": {
+          "flux_a": [
+            27749.327631197986,
+            26586.57275962222,
+            17065.425465347493
+          ],
+          "flux_b": [
+            28256.926324158027,
+            27540.7287774152,
+            17372.2663094586
+          ],
+          "flux_relative_delta": [
+            0.018126500421351513,
+            0.03525599801571793,
+            0.017820058679750686
+          ],
+          "relative_l1": [
+            0.163579511273069,
+            0.3698837507179027,
+            0.22939011018712382
+          ],
+          "positive_unit_flux_l1": [
+            0.16444541198720009,
+            0.37311354831302307,
+            0.22990625986873875
+          ],
+          "centroid_px_l2": [
+            0.06157724284484385,
+            0.9760579392086521,
+            0.1521367990985612
+          ],
+          "peak_absolute_difference": [
+            11.642526626586914,
+            40.40629690885544,
+            12.276742707937956
+          ],
+          "changed_pixels": [
+            200704,
+            200699,
+            200702
+          ],
+          "time_delta": 0.0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": false,
+          "same_residual_hash": true,
+          "same_tile_pressure": false,
+          "max_raw_tile_demand": [
+            8438,
+            8446
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 784,
+          "core_pixel_displacements": [
+            0.1334663246546979,
+            0.7414791876180603
+          ],
+          "core_model_displacement": 0.012649554923441097,
+          "shock_delta": 0.0
+        },
+        "terminal-1": {
+          "flux_a": [
+            34112.97031668786,
+            31676.907221699417,
+            22174.56078066511
+          ],
+          "flux_b": [
+            33958.996773304156,
+            30843.82683105738,
+            21904.077793695833
+          ],
+          "flux_relative_delta": [
+            -0.0045238458638972474,
+            -0.026649731589493485,
+            -0.012272746877740796
+          ],
+          "relative_l1": [
+            0.13332490776399736,
+            0.30392017683695216,
+            0.19030089255083218
+          ],
+          "positive_unit_flux_l1": [
+            0.1332937099035994,
+            0.30593663190685627,
+            0.190616365586049
+          ],
+          "centroid_px_l2": [
+            0.41256253895011835,
+            1.9456643206407798,
+            0.663198673694377
+          ],
+          "peak_absolute_difference": [
+            47.842440605163574,
+            88.99968671798706,
+            33.35762548446655
+          ],
+          "changed_pixels": [
+            200704,
+            200703,
+            200704
+          ],
+          "time_delta": 0.0,
+          "same_raster_hash": false,
+          "same_macro_count": true,
+          "same_macro_hash": false,
+          "same_residual_hash": true,
+          "same_tile_pressure": false,
+          "max_raw_tile_demand": [
+            15306,
+            15331
+          ],
+          "definite_tile_pressure": [
+            true,
+            true
+          ],
+          "changed_16px_tiles": 784,
+          "core_pixel_displacements": [
+            0.24457026643953367,
+            1.358724003627427
+          ],
+          "core_model_displacement": 0.028581649488398555,
+          "shock_delta": 0.07120229180995352
+        }
+      },
+      "within_variant_controls": {
+        "candidate": {
+          "restore-0": {
+            "flux_a": [
+              63300.06866865938,
+              47007.248861353306,
+              36525.05220883718
+            ],
+            "flux_b": [
+              63300.0696890611,
+              47007.24932787886,
+              36525.05235875776
+            ],
+            "flux_relative_delta": [
+              1.6120072686635772e-08,
+              9.92454490833873e-09,
+              4.1045959799435e-09
+            ],
+            "relative_l1": [
+              6.227831113395523e-08,
+              6.130850528466665e-08,
+              5.6745906832152e-08
+            ],
+            "positive_unit_flux_l1": [
+              7.828576308525177e-08,
+              7.116458335696112e-08,
+              6.08285274380101e-08
+            ],
+            "centroid_px_l2": [
+              2.1319456579991857e-06,
+              1.4046426844789625e-06,
+              7.01304114167489e-07
+            ],
+            "peak_absolute_difference": [
+              7.918477058410645e-05,
+              5.6356191635131836e-05,
+              3.808736801147461e-05
+            ],
+            "changed_pixels": [
+              256,
+              256,
+              256
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              7211,
+              7211
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0
+          },
+          "restore-10": {
+            "flux_a": [
+              27711.17547236513,
+              26285.716173553723,
+              17013.81169098675
+            ],
+            "flux_b": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_relative_delta": [
+              5.420329604677608e-10,
+              2.6303786997412473e-10,
+              1.6815884652666366e-10
+            ],
+            "relative_l1": [
+              8.517660807350526e-10,
+              3.537405837583057e-10,
+              1.8217208373721898e-10
+            ],
+            "positive_unit_flux_l1": [
+              1.390955952369244e-09,
+              6.157798703319538e-10,
+              3.500024644028458e-10
+            ],
+            "centroid_px_l2": [
+              6.406430388320765e-09,
+              4.797563587175622e-09,
+              2.926172141683662e-09
+            ],
+            "peak_absolute_difference": [
+              4.291534423828125e-06,
+              1.9073486328125e-06,
+              7.152557373046875e-07
+            ],
+            "changed_pixels": [
+              15,
+              11,
+              7
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              8409,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "restore-24": {
+            "flux_a": [
+              36701.7287916751,
+              35890.32498368664,
+              24251.077472000656
+            ],
+            "flux_b": [
+              36701.70663340999,
+              35890.30828484936,
+              24251.06536832386
+            ],
+            "flux_relative_delta": [
+              -6.037391842904982e-07,
+              -4.652741699227424e-07,
+              -4.990986413035969e-07
+            ],
+            "relative_l1": [
+              6.373176027456873e-07,
+              4.792709242920631e-07,
+              5.063934359387849e-07
+            ],
+            "positive_unit_flux_l1": [
+              1.213536637410268e-06,
+              9.125054113041396e-07,
+              9.805412224111858e-07
+            ],
+            "centroid_px_l2": [
+              3.473754987773237e-05,
+              2.45818108129015e-05,
+              2.8525011948095117e-05
+            ],
+            "peak_absolute_difference": [
+              0.00016260147094726562,
+              0.000110626220703125,
+              7.402896881103516e-05
+            ],
+            "changed_pixels": [
+              256,
+              256,
+              256
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              15181,
+              15181
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "same-time-adjacent": {
+            "flux_a": [
+              36701.7287916751,
+              35890.32498368664,
+              24251.077472000656
+            ],
+            "flux_b": [
+              36701.69218131019,
+              35890.29867294474,
+              24251.05917361313
+            ],
+            "flux_relative_delta": [
+              -9.97511135820609e-07,
+              -7.330875816085784e-07,
+              -7.545394406504195e-07
+            ],
+            "relative_l1": [
+              9.976475542625498e-07,
+              7.33134082459886e-07,
+              7.545394406504195e-07
+            ],
+            "positive_unit_flux_l1": [
+              1.9455001068420943e-06,
+              1.4134270580727464e-06,
+              1.4699013762336153e-06
+            ],
+            "centroid_px_l2": [
+              5.7708426404527834e-05,
+              3.894677943159907e-05,
+              4.324426985649721e-05
+            ],
+            "peak_absolute_difference": [
+              0.00021767616271972656,
+              0.00014650821685791016,
+              9.66787338256836e-05
+            ],
+            "changed_pixels": [
+              256,
+              256,
+              256
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              15181,
+              15181
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          }
+        },
+        "stock": {
+          "restore-0": {
+            "flux_a": [
+              63300.07592764085,
+              47007.25369517079,
+              36525.05532726279
+            ],
+            "flux_b": [
+              63300.045638229305,
+              47007.234600331096,
+              36525.04361709586
+            ],
+            "flux_relative_delta": [
+              -4.785052521302706e-07,
+              -4.0621057537637793e-07,
+              -3.2060646324577417e-07
+            ],
+            "relative_l1": [
+              4.786747438483965e-07,
+              4.0636590396705293e-07,
+              3.207639400542644e-07
+            ],
+            "positive_unit_flux_l1": [
+              9.535122353840893e-07,
+              8.095106243323785e-07,
+              6.394816490206577e-07
+            ],
+            "centroid_px_l2": [
+              5.8266733613741845e-05,
+              4.9841812308644075e-05,
+              3.997078100702269e-05
+            ],
+            "peak_absolute_difference": [
+              0.00023597478866577148,
+              0.00015860795974731445,
+              0.00010368227958679199
+            ],
+            "changed_pixels": [
+              227,
+              227,
+              227
+            ],
+            "time_delta": 0,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              7211,
+              7211
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0
+          },
+          "restore-10": {
+            "flux_a": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_b": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              8409,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "restore-24": {
+            "flux_a": [
+              36701.68578811599,
+              35890.294217318726,
+              24251.05614015394
+            ],
+            "flux_b": [
+              36701.68578811599,
+              35890.294217318726,
+              24251.05614015394
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              15181,
+              15181
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          },
+          "same-time-adjacent": {
+            "flux_a": [
+              36701.68578811599,
+              35890.294217318726,
+              24251.05614015394
+            ],
+            "flux_b": [
+              36701.68578811599,
+              35890.294217318726,
+              24251.05614015394
+            ],
+            "flux_relative_delta": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relative_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_unit_flux_l1": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "centroid_px_l2": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_absolute_difference": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "changed_pixels": [
+              0,
+              0,
+              0
+            ],
+            "time_delta": 0,
+            "same_raster_hash": true,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              15181,
+              15181
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 0,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          }
+        }
+      },
+      "within_variant_probes": {
+        "candidate": {
+          "left-0.0001": {
+            "flux_a": [
+              27718.49049104024,
+              26310.876710656183,
+              17017.279595447017
+            ],
+            "flux_b": [
+              27716.452906841107,
+              26300.329365755544,
+              17015.30444943927
+            ],
+            "flux_relative_delta": [
+              -7.35126284700576e-05,
+              -0.0004009543094419755,
+              -0.00011607381943968006
+            ],
+            "relative_l1": [
+              0.0036535975029288385,
+              0.022930455115716463,
+              0.006219423353753983
+            ],
+            "positive_unit_flux_l1": [
+              0.0036543461787618705,
+              0.022990023752113092,
+              0.006221508070833426
+            ],
+            "centroid_px_l2": [
+              0.0031382043869444655,
+              0.011880745339393815,
+              0.0044642007663564885
+            ],
+            "peak_absolute_difference": [
+              0.31619203090667725,
+              5.215845108032227,
+              0.5643863677978516
+            ],
+            "changed_pixels": [
+              200653,
+              200542,
+              200616
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8411
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.001281367202316981,
+              0.007118702898902305
+            ],
+            "core_model_displacement": 0.000121444303234637,
+            "shock_delta": 0.0
+          },
+          "right-0.0001": {
+            "flux_a": [
+              27676.656273877932,
+              26247.219815228877,
+              16975.189687696147
+            ],
+            "flux_b": [
+              27683.807506404388,
+              26439.85576905864,
+              16996.358632505046
+            ],
+            "flux_relative_delta": [
+              0.00025835161189537446,
+              0.007312455728220771,
+              0.001246274948045869
+            ],
+            "relative_l1": [
+              0.013277476857846039,
+              0.06062712241909266,
+              0.02274311661875835
+            ],
+            "positive_unit_flux_l1": [
+              0.013328169912421216,
+              0.06406753810926087,
+              0.023221302367820267
+            ],
+            "centroid_px_l2": [
+              0.0869049667203594,
+              0.8584177425051248,
+              0.2131663948971991
+            ],
+            "peak_absolute_difference": [
+              3.4605400413274765,
+              18.526294708251953,
+              4.450643360614777
+            ],
+            "changed_pixels": [
+              200670,
+              200553,
+              200658
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8408,
+              8415
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0020823093427564635,
+              0.011568386026910507
+            ],
+            "core_model_displacement": 0.00019505305856972393,
+            "shock_delta": 0.00035951074361761926
+          },
+          "left-0.00001": {
+            "flux_a": [
+              27717.376569916203,
+              26306.762432107185,
+              17016.70028632078
+            ],
+            "flux_b": [
+              27717.642674241768,
+              26305.485501848823,
+              17016.565631096983
+            ],
+            "flux_relative_delta": [
+              9.600585665634253e-06,
+              -4.854117847102441e-05,
+              -7.91315321461907e-06
+            ],
+            "relative_l1": [
+              0.00039284414536379077,
+              0.0023955687730520116,
+              0.0006445429004985559
+            ],
+            "positive_unit_flux_l1": [
+              0.00039372704212263765,
+              0.0024039817969460455,
+              0.0006445605074411556
+            ],
+            "centroid_px_l2": [
+              0.0005745281922149546,
+              0.0011375082721585097,
+              0.0009575897765248617
+            ],
+            "peak_absolute_difference": [
+              0.040531158447265625,
+              0.6060729026794434,
+              0.06833672523498535
+            ],
+            "changed_pixels": [
+              200131,
+              199992,
+              200126
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8410
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.00012813672022345596,
+              0.0007118702898759408
+            ],
+            "core_model_displacement": 1.2144430323243836e-05,
+            "shock_delta": 0.0
+          },
+          "right-0.00001": {
+            "flux_a": [
+              27690.226227024417,
+              26265.400224151796,
+              16978.47714878491
+            ],
+            "flux_b": [
+              27694.498568596016,
+              26280.506685815337,
+              16981.80888839391
+            ],
+            "flux_relative_delta": [
+              0.000154278696422698,
+              0.0005749814800770262,
+              0.00019621387201222386
+            ],
+            "relative_l1": [
+              0.0012825816508494055,
+              0.005339937081613589,
+              0.002213724569102486
+            ],
+            "positive_unit_flux_l1": [
+              0.0013525235603748164,
+              0.0056096695359429734,
+              0.0023050328460086354
+            ],
+            "centroid_px_l2": [
+              0.014473169190509547,
+              0.026775077376397526,
+              0.03784410277309067
+            ],
+            "peak_absolute_difference": [
+              0.9895482659339905,
+              3.0574793815612793,
+              1.0886523723602295
+            ],
+            "changed_pixels": [
+              200346,
+              200212,
+              200332
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.00020823093425156498,
+              0.001156838602672792
+            ],
+            "core_model_displacement": 1.9505305856586244e-05,
+            "shock_delta": 3.595107436105138e-05
+          },
+          "left-0.000001": {
+            "flux_a": [
+              27717.77176517899,
+              26306.326492757515,
+              17016.68576573253
+            ],
+            "flux_b": [
+              27717.871988265833,
+              26306.278976344438,
+              17016.731952153863
+            ],
+            "flux_relative_delta": [
+              3.6158355908780385e-06,
+              -1.806274851929525e-06,
+              2.714180615943347e-06
+            ],
+            "relative_l1": [
+              6.18134683728375e-05,
+              0.0002948906734953865,
+              9.10596700639085e-05
+            ],
+            "positive_unit_flux_l1": [
+              6.264126473222345e-05,
+              0.0002949997141548001,
+              9.156509437517374e-05
+            ],
+            "centroid_px_l2": [
+              0.0001951558617414739,
+              8.391492666820571e-05,
+              9.567589900655619e-05
+            ],
+            "peak_absolute_difference": [
+              0.015916287899017334,
+              0.06732940673828125,
+              0.006770133972167969
+            ],
+            "changed_pixels": [
+              193537,
+              193789,
+              193751
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8410
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              1.281367199986766e-05,
+              7.11870288748302e-05
+            ],
+            "core_model_displacement": 1.2144430306044933e-06,
+            "shock_delta": 0.0
+          },
+          "right-0.000001": {
+            "flux_a": [
+              27691.15431141979,
+              26264.90759223408,
+              16977.754638589224
+            ],
+            "flux_b": [
+              27691.174537662206,
+              26264.949510486887,
+              16977.867834098248
+            ],
+            "flux_relative_delta": [
+              7.304222425309282e-07,
+              1.5959781776600519e-06,
+              6.667261606829958e-06
+            ],
+            "relative_l1": [
+              8.05504140761987e-05,
+              0.00043434970557154504,
+              0.00013613844703015443
+            ],
+            "positive_unit_flux_l1": [
+              8.06440475902541e-05,
+              0.00043454941683620347,
+              0.0001381526222445623
+            ],
+            "centroid_px_l2": [
+              0.0002033731170160229,
+              0.0004997115714361665,
+              0.0008571389930794214
+            ],
+            "peak_absolute_difference": [
+              0.04551246017217636,
+              0.20389175415039062,
+              0.09047666564583778
+            ],
+            "changed_pixels": [
+              196269,
+              196092,
+              196107
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8410
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              2.0823093408910374e-05,
+              0.000115683860164843
+            ],
+            "core_model_displacement": 1.9505305840000866e-06,
+            "shock_delta": 3.5951074348616885e-06
+          },
+          "normal-left": {
+            "flux_a": [
+              27749.014606310266,
+              26421.950843342755,
+              17052.813181788297
+            ],
+            "flux_b": [
+              27748.708400748168,
+              26418.333964533376,
+              17052.320174446806
+            ],
+            "flux_relative_delta": [
+              -1.1034887397403963e-05,
+              -0.00013689853574896452,
+              -2.8911034379556627e-05
+            ],
+            "relative_l1": [
+              0.0004036484026092414,
+              0.002528418330165829,
+              0.0006782616697755988
+            ],
+            "positive_unit_flux_l1": [
+              0.0004040026307120414,
+              0.002573367676478097,
+              0.0006817541354718561
+            ],
+            "centroid_px_l2": [
+              0.000629536047501287,
+              0.009534966750807472,
+              0.0017811221153598597
+            ],
+            "peak_absolute_difference": [
+              0.07780563831329346,
+              1.2054109573364258,
+              0.1421351432800293
+            ],
+            "changed_pixels": [
+              200092,
+              199969,
+              200106
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8411,
+              8411
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0001281367202191748,
+              0.0007118702898954758
+            ],
+            "core_model_displacement": 1.2144430323237648e-05,
+            "shock_delta": 0.0
+          },
+          "normal-right": {
+            "flux_a": [
+              27659.647973654697,
+              26222.836812175072,
+              16977.636111222826
+            ],
+            "flux_b": [
+              27664.745893484287,
+              26291.69259838476,
+              16984.972608158514
+            ],
+            "flux_relative_delta": [
+              0.0001842919360972146,
+              0.002622351832247163,
+              0.0004320337696262625
+            ],
+            "relative_l1": [
+              0.0009070995293967491,
+              0.006648496950294448,
+              0.0017526845068974546
+            ],
+            "positive_unit_flux_l1": [
+              0.0009910021706639877,
+              0.008284137588418016,
+              0.0019938164539826746
+            ],
+            "centroid_px_l2": [
+              0.00405893686641847,
+              0.044212839419879475,
+              0.008636016789073333
+            ],
+            "peak_absolute_difference": [
+              0.6080360114574432,
+              7.410021185874939,
+              1.1967183202505112
+            ],
+            "changed_pixels": [
+              200301,
+              200139,
+              200290
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8427,
+              8427
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.00020823093425803487,
+              0.0011568386026045013
+            ],
+            "core_model_displacement": 1.9505305855839716e-05,
+            "shock_delta": 3.5951074359275026e-05
+          },
+          "old-static-window": {
+            "flux_a": [
+              27714.72362279956,
+              26272.22092799637,
+              17014.36270356622
+            ],
+            "flux_b": [
+              27726.956503365545,
+              26277.64354013795,
+              17032.099108178674
+            ],
+            "flux_relative_delta": [
+              0.0004412882343445512,
+              0.00020637968133546436,
+              0.0010418941451551698
+            ],
+            "relative_l1": [
+              0.03583904263138078,
+              0.11907656941854482,
+              0.059541969413917886
+            ],
+            "positive_unit_flux_l1": [
+              0.035872383921413876,
+              0.11908436068212434,
+              0.05966289823333559
+            ],
+            "centroid_px_l2": [
+              0.07449485292552308,
+              0.3418562321786607,
+              0.12630482112748376
+            ],
+            "peak_absolute_difference": [
+              8.492753855884075,
+              19.48788833618164,
+              16.422184571623802
+            ],
+            "changed_pixels": [
+              200696,
+              200629,
+              200694
+            ],
+            "time_delta": 0.0010000000000012221,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8409,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.008403090439117841,
+              0.04668382971414116
+            ],
+            "core_model_displacement": 0.0007899234913112114,
+            "shock_delta": 0.0008987768590476009
+          }
+        },
+        "stock": {
+          "left-0.0001": {
+            "flux_a": [
+              27715.68889176905,
+              26274.523299123965,
+              17015.225325108906
+            ],
+            "flux_b": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_relative_delta": [
+              -0.00016285981298437243,
+              0.0004259067863738772,
+              -8.308382399102644e-05
+            ],
+            "relative_l1": [
+              0.009971683842875516,
+              0.05602574206667233,
+              0.016555859571908402
+            ],
+            "positive_unit_flux_l1": [
+              0.00997219760530749,
+              0.05606600501382321,
+              0.01655410532682592
+            ],
+            "centroid_px_l2": [
+              0.002575701724416819,
+              0.038121093902267325,
+              0.024820039418903123
+            ],
+            "peak_absolute_difference": [
+              0.8676409721374512,
+              14.098931789398193,
+              1.5958147048950195
+            ],
+            "changed_pixels": [
+              200686,
+              200601,
+              200676
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0035533712333308213,
+              0.019740940812040267
+            ],
+            "core_model_displacement": 0.0003367783198939989,
+            "shock_delta": 0.0
+          },
+          "right-0.0001": {
+            "flux_a": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_b": [
+              27683.902582629307,
+              26440.222431872433,
+              16996.439120807743
+            ],
+            "flux_relative_delta": [
+              -0.0009846688805716952,
+              0.005860730239078557,
+              -0.0010216080519196372
+            ],
+            "relative_l1": [
+              0.052847282210982734,
+              0.17686304734146036,
+              0.0880117022191058
+            ],
+            "positive_unit_flux_l1": [
+              0.05283658886670124,
+              0.17846176343455633,
+              0.08798911465988045
+            ],
+            "centroid_px_l2": [
+              0.08585663410832214,
+              0.5772902909888723,
+              0.0328768485398725
+            ],
+            "peak_absolute_difference": [
+              8.664139814674854,
+              23.553196907043457,
+              16.773273829370737
+            ],
+            "changed_pixels": [
+              200700,
+              200640,
+              200692
+            ],
+            "time_delta": 0.00019999999999953388,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8409,
+              8415
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.011493750494055587,
+              0.06385417376874589
+            ],
+            "core_model_displacement": 0.0010766369541141446,
+            "shock_delta": 0.001984396219251394
+          },
+          "left-0.00001": {
+            "flux_a": [
+              27715.00803773838,
+              26272.46254402928,
+              17014.53446596764
+            ],
+            "flux_b": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_relative_delta": [
+              -0.00013829385713134086,
+              0.0005043415415155545,
+              -4.248059053321156e-05
+            ],
+            "relative_l1": [
+              0.009259242817993544,
+              0.05219803268457374,
+              0.015376600250257786
+            ],
+            "positive_unit_flux_l1": [
+              0.009259444083497761,
+              0.05225339991185644,
+              0.015375471646200164
+            ],
+            "centroid_px_l2": [
+              0.0025079110818710714,
+              0.03241311066597157,
+              0.02102142854730191
+            ],
+            "peak_absolute_difference": [
+              0.8669478893280029,
+              12.955541133880615,
+              1.466289758682251
+            ],
+            "changed_pixels": [
+              200684,
+              200596,
+              200679
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0032626408597106996,
+              0.01812577292739074
+            ],
+            "core_model_displacement": 0.0003092237300840348,
+            "shock_delta": 0.0
+          },
+          "right-0.00001": {
+            "flux_a": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_b": [
+              27694.93316753042,
+              26283.72683982776,
+              16983.30458982467
+            ],
+            "flux_relative_delta": [
+              -0.0005863006895589868,
+              -7.568429588780027e-05,
+              -0.0017946877475459792
+            ],
+            "relative_l1": [
+              0.04963496804930041,
+              0.16504030747188755,
+              0.08267007329761197
+            ],
+            "positive_unit_flux_l1": [
+              0.049615671159346834,
+              0.16503561724467558,
+              0.08274258142438747
+            ],
+            "centroid_px_l2": [
+              0.1263064275575265,
+              0.15472916652625165,
+              0.11157467941592629
+            ],
+            "peak_absolute_difference": [
+              8.670096158981323,
+              24.548781871795654,
+              16.7786906324327
+            ],
+            "changed_pixels": [
+              200694,
+              200638,
+              200693
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8409,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.010553352726351979,
+              0.05862974136947449
+            ],
+            "core_model_displacement": 0.0009885484760500493,
+            "shock_delta": 0.0018220365285870344
+          },
+          "left-0.000001": {
+            "flux_a": [
+              27714.858211128798,
+              26272.34553231374,
+              17014.45187914578
+            ],
+            "flux_b": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_relative_delta": [
+              -0.00013288786866225678,
+              0.0005087953291424915,
+              -3.7626680340924285e-05
+            ],
+            "relative_l1": [
+              0.009186881838266126,
+              0.05181799064720096,
+              0.015261010236761102
+            ],
+            "positive_unit_flux_l1": [
+              0.009186878441100544,
+              0.05187449865551542,
+              0.015259987931096633
+            ],
+            "centroid_px_l2": [
+              0.0025621831447948475,
+              0.03189223848602559,
+              0.02070784497878624
+            ],
+            "peak_absolute_difference": [
+              0.8640537261962891,
+              12.842967510223389,
+              1.4535574913024902
+            ],
+            "changed_pixels": [
+              200684,
+              200598,
+              200673
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8410,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.0032335678223378763,
+              0.01796425613894179
+            ],
+            "core_model_displacement": 0.0003064682711030978,
+            "shock_delta": 0.0
+          },
+          "right-0.000001": {
+            "flux_a": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_b": [
+              27694.09531213127,
+              26279.47727708307,
+              16981.565267818325
+            ],
+            "flux_relative_delta": [
+              -0.0006165541656147756,
+              -0.0002373777389339793,
+              -0.001897106542798985
+            ],
+            "relative_l1": [
+              0.04911521399759893,
+              0.16301702666066234,
+              0.08165647061160955
+            ],
+            "positive_unit_flux_l1": [
+              0.04909680863201157,
+              0.1630049011855172,
+              0.08174857830853513
+            ],
+            "centroid_px_l2": [
+              0.1196715381871298,
+              0.12969157110654028,
+              0.10204901421008383
+            ],
+            "peak_absolute_difference": [
+              8.670116446912289,
+              24.655296325683594,
+              16.77870750427246
+            ],
+            "changed_pixels": [
+              200693,
+              200639,
+              200686
+            ],
+            "time_delta": 1.999999998503199e-06,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8409,
+              8410
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.010459312949576442,
+              0.058107298129520965
+            ],
+            "core_model_displacement": 0.0009797396282433131,
+            "shock_delta": 0.0018058005595200655
+          },
+          "normal-left": {
+            "flux_a": [
+              27717.613467019546,
+              26307.446468642425,
+              17016.905488013712
+            ],
+            "flux_b": [
+              27717.797403188983,
+              26306.50873943396,
+              17016.738670772243
+            ],
+            "flux_relative_delta": [
+              6.636053257263451e-06,
+              -3.564564590349006e-05,
+              -9.803078429690569e-06
+            ],
+            "relative_l1": [
+              0.0002193360203442089,
+              0.0012297711434868994,
+              0.00034631565548980147
+            ],
+            "positive_unit_flux_l1": [
+              0.00022011218409387945,
+              0.001238194125295358,
+              0.0003470009259491454
+            ],
+            "centroid_px_l2": [
+              9.265877671146815e-05,
+              0.0006219513686800058,
+              0.00034035034845823216
+            ],
+            "peak_absolute_difference": [
+              0.03832054138183594,
+              0.2883157730102539,
+              0.032518208026885986
+            ],
+            "changed_pixels": [
+              199472,
+              199297,
+              199413
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              8410,
+              8410
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              6.460674969695803e-05,
+              0.0003589261965488818
+            ],
+            "core_model_displacement": 6.123242179610201e-06,
+            "shock_delta": 0.0
+          },
+          "normal-right": {
+            "flux_a": [
+              27664.764310868057,
+              26293.516425574642,
+              16984.94764520689
+            ],
+            "flux_b": [
+              27661.219148349584,
+              26277.42757794609,
+              16978.11655650335
+            ],
+            "flux_relative_delta": [
+              -0.0001281554270457964,
+              -0.0006120813667516938,
+              -0.00040226574745825324
+            ],
+            "relative_l1": [
+              0.0009733474753927535,
+              0.0043045123797507655,
+              0.001821612160748807
+            ],
+            "positive_unit_flux_l1": [
+              0.0010139531781233125,
+              0.004579255851917169,
+              0.0020306806783516765
+            ],
+            "centroid_px_l2": [
+              0.007638355372631625,
+              0.05053620020363505,
+              0.036250780778190175
+            ],
+            "peak_absolute_difference": [
+              0.6283254027366638,
+              1.7046333197504282,
+              1.1980163305997849
+            ],
+            "changed_pixels": [
+              200330,
+              200201,
+              200327
+            ],
+            "time_delta": 1.9999999999242846e-05,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": false,
+            "same_residual_hash": true,
+            "same_tile_pressure": false,
+            "max_raw_tile_demand": [
+              8427,
+              8427
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 784,
+            "core_pixel_displacements": [
+              0.00020897728170176963,
+              0.001160984977568503
+            ],
+            "core_model_displacement": 1.9575217346754782e-05,
+            "shock_delta": 3.607993125598341e-05
+          },
+          "old-static-window": {
+            "flux_a": [
+              27711.17547236513,
+              26285.716173553723,
+              17013.81169098675
+            ],
+            "flux_b": [
+              27711.1754873855,
+              26285.71618046786,
+              17013.811693847772
+            ],
+            "flux_relative_delta": [
+              5.420329604677608e-10,
+              2.6303786997412473e-10,
+              1.6815884652666366e-10
+            ],
+            "relative_l1": [
+              8.517660807350526e-10,
+              3.537405837583057e-10,
+              1.8217208373721898e-10
+            ],
+            "positive_unit_flux_l1": [
+              1.390955952369244e-09,
+              6.157798703319538e-10,
+              3.500024644028458e-10
+            ],
+            "centroid_px_l2": [
+              6.406430388320765e-09,
+              4.797563587175622e-09,
+              2.926172141683662e-09
+            ],
+            "peak_absolute_difference": [
+              4.291534423828125e-06,
+              1.9073486328125e-06,
+              7.152557373046875e-07
+            ],
+            "changed_pixels": [
+              15,
+              11,
+              7
+            ],
+            "time_delta": 0.0010000000000012221,
+            "same_raster_hash": false,
+            "same_macro_count": true,
+            "same_macro_hash": true,
+            "same_residual_hash": true,
+            "same_tile_pressure": true,
+            "max_raw_tile_demand": [
+              8409,
+              8409
+            ],
+            "definite_tile_pressure": [
+              true,
+              true
+            ],
+            "changed_16px_tiles": 1,
+            "core_pixel_displacements": [
+              0.0,
+              0.0
+            ],
+            "core_model_displacement": 0.0,
+            "shock_delta": 0.0
+          }
+        }
+      }
+    }
+  }
+}

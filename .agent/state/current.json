@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0257",
+  "experiment": "EXP-0260",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2625,61 +2625,109 @@
     {
       "id": "test-sparse-monotone-finite-opacity-prefix",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-opacity-overlap-budget"
       ],
       "action": "Preregister compact monotone prefix representations and compare precision and memory while preserving held transport accuracy.",
       "artifacts": [
-        "docs/research/experiments/EXP-0248/README.md"
+        "docs/research/experiments/EXP-0253/README.md"
       ]
     },
     {
       "id": "validate-native-overflow-status",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "expose-overflow-validation-debug-status"
       ],
       "action": "Exercise exact no-pressure, committed and legal rejected outcomes on the clean stacked candidate and verify explicit readback timing scope.",
       "artifacts": [
-        "docs/research/experiments/EXP-0249/README.md"
+        "docs/research/experiments/EXP-0254/README.md"
       ]
     },
     {
       "id": "test-merger-dense-gas-exact-cpu-index",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-merger-dense-gas-neighbor-coverage"
       ],
       "action": "Skip out-of-range records while preserving the complete reference visitation order and physical outputs. Compare runtime under dense and sparse controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0255/README.md"
+        "docs/research/experiments/EXP-0256/README.md"
       ]
     },
     {
       "id": "validate-native-merger-playback-continuity",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "verify-merger-integer-snapshot-clock"
       ],
       "action": "Prepare an isolated exact renderer comparison at timeline anchors and around shortened stored strides. Compare native temporal image motion and frozen limits.",
       "artifacts": [
-        "docs/research/experiments/EXP-0252/README.md"
+        "docs/research/experiments/EXP-0257/README.md"
       ]
     },
     {
       "id": "audit-merger-observational-calibration",
       "role": "observation-acquisition",
-      "status": "pending",
+      "status": "done",
       "after": [
         "audit-merger-dense-gas-neighbor-coverage"
       ],
       "action": "Audit real admitted controls for merger tail, bridge and nucleus structures, identifying calibrated observables and safe metadata-only inputs.",
       "artifacts": [
-        "docs/research/experiments/EXP-0255/README.md"
+        "docs/research/experiments/EXP-0258/README.md"
+      ]
+    },
+    {
+      "id": "repair-legacy-acquisition-manifest-loader",
+      "role": "observation-acquisition",
+      "status": "done",
+      "after": [
+        "audit-merger-observational-calibration"
+      ],
+      "action": "Require the exact frozen manifest schema and footprint screening before legacy supplemental acquisition. Leave existing files and labels untouched.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0259/README.md"
+      ]
+    },
+    {
+      "id": "attribute-merger-native-repeat-selection",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "validate-native-merger-playback-continuity"
+      ],
+      "action": "Capture exact sorted survivors and eligible cursors for pressure tiles in same-time native A/A, then isolate timeline effects only if restoration matches.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0257/README.md"
+      ]
+    },
+    {
+      "id": "verify-antennae-arp256-common-product-metadata",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "repair-legacy-acquisition-manifest-loader"
+      ],
+      "action": "Verify exact official spectral line and continuum product metadata, bounded FITS header range and calibrated overlap without pixel access.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0258/README.md"
+      ]
+    },
+    {
+      "id": "screen-order-preserving-fine-gas-index",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "test-merger-dense-gas-exact-cpu-index"
+      ],
+      "action": "Test deterministic finer indexing against the full same-order reference. Reject changes that slow the work or implicitly change gas physics.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0256/README.md"
       ]
     }
   ]

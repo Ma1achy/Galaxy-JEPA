@@ -1,0 +1,24 @@
+{
+  "state":"preregistered CPU appendix; no GPU or shared source edits",
+  "published_scale_context":"EXP-0248 nominal 0.10 world depth step, 0.30 common PSF, fixed source/observer ROI. No held EXP-0248 geometry is read or tuned",
+  "owners_and_fresh_cases":[
+    {"id":"zero_owners","count":0,"kind":"zero","seed":25301,"emitter_sigma":0.06,"x_gap":0},
+    {"id":"one_depth_needle","count":1,"kind":"needle","seed":25311,"emitter_sigma":0.055,"x_gap":0},
+    {"id":"two_projected_needles","count":2,"kind":"projected","seed":25323,"emitter_sigma":0.055,"x_gap":0},
+    {"id":"four_oblique_widths","count":4,"kind":"mixed","seed":25347,"emitter_sigma":0.085,"x_gap":0},
+    {"id":"eight_empty_corridors","count":8,"kind":"islands","seed":25373,"emitter_sigma":0.09,"x_gap":0.45},
+    {"id":"twelve_narrow_overlaps","count":12,"kind":"crowded","seed":25389,"emitter_sigma":0.13,"x_gap":0}
+  ],
+  "branches":["crossing","fixed_order"],"eye_z":[-4,4],
+  "sky_tile":16,"sky_activation":"union of positive fixed-support projected emitter pixels; optional absent veil columns bounded by additive per-owner tile ceiling",
+  "tau_drop_owner_tile_threshold":0.00001,
+  "fixed_depth_range":[-1.60,1.60],
+  "fixed_steps":[0.10,0.04],
+  "adaptive":{"tail_sigma":5.5,"maximum_step":0.10,"step_per_conditional_sigma":0.45,"maximum_knots_per_tile":96,"overflow":"direct exact coordinate finite prefix at five requested depths for that tile, no resident depth table"},
+  "formats":["uniform-f32","uniform-packed-half","fine-uniform-packed-half","adaptive-f32","adaptive-packed-half"],
+  "binary_layout":"global 16 B directory per 16x16 tile; per-resident tile 32 B 16 packed u16 row masks, 32 B row rank offsets, f32 knot array only adaptive, ray-major optical depths, align depth and optical streams to 16 bytes per tile; packed u16 pairs decoded with u32 unpack2x16float into f32; transparent/exact fallback flags in directory",
+  "tau_interpolation":"same sky ray at adjacent depth nodes, linear in f32 optical depth with clamp to neighbor bounds; increasing oriented depth from each observer; positive finite stored representation, no interpolation through absent tails or other rays",
+  "reference":"exact original covariance finite columns on the same emitter pixels, full five shared depths to isolate representation and 160 shared depths with 96 checkpoint for physical reference",
+  "parity_target":"relative fixed common detector ROI L1 below 1% measured separately versus exact five and exact 160; qualifiers for narrow emitter-depth quadrature",
+  "accounting":"actual serialized bytes by stream, owner-conditional build evaluations, nonzero ray probes, depth search knot comparisons, half packed word reads, exact fallback owner evaluations, ray/tile lists; distinguish reuse across branches from cold setup; compare with renderer source declarations only"
+}

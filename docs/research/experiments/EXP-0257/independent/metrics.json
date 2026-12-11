@@ -1,0 +1,386 @@
+{
+  "Antennae stock t=24 A/A": {
+    "times": [
+      24,
+      24
+    ],
+    "absoluteL1": [
+      1.6355375925865682e-07,
+      1.18868446018411e-07,
+      1.0957662292581106e-07
+    ],
+    "signedFlux": [
+      1.6355375925865682e-07,
+      1.18868446018411e-07,
+      1.0957662292581106e-07
+    ],
+    "unitPositiveL1": [
+      3.223217141119051e-07,
+      2.3366042586540742e-07,
+      2.1533929709251266e-07
+    ],
+    "peak_difference_xy": [
+      251,
+      240
+    ],
+    "residual_in_top1pct_mean_brightness": 0.7030539017046612,
+    "residual_in_top1pct_residual_pixels": 1.0,
+    "max_difference_in_peak_signal_units": 2.536347617288713e-07,
+    "strongest_tile_xy": [
+      [
+        15,
+        15
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        12,
+        9
+      ]
+    ],
+    "strongest_5_tiles_fraction": 1.0,
+    "residual_positive_fraction": 1.0,
+    "active_difference_pixels": 155,
+    "same_macro": true,
+    "same_residual": true,
+    "same_counts_caps": true,
+    "raw_max_demand": [
+      17586,
+      17586
+    ],
+    "band_flux": [
+      22149.829541560714,
+      22149.832174476687
+    ]
+  },
+  "Antennae stock first boundary": {
+    "times": [
+      9.998999000000001,
+      9.999001
+    ],
+    "absoluteL1": [
+      0.05357013036465194,
+      0.15358587955953926,
+      0.08767129775691591
+    ],
+    "signedFlux": [
+      -0.009115443337620259,
+      -0.019375926497597427,
+      -0.0137197957302441
+    ],
+    "unitPositiveL1": [
+      0.05750852931921521,
+      0.15944141259635197,
+      0.09324987367054485
+    ],
+    "peak_difference_xy": [
+      135,
+      175
+    ],
+    "residual_in_top1pct_mean_brightness": 0.6001589767840416,
+    "residual_in_top1pct_residual_pixels": 0.7554759069522411,
+    "max_difference_in_peak_signal_units": 0.32491630393171467,
+    "strongest_tile_xy": [
+      [
+        9,
+        11
+      ],
+      [
+        17,
+        15
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "strongest_5_tiles_fraction": 0.2982677554259835,
+    "residual_positive_fraction": 0.43692152379774557,
+    "active_difference_pixels": 200687,
+    "same_macro": false,
+    "same_residual": true,
+    "same_counts_caps": false,
+    "raw_max_demand": [
+      11701,
+      11711
+    ],
+    "band_flux": [
+      29726.343713766983,
+      29155.894751508393
+    ]
+  },
+  "Antennae candidate first boundary": {
+    "times": [
+      9.998999000000001,
+      9.999001
+    ],
+    "absoluteL1": [
+      0.00011506254043448642,
+      0.0005554579048372245,
+      0.00024016633837713918
+    ],
+    "signedFlux": [
+      1.619299955202368e-05,
+      2.911238511660877e-05,
+      8.522093429422073e-05
+    ],
+    "unitPositiveL1": [
+      0.00012138541491485907,
+      0.0005644906018880448,
+      0.00028794235755555907
+    ],
+    "peak_difference_xy": [
+      267,
+      267
+    ],
+    "residual_in_top1pct_mean_brightness": 0.6284218078398243,
+    "residual_in_top1pct_residual_pixels": 0.8001579570528445,
+    "max_difference_in_peak_signal_units": 0.005582906790443479,
+    "strongest_tile_xy": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        17,
+        15
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "strongest_5_tiles_fraction": 0.34468997670964824,
+    "residual_positive_fraction": 0.5262057528240057,
+    "active_difference_pixels": 199004,
+    "same_macro": false,
+    "same_residual": true,
+    "same_counts_caps": false,
+    "raw_max_demand": [
+      11721,
+      11719
+    ],
+    "band_flux": [
+      29048.90383745834,
+      29049.749532644175
+    ]
+  },
+  "Antennae shortened pre-anchor sample": {
+    "times": [
+      9.959514170040485,
+      9.959514170040485
+    ],
+    "absoluteL1": [
+      0.22895910571467365,
+      0.5114223483312548,
+      0.33925734240998034
+    ],
+    "signedFlux": [
+      0.004996933090824425,
+      0.01028431581347677,
+      0.006949279252162654
+    ],
+    "unitPositiveL1": [
+      0.22881877113937615,
+      0.511058879478845,
+      0.33897506294812324
+    ],
+    "peak_difference_xy": [
+      263,
+      249
+    ],
+    "residual_in_top1pct_mean_brightness": 0.5851110065400512,
+    "residual_in_top1pct_residual_pixels": 0.6435384234344825,
+    "max_difference_in_peak_signal_units": 0.9461783706883572,
+    "strongest_tile_xy": [
+      [
+        16,
+        16
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        16,
+        15
+      ]
+    ],
+    "strongest_5_tiles_fraction": 0.23339969862347995,
+    "residual_positive_fraction": 0.5100546210456328,
+    "active_difference_pixels": 200703,
+    "same_macro": false,
+    "same_residual": true,
+    "same_counts_caps": false,
+    "raw_max_demand": [
+      12017,
+      12228
+    ],
+    "band_flux": [
+      28739.812476038955,
+      29036.909503792973
+    ]
+  },
+  "Antennae shortened future sample": {
+    "times": [
+      23.82437275985663,
+      23.82437275985663
+    ],
+    "absoluteL1": [
+      0.14729339215943774,
+      0.28532488592300637,
+      0.20447408379008286
+    ],
+    "signedFlux": [
+      0.0003628763752897527,
+      -0.0059825271567388585,
+      0.0016387589097953677
+    ],
+    "unitPositiveL1": [
+      0.14730268413707232,
+      0.2853599243590038,
+      0.2045194923753419
+    ],
+    "peak_difference_xy": [
+      210,
+      232
+    ],
+    "residual_in_top1pct_mean_brightness": 0.5943310259350991,
+    "residual_in_top1pct_residual_pixels": 0.6789912298156984,
+    "max_difference_in_peak_signal_units": 0.7950754896087319,
+    "strongest_tile_xy": [
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        18,
+        16
+      ]
+    ],
+    "strongest_5_tiles_fraction": 0.30289911554860643,
+    "residual_positive_fraction": 0.48951628923396256,
+    "active_difference_pixels": 200704,
+    "same_macro": false,
+    "same_residual": true,
+    "same_counts_caps": false,
+    "raw_max_demand": [
+      18298,
+      18303
+    ],
+    "band_flux": [
+      21012.601199116827,
+      20887.26764749749
+    ]
+  },
+  "Minor merger shortened future sample": {
+    "times": [
+      23.82437275985663,
+      23.82437275985663
+    ],
+    "absoluteL1": [
+      0.13332490776399736,
+      0.30392017683695216,
+      0.19030089255083218
+    ],
+    "signedFlux": [
+      -0.004523845863897354,
+      -0.026649731589493485,
+      -0.01227274687774088
+    ],
+    "unitPositiveL1": [
+      0.1332937099035994,
+      0.30593663190685627,
+      0.190616365586049
+    ],
+    "peak_difference_xy": [
+      233,
+      233
+    ],
+    "residual_in_top1pct_mean_brightness": 0.5818539421354033,
+    "residual_in_top1pct_residual_pixels": 0.7035967721947239,
+    "max_difference_in_peak_signal_units": 0.9643673893118386,
+    "strongest_tile_xy": [
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "strongest_5_tiles_fraction": 0.3137914599276354,
+    "residual_positive_fraction": 0.4561566924136949,
+    "active_difference_pixels": 200703,
+    "same_macro": false,
+    "same_residual": true,
+    "same_counts_caps": false,
+    "raw_max_demand": [
+      15306,
+      15331
+    ],
+    "band_flux": [
+      31676.907221699417,
+      30843.82683105738
+    ]
+  }
+}

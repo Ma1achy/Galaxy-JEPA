@@ -1,0 +1,12 @@
+
+              if (blockLength[h] > 0) {
+                const b = h * 6;
+                const dxBox = Math.max(box[b]! - xi, xi - box[b+3]!, 0);
+                const dyBox = Math.max(box[b+1]! - yi, yi - box[b+4]!, 0);
+                const dzBox = Math.max(box[b+2]! - zi, zi - box[b+5]!, 0);
+                if (dxBox*dxBox + dyBox*dyBox + dzBox*dzBox > hColl2 + 1e-12) {
+                  W.jumped += blockLength[h]!;
+                  h = blockJump[h]!;
+                  continue;
+                }
+              }

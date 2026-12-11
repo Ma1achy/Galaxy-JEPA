@@ -1,0 +1,29 @@
+
+    if(stepK===GAS_COLL_EVERY || Math.abs(stepK-firstPeriStep)<=1 || stepK>=totalSteps-1){
+      const expected:number[]=[];
+      const bin=(i:number)=>[
+        Math.floor((xs[i]!-midBx+HASH_GRID_SPAN)*invCell),
+        Math.floor((xs[i+1]!-midBy+HASH_GRID_SPAN)*invCell),
+        Math.floor((xs[i+2]!-midBz+HASH_GRID_SPAN)*invCell)
+      ];
+      for(let g=0;g<nGasTotal;g++){
+        const i=(gasStart+g)*3, [bx,by,bz]=bin(i);
+        if([bx,by,bz].some(x=>x!<1||x!>=HASH_GRID_N-1))continue;
+        const local:{h:number,rank:number}[]=[];
+        for(let h=g+1;h<nGasTotal;h++){
+          const j=(gasStart+h)*3;
+          const x=xs[j]!-xs[i]!,y=xs[j+1]!-xs[i+1]!,z=xs[j+2]!-xs[i+2]!;
+          const d=x*x+y*y+z*z;
+          if(d>=hColl2||d<=1e-8)continue;
+          const [jx,jy,jz]=bin(j);
+          local.push({h,rank:((jz!-bz!+1)*3+(jy!-by!+1))*3+(jx!-bx!+1)});
+        }
+        local.sort((a,b)=>a.rank-b.rank||b.h-a.h);
+        for(const row of local)expected.push(g*nGasTotal+row.h);
+      }
+      if(expected.length!==ordered.length||ordered.some((x,i)=>x!==expected[i]))throw Error("Independent pair order failed at step "+stepK);
+      W.brute++;
+    }
+    const d=createHash("sha256").update(Buffer.from(Uint32Array.from(ordered).buffer));
+    for(const v of [xs,vs,gasDens,gasShock])d.update(Buffer.from(v.buffer,v.byteOffset,v.byteLength));
+    W.steps.push([stepK,ordered.length,d.digest("hex")]);

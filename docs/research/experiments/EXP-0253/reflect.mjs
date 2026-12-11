@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const work=path.resolve(process.argv[2]);
+const req=createRequire(path.join(work,'web/package.json'));
+const {WgslReflect}=await import(pathToFileURL(req.resolve('wgsl_reflect/wgsl_reflect.module.js')).href);
+const source=fs.readFileSync(new URL('./prefix-reader.wgsl',import.meta.url),'utf8');
+const result=new WgslReflect(source);
+const bindings=result.storage.map(x=>({name:x.name,group:x.group,binding:x.binding}));
+if(bindings.map(x=>x.name).join(',')!=='tile_directory,rank_words,depth_knots,tau_words')throw Error('Unexpected ABI reflection');
+console.log(JSON.stringify({offline_parser_only:true,compiled_or_dispatched:false,bindings},null,2));

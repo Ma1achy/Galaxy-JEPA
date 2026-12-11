@@ -14,8 +14,8 @@ WITHOUT mutating the frozen ``manifest.json`` or ``holdout_sha256.txt``:
    expansion across supported instruments (Euclid VIS/NISP, HSC DR2, HST ACS/WFC3, JWST
    NIRCam/MIRI, Spitzer GLIMPSE/SINGS, WISE/unWISE, Herschel PACS/SPIRE, Roman WFI, DECaLS,
    GALEX) via CDS HiPS2FITS / IRSA / MAST calibrated endpoints, targeting >= 30 DEV + >= 30
-   HOLDOUT cutouts per survey with strict > 120" sky-coordinate isolation against BOTH splits
-   of ``manifest.json``.
+   HOLDOUT cutouts per survey whose footprints are disjoint and whose centres preserve > 120" split separation.
+   The selector checks both splits of ``manifest.json`` before reading any candidate arrays.
 3. Simulation & External Renderer Visual Benchmarks (strictly ``calibration_allowed: false``
    and NEVER placed in ``HOLDOUT`` real sets):
    - TNG50-SKIRT / IllustrisTNG synthetic multi-band galaxy mocks (for dust-free vs attenuated
@@ -46,7 +46,7 @@ from tools.realism_loop.build_reference_library import (
     HIPS2FITS_URL,
     MANIFEST_PATH,
     MIN_DEV_HOLDOUT_SEP_ARCSEC,
-    CoordinateRegistry,
+    angular_sep_arcsec,
     fetch_hips_stack,
 )
 
@@ -396,23 +396,72 @@ def check_mast_roman_products(session: requests.Session) -> dict[str, Any]:
     return status
 
 
+def select_multi_instrument_targets(
+    frozen: dict[str, Any],
+    dev: list[tuple[str, float, float, float]],
+    holdout: list[tuple[str, float, float, float]],
+) -> list[tuple[str, str, float, float, float]]:
+    """Preflight the two planned target lists against frozen footprint metadata."""
+    if frozen.get("protocol_version") != "splat_realism_bench_v2_frozen":
+        raise ValueError("Expected the v2 frozen reference manifest.")
+    protected: dict[str, list[tuple[float, float, float]]] = {"DEV": [], "HOLDOUT": []}
+
+    def footprint(ra: float, dec: float, fov: float) -> tuple[float, float, float]:
+        if not all(math.isfinite(v) for v in (ra, dec, fov)) or not (
+            0 <= ra <= 360 and -90 <= dec <= 90 and 0 < fov < 180
+        ):
+            raise ValueError("Invalid reference footprint coordinates or field of view.")
+        # The circumcircle of the nominal square conservatively covers its TAN footprint.
+        return ra % 360, dec, fov * 3600 / math.sqrt(2)
+
+    for row in frozen["entries"]:
+        protected[row["split"]].append(footprint(row["ra"], row["dec"], row["fov_deg"]))
+    if not all(protected.values()):
+        raise ValueError("The frozen manifest must supply both DEV and HOLDOUT footprint metadata.")
+
+    other_split = {"DEV": "HOLDOUT", "HOLDOUT": "DEV"}
+
+    def separated(
+        target: tuple[str, float, float, float], opposite: np.ndarray,
+    ) -> bool:
+        _, ra, dec, fov = target
+        ra, dec, radius = footprint(ra, dec, fov)
+        distances = angular_sep_arcsec(ra, dec, opposite[:, 0], opposite[:, 1])
+        clearance = np.maximum(radius + opposite[:, 2], MIN_DEV_HOLDOUT_SEP_ARCSEC)
+        return bool(np.all(distances > clearance))
+
+    eligible = {}
+    for split, pool in (("DEV", dev), ("HOLDOUT", holdout)):
+        opposite = np.asarray(protected[other_split[split]])
+        eligible[split] = [target for target in pool if separated(target, opposite)]
+
+    # Only candidates that cleared frozen fields can conflict with the opposite planned split.
+    candidate_caps = {
+        split: np.asarray([footprint(ra, dec, fov) for _, ra, dec, fov in pool]).reshape(-1, 3)
+        for split, pool in eligible.items()
+    }
+    return [
+        (split, *target)
+        for split, pool in eligible.items()
+        for target in pool
+        if separated(target, candidate_caps[other_split[split]])
+    ]
+
+
 def collect_multi_instrument_cutouts(
     session: requests.Session,
-    coord_reg: CoordinateRegistry,
+    targets: list[tuple[str, str, float, float, float]],
 ) -> list[dict[str, Any]]:
-    """Fetch calibrated multi-instrument cutouts additively into ``cutouts_iter13_ext``."""
+    """Fetch multi-instrument cutouts from a preflighted target list."""
     EXT_DIR.mkdir(parents=True, exist_ok=True)
     added: list[dict[str, Any]] = []
 
-    jobs: list[tuple[str, str, str, float, float, float, list[str], int, float]] = []
-    for inst_id, (hips_list, px, pix_scale) in INSTRUMENT_HIPS_SUITES.items():
-        if inst_id == "dss2_wide_check":
-            continue
-        for split, pool in (("DEV", DEV_TARGETS), ("HOLDOUT", HOLDOUT_TARGETS)):
-            for name, ra, dec, fov in pool:
-                if not coord_reg.can_place(split, ra, dec, min_sep_arcsec=MIN_DEV_HOLDOUT_SEP_ARCSEC):
-                    continue
-                jobs.append((inst_id, split, name, ra, dec, fov, hips_list, px, pix_scale))
+    jobs = [
+        (inst_id, split, name, ra, dec, fov, hips_list, px, pix_scale)
+        for inst_id, (hips_list, px, pix_scale) in INSTRUMENT_HIPS_SUITES.items()
+        if inst_id != "dss2_wide_check"
+        for split, name, ra, dec, fov in targets
+    ]
 
     def _run_job(job: tuple[str, str, str, float, float, float, list[str], int, float]) -> dict[str, Any] | None:
         inst_id, split, name, ra, dec, fov, hips_list, px, pix_scale = job
@@ -560,20 +609,12 @@ def main() -> None:
     session = requests.Session()
     session.headers.update({"User-Agent": "Mozilla/5.0 (Galaxy-JEPA S0 Realism Research)"})
 
-    # Seed CoordinateRegistry from frozen manifest.json so DEV/HOLDOUT sky isolation (>= 120") is preserved!
-    coord_reg = CoordinateRegistry()
-    if MANIFEST_PATH.is_file():
-        frozen = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        for item in frozen.get("cutouts", []):
-            ra = item.get("ra_deg")
-            dec = item.get("dec_deg")
-            sp = item.get("split")
-            if ra is not None and dec is not None and sp in ("DEV", "HOLDOUT"):
-                coord_reg.register(sp, float(ra), float(dec))
+    frozen = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    targets = select_multi_instrument_targets(frozen, DEV_TARGETS, HOLDOUT_TARGETS)
 
     roman_recs = collect_roman_first_images(session)
     roman_archive_status = check_mast_roman_products(session)
-    ext_cutouts = collect_multi_instrument_cutouts(session, coord_reg)
+    ext_cutouts = collect_multi_instrument_cutouts(session, targets)
     bench_recs = collect_external_renderer_and_sim_benchmarks(session)
 
     counts_by_survey_split: dict[str, dict[str, int]] = defaultdict(lambda: {"DEV": 0, "HOLDOUT": 0})

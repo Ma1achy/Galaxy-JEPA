@@ -251,7 +251,13 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0250 | Live native short-list sort option. | Exact stock and routed raster agree in the two live cases. The sparse sort stage is faster but the two views miss their frame budget. [Report](experiments/EXP-0250/README.md) |
 | EXP-0251 | Manufactured stellar resolution and ownership limits. | Smaller beams help in known-geometry controls. No optical pixel was opened and identical observable ownership remains indistinguishable. [Report](experiments/EXP-0251/README.md) |
 | EXP-0252 | Merger snapshot clock and timeline continuity. | Exact endpoints and stored-step interpolation pass four CPU presets. Live temporal raster and inherited model acceptance remain open. [Report](experiments/EXP-0252/README.md) |
+| EXP-0253 | Serialized tile-local packed opacity prefix. | Passes all fresh numerics with packed half depth, but dense allocation and cold-build cost prevent a production speed claim. [Report](experiments/EXP-0253/README.md) |
+| EXP-0254 | Native opt-in overflow outcome verification. | Exact queue order preserves per-frame no-pressure and applied results. Deliberately constrained native bounds and an injected rank fault validate separate rejection statuses. [Report](experiments/EXP-0254/README.md) |
 | EXP-0255 | Dense merger gas neighbor omissions. | Three merger morphologies expose geometrically in-range pairs skipped by the traversal cap. The uncapped physics comparator changes gas and remains isolated. [Report](experiments/EXP-0255/README.md) |
+| EXP-0256 | Exact gas-pair block pruning under preserved visitation. | Correctness passes all exact states and accepted pairs. Paired CPU timing rejects the slower candidate. [Report](experiments/EXP-0256/README.md) |
+| EXP-0257 | Native merger playback around stored snapshot seams. | Boundary differences shrink on sampled renders. Exact repeated and endpoint image gates fail under tile pressure and preclude promotion. [Report](experiments/EXP-0257/README.md) |
+| EXP-0258 | Merger reference eligibility and joint observable. | No admitted optical line–continuum pair metric. Antennae and Arp 256 archival routes establish exact metadata targets for the next acquisition. [Report](experiments/EXP-0258/README.md) |
+| EXP-0259 | Fail-closed legacy reference footprint preflight. | Reads the actual frozen coordinate rows before scheduling requests. Old supplemental labels still require revalidation. [Report](experiments/EXP-0259/README.md) |
 
 ## Other negative or invalid results from the takeover
 
