@@ -336,6 +336,7 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0330 | Qualify an in-passband HST and MUSE narrowband control. | Public metadata identifies all three original optical products and covers the guarded DEV aperture. Actual registered masks and bounded acquisition remain open. | [Record](experiments/EXP-0330/README.md) |
 | EXP-0331 | Size-matched real-to-real LeJEPA half-splits. | Angular-size control improves all 462 splits but remains above matched real-to-real distance. | [Record](experiments/EXP-0331/README.md) |
 | EXP-0332 | Accepted untimed 1080p raster branch census. | Exact held output and ordered memberships. S5 pillars has 822M lane–source pairs and 178M Gaussian support misses. | [Record](experiments/EXP-0332/README.md) |
+| EXP-0339 | Compare matched native M51 F657N and F631N apertures. | Two admitted calibrated planes show local structure but fail the fixed aperture-robust excess criterion. | [Record](experiments/EXP-0339/README.md) |
 
 ## Other negative or invalid results from the takeover
 

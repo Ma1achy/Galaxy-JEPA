@@ -1,0 +1,209 @@
+{
+  "accepted_exact_nine_controls": true,
+  "native_receipt_sha256": "1d1a04c1130814633ff4a6e89775772b816d001735bb9fe09ad8ccef939b093c",
+  "bands": [
+    "hst.acs.f814w",
+    "hst.wfc3.f657n",
+    "hst.wfc3.f555w"
+  ],
+  "shader_identity_sha256": {
+    "detached": "b49548c146cf0a75fba657ef3ecb6ded887fa53459a7821f285d545b82292980",
+    "source": "60aeb8c66c6de589192dc678b2197370fe93a445102b398eaaef3709197047a8",
+    "project": "d372498b9ba32d1c84b7f057f96508b1ca9343c88edac2ecd6f8fd372dcd6003",
+    "noise": "3d7083ac23bab36af6990a01ac19d3f2e9ac4755f6f304a8a7a4bcb4b7c5ba61",
+    "offset": "a588305133fd98e42cd47f61858264c0e96ab056f067456db0d43a326652cc0c",
+    "clone": "48dd652738d9523fccc3458d134724c4b49a9e653fbb11e72f9570a13fcd93b3"
+  },
+  "private_clone_custody": {
+    "totalBytes": 11866480,
+    "changedProjectedWords": 703,
+    "authenticatedSlots": 5479,
+    "controlSha256": "dab1bb0b9aa0f2d9e70c40b920cf0bf087382be92015445e38abb08a839b2899",
+    "donorSha256": "f933a689a326e07d8c27158236a4a42412924f88423e665870a0b9a282b41f71"
+  },
+  "physical_area_per_coarse_pixel": 0.32653061224489793,
+  "regions": {
+    "first_midpoint": {
+      "footprints": 3,
+      "area_weighted_signed_sum": {
+        "coarse_center": [
+          4.738461241430166,
+          3.5967474178392056,
+          2.9717899244658796
+        ],
+        "original": [
+          4.737231287047888,
+          3.595536791514058,
+          2.97045439790079
+        ],
+        "donor": [
+          4.737108298186994,
+          3.5954294388676242,
+          2.970359589831895
+        ],
+        "archived_fine_depth_reference": [
+          4.737396505590981,
+          3.595711655919888,
+          2.970668342244865
+        ]
+      },
+      "original_rel_coarse": [
+        -0.00025956831123226626,
+        -0.00033658919699036834,
+        -0.00044940140421597063
+      ],
+      "donor_rel_coarse": [
+        -0.0002855237542816792,
+        -0.00036643634330407385,
+        -0.00048130408620375106
+      ],
+      "fine_reference_rel_coarse": [
+        -0.00022470075936788505,
+        -0.0002879718253721594,
+        -0.00037740965866422103
+      ],
+      "donor_rel_original": [
+        -2.5962182009152968e-05,
+        -2.985719592330575e-05,
+        -3.1917025543878264e-05
+      ],
+      "gap_recovered_fraction": [
+        -0.7444010738226681,
+        -0.6139193732662983,
+        -0.4431436096357456
+      ],
+      "reference_sign_restored": [
+        true,
+        true,
+        true
+      ],
+      "optical_depth_donor_coverage": {
+        "original": 1.0,
+        "donor": 1.0
+      }
+    },
+    "first_ring": {
+      "footprints": 3,
+      "area_weighted_signed_sum": {
+        "coarse_center": [
+          6.297693213637993,
+          4.566772149533641,
+          3.4378128830267456
+        ],
+        "original": [
+          6.063826964261273,
+          4.376475071012279,
+          3.306354424638185
+        ],
+        "donor": [
+          6.162393122188079,
+          4.415688663149075,
+          3.3500802067523483
+        ],
+        "archived_fine_depth_reference": [
+          6.148378259456409,
+          4.4053313819437525,
+          3.3411744019984475
+        ]
+      },
+      "original_rel_coarse": [
+        -0.03713522419133884,
+        -0.04166993059655826,
+        -0.038238980090394295
+      ],
+      "donor_rel_coarse": [
+        -0.021484071525890568,
+        -0.03308321095021018,
+        -0.02551991026258387
+      ],
+      "fine_reference_rel_coarse": [
+        -0.02370946775530989,
+        -0.03535117634593937,
+        -0.028110454034721892
+      ],
+      "donor_rel_original": [
+        0.01625477747101473,
+        0.008960085799763429,
+        0.013224771605950373
+      ],
+      "gap_recovered_fraction": [
+        1.1657557427041738,
+        1.3589260328500747,
+        1.2557671035152451
+      ],
+      "reference_sign_restored": [
+        true,
+        true,
+        true
+      ],
+      "optical_depth_donor_coverage": {
+        "original": 1.0,
+        "donor": 1.0
+      },
+      "material_reference_correction": true
+    },
+    "seventh_ring": {
+      "footprints": 3,
+      "area_weighted_signed_sum": {
+        "coarse_center": [
+          0.046312661195287895,
+          0.03252247644930469,
+          0.0225901828736675
+        ],
+        "original": [
+          0.044718665150656665,
+          0.03111552157906894,
+          0.02138493450438958
+        ],
+        "donor": [
+          0.050796269280105236,
+          0.036452127129930935,
+          0.026116804907626294
+        ],
+        "archived_fine_depth_reference": [
+          0.05053660619899441,
+          0.03621108071241301,
+          0.025891404565224173
+        ]
+      },
+      "original_rel_coarse": [
+        -0.03441814837436747,
+        -0.043261000509259594,
+        -0.05335274955577412
+      ],
+      "donor_rel_coarse": [
+        0.09681171345155885,
+        0.12082876550780794,
+        0.15611303607770438
+      ],
+      "fine_reference_rel_coarse": [
+        0.0912049727804517,
+        0.11341707845827889,
+        0.14613523538159487
+      ],
+      "donor_rel_original": [
+        0.13590754797740925,
+        0.17150943580685052,
+        0.22127121325835375
+      ],
+      "gap_recovered_fraction": [
+        1.0446314390182787,
+        1.0473051948196572,
+        1.050017050897788
+      ],
+      "reference_sign_restored": [
+        true,
+        true,
+        true
+      ],
+      "optical_depth_donor_coverage": {
+        "original": 1.0,
+        "donor": 1.0
+      },
+      "material_reference_correction": true
+    }
+  },
+  "max_clear_control_leakage_fraction": 5.6266654332769425e-05,
+  "clear_control_leakage_at_most_1pct": true,
+  "passes_preregistered_seventh_ring_and_clear_control": true
+}

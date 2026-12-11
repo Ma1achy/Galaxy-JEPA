@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "timing": false,
+  "decision": "eligible-for-untouched-source-timing",
+  "views": [
+    {
+      "id": "s2_inclined_incl56",
+      "prior_stock_equal": true,
+      "dust_free_staged_groups": 8252,
+      "all_staged_groups": 32203
+    },
+    {
+      "id": "s5_towards_galactic_centre",
+      "prior_stock_equal": true,
+      "dust_free_staged_groups": 13810,
+      "all_staged_groups": 69558
+    },
+    {
+      "id": "s5_inside_arm_nebula_pillars",
+      "prior_stock_equal": true,
+      "dust_free_staged_groups": 24079,
+      "all_staged_groups": 110763
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "slot": 50765,
+    "seed": 209046,
+    "archive_peak": 35,
+    "held_depth": 0.03614775699533067,
+    "held_peak_error": 7.916347833557737e-08,
+    "held_position_error": 4.187436488223284e-06,
+    "controlled_sensitivities": {
+      "substep_phase_unattenuated_lattice_peak_min_median_max": [
+        74.35172451892792,
+        259.6760587284757,
+        1082.1707269441217
+      ],
+      "frozen_vs_fine_aperture_peak": 0.9302615476912135,
+      "frozen_vs_fine_continuous_ideal_aperture_peak": 0.9526712561739448,
+      "fixed_peak_angular_centre_and_same_fade_aperture_peak": 916.816205202921,
+      "no_fade_unchanged_near_threshold_full_plane_peak": 8340.591297914409,
+      "no_fade_unchanged_near_threshold_viewport_peak": 8340.591297914409,
+      "coarse_vs_fine_aperture_trapezoid_ratio": 2.708827873695075
+    }
+  },
+  {
+    "slot": 61361,
+    "seed": 219642,
+    "archive_peak": 36,
+    "held_depth": 0.046647348266010615,
+    "held_peak_error": 1.8686759282812959e-07,
+    "held_position_error": 4.938540314469719e-06,
+    "controlled_sensitivities": {
+      "substep_phase_unattenuated_lattice_peak_min_median_max": [
+        100.59145535437978,
+        304.1301388171964,
+        1309.5266067624457
+      ],
+      "frozen_vs_fine_aperture_peak": 0.882968924354581,
+      "frozen_vs_fine_continuous_ideal_aperture_peak": 0.8093146755127858,
+      "fixed_peak_angular_centre_and_same_fade_aperture_peak": 1613.3627019239163,
+      "no_fade_unchanged_near_threshold_full_plane_peak": 14716.162525861047,
+      "no_fade_unchanged_near_threshold_viewport_peak": 1268.0657685490387,
+      "coarse_vs_fine_aperture_trapezoid_ratio": 2.9295981877123936
+    }
+  }
+]

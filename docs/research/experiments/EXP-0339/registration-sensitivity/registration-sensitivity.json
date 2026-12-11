@@ -1,0 +1,161 @@
+{
+  "median_f657n_minus_f631n_offset_native_xy": [
+    -0.19124961388696715,
+    0.037987333713137075
+  ],
+  "all_nine_signs_invariant": true,
+  "measurements": [
+    {
+      "radius_arcsec": 0.7,
+      "scale": 0.8,
+      "flux_density_erg_cm2_s_A": {
+        "negative": 1.0434585624950713e-17,
+        "nominal": 1.0563960434845946e-17,
+        "positive": 1.0668296616343807e-17
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 0.7,
+      "scale": 1.0,
+      "flux_density_erg_cm2_s_A": {
+        "negative": 7.939001758842705e-18,
+        "nominal": 8.068376568737938e-18,
+        "positive": 8.1727127502358e-18
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 0.7,
+      "scale": 1.2,
+      "flux_density_erg_cm2_s_A": {
+        "negative": 5.443417892734697e-18,
+        "nominal": 5.5727927026299305e-18,
+        "positive": 5.677128884127792e-18
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 0.9,
+      "scale": 0.8,
+      "flux_density_erg_cm2_s_A": {
+        "negative": -2.5417107903042563e-18,
+        "nominal": -2.4715652151580357e-18,
+        "positive": -2.417283370453997e-18
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 0.9,
+      "scale": 1.0,
+      "flux_density_erg_cm2_s_A": {
+        "negative": -1.0002828379947924e-17,
+        "nominal": -9.932682804801703e-18,
+        "positive": -9.878400960097664e-18
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 0.9,
+      "scale": 1.2,
+      "flux_density_erg_cm2_s_A": {
+        "negative": -1.746394596959159e-17,
+        "nominal": -1.739380039444537e-17,
+        "positive": -1.7339518549741332e-17
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 1.1,
+      "scale": 0.8,
+      "flux_density_erg_cm2_s_A": {
+        "negative": 2.1940947273381605e-19,
+        "nominal": 2.9347920439454027e-19,
+        "positive": 3.4689077953581236e-19
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 1.1,
+      "scale": 1.0,
+      "flux_density_erg_cm2_s_A": {
+        "negative": -8.845404416242548e-18,
+        "nominal": -8.771334684581824e-18,
+        "positive": -8.717923109440552e-18
+      },
+      "sign_unchanged": true
+    },
+    {
+      "radius_arcsec": 1.1,
+      "scale": 1.2,
+      "flux_density_erg_cm2_s_A": {
+        "negative": -1.7910218305218912e-17,
+        "nominal": -1.7836148573558188e-17,
+        "positive": -1.7782736998416915e-17
+      },
+      "sign_unchanged": true
+    }
+  ],
+  "coverage": {
+    "F631N": {
+      "nominal": {
+        "aperture_centres_pixel_xy": [
+          245.37833259140262,
+          84.91846957592068
+        ],
+        "valid_support_pixels": 11055,
+        "annulus_pixels": 5933,
+        "separation_from_nominal_arcsec": 3.434999055980598e-11,
+        "net_flux_density": {
+          "0.7": 1.2477919330540044e-17,
+          "0.9": 3.7305587948218344e-17,
+          "1.1": 4.532406944488183e-17
+        }
+      }
+    },
+    "F657N": {
+      "negative": {
+        "aperture_centres_pixel_xy": [
+          245.57583273028365,
+          84.87287525745354
+        ],
+        "valid_support_pixels": 11058,
+        "annulus_pixels": 5939,
+        "separation_from_nominal_arcsec": 0.007725336569543449,
+        "net_flux_density": {
+          "0.7": 2.041692108938275e-17,
+          "0.9": 2.730275956827042e-17,
+          "1.1": 3.6478665028639284e-17
+        }
+      },
+      "nominal": {
+        "aperture_centres_pixel_xy": [
+          245.38458311639667,
+          84.91086259116668
+        ],
+        "valid_support_pixels": 11057,
+        "annulus_pixels": 5936,
+        "separation_from_nominal_arcsec": 3.4349990559805986e-11,
+        "net_flux_density": {
+          "0.7": 2.0546295899277983e-17,
+          "0.9": 2.737290514341664e-17,
+          "1.1": 3.655273476030001e-17
+        }
+      },
+      "positive": {
+        "aperture_centres_pixel_xy": [
+          245.1933335025097,
+          84.94884992487981
+        ],
+        "valid_support_pixels": 11060,
+        "annulus_pixels": 5932,
+        "separation_from_nominal_arcsec": 0.007725336562478198,
+        "net_flux_density": {
+          "0.7": 2.0650632080775844e-17,
+          "0.9": 2.742718698812068e-17,
+          "1.1": 3.660614633544128e-17
+        }
+      }
+    }
+  }
+}

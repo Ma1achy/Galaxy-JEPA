@@ -1,0 +1,208 @@
+{
+  "id5p01040": {
+    "etag": "\"6a203a62-35f700\"",
+    "header_bytes": 135360,
+    "hdu_layout": [
+      {
+        "name": "PRIMARY",
+        "shape_fits_order": [],
+        "header_offset": 0,
+        "data_offset": 69120,
+        "native_payload_bytes": 0,
+        "header_sha256": "f93d82d304dfcd6f0c76be27e8c58efd1ae5c6c1d97c9edb3f82631dcddd82dc"
+      },
+      {
+        "name": "SCI",
+        "shape_fits_order": [
+          518,
+          546
+        ],
+        "header_offset": 69120,
+        "data_offset": 77760,
+        "native_payload_bytes": 1131312,
+        "header_sha256": "beed89cb3a170bcef0fdb0dd4887180938bc5962b2c578d8fdc31800bdffd9cf"
+      },
+      {
+        "name": "WHT",
+        "shape_fits_order": [
+          518,
+          546
+        ],
+        "header_offset": 1209600,
+        "data_offset": 1215360,
+        "native_payload_bytes": 1131312,
+        "header_sha256": "d1f92cf10ab276ad38c992becb03504b78881a25390e84c21f4d798602950fb3"
+      },
+      {
+        "name": "CTX",
+        "shape_fits_order": [
+          518,
+          546
+        ],
+        "header_offset": 2347200,
+        "data_offset": 2352960,
+        "native_payload_bytes": 1131312,
+        "header_sha256": "7297c1bcd5c700980152f8cf27862390c1ec1744149ad36656b1c3fb0c47baf5"
+      },
+      {
+        "name": "HDRTAB",
+        "shape_fits_order": [
+          2199,
+          2
+        ],
+        "header_offset": 3484800,
+        "data_offset": 3530880,
+        "native_payload_bytes": 4398,
+        "header_sha256": "e7749c10f39d96f87229c8907cdb976386d923827a0575999798d629170c0a5a"
+      }
+    ],
+    "native_pixel_scale_arcsec": 0.03962000086903558,
+    "target_pixel_xy": [
+      245.37833259140262,
+      84.91846957592068
+    ],
+    "sky_parent_max_envelope_radius_arcsec": 167.80506945813545,
+    "target_min_edge_arcsec": 3.384279838829667,
+    "sky_corners_icrs_deg": [
+      [
+        202.52740753893187,
+        47.17011914304902
+      ],
+      [
+        202.5223009246302,
+        47.16559730845787
+      ],
+      [
+        202.5152898435388,
+        47.169256346828014
+      ],
+      [
+        202.52039621272147,
+        47.17377849296061
+      ]
+    ],
+    "primary_selected_header": {
+      "ROOTNAME": "id5p01040_drc.fits",
+      "ASN_ID": "ID5P01040",
+      "TELESCOP": "HST",
+      "INSTRUME": "WFC3",
+      "DETECTOR": "UVIS",
+      "FILTER": "F631N",
+      "PROPOSID": 14763,
+      "TARGNAME": "SN-2011DH",
+      "EXPTIME": 2920.0,
+      "DATE-OBS": "2017-08-08",
+      "CAL_VER": "3.7.3 (Jan-07-2026)",
+      "CRDS_CTX": "hst_1337.pmap",
+      "PHOTMODE": null,
+      "D001OUWE": "id5p01040_drc_wht.fits",
+      "D002OUWE": "id5p01040_drc_wht.fits",
+      "WCSNAME": null
+    },
+    "science_unit": "ELECTRONS/S",
+    "science_photflam": 4.8261001e-18
+  },
+  "id5p01050": {
+    "etag": "\"6b103af6-35f700\"",
+    "header_bytes": 135360,
+    "hdu_layout": [
+      {
+        "name": "PRIMARY",
+        "shape_fits_order": [],
+        "header_offset": 0,
+        "data_offset": 69120,
+        "native_payload_bytes": 0,
+        "header_sha256": "5cb0ed45cd48667d321a31a19a3a28751924c4d0ecd47d2c009f59dfe6cee6f9"
+      },
+      {
+        "name": "SCI",
+        "shape_fits_order": [
+          518,
+          546
+        ],
+        "header_offset": 69120,
+        "data_offset": 77760,
+        "native_payload_bytes": 1131312,
+        "header_sha256": "a3157155693fb517f2735a2dd641b5cf3cff269cd328af663a556cea5408a8d9"
+      },
+      {
+        "name": "WHT",
+        "shape_fits_order": [
+          518,
+          546
+        ],
+        "header_offset": 1209600,
+        "data_offset": 1215360,
+        "native_payload_bytes": 1131312,
+        "header_sha256": "a09dc5f2fa48ce0be28f09b3d42241d4cdfde25116f2bea0a541d4d22ccdf83b"
+      },
+      {
+        "name": "CTX",
+        "shape_fits_order": [
+          518,
+          546
+        ],
+        "header_offset": 2347200,
+        "data_offset": 2352960,
+        "native_payload_bytes": 1131312,
+        "header_sha256": "318fb9e85015f59a71b5408347b1da3d9f83222c2e35622391a5e733d02d1230"
+      },
+      {
+        "name": "HDRTAB",
+        "shape_fits_order": [
+          2199,
+          2
+        ],
+        "header_offset": 3484800,
+        "data_offset": 3530880,
+        "native_payload_bytes": 4398,
+        "header_sha256": "e7749c10f39d96f87229c8907cdb976386d923827a0575999798d629170c0a5a"
+      }
+    ],
+    "native_pixel_scale_arcsec": 0.03962000086903558,
+    "target_pixel_xy": [
+      245.38458311639667,
+      84.91086259116668
+    ],
+    "sky_parent_max_envelope_radius_arcsec": 167.80479053958575,
+    "target_min_edge_arcsec": 3.383978450087102,
+    "sky_corners_icrs_deg": [
+      [
+        202.5274075028814,
+        47.17011924859574
+      ],
+      [
+        202.5223008885696,
+        47.16559741400459
+      ],
+      [
+        202.51528980746426,
+        47.16925645237473
+      ],
+      [
+        202.52039617665707,
+        47.17377859850732
+      ]
+    ],
+    "primary_selected_header": {
+      "ROOTNAME": "id5p01050_drc.fits",
+      "ASN_ID": "ID5P01050",
+      "TELESCOP": "HST",
+      "INSTRUME": "WFC3",
+      "DETECTOR": "UVIS",
+      "FILTER": "F657N",
+      "PROPOSID": 14763,
+      "TARGNAME": "SN-2011DH",
+      "EXPTIME": 2120.0,
+      "DATE-OBS": "2017-08-08",
+      "CAL_VER": "3.8.0 (Aug-24-2026)",
+      "CRDS_CTX": "hst_1377.pmap",
+      "PHOTMODE": null,
+      "D001OUWE": "id5p01050_drc_wht.fits",
+      "D002OUWE": "id5p01050_drc_wht.fits",
+      "WCSNAME": null
+    },
+    "science_unit": "ELECTRONS/S",
+    "science_photflam": 2.1869869e-18
+  }
+}

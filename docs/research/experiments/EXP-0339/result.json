@@ -1,0 +1,222 @@
+{
+  "hst_archive": {
+    "bytes": 9036,
+    "sha256": "471b168b445afc1d76cb0a3e13992b50770008e196c8b53bab01ed4a7e1d88ef",
+    "registered_service_descriptors": 0
+  },
+  "candidate_hst_products": {
+    "hst_14763_01_wfc3_uvis_f631n_id5p01": {
+      "uri": "mast:HST/product/hst_14763_01_wfc3_uvis_f631n_id5p01_drc.fits",
+      "contentLength": "6825600",
+      "time_exposure": "2920.0",
+      "energy_bandpassName": "F631N",
+      "nominal_icrs_polygon": [
+        [
+          202.52200912507635,
+          47.16585626557444
+        ],
+        [
+          202.51529090700487,
+          47.16927883496191
+        ],
+        [
+          202.5207140290443,
+          47.173516132408714
+        ],
+        [
+          202.52740005844183,
+          47.17011525879623
+        ]
+      ],
+      "maximum_vertex_radius_from_exp0060_center_arcsec": 167.96109492197718,
+      "sn_inside_polygon": true,
+      "sn_to_closest_edge_line_arcsec": 9.995033150812288,
+      "vertices_inside_sings_bounding_polygon": 4,
+      "number_of_vertices": 4
+    },
+    "id5p01040": {
+      "uri": "mast:HST/product/id5p01040_drc.fits",
+      "contentLength": "3536640",
+      "time_exposure": "2920.0",
+      "energy_bandpassName": "F631N",
+      "nominal_icrs_polygon": [
+        [
+          202.5272897709898,
+          47.17013080849965
+        ],
+        [
+          202.5218863445768,
+          47.16587303925849
+        ],
+        [
+          202.5152431588584,
+          47.169275534612986
+        ],
+        [
+          202.52064639885808,
+          47.173533616206484
+        ]
+      ],
+      "maximum_vertex_radius_from_exp0060_center_arcsec": 167.7036256528661,
+      "sn_inside_polygon": true,
+      "sn_to_closest_edge_line_arcsec": 10.097645044540215,
+      "vertices_inside_sings_bounding_polygon": 4,
+      "number_of_vertices": 4
+    },
+    "hst_14763_01_wfc3_uvis_f657n_id5p01": {
+      "uri": "mast:HST/product/hst_14763_01_wfc3_uvis_f657n_id5p01_drc.fits",
+      "contentLength": "6825600",
+      "time_exposure": "2120.0",
+      "energy_bandpassName": "F657N",
+      "nominal_icrs_polygon": [
+        [
+          202.5218958123322,
+          47.16585626615804
+        ],
+        [
+          202.51529090952027,
+          47.16925682385044
+        ],
+        [
+          202.52066545957956,
+          47.17350512656944
+        ],
+        [
+          202.52740005844183,
+          47.17011525879623
+        ]
+      ],
+      "maximum_vertex_radius_from_exp0060_center_arcsec": 167.96109492197718,
+      "sn_inside_polygon": true,
+      "sn_to_closest_edge_line_arcsec": 10.058210189350467,
+      "vertices_inside_sings_bounding_polygon": 4,
+      "number_of_vertices": 4
+    },
+    "id5p01050": {
+      "uri": "mast:HST/product/id5p01050_drc.fits",
+      "contentLength": "3536640",
+      "time_exposure": "2120.0",
+      "energy_bandpassName": "F657N",
+      "nominal_icrs_polygon": [
+        [
+          202.5272897709898,
+          47.17013080849965
+        ],
+        [
+          202.5218863445768,
+          47.16587303925849
+        ],
+        [
+          202.5152431588584,
+          47.169275534612986
+        ],
+        [
+          202.52064639885808,
+          47.173533616206484
+        ]
+      ],
+      "maximum_vertex_radius_from_exp0060_center_arcsec": 167.7036256528661,
+      "sn_inside_polygon": true,
+      "sn_to_closest_edge_line_arcsec": 10.097645044540215,
+      "vertices_inside_sings_bounding_polygon": 4,
+      "number_of_vertices": 4
+    }
+  },
+  "hst_guard_envelope_radius_arcsec": 169.96109492197718,
+  "frozen_split_checks": {
+    "manifest.json": {
+      "sha256": "c1e6343c9e01da6b73ee19ff67172c902faae082b6ff91112aecb654602a0dbd",
+      "min_protected_margin_arcsec": 6173.356232495266,
+      "positive_parent_caps": []
+    },
+    "manifest_iter13_extended.json": {
+      "sha256": "c4853c817356cf3c0513c55c7b8cc299d98ebe21fbef6967cc47897897dfeb53",
+      "min_protected_margin_arcsec": 39126.78181478974,
+      "positive_parent_caps": [
+        {
+          "uid": "iter13_wise_allwise_M51_Whirlpool",
+          "margin_arcsec": 81.82133347957074
+        },
+        {
+          "uid": "iter13_twomass_nir_M51_Whirlpool",
+          "margin_arcsec": 81.82133347957074
+        }
+      ]
+    }
+  },
+  "cfht_archive": {
+    "bytes": 4189,
+    "sha256": "76d0f9bb23b99873209a48af1439b18781b039e71f3d76dd38ae9e5f0fe6b929",
+    "registered_service_descriptors": 1
+  },
+  "cfht_product": {
+    "observationID": "2737065",
+    "proposal_id": "22AQ07",
+    "target_name": "M51",
+    "productID": "2737065z",
+    "publisherID": "ivo://cadc.nrc.ca/CFHT?2737065/2737065z",
+    "calibrationLevel": "2",
+    "position_bounds": "polygon 202.3419112000841 47.28541307499628 202.60791303181364 47.28692270047019 202.60969215724015 47.105186066876904 202.34459969139436 47.103681559571015",
+    "position_resolution": null,
+    "energy_bandpassName": "SN3",
+    "time_exposure": "11198.6",
+    "dataRelease": "2023-03-25T06:00:00.000",
+    "nominal_icrs_polygon": [
+      [
+        202.3419112000841,
+        47.28541307499628
+      ],
+      [
+        202.60791303181364,
+        47.28692270047019
+      ],
+      [
+        202.60969215724015,
+        47.105186066876904
+      ],
+      [
+        202.34459969139436,
+        47.103681559571015
+      ]
+    ],
+    "maximum_vertex_radius_from_exp0060_center_arcsec": 472.4556231767957,
+    "sn_inside_polygon": true,
+    "sn_to_closest_edge_line_arcsec": 214.84754648166947,
+    "vertices_inside_sings_bounding_polygon": 0,
+    "number_of_vertices": 4
+  },
+  "cfht_datalink": {
+    "bytes": 2757,
+    "sha256": "82154350f20161fb3b0bfde32bbd5cac018c90cb4972285535ff31648e65cef0",
+    "registered_service_descriptors": 0,
+    "service_defs": 0,
+    "whole_object": [
+      {
+        "description": "download cadc:CFHT/2737065z.hdf5",
+        "content_length": "29528677936",
+        "content_type": "application/x-hdf5"
+      }
+    ]
+  },
+  "existing_sings_witness": {
+    "source_sha256": "84ce4128c7c7785d2b467929a30f43d2d5440fe7dccc2bc7c8ffae6b377d9147",
+    "continuum_subtracted_line_blend_unit": "DN/PIXEL/SEC",
+    "software_criteria": "11\u201314 arcsec background annulus, robust pixel scatter; nonformal screen. Search metadata HST polygon eroded 2.5 arcsec, mask 2 arcsec around transient, local maxima in 7\u00d77 SINGS pixels.",
+    "finite_pixels_inside_nominal_hst_polygon": 4433,
+    "eligible_pixels_after_geometry": 2385,
+    "background_median": 0.1480083391070366,
+    "background_robust_pixel_scatter": 0.01970112935900688,
+    "candidate_peaks": [
+      {
+        "icrs_deg": [
+          202.52388668253158,
+          47.16854528719661
+        ],
+        "sn_separation_arcsec": 7.630033744893861,
+        "line_blend_minus_background": 0.10193515568971634,
+        "line_blend_over_background_robust_scatter": 5.174076766472986
+      }
+    ]
+  },
+  "new_science_accesses": 0
+}

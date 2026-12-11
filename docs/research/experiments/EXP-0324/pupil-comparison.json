@@ -1,0 +1,291 @@
+{
+  "capture_manifest_sha256": "a007cb0700bfebf21e07af0f1ab758e21236ac5a2ef2d582047bbed3341ab738",
+  "cases": [
+    {
+      "slot": 50765,
+      "frames": [
+        34,
+        35
+      ],
+      "anchor": {
+        "seed": 209046,
+        "d_hr": 0.15581034541938482,
+        "r_hr": 0.157115647500528,
+        "position_normalized_xy": [
+          0.12945470538970197,
+          0.008165388441745164
+        ],
+        "theta_deg": 7.3906827083637765,
+        "cos_theta": 0.9916920936780735,
+        "observed_projected_center_xy": [
+          142.66845703125,
+          72.92521667480469
+        ],
+        "predicted_center_xy": [
+          142.6684530919943,
+          72.92521640658092
+        ],
+        "observed_peak_RGB": [
+          4.432086944580078,
+          3.9848034381866455,
+          4.168169021606445
+        ],
+        "focal_px": 113.30953979492188,
+        "near_hr": 0.012000000104308128,
+        "near_fade": 1.0,
+        "solid_angle_density_rel_on_axis": 0.9752827715340258,
+        "orientation_independent_point_flux_rel_axial": 0.983453208663601,
+        "small_planar_pupil_point_flux_rel_axial": 0.9752827715340258,
+        "ideal_extended_sensor_irradiance_rel_on_axis": 0.9671802136307323,
+        "stock_gain_omits_common_fixed_PSF_and_units": 528859.5737157358,
+        "point_image_density_mode2_px_area_constant": 3.160493850708008
+      },
+      "held": {
+        "seed": 209046,
+        "d_hr": 0.03614775699533067,
+        "r_hr": 0.037785337320924726,
+        "position_normalized_xy": [
+          0.28709498868690786,
+          0.10116118462246664
+        ],
+        "theta_deg": 16.93005582176551,
+        "cos_theta": 0.9566609578820088,
+        "observed_projected_center_xy": [
+          160.3600311279297,
+          83.40242004394531
+        ],
+        "predicted_center_xy": [
+          160.36002887796215,
+          83.4024242313818
+        ],
+        "observed_peak_RGB": [
+          73.3912582397461,
+          65.98465728759766,
+          69.02102661132812
+        ],
+        "focal_px": 112.71540832519531,
+        "near_hr": 0.012000000104308128,
+        "near_fade": 0.9006843107719509,
+        "solid_angle_density_rel_on_axis": 0.8755362888270471,
+        "orientation_independent_point_flux_rel_axial": 0.9152001883357226,
+        "small_planar_pupil_point_flux_rel_axial": 0.8755362888270471,
+        "ideal_extended_sensor_irradiance_rel_on_axis": 0.837591384729742,
+        "stock_gain_omits_common_fixed_PSF_and_units": 8757425.81253036,
+        "point_image_density_mode2_px_area_constant": 3.160493850708008
+      },
+      "native_stock_amplitude_contrast_RGB": [
+        16.559074575352135,
+        16.559074571975657,
+        16.559075760494682
+      ],
+      "predicted_stock_amplitude_contrast": 16.559075882849598,
+      "contrasts": {
+        "orientation_independent_point_flux_rel_axial": {
+          "peak_over_anchor_factor": 0.9305986093424553,
+          "contrast_with_native_anchor_normalization": 15.409852988576025
+        },
+        "small_planar_pupil_point_flux_rel_axial": {
+          "peak_over_anchor_factor": 0.8977255770138469,
+          "contrast_with_native_anchor_normalization": 14.865505951747231
+        }
+      },
+      "finite_pupil": {
+        "1e-06": {
+          "a_over_axial_depth_at_held": 1e-06,
+          "fixed_radius_in_synthetic_hr": 3.6147756995330664e-08,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.9752827715339889,
+            0.8755362888265741
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.9999999999999623,
+            0.9999999999994597
+          ],
+          "contrast_with_native_anchor_normalization": 14.865505951739761
+        },
+        "0.01": {
+          "a_over_axial_depth_at_held": 0.01,
+          "fixed_radius_in_synthetic_hr": 0.0003614775699533067,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.9752790598905041,
+            0.8754889346242531
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.9999961942898716,
+            0.999945914060447
+          ],
+          "contrast_with_native_anchor_normalization": 14.86475850785291
+        },
+        "0.1": {
+          "a_over_axial_depth_at_held": 0.1,
+          "fixed_radius_in_synthetic_hr": 0.003614775699533067,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.9749117569805043,
+            0.8708218393693594
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.9996195825822516,
+            0.9946153580178799
+          ],
+          "contrast_with_native_anchor_normalization": 14.791087311554753
+        },
+        "0.5": {
+          "a_over_axial_depth_at_held": 0.5,
+          "fixed_radius_in_synthetic_hr": 0.018073878497665334,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.9660972714020792,
+            0.7696444710617142
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.990581705736995,
+            0.8790549071276123
+          ],
+          "contrast_with_native_anchor_normalization": 13.191840590368878
+        }
+      }
+    },
+    {
+      "slot": 61361,
+      "frames": [
+        35,
+        36
+      ],
+      "anchor": {
+        "seed": 219642,
+        "d_hr": 0.1434613778624866,
+        "r_hr": 0.1490512995097556,
+        "position_normalized_xy": [
+          -0.27860416226936746,
+          -0.04274639338267697
+        ],
+        "theta_deg": 15.741254050630731,
+        "cos_theta": 0.9624966594343372,
+        "observed_projected_center_xy": [
+          96.59701538085938,
+          67.18182373046875
+        ],
+        "predicted_center_xy": [
+          96.59701808870928,
+          67.18182281544213
+        ],
+        "observed_peak_RGB": [
+          4.598899841308594,
+          9.17737865447998,
+          12.332042694091797
+        ],
+        "focal_px": 112.71540832519531,
+        "near_hr": 0.012000000104308128,
+        "near_fade": 1.0,
+        "solid_angle_density_rel_on_axis": 0.8916567314944969,
+        "orientation_independent_point_flux_rel_axial": 0.9263998194222584,
+        "small_planar_pupil_point_flux_rel_axial": 0.8916567314944969,
+        "ideal_extended_sensor_irradiance_rel_on_axis": 0.858216625425593,
+        "stock_gain_omits_common_fixed_PSF_and_units": 617300.4335498916,
+        "point_image_density_mode2_px_area_constant": 3.160493850708008
+      },
+      "held": {
+        "seed": 219642,
+        "d_hr": 0.046647348266010615,
+        "r_hr": 0.0662499970496103,
+        "position_normalized_xy": [
+          -1.004212657063551,
+          -0.09280215298104484
+        ],
+        "theta_deg": 45.242236384059055,
+        "cos_theta": 0.7041109485798083,
+        "observed_projected_center_xy": [
+          15.313294410705566,
+          61.586299896240234
+        ],
+        "predicted_center_xy": [
+          15.313299349245895,
+          61.5863009103074
+        ],
+        "observed_peak_RGB": [
+          43.11193084716797,
+          86.03241729736328,
+          115.60549926757812
+        ],
+        "focal_px": 112.21398162841797,
+        "near_hr": 0.012000000104308128,
+        "near_fade": 1.0,
+        "solid_angle_density_rel_on_axis": 0.349078653673205,
+        "orientation_independent_point_flux_rel_axial": 0.4957722279099574,
+        "small_planar_pupil_point_flux_rel_axial": 0.349078653673205,
+        "ideal_extended_sensor_irradiance_rel_on_axis": 0.24579010196680276,
+        "stock_gain_omits_common_fixed_PSF_and_units": 5786820.6632757075,
+        "point_image_density_mode2_px_area_constant": 3.160493850708008
+      },
+      "native_stock_amplitude_contrast_RGB": [
+        9.374400907783347,
+        9.374399873472166,
+        9.374399856964814
+      ],
+      "predicted_stock_amplitude_contrast": 9.374399156011615,
+      "contrasts": {
+        "orientation_independent_point_flux_rel_axial": {
+          "peak_over_anchor_factor": 0.5351601085362275,
+          "contrast_with_native_anchor_normalization": 5.016804469793096
+        },
+        "small_planar_pupil_point_flux_rel_axial": {
+          "peak_over_anchor_factor": 0.39149444101444486,
+          "contrast_with_native_anchor_normalization": 3.6700251574290506
+        }
+      },
+      "finite_pupil": {
+        "1e-06": {
+          "a_over_axial_depth_at_held": 1e-06,
+          "fixed_radius_in_synthetic_hr": 4.664734826601061e-08,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.8916567314944435,
+            0.34907865367323887
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.9999999999999402,
+            1.000000000000097
+          ],
+          "contrast_with_native_anchor_normalization": 3.6700251574296265
+        },
+        "0.01": {
+          "a_over_axial_depth_at_held": 0.01,
+          "fixed_radius_in_synthetic_hr": 0.00046647348266010613,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.8916513867251132,
+            0.34908203551973194
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.999994005799323,
+            1.0000096879213076
+          ],
+          "contrast_with_native_anchor_normalization": 3.6700827115562475
+        },
+        "0.1": {
+          "a_over_axial_depth_at_held": 0.1,
+          "fixed_radius_in_synthetic_hr": 0.004664734826601061,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.8911225336336328,
+            0.34941403388729925
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.9994008929198923,
+            1.0009607583006441
+          ],
+          "contrast_with_native_anchor_normalization": 3.6757533344099986
+        },
+        "0.5": {
+          "a_over_axial_depth_at_held": 0.5,
+          "fixed_radius_in_synthetic_hr": 0.023323674133005307,
+          "finite_disk_flux_rel_axial_anchor_then_held": [
+            0.878469555058411,
+            0.3557123444462549
+          ],
+          "finite_disk_over_small_pupil_anchor_then_held": [
+            0.9852104784607154,
+            1.019003427173923
+          ],
+          "contrast_with_native_anchor_normalization": 3.795907874505864
+        }
+      }
+    }
+  ]
+}
