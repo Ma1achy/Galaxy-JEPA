@@ -1,0 +1,7 @@
+{
+  "failed_capture_sha256": "50eca49f45665ac8080d985369d2629b383113ef8e8119109c9ed10139a2b56d",
+  "captured_poses": 0,
+  "runner_complete": false,
+  "verified_control_match_to_accepted_archive": true,
+  "failure": "Single observer compared its populated controls to the missing in-run stock lane."
+}

@@ -82,3 +82,20 @@ The accepted renderer at `37d8abb` ran the unchanged headed S1–S6 methodology 
 | S6 | 16.85 | 179.84 | 217.4 | 5.507 | 10.705 |
 
 Zero of six scales cleared every 60 FPS gate. S1 alone cleared the hard floor. Raster dominated the separately reported stage medians at S2–S5. These are stock native checkpoint aggregates, with per-pose and additional timing evidence in the receipt. They do not include a new measurement of GPU allocation, interaction latency or refinement latency. The collector logged one missing-resource warning and all six validated checkpoint records completed. The original launch and verifier are in the local EXP-0367 archive. Regenerate the plot using `python plot_s6_canonical.py canonical-s6-ranks.json canonical-s6-curve.png`.
+
+### EXP-0370 non-focal observer startup control
+
+The first 12-pose launch retained a comparison against an in-run stock lane although the adapted collector runs a single observer. It stopped before native measurement. The emitted observation and scene parameter fields match the accepted archived controls. The repaired collector uses the sealed archived reference and permits only the eight known undefined observer optionals that are absent in the archive, without changing frame selection, renderer or the exact geometry verifier. [Startup receipt](nonfocal-startup-failure.json)
+
+### EXP-0372 native near and outer S6 mechanisms separate
+
+The repaired single observer completed the full canonical history and captured the 12 registered poses. Same-pose inward and outward geometry, native stage words and retained ranks agree exactly on 34,304 strict pixels for centres 33/56 and 36,096 for centres 15/74. All four overlapping poses retain exact archived images and observer words on common support. With this run's current pressure history, whole-frame p95 is 0.233132. The two selected inbound ratios are 0.233280 and 0.175981.
+
+| Pair | Strict composed scene curvature | Strict area-converted foreground curvature | Strict composed scene minus foreground |
+| --- | ---: | ---: | ---: |
+| Near 33/56 | +1800.17 | +1539.50 | +260.67 |
+| Outer 15/74 | +110.55 | +1.82 | +108.73 |
+
+Entries sum the three native linear bands. The near foreground accounts for 85.5% of strict composed curvature. The combined fast-point bound spans the observed near foreground, so absolute attribution within the foreground is unresolved. At the outer pair the foreground accounts for 1.65% of strict composed curvature. The remaining term is localized to composition relative to the raster deposit and may contain multiple optical or sky terms. It does not isolate a source or shader branch. The strict mask excludes actual overflow and any retained deficit. Outside support contributes +9.06 to the inward outer scene, so pressure alone cannot explain the outer event. Next separate actual stock compose inputs at the outer pair. [Verified native geometry and stage sums](nonfocal-witness.json)
+
+Run `python3 -B verify_geometry.py CAPTURE EXP0324_ARCHIVE` in the archived EXP-0372 packet. The launcher seal is `74b0cd369eaf51fa8dcd6126b9bfcca0deb1a6e5467a33e241c865693c36e473`.

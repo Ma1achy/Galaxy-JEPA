@@ -1,0 +1,1852 @@
+{
+  "all_registered_mirrors_exact_on_strict_support": true,
+  "native_90_pose_p95": 0.23313169579504409,
+  "triplet_witnesses": [
+    {
+      "centre": 15,
+      "mirror": 74,
+      "strict_pixels": 36096,
+      "native_full_absolute_ratio": 0.1759812356661623,
+      "stage_signed_sums": {
+        "scene": {
+          "strict": [
+            67.7847292521983,
+            28.46222804653371,
+            14.30097308371478
+          ],
+          "outside": [
+            2.120017568813637,
+            3.51203091169009,
+            3.4279111871874193
+          ]
+        },
+        "raw_fg": {
+          "strict": [
+            0.8287687172231994,
+            0.5694107329227409,
+            0.42176511968688485
+          ],
+          "outside": [
+            3.3360261227644514,
+            4.083925586408441,
+            3.707959992238102
+          ]
+        },
+        "clamped_fg": {
+          "strict": [
+            0.8287687172231994,
+            0.5694107329227409,
+            0.42176511968688485
+          ],
+          "outside": [
+            3.3360261227644514,
+            4.083925586408441,
+            3.707959992238102
+          ]
+        },
+        "tau": {
+          "strict": [
+            5.322127123308746
+          ],
+          "outside": [
+            62.27045075034766
+          ]
+        },
+        "transmission": {
+          "strict": [
+            -3.42210478708148,
+            -5.3579885482322425,
+            -6.466724725847598
+          ],
+          "outside": [
+            -6.852208019983664,
+            -4.736847899946817,
+            -3.3872374774389717
+          ]
+        }
+      },
+      "compose_minus_area_clamped_foreground_strict": [
+        66.9559605349751,
+        27.89281731361097,
+        13.879207964027895
+      ],
+      "all_fast_point_strict_raw_fg_signed_bound": [
+        [
+          -0.20585192045811007,
+          -0.38466345264336077,
+          -0.5277663326385674
+        ],
+        [
+          0.31036675817050996,
+          0.5145373651571471,
+          0.6779788741843812
+        ]
+      ],
+      "all_other_raw_fg_strict_signed_bound": [
+        [
+          0.5184019590526895,
+          0.05487336776559382,
+          -0.25621375449749634
+        ],
+        [
+          1.0346206376813094,
+          0.9540741855661017,
+          0.9495314523254523
+        ]
+      ],
+      "per_frame_point_budgets": [
+        {
+          "point_contribution_upper_area_RGB": [
+            0.5466848629255602,
+            0.6713183744458967,
+            0.7776548722068463
+          ],
+          "point_contribution_lower_area_RGB": [
+            0.45795158373746947,
+            0.5144731400919766,
+            0.5647972061675127
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 42572,
+              "seed": 200853,
+              "provenance": 2,
+              "camera_depth": 13.45900545285349,
+              "untransmitted_hi_sum": 0.02280454132036918,
+              "terminal_lower_sum": 0.02280454132036918,
+              "detector_center": [
+                110.5650634765625,
+                63.407779693603516
+              ]
+            },
+            {
+              "slot": 57172,
+              "seed": 215453,
+              "provenance": 2,
+              "camera_depth": 13.659983968822104,
+              "untransmitted_hi_sum": 0.021981722812058225,
+              "terminal_lower_sum": 0.021981722812058225,
+              "detector_center": [
+                107.42609405517578,
+                63.482749938964844
+              ]
+            },
+            {
+              "slot": 50160,
+              "seed": 208441,
+              "provenance": 2,
+              "camera_depth": 13.392763495106522,
+              "untransmitted_hi_sum": 0.02155241285203962,
+              "terminal_lower_sum": 0.02155241285203962,
+              "detector_center": [
+                112.7577133178711,
+                62.531986236572266
+              ]
+            },
+            {
+              "slot": 49080,
+              "seed": 207361,
+              "provenance": 2,
+              "camera_depth": 13.583433493252272,
+              "untransmitted_hi_sum": 0.017021985091666327,
+              "terminal_lower_sum": 0.017021985091666327,
+              "detector_center": [
+                108.59200286865234,
+                63.28357696533203
+              ]
+            },
+            {
+              "slot": 58273,
+              "seed": 216554,
+              "provenance": 2,
+              "camera_depth": 15.187072574773595,
+              "untransmitted_hi_sum": 0.01631844528574072,
+              "terminal_lower_sum": 0.013485130276008034,
+              "detector_center": [
+                144.552978515625,
+                68.71009063720703
+              ]
+            },
+            {
+              "slot": 48746,
+              "seed": 207027,
+              "provenance": 2,
+              "camera_depth": 15.62017782708432,
+              "untransmitted_hi_sum": 0.015962449062963915,
+              "terminal_lower_sum": 0.008318987373292033,
+              "detector_center": [
+                149.3633575439453,
+                69.51824188232422
+              ]
+            },
+            {
+              "slot": 50159,
+              "seed": 208440,
+              "provenance": 2,
+              "camera_depth": 15.728574822510808,
+              "untransmitted_hi_sum": 0.01591341497014461,
+              "terminal_lower_sum": 0.015268839775951332,
+              "detector_center": [
+                148.49537658691406,
+                70.41815948486328
+              ]
+            },
+            {
+              "slot": 45667,
+              "seed": 203948,
+              "provenance": 2,
+              "camera_depth": 15.293402603367952,
+              "untransmitted_hi_sum": 0.015031276463144611,
+              "terminal_lower_sum": 0.009503042279854762,
+              "detector_center": [
+                145.80140686035156,
+                68.5645751953125
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            0.7435275797783361,
+            0.8988616777945656,
+            1.0318761045729699
+          ],
+          "point_contribution_lower_area_RGB": [
+            0.6176837704974474,
+            0.6803581409630256,
+            0.7397916657597617
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 50160,
+              "seed": 208441,
+              "provenance": 2,
+              "camera_depth": 11.8664959043695,
+              "untransmitted_hi_sum": 0.023776917088681744,
+              "terminal_lower_sum": 0.023776917088681744,
+              "detector_center": [
+                110.02598571777344,
+                62.78462219238281
+              ]
+            },
+            {
+              "slot": 42572,
+              "seed": 200853,
+              "provenance": 2,
+              "camera_depth": 11.939864127318579,
+              "untransmitted_hi_sum": 0.021839574129887483,
+              "terminal_lower_sum": 0.021839574129887483,
+              "detector_center": [
+                107.62654876708984,
+                63.751976013183594
+              ]
+            },
+            {
+              "slot": 52054,
+              "seed": 210335,
+              "provenance": 2,
+              "camera_depth": 12.958718351456241,
+              "untransmitted_hi_sum": 0.02103001868306722,
+              "terminal_lower_sum": 0.013259277199998537,
+              "detector_center": [
+                144.87181091308594,
+                66.63860321044922
+              ]
+            },
+            {
+              "slot": 55269,
+              "seed": 213550,
+              "provenance": 2,
+              "camera_depth": 14.029019615081573,
+              "untransmitted_hi_sum": 0.0208487278615718,
+              "terminal_lower_sum": 0.009761822070158683,
+              "detector_center": [
+                150.69874572753906,
+                69.57230377197266
+              ]
+            },
+            {
+              "slot": 49080,
+              "seed": 207361,
+              "provenance": 2,
+              "camera_depth": 12.067659986279466,
+              "untransmitted_hi_sum": 0.02009055358947772,
+              "terminal_lower_sum": 0.02009055358947772,
+              "detector_center": [
+                105.49283599853516,
+                63.57538604736328
+              ]
+            },
+            {
+              "slot": 45667,
+              "seed": 203948,
+              "provenance": 2,
+              "camera_depth": 13.715807711425121,
+              "untransmitted_hi_sum": 0.018869390426640573,
+              "terminal_lower_sum": 0.011865360697683236,
+              "detector_center": [
+                147.2405242919922,
+                68.5414810180664
+              ]
+            },
+            {
+              "slot": 49071,
+              "seed": 207352,
+              "provenance": 2,
+              "camera_depth": 13.406295079137436,
+              "untransmitted_hi_sum": 0.018803520891943648,
+              "terminal_lower_sum": 0.017892225262040207,
+              "detector_center": [
+                144.9220428466797,
+                67.60836029052734
+              ]
+            },
+            {
+              "slot": 57172,
+              "seed": 215453,
+              "provenance": 2,
+              "camera_depth": 12.147163316236252,
+              "untransmitted_hi_sum": 0.018797775252549623,
+              "terminal_lower_sum": 0.018797775252549623,
+              "detector_center": [
+                104.23941040039062,
+                63.77442932128906
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            0.9990494362398445,
+            1.2039352726373016,
+            1.3799073334970584
+          ],
+          "point_contribution_lower_area_RGB": [
+            0.8232516553610926,
+            0.8985867628537938,
+            0.9711886703398595
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 50160,
+              "seed": 208441,
+              "provenance": 2,
+              "camera_depth": 10.43470581732274,
+              "untransmitted_hi_sum": 0.030915869314424114,
+              "terminal_lower_sum": 0.030915869314424114,
+              "detector_center": [
+                106.66387176513672,
+                63.07414245605469
+              ]
+            },
+            {
+              "slot": 49071,
+              "seed": 207352,
+              "provenance": 2,
+              "camera_depth": 11.917467229999286,
+              "untransmitted_hi_sum": 0.025750714221740963,
+              "terminal_lower_sum": 0.024239068510644498,
+              "detector_center": [
+                146.25050354003906,
+                67.62448120117188
+              ]
+            },
+            {
+              "slot": 52054,
+              "seed": 210335,
+              "provenance": 2,
+              "camera_depth": 11.468980513122798,
+              "untransmitted_hi_sum": 0.025115564495403243,
+              "terminal_lower_sum": 0.012033905744178985,
+              "detector_center": [
+                146.1373291015625,
+                66.71798706054688
+              ]
+            },
+            {
+              "slot": 55269,
+              "seed": 213550,
+              "provenance": 2,
+              "camera_depth": 12.53149645519197,
+              "untransmitted_hi_sum": 0.025027860559431576,
+              "terminal_lower_sum": 0.010784517797983792,
+              "detector_center": [
+                152.73951721191406,
+                69.54070281982422
+              ]
+            },
+            {
+              "slot": 61525,
+              "seed": 219806,
+              "provenance": 2,
+              "camera_depth": 11.472349452312926,
+              "untransmitted_hi_sum": 0.025020684353184677,
+              "terminal_lower_sum": 0.02206114267003702,
+              "detector_center": [
+                145.1707305908203,
+                67.8132095336914
+              ]
+            },
+            {
+              "slot": 64675,
+              "seed": 222956,
+              "provenance": 2,
+              "camera_depth": 12.121822395159267,
+              "untransmitted_hi_sum": 0.02450827462385549,
+              "terminal_lower_sum": 0.023456867602885435,
+              "detector_center": [
+                145.39414978027344,
+                69.2550048828125
+              ]
+            },
+            {
+              "slot": 43842,
+              "seed": 202123,
+              "provenance": 2,
+              "camera_depth": 12.710963347119403,
+              "untransmitted_hi_sum": 0.023897064021519306,
+              "terminal_lower_sum": 0.012059934580569762,
+              "detector_center": [
+                154.43878173828125,
+                69.76066589355469
+              ]
+            },
+            {
+              "slot": 62219,
+              "seed": 220500,
+              "provenance": 2,
+              "camera_depth": 12.819392983822386,
+              "untransmitted_hi_sum": 0.023828763857342648,
+              "terminal_lower_sum": 0.01872630478403747,
+              "detector_center": [
+                154.25559997558594,
+                70.44524383544922
+              ]
+            }
+          ]
+        }
+      ],
+      "true_overflow_tiles_per_pose": [
+        [
+          70,
+          71
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          70
+        ]
+      ]
+    },
+    {
+      "centre": 33,
+      "mirror": 56,
+      "strict_pixels": 34304,
+      "native_full_absolute_ratio": 0.23328026583728206,
+      "stage_signed_sums": {
+        "scene": {
+          "strict": [
+            690.0206007754896,
+            566.3473941412522,
+            543.8034075350733
+          ],
+          "outside": [
+            130.9366393033415,
+            97.60798379499465,
+            85.6297157658264
+          ]
+        },
+        "raw_fg": {
+          "strict": [
+            524.984171901131,
+            501.7255276340293,
+            512.7949087240268
+          ],
+          "outside": [
+            108.93009403347969,
+            89.64457338489592,
+            82.14507487602532
+          ]
+        },
+        "clamped_fg": {
+          "strict": [
+            524.984171901131,
+            501.7255276340293,
+            512.7949087240268
+          ],
+          "outside": [
+            108.93009403347969,
+            89.64457338489592,
+            82.14507487602532
+          ]
+        },
+        "tau": {
+          "strict": [
+            -10489.256744252169
+          ],
+          "outside": [
+            -611.8875619694591
+          ]
+        },
+        "transmission": {
+          "strict": [
+            3524.879626347425,
+            4490.7113729956955,
+            4844.076976206696
+          ],
+          "outside": [
+            30.56441869462202,
+            3.8018957483153173,
+            -8.078185126555368
+          ]
+        }
+      },
+      "compose_minus_area_clamped_foreground_strict": [
+        165.03642887435853,
+        64.62186650722288,
+        31.008498811046593
+      ],
+      "all_fast_point_strict_raw_fg_signed_bound": [
+        [
+          -282.59434083003885,
+          -427.8646244557613,
+          -536.7158794222792
+        ],
+        [
+          500.6667641588932,
+          708.0593728493347,
+          888.6812171766107
+        ]
+      ],
+      "all_other_raw_fg_strict_signed_bound": [
+        [
+          24.317407742237833,
+          -206.33384521530547,
+          -375.886308452584
+        ],
+        [
+          807.5785127311699,
+          929.5901520897905,
+          1049.510788146306
+        ]
+      ],
+      "per_frame_point_budgets": [
+        {
+          "point_contribution_upper_area_RGB": [
+            472.79414050546455,
+            488.48089044687663,
+            540.8864698873107
+          ],
+          "point_contribution_lower_area_RGB": [
+            272.436556288131,
+            214.42781719014428,
+            205.69894937877262
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 55838,
+              "seed": 214119,
+              "provenance": 2,
+              "camera_depth": 0.07064946933531677,
+              "untransmitted_hi_sum": 297.2666463325162,
+              "terminal_lower_sum": 249.3241843888389,
+              "detector_center": [
+                210.55108642578125,
+                31.31666374206543
+              ]
+            },
+            {
+              "slot": 42047,
+              "seed": 200328,
+              "provenance": 2,
+              "camera_depth": 0.09907174210990605,
+              "untransmitted_hi_sum": 84.76609294070664,
+              "terminal_lower_sum": 69.79981299086138,
+              "detector_center": [
+                12.413071632385254,
+                24.439191818237305
+              ]
+            },
+            {
+              "slot": 51017,
+              "seed": 209298,
+              "provenance": 2,
+              "camera_depth": 0.1140479021980309,
+              "untransmitted_hi_sum": 41.98361677936443,
+              "terminal_lower_sum": 23.09956502129482,
+              "detector_center": [
+                125.60260009765625,
+                53.124183654785156
+              ]
+            },
+            {
+              "slot": 50027,
+              "seed": 208308,
+              "provenance": 2,
+              "camera_depth": 0.28134710859944934,
+              "untransmitted_hi_sum": 17.98183030047349,
+              "terminal_lower_sum": 7.258025928091016,
+              "detector_center": [
+                194.02615356445312,
+                48.68437194824219
+              ]
+            },
+            {
+              "slot": 60028,
+              "seed": 218309,
+              "provenance": 2,
+              "camera_depth": 0.30920235865207296,
+              "untransmitted_hi_sum": 16.203977738351025,
+              "terminal_lower_sum": 9.27642850828494,
+              "detector_center": [
+                208.84616088867188,
+                54.21355438232422
+              ]
+            },
+            {
+              "slot": 47821,
+              "seed": 206102,
+              "provenance": 2,
+              "camera_depth": 0.2770788549957892,
+              "untransmitted_hi_sum": 15.138054581938192,
+              "terminal_lower_sum": 11.94396043624877,
+              "detector_center": [
+                198.51637268066406,
+                42.95943832397461
+              ]
+            },
+            {
+              "slot": 56634,
+              "seed": 214915,
+              "provenance": 2,
+              "camera_depth": 0.23003639353748134,
+              "untransmitted_hi_sum": 14.911281495385575,
+              "terminal_lower_sum": 10.734537190107497,
+              "detector_center": [
+                10.916878700256348,
+                61.75662612915039
+              ]
+            },
+            {
+              "slot": 59123,
+              "seed": 217404,
+              "provenance": 2,
+              "camera_depth": 0.33940418078322976,
+              "untransmitted_hi_sum": 14.57667183564916,
+              "terminal_lower_sum": 4.684794230610407,
+              "detector_center": [
+                170.66162109375,
+                62.22771453857422
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            419.46508059012456,
+            470.19714802549686,
+            527.7491501838736
+          ],
+          "point_contribution_lower_area_RGB": [
+            224.06571965542128,
+            195.83651202846463,
+            188.57031055681028
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 59123,
+              "seed": 217404,
+              "provenance": 2,
+              "camera_depth": 0.16423355942379814,
+              "untransmitted_hi_sum": 57.55757270776676,
+              "terminal_lower_sum": 30.051364833213114,
+              "detector_center": [
+                203.06556701660156,
+                54.621707916259766
+              ]
+            },
+            {
+              "slot": 50431,
+              "seed": 208712,
+              "provenance": 2,
+              "camera_depth": 0.15903202756538276,
+              "untransmitted_hi_sum": 57.21681326343705,
+              "terminal_lower_sum": 40.00286611463287,
+              "detector_center": [
+                207.71539306640625,
+                45.67465591430664
+              ]
+            },
+            {
+              "slot": 52623,
+              "seed": 210904,
+              "provenance": 2,
+              "camera_depth": 0.1478000680612045,
+              "untransmitted_hi_sum": 38.14836714788449,
+              "terminal_lower_sum": 35.84940882385895,
+              "detector_center": [
+                242.2839813232422,
+                80.36698150634766
+              ]
+            },
+            {
+              "slot": 49049,
+              "seed": 207330,
+              "provenance": 2,
+              "camera_depth": 0.182525747844559,
+              "untransmitted_hi_sum": 34.79827884089561,
+              "terminal_lower_sum": 12.268242827185286,
+              "detector_center": [
+                152.99838256835938,
+                29.73314094543457
+              ]
+            },
+            {
+              "slot": 62857,
+              "seed": 221138,
+              "provenance": 2,
+              "camera_depth": 0.3144303946869672,
+              "untransmitted_hi_sum": 30.990983915559777,
+              "terminal_lower_sum": 14.01568269299917,
+              "detector_center": [
+                215.42747497558594,
+                69.57359313964844
+              ]
+            },
+            {
+              "slot": 61320,
+              "seed": 219601,
+              "provenance": 2,
+              "camera_depth": 0.2676123809968845,
+              "untransmitted_hi_sum": 28.18228345519804,
+              "terminal_lower_sum": 7.668180556553532,
+              "detector_center": [
+                223.62802124023438,
+                28.258617401123047
+              ]
+            },
+            {
+              "slot": 58142,
+              "seed": 216423,
+              "provenance": 2,
+              "camera_depth": 0.16208440308127436,
+              "untransmitted_hi_sum": 26.550359345910646,
+              "terminal_lower_sum": 18.067252624851196,
+              "detector_center": [
+                223.3786163330078,
+                70.41876983642578
+              ]
+            },
+            {
+              "slot": 54939,
+              "seed": 213220,
+              "provenance": 2,
+              "camera_depth": 0.22677541872453322,
+              "untransmitted_hi_sum": 22.784815786642763,
+              "terminal_lower_sum": 11.638691002293745,
+              "detector_center": [
+                92.26592254638672,
+                41.903953552246094
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            476.0040629642712,
+            611.2515064593874,
+            724.9353684029206
+          ],
+          "point_contribution_lower_area_RGB": [
+            283.8992640620793,
+            298.1018544050881,
+            313.0834715666953
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 65677,
+              "seed": 223958,
+              "provenance": 2,
+              "camera_depth": 0.2026101992466617,
+              "untransmitted_hi_sum": 61.891041869994865,
+              "terminal_lower_sum": 48.98259915270055,
+              "detector_center": [
+                253.68955993652344,
+                32.46083068847656
+              ]
+            },
+            {
+              "slot": 49220,
+              "seed": 207501,
+              "provenance": 2,
+              "camera_depth": 0.18866832603100034,
+              "untransmitted_hi_sum": 55.96384712515154,
+              "terminal_lower_sum": 47.00944184384985,
+              "detector_center": [
+                233.64930725097656,
+                32.75743103027344
+              ]
+            },
+            {
+              "slot": 44867,
+              "seed": 203148,
+              "provenance": 2,
+              "camera_depth": 0.20143482501394044,
+              "untransmitted_hi_sum": 52.79792528048817,
+              "terminal_lower_sum": 48.23047988506248,
+              "detector_center": [
+                63.31463623046875,
+                87.99240112304688
+              ]
+            },
+            {
+              "slot": 50075,
+              "seed": 208356,
+              "provenance": 2,
+              "camera_depth": 0.22347241780755017,
+              "untransmitted_hi_sum": 52.686870369638086,
+              "terminal_lower_sum": 48.15902674954548,
+              "detector_center": [
+                144.42190551757812,
+                93.23251342773438
+              ]
+            },
+            {
+              "slot": 64379,
+              "seed": 222660,
+              "provenance": 2,
+              "camera_depth": 0.2205852824326609,
+              "untransmitted_hi_sum": 51.540052515761694,
+              "terminal_lower_sum": 13.474520987460146,
+              "detector_center": [
+                103.36322021484375,
+                63.341304779052734
+              ]
+            },
+            {
+              "slot": 50371,
+              "seed": 208652,
+              "provenance": 2,
+              "camera_depth": 0.22694484241244545,
+              "untransmitted_hi_sum": 48.06900482217151,
+              "terminal_lower_sum": 37.41268135804978,
+              "detector_center": [
+                183.45835876464844,
+                37.26944351196289
+              ]
+            },
+            {
+              "slot": 45371,
+              "seed": 203652,
+              "provenance": 2,
+              "camera_depth": 0.19866619757463683,
+              "untransmitted_hi_sum": 43.80355896134568,
+              "terminal_lower_sum": 2.1020897529344302,
+              "detector_center": [
+                178.0324249267578,
+                72.72867584228516
+              ]
+            },
+            {
+              "slot": 48131,
+              "seed": 206412,
+              "provenance": 2,
+              "camera_depth": 0.22332489565162672,
+              "untransmitted_hi_sum": 43.4523713877431,
+              "terminal_lower_sum": 12.280712609629063,
+              "detector_center": [
+                203.05250549316406,
+                56.19340133666992
+              ]
+            }
+          ]
+        }
+      ],
+      "true_overflow_tiles_per_pose": [
+        [
+          67,
+          69,
+          70,
+          71,
+          72,
+          74
+        ],
+        [
+          68,
+          69,
+          72,
+          74
+        ],
+        [
+          66,
+          69,
+          70,
+          72,
+          74
+        ]
+      ]
+    },
+    {
+      "centre": 56,
+      "mirror": 33,
+      "strict_pixels": 34304,
+      "native_full_absolute_ratio": 0.23313169579504409,
+      "stage_signed_sums": {
+        "scene": {
+          "strict": [
+            690.0206007754896,
+            566.3473941412522,
+            543.8034075350733
+          ],
+          "outside": [
+            130.23231983743608,
+            96.83031589072198,
+            84.92286965157837
+          ]
+        },
+        "raw_fg": {
+          "strict": [
+            524.984171901131,
+            501.7255276340293,
+            512.7949087240268
+          ],
+          "outside": [
+            108.23121346533298,
+            88.8820760268718,
+            81.45061511360109
+          ]
+        },
+        "clamped_fg": {
+          "strict": [
+            524.984171901131,
+            501.7255276340293,
+            512.7949087240268
+          ],
+          "outside": [
+            108.23121346533298,
+            88.8820760268718,
+            81.45061511360109
+          ]
+        },
+        "tau": {
+          "strict": [
+            -10489.256744252169
+          ],
+          "outside": [
+            -616.3351367004216
+          ]
+        },
+        "transmission": {
+          "strict": [
+            3524.879626347425,
+            4490.7113729956955,
+            4844.076976206696
+          ],
+          "outside": [
+            31.025619832904624,
+            4.043824208500929,
+            -7.989245284561754
+          ]
+        }
+      },
+      "compose_minus_area_clamped_foreground_strict": [
+        165.03642887435853,
+        64.62186650722288,
+        31.008498811046593
+      ],
+      "all_fast_point_strict_raw_fg_signed_bound": [
+        [
+          -282.59434083003885,
+          -427.8646244557614,
+          -536.7158794222792
+        ],
+        [
+          500.6667641588932,
+          708.0593728493347,
+          888.6812171766107
+        ]
+      ],
+      "all_other_raw_fg_strict_signed_bound": [
+        [
+          24.317407742237833,
+          -206.33384521530547,
+          -375.886308452584
+        ],
+        [
+          807.5785127311699,
+          929.5901520897906,
+          1049.510788146306
+        ]
+      ],
+      "per_frame_point_budgets": [
+        {
+          "point_contribution_upper_area_RGB": [
+            476.0040629642712,
+            611.2515064593874,
+            724.9353684029206
+          ],
+          "point_contribution_lower_area_RGB": [
+            283.8992640620793,
+            298.1018544050881,
+            313.0834715666953
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 65677,
+              "seed": 223958,
+              "provenance": 2,
+              "camera_depth": 0.2026101992466617,
+              "untransmitted_hi_sum": 61.891041869994865,
+              "terminal_lower_sum": 48.98259915270055,
+              "detector_center": [
+                253.68955993652344,
+                32.46083068847656
+              ]
+            },
+            {
+              "slot": 49220,
+              "seed": 207501,
+              "provenance": 2,
+              "camera_depth": 0.18866832603100034,
+              "untransmitted_hi_sum": 55.96384712515154,
+              "terminal_lower_sum": 47.00944184384985,
+              "detector_center": [
+                233.64930725097656,
+                32.75743103027344
+              ]
+            },
+            {
+              "slot": 44867,
+              "seed": 203148,
+              "provenance": 2,
+              "camera_depth": 0.20143482501394044,
+              "untransmitted_hi_sum": 52.79792528048817,
+              "terminal_lower_sum": 48.23047988506248,
+              "detector_center": [
+                63.31463623046875,
+                87.99240112304688
+              ]
+            },
+            {
+              "slot": 50075,
+              "seed": 208356,
+              "provenance": 2,
+              "camera_depth": 0.22347241780755017,
+              "untransmitted_hi_sum": 52.686870369638086,
+              "terminal_lower_sum": 48.15902674954548,
+              "detector_center": [
+                144.42190551757812,
+                93.23251342773438
+              ]
+            },
+            {
+              "slot": 64379,
+              "seed": 222660,
+              "provenance": 2,
+              "camera_depth": 0.2205852824326609,
+              "untransmitted_hi_sum": 51.540052515761694,
+              "terminal_lower_sum": 13.474520987460146,
+              "detector_center": [
+                103.36322021484375,
+                63.341304779052734
+              ]
+            },
+            {
+              "slot": 50371,
+              "seed": 208652,
+              "provenance": 2,
+              "camera_depth": 0.22694484241244545,
+              "untransmitted_hi_sum": 48.06900482217151,
+              "terminal_lower_sum": 37.41268135804978,
+              "detector_center": [
+                183.45835876464844,
+                37.26944351196289
+              ]
+            },
+            {
+              "slot": 45371,
+              "seed": 203652,
+              "provenance": 2,
+              "camera_depth": 0.19866619757463683,
+              "untransmitted_hi_sum": 43.80355896134568,
+              "terminal_lower_sum": 2.1020897529344302,
+              "detector_center": [
+                178.0324249267578,
+                72.72867584228516
+              ]
+            },
+            {
+              "slot": 48131,
+              "seed": 206412,
+              "provenance": 2,
+              "camera_depth": 0.22332489565162672,
+              "untransmitted_hi_sum": 43.4523713877431,
+              "terminal_lower_sum": 12.280712609629063,
+              "detector_center": [
+                203.05250549316406,
+                56.19340133666992
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            419.46508059012456,
+            470.19714802549686,
+            527.7491501838736
+          ],
+          "point_contribution_lower_area_RGB": [
+            224.06571965542128,
+            195.83651202846463,
+            188.57031055681028
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 59123,
+              "seed": 217404,
+              "provenance": 2,
+              "camera_depth": 0.16423355942379814,
+              "untransmitted_hi_sum": 57.55757270776676,
+              "terminal_lower_sum": 30.051364833213114,
+              "detector_center": [
+                203.06556701660156,
+                54.621707916259766
+              ]
+            },
+            {
+              "slot": 50431,
+              "seed": 208712,
+              "provenance": 2,
+              "camera_depth": 0.15903202756538276,
+              "untransmitted_hi_sum": 57.21681326343705,
+              "terminal_lower_sum": 40.00286611463287,
+              "detector_center": [
+                207.71539306640625,
+                45.67465591430664
+              ]
+            },
+            {
+              "slot": 52623,
+              "seed": 210904,
+              "provenance": 2,
+              "camera_depth": 0.1478000680612045,
+              "untransmitted_hi_sum": 38.14836714788449,
+              "terminal_lower_sum": 35.84940882385895,
+              "detector_center": [
+                242.2839813232422,
+                80.36698150634766
+              ]
+            },
+            {
+              "slot": 49049,
+              "seed": 207330,
+              "provenance": 2,
+              "camera_depth": 0.182525747844559,
+              "untransmitted_hi_sum": 34.79827884089561,
+              "terminal_lower_sum": 12.268242827185286,
+              "detector_center": [
+                152.99838256835938,
+                29.73314094543457
+              ]
+            },
+            {
+              "slot": 62857,
+              "seed": 221138,
+              "provenance": 2,
+              "camera_depth": 0.3144303946869672,
+              "untransmitted_hi_sum": 30.990983915559777,
+              "terminal_lower_sum": 14.01568269299917,
+              "detector_center": [
+                215.42747497558594,
+                69.57359313964844
+              ]
+            },
+            {
+              "slot": 61320,
+              "seed": 219601,
+              "provenance": 2,
+              "camera_depth": 0.2676123809968845,
+              "untransmitted_hi_sum": 28.18228345519804,
+              "terminal_lower_sum": 7.668180556553532,
+              "detector_center": [
+                223.62802124023438,
+                28.258617401123047
+              ]
+            },
+            {
+              "slot": 58142,
+              "seed": 216423,
+              "provenance": 2,
+              "camera_depth": 0.16208440308127436,
+              "untransmitted_hi_sum": 26.550359345910646,
+              "terminal_lower_sum": 18.067252624851196,
+              "detector_center": [
+                223.3786163330078,
+                70.41876983642578
+              ]
+            },
+            {
+              "slot": 54939,
+              "seed": 213220,
+              "provenance": 2,
+              "camera_depth": 0.22677541872453322,
+              "untransmitted_hi_sum": 22.784815786642763,
+              "terminal_lower_sum": 11.638691002293745,
+              "detector_center": [
+                92.26592254638672,
+                41.903953552246094
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            472.79414050546455,
+            488.48089044687663,
+            540.8864698873107
+          ],
+          "point_contribution_lower_area_RGB": [
+            272.436556288131,
+            214.42781719014428,
+            205.69894937877262
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 55838,
+              "seed": 214119,
+              "provenance": 2,
+              "camera_depth": 0.07064946933531677,
+              "untransmitted_hi_sum": 297.2666463325162,
+              "terminal_lower_sum": 249.3241843888389,
+              "detector_center": [
+                210.55108642578125,
+                31.31666374206543
+              ]
+            },
+            {
+              "slot": 42047,
+              "seed": 200328,
+              "provenance": 2,
+              "camera_depth": 0.09907174210990605,
+              "untransmitted_hi_sum": 84.76609294070664,
+              "terminal_lower_sum": 69.79981299086138,
+              "detector_center": [
+                12.413071632385254,
+                24.439191818237305
+              ]
+            },
+            {
+              "slot": 51017,
+              "seed": 209298,
+              "provenance": 2,
+              "camera_depth": 0.1140479021980309,
+              "untransmitted_hi_sum": 41.98361677936443,
+              "terminal_lower_sum": 23.09956502129482,
+              "detector_center": [
+                125.60260009765625,
+                53.124183654785156
+              ]
+            },
+            {
+              "slot": 50027,
+              "seed": 208308,
+              "provenance": 2,
+              "camera_depth": 0.28134710859944934,
+              "untransmitted_hi_sum": 17.98183030047349,
+              "terminal_lower_sum": 7.258025928091016,
+              "detector_center": [
+                194.02615356445312,
+                48.68437194824219
+              ]
+            },
+            {
+              "slot": 60028,
+              "seed": 218309,
+              "provenance": 2,
+              "camera_depth": 0.30920235865207296,
+              "untransmitted_hi_sum": 16.203977738351025,
+              "terminal_lower_sum": 9.27642850828494,
+              "detector_center": [
+                208.84616088867188,
+                54.21355438232422
+              ]
+            },
+            {
+              "slot": 47821,
+              "seed": 206102,
+              "provenance": 2,
+              "camera_depth": 0.2770788549957892,
+              "untransmitted_hi_sum": 15.138054581938192,
+              "terminal_lower_sum": 11.94396043624877,
+              "detector_center": [
+                198.51637268066406,
+                42.95943832397461
+              ]
+            },
+            {
+              "slot": 56634,
+              "seed": 214915,
+              "provenance": 2,
+              "camera_depth": 0.23003639353748134,
+              "untransmitted_hi_sum": 14.911281495385575,
+              "terminal_lower_sum": 10.734537190107497,
+              "detector_center": [
+                10.916878700256348,
+                61.75662612915039
+              ]
+            },
+            {
+              "slot": 59123,
+              "seed": 217404,
+              "provenance": 2,
+              "camera_depth": 0.33940418078322976,
+              "untransmitted_hi_sum": 14.57667183564916,
+              "terminal_lower_sum": 4.684794230610407,
+              "detector_center": [
+                170.66162109375,
+                62.22771453857422
+              ]
+            }
+          ]
+        }
+      ],
+      "true_overflow_tiles_per_pose": [
+        [
+          66,
+          69,
+          70,
+          72,
+          74
+        ],
+        [
+          68,
+          69,
+          72,
+          74
+        ],
+        [
+          67,
+          69,
+          70,
+          71,
+          72,
+          74
+        ]
+      ]
+    },
+    {
+      "centre": 74,
+      "mirror": 15,
+      "strict_pixels": 36096,
+      "native_full_absolute_ratio": 0.17580293405238723,
+      "stage_signed_sums": {
+        "scene": {
+          "strict": [
+            67.7847292521983,
+            28.46222804653371,
+            14.30097308371478
+          ],
+          "outside": [
+            2.0766821783035994,
+            3.4716953565948643,
+            3.38968221542018
+          ]
+        },
+        "raw_fg": {
+          "strict": [
+            0.8287687172231994,
+            0.5694107329227409,
+            0.42176511968688485
+          ],
+          "outside": [
+            3.2926047739747446,
+            4.043452790920128,
+            3.6695697344930522
+          ]
+        },
+        "clamped_fg": {
+          "strict": [
+            0.8287687172231994,
+            0.5694107329227409,
+            0.42176511968688485
+          ],
+          "outside": [
+            3.2926047739747446,
+            4.043452790920128,
+            3.6695697344930522
+          ]
+        },
+        "tau": {
+          "strict": [
+            5.322127123308746
+          ],
+          "outside": [
+            62.27045075034766
+          ]
+        },
+        "transmission": {
+          "strict": [
+            -3.42210478708148,
+            -5.3579885482322425,
+            -6.466724725847598
+          ],
+          "outside": [
+            -6.852208019983664,
+            -4.736847899946817,
+            -3.3872374774389717
+          ]
+        }
+      },
+      "compose_minus_area_clamped_foreground_strict": [
+        66.9559605349751,
+        27.89281731361097,
+        13.879207964027895
+      ],
+      "all_fast_point_strict_raw_fg_signed_bound": [
+        [
+          -0.20585192045811007,
+          -0.38466345264336077,
+          -0.5277663326385676
+        ],
+        [
+          0.31036675817050996,
+          0.5145373651571471,
+          0.6779788741843812
+        ]
+      ],
+      "all_other_raw_fg_strict_signed_bound": [
+        [
+          0.5184019590526895,
+          0.05487336776559382,
+          -0.25621375449749634
+        ],
+        [
+          1.0346206376813094,
+          0.9540741855661017,
+          0.9495314523254526
+        ]
+      ],
+      "per_frame_point_budgets": [
+        {
+          "point_contribution_upper_area_RGB": [
+            0.9990494362398445,
+            1.2039352726373016,
+            1.3799073334970584
+          ],
+          "point_contribution_lower_area_RGB": [
+            0.8232516553610926,
+            0.8985867628537938,
+            0.9711886703398595
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 50160,
+              "seed": 208441,
+              "provenance": 2,
+              "camera_depth": 10.43470581732274,
+              "untransmitted_hi_sum": 0.030915869314424114,
+              "terminal_lower_sum": 0.030915869314424114,
+              "detector_center": [
+                106.66387176513672,
+                63.07414245605469
+              ]
+            },
+            {
+              "slot": 49071,
+              "seed": 207352,
+              "provenance": 2,
+              "camera_depth": 11.917467229999286,
+              "untransmitted_hi_sum": 0.025750714221740963,
+              "terminal_lower_sum": 0.024239068510644498,
+              "detector_center": [
+                146.25050354003906,
+                67.62448120117188
+              ]
+            },
+            {
+              "slot": 52054,
+              "seed": 210335,
+              "provenance": 2,
+              "camera_depth": 11.468980513122798,
+              "untransmitted_hi_sum": 0.025115564495403243,
+              "terminal_lower_sum": 0.012033905744178985,
+              "detector_center": [
+                146.1373291015625,
+                66.71798706054688
+              ]
+            },
+            {
+              "slot": 55269,
+              "seed": 213550,
+              "provenance": 2,
+              "camera_depth": 12.53149645519197,
+              "untransmitted_hi_sum": 0.025027860559431576,
+              "terminal_lower_sum": 0.010784517797983792,
+              "detector_center": [
+                152.73951721191406,
+                69.54070281982422
+              ]
+            },
+            {
+              "slot": 61525,
+              "seed": 219806,
+              "provenance": 2,
+              "camera_depth": 11.472349452312926,
+              "untransmitted_hi_sum": 0.025020684353184677,
+              "terminal_lower_sum": 0.02206114267003702,
+              "detector_center": [
+                145.1707305908203,
+                67.8132095336914
+              ]
+            },
+            {
+              "slot": 64675,
+              "seed": 222956,
+              "provenance": 2,
+              "camera_depth": 12.121822395159267,
+              "untransmitted_hi_sum": 0.02450827462385549,
+              "terminal_lower_sum": 0.023456867602885435,
+              "detector_center": [
+                145.39414978027344,
+                69.2550048828125
+              ]
+            },
+            {
+              "slot": 43842,
+              "seed": 202123,
+              "provenance": 2,
+              "camera_depth": 12.710963347119403,
+              "untransmitted_hi_sum": 0.023897064021519306,
+              "terminal_lower_sum": 0.012059934580569762,
+              "detector_center": [
+                154.43878173828125,
+                69.76066589355469
+              ]
+            },
+            {
+              "slot": 62219,
+              "seed": 220500,
+              "provenance": 2,
+              "camera_depth": 12.819392983822386,
+              "untransmitted_hi_sum": 0.023828763857342648,
+              "terminal_lower_sum": 0.01872630478403747,
+              "detector_center": [
+                154.25559997558594,
+                70.44524383544922
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            0.7435275797783361,
+            0.8988616777945656,
+            1.0318761045729699
+          ],
+          "point_contribution_lower_area_RGB": [
+            0.6176837704974474,
+            0.6803581409630256,
+            0.7397916657597617
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 50160,
+              "seed": 208441,
+              "provenance": 2,
+              "camera_depth": 11.8664959043695,
+              "untransmitted_hi_sum": 0.023776917088681744,
+              "terminal_lower_sum": 0.023776917088681744,
+              "detector_center": [
+                110.02598571777344,
+                62.78462219238281
+              ]
+            },
+            {
+              "slot": 42572,
+              "seed": 200853,
+              "provenance": 2,
+              "camera_depth": 11.939864127318579,
+              "untransmitted_hi_sum": 0.021839574129887483,
+              "terminal_lower_sum": 0.021839574129887483,
+              "detector_center": [
+                107.62654876708984,
+                63.751976013183594
+              ]
+            },
+            {
+              "slot": 52054,
+              "seed": 210335,
+              "provenance": 2,
+              "camera_depth": 12.958718351456241,
+              "untransmitted_hi_sum": 0.02103001868306722,
+              "terminal_lower_sum": 0.013259277199998537,
+              "detector_center": [
+                144.87181091308594,
+                66.63860321044922
+              ]
+            },
+            {
+              "slot": 55269,
+              "seed": 213550,
+              "provenance": 2,
+              "camera_depth": 14.029019615081573,
+              "untransmitted_hi_sum": 0.0208487278615718,
+              "terminal_lower_sum": 0.009761822070158683,
+              "detector_center": [
+                150.69874572753906,
+                69.57230377197266
+              ]
+            },
+            {
+              "slot": 49080,
+              "seed": 207361,
+              "provenance": 2,
+              "camera_depth": 12.067659986279466,
+              "untransmitted_hi_sum": 0.02009055358947772,
+              "terminal_lower_sum": 0.02009055358947772,
+              "detector_center": [
+                105.49283599853516,
+                63.57538604736328
+              ]
+            },
+            {
+              "slot": 45667,
+              "seed": 203948,
+              "provenance": 2,
+              "camera_depth": 13.715807711425121,
+              "untransmitted_hi_sum": 0.018869390426640573,
+              "terminal_lower_sum": 0.011865360697683236,
+              "detector_center": [
+                147.2405242919922,
+                68.5414810180664
+              ]
+            },
+            {
+              "slot": 49071,
+              "seed": 207352,
+              "provenance": 2,
+              "camera_depth": 13.406295079137436,
+              "untransmitted_hi_sum": 0.018803520891943648,
+              "terminal_lower_sum": 0.017892225262040207,
+              "detector_center": [
+                144.9220428466797,
+                67.60836029052734
+              ]
+            },
+            {
+              "slot": 57172,
+              "seed": 215453,
+              "provenance": 2,
+              "camera_depth": 12.147163316236252,
+              "untransmitted_hi_sum": 0.018797775252549623,
+              "terminal_lower_sum": 0.018797775252549623,
+              "detector_center": [
+                104.23941040039062,
+                63.77442932128906
+              ]
+            }
+          ]
+        },
+        {
+          "point_contribution_upper_area_RGB": [
+            0.5466848629255602,
+            0.6713183744458967,
+            0.7776548722068463
+          ],
+          "point_contribution_lower_area_RGB": [
+            0.45795158373746947,
+            0.5144731400919766,
+            0.5647972061675127
+          ],
+          "top_by_unattenuated_bound": [
+            {
+              "slot": 42572,
+              "seed": 200853,
+              "provenance": 2,
+              "camera_depth": 13.45900545285349,
+              "untransmitted_hi_sum": 0.02280454132036918,
+              "terminal_lower_sum": 0.02280454132036918,
+              "detector_center": [
+                110.5650634765625,
+                63.407779693603516
+              ]
+            },
+            {
+              "slot": 57172,
+              "seed": 215453,
+              "provenance": 2,
+              "camera_depth": 13.659983968822104,
+              "untransmitted_hi_sum": 0.021981722812058225,
+              "terminal_lower_sum": 0.021981722812058225,
+              "detector_center": [
+                107.42609405517578,
+                63.482749938964844
+              ]
+            },
+            {
+              "slot": 50160,
+              "seed": 208441,
+              "provenance": 2,
+              "camera_depth": 13.392763495106522,
+              "untransmitted_hi_sum": 0.02155241285203962,
+              "terminal_lower_sum": 0.02155241285203962,
+              "detector_center": [
+                112.7577133178711,
+                62.531986236572266
+              ]
+            },
+            {
+              "slot": 49080,
+              "seed": 207361,
+              "provenance": 2,
+              "camera_depth": 13.583433493252272,
+              "untransmitted_hi_sum": 0.017021985091666327,
+              "terminal_lower_sum": 0.017021985091666327,
+              "detector_center": [
+                108.59200286865234,
+                63.28357696533203
+              ]
+            },
+            {
+              "slot": 58273,
+              "seed": 216554,
+              "provenance": 2,
+              "camera_depth": 15.187072574773595,
+              "untransmitted_hi_sum": 0.01631844528574072,
+              "terminal_lower_sum": 0.013485130276008034,
+              "detector_center": [
+                144.552978515625,
+                68.71009063720703
+              ]
+            },
+            {
+              "slot": 48746,
+              "seed": 207027,
+              "provenance": 2,
+              "camera_depth": 15.62017782708432,
+              "untransmitted_hi_sum": 0.015962449062963915,
+              "terminal_lower_sum": 0.008318987373292033,
+              "detector_center": [
+                149.3633575439453,
+                69.51824188232422
+              ]
+            },
+            {
+              "slot": 50159,
+              "seed": 208440,
+              "provenance": 2,
+              "camera_depth": 15.728574822510808,
+              "untransmitted_hi_sum": 0.01591341497014461,
+              "terminal_lower_sum": 0.015268839775951332,
+              "detector_center": [
+                148.49537658691406,
+                70.41815948486328
+              ]
+            },
+            {
+              "slot": 45667,
+              "seed": 203948,
+              "provenance": 2,
+              "camera_depth": 15.293402603367952,
+              "untransmitted_hi_sum": 0.015031276463144611,
+              "terminal_lower_sum": 0.009503042279854762,
+              "detector_center": [
+                145.80140686035156,
+                68.5645751953125
+              ]
+            }
+          ]
+        }
+      ],
+      "true_overflow_tiles_per_pose": [
+        [
+          70
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          70,
+          71
+        ]
+      ]
+    }
+  ],
+  "historical_near_geometry_checks": [
+    {
+      "frame": 33,
+      "common_strict_pixels": 34304,
+      "stock_image_words_exact": true,
+      "membership": {
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 5718
+      },
+      "observer_exact": true
+    },
+    {
+      "frame": 34,
+      "common_strict_pixels": 34560,
+      "stock_image_words_exact": true,
+      "membership": {
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 6946
+      },
+      "observer_exact": true
+    },
+    {
+      "frame": 55,
+      "common_strict_pixels": 34560,
+      "stock_image_words_exact": true,
+      "membership": {
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 6946
+      },
+      "observer_exact": true
+    },
+    {
+      "frame": 56,
+      "common_strict_pixels": 34304,
+      "stock_image_words_exact": true,
+      "membership": {
+        "matching_lists": true,
+        "matching_records": true,
+        "fields": {
+          "splats": true,
+          "residuals": true,
+          "weights": true,
+          "projected": true,
+          "bounds": true
+        },
+        "stable_slots": 5718
+      },
+      "observer_exact": true
+    }
+  ]
+}
