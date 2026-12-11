@@ -1,0 +1,62 @@
+{
+  "off__emitters": {
+    "transmission": {
+      "outside_changed_pixels": 11,
+      "outside_changed_tiles": [
+        70
+      ],
+      "maximum_absolute_change": 0.0014691687774757156,
+      "fixed_annular_sample_nonzero_counts": [
+        0,
+        0,
+        0
+      ],
+      "fixed_annular_sample_maximum_absolute": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "emission": {
+      "outside_changed_pixels": 11,
+      "outside_changed_tiles": [
+        70
+      ],
+      "maximum_absolute_change": 6.467504501342773,
+      "fixed_annular_sample_nonzero_counts": [
+        0
+      ],
+      "fixed_annular_sample_maximum_absolute": [
+        0.0
+      ]
+    }
+  },
+  "dust-only__combined": {
+    "transmission": {
+      "outside_changed_pixels": 0,
+      "outside_changed_tiles": [],
+      "maximum_absolute_change": 0.0,
+      "fixed_annular_sample_nonzero_counts": [
+        0,
+        0,
+        0
+      ],
+      "fixed_annular_sample_maximum_absolute": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "emission": {
+      "outside_changed_pixels": 0,
+      "outside_changed_tiles": [],
+      "maximum_absolute_change": 0.0,
+      "fixed_annular_sample_nonzero_counts": [
+        0
+      ],
+      "fixed_annular_sample_maximum_absolute": [
+        0.0
+      ]
+    }
+  }
+}

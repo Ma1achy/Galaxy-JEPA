@@ -102,6 +102,8 @@ Target: 60 FPS (`≤ 16.67 ms`) at `1920×1080` on Apple Silicon MacBook Chrome/
 
 ### Iteration 16 diagnostic checkpoint
 
+[EXP-0295](research/experiments/EXP-0295/README.md) measures signed flux redistribution in the native images and a corresponding direction in a fixed macro-only emission–absorption witness. [EXP-0296](research/experiments/EXP-0296/README.md) separates the dust-driven inner midpoint inversion from an emitter-sensitive outer trough. The fixed central collar remains masked under the native pressure control. These diagnostics do not promote a physical or rendering model.
+
 [EXP-0294](research/experiments/EXP-0294/README.md) weakens native dark arcs by moving only gas-derived dust. Fixed intrinsic budgets coexist with 6–8% lower measured flux outside tile pressure. A central collar and inter-ring phase reversal persist. [EXP-0290](research/experiments/EXP-0290/EXECUTION.md) stages but rejects the ESO cutout on the fixed spatial gate. [EXP-0293](research/experiments/EXP-0293/README.md) identifies qualified nominal DEV ALMA footprints. Scientific admission and renderer acceptance remain pending.
 
 [EXP-0291](research/experiments/EXP-0291/README.md) locates six repeated native dark arcs at the exact initial gas radii in a pinned Antennae analogue. The pressure replay leaves the masked diagnostics exact. Gas-derived dust placement is a source-level candidate for controlled ablation. The isolated gas-sheet rerender remains pending.

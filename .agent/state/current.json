@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0296",
+  "experiment": "EXP-0297",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -3127,25 +3127,25 @@
     {
       "id": "explain-native-dust-placement-flux-redistribution",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "render-held-gas-sheet-opacity-controls"
       ],
       "action": "Assess the masked flux reduction under fixed intrinsic budgets using controlled transport cases.",
       "artifacts": [
-        "docs/research/experiments/EXP-0294/README.md"
+        "docs/research/experiments/EXP-0295/README.md"
       ]
     },
     {
       "id": "render-held-gas-sheet-emitter-factorial",
       "role": "implementation",
-      "status": "pending",
+      "status": "done",
       "after": [
         "render-held-gas-sheet-opacity-controls"
       ],
       "action": "Isolate moving emitters with exact legacy dust. Include central collar and signed inter-ring inversion alongside RMS.",
       "artifacts": [
-        "docs/research/experiments/EXP-0294/README.md"
+        "docs/research/experiments/EXP-0296/README.md"
       ]
     },
     {
@@ -3158,6 +3158,30 @@
       "action": "Independently review exact small North object header qualification. Confirm physical WCS and original scope before any scientific use.",
       "artifacts": [
         "docs/research/experiments/EXP-0293/README.md"
+      ]
+    },
+    {
+      "id": "recover-fixed-native-collar-coverage",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "render-held-gas-sheet-emitter-factorial"
+      ],
+      "action": "Prepare higher-resolution fixed-scene geometry preserving physical collar windows and compare protected-free paired controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0296/README.md"
+      ]
+    },
+    {
+      "id": "separate-native-macro-and-point-source-positions",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "render-held-gas-sheet-emitter-factorial"
+      ],
+      "action": "Isolate gas-linked emitter macro and camera-base positions under fixed dust with exact controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0296/README.md"
       ]
     }
   ]

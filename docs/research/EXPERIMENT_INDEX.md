@@ -294,6 +294,8 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0292 | Add optional native compilation to the shader validator. | Catches the archived reserved identifier, passes its repaired control and all 15 current modules. [Report](experiments/EXP-0292/README.md) |
 | EXP-0293 | ALMA Antennae moment-map eligibility preflight. | Two public compact CO mosaic footprints pass the frozen nominal DEV geometry. Signed FITS coverage is pending. [Report](experiments/EXP-0293/README.md) |
 | EXP-0294 | Native gas-sheet dust-only and combined position replay. | Dust-only weakens the aligned arcs, with a 6–8% loss of measured flux and a residual central collar. [Report](experiments/EXP-0294/README.md) |
+| EXP-0295 | Optical flux redistribution on held macro rays. | A projected dust-column move explains the sign in the smooth macro-only proxy. Native source ordering remains open. [Report](experiments/EXP-0295/README.md) |
+| EXP-0296 | Native dust and emitter position factorial. | Dust drives the midpoint inversion and emitter relocation deepens the outer trough. The fixed central collar remains masked. [Report](experiments/EXP-0296/README.md) |
 
 ## Other negative or invalid results from the takeover
 

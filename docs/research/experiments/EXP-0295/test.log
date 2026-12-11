@@ -1,0 +1,8 @@
+test_mixed_gaussian_reproduces_same_cloud_slab_and_thin_limit (test_attribution.TransportTests.test_mixed_gaussian_reproduces_same_cloud_slab_and_thin_limit) ... ok
+test_native_mask_and_partition_remain_exact (test_attribution.TransportTests.test_native_mask_and_partition_remain_exact) ... ok
+test_observer_on_positive_z_sees_dust_half_column_at_the_point (test_attribution.TransportTests.test_observer_on_positive_z_sees_dust_half_column_at_the_point) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.059s
+
+OK

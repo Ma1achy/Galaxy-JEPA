@@ -1,0 +1,36 @@
+web/src/photometric/types.ts: OK
+web/src/photometric/renderer.ts: OK
+web/src/photometric/sim/merger-sim.ts: OK
+web/src/photometric/subsystems/camera-starfield.ts: OK
+web/src/photometric/subsystems/fractal-dust.ts: OK
+web/src/photometric/subsystems/hii-nebulae.ts: OK
+web/src/photometric/subsystems/star-clusters.ts: OK
+web/dist/index.html: OK
+web/dist/assets/index-w02GGozB.js: OK
+web/dist/assets/lod-worker-QdFInCBC.js: OK
+web/src/shaders/photometric/auto-exposure-hist.wgsl: OK
+web/src/shaders/photometric/bake-turbulence-3d.wgsl: OK
+web/src/shaders/photometric/bilateral-godrays.wgsl: OK
+web/src/shaders/photometric/inherited-overflow-observer.wgsl: OK
+web/src/shaders/photometric/inherited-overflow-replay.wgsl: OK
+web/src/shaders/photometric/inherited-tile-overlap.wgsl: OK
+web/src/shaders/photometric/precompute-splat-lighting.wgsl: OK
+web/src/shaders/photometric/resolve-ext-volume.wgsl: OK
+web/src/shaders/photometric/sky-and-lensing.wgsl: OK
+web/src/shaders/photometric/specials/splats-to-samples.wgsl: OK
+web/src/shaders/photometric/splat-ext-volume.wgsl: OK
+web/src/shaders/photometric/splat-lod.wgsl: OK
+web/src/shaders/photometric/splat-types.wgsl: OK
+web/src/shaders/photometric/tile-cull-count.wgsl: OK
+web/src/shaders/photometric/tile-prefix-scatter.wgsl: OK
+web/src/shaders/photometric/tile-radiative-raster.wgsl: OK
+web/src/shaders/photometric/tile-sort.wgsl: OK
+web/src/shaders/photometric/volumetric-godrays.wgsl: OK
+off 9cff86bdf434a6049bc52e3579a6ba530ab40550675d6d2a1d6c9782f91011ea 41,71,713
+emitters 28def135996b81084863cd44e511b995fe930b75b8a8d010d8d3b7ac02415fdc 41,69,71
+dust-only c281b9fafc462d41629f9505434f153f1bfa0640aba709a6d3cd4ebe9cc4c60c 41,69,71,713
+combined 63697e5a885788676bee1f18819758ca8cdc72b6272bab70808dbbbbda50f8d1 41,69,71
+combined-repeat 8e4cd94479c2eb95a0a012915baad0abc6b792f6f90fa4a6315d86fc492c2922 41,69,71
+dust-only-repeat 3db170c5824bc61447b67162470c91adddbd1085646b43142537117560dc3971 41,69,71,713
+emitters-repeat abfd04147300ef8ae1d409685b01be3cc70b5103cdc08649a2c41355372f0761 41,69,71
+restore bea267b676319d06e1edf25de35653353cfb78a871d9a6be1c4baffb4c1ef8fd 41,71,713
