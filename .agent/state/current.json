@@ -4,7 +4,7 @@
   "workflow": "optimisation",
   "step": "select-hypothesis",
   "baseline_commit": "37d8abbf4a1469e869b31002a9cc1ce6476d3344",
-  "experiment": "EXP-0250",
+  "experiment": "EXP-0257",
   "tasks": [
     {
       "id": "render-merger-continuity",
@@ -2557,49 +2557,129 @@
     {
       "id": "test-opacity-overlap-budget",
       "role": "radiative-transfer",
-      "status": "pending",
+      "status": "done",
       "after": [
         "test-multiveil-oblique-prefix"
       ],
       "action": "Preregister an ROI-independent score and report exact prefix accuracy, opacity ownership and operation budget on new multi-veil scenes.",
       "artifacts": [
-        "docs/research/experiments/EXP-0245/README.md"
+        "docs/research/experiments/EXP-0248/README.md"
       ]
     },
     {
       "id": "expose-overflow-validation-debug-status",
       "role": "architecture-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "quantify-overflow-production-fallback"
       ],
       "action": "Isolate an opt-in status for applied, rejected and empty repair with no forced waits or readback in default mode. Begin with exact host and ownership checks.",
       "artifacts": [
-        "docs/research/experiments/EXP-0243/REVIEW.md"
+        "docs/research/experiments/EXP-0249/README.md"
       ]
     },
     {
       "id": "integrate-opt-in-short-sort-native",
       "role": "gpu-performance",
-      "status": "pending",
+      "status": "done",
       "after": [
         "time-exact-short-tile-sort-native"
       ],
       "action": "Isolate the live renderer wide-ABI option and test unchanged sorted/raster outputs, resize, ability to disable, dense workloads and full-frame behavior.",
       "artifacts": [
-        "docs/research/experiments/EXP-0247/README.md"
+        "docs/research/experiments/EXP-0250/README.md"
       ]
     },
     {
       "id": "validate-resolved-source-resolution",
       "role": "astrophysics-critic",
-      "status": "pending",
+      "status": "done",
       "after": [
         "validate-multibeam-stellar-attribution"
       ],
       "action": "Find already admitted calibrated inputs supporting smaller physical beams, or separate 13/26/52 pc resolution and observable equivalence using new manufactured controls.",
       "artifacts": [
-        "docs/research/experiments/EXP-0246/README.md"
+        "docs/research/experiments/EXP-0251/README.md"
+      ]
+    },
+    {
+      "id": "verify-merger-integer-snapshot-clock",
+      "role": "implementation",
+      "status": "done",
+      "after": [],
+      "action": "Compare legacy playback and two narrow fixes against the recorded integration schedule. Preserve endpoint state and physical timestep.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0252/README.md"
+      ]
+    },
+    {
+      "id": "audit-merger-dense-gas-neighbor-coverage",
+      "role": "astrophysics-critic",
+      "status": "done",
+      "after": [],
+      "action": "Quantify in-radius gas pairs omitted by the fixed chain guard and independently enumerate accepted geometry.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0255/README.md"
+      ]
+    },
+    {
+      "id": "test-sparse-monotone-finite-opacity-prefix",
+      "role": "radiative-transfer",
+      "status": "pending",
+      "after": [
+        "test-opacity-overlap-budget"
+      ],
+      "action": "Preregister compact monotone prefix representations and compare precision and memory while preserving held transport accuracy.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0248/README.md"
+      ]
+    },
+    {
+      "id": "validate-native-overflow-status",
+      "role": "gpu-performance",
+      "status": "pending",
+      "after": [
+        "expose-overflow-validation-debug-status"
+      ],
+      "action": "Exercise exact no-pressure, committed and legal rejected outcomes on the clean stacked candidate and verify explicit readback timing scope.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0249/README.md"
+      ]
+    },
+    {
+      "id": "test-merger-dense-gas-exact-cpu-index",
+      "role": "astrophysics-critic",
+      "status": "pending",
+      "after": [
+        "audit-merger-dense-gas-neighbor-coverage"
+      ],
+      "action": "Skip out-of-range records while preserving the complete reference visitation order and physical outputs. Compare runtime under dense and sparse controls.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0255/README.md"
+      ]
+    },
+    {
+      "id": "validate-native-merger-playback-continuity",
+      "role": "implementation",
+      "status": "pending",
+      "after": [
+        "verify-merger-integer-snapshot-clock"
+      ],
+      "action": "Prepare an isolated exact renderer comparison at timeline anchors and around shortened stored strides. Compare native temporal image motion and frozen limits.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0252/README.md"
+      ]
+    },
+    {
+      "id": "audit-merger-observational-calibration",
+      "role": "observation-acquisition",
+      "status": "pending",
+      "after": [
+        "audit-merger-dense-gas-neighbor-coverage"
+      ],
+      "action": "Audit real admitted controls for merger tail, bridge and nucleus structures, identifying calibrated observables and safe metadata-only inputs.",
+      "artifacts": [
+        "docs/research/experiments/EXP-0255/README.md"
       ]
     }
   ]

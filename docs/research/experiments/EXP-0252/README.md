@@ -1,0 +1,18 @@
+# EXP-0252 · Merger playback follows stored integration steps
+
+The inherited Iteration 16 merger maps playback onto evenly spaced snapshot indices. On both sides of its preset anchor, the final saved stride is often shorter than preceding strides. The current implementation also freezes an interval of width 0.002 in the timeline coordinate around the preset. Both conditions distort the motion of the existing physical scene during playback.
+
+The isolated correction stores each existing integer snapshot step in the already cached trajectory. It maps the user timeline piecewise to integration step, finds the adjoining stored pair by binary search, and uses step-distance interpolation. It changes playback only. The internal integrator, tracer grids, velocity kicks, phase-sheet/dust model and snapshot schedule remain the same. The preset anchor at timeline time 10 maps to the selected stored snapshot, which was quantized by an integration step during cache construction. Motion can change velocity at a linear interpolation knot and because the pre- and post-preset timeline scales differ. The claim is positional continuity and correct playback clock against the stored numerical model.
+
+## Results
+
+- Across four fixed presets, stock core errors against the step-distance oracle peak between 0.02243 and 0.14992 framed model units. Removing the no-motion interval alone removes both discontinuities while leaving these interior core errors unchanged. The stored-step candidate's maximum core error across the preregistered samples is 3.79e−15 framed units. The Antennae analogue's terminal pre-preset interval is two steps after a five-step stride. Its stock midpoint error is 0.03279 framed units. The one-step last interval in the minor analogue follows a two-step stride and has stock midpoint error 0.01265.
+- At a symmetric offset of 1e−6 timeline units on either side of the old 9.999 and 10.001 boundaries, stock core differences span 0.000306–0.001614 framed units. The candidate differences span 1.17e−6 to 3.22e−6 and shrink with the probe interval, as expected for finite motion.
+- The independent reviewer checked all 362 stored frames against interpolation at the physical-step-derived playback coordinate. Maximum single core-coordinate error is 3.36e−15 framed units. Node deep strict comparison of the complete public state reproduces all four scenarios at the three endpoints and at out-of-range, infinite, signed-zero, absent and NaN controls. The oracle comparison covers core position. The endpoint identity includes exposed stellar, gas, shock and luminosity sampling metadata.
+- Candidate TypeScript checks, 65 unit tests and the production build passed on the isolated copy of the inherited web tree. The first setup attempt lacked the copied offline donor helper. With the matching tool directory restored, typecheck and tests pass.
+
+These checks justify preparing native playback and projected continuity tests around the same physical intervals. They establish neither whole-encounter gas validity nor visual improvements. The inherited solver tree is larger than the tracked renderer at the fixture revision. Keep the candidate patch anchored to its source hashes and separate from unrelated inherited changes until an independently reviewed live integration is eligible.
+
+## Replay
+
+Run `sh replay.sh /path/to/rosse-worktree` against the checksummed inherited inputs in `source.sha256`. The CPU replay derives the two control arms and corrected arm in temporary copies and compares both recorded outputs byte for byte. No WebGPU, astronomical inputs or protected data were used.

@@ -1,0 +1,40 @@
+{
+  "science_pixels_accessed": false,
+  "eligible": false,
+  "source_sha256": {
+    "EXP-0060/sings_analysis_provenance.json": "da9f7cc2482bbc629178984e0096e85d36d196c91fa1af8efca7321054b1a735",
+    "EXP-0160/archive.json": "733adef5c38e0617216385d2087c0f4672f4388e1650cfe420c6b155ac252bb5",
+    "EXP-0242/report.json": "d69d888e6132c98105f4db5c7e56130b3caabf7d7c002fbc5d239aa918b441e5",
+    "EXP-0141/headers.json": "445fecdeb916d961757931953b7dd5f2d064909026d08d78ab23cc0abc15f477",
+    "EXP-0051/protocol.md": "2b9039a14fe1f193c6a0f92740bc8b44f68cbfae9a40eac902f359b100a72164",
+    "EXP-0160/F814W.header": "875ff3d0c2870d8241c39838690b7065f72a2cc1abc5b6ce642ed663e027136e"
+  },
+  "sings_I": {
+    "distance_mpc": 8.58,
+    "I_empirical_median_FWHM_arcsec": 1.5530907003183276,
+    "I_empirical_median_FWHM_pc": 64.60393535467148,
+    "blocker": "native calibrated scene too broad for 26 pc"
+  },
+  "legus_M51_F814W": {
+    "filename": "https://archive.stsci.edu/hlsps/legus/mosaics/ngc5194_ngc5195/hlsp_legus_hst_acs_ngc5194-ngc5195-mosaic_f814w_v1_sci.fits",
+    "native_product_sampling_arcsec": 0.0396209481905052,
+    "scaled_sampling_pc_at_comparison_distance": 1.6481131302025989,
+    "distance_mpc_comparison": 8.58,
+    "native_WCS_name": "DRZWCS",
+    "blocker": "admitted metadata and separate catalogue only; specific mosaic scene pixels and local post-drizzle ePSF not admitted"
+  },
+  "phat_M31_F814W": {
+    "nominal_sampling_arcsec": 0.05,
+    "receipt": "modea_hst_m31_phat_dev_p0",
+    "blocker": "resampled HiPS floats lack usable detector ePSF, chip/exposure provenance and validity weights for this test"
+  },
+  "FEAST_M51_JWST": {
+    "F187N_native_output_pixel_arcsec": 0.031223683197817705,
+    "physical_pixel_pc_at_comparison_distance": 1.298811982090363,
+    "blocker": "known nominal image scale but exact local ePSF for released resampled images unmeasured; line and NIR diagnostics are not stellar F814W"
+  },
+  "ACS_F814W_library": {
+    "instrument_sampling_arcsec": 0.05,
+    "blocker": "native detector templates lack independent corresponding calibrated science scene/camera metadata for this test"
+  }
+}

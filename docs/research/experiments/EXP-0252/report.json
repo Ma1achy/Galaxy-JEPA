@@ -1,0 +1,421 @@
+{
+  "experiment": "EXP-0252",
+  "rows": [
+    {
+      "name": "Merger: long tails",
+      "seed": 4038,
+      "chosen": 247,
+      "total": 526,
+      "terminal": [
+        {
+          "atStep": 247,
+          "stride": 2,
+          "priorStride": 5,
+          "midpoint": 246
+        },
+        {
+          "atStep": 526,
+          "stride": 7,
+          "priorStride": 8,
+          "midpoint": 522.5
+        }
+      ],
+      "metrics": {
+        "stock": {
+          "maxCoreError": 0.1499168770144973,
+          "terminalCoreErrors": [
+            0.03278571120682965,
+            0.00006914223315264744
+          ],
+          "discontinuities": [
+            [
+              0.0006059780772035697,
+              0.0005563980527048934,
+              0.0005514400502542509
+            ],
+            [
+              0.0013572126126385727,
+              0.001246167944331415,
+              0.0012350634775003559
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0,
+            0
+          ]
+        },
+        "gateOnly": {
+          "maxCoreError": 0.1499168770144973,
+          "terminalCoreErrors": [
+            0.03278571120682965,
+            0.00006914223315264744
+          ],
+          "discontinuities": [
+            [
+              0.00011017783221947648,
+              0.000011017783221440093,
+              0.000001101778320983517
+            ],
+            [
+              0.00024676592957033095,
+              0.000024676592956134137,
+              0.0000024676592938933844
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0.5508891610284024,
+            1.2338296478064261
+          ]
+        },
+        "candidate": {
+          "maxCoreError": 1.3235655924111316e-15,
+          "terminalCoreErrors": [
+            0,
+            0
+          ],
+          "discontinuities": [
+            [
+              0.0002721392455807707,
+              0.000027213924556647765,
+              0.0000027213924524627147
+            ],
+            [
+              0.00024588462267889904,
+              0.000024588462266635814,
+              0.0000024588462237978937
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            1.3606962277543027,
+            1.2294231133283504
+          ]
+        }
+      },
+      "refEndpoints": [
+        "ed0e6a49387b818a0f020c4c57ee9699f991dbbd3a7ea915e4cdcd37d51801e8",
+        "94d4e2f42c682f5a39791b1a3a7e51a699dd84739baaf68dec41e2f7ff4b190a",
+        "70c164fe1684175eb1b5a8508d23f1bb9115efa15d0b2678144009bec9d4a553"
+      ],
+      "tracers": 3744,
+      "gas": 800
+    },
+    {
+      "name": "Merger: the Mice",
+      "seed": 4676,
+      "chosen": 208,
+      "total": 487,
+      "terminal": [
+        {
+          "atStep": 208,
+          "stride": 4,
+          "priorStride": 4,
+          "midpoint": 206
+        },
+        {
+          "atStep": 487,
+          "stride": 7,
+          "priorStride": 8,
+          "midpoint": 483.5
+        }
+      ],
+      "metrics": {
+        "stock": {
+          "maxCoreError": 0.02243168549937467,
+          "terminalCoreErrors": [
+            9.036560719766055e-16,
+            0.001513420791809973
+          ],
+          "discontinuities": [
+            [
+              0.0007328750424923237,
+              0.0006729125390159003,
+              0.0006669162886673413
+            ],
+            [
+              0.0006472755693575806,
+              0.0005943166591373021,
+              0.0005890207681151397
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0,
+            0
+          ]
+        },
+        "gateOnly": {
+          "maxCoreError": 0.02243168549937467,
+          "terminalCoreErrors": [
+            9.036560719766055e-16,
+            0.001513420791809973
+          ],
+          "discontinuities": [
+            [
+              0.0001332500077264551,
+              0.000013325000772665767,
+              0.0000013325000755335237
+            ],
+            [
+              0.00011768646715581686,
+              0.000011768646715161425,
+              0.0000011768646708624657
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0.6662500385776091,
+            0.5884323357647667
+          ]
+        },
+        "candidate": {
+          "maxCoreError": 2.8487011801292984e-15,
+          "terminalCoreErrors": [
+            9.036560719766055e-16,
+            0
+          ],
+          "discontinuities": [
+            [
+              0.0001332500077264551,
+              0.000013325000772665767,
+              0.0000013325000755335237
+            ],
+            [
+              0.00011726615834424371,
+              0.000011726615833753187,
+              0.0000011726615819393658
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0.6662500385776091,
+            0.586330791692423
+          ]
+        }
+      },
+      "refEndpoints": [
+        "c5f8a17af98f841db957d0a91f6049ac316b95380929adc33695cd734e1ac0f8",
+        "ed6393a3028b61912145f524214d01e8302acdfe257967933efe0ed13291baad",
+        "3f6b0eb21cf6b78db23425bc5321e92a735cea9d8761f5257d7ff8ca5e12d2e3"
+      ],
+      "tracers": 3744,
+      "gas": 800
+    },
+    {
+      "name": "Merger: minor, a stream",
+      "seed": 5194,
+      "chosen": 119,
+      "total": 398,
+      "terminal": [
+        {
+          "atStep": 119,
+          "stride": 1,
+          "priorStride": 2,
+          "midpoint": 118.5
+        },
+        {
+          "atStep": 398,
+          "stride": 7,
+          "priorStride": 8,
+          "midpoint": 394.5
+        }
+      ],
+      "metrics": {
+        "stock": {
+          "maxCoreError": 0.05801384356252028,
+          "terminalCoreErrors": [
+            0.012649554923441097,
+            0.028581649488398555
+          ],
+          "discontinuities": [
+            [
+              0.0003367783198939989,
+              0.0003092237300840348,
+              0.0003064682711030978
+            ],
+            [
+              0.0010766369541141446,
+              0.0009885484760500493,
+              0.0009797396282433131
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0,
+            0
+          ]
+        },
+        "gateOnly": {
+          "maxCoreError": 0.05801384356252028,
+          "terminalCoreErrors": [
+            0.012649554923441097,
+            0.028581649488398555
+          ],
+          "discontinuities": [
+            [
+              0.00006123242179916873,
+              0.000006123242179708257,
+              6.123242175467619e-7
+            ],
+            [
+              0.00019575217347505812,
+              0.00001957521734676764,
+              0.0000019575217332769182
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0.3061621089887766,
+            0.9787608673359885
+          ]
+        },
+        "candidate": {
+          "maxCoreError": 3.782658315104674e-15,
+          "terminalCoreErrors": [
+            0,
+            0
+          ],
+          "discontinuities": [
+            [
+              0.000121444303234637,
+              0.000012144430323243836,
+              0.0000012144430306044933
+            ],
+            [
+              0.0001950530585697239,
+              0.000019505305856586244,
+              0.0000019505305840000866
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0.6072215160947031,
+            0.9752652927934098
+          ]
+        }
+      },
+      "refEndpoints": [
+        "e43d81a00387043495732418dd5c6db6570690a8a38bc1d6e6b450f07fe6bad5",
+        "93e774e9a5244ae0c9543551cc7a0fb5258e964ae30a2c2705675ba0926f91c3",
+        "4c10ff1d764a91b9c2d3e10cc9411873fc6de7903c66abc1a1059d1e07fea3e8"
+      ],
+      "tracers": 3744,
+      "gas": 800
+    },
+    {
+      "name": "Merger: dry (two ellipticals)",
+      "seed": 6166,
+      "chosen": 167,
+      "total": 446,
+      "terminal": [
+        {
+          "atStep": 167,
+          "stride": 2,
+          "priorStride": 3,
+          "midpoint": 166
+        },
+        {
+          "atStep": 446,
+          "stride": 7,
+          "priorStride": 8,
+          "midpoint": 442.5
+        }
+      ],
+      "metrics": {
+        "stock": {
+          "maxCoreError": 0.05155237778130388,
+          "terminalCoreErrors": [
+            0.02472099629006448,
+            0.00002378511375047901
+          ],
+          "discontinuities": [
+            [
+              0.0009247630292179271,
+              0.0008491005995546466,
+              0.000841534356587364
+            ],
+            [
+              0.0017740675105003053,
+              0.0016289165323681214,
+              0.0016144014345543663
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0,
+            0
+          ]
+        },
+        "gateOnly": {
+          "maxCoreError": 0.05155237778130388,
+          "terminalCoreErrors": [
+            0.02472099629006448,
+            0.00002378511375047901
+          ],
+          "discontinuities": [
+            [
+              0.00016813873258527084,
+              0.000016813873257620566,
+              0.0000016813873241862772
+            ],
+            [
+              0.00032255772918136504,
+              0.00003225577291697295,
+              0.0000032255772894472666
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            0.8406936628328602,
+            1.6127886458485483
+          ]
+        },
+        "candidate": {
+          "maxCoreError": 2.118443286097397e-15,
+          "terminalCoreErrors": [
+            2.118443286097397e-15,
+            0
+          ],
+          "discontinuities": [
+            [
+              0.00025070686019474715,
+              0.000025070686020154873,
+              0.00000250706859823528
+            ],
+            [
+              0.00032140573729138775,
+              0.00003214057372729578,
+              0.000003214057369050915
+            ]
+          ],
+          "exactEndpoints": true,
+          "nanIsPreset": true,
+          "leftAndRightSpeed": [
+            1.2535343007936408,
+            1.6070286863677443
+          ]
+        }
+      },
+      "refEndpoints": [
+        "df6af6efef7a7824d5d40867dd8ed5ec3cf39f5548ca440542dd3d54f6689614",
+        "d16d81fde14e5fc241604e14c6e9397805b01c768b48a885ff4c07954ea45688",
+        "95e2530377225bb33cd2bca80dfd9209ef3bf9473818046b74d1c33dbfeb4757"
+      ],
+      "tracers": 512,
+      "gas": 0
+    }
+  ]
+}

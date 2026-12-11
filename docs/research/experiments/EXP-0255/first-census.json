@@ -1,0 +1,682 @@
+{
+  "solverSourceHash": "682b9a8314d2520431de5b79a3c3d77ae507f556773c8dd3c5d690fe6c5d5267",
+  "presetsSourceHash": "31a850e1d4b37eb26178a5b42950445ba40aec815473209d645b871e687f76c5",
+  "plain": [
+    {
+      "name": "antennae-628",
+      "preset": "antennae_merger",
+      "seed": 628,
+      "wall_ms": 471.768417,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 1.0495285187661647,
+          "hot": 0,
+          "meanShock": 0,
+          "maxDens": 7.211013317108154,
+          "shock": 1,
+          "baryMath": 4.853505827738738e-8,
+          "coreStarHash": "7c35bb05326873055226bf76683a3fd6f6254f85b2ec104f2c2b049f436cf7dc",
+          "gasHash": "4533974c25e7718463d8e8cb577685fa425e6121daff7d680931a7d466ce946c",
+          "stateHash": "b4a11889d65aac8f93f7ae0b0a8ccf2f040201255174c65339dec3d621c64067"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 17.534508371204137,
+          "hot": 771,
+          "meanShock": 7.879212555669365,
+          "maxDens": 136.6537322998047,
+          "shock": 11.717551231384277,
+          "baryMath": 4.865866839849523e-9,
+          "coreStarHash": "0627950de47139b1c2cd978ad93aef7c26f46d5b57376288b318b241321c3b3a",
+          "gasHash": "db2240ce58f40e0c913bb13293552d901740eeaa465f1c706995057098176ef8",
+          "stateHash": "d7a67b55378293126af993e96ba5e0aff4ddd7e2904c8479a77b7a485d365ae0"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 41.50198269799352,
+          "hot": 681,
+          "meanShock": 14.467878211500722,
+          "maxDens": 305.9601135253906,
+          "shock": 13.587656021118164,
+          "baryMath": 1.599274735223194e-12,
+          "coreStarHash": "c5cec8b15bce06656252af059c77d3a55acd3e7c4df99daf9c4715fdf4d29e06",
+          "gasHash": "1276529132452097f84686b0a0c905292e25aea3186984a2869f6287b568b05e",
+          "stateHash": "5207b2e1e56eb22ea0683eaf97ab4d1445f80ebe682039d27334f97d45bf1e5e"
+        }
+      ],
+      "counters": {
+        "maxMissedPerStep": 0
+      }
+    },
+    {
+      "name": "antennae-101",
+      "preset": "antennae_merger",
+      "seed": 101,
+      "wall_ms": 510.79941599999995,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 1.047561687529087,
+          "hot": 0,
+          "meanShock": 0,
+          "maxDens": 7.235586643218994,
+          "shock": 1,
+          "baryMath": 4.853505827738738e-8,
+          "coreStarHash": "3b26432191bbe82511916aef0f5fa3061b6683671301945ff17854a5586b803a",
+          "gasHash": "b48b81d4009649abee1d2d1044d265d26eef347d0e8e8e13efd7cc4c35adfefe",
+          "stateHash": "b8b53da81d0ffba310f7ee010dbff948c4874fba63c6e9ec3646c6cb2bc75dc5"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 16.155498109161854,
+          "hot": 770,
+          "meanShock": 6.393722620372964,
+          "maxDens": 120.97303009033203,
+          "shock": 11.639997482299805,
+          "baryMath": 4.865866839849523e-9,
+          "coreStarHash": "2ead33e4543ff4f9074d1b87de36266ec0a304fb4e5ce6fee600df3cee2ef046",
+          "gasHash": "d654da94b3564ec4bed41063e883778e79f5dd24ef333722a7c7565bea8122df",
+          "stateHash": "cfa30c50be22c70e98882bf87f80d4821a0b23e6cc1df81fa00f4325a96dcaee"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 50.552976154834035,
+          "hot": 673,
+          "meanShock": 20.330441955443273,
+          "maxDens": 272.65655517578125,
+          "shock": 13.248462677001953,
+          "baryMath": 1.599274735223194e-12,
+          "coreStarHash": "23711ea1f13a08e91f9db9c363bfe8f46a3f527de843f4f2481fa072490b6c25",
+          "gasHash": "8dfbd4a0dc49b669539bcb4218d29b6b1d9f75efbae6abebd04bd3889d75d379",
+          "stateHash": "4835d6c5a2ae9a269b5d3d7a341fe696f2731815a023c92590d076d7d773cefe"
+        }
+      ],
+      "counters": {
+        "maxMissedPerStep": 0
+      }
+    },
+    {
+      "name": "mice-628",
+      "preset": "rosse_merger_mice",
+      "seed": 628,
+      "wall_ms": 405.12229100000013,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 0.7877226817607905,
+          "hot": 0,
+          "meanShock": 8.625133341411136e-8,
+          "maxDens": 7.257641983032226,
+          "shock": 1,
+          "baryMath": 1.655788054821461e-8,
+          "coreStarHash": "38e958366829a7ea76931299c2f1ea25bf3d5e0992b1c4a378bfb5c56a18eef4",
+          "gasHash": "f688b9a78f13fb3b586fa23d4e7f55b40777e5dbd96e95862516e847da7ded3d",
+          "stateHash": "fb87bee6aa5e8edce1ad3cf7037775ed7876ca45de239208cb4ad816a57a7ac8"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 5.009302148371935,
+          "hot": 766,
+          "meanShock": 4.918643003045654,
+          "maxDens": 80.23616790771484,
+          "shock": 11.056047439575195,
+          "baryMath": 8.867964660589713e-9,
+          "coreStarHash": "ee9f66c1a3c9fab4d09d58d6ca2211d2f0f8109c78a74ed686ccef87722eff5a",
+          "gasHash": "5413b7148d21ced700885d876f1669ee8ee6a96fd28b39d106d930a0f2463da4",
+          "stateHash": "efc20931a9b5110b3f2a9b9c84ae1af2be5b9b85afbbcd7205ffe6c492f00db9"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 12.233219332695008,
+          "hot": 638,
+          "meanShock": 13.122462869843455,
+          "maxDens": 148.40565490722656,
+          "shock": 12.19583797454834,
+          "baryMath": 2.2166143794994257e-10,
+          "coreStarHash": "3573c0ef1b74f8c514e16677db7e9dfe970ae9638ff8a0af9e490db46de3b4d6",
+          "gasHash": "16712cb07ce6e53b103386f262857dd4aaf189bb74eefd80887cd899d22cadb5",
+          "stateHash": "52ab9398f300bcd7c9678b56175136360a4bae197121a58805b4df80f043fe1f"
+        }
+      ],
+      "counters": {
+        "maxMissedPerStep": 0
+      }
+    },
+    {
+      "name": "minor-628",
+      "preset": "rosse_merger_minor",
+      "seed": 628,
+      "wall_ms": 327.36412500000006,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 1.1607467299699783,
+          "hot": 79,
+          "meanShock": 0.049910661255780725,
+          "maxDens": 10.422266006469727,
+          "shock": 1,
+          "baryMath": 1.0682509096981296e-8,
+          "coreStarHash": "106a9b662873f4e17dd7474cc6c376885bfbcf20ff902e940b8d6a85732ea610",
+          "gasHash": "7445738645cbbb04d435748a654a3ae9743c4f1ae636f8ca97a18afeb978c0b8",
+          "stateHash": "27bfc8364ee83fbd71815c4e8b55eba04afcc142e3790c9af76a6c9e10e196a2"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 6.821732557117939,
+          "hot": 770,
+          "meanShock": 2.8635506930714474,
+          "maxDens": 59.523536682128906,
+          "shock": 9.477686882019043,
+          "baryMath": 6.169784582439819e-9,
+          "coreStarHash": "4b94838ad396a42456220c7c99e531b14d4aa71648469160c43a17210ca4c1d8",
+          "gasHash": "27deefdc695d03bb3d0d5b11bb06a3e4e2a8e6012253a564d42f3769537d5593",
+          "stateHash": "881f07bdd99fcac1c3e0b490abd013e8ba1fdcccb29e6e7642824fd8b5e281a1"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 8.978976666033269,
+          "hot": 665,
+          "meanShock": 2.781432358910261,
+          "maxDens": 174.4930877685547,
+          "shock": 8.231576919555664,
+          "baryMath": 4.41261398672876e-9,
+          "coreStarHash": "7d874bb0ee1d000afdf7895ec324500ebedae1cd64a983c847a9519f8f43213a",
+          "gasHash": "99b0ef6c69e007142667d211a9049ea008c953985b46ac12b73a0ef93440d2c3",
+          "stateHash": "cf45be35cc55f31e2c465b12bc667da9eed28abfec1189d0ea969292b15ea63f"
+        }
+      ],
+      "counters": {
+        "maxMissedPerStep": 0
+      }
+    }
+  ],
+  "stock": [
+    {
+      "name": "antennae-628",
+      "preset": "antennae_merger",
+      "seed": 628,
+      "wall_ms": 590.4037499999997,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 1.0495285187661647,
+          "hot": 0,
+          "meanShock": 0,
+          "maxDens": 7.211013317108154,
+          "shock": 1,
+          "baryMath": 4.853505827738738e-8,
+          "coreStarHash": "7c35bb05326873055226bf76683a3fd6f6254f85b2ec104f2c2b049f436cf7dc",
+          "gasHash": "4533974c25e7718463d8e8cb577685fa425e6121daff7d680931a7d466ce946c",
+          "stateHash": "b4a11889d65aac8f93f7ae0b0a8ccf2f040201255174c65339dec3d621c64067"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 17.534508371204137,
+          "hot": 771,
+          "meanShock": 7.879212555669365,
+          "maxDens": 136.6537322998047,
+          "shock": 11.717551231384277,
+          "baryMath": 4.865866839849523e-9,
+          "coreStarHash": "0627950de47139b1c2cd978ad93aef7c26f46d5b57376288b318b241321c3b3a",
+          "gasHash": "db2240ce58f40e0c913bb13293552d901740eeaa465f1c706995057098176ef8",
+          "stateHash": "d7a67b55378293126af993e96ba5e0aff4ddd7e2904c8479a77b7a485d365ae0"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 41.50198269799352,
+          "hot": 681,
+          "meanShock": 14.467878211500722,
+          "maxDens": 305.9601135253906,
+          "shock": 13.587656021118164,
+          "baryMath": 1.599274735223194e-12,
+          "coreStarHash": "c5cec8b15bce06656252af059c77d3a55acd3e7c4df99daf9c4715fdf4d29e06",
+          "gasHash": "1276529132452097f84686b0a0c905292e25aea3186984a2869f6287b568b05e",
+          "stateHash": "5207b2e1e56eb22ea0683eaf97ab4d1445f80ebe682039d27334f97d45bf1e5e"
+        }
+      ],
+      "counters": {
+        "calls": 263,
+        "stepPairs": 3182543,
+        "missed": 5372987,
+        "missedInter": 2227654,
+        "missedConverging": 2830734,
+        "maxMissedPerStep": 49904,
+        "stepsWithMissed": 263,
+        "prePeriMissed": 243758,
+        "prePeriSameGalMissed": 222310,
+        "capSites": 531963
+      }
+    },
+    {
+      "name": "antennae-101",
+      "preset": "antennae_merger",
+      "seed": 101,
+      "wall_ms": 594.203583,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 1.047561687529087,
+          "hot": 0,
+          "meanShock": 0,
+          "maxDens": 7.235586643218994,
+          "shock": 1,
+          "baryMath": 4.853505827738738e-8,
+          "coreStarHash": "3b26432191bbe82511916aef0f5fa3061b6683671301945ff17854a5586b803a",
+          "gasHash": "b48b81d4009649abee1d2d1044d265d26eef347d0e8e8e13efd7cc4c35adfefe",
+          "stateHash": "b8b53da81d0ffba310f7ee010dbff948c4874fba63c6e9ec3646c6cb2bc75dc5"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 16.155498109161854,
+          "hot": 770,
+          "meanShock": 6.393722620372964,
+          "maxDens": 120.97303009033203,
+          "shock": 11.639997482299805,
+          "baryMath": 4.865866839849523e-9,
+          "coreStarHash": "2ead33e4543ff4f9074d1b87de36266ec0a304fb4e5ce6fee600df3cee2ef046",
+          "gasHash": "d654da94b3564ec4bed41063e883778e79f5dd24ef333722a7c7565bea8122df",
+          "stateHash": "cfa30c50be22c70e98882bf87f80d4821a0b23e6cc1df81fa00f4325a96dcaee"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 50.552976154834035,
+          "hot": 673,
+          "meanShock": 20.330441955443273,
+          "maxDens": 272.65655517578125,
+          "shock": 13.248462677001953,
+          "baryMath": 1.599274735223194e-12,
+          "coreStarHash": "23711ea1f13a08e91f9db9c363bfe8f46a3f527de843f4f2481fa072490b6c25",
+          "gasHash": "8dfbd4a0dc49b669539bcb4218d29b6b1d9f75efbae6abebd04bd3889d75d379",
+          "stateHash": "4835d6c5a2ae9a269b5d3d7a341fe696f2731815a023c92590d076d7d773cefe"
+        }
+      ],
+      "counters": {
+        "calls": 263,
+        "stepPairs": 3769006,
+        "missed": 5256591,
+        "missedInter": 2045568,
+        "missedConverging": 2734075,
+        "maxMissedPerStep": 46712,
+        "stepsWithMissed": 263,
+        "prePeriMissed": 238627,
+        "prePeriSameGalMissed": 217725,
+        "capSites": 504867
+      }
+    },
+    {
+      "name": "mice-628",
+      "preset": "rosse_merger_mice",
+      "seed": 628,
+      "wall_ms": 450.362834,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 0.7877226817607905,
+          "hot": 0,
+          "meanShock": 8.625133341411136e-8,
+          "maxDens": 7.257641983032226,
+          "shock": 1,
+          "baryMath": 1.655788054821461e-8,
+          "coreStarHash": "38e958366829a7ea76931299c2f1ea25bf3d5e0992b1c4a378bfb5c56a18eef4",
+          "gasHash": "f688b9a78f13fb3b586fa23d4e7f55b40777e5dbd96e95862516e847da7ded3d",
+          "stateHash": "fb87bee6aa5e8edce1ad3cf7037775ed7876ca45de239208cb4ad816a57a7ac8"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 5.009302148371935,
+          "hot": 766,
+          "meanShock": 4.918643003045654,
+          "maxDens": 80.23616790771484,
+          "shock": 11.056047439575195,
+          "baryMath": 8.867964660589713e-9,
+          "coreStarHash": "ee9f66c1a3c9fab4d09d58d6ca2211d2f0f8109c78a74ed686ccef87722eff5a",
+          "gasHash": "5413b7148d21ced700885d876f1669ee8ee6a96fd28b39d106d930a0f2463da4",
+          "stateHash": "efc20931a9b5110b3f2a9b9c84ae1af2be5b9b85afbbcd7205ffe6c492f00db9"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 12.233219332695008,
+          "hot": 638,
+          "meanShock": 13.122462869843455,
+          "maxDens": 148.40565490722656,
+          "shock": 12.19583797454834,
+          "baryMath": 2.2166143794994257e-10,
+          "coreStarHash": "3573c0ef1b74f8c514e16677db7e9dfe970ae9638ff8a0af9e490db46de3b4d6",
+          "gasHash": "16712cb07ce6e53b103386f262857dd4aaf189bb74eefd80887cd899d22cadb5",
+          "stateHash": "52ab9398f300bcd7c9678b56175136360a4bae197121a58805b4df80f043fe1f"
+        }
+      ],
+      "counters": {
+        "calls": 243,
+        "stepPairs": 1989628,
+        "missed": 4002748,
+        "missedInter": 1257376,
+        "missedConverging": 1796808,
+        "maxMissedPerStep": 40669,
+        "stepsWithMissed": 243,
+        "prePeriMissed": 276036,
+        "prePeriSameGalMissed": 243488,
+        "capSites": 364643
+      }
+    },
+    {
+      "name": "minor-628",
+      "preset": "rosse_merger_minor",
+      "seed": 628,
+      "wall_ms": 427.4407080000001,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 1.1607467299699783,
+          "hot": 79,
+          "meanShock": 0.049910661255780725,
+          "maxDens": 10.422266006469727,
+          "shock": 1,
+          "baryMath": 1.0682509096981296e-8,
+          "coreStarHash": "106a9b662873f4e17dd7474cc6c376885bfbcf20ff902e940b8d6a85732ea610",
+          "gasHash": "7445738645cbbb04d435748a654a3ae9743c4f1ae636f8ca97a18afeb978c0b8",
+          "stateHash": "27bfc8364ee83fbd71815c4e8b55eba04afcc142e3790c9af76a6c9e10e196a2"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 6.821732557117939,
+          "hot": 770,
+          "meanShock": 2.8635506930714474,
+          "maxDens": 59.523536682128906,
+          "shock": 9.477686882019043,
+          "baryMath": 6.169784582439819e-9,
+          "coreStarHash": "4b94838ad396a42456220c7c99e531b14d4aa71648469160c43a17210ca4c1d8",
+          "gasHash": "27deefdc695d03bb3d0d5b11bb06a3e4e2a8e6012253a564d42f3769537d5593",
+          "stateHash": "881f07bdd99fcac1c3e0b490abd013e8ba1fdcccb29e6e7642824fd8b5e281a1"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 8.978976666033269,
+          "hot": 665,
+          "meanShock": 2.781432358910261,
+          "maxDens": 174.4930877685547,
+          "shock": 8.231576919555664,
+          "baryMath": 4.41261398672876e-9,
+          "coreStarHash": "7d874bb0ee1d000afdf7895ec324500ebedae1cd64a983c847a9519f8f43213a",
+          "gasHash": "99b0ef6c69e007142667d211a9049ea008c953985b46ac12b73a0ef93440d2c3",
+          "stateHash": "cf45be35cc55f31e2c465b12bc667da9eed28abfec1189d0ea969292b15ea63f"
+        }
+      ],
+      "counters": {
+        "calls": 199,
+        "stepPairs": 1341725,
+        "missed": 5045789,
+        "missedInter": 2175575,
+        "missedConverging": 2179319,
+        "maxMissedPerStep": 49716,
+        "stepsWithMissed": 199,
+        "prePeriMissed": 334153,
+        "prePeriSameGalMissed": 284947,
+        "capSites": 358148
+      }
+    }
+  ],
+  "complete": [
+    {
+      "name": "antennae-628",
+      "preset": "antennae_merger",
+      "seed": 628,
+      "wall_ms": 435.24804200000017,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 3.4616894462704657,
+          "hot": 0,
+          "meanShock": 0,
+          "maxDens": 22.192081451416016,
+          "shock": 1,
+          "baryMath": 4.853505827738738e-8,
+          "coreStarHash": "7c35bb05326873055226bf76683a3fd6f6254f85b2ec104f2c2b049f436cf7dc",
+          "gasHash": "9f92bad9bea53de5d0c8dfa571ec76412bd09684595aac25a63675660f01f1e8",
+          "stateHash": "3dec9331f2a158e9e511eadd3904f750e4e8cecd80abab33c0aec0f6bb4569e1"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 42.90300745248795,
+          "hot": 773,
+          "meanShock": 9.417025332137273,
+          "maxDens": 115.76097869873047,
+          "shock": 11.559993743896484,
+          "baryMath": 4.865866839849523e-9,
+          "coreStarHash": "0627950de47139b1c2cd978ad93aef7c26f46d5b57376288b318b241321c3b3a",
+          "gasHash": "bd74cb6a1e923f7870432ca56dc45f7d4fbd7feb1e5fc46e655d497fb9c5fc51",
+          "stateHash": "1cd88b4dd6b153200400ab0469e2d511f2d78802e46b24a9c2f29fc3c2074c8e"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 86.79731693893672,
+          "hot": 648,
+          "meanShock": 12.248480414431313,
+          "maxDens": 234.9206085205078,
+          "shock": 12.954011917114258,
+          "baryMath": 1.599274735223194e-12,
+          "coreStarHash": "c5cec8b15bce06656252af059c77d3a55acd3e7c4df99daf9c4715fdf4d29e06",
+          "gasHash": "6eb225fd97d6480fd143959648a9931068e1a5c463881c29ce33a0d52eb687a4",
+          "stateHash": "a79a2c000af6af66074f8a0be467f317a4f9c708a17517da154f93249754b58c"
+        }
+      ],
+      "counters": {
+        "calls": 263,
+        "stepPairs": 8841886,
+        "missed": 0,
+        "missedInter": 0,
+        "missedConverging": 0,
+        "maxMissedPerStep": 0,
+        "stepsWithMissed": 0,
+        "prePeriMissed": 0,
+        "prePeriSameGalMissed": 0,
+        "capSites": 0
+      }
+    },
+    {
+      "name": "antennae-101",
+      "preset": "antennae_merger",
+      "seed": 101,
+      "wall_ms": 505.4939170000007,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 3.4640794599056246,
+          "hot": 0,
+          "meanShock": 0,
+          "maxDens": 22.18984031677246,
+          "shock": 1,
+          "baryMath": 4.853505827738738e-8,
+          "coreStarHash": "3b26432191bbe82511916aef0f5fa3061b6683671301945ff17854a5586b803a",
+          "gasHash": "45d0c4416c35768f16468e8e5408e9a86a3f4037aba054ca36b22250a1db7f3c",
+          "stateHash": "0117b8cff238941b5ec496f7a27a3b5d354c08606077e93a816fabffbc043d8f"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 33.60405802503228,
+          "hot": 776,
+          "meanShock": 7.076263294590453,
+          "maxDens": 93.5751724243164,
+          "shock": 11.556529998779297,
+          "baryMath": 4.865866839849523e-9,
+          "coreStarHash": "2ead33e4543ff4f9074d1b87de36266ec0a304fb4e5ce6fee600df3cee2ef046",
+          "gasHash": "09507ddb78fa800166f87552a8e9bc37390521d4209e6c9a90284cb1b4c63a62",
+          "stateHash": "49bc59a6409f512e79649d9ab382940092d66ba561450e23941548c002dd0417"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 87.30456660747528,
+          "hot": 662,
+          "meanShock": 15.634402605318726,
+          "maxDens": 233.18150329589844,
+          "shock": 12.880707740783691,
+          "baryMath": 1.599274735223194e-12,
+          "coreStarHash": "23711ea1f13a08e91f9db9c363bfe8f46a3f527de843f4f2481fa072490b6c25",
+          "gasHash": "b32491cf39e63b968ebb4a294f2c91df42e5e9a64e87df7d75a88879d930a2f0",
+          "stateHash": "f1c0d4253646666c7c179787b6c79f88a9d22c3f60bcd2571e602c7971463b72"
+        }
+      ],
+      "counters": {
+        "calls": 263,
+        "stepPairs": 8941456,
+        "missed": 0,
+        "missedInter": 0,
+        "missedConverging": 0,
+        "maxMissedPerStep": 0,
+        "stepsWithMissed": 0,
+        "prePeriMissed": 0,
+        "prePeriSameGalMissed": 0,
+        "capSites": 0
+      }
+    },
+    {
+      "name": "mice-628",
+      "preset": "rosse_merger_mice",
+      "seed": 628,
+      "wall_ms": 436.3699999999999,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 3.3623977228701136,
+          "hot": 0,
+          "meanShock": 8.625133341411136e-8,
+          "maxDens": 22.939746856689453,
+          "shock": 1,
+          "baryMath": 1.655788054821461e-8,
+          "coreStarHash": "38e958366829a7ea76931299c2f1ea25bf3d5e0992b1c4a378bfb5c56a18eef4",
+          "gasHash": "1e974bcb59fe678556aa98c6f407f70ecde2a4da4b13de5fbdd0528cc03feea5",
+          "stateHash": "643939976be7b888308db3cd7b9a269a129c9b19cd9d017945476e3910b2de15"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 32.619685980081556,
+          "hot": 767,
+          "meanShock": 9.221242343682025,
+          "maxDens": 103.06827545166016,
+          "shock": 11.560386657714844,
+          "baryMath": 8.867964660589713e-9,
+          "coreStarHash": "ee9f66c1a3c9fab4d09d58d6ca2211d2f0f8109c78a74ed686ccef87722eff5a",
+          "gasHash": "7841b2f88d757a20a94160daedbf2db1b40ec8d667925620f45d31eb5f6ea475",
+          "stateHash": "184d74f420744293bc024e42b389985da2fc7c5e8747ca43e8d70eedfa06336e"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 65.92813446298241,
+          "hot": 668,
+          "meanShock": 23.721645189656538,
+          "maxDens": 194.8688507080078,
+          "shock": 12.450268745422363,
+          "baryMath": 2.2166143794994257e-10,
+          "coreStarHash": "3573c0ef1b74f8c514e16677db7e9dfe970ae9638ff8a0af9e490db46de3b4d6",
+          "gasHash": "ec129d893ab8184de5c8bd6cf17b6c193d8c3a3aa6aa4cff015adecb37fd866d",
+          "stateHash": "20b75118f4f73c9e8e7de7665c9792fedfee5c595ab15f84e7f2a3f2d5c61040"
+        }
+      ],
+      "counters": {
+        "calls": 243,
+        "stepPairs": 6703257,
+        "missed": 0,
+        "missedInter": 0,
+        "missedConverging": 0,
+        "maxMissedPerStep": 0,
+        "stepsWithMissed": 0,
+        "prePeriMissed": 0,
+        "prePeriSameGalMissed": 0,
+        "capSites": 0
+      }
+    },
+    {
+      "name": "minor-628",
+      "preset": "rosse_merger_minor",
+      "seed": 628,
+      "wall_ms": 412.6412499999997,
+      "data": [
+        {
+          "mTime": 1,
+          "gasCount": 800,
+          "deltaDensityAverage": 5.930627037882805,
+          "hot": 87,
+          "meanShock": 0.05644588608527556,
+          "maxDens": 40.46636199951172,
+          "shock": 1,
+          "baryMath": 1.0682509096981296e-8,
+          "coreStarHash": "106a9b662873f4e17dd7474cc6c376885bfbcf20ff902e940b8d6a85732ea610",
+          "gasHash": "a2c7fc2cae417d3faf0fa843ce6a85f86f8f9dabe853f16ae330dc92c2f58ae3",
+          "stateHash": "81bbe805492359d9227e8e09201712045601f18056007ca6dfd81859b5959488"
+        },
+        {
+          "mTime": 10,
+          "gasCount": 800,
+          "deltaDensityAverage": 34.47896260365844,
+          "hot": 770,
+          "meanShock": 4.70174616564851,
+          "maxDens": 122.19308471679688,
+          "shock": 11.454832077026367,
+          "baryMath": 6.169784582439819e-9,
+          "coreStarHash": "4b94838ad396a42456220c7c99e531b14d4aa71648469160c43a17210ca4c1d8",
+          "gasHash": "09eac4f3da69f6c5b2a1b29e2ddc2d887f8e306342e947b6b48360ffeaf307b4",
+          "stateHash": "aeaf49a4d3caa9e0f768cb5ad9a9e1b09eec9212918f972b1ce0079aac2c41ea"
+        },
+        {
+          "mTime": 24,
+          "gasCount": 800,
+          "deltaDensityAverage": 87.77669011443854,
+          "hot": 667,
+          "meanShock": 3.799297922184652,
+          "maxDens": 219.38543701171875,
+          "shock": 5.856578350067139,
+          "baryMath": 4.41261398672876e-9,
+          "coreStarHash": "7d874bb0ee1d000afdf7895ec324500ebedae1cd64a983c847a9519f8f43213a",
+          "gasHash": "19141fee39ce62876b0308d6bed4fbeb6b9a725628a195c02f9ca40574da7f29",
+          "stateHash": "df9ece7d782d1ed7b9f97027ee8f4886632e90f0df27a21f4b2a93e78b2feddb"
+        }
+      ],
+      "counters": {
+        "calls": 199,
+        "stepPairs": 8443334,
+        "missed": 0,
+        "missedInter": 0,
+        "missedConverging": 0,
+        "maxMissedPerStep": 0,
+        "stepsWithMissed": 0,
+        "prePeriMissed": 0,
+        "prePeriSameGalMissed": 0,
+        "capSites": 0
+      }
+    }
+  ]
+}

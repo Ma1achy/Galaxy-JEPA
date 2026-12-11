@@ -246,6 +246,12 @@ Use stable IDs even when a candidate is rejected or replaced. [results.jsonl](re
 | EXP-0245 | Budgeted multi-veil finite-prefix stress. | One and five nodes fail across the full held suite. Exact integration isolates the contribution of omitted opacity terms. [Report](experiments/EXP-0245/README.md) |
 | EXP-0246 | Matched multibeam stellar structure and ownership controls. | Identifies isolated bright points. No frozen comparison distinguishes hierarchical associations reliably and ownership-equivalent images remain exact. [Report](experiments/EXP-0246/README.md) |
 | EXP-0247 | Exact native short-sort cohorts and stage timings. | Native split sort preserves all full-buffer outputs. Sparse archived capacity profiles improve stage timing and dense timing is effectively neutral. [Report](experiments/EXP-0247/README.md) |
+| EXP-0248 | Shared finite-depth prefix and footprint ranking. | Shared depth sampling passes all held scenes. Emitter-capped rank still misses most controls. [Report](experiments/EXP-0248/README.md) |
+| EXP-0249 | On-request overflow diagnostic readback. | CPU-validated status distinguishes commit, capacity rejection, validation rejection and empty attempts. Native probe remains open. [Report](experiments/EXP-0249/README.md) |
+| EXP-0250 | Live native short-list sort option. | Exact stock and routed raster agree in the two live cases. The sparse sort stage is faster but the two views miss their frame budget. [Report](experiments/EXP-0250/README.md) |
+| EXP-0251 | Manufactured stellar resolution and ownership limits. | Smaller beams help in known-geometry controls. No optical pixel was opened and identical observable ownership remains indistinguishable. [Report](experiments/EXP-0251/README.md) |
+| EXP-0252 | Merger snapshot clock and timeline continuity. | Exact endpoints and stored-step interpolation pass four CPU presets. Live temporal raster and inherited model acceptance remain open. [Report](experiments/EXP-0252/README.md) |
+| EXP-0255 | Dense merger gas neighbor omissions. | Three merger morphologies expose geometrically in-range pairs skipped by the traversal cap. The uncapped physics comparator changes gas and remains isolated. [Report](experiments/EXP-0255/README.md) |
 
 ## Other negative or invalid results from the takeover
 

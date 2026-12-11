@@ -1,0 +1,8 @@
+# EXP-0250 | Live opt-in native cohort sort
+
+Use clean 730fe7a5385a2e0d111b2be86c6c818622493628 wide tile ABI. Native and candidate sources are independently exported from the same commit. The routed option is launched explicitly through tileSort=cohort. No held observations or production acceptance.
+
+1. Run the archived seed-628 fixed 640×640 first and second raster reads on untouched stock, candidate opt-out and two opt-in pages. Exactly compare stock and candidate stage hashes and repeat-seed identity under matching histories. Inspect active option and actual bindings.
+2. Hash actual live stock sort/raster buffers alongside the candidate under the same pre-sort native entries, caps, offsets and cursors. Capture stock A/A, candidate and restored stock with exact depth/index prefixes, retained caps, foreground emission and transmittance including all native payload words within allocated live prefixes. Record the exact active short and dense cohorts and occupied bounds. Use fixed 1080p H II and pillars cameras, one diagnostics run each after a prescribed warmup. Private readback plumbing stays in the harness.
+3. Expand and restore viewport and confirm rebinding only on GPU resource replacement. Do not compare changed-history or changed-geometry observations as a parity proxy.
+4. After exact gates, measure two bounded full-frame offscreen ABBA rounds at nominally favorable and dense camera poses (8 warmups and matched timed histories per page). Compare stock versus opt-in pipelines in the same candidate bundle to remove unrelated source change. Record whole GPU spans, sort, raster and CPU costs. These are controlled diagnostics, not frozen S acceptance.

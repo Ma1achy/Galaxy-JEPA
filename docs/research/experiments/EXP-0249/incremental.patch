@@ -1,0 +1,343 @@
+--- a/web/src/main.ts
++++ b/web/src/main.ts
+@@ -124,6 +124,7 @@
+   renderSceneLinear: (opts?: LinearSceneReadbackOptions) => Promise<number[]>;
+   renderSceneLinearB64: (opts?: LinearSceneReadbackOptions) => Promise<{ shape: [number, number, number]; b64: string }>;
+   readAutoExposureState: () => Promise<[number, number, number, number]>;
++  readTileOverflowStatus: PhotometricGalaxyRenderer['readTileOverflowStatus'];
+   benchmarkCameraSequence: (
+     cameras: CameraState[],
+     opts?: { warmupFrames?: number; measureContinuity?: boolean },
+@@ -2161,6 +2162,7 @@
+       return { shape: [3, height, width], b64: btoa(bin) };
+     },
+     readAutoExposureState: () => renderer.readAutoExposureState(),
++    readTileOverflowStatus: () => renderer.readTileOverflowStatus(),
+     benchmarkCameraSequence: async (cameras, opts) => {
+       const res = await renderer.benchmarkCameraSequence(params, cameras, obs, opts);
+       markDirty();
+--- a/web/src/photometric/renderer.ts
++++ b/web/src/photometric/renderer.ts
+@@ -59,7 +59,7 @@
+   type OctreeCellDebugBox,
+ } from './subsystems/camera-starfield';
+ import { tierBudgets } from './subsystems/galaxy-field';
+-import { PackedTileOverflow } from './tile-overflow';
++import { PackedTileOverflow, type TileOverflowStatus } from './tile-overflow';
+ import {
+   RADIATIVE_SPLAT_3D_FLOATS,
+   SPLAT_RESIDUAL_FLOATS,
+@@ -1507,6 +1507,16 @@
+     ae[14] = Math.max(Math.min(camera.width, camera.height) * 0.22, 48.0);
+     ae[15] = snapFlag;
+     dev.queue.writeBuffer(this.autoExpUniformBuf, 0, ae);
++  }
++
++  /** Read the state of the most recent queued deterministic tile overflow attempt. */
++  async readTileOverflowStatus(): Promise<TileOverflowStatus> {
++    if (this.packedTileOverflow) {
++      return this.device
++        ? this.packedTileOverflow.readStatus()
++        : { kind: 'unavailable', reason: 'device-lost' };
++    }
++    return { kind: 'unavailable', reason: this.deterministicTileOverflow ? 'unsupported' : 'disabled' };
+   }
+
+   /** Read live GPU auto-exposure state `[currentMult, targetMult, meteredLum, initialized]`. */
+--- a/web/src/photometric/tile-overflow.ts
++++ b/web/src/photometric/tile-overflow.ts
+@@ -11,6 +11,8 @@
+ const SCREEN_TILE_CAPACITY = 65536;
+ const SELECT_COMMAND = 16;
+ const COMMIT_COMMAND = 32;
++// Two vec4<u32> records: the gated native commit command and planner header.
++const STATUS_BYTES = 32;
+ const INITIAL_PIPELINES = [
+   [planSource, 'plan_overflow'],
+   [collectSource, 'collect_forward'],
+@@ -30,6 +32,51 @@
+   entries: GPUBuffer;
+ }
+
++interface TileOverflowDemand {
++  pressureTiles: number;
++  eligibleRecords: number;
++  stagedWords: number;
++  /** At least one demand reached its cap-plus-one sentinel. */
++  countsClipped: boolean;
++}
++
++export type TileOverflowStatus =
++  | { kind: 'unavailable'; reason: 'disabled' | 'unsupported' | 'not-rendered' | 'device-lost' | 'readback-failed' | 'invalid-summary' }
++  | { kind: 'no-pressure' }
++  | { kind: 'cap-ineligible'; reason: 'viewport' }
++  | { kind: 'cap-ineligible'; reason: 'planner'; demand: TileOverflowDemand }
++  | { kind: 'gate-invalid'; demand: TileOverflowDemand }
++  | { kind: 'applied'; demand: TileOverflowDemand; committedTiles: number };
++
++function decodeStatus(bytes: ArrayBuffer): TileOverflowStatus {
++  const invalid = { kind: 'unavailable', reason: 'invalid-summary' } as const;
++  if (bytes.byteLength !== STATUS_BYTES) return invalid;
++  const words = new Uint32Array(bytes);
++  const committedTiles = words[0]!;
++  const plannerStatus = words[4]!;
++  const pressureTiles = words[5]!;
++  const eligibleRecords = words[6]!;
++  const stagedWords = words[7]!;
++  if (words[1] !== 1 || words[2] !== 1 || words[3] !== 0 ||
++      pressureTiles > TILE_CAPACITY + 1 || eligibleRecords > RECORD_CAPACITY + 1 ||
++      stagedWords > STAGED_CAPACITY + 1) return invalid;
++
++  const countsClipped = pressureTiles > TILE_CAPACITY || eligibleRecords > RECORD_CAPACITY ||
++    stagedWords > STAGED_CAPACITY;
++  const demand = { pressureTiles, eligibleRecords, stagedWords, countsClipped };
++  // The planner also rejects invalid native ranges and active slot limits.
++  if (plannerStatus === 1 && committedTiles === 0) return { kind: 'cap-ineligible', reason: 'planner', demand };
++  if (countsClipped) return invalid;
++  if (plannerStatus === 0 && committedTiles === 0 && pressureTiles === 0 &&
++      eligibleRecords === 0 && stagedWords === 0) return { kind: 'no-pressure' };
++
++  // Each planned tile has a positive capacity and more eligible records than capacity.
++  if (pressureTiles === 0 || stagedWords < pressureTiles || eligibleRecords < stagedWords + pressureTiles) return invalid;
++  if (plannerStatus === 2 && committedTiles === 0) return { kind: 'gate-invalid', demand };
++  if (plannerStatus === 0 && committedTiles === pressureTiles) return { kind: 'applied', demand, committedTiles };
++  return invalid;
++}
++
+ // The opt-in owns one bounded private pool. Work beyond its capacity uses the
+ // stock lists for the entire frame. Resizing the renderer replaces native
+ // buffers, not this pool. A bind group is rebuilt only when a referenced buffer
+@@ -37,6 +84,7 @@
+ export class PackedTileOverflow {
+   private previous: TileOverflowInputs | null = null;
+   private groups: GPUBindGroup[] = [];
++  private lastAttempt: 'not-rendered' | 'viewport' | 'gpu' = 'not-rendered';
+
+   private constructor(
+     private readonly device: GPUDevice,
+@@ -90,7 +138,7 @@
+       result = new PackedTileOverflow(device, pipelines, limits,
+         allocate(TILE_CAPACITY * 32, b.STORAGE),
+         allocate(TILE_CAPACITY * 4, b.STORAGE),
+-        allocate(64, b.STORAGE | b.INDIRECT),
++        allocate(64, b.STORAGE | b.INDIRECT | b.COPY_SRC),
+         allocate(SCREEN_TILE_CAPACITY * 4, b.STORAGE | b.COPY_DST),
+         allocate(RECORD_CAPACITY * 8, b.STORAGE),
+         allocate(TILE_CAPACITY * 4, b.STORAGE | b.COPY_DST),
+@@ -138,13 +186,44 @@
+     this.previous = native;
+   }
+
++  /** Snapshot a queued attempt on request. The caller submits each encoded frame synchronously. */
++  async readStatus(): Promise<TileOverflowStatus> {
++    if (this.lastAttempt === 'not-rendered') return { kind: 'unavailable', reason: 'not-rendered' };
++    if (this.lastAttempt === 'viewport') return { kind: 'cap-ineligible', reason: 'viewport' };
++
++    let readback: GPUBuffer | undefined;
++    try {
++      readback = this.device.createBuffer({
++        size: STATUS_BYTES,
++        usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
++      });
++      const encoder = this.device.createCommandEncoder();
++      encoder.copyBufferToBuffer(this.dispatch, COMMIT_COMMAND, readback, 0, STATUS_BYTES);
++      // Queue order fixes the snapshot before any later frame can overwrite the header.
++      this.device.queue.submit([encoder.finish()]);
++      await readback.mapAsync(GPUMapMode.READ);
++      try {
++        return decodeStatus(readback.getMappedRange());
++      } finally {
++        readback.unmap();
++      }
++    } catch {
++      return { kind: 'unavailable', reason: 'readback-failed' };
++    } finally {
++      readback?.destroy();
++    }
++  }
++
+   encode(
+     encoder: GPUCommandEncoder,
+     native: TileOverflowInputs,
+     numScreenTiles: number,
+     timestamps?: GPUComputePassTimestampWrites,
+   ): boolean {
+-    if (numScreenTiles > SCREEN_TILE_CAPACITY) return false;
++    if (numScreenTiles > SCREEN_TILE_CAPACITY) {
++      this.lastAttempt = 'viewport';
++      return false;
++    }
+     this.bind(native);
+     encoder.clearBuffer(this.pressureMap, 0, numScreenTiles * 4);
+     encoder.clearBuffer(this.observed);
+@@ -167,6 +246,7 @@
+     pass(5, COMMIT_COMMAND, timestamps && {
+       querySet: timestamps.querySet, endOfPassWriteIndex: timestamps.endOfPassWriteIndex,
+     });
++    this.lastAttempt = 'gpu';
+     return true;
+   }
+ }
+--- a/web/tests/unit/tile-overflow.test.ts
++++ b/web/tests/unit/tile-overflow.test.ts
+@@ -1,10 +1,21 @@
+ import { afterEach, expect, test, vi } from 'vitest';
+-import { PackedTileOverflow, type TileOverflowInputs } from '../../src/photometric/tile-overflow';
++import { PhotometricGalaxyRenderer } from '../../src/photometric/renderer';
++import { PackedTileOverflow, type TileOverflowInputs, type TileOverflowStatus } from '../../src/photometric/tile-overflow';
+
+ afterEach(() => vi.unstubAllGlobals());
+
+ function fixture(maxStorageBuffersPerShaderStage = 8) {
+-  vi.stubGlobal('GPUBufferUsage', { UNIFORM: 1, COPY_DST: 2, STORAGE: 4, INDIRECT: 8 });
++  vi.stubGlobal('GPUBufferUsage', { UNIFORM: 1, COPY_DST: 2, STORAGE: 4, INDIRECT: 8, COPY_SRC: 16, MAP_READ: 32 });
++  vi.stubGlobal('GPUMapMode', { READ: 1 });
++  const readback = {
++    mapAsync: vi.fn<GPUBuffer['mapAsync']>().mockResolvedValue(undefined),
++    getMappedRange: vi.fn<GPUBuffer['getMappedRange']>(),
++    unmap: vi.fn<GPUBuffer['unmap']>(),
++    destroy: vi.fn<GPUBuffer['destroy']>(),
++  };
++  const finish = vi.fn<GPUCommandEncoder['finish']>();
++  const copyBufferToBuffer = vi.fn<(src: GPUBuffer, from: number, dst: GPUBuffer, to: number, size: number) => void>();
++  const submit = vi.fn<GPUQueue['submit']>();
+   const limits = {
+     maxStorageBuffersPerShaderStage,
+     maxStorageBufferBindingSize: 1 << 27,
+@@ -21,12 +32,14 @@
+   };
+   const dev = {
+     limits,
+-    queue: { writeBuffer: vi.fn() },
++    queue: { writeBuffer: vi.fn(), submit },
+     pushErrorScope: vi.fn(),
+     popErrorScope: vi.fn(async () => null),
+     createShaderModule: vi.fn(),
+     createComputePipelineAsync: vi.fn(async () => ({ getBindGroupLayout: vi.fn() })),
+-    createBuffer: vi.fn(() => ({ destroy: vi.fn() })),
++    createBuffer: vi.fn((desc: GPUBufferDescriptor) => desc.usage & GPUBufferUsage.MAP_READ
++      ? readback : { destroy: vi.fn() }),
++    createCommandEncoder: vi.fn(() => ({ copyBufferToBuffer, finish })),
+     createBindGroup: vi.fn(),
+   };
+   const enc = { ...action, beginComputePass: vi.fn(() => action) };
+@@ -35,7 +48,7 @@
+     observation: buffer(), bounds: buffer(), counts: buffer(), caps: buffer(),
+     offsets: buffer(), cursors: buffer(), entries: buffer(),
+   };
+-  return { dev, enc, native, device: dev as unknown as GPUDevice, encoder: enc as unknown as GPUCommandEncoder };
++  return { dev, enc, native, readback, copyBufferToBuffer, submit, device: dev as unknown as GPUDevice, encoder: enc as unknown as GPUCommandEncoder };
+ }
+
+ test('unsupported adapter leaves all buffers and pipelines stock', async () => {
+@@ -61,3 +74,110 @@
+   expect(dev.createBindGroup).toHaveBeenCalledTimes(12);
+   expect(enc.beginComputePass).toHaveBeenCalledTimes(18);
+ });
++
++const demand = { pressureTiles: 3, eligibleRecords: 20, stagedWords: 10, countsClipped: false };
++const cases: Array<[string, number, number[], TileOverflowStatus]> = [
++  ['applied', 3, [0, 3, 20, 10], { kind: 'applied', demand, committedTiles: 3 }],
++  ['no pressure', 0, [0, 0, 0, 0], { kind: 'no-pressure' }],
++  ['planner rejection without a clipped count', 0, [1, 3, 20, 10],
++    { kind: 'cap-ineligible', reason: 'planner', demand }],
++  ['planner rejection with a clipped count', 0, [1, 257, 500, 400],
++    { kind: 'cap-ineligible', reason: 'planner', demand: {
++      pressureTiles: 257, eligibleRecords: 500, stagedWords: 400, countsClipped: true,
++    } }],
++  ['planner rejection with record sentinel', 0, [1, 256, 1_048_577, 1_048_000],
++    { kind: 'cap-ineligible', reason: 'planner', demand: {
++      pressureTiles: 256, eligibleRecords: 1_048_577, stagedWords: 1_048_000, countsClipped: true,
++    } }],
++  ['planner rejection with simultaneous record and staging sentinels', 0, [1, 256, 1_048_577, 1_048_577],
++    { kind: 'cap-ineligible', reason: 'planner', demand: {
++      pressureTiles: 256, eligibleRecords: 1_048_577, stagedWords: 1_048_577, countsClipped: true,
++    } }],
++  ['applied at exact record and tile caps', 256, [0, 256, 1_048_576, 1_048_320],
++    { kind: 'applied', committedTiles: 256, demand: {
++      pressureTiles: 256, eligibleRecords: 1_048_576, stagedWords: 1_048_320, countsClipped: false,
++    } }],
++  ['gate rejection', 0, [2, 3, 20, 10], { kind: 'gate-invalid', demand }],
++  ['uncommitted accepted pressure', 0, [0, 3, 20, 10], { kind: 'unavailable', reason: 'invalid-summary' }],
++  ['commit with a failed gate', 3, [2, 3, 20, 10], { kind: 'unavailable', reason: 'invalid-summary' }],
++  ['inconsistent successful counters', 3, [0, 3, 11, 10], { kind: 'unavailable', reason: 'invalid-summary' }],
++  ['unknown header status', 0, [3, 3, 20, 10], { kind: 'unavailable', reason: 'invalid-summary' }],
++  ['impossible sentinel', 0, [1, 258, 500, 400], { kind: 'unavailable', reason: 'invalid-summary' }],
++];
++
++test.each(cases)('decodes the explicit 32-byte snapshot for %s', async (_name, committed, header, expected) => {
++  const { dev, device, encoder, native, readback, copyBufferToBuffer, submit } = fixture();
++  const mode = (await PackedTileOverflow.create(device, 1_048_576, s => s))!;
++  mode.encode(encoder, native, 1600);
++  expect(dev.createBuffer).toHaveBeenCalledTimes(10);
++  expect(dev.createCommandEncoder).not.toHaveBeenCalled();
++  expect(submit).not.toHaveBeenCalled();
++  readback.getMappedRange.mockReturnValue(new Uint32Array([committed, 1, 1, 0, ...header]).buffer);
++  expect(await mode.readStatus()).toEqual(expected);
++  expect(dev.createBuffer).toHaveBeenLastCalledWith({ size: 32, usage: 34 });
++  expect(dev.createBuffer.mock.calls[3]?.[0]).toEqual({ size: 64, usage: 28 });
++  expect(copyBufferToBuffer).toHaveBeenCalledExactlyOnceWith(
++    dev.createBuffer.mock.results[3]?.value, 32, readback, 0, 32);
++  expect(submit).toHaveBeenCalledTimes(1);
++  expect(submit).toHaveBeenCalledBefore(readback.mapAsync);
++  expect(readback.mapAsync).toHaveBeenCalledOnce();
++  expect(readback.unmap).toHaveBeenCalledOnce();
++  expect(readback.destroy).toHaveBeenCalledOnce();
++});
++
++test('returns host states without allocating or submitting and ignores prior GPU headers on viewport rejection', async () => {
++  const { dev, device, encoder, native, submit } = fixture();
++  const mode = (await PackedTileOverflow.create(device, 1_048_576, s => s))!;
++  expect(await mode.readStatus()).toEqual({ kind: 'unavailable', reason: 'not-rendered' });
++  expect(mode.encode(encoder, native, 65536)).toBe(true);
++  expect(mode.encode(encoder, native, 65537)).toBe(false);
++  expect(await mode.readStatus()).toEqual({ kind: 'cap-ineligible', reason: 'viewport' });
++  expect(dev.createBuffer).toHaveBeenCalledTimes(10);
++  expect(dev.createCommandEncoder).not.toHaveBeenCalled();
++  expect(submit).not.toHaveBeenCalled();
++});
++
++test('releases readback on mapping failure', async () => {
++  const { device, encoder, native, readback } = fixture();
++  const mode = (await PackedTileOverflow.create(device, 1_048_576, s => s))!;
++  mode.encode(encoder, native, 1600);
++  readback.mapAsync.mockRejectedValueOnce(new Error('Device lost'));
++  expect(await mode.readStatus()).toEqual({ kind: 'unavailable', reason: 'readback-failed' });
++  expect(readback.getMappedRange).not.toHaveBeenCalled();
++  expect(readback.unmap).not.toHaveBeenCalled();
++  expect(readback.destroy).toHaveBeenCalledOnce();
++});
++
++test('viewer renderer distinguishes disabled and unsupported without allocating a diagnostic', async () => {
++  const canvas = {} as HTMLCanvasElement;
++  const disabled = new PhotometricGalaxyRenderer(canvas);
++  const unsupported = new PhotometricGalaxyRenderer(canvas, true);
++  expect(await disabled.readTileOverflowStatus()).toEqual({ kind: 'unavailable', reason: 'disabled' });
++  expect(await unsupported.readTileOverflowStatus()).toEqual({ kind: 'unavailable', reason: 'unsupported' });
++});
++
++test('a later viewport skip does not relabel a snapshot already queued for mapping', async () => {
++  const { device, encoder, native, readback, submit } = fixture();
++  const mode = (await PackedTileOverflow.create(device, 1_048_576, s => s))!;
++  mode.encode(encoder, native, 1600);
++  let finishMap!: () => void;
++  readback.mapAsync.mockImplementationOnce(() => new Promise(resolve => { finishMap = () => resolve(undefined); }));
++  readback.getMappedRange.mockReturnValue(new Uint32Array([3, 1, 1, 0, 0, 3, 20, 10]).buffer);
++  const pending = mode.readStatus();
++  expect(submit).toHaveBeenCalledOnce();
++  mode.encode(encoder, native, 65537);
++  await expect(mode.readStatus()).resolves.toEqual({ kind: 'cap-ineligible', reason: 'viewport' });
++  finishMap();
++  await expect(pending).resolves.toEqual({ kind: 'applied', demand, committedTiles: 3 });
++  expect(submit).toHaveBeenCalledOnce();
++});
++
++test('destroys diagnostic allocation when copy submission throws synchronously', async () => {
++  const { device, encoder, native, readback, submit } = fixture();
++  const mode = (await PackedTileOverflow.create(device, 1_048_576, s => s))!;
++  mode.encode(encoder, native, 1600);
++  submit.mockImplementationOnce(() => { throw new Error('Invalid submit'); });
++  expect(await mode.readStatus()).toEqual({ kind: 'unavailable', reason: 'readback-failed' });
++  expect(readback.mapAsync).not.toHaveBeenCalled();
++  expect(readback.destroy).toHaveBeenCalledOnce();
++});

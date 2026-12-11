@@ -1,0 +1,34 @@
+{
+  "status": "preregistered CPU diagnostic before manufactured fitting or held sweep",
+  "independent_context": "EXP-0245 indicates missed terms. Reuse source-grid and covariance implementations only. No EXP-0245 held scenes are read or reused.",
+  "scenes": {
+    "generator_seed":248,
+    "calibration_seed_offsets":[11,29,47,79],
+    "held_seed_offsets":[211,233,257,281,307,331,353,383,419,443,461,487],
+    "owners_by_offset_mod4":[2,3,4,5],
+    "regime_by_sequential_index_mod4":["diffuse_low","compact_thick","mixed_crowding","tilted_competing"],
+    "emitter_ridge_shapes":["crossing","fixed_order"],"observer_signs_world_z":[-4,4],
+    "coordinates":"same synthetic orthographic grid sampling and ROI as EXP-0245; fresh centres, oriented covariances, opacity and luminosity multipliers",
+    "luminosity":"separate RNG seed stream, positive per-emitter brightness multipliers fixed after generation and identical across both geometries, both signs and all algorithms"
+  },
+  "oracle": "direct finite covariance column summed at shared 160-point Gaussian emitter-depth quadrature; 96-point convergence and repository analytical column probes",
+  "sparse_methods": {
+    "caps_emitter_fractions":[0.10,0.22,0.40,0.70,1.0],
+    "two_corrected_veil_terms_per_emitter":2,
+    "old_score":"same EXP-0245 midpoint absolute column replacement score, frozen 2 sigma eligibility and fixed minimum pair score",
+    "new_score_candidates":["five-point footprint, mean column contrast, no other-veil factor","same five-point footprint with other veils' expected optical prefix attenuating score"],
+    "score_points":"centre weight 0.4, +/- one own sigma along x and y each weight 0.15; scale all scores by native emitted positive luminosity; rank by max across the two observer signs",
+    "selection":"rank one-or-two owners per emitter by descending score, then rank emitter by sum of its top two scores; score does not access detector ROI, rendered reference or held residual. Stable slots break ties",
+    "execution":"replace selected opaque terms using joint five-node conditional emission attenuation; rest remain 0/full centre order",
+    "calibration_choice":"choose footprint score variant with lower worst calibration ROI L1 at fixed 22% cap using only calibration controls, then freeze"
+  },
+  "prefix_methods": {
+    "depth_domain":[-1.60,1.60],
+    "coarse_depth_steps":[0.10,0.20,0.40],
+    "store":"summed finite optical depth for each unique illuminated sky cell and depth lattice node; exact one contribution per veil; interpolate optical depth with no per-emitter owner walk",
+    "execute":"five shared emitter-depth nodes for every emitter; explicit comparison to direct exact-full five-node and 160-node oracle",
+    "cost":"report opacity evaluations on sky/depth lattice, sky-emitter finite sample count, and candidate ranking evaluations separately; report operation accounting, no GPU timing"
+  },
+  "absolute_roi_L1_reference":0.01,
+  "no_gpu":true,"no_shared_source_changes":true,"no_observational_access":true
+}

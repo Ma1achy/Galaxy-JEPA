@@ -1,0 +1,300 @@
+{
+  "hii": {
+    "allocation": {
+      "tiles": 8160,
+      "entryPrefixPairs": 753988,
+      "short": 7717,
+      "overflow": 0,
+      "underfill": 0,
+      "capsSha": "4686e81f734eed202439cc39b95926cd1e3a590329f1e87d107f4d37e5a44955",
+      "offsetsSha": "5eb93ab3335da89fb65d3729388b7441dd2e3dbd64210e038a49a5f56e76e809",
+      "cursorsSha": "4686e81f734eed202439cc39b95926cd1e3a590329f1e87d107f4d37e5a44955"
+    },
+    "active": 32954,
+    "measurements": [
+      {
+        "enabled": false,
+        "sort": {
+          "median": 1.124266,
+          "minimum": 1.1234,
+          "maximum": 2.551755
+        },
+        "gpu_span": {
+          "median": 44.9560345,
+          "minimum": 42.578199999999995,
+          "maximum": 46.329504
+        },
+        "raster": {
+          "median": 32.0756775,
+          "minimum": 29.271399,
+          "maximum": 33.501238
+        },
+        "cpu": {
+          "median": 0.10000038146972656,
+          "minimum": 0.09999990463256836,
+          "maximum": 0.3000001907348633
+        },
+        "paced": {
+          "median": 45.55000019073486,
+          "minimum": 42.799999713897705,
+          "maximum": 49.200000286102295
+        }
+      },
+      {
+        "enabled": true,
+        "sort": {
+          "median": 0.41464,
+          "minimum": 0.412447,
+          "maximum": 1.7157399999999998
+        },
+        "gpu_span": {
+          "median": 44.3665415,
+          "minimum": 42.237438999999995,
+          "maximum": 49.059712
+        },
+        "raster": {
+          "median": 32.1745875,
+          "minimum": 29.931628,
+          "maximum": 37.140366
+        },
+        "cpu": {
+          "median": 0.20000004768371582,
+          "minimum": 0.19999980926513672,
+          "maximum": 0.20000028610229492
+        },
+        "paced": {
+          "median": 45.40000009536743,
+          "minimum": 42.60000038146973,
+          "maximum": 49.30000019073486
+        }
+      },
+      {
+        "enabled": true,
+        "sort": {
+          "median": 0.41418099999999997,
+          "minimum": 0.411446,
+          "maximum": 1.5452029999999999
+        },
+        "gpu_span": {
+          "median": 43.89089,
+          "minimum": 41.550782,
+          "maximum": 45.869758
+        },
+        "raster": {
+          "median": 31.4086455,
+          "minimum": 29.540008,
+          "maximum": 34.028647
+        },
+        "cpu": {
+          "median": 0.20000004768371582,
+          "minimum": 0.09999990463256836,
+          "maximum": 0.3000001907348633
+        },
+        "paced": {
+          "median": 45.049999952316284,
+          "minimum": 41.799999713897705,
+          "maximum": 46.200000286102295
+        }
+      },
+      {
+        "enabled": false,
+        "sort": {
+          "median": 1.129474,
+          "minimum": 1.128132,
+          "maximum": 2.5598799999999997
+        },
+        "gpu_span": {
+          "median": 44.2511795,
+          "minimum": 41.856153,
+          "maximum": 44.861608
+        },
+        "raster": {
+          "median": 31.789826999999995,
+          "minimum": 29.100889,
+          "maximum": 32.435005
+        },
+        "cpu": {
+          "median": 0.14999985694885254,
+          "minimum": 0.09999990463256836,
+          "maximum": 0.2999997138977051
+        },
+        "paced": {
+          "median": 44.65000033378601,
+          "minimum": 42.19999980926514,
+          "maximum": 45.59999990463257
+        }
+      }
+    ],
+    "paired": {
+      "sort": [
+        -0.709626,
+        -0.7152930000000002
+      ],
+      "gpu_span": [
+        -0.5894930000000045,
+        -0.3602895000000004
+      ],
+      "raster": [
+        0.0989100000000036,
+        -0.38118149999999673
+      ],
+      "cpu": [
+        0.09999966621398926,
+        0.05000019073486328
+      ],
+      "paced": [
+        -0.15000009536743164,
+        0.39999961853027344
+      ]
+    }
+  },
+  "pillars": {
+    "allocation": {
+      "tiles": 8160,
+      "entryPrefixPairs": 3515946,
+      "short": 0,
+      "overflow": 0,
+      "underfill": 0,
+      "capsSha": "1973b3a962c72133e7a0b989c08ece8dc22e7fec93598eae8edccb971b084d8c",
+      "offsetsSha": "3319d54d857c8d335e855d06c13eec7131fbc8755fd80ece47821f33b6c0f2c5",
+      "cursorsSha": "1973b3a962c72133e7a0b989c08ece8dc22e7fec93598eae8edccb971b084d8c"
+    },
+    "active": 34725,
+    "measurements": [
+      {
+        "enabled": false,
+        "sort": {
+          "median": 2.752625,
+          "minimum": 2.749875,
+          "maximum": 4.463723
+        },
+        "gpu_span": {
+          "median": 139.92076,
+          "minimum": 139.083878,
+          "maximum": 144.379797
+        },
+        "raster": {
+          "median": 119.026309,
+          "minimum": 117.104213,
+          "maximum": 123.486408
+        },
+        "cpu": {
+          "median": 0.09999990463256836,
+          "minimum": 0,
+          "maximum": 0.20000028610229492
+        },
+        "paced": {
+          "median": 140.59999990463257,
+          "minimum": 139.40000009536743,
+          "maximum": 144.7999997138977
+        }
+      },
+      {
+        "enabled": true,
+        "sort": {
+          "median": 2.7636035,
+          "minimum": 2.751791,
+          "maximum": 4.470681
+        },
+        "gpu_span": {
+          "median": 139.8124285,
+          "minimum": 136.294004,
+          "maximum": 146.713678
+        },
+        "raster": {
+          "median": 118.07582299999999,
+          "minimum": 115.129076,
+          "maximum": 125.556626
+        },
+        "cpu": {
+          "median": 0.09999990463256836,
+          "minimum": 0.09999990463256836,
+          "maximum": 0.20000028610229492
+        },
+        "paced": {
+          "median": 141.20000004768372,
+          "minimum": 136.80000019073486,
+          "maximum": 147
+        }
+      },
+      {
+        "enabled": true,
+        "sort": {
+          "median": 2.762645,
+          "minimum": 2.754292,
+          "maximum": 4.459224
+        },
+        "gpu_span": {
+          "median": 139.9057815,
+          "minimum": 136.972868,
+          "maximum": 144.126676
+        },
+        "raster": {
+          "median": 118.560483,
+          "minimum": 115.769566,
+          "maximum": 122.991208
+        },
+        "cpu": {
+          "median": 0.15000009536743164,
+          "minimum": 0,
+          "maximum": 0.3000001907348633
+        },
+        "paced": {
+          "median": 140.54999995231628,
+          "minimum": 137.5,
+          "maximum": 144.2999997138977
+        }
+      },
+      {
+        "enabled": false,
+        "sort": {
+          "median": 2.757187,
+          "minimum": 2.750499,
+          "maximum": 4.478974
+        },
+        "gpu_span": {
+          "median": 144.7022925,
+          "minimum": 141.64117299999998,
+          "maximum": 149.69421599999998
+        },
+        "raster": {
+          "median": 122.4608815,
+          "minimum": 118.97118499999999,
+          "maximum": 128.657037
+        },
+        "cpu": {
+          "median": 0.19999980926513672,
+          "minimum": 0,
+          "maximum": 0.3000001907348633
+        },
+        "paced": {
+          "median": 146.25,
+          "minimum": 142,
+          "maximum": 150.09999990463257
+        }
+      }
+    ],
+    "paired": {
+      "sort": [
+        0.01097849999999978,
+        0.005457999999999963
+      ],
+      "gpu_span": [
+        -0.10833149999999137,
+        -4.7965110000000095
+      ],
+      "raster": [
+        -0.9504860000000122,
+        -3.9003984999999943
+      ],
+      "cpu": [
+        0.0,
+        -0.04999971389770508
+      ],
+      "paced": [
+        0.6000001430511475,
+        -5.700000047683716
+      ]
+    }
+  }
+}
