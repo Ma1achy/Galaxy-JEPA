@@ -52,3 +52,6 @@ galjep.zip
 # Generated investigation output (contact sheets, survey dumps) — regenerable, often large
 artifacts/out/
 /artifacts/out
+
+# downloaded reference papers (local only; arXiv ids recorded in notes/bib)
+docs/research/papers/
