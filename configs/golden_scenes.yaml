@@ -11,12 +11,15 @@
 # dropped; every tap renders at `resolution`. `obs_defaults` pins exposure in every scene (auto
 # exposure off), applied after the preset's obs patch and before the scene's own `obs`.
 
-# Capture id under datasets/splat_realism_bench/golden/ that `make golden` diffs against
-# (commit a6241680742d7e86dc44eaed6652fe68e0847c79, web/ clean, web input sha256 27e08893...,
-# identical to eaff11f..bf83d8f; Chrome 158.0.8127.108, Apple metal-3). Provisional: the anchor
-# commit is the owner's call (RENDERER_ARCHITECTURE.md, risk 6). The capture is machine-local and
-# gitignored; on another machine recapture it and rerun `golden.py variance`.
-anchor: a6241680742d
+# Capture id under datasets/splat_realism_bench/golden/ that `make golden` diffs against.
+# Re-anchored 2026-12-12 at Rosse feat/photoreal-splats 3f166a2c6d508820623b7fd6dded9accd86dd7c2
+# (photoreal/ clean, web input sha256 1c59ec47...; Chrome 158.0.8127.108, Apple metal-3), after two
+# declared changes landed against the previous anchor a6241680742d: the merger unification
+# (8fb8985: only antennae_early/late and mice_early/late changed) and the Milky Way foreground
+# removal (3f166a2: only the modeb_sdss and modeb_jwst display taps changed); every other scene was
+# IDENTICAL or within the racy tolerance. The capture is machine-local and gitignored; on another
+# machine recapture it and rerun `golden.py variance`.
+anchor: 3f166a2c6d50
 resolution: 512
 # Display frames rendered before each readback. The LOD hierarchy and camera starfield fill in
 # progressively over display frames (time-budgeted), so after the batch renderer's default 3
