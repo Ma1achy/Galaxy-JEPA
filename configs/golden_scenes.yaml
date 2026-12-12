@@ -12,14 +12,15 @@
 # exposure off), applied after the preset's obs patch and before the scene's own `obs`.
 
 # Capture id under datasets/splat_realism_bench/golden/ that `make golden` diffs against.
-# Re-anchored 2026-12-12 at Rosse feat/photoreal-splats 3f166a2c6d508820623b7fd6dded9accd86dd7c2
-# (photoreal/ clean, web input sha256 1c59ec47...; Chrome 158.0.8127.108, Apple metal-3), after two
-# declared changes landed against the previous anchor a6241680742d: the merger unification
-# (8fb8985: only antennae_early/late and mice_early/late changed) and the Milky Way foreground
-# removal (3f166a2: only the modeb_sdss and modeb_jwst display taps changed); every other scene was
-# IDENTICAL or within the racy tolerance. The capture is machine-local and gitignored; on another
-# machine recapture it and rerun `golden.py variance`.
-anchor: 3f166a2c6d50
+# Re-anchored 2026-12-12 at Rosse feat/photoreal-splats 268ed1ae837a45abfce413412cfcddf6f4233396
+# (photoreal/ clean, web input sha256 6c2d9851...; Chrome 158, Apple metal-3), after the declared
+# lossless tile-overflow change (P2, 268ed1a) landed against the previous anchor 3f166a2c6d50: only
+# survey_sdss, s6_frame12/24/36, antennae_early/late and mice_late changed; 19 scenes IDENTICAL.
+# P2 removed the per-tile overflow race: two independent captures of 268ed1a are bit-identical in all
+# 26 scenes, including the formerly racy ones. Earlier history: 3f166a2c6d50 (merger unification
+# 8fb8985 + Milky Way removal 3f166a2), a6241680742d. The capture is machine-local and gitignored;
+# on another machine recapture it and rerun `golden.py variance`.
+anchor: 268ed1ae837a
 resolution: 512
 # Display frames rendered before each readback. The LOD hierarchy and camera starfield fill in
 # progressively over display frames (time-budgeted), so after the batch renderer's default 3
