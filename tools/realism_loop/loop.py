@@ -52,6 +52,7 @@ for _p in (str(REPO_ROOT), str(REPO_ROOT / "src"), str(REPO_ROOT / "tools")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from tools.realism_loop import paired  # noqa: E402
 from tools.realism_loop import visual_judge as vj  # noqa: E402
 from tools.realism_loop.forward_model import (  # noqa: E402
     apply_mode_b_forward_model,
@@ -63,6 +64,7 @@ from tools.realism_loop.reference_qa import drop_glitched  # noqa: E402
 BENCH_DIR = REPO_ROOT / "datasets" / "splat_realism_bench"
 LOCK_DIR = BENCH_DIR / ".gpu.lock"
 DEV_CATALOGUE = BENCH_DIR / "dev_catalogue.json"
+GZ2_VOTES = BENCH_DIR / "gz2_votes_raw_probe_v2.json"
 METADATA_CSV = Path("/Volumes/X10 Pro/galaxy-jepa/raw/probe_v2/metadata.csv")
 CHECKPOINTS = REPO_ROOT / "configs" / "realism_checkpoints_s1_s6.json"
 BATCH_RENDER = REPO_ROOT / "tools" / "realism_loop" / "webgpu_batch_render.mjs"
@@ -90,8 +92,16 @@ APERTURE_PETRO = 2.0
 # Earth-observer foreground stars return as survey context in O5.
 FIELD_ON = {"enableDeepField": True, "deepFieldDensity": 0.35, "enableMilkyWayStars": False}
 #: Morphology recipes. A cell whose morphology is missing here fails loudly; add one when needed.
+#: The other S2 cells map onto existing renderer presets as they stand, with no new renderer
+#: parameters: their params carry only nFgStars, so the preset's bar, arms and flocculence survive.
+#: build_job's inclination is the disc formula on expAB_r for every recipe, ellipticals included.
 RECIPES = {
     "spiral": {"preset": "spiral", "params": {"arms": 2, "bar": 0.0, "nFgStars": 0}},
+    "barred_spiral": {"preset": "barred", "params": {"nFgStars": 0}},
+    "flocculent": {"preset": "flocculent", "params": {"nFgStars": 0}},
+    "elliptical": {"preset": "elliptical", "params": {"nFgStars": 0}},
+    "edge_on": {"preset": "edge_on", "params": {"nFgStars": 0}},
+    "irregular": {"preset": "dwarf_irr", "params": {"nFgStars": 0}},
 }
 SPIRAL_MORPHOLOGIES = {"spiral", "barred_spiral", "flocculent", "ringed"}
 OVERRIDE_KEYS = {"preset", "params", "obs", "camera", "base_scale_factor"}
@@ -691,28 +701,56 @@ def morphology_deltas(
     }
 
 
-def c4_scores(cell: vj.Cell, renders: dict, reals: dict, device: str) -> dict:
+def bank_for(cell: vj.Cell) -> Path:
     from realism_loop import judge as c4
 
-    bank_path = (
+    return (
         c4.BANK_DIR / SPIRAL_BANK if cell.morphology in SPIRAL_MORPHOLOGIES else c4.default_bank()
     )
-    bank, bank_ids, _ = c4.load_bank(bank_path, c4.MANIFEST)
-    real_oids = [int(uid.rsplit("_", 1)[1]) for uid in reals]
-    keep = ~np.isin(bank_ids, real_oids + [int(o) for o in renders])
-    bank = bank[keep]
-    device = c4.resolve_device(device)
+
+
+def embed_pass(
+    nmgy: dict[str, list[np.ndarray]], baked: dict[str, np.ndarray], device: str
+) -> tuple[dict[str, np.ndarray], dict]:
+    """Every stamp a score needs through C4 in one encoder load and one GPU-lock hold.
+
+    `nmgy` groups go through the cache's preprocessing; `baked` groups are already cache fp16.
+    """
+    from realism_loop import judge as c4
+
+    pipeline = c4.c4_pipeline()
+    inputs = [c4.baked(im, pipeline) for images in nmgy.values() for im in images]
+    inputs += [np.asarray(im, np.float32) for stack in baked.values() for im in stack]
+    sizes = [len(v) for v in nmgy.values()] + [len(v) for v in baked.values()]
     lock = GpuLock(owner="loop C4 encode") if device == "mps" else None
     if lock:
         lock.acquire()
     t0 = time.perf_counter()
     try:
-        emb_render = c4.embed_nmgy(list(renders.values()), device)
-        emb_real = c4.embed_nmgy(list(reals.values()), device)
+        emb = c4.encode(c4.load_c4(device), device, c4.chunks(np.stack(inputs), 64))
     finally:
         embed_s = time.perf_counter() - t0
         if lock:
             lock.release()
+    parts = np.split(emb, np.cumsum(sizes)[:-1])
+    timing = {
+        "n_images": len(inputs),
+        "embed_seconds": round(embed_s, 1),
+        "gpu_lock_wait_seconds": round(lock.waited if lock else 0.0, 1),
+    }
+    return dict(zip([*nmgy, *baked], parts, strict=True)), timing
+
+
+def c4_scores(
+    cell: vj.Cell, emb_render: np.ndarray, emb_real: np.ndarray, real_uids, render_ids, device
+) -> dict:
+    from realism_loop import judge as c4
+
+    bank_path = bank_for(cell)
+    bank, bank_ids, _ = c4.load_bank(bank_path, c4.MANIFEST)
+    real_oids = [int(uid.rsplit("_", 1)[1]) for uid in real_uids]
+    keep = ~np.isin(bank_ids, real_oids + [int(o) for o in render_ids])
+    bank = bank[keep]
     settings = {"draws": 100, "ref_size": 2000, "k": 5, "seed": 0}
     return {
         "bank": bank_path.name,
@@ -721,9 +759,269 @@ def c4_scores(cell: vj.Cell, renders: dict, reals: dict, device: str) -> dict:
         "settings": settings,
         "render": c4.judge(bank, emb_render, **settings),
         "matched_reals": c4.judge(bank, emb_real, **settings),
-        "n_matched_reals": len(reals),
-        "embed_seconds": round(embed_s, 1),
-        "gpu_lock_wait_seconds": round(lock.waited if lock else 0.0, 1),
+        "n_matched_reals": len(real_oids),
+    }
+
+
+# --------------------------------------------------------------------------- paired scores
+
+
+def paired_inputs(manifest: dict, reals: dict[str, np.ndarray]) -> dict[str, list[np.ndarray]]:
+    """Noise copies (PSF-smoothed + one draw, and observed + a second draw) and re-orientations
+    of each target real, in manifest order, K_COPIES per target."""
+    groups: dict[str, list[np.ndarray]] = {"copies_denoised": [], "copies_raw": [], "orient": []}
+    for rec in manifest["readbacks"]:
+        real = reals[rec["uid"]]
+        smooth = paired.psf_sigma_px(rec["catalogue"]["psfWidth_r"])
+        for key, px in (("copies_denoised", smooth), ("copies_raw", None)):
+            rng = np.random.default_rng(vj._stable_seed(manifest["seed"], key, rec["id"]))
+            groups[key].extend(paired.noise_copies(real, paired.K_COPIES, rng, smooth_px=px))
+        groups["orient"].extend(paired.orientations(real))
+    return groups
+
+
+def cache_stamps(oids: Sequence[str]) -> tuple[list[str], np.ndarray]:
+    """The targets' own training-cache stamps, for the bench-vs-cache domain check."""
+    from galaxy_jepa.data.cache import TensorCache
+    from realism_loop import judge as c4
+
+    cache = TensorCache(c4.CACHE_DIR)
+    present = [o for o in oids if int(o) in cache]
+    stack = cache.stack([int(o) for o in present]) if present else np.zeros((0, 3, STAMP, STAMP))
+    return present, stack
+
+
+def _boot_ci(values: np.ndarray, stat: Callable, *, n_boot: int = 2000, seed: int = 0) -> list:
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(values), (n_boot, len(values)))
+    return np.percentile([stat(values[i]) for i in idx], [2.5, 97.5]).tolist()
+
+
+def vote_scores(
+    recs: list[dict], real_uids: list[str], emb_render: np.ndarray, emb_real: np.ndarray
+) -> dict:
+    """Frozen linear probes C4 -> raw GZ2 vote fractions, read on renders and reals.
+
+    Fitted on the uncut bank's probe-train stamps that have votes, minus every cell real, so no
+    target is fitted on and nothing outside probe-train is touched. The real-on-real rows (the
+    same probes on the targets' bench-stamp embeddings) are the floor a render is read against.
+    The bench stamps bake to the cache's pixels exactly (domain_check), so that floor is probe
+    error alone.
+    """
+    from realism_loop import judge as c4
+
+    bank, bank_ids, _ = c4.load_bank(c4.default_bank(), c4.MANIFEST)
+    cell_oids = {uid.rsplit("_", 1)[1] for uid in real_uids}
+    fit = [i for i, o in enumerate(bank_ids.tolist()) if str(o) not in cell_oids]
+    fit_ids = [str(bank_ids[i]) for i in fit]
+    clean = fit_ids + sorted(cell_oids)
+    c4.assert_clean([int(o) for o in clean], c4.holdout_ids())
+    votes = paired.gz2_votes(clean, GZ2_VOTES, METADATA_CSV)
+    fit_rows = [(i, votes[o]) for i, o in zip(fit, fit_ids, strict=True) if votes[o]]
+    x_fit = bank[[i for i, _ in fit_rows]]
+    target_oids = [rec["id"] for rec in recs]
+    target_rows = [real_uids.index(rec["uid"]) for rec in recs]
+    real_oids = [uid.rsplit("_", 1)[1] for uid in real_uids]
+
+    def column(oids, q, k):
+        return np.array(
+            [votes[o][q][k] if votes[o] and votes[o][q][k] is not None else np.nan for o in oids],
+            float,
+        )
+
+    questions, err, weight = {}, [], []
+    for q in paired.VOTE_QUESTIONS:
+        probe = paired.fit_vote_probe(
+            x_fit,
+            np.array([v[q][0] if v[q][0] is not None else np.nan for _, v in fit_rows]),
+            np.array([v[q][1] for _, v in fit_rows]),
+        )
+        frac, n = column(target_oids, q, 0), np.nan_to_num(column(target_oids, q, 1))
+        p_render = paired.ridge_predict(probe["params"], emb_render)
+        p_all_reals = paired.ridge_predict(probe["params"], emb_real)
+        p_target = p_all_reals[target_rows]
+        both = np.isfinite(frac) & (n > 0)
+        questions[q] = {
+            "probe": {k: v for k, v in probe.items() if k != "params"},
+            "render": paired.vote_agreement(p_render, frac, n),
+            "real_control": paired.vote_agreement(p_target, frac, n),
+            "render_vs_real_probe_weighted_mad": float(
+                np.average(np.abs(p_render - p_target)[both], weights=n[both])
+            )
+            if both.any()
+            else None,
+            "population": {
+                "render_predicted": paired.distribution(p_render),
+                "real_predicted": paired.distribution(p_all_reals),
+                "real_gz2": paired.distribution(column(real_oids, q, 0)),
+                "ks_render_vs_real_predicted": paired.ks(p_render, p_all_reals),
+            },
+            "per_render": {
+                o: {
+                    "predicted": round(float(p), 4),
+                    "gz2": None if np.isnan(f) else float(f),
+                    "votes": float(v),
+                }
+                for o, p, f, v in zip(target_oids, p_render, frac, n, strict=True)
+            },
+        }
+        err.append(np.where(both, np.abs(p_render - frac), 0.0))
+        weight.append(np.where(both, n, 0.0))
+    err, weight = np.array(err).T, np.array(weight).T  # (renders, questions)
+
+    def mae(rows: np.ndarray) -> float:
+        w = weight[rows].sum(0)
+        return float(
+            np.mean(
+                [
+                    (err[rows][:, j] * weight[rows][:, j]).sum() / w[j]
+                    for j in range(len(w))
+                    if w[j] > 0
+                ]
+            )
+        )
+
+    rows = np.arange(len(recs))
+    return {
+        "source": f"{METADATA_CSV} *_fraction (raw; debiased is forbidden here); "
+        "N = the task's summed answer counts",
+        "fit_bank": c4.default_bank().name,
+        "n_fit_with_votes": len(fit_rows),
+        "n_fit_candidates": len(fit),
+        "questions": questions,
+        "render_mean_weighted_mae": mae(rows),
+        "render_mean_weighted_mae_ci95": _boot_ci(rows, mae),
+    }
+
+
+def paired_scores(
+    cell: vj.Cell,
+    manifest: dict,
+    renders: dict[str, np.ndarray],
+    reals: dict[str, np.ndarray],
+    inputs: dict[str, list[np.ndarray]],
+    emb: dict[str, np.ndarray],
+    cache_ids: list[str],
+) -> dict:
+    """Each render against its own target: re-identification, noise-floor ratio, pixels, votes."""
+    from realism_loop import judge as c4
+
+    recs, k = manifest["readbacks"], paired.K_COPIES
+    real_uids = list(reals)
+    real_oids = [int(uid.rsplit("_", 1)[1]) for uid in real_uids]
+    target_rows = [real_uids.index(rec["uid"]) for rec in recs]
+    e_render, e_real = emb["render"], emb["real"]
+    e_target = e_real[target_rows]
+
+    # The gallery holds each cell real once, from the same bench stamps as its target.
+    bank_path = bank_for(cell)
+    bank, bank_ids, _ = c4.load_bank(bank_path, c4.MANIFEST)
+    keep = ~np.isin(bank_ids, real_oids)
+    gallery = np.concatenate([bank[keep], e_real])
+    gallery_ids = [*bank_ids[keep].tolist(), *real_oids]
+    c4.assert_clean(gallery_ids, c4.holdout_ids())
+    if len(set(gallery_ids)) != len(gallery_ids):
+        raise ValueError("A gallery id appears twice; the original must be present exactly once")
+    g_rows = [int(keep.sum()) + r for r in target_rows]
+    reid = paired.rank_summary(paired.reid_ranks(e_render, gallery, g_rows), len(gallery))
+    reid_dev = paired.rank_summary(paired.reid_ranks(e_render, e_real, target_rows), len(e_real))
+    orient = {
+        name: paired.rank_summary(
+            paired.reid_ranks(emb["orient"][j :: len(paired.ORIENTATIONS)], gallery, g_rows),
+            len(gallery),
+        )
+        for j, name in enumerate(paired.ORIENTATIONS)
+    }
+
+    per, ratios, az_r = {}, [], []
+    for i, rec in enumerate(recs):
+        floors = {
+            key: paired.floor_distances(e_target[i], emb[key][i * k : (i + 1) * k])
+            for key in ("copies_denoised", "copies_raw")
+        }
+        floor = floors["copies_raw"]["real_to_copy_median"]
+        d = float(np.linalg.norm(e_render[i] - e_target[i]))
+        others = np.delete(e_real, target_rows[i], axis=0)
+        d_pop = float(np.median(np.linalg.norm(others - e_target[i], axis=1)))
+        d_orient = [
+            float(np.linalg.norm(emb["orient"][i * len(paired.ORIENTATIONS) + j] - e_target[i]))
+            for j in range(len(paired.ORIENTATIONS))
+        ]
+        real = reals[rec["uid"]]
+        radius = min(3 * rec["catalogue"]["petroRad_r"] / SDSS_PX, STAMP / 2 - 1)
+        az = paired.azimuthal_residual(renders[rec["id"]], real, radius)
+        copy = inputs["copies_denoised"][i * k]
+        per[rec["id"]] = {
+            "c4_distance": d,
+            "floor": floors,
+            "ratio": d / floor,
+            "ratio_denoised": d / floors["copies_denoised"]["real_to_copy_median"],
+            "ratio_copy_to_copy": d / floors["copies_denoised"]["copy_to_copy_median"],
+            "population_ratio": d_pop / floor,
+            "orientation_ratio": [x / floor for x in d_orient],
+            "reduced_chi2_gri": paired.reduced_chi2(renders[rec["id"]], real),
+            "azimuthal": az,
+            # The noise model on itself: chi^2 of a denoised copy against the observed real reads
+            # ~1; its azimuthal rms reads 2-4.5, the PSF-scale smoothing showing in the core.
+            "noise_check_chi2_gri": paired.reduced_chi2(copy, real),
+            "noise_check_azimuthal_rms_gri": paired.azimuthal_residual(copy, real, radius)[
+                "rms_sigma"
+            ],
+        }
+        ratios.append(d / floor)
+        az_r.append(az["rms_sigma"][1])
+    ratios, az_r = np.array(ratios), np.array(az_r)
+
+    def med(key: str, sub=None) -> float:
+        vals = [v[key] if sub is None else v[key][sub] for v in per.values()]
+        return float(np.median(vals))
+
+    domain = {}
+    if cache_ids:
+        rows = [next(i for i, r in enumerate(recs) if r["id"] == o) for o in cache_ids]
+        d_cache = np.linalg.norm(emb["cache"] - e_target[rows], axis=1)
+        cache_ratios = {
+            o: float(d / per[o]["floor"]["copies_raw"]["real_to_copy_median"])
+            for o, d in zip(cache_ids, d_cache, strict=True)
+        }
+        domain = {
+            "n_in_cache": len(cache_ids),
+            "median_bench_vs_cache_ratio": float(np.median(list(cache_ratios.values()))),
+            "per_target_ratio": cache_ratios,
+        }
+    return {
+        "gallery_bank": bank_path.name,
+        "gallery_n": len(gallery),
+        "reid": reid,
+        "reid_dev_only": reid_dev,
+        "reid_orientation_control": orient,
+        "distance_ratio": {
+            "median": float(np.median(ratios)),
+            "ci95": _boot_ci(ratios, np.median),
+            "median_denoised": med("ratio_denoised"),
+            "median_copy_to_copy": med("ratio_copy_to_copy"),
+            "median_population": med("population_ratio"),
+            "floor_variant": "two-draw",
+        },
+        "pixels": {
+            "reduced_chi2_r_median": float(
+                np.median([v["reduced_chi2_gri"][1] for v in per.values()])
+            ),
+            "azimuthal_rms_r_median": float(np.median(az_r)),
+            "azimuthal_rms_r_ci95": _boot_ci(az_r, np.median),
+            "noise_check_chi2_r_median": float(
+                np.median([v["noise_check_chi2_gri"][1] for v in per.values()])
+            ),
+            "noise_check_azimuthal_rms_r_median": float(
+                np.median([v["noise_check_azimuthal_rms_gri"][1] for v in per.values()])
+            ),
+            "position_angle": "unconditioned: no PA column in probe metadata, bench manifest "
+            "Hart+16 or Simard+11 table 1; azDeg is a hash of the id",
+        },
+        "domain_check": domain,
+        "votes": vote_scores(recs, real_uids, e_render, e_real),
+        "per_render": per,
+        "settings": {"k_copies": k, "orientations": list(paired.ORIENTATIONS), "gain": paired.GAIN},
     }
 
 
@@ -771,7 +1069,22 @@ def score(args: argparse.Namespace) -> dict:
         "reference_exclusions": excluded,
     }
     if not args.no_c4:
-        out["c4"] = c4_scores(cell, renders, reals, args.device)
+        from realism_loop import judge as c4
+
+        device = c4.resolve_device(args.device)
+        t0 = time.perf_counter()
+        nmgy = {"render": list(renders.values()), "real": list(reals.values())}
+        inputs, baked, cache_ids = {}, {}, []
+        if not args.no_paired:
+            inputs = paired_inputs(manifest, reals)
+            cache_ids, baked["cache"] = cache_stamps([rec["id"] for rec in manifest["readbacks"]])
+        emb, timing = embed_pass({**nmgy, **inputs}, baked, device)
+        out["c4"] = c4_scores(cell, emb["render"], emb["real"], reals, renders, device)
+        out["c4"].update(timing, prepare_seconds=round(time.perf_counter() - t0, 1))
+        if not args.no_paired:
+            t0 = time.perf_counter()
+            out["paired"] = paired_scores(cell, manifest, renders, reals, inputs, emb, cache_ids)
+            out["paired"]["seconds"] = round(time.perf_counter() - t0, 1)
     t0 = time.perf_counter()
     rows_g = [morphology_row(f) for f in renders.values()]
     rows_r = [morphology_row(f) for f in reals.values()]
@@ -809,6 +1122,65 @@ def summary_text(s: dict) -> str:
                 f"  {name:<19} renders {g['score']:8.3f}  matched reals {r['score']:8.3f}  "
                 f"floor {g['floor']:8.3f} [{g['floor_ci95'][0]:.3f}, {g['floor_ci95'][1]:.3f}]"
             )
+    if p := s.get("paired"):
+        r, dr, px = p["reid"], p["distance_ratio"], p["pixels"]
+        lines.append(
+            f"Paired (each render vs its own target; gallery {p['gallery_bank']}, "
+            f"{p['gallery_n']} reals)"
+        )
+        lines.append(
+            f"  re-id rank        median {r['median_rank']:.0f} {r['median_rank_ci95']}  "
+            f"mean log10 {r['mean_log10_rank']:.2f} [{r['mean_log10_rank_ci95'][0]:.2f}, "
+            f"{r['mean_log10_rank_ci95'][1]:.2f}]  top1/10/100 {r['top1']:.2f}/{r['top10']:.2f}/"
+            f"{r['top100']:.2f}  chance median {r['chance']['median_rank']:.0f} log10 "
+            f"{r['chance']['mean_log10_rank']:.2f}"
+        )
+        d = p["reid_dev_only"]
+        lines.append(
+            f"  re-id, DEV only  median {d['median_rank']:.0f} of {d['n_gallery']}  "
+            f"top1 {d['top1']:.2f} (chance {d['chance']['top1']:.2f})"
+        )
+        o = p["reid_orientation_control"]
+        lines.append(
+            "  orientation ctl  "
+            + "  ".join(
+                f"{k} median rank {v['median_rank']:.0f} top1 {v['top1']:.2f}" for k, v in o.items()
+            )
+        )
+        lines.append(
+            f"  distance/floor   {dr['median']:.2f} [{dr['ci95'][0]:.2f}, {dr['ci95'][1]:.2f}]  "
+            f"{dr['floor_variant']} (denoised {dr['median_denoised']:.2f}, copy-to-copy "
+            f"{dr['median_copy_to_copy']:.2f}; another cell real {dr['median_population']:.2f})"
+        )
+        lines.append(
+            f"  pixels r         chi2 {px['reduced_chi2_r_median']:.1f}  azimuthal rms "
+            f"{px['azimuthal_rms_r_median']:.1f} sigma  (noise-model check: chi2 "
+            f"{px['noise_check_chi2_r_median']:.2f}, "
+            f"az rms {px['noise_check_azimuthal_rms_r_median']:.2f})"
+        )
+        if dc := p["domain_check"]:
+            lines.append(
+                f"  bench vs cache   same galaxy {dc['median_bench_vs_cache_ratio']:.2f} "
+                f"floors apart (n={dc['n_in_cache']})"
+            )
+        v = p["votes"]
+        lines.append(
+            f"  GZ2 votes        probes on {v['n_fit_with_votes']} probe-train bank "
+            f"stamps; render weighted MAE {v['render_mean_weighted_mae']:.3f}"
+        )
+        for q, row in v["questions"].items():
+            g, c = row["render"], row["real_control"]
+            if not g.get("n"):
+                continue
+            pop = row["population"]
+            lines.append(
+                f"    {q:<14} MAE render {g['weighted_mae']:.3f} real {c['weighted_mae']:.3f}  "
+                f"in Beta95 {g['within_beta95']:.2f}/{c['within_beta95']:.2f}  "
+                f"pred median render {pop['render_predicted']['median']:.2f} real "
+                f"{pop['real_predicted']['median']:.2f} "
+                f"gz2 {pop['real_gz2'].get('median', float('nan')):.2f}"
+                f"  cv r2 {row['probe']['cv_r2']:.2f}"
+            )
     lines.append("Morphology (median render - median real, bootstrap 95%; real-vs-real |d| p95)")
     for name, m in s["morphology"].items():
         flag = "BEYOND FLOOR" if m["beyond_floor"] else "within floor"
@@ -843,6 +1215,32 @@ def metric_table(s: dict) -> dict[str, dict]:
                 "distance": abs((g["score"] - g["floor"]) - (r["score"] - r["floor"])),
                 "noise": (hi - lo) / 2,
             }
+    if p := s.get("paired"):
+        r = p["reid"]
+        lo, hi = r["mean_log10_rank_ci95"]
+        rows["paired.reid_log_rank"] = {
+            "value": r["mean_log10_rank"],
+            "distance": r["mean_log10_rank"],
+            "noise": (hi - lo) / 2,
+        }
+        lo, hi = p["distance_ratio"]["ci95"]
+        rows["paired.distance_ratio"] = {
+            "value": p["distance_ratio"]["median"],
+            "distance": p["distance_ratio"]["median"],
+            "noise": (hi - lo) / 2,
+        }
+        lo, hi = p["pixels"]["azimuthal_rms_r_ci95"]
+        rows["paired.azimuthal_rms_r"] = {
+            "value": p["pixels"]["azimuthal_rms_r_median"],
+            "distance": p["pixels"]["azimuthal_rms_r_median"],
+            "noise": (hi - lo) / 2,
+        }
+        lo, hi = p["votes"]["render_mean_weighted_mae_ci95"]
+        rows["paired.vote_mae"] = {
+            "value": p["votes"]["render_mean_weighted_mae"],
+            "distance": p["votes"]["render_mean_weighted_mae"],
+            "noise": (hi - lo) / 2,
+        }
     for name, m in s.get("morphology", {}).items():
         if name in REPORT_ONLY:
             continue
@@ -864,10 +1262,15 @@ def metric_table(s: dict) -> dict[str, dict]:
 
 # Energy distance is primary beside SW: on the S2 smoke a x1.45 framing fix moved it +1.5 sigma
 # while SW moved +0.6, so SW alone missed a change that was plainly toward the reals.
+# The paired metrics are primary only when both scores carry a paired section; an older or
+# --no-paired score is compared on the rest, with a note. Re-id is read as the mean log10 rank:
+# the median rank of 12 renders often bootstraps to a zero-width interval.
+PAIRED_PRIMARY = ("paired.reid_log_rank", "paired.distance_ratio")
 PRIMARY_DEFAULT = (
     "c4.sliced_wasserstein",
     "c4.energy_distance",
     *(f"morph.{m}" for m in MORPH_METRICS if m not in REPORT_ONLY),
+    *PAIRED_PRIMARY,
 )
 
 
@@ -887,6 +1290,28 @@ def compare_scores(
             )
     if (baseline.get("c4") or {}).get("bank") != (candidate.get("c4") or {}).get("bank"):
         raise ValueError("Batches were scored against different C4 banks")
+    notes = []
+    if "paired" in baseline and "paired" in candidate:
+        if baseline["paired"]["gallery_bank"] != candidate["paired"]["gallery_bank"]:
+            raise ValueError("Batches were paired against different re-id galleries")
+        base_floor = baseline["paired"]["distance_ratio"].get("floor_variant")
+        cand_floor = candidate["paired"]["distance_ratio"].get("floor_variant")
+        if not base_floor or not cand_floor or base_floor != cand_floor:
+            raise ValueError(
+                "Cannot compare paired.distance_ratio without matching noise floor variants "
+                f"(baseline: {base_floor or 'unlabelled'}, "
+                f"candidate: {cand_floor or 'unlabelled'}). "
+                "Re-score both batches with the same floor."
+            )
+    elif skipped := [p for p in primary if p.startswith("paired.")]:
+        primary = [p for p in primary if not p.startswith("paired.")]
+        lacking = [
+            n for n, s in (("baseline", baseline), ("candidate", candidate)) if "paired" not in s
+        ]
+        notes.append(
+            f"paired metrics skipped, no paired section in {', '.join(lacking)}: "
+            f"{', '.join(skipped)}"
+        )
     base, cand = metric_table(baseline), metric_table(candidate)
     if missing := [p for p in primary if p not in base or p not in cand]:
         raise KeyError(f"Primary metrics {missing} are not in both scores")
@@ -932,6 +1357,7 @@ def compare_scores(
     verdict = "KEEP" if improved and not regressed else "DROP"
     if verdict == "KEEP":
         reasons.append(f"improved beyond noise: {', '.join(improved)}; nothing regressed")
+    reasons += notes
     return {"verdict": verdict, "reasons": reasons, "metrics": rows, "primary": list(primary)}
 
 
@@ -1075,6 +1501,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     p.add_argument("--yes", action="store_true", help="accept a visual estimate above the gate")
     p.add_argument("--device", default="auto", choices=("auto", "mps", "cpu"))
     p.add_argument("--no-c4", action="store_true", help="skip C4 (morphology only)")
+    p.add_argument(
+        "--no-paired", action="store_true", help="skip the per-target paired scores (C4 needed)"
+    )
 
     p = sub.add_parser("compare", help="keep/drop a candidate score against a baseline score")
     p.add_argument("baseline", type=Path)
