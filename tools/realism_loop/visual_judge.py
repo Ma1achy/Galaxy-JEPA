@@ -162,6 +162,30 @@ class Axes(_Strict):
     instruments: list[str]
 
 
+class CriticConfig(_Strict):
+    """The high-resolution critic (tools/realism_loop/critic.py): issue lists, not picks.
+
+    Effort is the critic's own per model, so the blind judge's tiering stays untouched."""
+
+    models: list[str] = Field(min_length=1)  # the default critic tiers, cheapest first
+    reference_model: str  # run in critic mode only as a point of comparison
+    effort: dict[str, Literal["low", "medium", "high", "xhigh", "max"]]
+    max_tokens: int = Field(ge=1024)
+    calibration_cap_usd: float = Field(gt=0)
+    matrix_cap_usd: float = Field(gt=0)
+    whole_px: int = Field(ge=256, le=1568)
+    crop_px: int = Field(ge=256, le=1568)
+    reference_px: int = Field(ge=256, le=1568)
+    n_references: int = Field(ge=0, le=4)
+    rubrics: str  # repo-relative YAML of per-element checklists
+
+    @model_validator(mode="after")
+    def _efforts(self) -> CriticConfig:
+        if missing := {*self.models, self.reference_model} - set(self.effort):
+            raise ValueError(f"Critic models {sorted(missing)} have no effort")
+        return self
+
+
 class JudgeConfig(_Strict):
     seed: int
     k: int = Field(ge=2)
@@ -176,11 +200,16 @@ class JudgeConfig(_Strict):
     instruments: dict[str, Instrument]
     axes: Axes
     cells: list[Cell]
+    critic: CriticConfig | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> JudgeConfig:
         if self.default_model not in self.models:
             raise ValueError(f"default_model {self.default_model} has no models entry")
+        if self.critic and (
+            unpriced := {*self.critic.models, self.critic.reference_model} - set(self.models)
+        ):
+            raise ValueError(f"Critic models {sorted(unpriced)} have no models entry (prices)")
         known_scales = set(json.loads(CHECKPOINTS_PATH.read_text())["checkpoints"])
         if unknown := set(self.axes.scales) - known_scales:
             raise ValueError(

@@ -107,3 +107,24 @@ cells:
   # Higher-resolution instruments wait on references/<cell_id>/ material (HST, JWST/PHANGS).
   - {scale: S3, morphology: spiral, scene: isolated, instrument: hst, reference: {folder: true}}
   - {scale: S3, morphology: spiral, scene: isolated, instrument: jwst, reference: {folder: true}}
+
+# High-resolution critic (tools/realism_loop/critic.py). The blind judge above asks "which one is
+# fake?" at survey size; the critic sees one render large (nearest-neighbour upsampled so every
+# survey pixel is visible, plus automatic zoomed crops) beside matched real references and lists
+# what is wrong, where, how badly and which renderer knob to look at. Thinking is adaptive (no
+# thinking field is ever sent); effort is the control. Images stay <= 1568 px on the long edge so
+# the API does not downscale them (count_tokens: 768^2 = 797 tokens, 1024^2 = 1382, 1568^2 = 3149).
+critic:
+  models: [claude-sonnet-5-5, claude-opus-5-5]
+  # Haiku is the blind judge's tier; it runs in critic mode only as a reference point, at the
+  # same effort as the critics so the tier is the only difference.
+  reference_model: claude-haiku-5-5
+  effort: {claude-sonnet-5-5: high, claude-opus-5-5: high, claude-haiku-5-5: high}
+  max_tokens: 8000           # pilot max output 3336 (Haiku), 2202 (Opus); about 2.4x headroom
+  calibration_cap_usd: 8.0   # planted-fault recall, the upsampled blind re-run and S2 examples
+  matrix_cap_usd: 4.0        # the critique-matrix demonstration
+  whole_px: 1024             # whole-galaxy view: a 256 px stamp at 4x
+  crop_px: 768               # each zoomed crop: 64 stamp px at 12x
+  reference_px: 768          # each real reference: a 256 px stamp at 3x
+  n_references: 2
+  rubrics: configs/critic_rubrics.yaml

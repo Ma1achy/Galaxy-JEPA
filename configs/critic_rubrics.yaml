@@ -1,0 +1,326 @@
+# Critique matrix for the high-resolution critic (tools/realism_loop/critic.py, critic_matrix.py).
+#
+# A matrix cell is (element, instrument, morphology, scale); the band follows from the instrument
+# preset, because the renderer's survey presets fix their filters. The sampler rotates through
+# valid cells, favouring under-covered axis values, so successive critiques probe different things.
+# Each element carries its own checklist of physical and visual expectations; the critic's prompt
+# is assembled from the element, instrument, band, morphology and scale entries here, so a rubric
+# is edited as data, not as prompt code.
+#
+# crops: automatic crop strategies (critic.find_crop) placed from the image alone, never from
+# planted-fault or scene metadata. scene: renderer params/obs patches applied to every job of the
+# element; scene_by_scale overrides them per scale. Renderer ids are those in web/src
+# (CorePresetId in photometric/procedural.ts, SURVEY_PRESETS in photometric/spectra.ts).
+
+elements:
+  survey_stamp:
+    # The planted-fault calibration's element: an SDSS survey stamp checked end to end. It is not
+    # in the matrix sampler (matrix: false); it is the generic survey-realism checklist.
+    label: whole survey stamp (calibration)
+    matrix: false
+    crops: [nucleus, arm, sky_edge, sharpest_star]
+    rubric:
+      - "Seeing: every point source in the frame shares one PSF (SDSS r FWHM typically 1.0-1.5 arcsec, i.e. 2.5-4 px, Moffat-like with faint wings). The galaxy's sharpest structure (nucleus, HII knots) cannot be sharper than the field stars, nor much softer."
+      - "Sky: background flat and centred near zero after sky subtraction; noise is white (pixel-to-pixel independent, no grain larger than one pixel), Gaussian, and has the same amplitude in the corners as between arms. Correlated or blotchy noise, or noise much weaker than in the references, is a pipeline tell."
+      - "Colour: gri composite: the bulge/nucleus is yellow-orange (g-r ~ 0.7-0.8), star-forming arms bluer (g-r ~ 0.3-0.5); the colour gradient runs red centre to bluer outskirts. A uniform blue or uniform red cast over the whole galaxy, or colours outside the range of the references, is a calibration fault."
+      - "Light profile: size and concentration plausible for the morphology and comparable to the references at this redshift; the disc fades smoothly into the sky over several pixels, with no sharp truncation."
+      - "Texture: real discs are lumpy on the scale of HII complexes and dust, but never show smooth round Gaussian blobs of one size, overlapping-disc artefacts or a regular pattern."
+      - "Field: SDSS fields at this depth usually hold a few stars and faint background galaxies; their profiles match the PSF; a completely empty field is possible but unusual."
+  hii_regions:
+    label: HII regions and star-forming knots
+    crops: [hii, arm]
+    morphologies: [spiral_grand_design, flocculent, barred, irregular, merger, edge_on]
+    scales: [whole, regional, closeup]
+    rubric:
+      - "Knots are strung along the arms' leading (concave, inner) edges, just downstream of the dust lanes, not scattered uniformly through the disc or the inter-arm regions."
+      - "Size spectrum: a power-law distribution of sizes from unresolved points to giant complexes of a few hundred pc; not all the same size."
+      - "Colour: in broad-band optical, knots are blue-white (young OB clusters), often with a pink/red Halpha halo when an Halpha channel is in the palette; in near-IR they fade and the old disc dominates; in UV they dominate the light."
+      - "Embedded clusters: the brightest complexes show a compact cluster core inside diffuse ionised gas with irregular, often shell- or bubble-shaped boundaries; not smooth Gaussian dots."
+      - "Clustering: knots cluster hierarchically (complexes of complexes), with gaps; no periodic or grid-like spacing."
+  dust_lanes:
+    label: dust lanes and filaments
+    crops: [dust, arm]
+    morphologies: [spiral_grand_design, flocculent, barred, edge_on, merger, lenticular]
+    scales: [whole, regional, closeup]
+    rubric:
+      - "Lanes run along the inner (concave) edge of each arm; in barred galaxies straight offset lanes run along the leading edge of the bar into the nuclear ring."
+      - "Feathering: spurs and feathers branch off the main lanes at large pitch angles into the inter-arm region; lanes are filamentary, not smooth tubes."
+      - "Extinction versus reddening: dust both dims and reddens the light behind it; thin lanes look brown/red against the disc, thick ones nearly black in the blue; in near-IR they become nearly transparent, in mid-IR (PAH) they glow."
+      - "Inclination: face-on discs show low-contrast lanes; inclined discs show strongest extinction on the near side of the bulge; edge-on discs show one sharp midplane lane that may split or warp."
+      - "Edges: lane boundaries are ragged at the resolution limit, not hard-edged or perfectly smooth."
+  diffuse_gas:
+    label: diffuse gas and ionised emission
+    crops: [arm, outer_disc]
+    morphologies: [spiral_grand_design, flocculent, barred, irregular, merger]
+    scales: [whole, regional]
+    rubric:
+      - "Diffuse ionised gas fills the regions around HII complexes as a low-surface-brightness glow with filaments and bubbles, following the arms."
+      - "Its colour matches the palette's emission channels (pink/red where Halpha is mapped, otherwise faint blue continuum); it is absent from old, red bulges."
+      - "No uniform fog or haze across the whole disc, and no sharp-edged glow regions."
+  star_closeup:
+    label: individual stars close up
+    crops: [brightest_star]
+    scales: [closeup, regional, whole]
+    scene: {params: {ovStar: 0.9, ovStarDist: 1.45}}
+    scene_by_scale:
+      # The batch script cannot aim at a placed star, and the lone-star subject sits off-centre
+      # (it leaves the frame when zoomed), so a close-up is the lone star in the S2 framing and
+      # the brightest_star crop does the zooming.
+      closeup:
+        params: {subjectMode: star, starSubjectBright: 0.8}
+        camera: {zoom: 1.05, panGal: [0.0, 0.0, 0.0], persp: 0.0}
+    rubric:
+      - "PSF core: a stellar image is the instrument PSF scaled by flux; core width matches the instrument (ground: seeing-limited Moffat, beta ~ 2.5-4.5; space: diffraction-limited Airy core with rings in the red/near-IR)."
+      - "Wings: bright stars show extended wings and halos well beyond the core; brighter stars look bigger in a stretched image only because the wings rise above the sky."
+      - "Saturation: the brightest stars saturate to a flat white core; in CCD data the saturated charge bleeds along columns (vertical trails), not radially."
+      - "Colour: star colours range from blue-white to orange; saturated cores turn white; the halo can be colour-dependent because the PSF widens with wavelength."
+      - "No hard-edged discs, rings with sharp edges or square-pixel artefacts unless the instrument produces them."
+  diffraction_spikes:
+    label: diffraction spikes
+    crops: [spikes]
+    instruments: [hst_acs, jwst_nircam, jwst_miri, phangs_jwst, euclid, roman]
+    scales: [closeup, whole]
+    scene: {params: {ovStar: 1.0, ovStarDist: 1.45}}
+    scene_by_scale:
+      closeup:
+        params: {subjectMode: star, starSubjectBright: 0.9}
+        camera: {zoom: 1.05, panGal: [0.0, 0.0, 0.0], persp: 0.0}
+    rubric:
+      - "Count and angles are fixed by the telescope's pupil: HST has 4 spikes in a + at 90 degrees from its four-vane spider; JWST has 6 bright spikes at 60 degrees from the hexagonal segments plus 2 fainter horizontal ones from the vertical strut (6+2); Euclid shows its spider pattern with thin spikes; ground-based survey telescopes often show none or faint ones."
+      - "Length scales with stellar brightness: faint stars show no spikes, the brightest show the longest; all stars in one frame share the same spike angles."
+      - "Chromatic structure: spikes are made of speckle/interference that disperses with wavelength, so their outer parts show colour banding (redder further out) and a beaded rather than perfectly smooth texture."
+      - "Spike width is set by the vane width: thin, straight, sharp-edged and fading smoothly; no curvature, no tapering cones."
+  field_population:
+    label: field stars and background galaxies
+    crops: [background, brightest_star]
+    scales: [whole]
+    scene: {obs: {enableDeepField: true, deepFieldDensity: 0.35, enableMilkyWayStars: true}}
+    rubric:
+      - "Star counts depend on galactic latitude: a handful to dozens of stars per arcmin^2 at survey depth, with a steep magnitude distribution (many faint, few bright)."
+      - "All stars share the instrument PSF (same size at the same flux, same spikes); none are resolved."
+      - "Background galaxies outnumber stars at faint magnitudes in deep space-based data: a mix of small ellipticals, discs at random inclination and orientation, redder with increasing redshift and smaller with depth; they are not copies of one template."
+      - "The field is not a uniform random scatter of identical points; no galaxies or stars overlapping the primary unnaturally often."
+  nucleus_bulge:
+    label: nucleus and bulge
+    crops: [nucleus]
+    scene: {camera: {panGal: [0.0, 0.0, 0.0]}}
+    morphologies: [spiral_grand_design, flocculent, barred, elliptical, lenticular, edge_on, merger]
+    scales: [whole, regional, closeup]
+    rubric:
+      - "Bulge light follows a Sersic profile (n ~ 1-4); the centre is the brightest region and is resolved only down to the PSF; real nuclei often hold a point-like nuclear star cluster or AGN."
+      - "Colour: bulges are older and redder (yellow-orange in optical composites) than the disc; nuclear rings or star-forming nuclei can be bluer."
+      - "Shape: classical bulges are round/boxy and stand out above the disc; pseudo-bulges are disky; no hard edge between bulge and disc."
+      - "Dust can cross the bulge on the near side of inclined galaxies; no saturated flat plateau unless the instrument saturates."
+  bar:
+    label: bar
+    crops: [bar]
+    scene: {camera: {panGal: [0.0, 0.0, 0.0]}}
+    morphologies: [barred]
+    scales: [whole, regional]
+    rubric:
+      - "A stellar bar is an elongated, flat-profiled structure through the centre, typically 2-6 kpc long, with ansae (brightenings) at its ends in early types."
+      - "Arms start at or near the bar ends; straight offset dust lanes run along the bar's leading edges."
+      - "Colour of an old stellar population (similar to or slightly bluer than the bulge); star formation tends to sit at the bar ends and in a nuclear ring, not along the bar."
+  spiral_arms:
+    label: spiral arm structure
+    crops: [arm]
+    morphologies: [spiral_grand_design, flocculent, barred]
+    scales: [whole, regional]
+    rubric:
+      - "Grand-design arms are continuous, roughly logarithmic, with pitch angles ~ 10-30 degrees, but show kinks, branches, spurs and varying width; flocculent arms are short, patchy and fragmentary."
+      - "Arms are bluer and clumpier than the inter-arm disc; the inter-arm region still holds old stars (it is not empty)."
+      - "Arm-interarm contrast rises with wavelength going bluer; in near-IR the arms are smoother and lower in contrast (old stellar density wave)."
+      - "No perfectly regular repetitions, no sharp outer edges along the arm, no arms floating detached from the disc light."
+  outer_disc:
+    label: outer disc and truncation
+    crops: [outer_disc, sky_edge]
+    morphologies: [spiral_grand_design, flocculent, barred, lenticular, edge_on, irregular]
+    scales: [whole, regional]
+    rubric:
+      - "The disc follows an exponential profile and fades smoothly into the sky; a break or truncation, where present, steepens the profile over a finite range and is not a hard edge."
+      - "Outer discs are bluer and patchier (scattered young knots, XUV discs in UV) with low-surface-brightness arm extensions; warps appear in edge-on systems."
+      - "The galaxy's edge must not show a halo of identical small blobs, a ring of splats, or a visible boundary of the simulated domain."
+  tidal_features:
+    label: tidal features and merger debris
+    crops: [tidal, outer_disc]
+    morphologies: [merger, elliptical]
+    scales: [whole]
+    rubric:
+      - "Tidal tails are long, curved, thin and low surface brightness (mu_r > 25 mag/arcsec^2 at their tips), made of the progenitor disc's stars, with star-forming knots and tidal dwarf candidates along them."
+      - "Shells around ellipticals are sharp-edged concentric arcs, interleaved on opposite sides, redder like their host."
+      - "Bridges connect interacting pairs; debris colour follows its origin (blue if from a gas-rich disc)."
+      - "Features fade smoothly into the noise; not a sharp-edged outline or a uniform glow."
+  sky_noise:
+    label: sky background and noise texture
+    crops: [background, sky_edge]
+    scales: [whole]
+    rubric:
+      - "Sky noise is the dominant texture outside the galaxy: Poisson/Gaussian, spatially white in the raw pixels (correlated only by resampling, e.g. drizzled space data shows fine correlation over 1-2 px)."
+      - "Background level flat after sky subtraction, apart from scattered light near very bright stars, Galactic cirrus or faint background sources."
+      - "Noise amplitude is uniform across the frame (or follows the exposure map); it is never absent in a survey image, and the galaxy's own faint outskirts are noisy too."
+      - "Colour of the noise in a composite: fine multicolour speckle from independent noise per band; no blotches, banding, or repeating pattern."
+  survey_artefacts:
+    label: survey artefacts (trails, ghosts, bleeds)
+    crops: [brightest_star, background]
+    scales: [whole]
+    scene:
+      params: {ovStar: 1.0, ovStarDist: 1.45}
+      obs: {artefactMode: trail, ccdBleed: 0.6, starRings: 0.4}
+    rubric:
+      - "Satellite and aircraft trails are straight, constant-width lines crossing the whole frame, possibly broken or shifted between bands (different colours offset along the trail in composites taken sequentially)."
+      - "Ghosts and reflections are out-of-focus pupil images (rings or doughnuts) offset from a bright star along a fixed direction from the field centre, fainter and larger than the star."
+      - "Bleed trails run along detector columns from saturated stars only; cosmic rays are sharp single- or few-pixel hits present in one band only (and so strongly coloured in a composite)."
+      - "An artefact is typed by its instrument: ground CCD bleeds vertical; space data shows cosmic rays unless combined; artefacts must not appear stamped identically in every frame."
+
+instruments:
+  # survey_preset: SURVEY_PRESETS id. view: viewSurveyMode for whole-galaxy cells (the renderer's
+  # survey forward-model preview); regional and close-up cells use the native Mode A display with
+  # `optics` (telescopeOptics) so detail is not degraded away. band: what the palette spans.
+  sdss:
+    label: SDSS gri (2.5 m, ground)
+    survey_preset: sdss_opt
+    view: sdss
+    optics: "off"
+    band: optical
+    real_look: "SDSS DR17 gri Lupton asinh composites (i,r,g as R,G,B): 0.396 arcsec/px, seeing ~1.0-1.5 arcsec; bulges yellow-orange, arms pale blue, HII knots barely resolved; visible fine multicolour sky noise; stars round with no strong spikes; saturated stars bleed vertically."
+  decals:
+    label: DECaLS / Legacy Surveys grz (4 m, ground)
+    survey_preset: sdss_opt   # no grz preset exists; the sdss_opt palette under the decals view
+    view: decals
+    optics: "off"
+    band: optical
+    real_look: "Legacy Surveys DR10 grz composites: 0.262 arcsec/px, seeing ~1.1-1.3 arcsec, deeper than SDSS (faint tidal features visible); characteristic palette with slightly pinkish-orange old populations and blue-cyan star formation, dark neutral sky with fine noise; round stars, saturated ones with bleed and faint halo."
+  hst_acs:
+    label: HST ACS/WFC3 optical
+    survey_preset: hst_true_halpha
+    view: hst
+    optics: hst
+    band: optical
+    real_look: "HST Heritage-style composites: 0.04-0.05 arcsec/px, diffraction-limited ~0.08 arcsec PSF; individual HII regions, dust filaments and star clusters resolved; 4 diffraction spikes on bright stars; Halpha shown pink/red; drizzled noise slightly correlated; cosmic rays removed in combined frames."
+  jwst_nircam:
+    label: JWST NIRCam near-IR
+    survey_preset: jwst_nircam
+    view: jwst
+    optics: jwst
+    band: near_ir
+    real_look: "NIRCam composites (F115W/F200W/F335M): 0.031-0.063 arcsec/px; dust largely transparent, old stellar disc smooth, 3.3 um PAH emission tracing star formation in orange/red; 6+2 hexagonal spikes on bright stars; many red background galaxies."
+  jwst_miri:
+    label: JWST MIRI mid-IR
+    survey_preset: jwst_miri
+    view: jwst
+    optics: jwst
+    band: mid_ir
+    real_look: "MIRI composites (F770W/F1130W/F2100W): 0.11 arcsec/px, PSF 0.25-0.7 arcsec; stellar light nearly gone, a filamentary web of PAH-emitting dust and bubbles dominates; HII regions are bright holes-with-rims; stars faint, spikes broad."
+  phangs_jwst:
+    label: PHANGS-JWST NIRCam + MIRI
+    survey_preset: phangs_jwst
+    view: jwst
+    optics: jwst
+    band: mid_ir
+    real_look: "PHANGS-JWST colour composites: orange/red PAH filament web with bubble cavities, blue-white old stellar disc from F200W, embedded clusters as compact points; no optical dust extinction look."
+  euclid:
+    label: Euclid VIS + NISP
+    survey_preset: euclid_ero
+    view: euclid
+    optics: jwst   # nearest Mode A optics; Euclid's own spikes come from spikeMode euclid_6vane
+    band: near_ir
+    real_look: "Euclid ERO composites (VIS + NISP Y/H): VIS 0.1 arcsec/px with sharp space PSF, NISP 0.3 arcsec/px; wide, uniform deep fields full of background galaxies; spider spikes on bright stars; smooth extended light from the old disc."
+  roman:
+    label: Roman WFI near-IR
+    survey_preset: roman_wfi
+    view: roman
+    optics: roman
+    band: near_ir
+    real_look: "Roman WFI simulated/early composites: 0.11 arcsec/px, near-IR, sharp space PSF with 6-strut 12-ray spikes; smooth dust-light old discs."
+  galex:
+    label: GALEX ultraviolet
+    survey_preset: galex_uv
+    view: galex
+    optics: "off"
+    band: uv
+    real_look: "GALEX FUV/NUV composites: 1.5 arcsec/px, PSF ~4-5 arcsec; only young stars shine: patchy, clumpy arms and XUV outer discs, little or no bulge; ellipticals faint; sky dark with photon-counting (Poisson, sparse) noise."
+
+bands:
+  uv:
+    label: ultraviolet
+    supported: true
+    expectation: "UV traces stars younger than ~100 Myr: clumpy, patchy arms and outer-disc knots dominate, bulges and old discs are faint, dust extinction is strong."
+  optical:
+    label: optical
+    supported: true
+    expectation: "Optical shows both old and young populations: red bulge, blue arms, dust lanes in extinction."
+  near_ir:
+    label: near-infrared
+    supported: true
+    expectation: "Near-IR traces the old stellar mass: smoother arms, prominent bulge and bar, dust nearly transparent, HII regions faint except PAH/line channels."
+  mid_ir:
+    label: mid-infrared
+    supported: true
+    expectation: "Mid-IR is dust emission: PAH filaments, bubbles and HII rims glow, stellar light is weak; the picture inverts the optical (lanes bright, not dark)."
+  far_ir:
+    label: far-infrared
+    supported: false   # no Herschel/Spitzer-MIPS preset
+    expectation: "Far-IR is cold dust: smooth, low resolution, tracing the ISM."
+  radio:
+    label: radio
+    supported: false   # no radio preset or continuum/HI model
+    expectation: "Radio continuum and HI: synchrotron discs, HI extending far beyond the optical disc."
+  x_ray:
+    label: X-ray
+    supported: false   # no X-ray preset
+    expectation: "X-ray: point sources (XRBs, AGN) and hot diffuse gas."
+
+morphologies:
+  # preset: CorePresetId. camera: patch on the scale's checkpoint camera.
+  spiral_grand_design:
+    label: grand-design spiral
+    preset: spiral
+    expectation: "Two dominant symmetric arms with high arm-interarm contrast, bulge plus exponential disc."
+  flocculent:
+    label: flocculent spiral
+    preset: flocculent
+    expectation: "Many short, patchy arm segments with no global two-arm pattern; star formation scattered along fragments."
+  barred:
+    label: barred spiral
+    preset: barred
+    expectation: "Central bar with arms from its ends, offset dust lanes, often a nuclear or inner ring."
+  elliptical:
+    label: elliptical
+    preset: elliptical
+    pan_factor: 0.3
+    expectation: "Smooth, featureless, red de Vaucouleurs-like profile; no arms, little dust; globular clusters and shells possible."
+  lenticular:
+    label: lenticular (S0)
+    preset: quenched_s0
+    pan_factor: 0.4
+    expectation: "Bulge plus smooth disc without arms or star formation; red; sometimes a faint dust ring or lens."
+  irregular:
+    label: dwarf irregular
+    preset: dwarf_irr
+    pan_factor: 0.4
+    expectation: "No bulge, no regular arms, clumpy blue star formation over a faint, asymmetric body."
+  edge_on:
+    label: edge-on disc
+    preset: edge_on
+    camera: {inclDeg: 86.0}
+    expectation: "Thin disc seen edge-on with a midplane dust lane, bulge bulging above and below, possible warp and thick disc."
+  merger:
+    label: merger
+    preset: antennae_merger
+    expectation: "Two or more disturbed galaxies with tidal tails, bridges, intense clumpy star formation in the overlap region."
+
+scales:
+  # checkpoint: configs/realism_checkpoints_s1_s6.json scale whose first view sets the camera.
+  whole:
+    label: whole galaxy
+    checkpoint: S2
+    camera: {zoom: 0.62}
+    survey_view: true
+  regional:
+    label: regional crop (arm segment, bar end)
+    checkpoint: S3
+    survey_view: false
+  closeup:
+    label: single-star / single-knot close-up
+    checkpoint: S4
+    survey_view: false
