@@ -270,6 +270,16 @@ To place an artefact, ask which of these applies:
 - **Child synthesis.** The inner function of `W/splat-lod.wgsl` sits behind a fixed signature, with the moment-conservation guards outside it.
 - **Training surface.** The stage taps plus `src/galaxy_jepa/observation/operator.py`.
 
+Rules for any learned component (2026-12-12):
+
+- **Physical outputs only.** Networks predict where matter is and what it is: stellar mass density, population age and metallicity, gas and dust density, and spec parameters. They never predict RGB or band fluxes. Spectra, transport, lensing, the PSF and the detector stay physical, so every band and every survey follows from one learned galaxy.
+- **Three levels, one interface each.** (1) Parameters: an amortised spec predictor (LeJEPA embedding → `GalaxySpec`), shared with U7 generation and U8 search. (2) Residual: a neural field in canonical coordinates over a procedural component, carried by the deformation map. (3) Source: a learned `SplatSource` for a whole node, and a learned child synthesiser behind the `splat-lod` signature.
+- **Conservation holds.** Residuals redistribute mass and light and never create them; the closure tests run on learned components unchanged.
+- **Training in the twin.** The PyTorch twin (`src/galaxy_jepa/splats/`), kept in parity by the J4 fixtures, is where gradients flow. Losses are the per-band likelihood through the same instrument model against real images, LeJEPA embedding distance, and conservation penalties. Weights ship as small WGSL-evaluable fields (MLP or hash grid), or baked into splats offline.
+- **Default split: learned large scale, procedural detail (owner, 2026-12-12).** A network learns each galaxy's overall shape, morphology and appearance as neural fields in canonical coordinates. These are low-frequency physical fields per component: stellar mass by population age, gas, dust and SFR, covering disc and bulge structure, arm geometry, bar, warp, lopsidedness, colour gradients and broad dust and star-formation placement. They replace the hand-tuned macro splats and component densities. Below the training data's resolution (the scale cut: the PSF and pixel scale of the images it learned from, about 1 kpc at SDSS distances), detail is procedural and conditioned on the local learned fields. The `splat-lod` child synthesis reads local SFR, dust and age, so HII knots, dust filaments, feathering and resolved stars follow the learned structure, drawn from measured statistics (HII and stellar luminosity functions, dust power spectra) matched to HST and JWST close-ups. Detail redistributes within its parent cell under the existing moment guards, so conservation holds. The deformation map carries the learned fields through mergers, and detail regenerates on top. Levels (2) and (3) above remain open for later.
+- **It is physical super-resolution, and re-observation is its test.** The goal (super-resolved splat versions of real GZ2 galaxies) is checked by round trip: render the super-resolved galaxy, observe it through the source survey's instrument (that survey's PSF, pixel scale, bands, noise), and it must reproduce the real image within that image's noise (per-band χ² per pixel ≈ 1, no structured residual). Procedural detail may only add what the source data could not resolve; a structured round-trip residual means the detail contradicts the data. The same test generalises: where a galaxy also has HST or JWST data, the super-resolved galaxy must reproduce those too.
+- **Priors for a single viewpoint.** The procedural model is the prior; inclination and multi-band data constrain it. Networks learn corrections to physics, not geometry from nothing.
+
 ## Verdicts
 
 | File | Verdict |
@@ -336,7 +346,7 @@ All four start the moment C lands; merge order only breaks ties. The SpaceEngine
 
 **G — galaxy model.** G1 → G2 → G3 are serial. G4 may start after G2.
 
-- G1: `GalaxySpec` and component registry.
+- G1: `GalaxySpec` and component registry. Each component exposes two layers behind one interface (owner-confirmed neural design, 2026-12-12): large-scale physical fields in canonical coordinates (stellar mass by age, gas, dust, SFR), procedural now and learnable later, and a detail generator that reads only those local fields. Swapping in learned fields then touches no detail, transport or observation code.
 - G2: scene = list of N `GalaxySpec`s; Identity/Rigid deformation; companions and satellites become ordinary specs.
 - G3: N-halo integrator with `dynamics: none | orbits | interacting`; per-galaxy flow map against the reference state; delete the emitter merger branches. Gate: both invariants hold, and flux is conserved.
 - G4: canonical-space star streaming; split `camera-starfield.ts`.
