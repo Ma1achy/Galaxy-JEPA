@@ -7,10 +7,21 @@ import pytest
 import torch
 
 from galaxy_jepa.splats.dust_volume import DustVolumeConfig
-from galaxy_jepa.splats.hierarchy import FourArySplatHierarchy
+from galaxy_jepa.splats.hierarchy import FourArySplatHierarchy, encode_node_key32
 from galaxy_jepa.splats.procedural import ProceduralGalaxyParams, generate_procedural_galaxy
 from galaxy_jepa.splats.renderer import RadiativeSplatRenderer
-from galaxy_jepa.splats.structs import CameraView, ObsUniform, SplatComponent
+from galaxy_jepa.splats.structs import (
+    RADIATIVE_SPLAT_3D_DTYPE,
+    CameraView,
+    ObsUniform,
+    RadiativeSplat3D,
+    SplatArchetype,
+    SplatComponent,
+    SplatProvenance,
+    SplatScene,
+    pack_population_word,
+    pack_splat_flags,
+)
 
 
 def _radial_profile(img_2d: np.ndarray, r_edges_px: np.ndarray) -> np.ndarray:
@@ -204,7 +215,7 @@ def test_unequal_child_flux_preserves_rotated_parent_covariance(archetype: int) 
         parent_dn=0.0,
         parent_cls=1,
         parent_comp=int(SplatComponent.CLUMP),
-        parent_flags=archetype << 6,
+        parent_flags=pack_splat_flags(archetype=archetype),
         parent_global_idx=0,
     )
     luminosities = np.logaddexp(0.0, log_amp.astype(np.float64))
@@ -270,3 +281,47 @@ def test_canonical_linear_mode_ignores_display_psf() -> None:
         scene, cam, ObsUniform(present_mode=0, psf_sigma_px=4.5, enable_dust=False)
     )
     torch.testing.assert_close(r_a.image_linear, r_b.image_linear, atol=0.0, rtol=0.0)
+
+
+@pytest.mark.unit
+def test_wide_keys_preserve_rng_identity() -> None:
+    roots = (0, 65534, 65535, 65536, 524279, 524280, 524287, 524288, 524289, 1048575, 4194303)
+    keys = {encode_node_key32(root, 3, 63) for root in roots}
+    assert len(keys) == len(roots)
+    assert 0xFFFFFFFF not in keys
+    for root in (0, 65534, 65535):
+        assert encode_node_key32(root, 2, 9) == (root << 8) | (2 << 6) | 9
+    assert encode_node_key32(65536, 0, 0) == 0x20000000
+    assert encode_node_key32(524288, 0, 0) == 0x01000000
+    for args in ((-1, 0, 0), (4194304, 0, 0), (0, 4, 0), (0, 0, 64)):
+        with pytest.raises(ValueError):
+            encode_node_key32(*args)
+
+
+@pytest.mark.unit
+def test_four_level_child_metadata_inheritance() -> None:
+    raw = np.zeros(1, dtype=RADIATIVE_SPLAT_3D_DTYPE)
+    raw["scale"] = 1
+    raw["quat"][0, 3] = 1
+    raw["seed_id"] = 0xFFFFFFFF
+    raw["meta"] = pack_population_word(
+        255,
+        SplatComponent.DISC,
+        SplatProvenance.LEARNED_RESIDUAL,
+        pack_splat_flags(
+            frame_id=63,
+            emitter_family=7,
+            archetype=SplatArchetype.FRACTAL_DUST,
+            is_dust_extinction=True,
+        ),
+    )
+    scene = SplatScene(splats=RadiativeSplat3D.from_binary(raw))
+    hierarchy = FourArySplatHierarchy(max_level=4, r_split_px=0, r_fade_px=0.01)
+    result = hierarchy.evaluate(scene, CameraView())
+    sp = result.scene.splats
+    assert torch.bincount(sp.hierarchy_level).tolist() == [1, 4, 16, 64, 256]
+    assert result.counts_by_level == (0, 0, 0, 0, 256)
+    assert torch.all(sp.provenance[1:] == SplatProvenance.PROCEDURAL_SUB_PSF_LOD)
+    assert sp.parent_id[0].item() == 0xFFFFFFFF
+    unaffected = np.uint32(0xFFFFFFFF ^ ((7 << 17) | (3 << 12)))
+    assert np.all((sp.to_binary()["meta"] & unaffected) == (raw["meta"][0] & unaffected))

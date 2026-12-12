@@ -1,9 +1,9 @@
 """Canonical binary structs, camera math, ``pcg4d`` RNG, ``erf``, and flux calibration.
 
-Every struct layout here matches ``web/src/shaders/photometric/splat-types.wgsl`` byte
-for byte (``vec4``-packed, zero implicit ``vec3`` padding, verified by ``wgsl_reflect``):
+Every struct layout here matches ``photoreal/src/shaders/photometric/splat-types.wgsl`` byte
+for byte (verified by ``wgsl_reflect``):
 
-* ``RadiativeSplat3D``: 64 bytes (4 × ``vec4<f32>``)
+* ``RadiativeSplat3D``: 64 bytes (ABI v2, integer metadata, spectral pairs and seed)
 * ``SplatResidual``: 64 bytes (4 × ``vec4<f32>``, zero-initialised in S0)
 * ``ProjectedSplat2D``: 64 bytes (4 × ``vec4<f32>``, including 4-slab ``erf`` weights)
 * ``ObsUniform``: 256 bytes (16 × ``vec4<f32>``)
@@ -16,12 +16,32 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from enum import IntEnum
 
 import numpy as np
 import torch
 
 from galaxy_jepa.core.config import RunConfig
+from galaxy_jepa.splats import _generated_abi as abi
+from galaxy_jepa.splats import _generated_config as profile
+
+# Keep the existing import surface for downstream callers.
+RADIATIVE_SPLAT_3D_BYTES = abi.RADIATIVE_SPLAT_3D_BYTES
+RADIATIVE_SPLAT_3D_DTYPE = abi.RADIATIVE_SPLAT_3D_DTYPE
+ROSSE_RESERVED_STREAM_LIMIT = abi.ROSSE_RESERVED_STREAM_LIMIT
+SPLAT_FLAG_DUST_EMISSION = abi.SPLAT_FLAG_DUST_EMISSION
+SPLAT_FLAG_DUST_EXTINCTION = abi.SPLAT_FLAG_DUST_EXTINCTION
+SPLAT_FLAG_FOREGROUND_STAR = abi.SPLAT_FLAG_FOREGROUND_STAR
+STREAM_PHOTO_DUST = abi.STREAM_PHOTO_DUST
+STREAM_PHOTO_FGSTARS = abi.STREAM_PHOTO_FGSTARS
+STREAM_PHOTO_KNOTS = abi.STREAM_PHOTO_KNOTS
+STREAM_PHOTO_LOD = abi.STREAM_PHOTO_LOD
+STREAM_PHOTO_NOISE = abi.STREAM_PHOTO_NOISE
+STREAM_PHOTO_STELLAR = abi.STREAM_PHOTO_STELLAR
+STREAM_PHOTO_VARIATION = abi.STREAM_PHOTO_VARIATION
+SplatArchetype = abi.SplatArchetype
+SplatComponent = abi.SplatComponent
+SplatEmitterFamily = abi.SplatEmitterFamily
+SplatProvenance = abi.SplatProvenance
 
 # --- physical unit & calibration constants (configs/pretrain_v2.yaml) --------------
 
@@ -45,31 +65,12 @@ PRETRAIN_V2_STD: tuple[float, float, float] = (
 )
 PRETRAIN_V2_SKY_SIGMA_NMGY: tuple[float, float, float] = (0.0166, 0.0268, 0.0448)
 
-#: Rosse ink streams 0..63 are permanently reserved; photometric streams start at 64.
-ROSSE_RESERVED_STREAM_LIMIT: int = 64
-STREAM_PHOTO_STELLAR: int = 64
-STREAM_PHOTO_DUST: int = 65
-STREAM_PHOTO_KNOTS: int = 66
-STREAM_PHOTO_LOD: int = 67
-STREAM_PHOTO_VARIATION: int = 68
-STREAM_PHOTO_NOISE: int = 69
-STREAM_PHOTO_FGSTARS: int = 70
 
-#: Splat bitflags stored in bits 14..31 of pos_pop.w
-SPLAT_FLAG_DUST_EMISSION: int = 1
-SPLAT_FLAG_FOREGROUND_STAR: int = 2
-SPLAT_FLAG_DUST_EXTINCTION: int = 4
-
-
-class SplatArchetype(IntEnum):
-    """3DGRT volumetric micro-structure archetype stored in bits 6..8 of ``flags``."""
-
-    DIFFUSE_STELLAR = 0
-    FRACTAL_DUST = 1
-    HII_NEBULA = 2
-    STAR_CLUSTER = 3
-    POINT_STAR = 4
-    AGN_OUTFLOW = 5
+def _field(value: int, mask: int, shift: int) -> int:
+    """Encode a single field, rejecting values that would spill into its neighbours."""
+    if not 0 <= value <= mask >> shift:
+        raise ValueError(f"Value {value} outside 0..{mask >> shift} at bit {shift}")
+    return value << shift
 
 
 def pack_splat_flags(
@@ -79,34 +80,45 @@ def pack_splat_flags(
     is_dust_extinction: bool = False,
     hierarchy_level: int = 0,
     archetype: SplatArchetype | int = SplatArchetype.DIFFUSE_STELLAR,
+    emitter_family: SplatEmitterFamily | int | None = None,
+    frame_id: int = 0,
 ) -> int:
-    """Encode 18-bit ``flags`` payload for ``RadiativeSplat3D``."""
-    f = 0
-    if is_dust_emission:
-        f |= SPLAT_FLAG_DUST_EMISSION
-    if is_foreground_star:
-        f |= SPLAT_FLAG_FOREGROUND_STAR
-    if is_dust_extinction:
-        f |= SPLAT_FLAG_DUST_EXTINCTION
-    f |= (int(hierarchy_level) & 0x3) << 4
-    f |= (int(archetype) & 0x7) << 6
-    return f
+    """Pack metadata bits 14..31 into the SoA flags tensor's low 18 bits."""
+    if emitter_family is None:
+        emitter_family = (
+            SplatEmitterFamily.DL07 if is_dust_emission else SplatEmitterFamily.CONTINUUM
+        )
+    flags = (
+        (SPLAT_FLAG_DUST_EMISSION if is_dust_emission else 0)
+        | (SPLAT_FLAG_FOREGROUND_STAR if is_foreground_star else 0)
+        | (SPLAT_FLAG_DUST_EXTINCTION if is_dust_extinction else 0)
+    )
+    extended = (
+        _field(hierarchy_level, abi.MASK_LEVEL, abi.SHIFT_LEVEL)
+        | _field(archetype, abi.MASK_ARCHETYPE, abi.SHIFT_ARCHETYPE)
+        | _field(emitter_family, abi.MASK_FAMILY, abi.SHIFT_FAMILY)
+        | _field(frame_id, abi.MASK_FRAME, abi.SHIFT_FRAME)
+    )
+    return flags | (extended >> abi.SHIFT_FLAGS)
 
 
-#: Measured binary struct sizes (bytes) — asserted against WGSL layouts via wgsl_reflect.
-RADIATIVE_SPLAT_3D_BYTES: int = 64
-SPLAT_RESIDUAL_BYTES: int = 64
-PROJECTED_SPLAT_2D_BYTES: int = 64
+def with_hierarchy_level(flags: int, level: int) -> int:
+    """Preserve all other fields when a hierarchy node spawns children."""
+    return (flags & ~(abi.MASK_LEVEL >> abi.SHIFT_FLAGS)) | (
+        _field(level, abi.MASK_LEVEL, abi.SHIFT_LEVEL) >> abi.SHIFT_FLAGS
+    )
+
+
+def splat_archetype(flags: int) -> int:
+    return (flags & (abi.MASK_ARCHETYPE >> abi.SHIFT_FLAGS)) >> (
+        abi.SHIFT_ARCHETYPE - abi.SHIFT_FLAGS
+    )
+
+
+SPLAT_RESIDUAL_BYTES: int = 4 * abi.SPLAT_RESIDUAL_FLOATS
+PROJECTED_SPLAT_2D_BYTES: int = 4 * abi.PROJECTED_SPLAT_2D_FLOATS
 OBS_UNIFORM_BYTES: int = 256
 
-RADIATIVE_SPLAT_3D_DTYPE = np.dtype(
-    [
-        ("pos_pop", "<f4", (4,)),
-        ("scale_dust", "<f4", (4,)),
-        ("quat", "<f4", (4,)),
-        ("spec_parent", "<f4", (4,)),
-    ]
-)
 SPLAT_RESIDUAL_DTYPE = np.dtype(
     [
         ("dpos_da", "<f4", (4,)),
@@ -123,31 +135,6 @@ PROJECTED_SPLAT_2D_DTYPE = np.dtype(
         ("slab_weights", "<f4", (4,)),
     ]
 )
-
-
-class SplatComponent(IntEnum):
-    """Semantic galaxy component encoded in bits 8..11 of ``pos_pop.w``."""
-
-    BULGE = 0
-    HALO = 1
-    BAR = 2
-    RING = 3
-    DISC = 4
-    STREAM = 5
-    CLUMP = 6
-    DUST_EMISSION = 7
-    SHELL = 8
-    TIDAL = 9
-    FOREGROUND_STAR = 10
-
-
-class SplatProvenance(IntEnum):
-    """Provenance tag encoded in bits 12..13 of ``pos_pop.w`` for attribution filtering."""
-
-    PROCEDURAL_SCAFFOLD = 0
-    LEARNED_RESIDUAL = 1
-    PROCEDURAL_SUB_PSF_LOD = 2
-    LEARNED_SUB_PSF_LOD = 3
 
 
 def erf_approx_f32(x: torch.Tensor) -> torch.Tensor:
@@ -168,38 +155,52 @@ def pack_population_word(
     flags: int = 0,
 ) -> int:
     """Pack ``(cls_8 | comp_4 | prov_2 | flags_18)`` into a single ``u32``."""
-    if not (0 <= cls_id <= 255):
-        raise ValueError(f"cls_id must fit in 8 bits, got {cls_id}")
-    if not (0 <= int(component) <= 15):
-        raise ValueError(f"component must fit in 4 bits, got {component}")
-    if not (0 <= int(provenance) <= 3):
-        raise ValueError(f"provenance must fit in 2 bits, got {provenance}")
-    if not (0 <= flags <= 0x3FFFF):
-        raise ValueError(f"flags must fit in 18 bits, got {flags}")
     return (
-        (cls_id & 0xFF)
-        | ((int(component) & 0xF) << 8)
-        | ((int(provenance) & 0x3) << 12)
-        | ((flags & 0x3FFFF) << 14)
+        _field(cls_id, abi.MASK_CLASS_ID, abi.SHIFT_CLASS_ID)
+        | _field(component, abi.MASK_COMPONENT, abi.SHIFT_COMPONENT)
+        | _field(provenance, abi.MASK_PROVENANCE, abi.SHIFT_PROVENANCE)
+        | _field(flags, 0xFFFFFFFF, abi.SHIFT_FLAGS)
     )
 
 
 def unpack_population_word(word: int) -> tuple[int, SplatComponent, SplatProvenance, int]:
     """Inverse of :func:`pack_population_word`."""
     u = int(word) & 0xFFFFFFFF
-    cls_id = u & 0xFF
-    component = SplatComponent((u >> 8) & 0xF)
-    provenance = SplatProvenance((u >> 12) & 0x3)
-    flags = (u >> 14) & 0x3FFFF
-    return cls_id, component, provenance, flags
+    cls_id = (u & abi.MASK_CLASS_ID) >> abi.SHIFT_CLASS_ID
+    component = SplatComponent((u & abi.MASK_COMPONENT) >> abi.SHIFT_COMPONENT)
+    provenance = SplatProvenance((u & abi.MASK_PROVENANCE) >> abi.SHIFT_PROVENANCE)
+    return cls_id, component, provenance, u >> abi.SHIFT_FLAGS
+
+
+def _pack_spectral_words(scores: np.ndarray) -> np.ndarray:
+    """Round to binary16 while retaining signalling NaN payloads on ARM as well as x86."""
+    scores = np.ascontiguousarray(scores, dtype="<f4")
+    if scores.ndim != 2 or scores.shape[1] != 4:
+        raise ValueError(f"Expected (N, 4) spectral coordinates, got {scores.shape}")
+    with np.errstate(invalid="ignore"):
+        halves = scores.astype("<f2").view("<u2")
+    nan = np.isnan(scores)
+    if nan.any():
+        bits = scores.view("<u4")[nan]
+        payload = (bits >> 13) & 0x3FF
+        halves[nan] = ((bits >> 16) & 0x8000) | 0x7C00 | np.where(payload, payload, 0x200)
+    return halves.view("<u4")
+
+
+def _unpack_spectral_words(words: np.ndarray) -> np.ndarray:
+    halves = np.ascontiguousarray(words, dtype="<u4").view("<f2")
+    with np.errstate(invalid="ignore"):
+        scores = halves.astype("<f4")
+    nan = np.isnan(halves)
+    if nan.any():
+        bits = halves.view("<u2")[nan].astype("<u4")
+        scores.view("<u4")[nan] = ((bits & 0x8000) << 16) | 0x7F800000 | ((bits & 0x3FF) << 13)
+    return scores
 
 
 def pack_f16x4_into_f32x2(u_scores: np.ndarray) -> np.ndarray:
     """Pack ``(N, 4)`` floats into ``(N, 2)`` ``float32`` bit-patterns (WGSL ``pack2x16float``)."""
-    arr = np.asarray(u_scores, dtype=np.float16)
-    if arr.ndim != 2 or arr.shape[1] != 4:
-        raise ValueError(f"Expected (N, 4) spectral coordinates, got {arr.shape}")
-    return np.ascontiguousarray(arr).view(np.float32).reshape(-1, 2)
+    return _pack_spectral_words(u_scores).view("<f4")
 
 
 def unpack_f32x2_to_f16x4(packed: np.ndarray) -> np.ndarray:
@@ -207,7 +208,7 @@ def unpack_f32x2_to_f16x4(packed: np.ndarray) -> np.ndarray:
     arr = np.ascontiguousarray(np.asarray(packed, dtype=np.float32))
     if arr.ndim != 2 or arr.shape[1] != 2:
         raise ValueError(f"Expected (N, 2) packed f32 words, got {arr.shape}")
-    return arr.view(np.float16).reshape(-1, 4).astype(np.float32)
+    return _unpack_spectral_words(arr.view("<u4"))
 
 
 def u32_bits_to_f32(values: np.ndarray) -> np.ndarray:
@@ -350,16 +351,16 @@ def stamps_f16_to_nmgy(
 class CameraView(RunConfig):
     """Rosse-compatible 3D camera state with 3D galaxy-frame pan target for arm zoom."""
 
-    incl_deg: float = 45.0
-    az_deg: float = 0.0
-    pa_deg: float = 0.0
-    winding: float = 1.0
-    zoom: float = 1.0
-    width: int = 256
-    height: int = 256
-    base_scale_256: float = 36.0
-    persp: float = 0.0
-    pan_gal: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    incl_deg: float = profile.CAMERA_INCL_DEG
+    az_deg: float = profile.CAMERA_AZ_DEG
+    pa_deg: float = profile.CAMERA_PA_DEG
+    winding: float = profile.CAMERA_WINDING
+    zoom: float = profile.CAMERA_ZOOM
+    width: int = profile.CAMERA_WIDTH
+    height: int = profile.CAMERA_HEIGHT
+    base_scale_256: float = profile.CAMERA_BASE_SCALE_256
+    persp: float = profile.CAMERA_PERSP
+    pan_gal: tuple[float, float, float] = profile.CAMERA_PAN_GAL
 
     @property
     def scale_px(self) -> float:
@@ -444,31 +445,31 @@ class ObsUniform(RunConfig):
     """
 
     #: Active 3 band IDs / aliases (default ordered [R=i, G=r, B=g] or [g, r, i] per caller).
-    band_names: tuple[str, str, str] = ("sdss.i", "sdss.r", "sdss.g")
-    band_wavelengths_um: tuple[float, float, float] = (0.7480, 0.6166, 0.4686)
+    band_names: tuple[str, str, str] = profile.OBS_BAND_NAMES
+    band_wavelengths_um: tuple[float, float, float] = profile.OBS_BAND_WAVELENGTHS_UM
     #: Luminosity distance D_L (Mpc) and redshift z converting intrinsic L_r -> observed nMgy.
-    distance_mpc: float = 100.0
-    redshift_z: float = 0.023
+    distance_mpc: float = profile.OBS_DISTANCE_MPC
+    redshift_z: float = profile.OBS_REDSHIFT_Z
     #: Display-only PSF Gaussian sigma in pixels (applied ONLY when present_mode == 1).
-    psf_sigma_px: float = 0.0
+    psf_sigma_px: float = profile.OBS_PSF_SIGMA_PX
     #: Flux cutoff floor epsilon_cut (nMgy) for flux-adaptive q_max.
-    flux_cut_eps_nmgy: float = 1e-3
+    flux_cut_eps_nmgy: float = profile.OBS_FLUX_CUT_EPS_NMGY
     #: Minimum 3D Gaussian scale floor (disc scale lengths).
-    min_scale_3d: float = 0.008
+    min_scale_3d: float = profile.OBS_MIN_SCALE_3D
     #: Exposure pre-scale S_exp keeping rgba16float HDR slab accumulation well inside fp16 range.
-    exposure_scale: float = 1.0
+    exposure_scale: float = profile.OBS_EXPOSURE_SCALE
     #: Dust raymarch steps per slab (4 slabs * 10 = 40 total steps along the dust interval).
-    dust_steps_per_slab: int = 10
-    enable_dust: bool = True
+    dust_steps_per_slab: int = profile.OBS_DUST_STEPS_PER_SLAB
+    enable_dust: bool = profile.OBS_ENABLE_DUST
     #: 0 = canonical pre-tonemap linear nMgy/px output; 1 = viewport presentation mode.
-    present_mode: int = 0
+    present_mode: int = profile.OBS_PRESENT_MODE
     #: Presentation-only RGB white-balance weights and Lupton gain (ignored when present_mode == 0).
-    display_weights_rgb: tuple[float, float, float] = (0.78, 1.00, 1.38)
-    display_gain: float = 0.42
+    display_weights_rgb: tuple[float, float, float] = profile.OBS_DISPLAY_WEIGHTS_RGB
+    display_gain: float = profile.OBS_DISPLAY_GAIN
     #: Optional rest-frame HST WFC3 F657N continuum-subtracted H-alpha line weight blended into R.
-    halpha_narrowband_weight: float = 0.0
+    halpha_narrowband_weight: float = profile.OBS_HALPHA_NARROWBAND_WEIGHT
     #: Provenance filter (-1 = all, 0 = scaffold, 1 = residual, 2 = sub-PSF hierarchy).
-    provenance_filter: int = -1
+    provenance_filter: int = profile.OBS_PROVENANCE_FILTER
 
 
 # --- Differentiable PyTorch containers with binary WGSL packing --------------------
@@ -490,9 +491,27 @@ class RadiativeSplat3D:
     component: torch.Tensor  # (N,) int64 SplatComponent
     provenance: torch.Tensor  # (N,) int64 SplatProvenance
     parent_id: torch.Tensor  # (N,) int64 deterministic parent / phase seed identifier
-    flags: (
-        torch.Tensor
-    )  # (N,) int64 bitflags (dust_emit=1, fg_star=2, dust_ext=4, lvl=4..5, arch=6..8)
+    # Metadata bits 14..31, including frame and family. Geometry detachment and
+    # hierarchy concatenation retain this entire tensor without additional fields.
+    flags: torch.Tensor  # (N,) int64
+
+    @property
+    def hierarchy_level(self) -> torch.Tensor:
+        return (self.flags & (abi.MASK_LEVEL >> abi.SHIFT_FLAGS)) >> (
+            abi.SHIFT_LEVEL - abi.SHIFT_FLAGS
+        )
+
+    @property
+    def emitter_family(self) -> torch.Tensor:
+        return (self.flags & (abi.MASK_FAMILY >> abi.SHIFT_FLAGS)) >> (
+            abi.SHIFT_FAMILY - abi.SHIFT_FLAGS
+        )
+
+    @property
+    def frame_id(self) -> torch.Tensor:
+        return (self.flags & (abi.MASK_FRAME >> abi.SHIFT_FLAGS)) >> (
+            abi.SHIFT_FRAME - abi.SHIFT_FLAGS
+        )
 
     @property
     def num_splats(self) -> int:
@@ -512,40 +531,62 @@ class RadiativeSplat3D:
 
     @property
     def archetype(self) -> torch.Tensor:
-        return (self.flags >> 6) & 0x7
+        return (self.flags & (abi.MASK_ARCHETYPE >> abi.SHIFT_FLAGS)) >> (
+            abi.SHIFT_ARCHETYPE - abi.SHIFT_FLAGS
+        )
 
     def to_binary(self) -> np.ndarray:
         """Pack into 64-byte structured NumPy array matching WGSL ``RadiativeSplat3D``."""
-        n = self.num_splats
-        out = np.zeros(n, dtype=RADIATIVE_SPLAT_3D_DTYPE)
-        pos_np = self.pos.detach().cpu().numpy().astype(np.float32)
-        scale_np = self.scale.detach().cpu().numpy().astype(np.float32)
-        quat_np = self.quat.detach().cpu().numpy().astype(np.float32)
-        amp_np = self.log_amp.detach().cpu().numpy().astype(np.float32)
-        u_np = self.u_spec.detach().cpu().numpy().astype(np.float32)
-        dn_np = self.dust_or_neb.detach().cpu().numpy().astype(np.float32)
+        out = np.empty(self.num_splats, dtype=RADIATIVE_SPLAT_3D_DTYPE)
+        for name in ("pos", "scale", "quat", "log_amp", "dust_or_neb"):
+            out[name] = getattr(self, name).detach().cpu().numpy()
 
-        cls_np = self.cls_id.detach().cpu().numpy().astype(np.uint32)
-        comp_np = self.component.detach().cpu().numpy().astype(np.uint32)
-        prov_np = self.provenance.detach().cpu().numpy().astype(np.uint32)
-        flags_np = self.flags.detach().cpu().numpy().astype(np.uint32)
-        pop_u32 = (
-            (cls_np & np.uint32(0xFF))
-            | ((comp_np & np.uint32(0xF)) << np.uint32(8))
-            | ((prov_np & np.uint32(0x3)) << np.uint32(12))
-            | ((flags_np & np.uint32(0x3FFFF)) << np.uint32(14))
+        def integers(tensor: torch.Tensor, mask: int, shift: int) -> np.ndarray:
+            values = tensor.detach().cpu().numpy()
+            if (
+                values.dtype.kind not in "iu"
+                or np.any(values < 0)
+                or np.any(values > mask >> shift)
+            ):
+                raise ValueError(
+                    f"Invalid integer field at bit {shift}, expected 0..{mask >> shift}"
+                )
+            return values.astype("<u4") << shift
+
+        out["meta"] = (
+            integers(self.cls_id, abi.MASK_CLASS_ID, abi.SHIFT_CLASS_ID)
+            | integers(self.component, abi.MASK_COMPONENT, abi.SHIFT_COMPONENT)
+            | integers(self.provenance, abi.MASK_PROVENANCE, abi.SHIFT_PROVENANCE)
+            | integers(self.flags, 0xFFFFFFFF, abi.SHIFT_FLAGS)
         )
-        parent_u32 = self.parent_id.detach().cpu().numpy().astype(np.uint32)
-
-        out["pos_pop"][:, :3] = pos_np
-        out["pos_pop"][:, 3] = u32_bits_to_f32(pop_u32)
-        out["scale_dust"][:, :3] = scale_np
-        out["scale_dust"][:, 3] = dn_np
-        out["quat"] = quat_np
-        out["spec_parent"][:, 0] = amp_np
-        out["spec_parent"][:, 1:3] = pack_f16x4_into_f32x2(u_np)
-        out["spec_parent"][:, 3] = u32_bits_to_f32(parent_u32)
+        words = _pack_spectral_words(self.u_spec.detach().cpu().numpy())
+        out["spec01"], out["spec23"] = words[:, 0], words[:, 1]
+        out["seed_id"] = integers(self.parent_id, 0xFFFFFFFF, 0)
         return out
+
+    @classmethod
+    def from_binary(cls, raw: bytes | np.ndarray) -> RadiativeSplat3D:
+        """Decode contiguous ABI v2 bytes to independent CPU tensors."""
+        if isinstance(raw, np.ndarray) and (
+            not raw.flags.c_contiguous or raw.dtype not in (np.uint8, RADIATIVE_SPLAT_3D_DTYPE)
+        ):
+            raise ValueError("Expected contiguous uint8 or ABI v2 splats")
+        records = np.frombuffer(raw, dtype=RADIATIVE_SPLAT_3D_DTYPE)
+        meta = torch.from_numpy(records["meta"].astype(np.int64))
+        words = np.column_stack((records["spec01"], records["spec23"]))
+        return cls(
+            pos=torch.from_numpy(records["pos"].astype(np.float32)),
+            scale=torch.from_numpy(records["scale"].astype(np.float32)),
+            quat=torch.from_numpy(records["quat"].astype(np.float32)),
+            log_amp=torch.from_numpy(records["log_amp"].astype(np.float32)),
+            dust_or_neb=torch.from_numpy(records["dust_or_neb"].astype(np.float32)),
+            u_spec=torch.from_numpy(_unpack_spectral_words(words)),
+            cls_id=(meta & abi.MASK_CLASS_ID) >> abi.SHIFT_CLASS_ID,
+            component=(meta & abi.MASK_COMPONENT) >> abi.SHIFT_COMPONENT,
+            provenance=(meta & abi.MASK_PROVENANCE) >> abi.SHIFT_PROVENANCE,
+            flags=meta >> abi.SHIFT_FLAGS,
+            parent_id=torch.from_numpy(records["seed_id"].astype(np.int64)),
+        )
 
 
 @dataclass

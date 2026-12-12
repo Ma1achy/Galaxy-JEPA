@@ -521,5 +521,9 @@
         354.20245361328125
       ]
     }
-  ]
+  ],
+  "splat_abi_version": 2,
+  "splat_stride_bytes": 64,
+  "schema_digest": "dd397ec47f3f9a9debc33864fb6078707e1b9d03cec7b444a1d03fdb4ecf75f7",
+  "generator_revision": 1
 }

@@ -1,0 +1,667 @@
+# Required keys unless suffixed with ?. A star denotes a keyed catalogue.
+procedural_defaults:
+  version: string
+  default_distance_mpc: number
+  default_redshift_z: number
+  bulge:
+    r3d_to_re_ratio: number
+    sersic_cut_re: number
+    density_scale_kappa: number
+    min_sigma_scale: number
+    max_sigma_scale: number
+    radial_log_z_grad_dex: number
+    mean_log10_age_yr: number
+    mean_log10_z_solar: number
+    peanut_vertical_amp: number
+  disc:
+    thin_layer_fraction: number
+    thick_layer_scale_mult: number
+    flare_slope: number
+    taper_start_hr: number
+    taper_end_hr: number
+    arm_pitch_spread: number
+    arm_rmax_min_hr: number
+    arm_rmax_span_hr: number
+    arm_taper_hr: number
+    arm_transverse_ref_m: number
+    max_spurs: integer
+    spur_pitch_mult_min: number
+    spur_pitch_mult_max: number
+    inner_log10_age_yr: number
+    outer_log10_age_yr: number
+    young_arm_log10_age_yr: number
+    inner_log10_z_solar: number
+    outer_log10_z_solar: number
+  bar_and_rings:
+    bar_hook_u: number
+    bar_tip_y: number
+    ansae_fraction: number
+    inner_ring_to_bar_ratio: number
+    outer_ring_to_inner_ratio: number
+    outer_ring_max_hr: number
+    outer_ring_axis_ratio_q: number
+  star_formation:
+    complexes_per_arm: integer
+    subsplats_per_complex: integer
+    pareto_luminosity_alpha: number
+    dust_shock_upstream_rad: number
+    hii_core_downstream_rad: number
+    ob_assoc_downstream_rad: number
+    hii_log10_age_yr: number
+    ob_assoc_log10_age_yr: number
+    hii_nebular_fraction: number
+    ob_nebular_fraction: number
+  dust:
+    h_r_dust_to_star_ratio: number
+    h_z_dust_to_thin_ratio: number
+    energy_balance_directions: integer
+    default_q_pah: number
+    hii_core_q_pah: number
+    umin_inner: number
+    umin_outer: number
+    pdr_gamma_arm: number
+    pdr_gamma_diffuse: number
+  foreground_stars:
+    front_z_offset_hr: number
+    rel_flux_min: number
+    rel_flux_max: number
+  hierarchy:
+    max_level: integer
+    brick_size: integer
+    child_pool_capacity: integer
+    hash_table_capacity: integer
+    max_spawns_per_frame: integer
+    r_split_px: number
+    r_fade_px: number
+    eta_spread: number
+renderer:
+  version: integer
+  tiers:
+    '*':
+      nStellarMacro: integer
+      nDustMacro: integer
+      baseResolvedStars: integer
+      octreeDynamicCap: integer
+  standalone:
+    maxLevel: integer
+    childPoolCapacity: integer
+    hashCapacity: integer
+    maxSpawnsPerFrame: integer
+    rSplitPx: integer
+    rFadePx: integer
+    etaSpread: number
+    brickSize: integer
+  validator:
+    maxLevel: integer
+    childPoolCapacity: integer
+    maxSpawnsPerFrame: integer
+    brickSize: integer
+  twin:
+    max_level: integer
+    r_split_px: number
+    r_fade_px: number
+    eta_spread: number
+  merger:
+    MERGER_GAS_JITTER_KEY: integer
+    MERGER_DT: number
+    MERGER_MAX_STEPS: integer
+    MERGER_FUTURE_TIME: number
+    MERGER_F0: number
+    SAT_HALO_EXCESS: number
+    MINOR_RATIO: number
+    SHEET_NR: integer
+    SHEET_NPHI: integer
+    GAS_NR: integer
+    GAS_NPHI: integer
+    GAS_COLL_EVERY: integer
+    HASH_GRID_N: integer
+    HASH_GRID_SPAN: number
+    MERGER_DEFAULT_MTIME: number
+    MERGER_MAX_MTIME: number
+    MERGER_SFR_ENHANCEMENT_CAP: number
+    GAS_DEPLETION_TIME_MYR: integer
+    MAX_CACHE: integer
+    SHOCK_RATE_SCALE: number
+  starfield:
+    STREAM_OCTREE_BASE: integer
+    MERGER_GRID_N: integer
+    MERGER_GRID_BOUND: number
+    VOL_NR: integer
+    VOL_NPHI: integer
+    VOL_R_MAX: number
+    VOL_Z:
+    - number
+    CLIPMAP_DEPTH: integer
+    CLIPMAP_CELL: number
+    CLIPMAP_ON: number
+    CLIPMAP_RATIO: number
+  optics:
+    PSF_SPRITE_TILE_PX: integer
+    PSF_SPRITE_ATLAS_W: integer
+    PSF_SPRITE_ATLAS_H: integer
+    PSF_INNER_HALF_SPAN_PX: number
+    PSF_OUTER_HALF_SPAN_PX: number
+    AUTO_EXPOSURE_HIST_BINS: integer
+    AUTO_EXPOSURE_MIN_LOG2: number
+    AUTO_EXPOSURE_MAX_LOG2: number
+  resources:
+    TURB_3D_RES: integer
+    DEFAULT_MAX_TILE_PAIRS: integer
+    TARGET_MAX_TILE_PAIRS: integer
+    MAX_SINGLE_TILE_PRIMS: integer
+    MAX_BRIGHT_SPIKE_CANDIDATES: integer
+  conditioning:
+    bulge:
+    - integer
+    bar:
+    - integer
+    arms:
+    - integer
+    pitchDeg:
+    - integer
+    thick:
+    - number
+    dust:
+    - number
+    intrinsicLum1e6LsunR:
+    - number
+observation:
+  camera:
+    inclDeg: integer
+    azDeg: integer
+    paDeg: integer
+    winding: integer
+    zoom: integer
+    width: integer
+    height: integer
+    baseScale256: integer
+    persp: integer
+    panGal:
+    - integer
+    mode: string
+    flyPos:
+    - number
+    flyQuat:
+    - integer
+    fovYDeg: integer
+    flySpeed: number
+    nearClip: number
+    flyBankRad: integer
+    freeZeroGFly: boolean
+    autoPersp: boolean
+  initialScenario: string
+  version: integer
+  obs:
+    surveyPreset: string
+    exposureScale: number
+    enableDust: boolean
+    presentMode: integer
+    viewSurveyMode: string
+    provenanceFilter: integer
+    displayGainMult: integer
+    shaderDebugMode: integer
+    enableDeepField: boolean
+    deepFieldDensity: number
+    spikeStrength: number
+    enableLensing: boolean
+    einsteinRadius: number
+    lensAxisRatioQ: number
+    lensCoreRadius: number
+    lensPaDeg: integer
+    shearGamma: number
+    shearPhiDeg: integer
+    enableLensedSource: boolean
+    sourceOffsetX: number
+    sourceOffsetY: number
+    sourceScale: number
+    sourceRedshiftZ: number
+    lensMode: string
+    lensLock: boolean
+    cirrusStrength: number
+    artefactMode: string
+    starRings: integer
+    ccdBleed: integer
+    volumetricScattering: integer
+    godRayStrength: number
+    dustAlbedo: number
+    hgAnisotropyG: number
+    multiScatterBoost: integer
+    tonemapMode: string
+    autoExposure: boolean
+    meteringMode: string
+    adaptationTimeSec: number
+    preferHdrDisplay: boolean
+    motionBlurStrength: integer
+    enableDetectorNoise: boolean
+    enableSaturationBleed: boolean
+  debug:
+    shaderDebugMode: integer
+    showAxesAndDustBox: boolean
+    showDepthSlabPlanes: boolean
+    showMortonBricks: boolean
+    showHierarchyTree: boolean
+    showSplatEllipses: boolean
+    ellipseColorBy: string
+    maxEllipses: integer
+    ellipseSigma: number
+    showFlyReticle: boolean
+    showCriticalCaustics: boolean
+  params:
+    qualityTier: string
+    enableDiffuseStellar: boolean
+    enableFractalDust: boolean
+    enableHiiNebulae: boolean
+    enableStarClusters: boolean
+    enableCameraStars: boolean
+    bpPseudobulge: integer
+    warpStrength: integer
+    warpAngleDeg: integer
+    lopsidedM1: integer
+    quenchRadius: integer
+    agnStrength: integer
+    agnConeDeg: integer
+    clumpVdi: integer
+    tidalShells: integer
+    streamStrength: integer
+    mergerSep: integer
+    mergerAngleDeg: integer
+    mergerMassRatio: number
+    collisionalRing: integer
+    polarRing: integer
+    polarTiltDeg: integer
+    ramPressure: integer
+    ramAngleDeg: integer
+    gcSwarm: integer
+    winding: integer
+    prolate: boolean
+    boxyA4: integer
+    isophoteTwistDeg: integer
+    coreBreak: integer
+    jetStrength: integer
+    jetTiltDeg: integer
+    shellTime: integer
+    shellAxisDeg: integer
+    outerTail: integer
+    companions: integer
+    mergerActive: boolean
+    mStage: number
+    mPeri: integer
+    mTilt: integer
+    mTime: integer
+presets:
+  version: integer
+  presets:
+    '*':
+      seed: integer
+      dustBudgetFraction: number
+      nFgStars: integer
+      bulge: number
+      bulgeSize: number
+      bulgeFlat: number
+      sersicN: number
+      thick: number
+      halo: number
+      arms: integer
+      pitchDeg: number
+      armStrength: number
+      armWidth: number
+      flocc: number
+      bar: number
+      barLen: number
+      barAngleDeg: integer
+      ring: number
+      ringR: number
+      nRings: integer
+      dust: number
+      knots: number
+      intrinsicLum1e6LsunR: integer
+      photometricLit: boolean
+      scaffoldOnly: boolean
+      unrestricted: boolean
+      qualityTier: string
+      bpPseudobulge?: number
+      clumpVdi?: number
+      lopsidedM1?: number
+      warpStrength?: number
+      warpAngleDeg?: integer
+      quenchRadius?: number
+      agnStrength?: number
+      agnConeDeg?: integer
+      gcSwarm?: number
+      tidalShells?: number
+      shellTime?: integer
+      shellAxisDeg?: integer
+      streamStrength?: number
+      streamCount?: integer
+      mergerActive?: boolean
+      mTime?: integer
+      mergerMassRatio?: number
+      mPeri?: number
+      mStage?: number
+      mSpin1?: integer
+      mSpin2?: integer
+      mNode1Deg?: integer
+      mNode2Deg?: integer
+      mTilt?: integer
+      mEcc?: number
+      mFriction?: number
+      mType1?: string
+      mType2?: string
+      mArms1?: integer
+      mArms2?: integer
+      collisionalRing?: number
+      polarRing?: number
+      polarTiltDeg?: integer
+      ramPressure?: number
+      ramAngleDeg?: integer
+instruments:
+  version: integer
+  cameras:
+    '*':
+      presetId: string
+      label: string
+      apertureShape: string
+      detectorType: string
+      apertureDiameterM: number
+      focalLengthM: number
+      pixelSizeUm: number
+      centralObstructionRatio: number
+      spiderVanes:
+      - angleDeg: number
+        widthFrac: number
+        offsetFrac?: number
+      mirrorPadCount: integer
+      wavefrontRmsNm: integer
+      seeingFwhmArcsec: number
+      aureoleEnergyFrac: number
+      aureoleCorePx: number
+      exposureTimeSec: number
+      stackCount: integer
+      qeBands:
+      - number
+      gainEPerAdu: number
+      fullWellElectrons: integer
+      readNoiseElectrons: number
+      darkCurrentEPerSec: number
+      skyMagArcsec2: number
+      filterFracBandwidth: number
+      enableRealisticOptics: boolean
+      enableDetectorNoise: boolean
+      enableSaturationBleed: boolean
+  exposure:
+    enabled: boolean
+    meteringMode: string
+    lowPercentile: number
+    highPercentile: number
+    adaptationTimeSec: number
+    targetKeyLuminance: number
+    minExposureMult: number
+    maxExposureMult: number
+    manualExposureMult: integer
+  surveys:
+    '*':
+      id: string
+      label: string
+      bandIds:
+      - string
+      bandLabels:
+      - string
+      wavelengthsUm:
+      - number
+      displayPsfSigmaPx: number
+      displayWeightsRgb:
+      - number
+      displayGain: number
+      luptonQ: number
+      defaultSpikeMode: string
+      halphaNarrowbandWeight?: number
+      description: string
+      channelMix?:
+      - - bandId: string
+          weight: number
+scenarios:
+  ellipticalBase:
+    bulge: number
+    bulgeSize: number
+    bulgeFlat: number
+    sersicN: number
+    arms: integer
+    armStrength: integer
+    bar: integer
+    ring: integer
+    dust: integer
+    nDustEmit: integer
+    knots: integer
+    halo: number
+    gcSwarm: number
+    sbfStrength: number
+  mergerBase:
+    mergerActive: boolean
+    mergerMassRatio: number
+    mPeri: number
+    mStage: number
+    mSpin1: integer
+    mSpin2: integer
+    mTilt: integer
+    mEcc: number
+    mFriction: number
+    mType1: string
+    mType2: string
+    mArms1: integer
+    mArms2: integer
+    mBar1: integer
+    mBar2: integer
+    dust: number
+    knots: number
+    intrinsicLum1e6LsunR: integer
+  obsBase:
+    enableLensing: boolean
+    lensMode: string
+    lensLock: boolean
+    artefactMode: string
+    starRings: number
+    ccdBleed: number
+  version: integer
+  scenarios:
+  - id: string
+    rosseName?: string
+    family: string
+    label: string
+    params:
+      seed?: integer
+      arms?: integer
+      pitchDeg?: number
+      armStrength?: number
+      dust?: number
+      knots?: number
+      bar?: number
+      barLen?: number
+      ring?: number
+      ringR?: number
+      bpPseudobulge?: number
+      armWidth?: number
+      flocc?: number
+      bulge?: number
+      vary?: number
+      bulgeSize?: number
+      sersicN?: number
+      halo?: number
+      nDustEmit?: integer
+      quenchRadius?: number
+      bulgeFlat?: number
+      prolate?: boolean
+      gcSwarm?: number
+      sbfStrength?: number
+      boxyA4?: number
+      isophoteTwistDeg?: integer
+      thick?: number
+      warpStrength?: number
+      mergerMassRatio?: number
+      mPeri?: number
+      mStage?: number
+      mSpin1?: integer
+      mSpin2?: integer
+      mNode1Deg?: integer
+      mNode2Deg?: integer
+      mTilt?: integer
+      mEcc?: number
+      mFriction?: number
+      mType1?: string
+      mArms1?: integer
+      mType2?: string
+      mArms2?: integer
+      mBar1?: integer
+      clumpVdi?: number
+      mTime?: integer
+      coreBreak?: number
+      subjectMode?: string
+      starSubjectBright?: number
+      jetStrength?: number
+      jetTiltDeg?: integer
+      agnStrength?: number
+      streamStrength?: number
+      streamCount?: integer
+      lopsidedM1?: number
+      tidalShells?: number
+      shellTime?: integer
+      shellAxisDeg?: integer
+      outerTail?: number
+      companions?: number
+      irregularMode?: number
+    camera:
+      inclDeg: number
+      azDeg: integer
+      paDeg: integer
+      zoom: number
+    obsPatch:
+      enableLensing?: boolean
+      lensMode?: string
+      einsteinRadius?: number
+      lensAxisRatioQ?: number
+      lensCoreRadius?: number
+      shearGamma?: number
+      enableLensedSource?: boolean
+      sourceOffsetX?: number
+      sourceOffsetY?: number
+      sourceScale?: number
+      sourceRedshiftZ?: number
+      deepFieldDensity?: number
+      shearPhiDeg?: integer
+      spikeStrength?: number
+      artefactMode?: string
+      starRings?: number
+      ccdBleed?: number
+    base: string
+    preset?: string
+  legacyNames:
+    '*': string
+  aliases:
+    '*': string
+  votes:
+  - id: string
+    label: string
+    objid: string
+    ra: number
+    dec: number
+    seed: integer
+    extras:
+      q: number
+      pa: integer
+      conc: number
+      gr: number
+      fdev?: number
+      wind?: integer
+    votesRaw:
+      t01_smooth_or_features_a01_smooth_fraction?: number
+      t01_smooth_or_features_a02_features_or_disk_fraction: number
+      t07_rounded_a16_completely_round_fraction?: number
+      t07_rounded_a17_in_between_fraction?: number
+      t02_edgeon_a05_no_fraction?: number
+      t03_bar_a07_no_bar_fraction?: number
+      t04_spiral_a08_spiral_fraction?: number
+      t05_bulge_prominence_a11_just_noticeable_fraction?: number
+      t05_bulge_prominence_a12_obvious_fraction?: number
+      t10_arms_winding_a29_medium_fraction?: number
+      t10_arms_winding_a28_tight_fraction?: number
+      t11_arms_number_a32_2_fraction?: number
+      t03_bar_a06_bar_fraction?: number
+      t02_edgeon_a04_yes_fraction?: number
+      t06_odd_a14_yes_fraction?: number
+      t08_odd_feature_a38_dust_lane_fraction?: number
+      t09_bulge_shape_a26_boxy_fraction?: number
+      t09_bulge_shape_a25_rounded_fraction?: number
+      t08_odd_feature_a24_merger_fraction?: number
+      t08_odd_feature_a19_ring_fraction?: number
+      t04_spiral_a09_no_spiral_fraction?: number
+      t05_bulge_prominence_a10_no_bulge_fraction?: number
+      t08_odd_feature_a22_irregular_fraction?: number
+      t10_arms_winding_a30_loose_fraction?: number
+      t11_arms_number_a36_more_than_4_fraction?: number
+      t05_bulge_prominence_a13_dominant_fraction?: number
+twin:
+  version: integer
+  camera:
+    incl_deg: number
+    az_deg: number
+    pa_deg: number
+    winding: number
+    zoom: number
+    width: integer
+    height: integer
+    base_scale_256: number
+    persp: number
+    pan_gal:
+    - number
+  obs:
+    band_names:
+    - string
+    band_wavelengths_um:
+    - number
+    psf_sigma_px: number
+    flux_cut_eps_nmgy: number
+    min_scale_3d: number
+    exposure_scale: number
+    dust_steps_per_slab: integer
+    enable_dust: boolean
+    present_mode: integer
+    display_weights_rgb:
+    - number
+    display_gain: number
+    halpha_narrowband_weight: number
+    provenance_filter: integer
+  galaxy:
+    seed: integer
+    n_stellar: integer
+    n_dust_emit: integer
+    n_fg_stars: integer
+    bulge: number
+    bulge_size: number
+    bulge_flat: number
+    sersic_n: number
+    thick: number
+    halo: number
+    arms: integer
+    pitch_deg: number
+    arm_strength: number
+    arm_width: number
+    flocc: number
+    bar: number
+    bar_len: number
+    bar_angle_deg: number
+    ring: number
+    ring_r: number
+    n_rings: integer
+    dust: number
+    knots: number
+    intrinsic_lum_1e6_lsun_r: number
+    photometric_lit: boolean
+    scaffold_only: boolean
+    unrestricted: boolean
+  volume:
+    nx: integer
+    ny: integer
+    nz: integer
+    bounds_xy: number
+    bounds_z: number
+    min_steps: integer
+    max_steps: integer

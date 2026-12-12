@@ -1,0 +1,56 @@
+version: 2
+stride: 64
+alignment: 16
+# [byte offset, WGSL storage type]
+fields:
+  pos: [0, vec3<f32>]
+  meta: [12, u32]
+  scale: [16, vec3<f32>]
+  dust_or_neb: [28, f32]
+  quat: [32, vec4<f32>]
+  log_amp: [48, f32]
+  spec01: [52, u32]
+  spec23: [56, u32]
+  seed_id: [60, u32]
+# These spellings are only used for WGSL struct fields.
+wgsl_names:
+  meta: meta_word
+# [shift, width]. 64 frames and eight emitter families. Flags remain authoritative.
+bits:
+  class_id: [0, 8]
+  component: [8, 4]
+  provenance: [12, 2]
+  flags: [14, 3]
+  level: [17, 3]
+  archetype: [20, 3]
+  family: [23, 3]
+  frame: [26, 6]
+enums:
+  SplatEmitterFamily: {CONTINUUM: 0, DL07: 1}
+  SplatProvenance: {PROCEDURAL_SCAFFOLD: 0, LEARNED_RESIDUAL: 1, PROCEDURAL_SUB_PSF_LOD: 2, LEARNED_SUB_PSF_LOD: 3}
+  SplatFlags: {IS_DUST_EMISSION: 1, IS_FOREGROUND_STAR: 2, IS_DUST_EXTINCTION: 4}
+  SplatArchetype: {DIFFUSE_STELLAR: 0, FRACTAL_DUST: 1, HII_NEBULA: 2, STAR_CLUSTER: 3, POINT_STAR: 4, AGN_OUTFLOW: 5}
+  SplatComponent: {BULGE: 0, HALO: 1, BAR: 2, RING: 3, DISC: 4, STREAM: 5, CLUMP: 6, DUST_EMISSION: 7, SHELL: 8, TIDAL: 9, FOREGROUND_STAR: 10}
+constants:
+  ROSSE_RESERVED_STREAM_LIMIT: 64
+  STREAM_PHOTO_STELLAR: 64
+  STREAM_PHOTO_DUST: 65
+  STREAM_PHOTO_KNOTS: 66
+  STREAM_PHOTO_LOD: 67
+  STREAM_PHOTO_VARIATION: 68
+  STREAM_PHOTO_NOISE: 69
+  STREAM_PHOTO_FGSTARS: 70
+  SPLAT_RESIDUAL_FLOATS: 16
+  PROJECTED_SPLAT_2D_FLOATS: 16
+  TILE_PROJECTED_PRIM_FLOATS: 20
+  TILE_SIZE_PX: 16
+  MAX_PRIMS_PER_TILE: 4096
+  TILE_CAPACITY_BITS: 13
+  TILE_PRIM_INDEX_BITS: 19
+  LOD_ROOT_BITS: 22
+  MAX_BRIGHT_SPIKES: 256
+  SPIKE_MACRO_TILE_PX: 64
+  EXT_VOL_NX: 96
+  EXT_VOL_NY: 96
+  EXT_VOL_NZ: 64
+  MAX_VOL_LIGHTS: 24

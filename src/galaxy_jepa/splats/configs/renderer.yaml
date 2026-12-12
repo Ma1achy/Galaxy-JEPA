@@ -1,0 +1,122 @@
+version: 2
+tiers:
+  scrub:
+    nStellarMacro: 3200
+    nDustMacro: 1600
+    baseResolvedStars: 6000
+    octreeDynamicCap: 8000
+  desktop_96k:
+    nStellarMacro: 8400
+    nDustMacro: 4600
+    baseResolvedStars: 26000
+    octreeDynamicCap: 76000
+  laptop_32k:
+    nStellarMacro: 4600
+    nDustMacro: 2400
+    baseResolvedStars: 11000
+    octreeDynamicCap: 14000
+  ultra_180k:
+    nStellarMacro: 13500
+    nDustMacro: 7200
+    baseResolvedStars: 48000
+    octreeDynamicCap: 96000
+standalone:
+  maxLevel: 4
+  childPoolCapacity: 32768
+  hashCapacity: 32768
+  maxSpawnsPerFrame: 2048
+  rSplitPx: 6
+  rFadePx: 14
+  etaSpread: 0.3
+  brickSize: 64
+validator:
+  maxLevel: 2
+  childPoolCapacity: 131072
+  maxSpawnsPerFrame: 16384
+  brickSize: 64
+twin:
+  max_level: 2
+  r_split_px: 6.0
+  r_fade_px: 14.0
+  eta_spread: 0.58
+merger:
+  MERGER_GAS_JITTER_KEY: 0x6d657267
+  MERGER_DT: 0.028
+  MERGER_MAX_STEPS: 1200
+  MERGER_FUTURE_TIME: 7.8
+  MERGER_F0: -2.18
+  SAT_HALO_EXCESS: 4.0
+  MINOR_RATIO: 0.34
+  SHEET_NR: 26
+  SHEET_NPHI: 72
+  GAS_NR: 10
+  GAS_NPHI: 40
+  GAS_COLL_EVERY: 2
+  HASH_GRID_N: 28
+  HASH_GRID_SPAN: 9.0
+  MERGER_DEFAULT_MTIME: 10.0
+  MERGER_MAX_MTIME: 24.0
+  MERGER_SFR_ENHANCEMENT_CAP: 3.5
+  # Normal star-forming disc gas mass / SFR, Bigiel et al. 2008 and Leroy et al. 2008.
+  GAS_DEPLETION_TIME_MYR: 2000
+  MAX_CACHE: 8
+  # Dissipation rate at tanh(1), calibrated against the preset encounters.
+  SHOCK_RATE_SCALE: 8.0
+starfield:
+  STREAM_OCTREE_BASE: 72
+  MERGER_GRID_N: 32
+  MERGER_GRID_BOUND: 4.6
+  VOL_NR: 36
+  VOL_NPHI: 72
+  VOL_R_MAX: 4.6
+  VOL_Z:
+  - -0.7
+  - -0.38
+  - -0.18
+  - -0.07
+  - 0.0
+  - 0.07
+  - 0.18
+  - 0.38
+  - 0.7
+  CLIPMAP_DEPTH: 15
+  CLIPMAP_CELL: 0.8
+  CLIPMAP_ON: 1.35
+  CLIPMAP_RATIO: 1.94
+optics:
+  PSF_SPRITE_TILE_PX: 256
+  PSF_SPRITE_ATLAS_W: 512
+  PSF_SPRITE_ATLAS_H: 256
+  PSF_INNER_HALF_SPAN_PX: 32.0
+  PSF_OUTER_HALF_SPAN_PX: 192.0
+  AUTO_EXPOSURE_HIST_BINS: 64
+  AUTO_EXPOSURE_MIN_LOG2: -14.0
+  AUTO_EXPOSURE_MAX_LOG2: 8.0
+resources:
+  TURB_3D_RES: 128
+  DEFAULT_MAX_TILE_PAIRS: 14680064
+  TARGET_MAX_TILE_PAIRS: 33554432
+  MAX_SINGLE_TILE_PRIMS: 1024
+  MAX_BRIGHT_SPIKE_CANDIDATES: 512
+conditioning:
+  bulge:
+  - 0
+  - 1
+  bar:
+  - 0
+  - 1
+  arms:
+  - 0
+  - 8
+  pitchDeg:
+  - 5
+  - 52
+  thick:
+  - 0.04
+  - 0.35
+  dust:
+  - 0
+  - 1.6
+  intrinsicLum1e6LsunR:
+  - 0
+  - 100000000.0

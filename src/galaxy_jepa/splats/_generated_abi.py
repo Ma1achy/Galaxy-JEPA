@@ -1,0 +1,106 @@
+"""Generated splat ABI. Do not edit."""
+
+from enum import IntEnum
+
+import numpy as np
+
+ABI_DIGEST = "dd397ec47f3f9a9debc33864fb6078707e1b9d03cec7b444a1d03fdb4ecf75f7"
+RADIATIVE_SPLAT_3D_DTYPE = np.dtype(
+    {
+        "names": [
+            "pos",
+            "meta",
+            "scale",
+            "dust_or_neb",
+            "quat",
+            "log_amp",
+            "spec01",
+            "spec23",
+            "seed_id",
+        ],
+        "formats": ["3<f4", "<u4", "3<f4", "<f4", "4<f4", "<f4", "<u4", "<u4", "<u4"],
+        "offsets": [0, 12, 16, 28, 32, 48, 52, 56, 60],
+        "itemsize": 64,
+    }
+)
+ROSSE_RESERVED_STREAM_LIMIT = 64
+STREAM_PHOTO_STELLAR = 64
+STREAM_PHOTO_DUST = 65
+STREAM_PHOTO_KNOTS = 66
+STREAM_PHOTO_LOD = 67
+STREAM_PHOTO_VARIATION = 68
+STREAM_PHOTO_NOISE = 69
+STREAM_PHOTO_FGSTARS = 70
+SPLAT_RESIDUAL_FLOATS = 16
+PROJECTED_SPLAT_2D_FLOATS = 16
+TILE_PROJECTED_PRIM_FLOATS = 20
+TILE_SIZE_PX = 16
+MAX_PRIMS_PER_TILE = 4096
+TILE_CAPACITY_BITS = 13
+TILE_PRIM_INDEX_BITS = 19
+LOD_ROOT_BITS = 22
+MAX_BRIGHT_SPIKES = 256
+SPIKE_MACRO_TILE_PX = 64
+EXT_VOL_NX = 96
+EXT_VOL_NY = 96
+EXT_VOL_NZ = 64
+MAX_VOL_LIGHTS = 24
+ABI_VERSION = 2
+RADIATIVE_SPLAT_3D_BYTES = 64
+RADIATIVE_SPLAT_3D_FLOATS = 16
+SHIFT_CLASS_ID = 0
+MASK_CLASS_ID = 255
+SHIFT_COMPONENT = 8
+MASK_COMPONENT = 3840
+SHIFT_PROVENANCE = 12
+MASK_PROVENANCE = 12288
+SHIFT_FLAGS = 14
+MASK_FLAGS = 114688
+SHIFT_LEVEL = 17
+MASK_LEVEL = 917504
+SHIFT_ARCHETYPE = 20
+MASK_ARCHETYPE = 7340032
+SHIFT_FAMILY = 23
+MASK_FAMILY = 58720256
+SHIFT_FRAME = 26
+MASK_FRAME = 4227858432
+
+
+class SplatEmitterFamily(IntEnum):
+    CONTINUUM = 0
+    DL07 = 1
+
+
+class SplatProvenance(IntEnum):
+    PROCEDURAL_SCAFFOLD = 0
+    LEARNED_RESIDUAL = 1
+    PROCEDURAL_SUB_PSF_LOD = 2
+    LEARNED_SUB_PSF_LOD = 3
+
+
+SPLAT_FLAG_DUST_EMISSION = 1
+SPLAT_FLAG_FOREGROUND_STAR = 2
+SPLAT_FLAG_DUST_EXTINCTION = 4
+
+
+class SplatArchetype(IntEnum):
+    DIFFUSE_STELLAR = 0
+    FRACTAL_DUST = 1
+    HII_NEBULA = 2
+    STAR_CLUSTER = 3
+    POINT_STAR = 4
+    AGN_OUTFLOW = 5
+
+
+class SplatComponent(IntEnum):
+    BULGE = 0
+    HALO = 1
+    BAR = 2
+    RING = 3
+    DISC = 4
+    STREAM = 5
+    CLUMP = 6
+    DUST_EMISSION = 7
+    SHELL = 8
+    TIDAL = 9
+    FOREGROUND_STAR = 10

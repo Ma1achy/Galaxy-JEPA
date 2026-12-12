@@ -21,6 +21,7 @@ import torch
 import torch.nn.functional as F
 
 from galaxy_jepa.core.config import RunConfig
+from galaxy_jepa.splats import _generated_config as profile
 from galaxy_jepa.splats.noise import NOISE_SALT_DUST_3D, fbm3d
 from galaxy_jepa.splats.structs import CameraView, compute_shared_view_depth_slabs
 
@@ -28,13 +29,13 @@ from galaxy_jepa.splats.structs import CameraView, compute_shared_view_depth_sla
 class DustVolumeConfig(RunConfig):
     """Geometry and resolution of the 3D volumetric dust density grid."""
 
-    nx: int = 128
-    ny: int = 128
-    nz: int = 32
-    bounds_xy: float = 4.5
-    bounds_z: float = 0.6
-    min_steps: int = 24
-    max_steps: int = 48
+    nx: int = profile.VOLUME_NX
+    ny: int = profile.VOLUME_NY
+    nz: int = profile.VOLUME_NZ
+    bounds_xy: float = profile.VOLUME_BOUNDS_XY
+    bounds_z: float = profile.VOLUME_BOUNDS_Z
+    min_steps: int = profile.VOLUME_MIN_STEPS
+    max_steps: int = profile.VOLUME_MAX_STEPS
 
 
 def build_dust_volume(

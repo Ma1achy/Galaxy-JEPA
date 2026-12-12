@@ -1,4 +1,4 @@
-"""Pure-rendering photometric multi-wavelength 3D Gaussian splatting package (Stage S0 v2).
+"""Pure-rendering photometric multi-wavelength 3D Gaussian splatting package (splat ABI v2).
 
 * :mod:`structs` — measured 64 B ``RadiativeSplat3D`` / ``SplatResidual`` / ``ProjectedSplat2D``
   layouts, Rosse-compatible ``pcg4d`` counter-RNG, shared ``erf_approx_f32``, camera
@@ -49,12 +49,16 @@ from galaxy_jepa.splats.spectra import (
 from galaxy_jepa.splats.structs import (
     CANONICAL_PIXEL_SCALE_ARCSEC,
     NMGY_TO_NJY,
+    RADIATIVE_SPLAT_3D_BYTES,
+    RADIATIVE_SPLAT_3D_DTYPE,
     ROSSE_RESERVED_STREAM_LIMIT,
     CameraView,
     ObsUniform,
     ProjectedSplat2D,
     RadiativeSplat3D,
+    SplatArchetype,
     SplatComponent,
+    SplatEmitterFamily,
     SplatProvenance,
     SplatResidual,
     SplatScene,
@@ -62,6 +66,7 @@ from galaxy_jepa.splats.structs import (
     erf_approx_f32,
     nmgy_to_stamps_f16,
     pack_population_word,
+    pack_splat_flags,
     pcg4d,
     rand_f32,
     stamps_f16_to_nmgy,
@@ -85,6 +90,11 @@ __all__ = [
     "RenderResult",
     "SpectralLibrary",
     "SplatComponent",
+    "SplatArchetype",
+    "SplatEmitterFamily",
+    "RADIATIVE_SPLAT_3D_DTYPE",
+    "RADIATIVE_SPLAT_3D_BYTES",
+    "pack_splat_flags",
     "SplatProvenance",
     "SplatResidual",
     "SplatScene",

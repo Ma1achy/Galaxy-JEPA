@@ -19,7 +19,9 @@ from galaxy_jepa.splats.structs import (
     SPLAT_RESIDUAL_DTYPE,
     CameraView,
     RadiativeSplat3D,
+    SplatArchetype,
     SplatComponent,
+    SplatEmitterFamily,
     SplatProvenance,
     SplatResidual,
     compute_shared_view_depth_slabs,
@@ -27,6 +29,7 @@ from galaxy_jepa.splats.structs import (
     nmgy_to_stamps_f16,
     pack_f16x4_into_f32x2,
     pack_population_word,
+    pack_splat_flags,
     pcg4d,
     pcg4d_vec,
     rand_f32,
@@ -147,3 +150,94 @@ def test_splat_and_residual_binary_packing() -> None:
     raw_res = res.to_binary()
     assert raw_res.nbytes == 4 * 64
     assert np.all(raw_res["dpos_da"] == 0.0)
+
+
+@pytest.mark.unit
+def test_abi_v2_layout_and_cross_language_vector() -> None:
+    dtype = RADIATIVE_SPLAT_3D_DTYPE
+    assert dtype.names == (
+        "pos",
+        "meta",
+        "scale",
+        "dust_or_neb",
+        "quat",
+        "log_amp",
+        "spec01",
+        "spec23",
+        "seed_id",
+    )
+    assert [dtype.fields[key][1] for key in dtype.names] == [0, 12, 16, 28, 32, 48, 52, 56, 60]
+    for key in ("meta", "spec01", "spec23", "seed_id"):
+        assert dtype[key].str == "<u4"
+    # This witness is shared with the Rosse writer tests, with every metadata bit set.
+    expected = bytes.fromhex(
+        "0000803f 00000040 00004040 ffffffff"
+        "00008040 0000a040 0000c040 0000e040"
+        "00000000 00000000 00000000 0000803f"
+        "00000042 003c00c0 00420044 0100807f"
+    )
+    sp = RadiativeSplat3D.from_binary(expected)
+    assert sp.pos.tolist() == [[1, 2, 3]]
+    assert sp.scale.tolist() == [[4, 5, 6]]
+    assert sp.dust_or_neb.item() == 7
+    assert sp.quat.tolist() == [[0, 0, 0, 1]]
+    assert sp.log_amp.item() == 32
+    assert sp.u_spec.tolist() == [[1, -2, 3, 4]]
+    assert sp.parent_id.item() == 0x7F800001
+    assert sp.cls_id.item() == 255
+    assert sp.component.item() == 15
+    assert sp.provenance.item() == 3
+    assert sp.flags.item() == 0x3FFFF
+    assert sp.to_binary().tobytes() == expected
+
+
+@pytest.mark.unit
+def test_abi_v2_metadata_and_integer_carriers() -> None:
+    words = np.zeros((26, 16), dtype="<u4")
+    records = words[1:-1]
+    carriers = [0x80000000, 0x7F800001, 0xFF802342, 0xFFFFFFFF]
+    for i, row in enumerate(records):
+        flags = pack_splat_flags(
+            is_dust_emission=bool(i & 1),
+            is_foreground_star=bool(i & 2),
+            is_dust_extinction=bool(i & 4),
+            hierarchy_level=i % 8,
+            archetype=i % 8,
+            emitter_family=i % 8,
+            frame_id=(0, 1, 63)[i // 8],
+        )
+        row[3] = pack_population_word(
+            i, SplatComponent(i % len(SplatComponent)), SplatProvenance(i % 4), flags
+        )
+        row[13:16] = [carriers[(i + j) % 4] for j in range(3)]
+    sp = RadiativeSplat3D.from_binary(records.view(np.uint8))
+    assert sp.frame_id.tolist() == [0] * 8 + [1] * 8 + [63] * 8
+    assert (
+        sp.emitter_family.tolist()
+        == sp.hierarchy_level.tolist()
+        == sp.archetype.tolist()
+        == list(range(8)) * 3
+    )
+    assert sp.is_dust_emission.tolist() == [bool(i & 1) for i in range(24)]
+    assert sp.is_foreground_star.tolist() == [bool(i & 2) for i in range(24)]
+    assert sp.is_dust_extinction.tolist() == [bool(i & 4) for i in range(24)]
+    assert sp.to_binary().tobytes() == records.tobytes()
+    for arch in SplatArchetype:
+        for family in SplatEmitterFamily:
+            assert (
+                pack_splat_flags(archetype=arch, emitter_family=family) == arch << 6 | family << 9
+            )
+    assert pack_splat_flags(is_dust_emission=True) == 513
+    with pytest.raises(ValueError, match="Invalid integer"):
+        sp.parent_id[0] = 1 << 32
+        sp.to_binary()
+    with pytest.raises(ValueError):
+        RadiativeSplat3D.from_binary(records.tobytes()[:-1])
+    for kwargs in (
+        {"frame_id": 64},
+        {"hierarchy_level": 8},
+        {"emitter_family": -1},
+        {"archetype": 8},
+    ):
+        with pytest.raises(ValueError):
+            pack_splat_flags(**kwargs)

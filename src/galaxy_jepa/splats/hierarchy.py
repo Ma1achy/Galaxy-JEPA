@@ -1,8 +1,8 @@
-"""4-ary tetrahedral splat hierarchy (``L0 -> L2``, optional ``L3``) for Python twin.
+"""4-ary tetrahedral splat hierarchy (``L0 -> L2``, optional ``L3`` or ``L4``) for Python twin.
 
-Implements the exact math of ``web/src/photometric/lod-cache.ts`` and
-``web/src/shaders/photometric/splat-lod.wgsl``:
-* 24-bit ``u32`` node keys ``((root_idx & 0xFFFF) << 8) | ((level & 0x3) << 6) | path6``.
+Implements the exact math of ``photoreal/src/photometric/lod-cache.ts`` and
+``photoreal/src/shaders/photometric/splat-lod.wgsl``:
+* 22-bit root indices with historical low 24 bits of the RNG key retained.
 * Weighted tetrahedral offsets preserve intrinsic multi-band luminosity, centroid and
   covariance in each parent's local ellipsoid frame, including for unequal child shares.
 * Continuous ``smoothstep(r_split_px, r_fade_px, r_px)`` parent-to-child cross-fade with
@@ -17,22 +17,36 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
+from galaxy_jepa.splats import _generated_config as cfg
+from galaxy_jepa.splats._generated_abi import LOD_ROOT_BITS
 from galaxy_jepa.splats.renderer import quat_to_rotmat
 from galaxy_jepa.splats.structs import (
     SPLAT_FLAG_FOREGROUND_STAR,
     STREAM_PHOTO_LOD,
     CameraView,
     RadiativeSplat3D,
+    SplatArchetype,
     SplatComponent,
     SplatProvenance,
     SplatResidual,
     SplatScene,
     rand_f32,
+    splat_archetype,
+    with_hierarchy_level,
 )
 
+
 def encode_node_key32(root_idx: int, parent_level: int, path6: int) -> int:
-    """Encode ``(root_idx, parent_level, path6)`` into a single 24-bit ``u32`` key."""
-    return (((root_idx & 0xFFFF) << 8) | ((parent_level & 0x3) << 6) | (path6 & 0x3F)) & 0xFFFFFFFF
+    """Preserve legacy keys. Reserved zero bits 27..28 exclude the empty sentinel."""
+    if not 0 <= root_idx < 1 << LOD_ROOT_BITS or not 0 <= parent_level <= 3 or not 0 <= path6 <= 63:
+        raise ValueError(f"Invalid hierarchy key ({root_idx}, {parent_level}, {path6})")
+    return (
+        ((root_idx & 0xFFFF) << 8)
+        | (parent_level << 6)
+        | path6
+        | (((root_idx >> 16) & 7) << 29)
+        | ((root_idx >> 19) << 24)
+    )
 
 
 def _smoothstep(e0: float, e1: float, x: float) -> float:
@@ -55,22 +69,22 @@ class HierarchyEvalResult:
 
     scene: SplatScene
     lod_weights: torch.Tensor  # (N_total,) float32 weights in [0, 1]
-    counts_by_level: tuple[int, int, int, int]  # active weighted splats at (L0, L1, L2, L3)
+    counts_by_level: tuple[int, ...]  # legacy L0..L3, plus L4 when enabled
 
 
 class FourArySplatHierarchy:
-    """Deterministic ``L0 -> L2`` (or ``L3``) 4-ary tetrahedral splat hierarchy."""
+    """Deterministic ``L0 -> L2`` (up to ``L4``) 4-ary tetrahedral splat hierarchy."""
 
     def __init__(
         self,
         *,
-        max_level: int = 2,
-        r_split_px: float = 6.0,
-        r_fade_px: float = 14.0,
-        eta_spread: float = 0.58,
+        max_level: int = cfg.TWIN_MAX_LEVEL,
+        r_split_px: float = cfg.TWIN_R_SPLIT_PX,
+        r_fade_px: float = cfg.TWIN_R_FADE_PX,
+        eta_spread: float = cfg.TWIN_ETA_SPREAD,
     ) -> None:
-        if not (0 <= max_level <= 3):
-            raise ValueError(f"max_level must be in 0..3 for 24-bit u32 node keys, got {max_level}")
+        if not (0 <= max_level <= 4):
+            raise ValueError(f"max_level must be in 0..4 for u32 node keys, got {max_level}")
         self.max_level = int(max_level)
         self.r_split_px = float(r_split_px)
         self.r_fade_px = float(r_fade_px)
@@ -125,7 +139,7 @@ class FourArySplatHierarchy:
                 inner = -inner
             offsets[j] = (between, inner, inner if is_left else -inner)
 
-        dust_arch = ((parent_flags >> 6) & 7) == 1
+        dust_arch = splat_archetype(parent_flags) == SplatArchetype.FRACTAL_DUST
         if dust_arch:
             eta = np.array([0.42, 0.20, 0.20])
         else:
@@ -153,10 +167,14 @@ class FourArySplatHierarchy:
         sp = scene.splats
         dev, dt = sp.pos.device, sp.pos.dtype
         n_base = sp.num_splats
+        level_counts = [0] * max(4, self.max_level + 1)
+        if self.max_level and n_base > 1 << LOD_ROOT_BITS:
+            raise ValueError(f"Too many roots for {LOD_ROOT_BITS}-bit hierarchy indices")
         if self.max_level == 0 or n_base == 0:
+            level_counts[0] = n_base
             ones = torch.ones((n_base,), dtype=dt, device=dev)
             return HierarchyEvalResult(
-                scene=scene, lod_weights=ones, counts_by_level=(n_base, 0, 0, 0)
+                scene=scene, lod_weights=ones, counts_by_level=tuple(level_counts)
             )
 
         pos_np = sp.pos.detach().cpu().numpy().astype(np.float32)
@@ -199,7 +217,6 @@ class FourArySplatHierarchy:
         c_parent: list[int] = []
         c_flags: list[int] = []
         c_weights: list[float] = []
-        level_counts = [0, 0, 0, 0]
 
         def _visit(
             root_i: int,
@@ -219,12 +236,11 @@ class FourArySplatHierarchy:
             fl_i: int,
         ) -> None:
             is_fg = (fl_i & SPLAT_FLAG_FOREGROUND_STAR) != 0
-            arch_i = (fl_i >> 6) & 0x7
+            arch_i = splat_archetype(fl_i)
             r_px = _proj_major_radius_px(p3, s3, rq3)
             if (
                 is_fg
-                or arch_i == 4
-                or root_i >= 65535
+                or arch_i == SplatArchetype.POINT_STAR
                 or level >= self.max_level
                 or r_px <= self.r_split_px
             ):
@@ -262,6 +278,7 @@ class FourArySplatHierarchy:
                 parent_flags=fl_i,
                 parent_global_idx=global_idx,
             )
+            child_flags = with_hierarchy_level(fl_i, level + 1)
             base_slot = len(c_weights)
             for j in range(4):
                 c_pos.append(ch_pos[j])
@@ -273,7 +290,7 @@ class FourArySplatHierarchy:
                 c_cls.append(cls_i)
                 c_comp.append(comp_i)
                 c_parent.append(global_idx)
-                c_flags.append(fl_i)
+                c_flags.append(child_flags)
                 c_weights.append(0.0)
 
             for j in range(4):
@@ -294,7 +311,7 @@ class FourArySplatHierarchy:
                     dn,
                     cls_i,
                     comp_i,
-                    fl_i,
+                    child_flags,
                 )
 
         for i in range(n_base):
@@ -322,7 +339,7 @@ class FourArySplatHierarchy:
             return HierarchyEvalResult(
                 scene=scene,
                 lod_weights=w_t,
-                counts_by_level=(level_counts[0], 0, 0, 0),
+                counts_by_level=tuple(level_counts),
             )
 
         child_splats = RadiativeSplat3D(
@@ -382,5 +399,5 @@ class FourArySplatHierarchy:
         return HierarchyEvalResult(
             scene=expanded_scene,
             lod_weights=torch.from_numpy(all_w).to(device=dev, dtype=dt),
-            counts_by_level=(level_counts[0], level_counts[1], level_counts[2], level_counts[3]),
+            counts_by_level=tuple(level_counts),
         )

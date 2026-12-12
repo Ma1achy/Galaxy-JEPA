@@ -30,20 +30,45 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from ._generated_config import (
+    BAND_LUT_HEADER_VEC4S as BAND_LUT_HEADER_VEC4S,
+)
+from ._generated_config import (
+    BAND_LUT_N_AGE as BAND_LUT_N_AGE,
+)
+from ._generated_config import (
+    BAND_LUT_N_DUST as BAND_LUT_N_DUST,
+)
+from ._generated_config import (
+    BAND_LUT_N_QPAH as BAND_LUT_N_QPAH,
+)
+from ._generated_config import (
+    BAND_LUT_N_STAR as BAND_LUT_N_STAR,
+)
+from ._generated_config import (
+    BAND_LUT_N_UMIN as BAND_LUT_N_UMIN,
+)
+from ._generated_config import (
+    BAND_LUT_N_Z as BAND_LUT_N_Z,
+)
+from ._generated_config import (
+    BAND_LUT_TOTAL_VEC4S as BAND_LUT_TOTAL_VEC4S,
+)
+from ._generated_config import (
+    LUT_AGE as LUT_AGE,
+)
+from ._generated_config import (
+    LUT_FLUX as LUT_FLUX,
+)
+from ._generated_config import (
+    LUT_QPAH as LUT_QPAH,
+)
+from ._generated_config import (
+    LUT_UMIN as LUT_UMIN,
+)
+
 #: Broadband scrubber grid (256 log-spaced nodes, 0.10 -> 1000 um; broadband continuum only).
 DEFAULT_WAVELENGTH_GRID_UM: np.ndarray = np.geomspace(0.10, 1000.0, 256, dtype=np.float64)
-
-#: Exact layout constants for the shared 331 x vec4<f32> (5,296 B) Python/WGSL BandLutBuffer.
-BAND_LUT_HEADER_VEC4S: int = 11  # 44 floats: 5 Z + 22 age + 5 q_pah + 10 log_u + (flux_scale, 0)
-BAND_LUT_N_Z: int = 5
-BAND_LUT_N_AGE: int = 22
-BAND_LUT_N_STAR: int = BAND_LUT_N_Z * BAND_LUT_N_AGE  # 110
-BAND_LUT_N_QPAH: int = 5
-BAND_LUT_N_UMIN: int = 10
-BAND_LUT_N_DUST: int = BAND_LUT_N_QPAH * BAND_LUT_N_UMIN  # 50
-BAND_LUT_TOTAL_VEC4S: int = (
-    BAND_LUT_HEADER_VEC4S + 2 * BAND_LUT_N_STAR + 2 * BAND_LUT_N_DUST
-)  # 331 vec4<f32> = 5,296 bytes
 
 
 def _drude_np(lam_um: np.ndarray, lam0_um: float, fwhm_um: float) -> np.ndarray:
@@ -286,12 +311,12 @@ class SpectralLibrary:
 
         lut = np.zeros((BAND_LUT_TOTAL_VEC4S, 4), dtype=np.float32)
         header = np.zeros((44,), dtype=np.float32)
-        header[0:5] = self.log10_z_solar.astype(np.float32)
-        header[5:27] = self.log10_age_yr.astype(np.float32)
-        header[27:32] = self.q_pah.astype(np.float32)
-        header[32:42] = self.log10_u_min.astype(np.float32)
-        header[42] = np.float32(flux_scale)
-        header[43] = np.float32(redshift_z)
+        header[0:LUT_AGE] = self.log10_z_solar.astype(np.float32)
+        header[LUT_AGE:LUT_QPAH] = self.log10_age_yr.astype(np.float32)
+        header[LUT_QPAH:LUT_UMIN] = self.q_pah.astype(np.float32)
+        header[LUT_UMIN:LUT_FLUX] = self.log10_u_min.astype(np.float32)
+        header[LUT_FLUX] = np.float32(flux_scale)
+        header[LUT_FLUX + 1] = np.float32(redshift_z)
         lut[0:11] = header.reshape(11, 4)
 
         # Stellar continuum & nebular delta tables (pre-multiplied by flux_scale -> observed nMgy)
@@ -336,10 +361,10 @@ class SpectralLibrary:
         dev, dt = log_amp.device, log_amp.dtype
         lut = torch.as_tensor(lut_np, dtype=dt, device=dev)
         header = lut[0:11].reshape(-1)
-        z_knots = header[0:5]
-        age_knots = header[5:27]
-        qpah_knots = header[27:32]
-        umin_knots = header[32:42]
+        z_knots = header[0:LUT_AGE]
+        age_knots = header[LUT_AGE:LUT_QPAH]
+        qpah_knots = header[LUT_QPAH:LUT_UMIN]
+        umin_knots = header[LUT_UMIN:LUT_FLUX]
 
         coords = u_spec[:, :2]
         if quantise_fp16_coords:

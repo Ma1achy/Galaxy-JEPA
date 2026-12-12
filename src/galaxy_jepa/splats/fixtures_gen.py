@@ -1,178 +1,97 @@
-"""Export frozen cross-engine PyTorch <-> WebGPU parity fixture scenes (Stage S0 v2)."""
+"""Migrate the frozen parity_v3 scenes without re-anchoring any reference image.
+
+The v3 change b2c48e3 did not include its scene generator. Even substituting
+the manifest seeds into the old v2 recipe changes all eight input buffers.
+Rebuild from the actual source records in a fresh staging directory::
+
+    stage=$(mktemp -d)
+    git archive b2c48e3 tests/fixtures/splats/parity_v1 | tar -x -C "$stage"
+    uv run python -m galaxy_jepa.splats.fixtures_gen \
+        "$stage/tests/fixtures/splats/parity_v1" "$stage/v2"
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
-import torch
 
-from galaxy_jepa.splats.dust_volume import DustVolumeConfig, pack_dust_volume_rgba16f
-from galaxy_jepa.splats.procedural import ProceduralGalaxyParams, generate_procedural_galaxy
-from galaxy_jepa.splats.renderer import RadiativeSplatRenderer
-from galaxy_jepa.splats.structs import CameraView, ObsUniform
+from ._generated_abi import ABI_DIGEST
+from .structs import RADIATIVE_SPLAT_3D_BYTES, RadiativeSplat3D
 
-PARITY_SCENES: tuple[tuple[str, ProceduralGalaxyParams, CameraView, ObsUniform], ...] = (
-    (
-        "01_smooth_elliptical",
-        ProceduralGalaxyParams(
-            seed=101,
-            n_stellar=384,
-            n_dust_emit=0,
-            bulge=0.96,
-            bulge_size=0.58,
-            sersic_n=4.0,
-            arms=0,
-            arm_strength=0.0,
-            dust=0.0,
-            knots=0.0,
-            intrinsic_lum_1e6_lsun_r=22000.0,
-        ),
-        CameraView(incl_deg=28.0, az_deg=15.0, pa_deg=10.0, width=64, height=64),
-        ObsUniform(present_mode=0, enable_dust=False),
-    ),
-    (
-        "02_grand_design_face_on",
-        ProceduralGalaxyParams(
-            seed=42, n_stellar=448, n_dust_emit=96, arms=2, pitch_deg=18.0, dust=0.55, knots=0.65
-        ),
-        CameraView(incl_deg=18.0, az_deg=10.0, pa_deg=20.0, width=64, height=64),
-        ObsUniform(present_mode=0, enable_dust=True),
-    ),
-    (
-        "03_edge_on_dust_lane",
-        ProceduralGalaxyParams(
-            seed=891, n_stellar=512, n_dust_emit=96, arms=2, pitch_deg=17.0, dust=0.90, knots=0.50
-        ),
-        CameraView(incl_deg=86.0, az_deg=25.0, pa_deg=12.0, width=64, height=64),
-        ObsUniform(present_mode=0, enable_dust=True),
-    ),
-    (
-        "04_hooked_barred_ringed",
-        ProceduralGalaxyParams(
-            seed=104,
-            n_stellar=448,
-            n_dust_emit=96,
-            bar=0.88,
-            bar_len=1.05,
-            ring=0.76,
-            ring_r=1.15,
-            arms=2,
-            dust=0.50,
-            knots=0.60,
-        ),
-        CameraView(incl_deg=40.0, az_deg=55.0, pa_deg=35.0, width=64, height=64),
-        ObsUniform(present_mode=0, enable_dust=True),
-    ),
-    (
-        "05_foreground_stars_and_spiral",
-        ProceduralGalaxyParams(
-            seed=42,
-            n_stellar=384,
-            n_dust_emit=64,
-            n_fg_stars=6,
-            arms=2,
-            dust=0.60,
-            knots=0.60,
-        ),
-        CameraView(incl_deg=55.0, az_deg=30.0, pa_deg=0.0, width=64, height=64),
-        ObsUniform(present_mode=0, enable_dust=True),
-    ),
-    (
-        "06_galex_uv_young_arms",
-        ProceduralGalaxyParams(
-            seed=42, n_stellar=448, n_dust_emit=64, arms=2, knots=0.72, dust=0.50
-        ),
-        CameraView(incl_deg=32.0, az_deg=40.0, pa_deg=0.0, width=64, height=64),
-        ObsUniform(
-            band_names=("sdss.g", "galex.nuv", "galex.fuv"),
-            band_wavelengths_um=(0.4686, 0.2316, 0.1539),
-            present_mode=0,
-        ),
-    ),
-    (
-        "07_nir_roman_jwst",
-        ProceduralGalaxyParams(
-            seed=104, n_stellar=448, n_dust_emit=64, bar=0.85, arms=2, dust=0.75
-        ),
-        CameraView(incl_deg=72.0, az_deg=20.0, pa_deg=30.0, width=64, height=64),
-        ObsUniform(
-            band_names=("jwst.nircam.f200w", "roman.wfi.f158", "jwst.nircam.f115w"),
-            band_wavelengths_um=(1.9886, 1.5770, 1.1543),
-            present_mode=0,
-        ),
-    ),
-    (
-        "08_jwst_miri_pah_dust",
-        ProceduralGalaxyParams(
-            seed=42, n_stellar=384, n_dust_emit=128, arms=2, dust=0.65, knots=0.65
-        ),
-        CameraView(incl_deg=25.0, az_deg=15.0, pa_deg=0.0, width=64, height=64),
-        ObsUniform(
-            band_names=("jwst.miri.f2100w", "jwst.miri.f1130w", "jwst.miri.f770w"),
-            band_wavelengths_um=(20.795, 11.3085, 7.6393),
-            present_mode=0,
-        ),
-    ),
-)
+# Hash the original scene descriptions and uncompressed members in name order.
+# This identifies the source even if the NPZ compression implementation changes.
+SOURCE_DIGEST = "eed002cd0e4b4846f5bfa51d9c8e632a86ce39573b52f427e819ad980f939a8a"
 
 
-def export_parity_fixtures(out_dir: Path) -> list[Path]:
-    """Generate and save binary + JSON PyTorch <-> WebGPU parity fixtures."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for stale in out_dir.glob("*.npz"):
-        stale.unlink()
+def _migrate_splats(raw: np.ndarray) -> np.ndarray:
+    """Decode the old split level, infer family from emission, leave frame at zero."""
+    migrated = raw.copy()
+    words = migrated.view("<u4").reshape(-1, 16)
+    pop = words[:, 3].copy()
+    if np.any(pop & 0xFF020000):
+        raise ValueError("Reserved bits set in ABI v1 population")
+    level = ((pop >> 18) & 3) | ((pop >> 21) & 4)
+    family = (pop >> 14) & 1
+    words[:, 3] = (pop & 0x71FFFF) | (level << 17) | (family << 23)
+    encoded = RadiativeSplat3D.from_binary(migrated).to_binary().view(np.uint8)
+    if not np.array_equal(migrated, encoded):
+        raise ValueError("ABI v2 codec altered the frozen scene")
+    return encoded
 
-    renderer = RadiativeSplatRenderer(backend="webgpu_twin", emulate_fp16_accum=True)
-    dcfg = DustVolumeConfig(nx=32, ny=32, nz=16)
-    written: list[Path] = []
-    manifest: list[dict[str, object]] = []
 
-    for name, params, cam, obs in PARITY_SCENES:
-        scene = generate_procedural_galaxy(params, dust_cfg=dcfg)
-        with torch.no_grad():
-            res = renderer.render(scene, cam, obs)
-
-        npz_path = out_dir / f"{name}.npz"
-        assert scene.dust_volume is not None
-        assert scene.residual is not None
-        np.savez_compressed(
-            npz_path,
-            splats_raw=scene.splats.to_binary().view(np.uint8),
-            residuals_raw=scene.residual.to_binary().view(np.uint8),
-            dust_packed_f16=pack_dust_volume_rgba16f(scene.dust_volume),
-            projected_centre=res.projected.centre.cpu().numpy().astype(np.float32),
-            projected_extent=res.projected.extent.cpu().numpy().astype(np.float32),
-            projected_inv_cov=res.projected.inv_cov.cpu().numpy().astype(np.float32),
-            projected_norm_coeff=res.projected.norm_coeff.cpu().numpy().astype(np.float32),
-            projected_flux=res.projected.flux_prescaled.cpu().numpy().astype(np.float32),
-            projected_qmax=res.projected.q_max.cpu().numpy().astype(np.float32),
-            projected_slab_w=res.projected.slab_weights.cpu().numpy().astype(np.float32),
-            image_linear=res.image_linear.cpu().numpy().astype(np.float32),
-        )
-        manifest.append(
-            {
-                "name": name,
-                "num_splats": scene.splats.num_splats,
-                "camera": cam.model_dump(mode="json"),
-                "obs": obs.model_dump(mode="json"),
-                "dust_cfg": dcfg.model_dump(mode="json"),
-                "max_linear": float(res.image_linear.max().item()),
-                "sum_linear": [float(res.image_linear[c].sum().item()) for c in range(3)],
-            }
-        )
-        written.append(npz_path)
-
-    manifest_path = out_dir / "manifest.json"
-    manifest_path.write_text(
-        json.dumps({"version": "parity_v2", "scenes": manifest}, indent=2), encoding="utf-8"
+def export_parity_fixtures(source: Path, out_dir: Path) -> list[Path]:
+    """Validate the complete legacy source before creating any output."""
+    manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("version") != "parity_v3" or "splat_abi_version" in manifest:
+        raise ValueError("Expected the original parity_v3 manifest from b2c48e3")
+    digest = sha256(json.dumps(manifest["scenes"], sort_keys=True).encode())
+    archives = {}
+    for scene in manifest["scenes"]:
+        filename = scene["name"] + ".npz"
+        with np.load(source / filename, allow_pickle=False) as archive:
+            arrays = dict(archive)
+        n = scene["num_splats"]
+        cfg = scene["dust_cfg"]
+        camera = scene["camera"]
+        expected = {
+            "splats_raw": ("u1", (64 * n,)),
+            "residuals_raw": ("u1", (64 * n,)),
+            "dust_packed_f16": ("u1", (cfg["nz"] // 4, cfg["ny"], cfg["nx"], 8)),
+            "image_linear": ("<f4", (3, camera["height"], camera["width"])),
+        }
+        if arrays.keys() != expected.keys():
+            raise ValueError(f"{filename}: unexpected NPZ members")
+        for key in sorted(arrays):
+            value = arrays[key]
+            dtype, shape = expected[key]
+            if value.dtype != np.dtype(dtype) or value.shape != shape:
+                raise ValueError(f"{filename}: invalid {key} dtype or shape")
+            digest.update(value.tobytes())
+        arrays["splats_raw"] = _migrate_splats(arrays["splats_raw"])
+        archives[filename] = arrays
+    if digest.hexdigest() != SOURCE_DIGEST:
+        raise ValueError("Source differs from the frozen b2c48e3 scenes")
+    manifest.update(
+        splat_abi_version=2,
+        splat_stride_bytes=RADIATIVE_SPLAT_3D_BYTES,
+        schema_digest=ABI_DIGEST,
+        generator_revision=1,
     )
-    written.append(manifest_path)
-    return written
+    out_dir.mkdir(parents=True, exist_ok=False)
+    for filename, arrays in archives.items():
+        np.savez_compressed(out_dir / filename, **arrays)
+    output = out_dir / "manifest.json"
+    output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return [*(out_dir / name for name in archives), output]
 
 
 if __name__ == "__main__":
-    target = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "splats" / "parity_v1"
-    paths = export_parity_fixtures(target)
-    print(f"Exported {len(paths)} parity fixture artefacts to {target}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("out_dir", type=Path)
+    args = parser.parse_args()
+    export_parity_fixtures(args.source, args.out_dir)

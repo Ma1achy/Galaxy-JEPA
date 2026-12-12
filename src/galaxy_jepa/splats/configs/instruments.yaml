@@ -1,0 +1,690 @@
+version: 2
+cameras:
+  ideal_space:
+    presetId: ideal_space
+    label: Ideal Space Telescope (Mode A Default)
+    apertureShape: circular
+    detectorType: ideal
+    apertureDiameterM: 4
+    focalLengthM: 48
+    pixelSizeUm: 10
+    centralObstructionRatio: 0
+    spiderVanes: []
+    mirrorPadCount: 0
+    wavefrontRmsNm: 0
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.018
+    aureoleCorePx: 4.5
+    exposureTimeSec: 600
+    stackCount: 1
+    qeBands:
+    - 1
+    - 1
+    - 1
+    gainEPerAdu: 1
+    fullWellElectrons: 1000000000
+    readNoiseElectrons: 0
+    darkCurrentEPerSec: 0
+    skyMagArcsec2: 32
+    filterFracBandwidth: 0.22
+    enableRealisticOptics: false
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  hst_acs:
+    presetId: hst_acs
+    label: Hubble ACS/WFC (2.4 m, 4-vane)
+    apertureShape: circular
+    detectorType: ccd
+    apertureDiameterM: 2.4
+    focalLengthM: 57.6
+    pixelSizeUm: 15
+    centralObstructionRatio: 0.33
+    spiderVanes:
+    - angleDeg: 45
+      widthFrac: 0.011
+    - angleDeg: 135
+      widthFrac: 0.011
+    mirrorPadCount: 3
+    wavefrontRmsNm: 22
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.036
+    aureoleCorePx: 5
+    exposureTimeSec: 500
+    stackCount: 4
+    qeBands:
+    - 0.82
+    - 0.85
+    - 0.78
+    gainEPerAdu: 2
+    fullWellElectrons: 84700
+    readNoiseElectrons: 4.2
+    darkCurrentEPerSec: 0.012
+    skyMagArcsec2: 22.7
+    filterFracBandwidth: 0.22
+    enableRealisticOptics: true
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  jwst_nircam:
+    presetId: jwst_nircam
+    label: JWST NIRCam (6.5 m, 18-hex 6+2)
+    apertureShape: hexagonal_18
+    detectorType: h2rg
+    apertureDiameterM: 6.5
+    focalLengthM: 131.4
+    pixelSizeUm: 18
+    centralObstructionRatio: 0.18
+    spiderVanes:
+    - angleDeg: 90
+      widthFrac: 0.015
+    - angleDeg: 30
+      widthFrac: 0.015
+    - angleDeg: 150
+      widthFrac: 0.015
+    mirrorPadCount: 0
+    wavefrontRmsNm: 72
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.034
+    aureoleCorePx: 5.2
+    exposureTimeSec: 310
+    stackCount: 4
+    qeBands:
+    - 0.88
+    - 0.85
+    - 0.82
+    gainEPerAdu: 1.8
+    fullWellElectrons: 105000
+    readNoiseElectrons: 6
+    darkCurrentEPerSec: 0.002
+    skyMagArcsec2: 23.2
+    filterFracBandwidth: 0.23
+    enableRealisticOptics: true
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  jwst_miri:
+    presetId: jwst_miri
+    label: JWST MIRI (6.5 m, 18-hex Mid-IR 7.7–21 µm)
+    apertureShape: hexagonal_18
+    detectorType: h2rg
+    apertureDiameterM: 6.5
+    focalLengthM: 131.4
+    pixelSizeUm: 25
+    centralObstructionRatio: 0.18
+    spiderVanes:
+    - angleDeg: 90
+      widthFrac: 0.015
+    - angleDeg: 30
+      widthFrac: 0.015
+    - angleDeg: 150
+      widthFrac: 0.015
+    mirrorPadCount: 0
+    wavefrontRmsNm: 85
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.042
+    aureoleCorePx: 5.8
+    exposureTimeSec: 277
+    stackCount: 4
+    qeBands:
+    - 0.68
+    - 0.72
+    - 0.7
+    gainEPerAdu: 5.5
+    fullWellElectrons: 210000
+    readNoiseElectrons: 14
+    darkCurrentEPerSec: 0.2
+    skyMagArcsec2: 18.8
+    filterFracBandwidth: 0.24
+    enableRealisticOptics: true
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  roman_wfi:
+    presetId: roman_wfi
+    label: Roman WFI (2.36 m, 6-strut 12-ray)
+    apertureShape: circular
+    detectorType: h2rg
+    apertureDiameterM: 2.36
+    focalLengthM: 18.6
+    pixelSizeUm: 10
+    centralObstructionRatio: 0.303
+    spiderVanes:
+    - angleDeg: -3.8
+      widthFrac: 0.0118
+      offsetFrac: 0.13
+    - angleDeg: 3.8
+      widthFrac: 0.0118
+      offsetFrac: -0.13
+    - angleDeg: 56.2
+      widthFrac: 0.0118
+      offsetFrac: 0.13
+    - angleDeg: 63.8
+      widthFrac: 0.0118
+      offsetFrac: -0.13
+    - angleDeg: 116.2
+      widthFrac: 0.0118
+      offsetFrac: 0.13
+    - angleDeg: 123.8
+      widthFrac: 0.0118
+      offsetFrac: -0.13
+    mirrorPadCount: 0
+    wavefrontRmsNm: 34
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.038
+    aureoleCorePx: 5.4
+    exposureTimeSec: 146
+    stackCount: 6
+    qeBands:
+    - 0.88
+    - 0.85
+    - 0.85
+    gainEPerAdu: 1.5
+    fullWellElectrons: 100000
+    readNoiseElectrons: 5.5
+    darkCurrentEPerSec: 0.015
+    skyMagArcsec2: 23
+    filterFracBandwidth: 0.24
+    enableRealisticOptics: true
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  euclid_vis:
+    presetId: euclid_vis
+    label: Euclid VIS (1.2 m, 3-vane 6-ray)
+    apertureShape: circular
+    detectorType: ccd
+    apertureDiameterM: 1.2
+    focalLengthM: 24.5
+    pixelSizeUm: 12
+    centralObstructionRatio: 0.33
+    spiderVanes:
+    - angleDeg: 0
+      widthFrac: 0.0125
+      offsetFrac: 0.08
+    - angleDeg: 60
+      widthFrac: 0.0125
+      offsetFrac: 0.08
+    - angleDeg: 120
+      widthFrac: 0.0125
+      offsetFrac: 0.08
+    mirrorPadCount: 0
+    wavefrontRmsNm: 28
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.032
+    aureoleCorePx: 4.8
+    exposureTimeSec: 565
+    stackCount: 4
+    qeBands:
+    - 0.82
+    - 0.82
+    - 0.8
+    gainEPerAdu: 3.1
+    fullWellElectrons: 175000
+    readNoiseElectrons: 3.5
+    darkCurrentEPerSec: 0.001
+    skyMagArcsec2: 22.9
+    filterFracBandwidth: 0.35
+    enableRealisticOptics: true
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  galex_uv:
+    presetId: galex_uv
+    label: GALEX UV Space Telescope (0.50 m, 3-vane FUV/NUV)
+    apertureShape: circular
+    detectorType: cmos_abg
+    apertureDiameterM: 0.5
+    focalLengthM: 3
+    pixelSizeUm: 21.8
+    centralObstructionRatio: 0.42
+    spiderVanes:
+    - angleDeg: 0
+      widthFrac: 0.016
+    - angleDeg: 60
+      widthFrac: 0.016
+    - angleDeg: 120
+      widthFrac: 0.016
+    mirrorPadCount: 0
+    wavefrontRmsNm: 65
+    seeingFwhmArcsec: 4.35
+    aureoleEnergyFrac: 0.075
+    aureoleCorePx: 6.4
+    exposureTimeSec: 1500
+    stackCount: 2
+    qeBands:
+    - 0.12
+    - 0.11
+    - 0.1
+    gainEPerAdu: 1
+    fullWellElectrons: 500000
+    readNoiseElectrons: 0.2
+    darkCurrentEPerSec: 0.0005
+    skyMagArcsec2: 26.8
+    filterFracBandwidth: 0.26
+    enableRealisticOptics: true
+    enableDetectorNoise: false
+    enableSaturationBleed: false
+  decals_decam:
+    presetId: decals_decam
+    label: Ground Survey (Legacy Surveys / DECam 4 m)
+    apertureShape: circular
+    detectorType: ccd
+    apertureDiameterM: 4
+    focalLengthM: 10.67
+    pixelSizeUm: 15
+    centralObstructionRatio: 0.38
+    spiderVanes:
+    - angleDeg: 45
+      widthFrac: 0.008
+    - angleDeg: 135
+      widthFrac: 0.008
+    mirrorPadCount: 0
+    wavefrontRmsNm: 45
+    seeingFwhmArcsec: 1.18
+    aureoleEnergyFrac: 0.065
+    aureoleCorePx: 6.8
+    exposureTimeSec: 90
+    stackCount: 6
+    qeBands:
+    - 0.85
+    - 0.85
+    - 0.78
+    gainEPerAdu: 4
+    fullWellElectrons: 180000
+    readNoiseElectrons: 6.5
+    darkCurrentEPerSec: 0.03
+    skyMagArcsec2: 21
+    filterFracBandwidth: 0.22
+    enableRealisticOptics: true
+    enableDetectorNoise: true
+    enableSaturationBleed: true
+  sdss_2p5m:
+    presetId: sdss_2p5m
+    label: Ground Survey (SDSS 2.5 m Drift-Scan)
+    apertureShape: circular
+    detectorType: ccd
+    apertureDiameterM: 2.5
+    focalLengthM: 12.5
+    pixelSizeUm: 24
+    centralObstructionRatio: 0.52
+    spiderVanes:
+    - angleDeg: 0
+      widthFrac: 0.014
+    - angleDeg: 90
+      widthFrac: 0.014
+    mirrorPadCount: 0
+    wavefrontRmsNm: 55
+    seeingFwhmArcsec: 1.32
+    aureoleEnergyFrac: 0.072
+    aureoleCorePx: 7.2
+    exposureTimeSec: 53.9
+    stackCount: 1
+    qeBands:
+    - 0.76
+    - 0.82
+    - 0.72
+    gainEPerAdu: 4.7
+    fullWellElectrons: 165000
+    readNoiseElectrons: 5
+    darkCurrentEPerSec: 0.03
+    skyMagArcsec2: 21.2
+    filterFracBandwidth: 0.22
+    enableRealisticOptics: true
+    enableDetectorNoise: true
+    enableSaturationBleed: true
+  amateur_cmos:
+    presetId: amateur_cmos
+    label: Amateur Telescope (200 mm f/4 Newtonian + CMOS)
+    apertureShape: circular
+    detectorType: cmos_abg
+    apertureDiameterM: 0.2
+    focalLengthM: 0.8
+    pixelSizeUm: 3.76
+    centralObstructionRatio: 0.32
+    spiderVanes:
+    - angleDeg: 0
+      widthFrac: 0.0075
+    - angleDeg: 90
+      widthFrac: 0.0075
+    mirrorPadCount: 3
+    wavefrontRmsNm: 48
+    seeingFwhmArcsec: 2.1
+    aureoleEnergyFrac: 0.055
+    aureoleCorePx: 6.2
+    exposureTimeSec: 180
+    stackCount: 40
+    qeBands:
+    - 0.78
+    - 0.8
+    - 0.76
+    gainEPerAdu: 1
+    fullWellElectrons: 51000
+    readNoiseElectrons: 1.4
+    darkCurrentEPerSec: 0.002
+    skyMagArcsec2: 20.8
+    filterFracBandwidth: 0.24
+    enableRealisticOptics: true
+    enableDetectorNoise: true
+    enableSaturationBleed: false
+  human_eye:
+    presetId: human_eye
+    label: Human Eye (7 mm Dark-Adapted Scotopic/Mesopic)
+    apertureShape: circular
+    detectorType: retina
+    apertureDiameterM: 0.007
+    focalLengthM: 0.017
+    pixelSizeUm: 5
+    centralObstructionRatio: 0
+    spiderVanes: []
+    mirrorPadCount: 0
+    wavefrontRmsNm: 450
+    seeingFwhmArcsec: 0
+    aureoleEnergyFrac: 0.085
+    aureoleCorePx: 8.5
+    exposureTimeSec: 0.2
+    stackCount: 1
+    qeBands:
+    - 0.05
+    - 0.09
+    - 0.07
+    gainEPerAdu: 1
+    fullWellElectrons: 4000
+    readNoiseElectrons: 1.8
+    darkCurrentEPerSec: 4
+    skyMagArcsec2: 21.8
+    filterFracBandwidth: 0.3
+    enableRealisticOptics: true
+    enableDetectorNoise: true
+    enableSaturationBleed: false
+exposure:
+  enabled: false
+  meteringMode: centre_weighted
+  lowPercentile: 0.45
+  highPercentile: 0.985
+  adaptationTimeSec: 0.85
+  targetKeyLuminance: 0.24
+  minExposureMult: 0.18
+  maxExposureMult: 6.5
+  manualExposureMult: 1
+surveys:
+  hst_true_halpha:
+    id: hst_true_halpha
+    label: 1. HST Heritage True-Colour + Hα (F814W+F657N, F555W, F438W)
+    bandIds:
+    - hst.acs.f814w
+    - hst.wfc3.f555w
+    - hst.wfc3.f438w
+    bandLabels:
+    - HST F814W + F657N Hα (0.81 + 0.66 µm)
+    - HST WFC3 F555W V (0.53 µm)
+    - HST WFC3 F438W B + Hβ (0.43 µm)
+    wavelengthsUm:
+    - 0.8057
+    - 0.5308
+    - 0.4326
+    displayPsfSigmaPx: 0.52
+    displayWeightsRgb:
+    - 0.68
+    - 1.02
+    - 1.62
+    displayGain: 0.48
+    luptonQ: 9.2
+    defaultSpikeMode: hst_4vane
+    halphaNarrowbandWeight: 1.95
+    description: 'Hubble Heritage Rector+07 recipe: warm golden-ivory bulges, sapphire OB clusters & Balmer
+      ruby-rose H II shells'
+  phangs_jwst:
+    id: phangs_jwst
+    label: 2. PHANGS-JWST NIRCam + MIRI PAH (F1130W/F770W/F335M/F200W)
+    bandIds:
+    - jwst.miri.f1130w
+    - jwst.miri.f770w
+    - jwst.nircam.f200w
+    bandLabels:
+    - MIRI F1130W + F770W + F2100W PAH
+    - MIRI F770W + NIRCam F335M + F200W
+    - NIRCam F200W + F335M Stellar Backbone
+    wavelengthsUm:
+    - 11.3085
+    - 7.6393
+    - 1.9886
+    displayPsfSigmaPx: 0.58
+    displayWeightsRgb:
+    - 0.86
+    - 0.84
+    - 1.34
+    displayGain: 0.36
+    luptonQ: 8.6
+    defaultSpikeMode: jwst_6plus2
+    channelMix:
+    - - bandId: jwst.miri.f1130w
+        weight: 0.52
+      - bandId: jwst.miri.f770w
+        weight: 0.3
+      - bandId: jwst.miri.f2100w
+        weight: 0.18
+    - - bandId: jwst.miri.f770w
+        weight: 0.56
+      - bandId: jwst.nircam.f335m
+        weight: 0.26
+      - bandId: jwst.nircam.f200w
+        weight: 0.22
+    - - bandId: jwst.nircam.f200w
+        weight: 0.86
+      - bandId: jwst.nircam.f335m
+        weight: 0.14
+    description: 'STScI / Lee+23 PHANGS-JWST 5-band recipe: icy cyan-blue stellar disc threaded by glowing
+      amber-crimson PAH dust caverns'
+  sdss_opt:
+    id: sdss_opt
+    label: 3. SDSS DR17 Lupton Optical (i, r, g)
+    bandIds:
+    - sdss.i
+    - sdss.r
+    - sdss.g
+    bandLabels:
+    - SDSS i (0.75 µm)
+    - SDSS r (0.62 µm)
+    - SDSS g (0.47 µm)
+    wavelengthsUm:
+    - 0.748
+    - 0.6166
+    - 0.4686
+    displayPsfSigmaPx: 1.02
+    displayWeightsRgb:
+    - 0.74
+    - 1
+    - 1.44
+    displayGain: 0.42
+    luptonQ: 8
+    defaultSpikeMode: ground_moffat
+    description: Authentic SDSS SkyServer Lupton (2004) gri survey composite (golden-ochre bulges & teal-blue
+      spiral arms)
+  jwst_nircam:
+    id: jwst_nircam
+    label: 4. JWST NIRCam Deep Stellar + 3.3 µm PAH (F335M, F200W, F115W)
+    bandIds:
+    - jwst.nircam.f335m
+    - jwst.nircam.f200w
+    - jwst.nircam.f115w
+    bandLabels:
+    - NIRCam F335M (3.36 µm PAH)
+    - NIRCam F200W (1.99 µm)
+    - NIRCam F115W (1.15 µm)
+    wavelengthsUm:
+    - 3.3621
+    - 1.9886
+    - 1.1543
+    displayPsfSigmaPx: 0.54
+    displayWeightsRgb:
+    - 1.32
+    - 0.78
+    - 1.04
+    displayGain: 0.36
+    luptonQ: 9.5
+    defaultSpikeMode: jwst_6plus2
+    description: 'Dust-penetrating JWST NIRCam view: warm champagne-ivory stellar mass + golden 3.3 µm aromatic
+      PAH rims'
+  jwst_miri:
+    id: jwst_miri
+    label: 5. JWST MIRI Mid-IR Dust & PAH Web (F2100W, F1130W, F770W)
+    bandIds:
+    - jwst.miri.f2100w
+    - jwst.miri.f1130w
+    - jwst.miri.f770w
+    bandLabels:
+    - MIRI F2100W (20.8 µm Hot Dust)
+    - MIRI F1130W+F770W (11.3 µm PAH)
+    - MIRI F770W (7.6 µm Ionized PAH)
+    wavelengthsUm:
+    - 20.795
+    - 11.3085
+    - 7.6393
+    displayPsfSigmaPx: 0.78
+    displayWeightsRgb:
+    - 1.24
+    - 0.88
+    - 0.54
+    displayGain: 0.34
+    luptonQ: 7.8
+    defaultSpikeMode: jwst_6plus2
+    channelMix:
+    - - bandId: jwst.miri.f2100w
+        weight: 0.58
+      - bandId: jwst.miri.f1130w
+        weight: 0.42
+    - - bandId: jwst.miri.f1130w
+        weight: 0.46
+      - bandId: jwst.miri.f770w
+        weight: 0.54
+    - - bandId: jwst.miri.f770w
+        weight: 1
+    description: 'Calibrated Draine & Li (2007) MIRI composite: fiery amber-orange PAH web & crimson 21 µm
+      starburst PDR cores'
+  galex_uv:
+    id: galex_uv
+    label: 6. GALEX Ultraviolet Atlas (NUV, Synthetic-G, FUV)
+    bandIds:
+    - galex.nuv
+    - galex.nuv
+    - galex.fuv
+    bandLabels:
+    - GALEX NUV (0.23 µm)
+    - GALEX 0.52·NUV + 0.48·FUV
+    - GALEX FUV (0.15 µm)
+    wavelengthsUm:
+    - 0.2316
+    - 0.194
+    - 0.1539
+    displayPsfSigmaPx: 1.35
+    displayWeightsRgb:
+    - 0.86
+    - 1
+    - 1.38
+    displayGain: 0.5
+    luptonQ: 4.5
+    defaultSpikeMode: ground_moffat
+    channelMix:
+    - - bandId: galex.nuv
+        weight: 1
+    - - bandId: galex.nuv
+        weight: 0.52
+      - bandId: galex.fuv
+        weight: 0.48
+    - - bandId: galex.fuv
+        weight: 1
+    description: 'Calibrated Gil de Paz+07 GALEX Atlas 2-band UV composite: crisp cyan-sapphire OB/XUV arms
+      & faint Wien-suppressed bulge'
+  euclid_ero:
+    id: euclid_ero
+    label: 7. ESA Euclid ERO Wide-Field (NISP H+J, Y+VIS, VIS)
+    bandIds:
+    - euclid.nisp.h
+    - euclid.nisp.y
+    - euclid.vis
+    bandLabels:
+    - Euclid NISP H+J (1.67 µm)
+    - Euclid NISP J+Y+VIS (1.08 µm)
+    - Euclid VIS (0.71 µm, 0.10″)
+    wavelengthsUm:
+    - 1.7714
+    - 1.0809
+    - 0.715
+    displayPsfSigmaPx: 0.56
+    displayWeightsRgb:
+    - 0.54
+    - 0.8
+    - 1.62
+    displayGain: 0.44
+    luptonQ: 9.6
+    defaultSpikeMode: euclid_6vane
+    channelMix:
+    - - bandId: euclid.nisp.h
+        weight: 0.75
+      - bandId: euclid.nisp.j
+        weight: 0.25
+    - - bandId: euclid.nisp.y
+        weight: 0.62
+      - bandId: euclid.vis
+        weight: 0.38
+    - - bandId: euclid.vis
+        weight: 1
+    description: 'Cuillandre+24 Euclid ERO VIS+NISP recipe: sharp VIS structure & ultra-deep low-surface-brightness
+      tidal shells'
+  roman_wfi:
+    id: roman_wfi
+    label: 8. Roman Space Telescope WFI (F184+F158, F129+F106, F087+F062)
+    bandIds:
+    - roman.wfi.f184
+    - roman.wfi.f129
+    - roman.wfi.f087
+    bandLabels:
+    - Roman WFI F184+F158 (1.72 µm)
+    - Roman WFI F129+F106 (1.18 µm)
+    - Roman WFI F087+F062 (0.80 µm)
+    wavelengthsUm:
+    - 1.842
+    - 1.293
+    - 0.869
+    displayPsfSigmaPx: 0.42
+    displayWeightsRgb:
+    - 1.06
+    - 0.88
+    - 0.94
+    displayGain: 0.46
+    luptonQ: 10.2
+    defaultSpikeMode: roman_6vane
+    channelMix:
+    - - bandId: roman.wfi.f184
+        weight: 0.58
+      - bandId: roman.wfi.f158
+        weight: 0.42
+    - - bandId: roman.wfi.f129
+        weight: 0.56
+      - bandId: roman.wfi.f106
+        weight: 0.44
+    - - bandId: roman.wfi.f087
+        weight: 0.68
+      - bandId: roman.wfi.f062
+        weight: 0.32
+    description: 'STScI 7 Dec 2026 Roman First-Light WFI NIR recipe: golden-amber bulge stars, ink-dark IRDCs
+      & crisp 0.11″/px 6-vane stars'
+  nir_roman_jwst:
+    id: nir_roman_jwst
+    label: 9. Hybrid JWST + Roman Near-IR (F200W, F158, F115W)
+    bandIds:
+    - jwst.nircam.f200w
+    - roman.wfi.f158
+    - jwst.nircam.f115w
+    bandLabels:
+    - NIRCam F200W (1.99 µm)
+    - Roman F158 (1.58 µm)
+    - NIRCam F115W (1.15 µm)
+    wavelengthsUm:
+    - 1.9886
+    - 1.577
+    - 1.1543
+    displayPsfSigmaPx: 0.64
+    displayWeightsRgb:
+    - 1.12
+    - 0.86
+    - 0.96
+    displayGain: 0.35
+    luptonQ: 9
+    defaultSpikeMode: jwst_6plus2
+    description: Cross-calibrated 1.15–2.0 µm stellar backbone (H⁻ bump compensated)

@@ -1,0 +1,74 @@
+version: 2
+camera:
+  incl_deg: 45.0
+  az_deg: 0.0
+  pa_deg: 0.0
+  winding: 1.0
+  zoom: 1.0
+  width: 256
+  height: 256
+  base_scale_256: 36.0
+  persp: 0.0
+  pan_gal:
+  - 0.0
+  - 0.0
+  - 0.0
+obs:
+  band_names:
+  - sdss.i
+  - sdss.r
+  - sdss.g
+  band_wavelengths_um:
+  - 0.748
+  - 0.6166
+  - 0.4686
+  psf_sigma_px: 0.0
+  flux_cut_eps_nmgy: 0.001
+  min_scale_3d: 0.008
+  exposure_scale: 1.0
+  dust_steps_per_slab: 10
+  enable_dust: true
+  present_mode: 0
+  display_weights_rgb:
+  - 0.78
+  - 1.0
+  - 1.38
+  display_gain: 0.42
+  halpha_narrowband_weight: 0.0
+  provenance_filter: -1
+galaxy:
+  seed: 7
+  n_stellar: 3200
+  n_dust_emit: 640
+  n_fg_stars: 0
+  bulge: 0.28
+  bulge_size: 0.36
+  bulge_flat: 0.72
+  sersic_n: 2.4
+  thick: 0.12
+  halo: 0.08
+  arms: 2
+  pitch_deg: 18.0
+  arm_strength: 0.68
+  arm_width: 0.34
+  flocc: 0.22
+  bar: 0.0
+  bar_len: 0.95
+  bar_angle_deg: 25.0
+  ring: 0.0
+  ring_r: 1.05
+  n_rings: 1
+  dust: 0.45
+  knots: 0.45
+  intrinsic_lum_1e6_lsun_r: 18000.0
+  photometric_lit: true
+  scaffold_only: false
+  unrestricted: false
+volume:
+  nx: 128
+  ny: 128
+  nz: 32
+  bounds_xy: 4.5
+  bounds_z: 0.6
+  min_steps: 24
+  max_steps: 48

@@ -13,7 +13,7 @@ Implements:
    12-direction absorbed-to-IR energy balance (``sum L_IR == L_{*,abs}``).
 6. Foreground Milky Way PSF/masking test stars (``n_fg_stars``).
 
-All tunable heuristic constants live in ``configs/splats/procedural_defaults.yaml``.
+All tunable heuristic constants live in ``splats/configs/procedural_defaults.yaml``.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ import yaml  # type: ignore[import-untyped]
 
 from galaxy_jepa.core.config import RunConfig
 from galaxy_jepa.data.metadata import GZ2_CONDITIONS
+from galaxy_jepa.splats import _generated_config as profile
 from galaxy_jepa.splats.dust_volume import (
     DustVolumeConfig,
     build_dust_volume,
@@ -42,9 +43,6 @@ from galaxy_jepa.splats.spectra import (
     build_default_spectral_library,
 )
 from galaxy_jepa.splats.structs import (
-    SPLAT_FLAG_DUST_EMISSION,
-    SPLAT_FLAG_DUST_EXTINCTION,
-    SPLAT_FLAG_FOREGROUND_STAR,
     STREAM_PHOTO_DUST,
     STREAM_PHOTO_FGSTARS,
     STREAM_PHOTO_KNOTS,
@@ -56,6 +54,7 @@ from galaxy_jepa.splats.structs import (
     SplatProvenance,
     SplatResidual,
     SplatScene,
+    pack_splat_flags,
     rand_f32,
     rand_f32_vec,
 )
@@ -91,11 +90,9 @@ ICOSAHEDRAL_DIRS_12: np.ndarray = _ICO_RAW / np.linalg.norm(_ICO_RAW, axis=-1, k
 
 @functools.lru_cache(maxsize=2)
 def load_procedural_defaults(path: Path | None = None) -> dict[str, Any]:
-    """Load ``configs/splats/procedural_defaults.yaml``."""
+    """Load ``splats/configs/procedural_defaults.yaml``."""
     if path is None:
-        path = (
-            Path(__file__).resolve().parents[3] / "configs" / "splats" / "procedural_defaults.yaml"
-        )
+        path = Path(__file__).with_name("configs") / "procedural_defaults.yaml"
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError(f"Invalid procedural_defaults.yaml at {path}")
@@ -105,38 +102,38 @@ def load_procedural_defaults(path: Path | None = None) -> dict[str, Any]:
 class ProceduralGalaxyParams(RunConfig):
     """Intrinsic photometric 3D galaxy parameters."""
 
-    seed: int = 7
-    n_stellar: int = 3200
-    n_dust_emit: int = 640
-    n_fg_stars: int = 0
+    seed: int = profile.GALAXY_SEED
+    n_stellar: int = profile.GALAXY_N_STELLAR
+    n_dust_emit: int = profile.GALAXY_N_DUST_EMIT
+    n_fg_stars: int = profile.GALAXY_N_FG_STARS
     # Macro morphology
-    bulge: float = 0.28
-    bulge_size: float = 0.36
-    bulge_flat: float = 0.72
-    sersic_n: float = 2.4
-    thick: float = 0.12
-    halo: float = 0.08
-    arms: int = 2
-    pitch_deg: float = 18.0
-    arm_strength: float = 0.68
-    arm_width: float = 0.34
-    flocc: float = 0.22
-    bar: float = 0.0
-    bar_len: float = 0.95
-    bar_angle_deg: float = 25.0
-    ring: float = 0.0
-    ring_r: float = 1.05
-    n_rings: int = 1
-    dust: float = 0.45
-    knots: float = 0.45
+    bulge: float = profile.GALAXY_BULGE
+    bulge_size: float = profile.GALAXY_BULGE_SIZE
+    bulge_flat: float = profile.GALAXY_BULGE_FLAT
+    sersic_n: float = profile.GALAXY_SERSIC_N
+    thick: float = profile.GALAXY_THICK
+    halo: float = profile.GALAXY_HALO
+    arms: int = profile.GALAXY_ARMS
+    pitch_deg: float = profile.GALAXY_PITCH_DEG
+    arm_strength: float = profile.GALAXY_ARM_STRENGTH
+    arm_width: float = profile.GALAXY_ARM_WIDTH
+    flocc: float = profile.GALAXY_FLOCC
+    bar: float = profile.GALAXY_BAR
+    bar_len: float = profile.GALAXY_BAR_LEN
+    bar_angle_deg: float = profile.GALAXY_BAR_ANGLE_DEG
+    ring: float = profile.GALAXY_RING
+    ring_r: float = profile.GALAXY_RING_R
+    n_rings: int = profile.GALAXY_N_RINGS
+    dust: float = profile.GALAXY_DUST
+    knots: float = profile.GALAXY_KNOTS
     #: Intrinsic rest-frame SDSS r-band luminosity in units of 10^6 L_{sun,r}.
-    intrinsic_lum_1e6_lsun_r: float = 18000.0
+    intrinsic_lum_1e6_lsun_r: float = profile.GALAXY_INTRINSIC_LUM_1E6_LSUN_R
     #: Optional observed nMgy override (if set > 0, converted at reference 100 Mpc, z=0.023).
     total_flux_nmgy: float | None = None
     # Mode switches
-    photometric_lit: bool = True
-    scaffold_only: bool = False
-    unrestricted: bool = False
+    photometric_lit: bool = profile.GALAXY_PHOTOMETRIC_LIT
+    scaffold_only: bool = profile.GALAXY_SCAFFOLD_ONLY
+    unrestricted: bool = profile.GALAXY_UNRESTRICTED
 
 
 @dataclass(frozen=True)
@@ -1095,8 +1092,8 @@ def generate_procedural_galaxy(
         ).astype(np.float32)
         flags_k = np.where(
             is_hii_core,
-            int(SplatArchetype.HII_NEBULA) << 6,
-            int(SplatArchetype.STAR_CLUSTER) << 6,
+            pack_splat_flags(archetype=SplatArchetype.HII_NEBULA),
+            pack_splat_flags(archetype=SplatArchetype.STAR_CLUSTER),
         ).astype(np.int64)
 
         pos_list.append(pos_k)
@@ -1256,10 +1253,10 @@ def generate_procedural_galaxy(
                 float(cfg_du["pdr_gamma_arm"]) * arm_d,
                 float(cfg_du["pdr_gamma_diffuse"]),
             ).astype(np.float32)
-            dust_flags = (
-                SPLAT_FLAG_DUST_EMISSION
-                | SPLAT_FLAG_DUST_EXTINCTION
-                | (int(SplatArchetype.FRACTAL_DUST) << 6)
+            dust_flags = pack_splat_flags(
+                is_dust_emission=True,
+                is_dust_extinction=True,
+                archetype=SplatArchetype.FRACTAL_DUST,
             )
 
             pos_list.append(pos_de)
@@ -1305,7 +1302,7 @@ def generate_procedural_galaxy(
         dn_list.append(np.zeros(n_fg, dtype=np.float32))
         cls_list.append(np.full(n_fg, CLS_FGSTAR, dtype=np.int64))
         comp_list.append(np.full(n_fg, int(SplatComponent.FOREGROUND_STAR), dtype=np.int64))
-        flags_list.append(np.full(n_fg, SPLAT_FLAG_FOREGROUND_STAR, dtype=np.int64))
+        flags_list.append(np.full(n_fg, pack_splat_flags(is_foreground_star=True), dtype=np.int64))
 
     pos_all = torch.from_numpy(np.concatenate(pos_list, axis=0)).to(device)
     scale_all = torch.from_numpy(np.concatenate(scale_list, axis=0)).to(device)
