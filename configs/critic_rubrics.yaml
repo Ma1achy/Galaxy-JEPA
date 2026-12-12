@@ -52,7 +52,7 @@ elements:
     label: diffuse gas and ionised emission
     crops: [arm, outer_disc]
     morphologies: [spiral_grand_design, flocculent, barred, irregular, merger]
-    scales: [whole, regional, interior]
+    scales: [whole, regional, closeup, interior]
     rubric:
       - "Diffuse ionised gas fills the regions around HII complexes as a low-surface-brightness glow with filaments and bubbles, following the arms."
       - "Its colour matches the palette's emission channels (pink/red where Halpha is mapped, otherwise faint blue continuum); it is absent from old, red bulges."
@@ -116,7 +116,7 @@ elements:
     crops: [bar]
     scene: {camera: {panGal: [0.0, 0.0, 0.0]}}
     morphologies: [barred]
-    scales: [whole, regional]
+    scales: [whole, regional, closeup]
     rubric:
       - "A stellar bar is an elongated, flat-profiled structure through the centre, typically 2-6 kpc long, with ansae (brightenings) at its ends in early types."
       - "Arms start at or near the bar ends; straight offset dust lanes run along the bar's leading edges."
@@ -125,7 +125,7 @@ elements:
     label: spiral arm structure
     crops: [arm]
     morphologies: [spiral_grand_design, flocculent, barred]
-    scales: [whole, regional, interior]
+    scales: [whole, regional, closeup, interior]
     rubric:
       - "Grand-design arms are continuous, roughly logarithmic, with pitch angles ~ 10-30 degrees, but show kinks, branches, spurs and varying width; flocculent arms are short, patchy and fragmentary."
       - "Arms are bluer and clumpier than the inter-arm disc; the inter-arm region still holds old stars (it is not empty)."
@@ -135,7 +135,12 @@ elements:
     label: outer disc and truncation
     crops: [outer_disc, sky_edge]
     morphologies: [spiral_grand_design, flocculent, barred, lenticular, edge_on, irregular]
-    scales: [whole, regional]
+    scales: [whole, regional, closeup]
+    scene_by_scale:
+      # The S4 close-up pans to an inner arm; push it out to the disc edge. The pan is an
+      # estimate (about twice the arm radius): check the first rendered round and adjust.
+      closeup:
+        camera: {panGal: [2.3, 0.9, 0.0]}
     rubric:
       - "The disc follows an exponential profile and fades smoothly into the sky; a break or truncation, where present, steepens the profile over a finite range and is not a hard edge."
       - "Outer discs are bluer and patchier (scattered young knots, XUV discs in UV) with low-surface-brightness arm extensions; warps appear in edge-on systems."
@@ -327,9 +332,12 @@ scales:
     survey_view: false
     weight: 1.5
   closeup:
-    label: single-star / single-knot close-up
+    # Close-ups of a single galaxy's parts (owner, 2026-12-12): knots, lane segments, arm
+    # stretches, the bar, the nucleus, the disc edge, single stars.
+    label: close-up of one part of the galaxy
     checkpoint: S4
     survey_view: false
+    weight: 1.5
   interior:
     label: inside the disc, looking along it towards the centre
     checkpoint: S5
