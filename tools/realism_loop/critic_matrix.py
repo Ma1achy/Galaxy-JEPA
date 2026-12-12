@@ -182,13 +182,21 @@ def load_coverage(out: Path) -> list[dict]:
     return json.loads(path.read_text())["critiqued"] if path.exists() else []
 
 
-def sample_cells(cells: Sequence[Cell], done: Sequence[dict], n: int, seed: int) -> list[Cell]:
+def sample_cells(
+    cells: Sequence[Cell],
+    done: Sequence[dict],
+    n: int,
+    seed: int,
+    weights: dict[str, dict[str, float]] | None = None,
+) -> list[Cell]:
     """Greedy coverage balancing. Cost of a cell = sum over axes of how often its value has been
     critiqued (marginal counts, each weighted by its axis's number of values, so repeating one of
     13 elements costs more than one of 3 scales) + 3 x each pair of axis values (so one element
     is not always seen
     through one instrument) + 100 x the cell itself; picks update the counts as they go, so one
-    round already spreads over every axis."""
+    round already spreads over every axis. `weights[axis][value]` divides that value's marginal
+    cost, so a value weighted 2 is visited about twice as often as its peers (single galaxies and
+    their parts are favoured over full scenes by the owner's standing preference)."""
     rng = np.random.default_rng(vj._stable_seed(seed, "critic-matrix", len(done)))
     order = [cells[i] for i in rng.permutation(len(cells))]
     marg = {a: Counter(d[a] for d in done) for a in AXES}
@@ -197,12 +205,19 @@ def sample_cells(cells: Sequence[Cell], done: Sequence[dict], n: int, seed: int)
     per_cell = Counter("-".join(d[a] for a in AXES) for d in done)
 
     n_values = {a: len({getattr(c, a) for c in cells}) for a in AXES}
+    w = weights or {}
 
-    def cost(c: Cell) -> int:
+    def weight(a: str, v: str) -> float:
+        return w.get(a, {}).get(v, 1.0)
+
+    def cost(c: Cell) -> float:
         return (
-            sum(n_values[a] * marg[a][getattr(c, a)] for a in AXES)
+            sum(n_values[a] * marg[a][getattr(c, a)] / weight(a, getattr(c, a)) for a in AXES)
             + 3 * sum(pair[(a, b, getattr(c, a), getattr(c, b))] for a, b in pairs)
             + 100 * per_cell[c.cell_id]
+            # Every element once per round before any repeats: elements restricted to one scale
+            # (field population, sky noise) must not lose out to well-spread scale counts.
+            + 1000 * marg["element"][c.element]
         )
 
     picks: list[Cell] = []
@@ -629,6 +644,10 @@ def cmd_sample(args: argparse.Namespace) -> None:
         done + [d for d in drawn if d["cell_id"] not in seen],
         args.n,
         cfg.seed,
+        weights={
+            "scale": {k: v.weight for k, v in rubrics.scales.items()},
+            "morphology": {k: v.weight for k, v in rubrics.morphologies.items()},
+        },
     )
     n_round = len(list(args.out.glob("r*/cells.json"))) + 1
     round_dir = args.out / f"r{n_round:03d}"

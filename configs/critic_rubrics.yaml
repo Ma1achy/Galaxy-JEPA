@@ -30,7 +30,7 @@ elements:
     label: HII regions and star-forming knots
     crops: [hii, arm]
     morphologies: [spiral_grand_design, flocculent, barred, irregular, merger, edge_on]
-    scales: [whole, regional, closeup]
+    scales: [whole, regional, closeup, interior]
     rubric:
       - "Knots are strung along the arms' leading (concave, inner) edges, just downstream of the dust lanes, not scattered uniformly through the disc or the inter-arm regions."
       - "Size spectrum: a power-law distribution of sizes from unresolved points to giant complexes of a few hundred pc; not all the same size."
@@ -41,7 +41,7 @@ elements:
     label: dust lanes and filaments
     crops: [dust, arm]
     morphologies: [spiral_grand_design, flocculent, barred, edge_on, merger, lenticular]
-    scales: [whole, regional, closeup]
+    scales: [whole, regional, closeup, interior]
     rubric:
       - "Lanes run along the inner (concave) edge of each arm; in barred galaxies straight offset lanes run along the leading edge of the bar into the nuclear ring."
       - "Feathering: spurs and feathers branch off the main lanes at large pitch angles into the inter-arm region; lanes are filamentary, not smooth tubes."
@@ -52,7 +52,7 @@ elements:
     label: diffuse gas and ionised emission
     crops: [arm, outer_disc]
     morphologies: [spiral_grand_design, flocculent, barred, irregular, merger]
-    scales: [whole, regional]
+    scales: [whole, regional, interior]
     rubric:
       - "Diffuse ionised gas fills the regions around HII complexes as a low-surface-brightness glow with filaments and bubbles, following the arms."
       - "Its colour matches the palette's emission channels (pink/red where Halpha is mapped, otherwise faint blue continuum); it is absent from old, red bulges."
@@ -60,7 +60,7 @@ elements:
   star_closeup:
     label: individual stars close up
     crops: [brightest_star]
-    scales: [closeup, regional, whole]
+    scales: [closeup, regional, whole, interior]
     scene: {params: {ovStar: 0.9, ovStarDist: 1.45}}
     scene_by_scale:
       # The batch script cannot aim at a placed star, and the lone-star subject sits off-centre
@@ -105,7 +105,7 @@ elements:
     crops: [nucleus]
     scene: {camera: {panGal: [0.0, 0.0, 0.0]}}
     morphologies: [spiral_grand_design, flocculent, barred, elliptical, lenticular, edge_on, merger]
-    scales: [whole, regional, closeup]
+    scales: [whole, regional, closeup, interior]
     rubric:
       - "Bulge light follows a Sersic profile (n ~ 1-4); the centre is the brightest region and is resolved only down to the PSF; real nuclei often hold a point-like nuclear star cluster or AGN."
       - "Colour: bulges are older and redder (yellow-orange in optical composites) than the disc; nuclear rings or star-forming nuclei can be bluer."
@@ -125,7 +125,7 @@ elements:
     label: spiral arm structure
     crops: [arm]
     morphologies: [spiral_grand_design, flocculent, barred]
-    scales: [whole, regional]
+    scales: [whole, regional, interior]
     rubric:
       - "Grand-design arms are continuous, roughly logarithmic, with pitch angles ~ 10-30 degrees, but show kinks, branches, spurs and varying width; flocculent arms are short, patchy and fragmentary."
       - "Arms are bluer and clumpier than the inter-arm disc; the inter-arm region still holds old stars (it is not empty)."
@@ -307,20 +307,30 @@ morphologies:
   merger:
     label: merger
     preset: antennae_merger
+    weight: 0.5   # a full scene; single galaxies are critiqued more often
     expectation: "Two or more disturbed galaxies with tidal tails, bridges, intense clumpy star formation in the overlap region."
 
 scales:
   # checkpoint: configs/realism_checkpoints_s1_s6.json scale whose first view sets the camera.
+  # weight: sampling preference. The owner wants single galaxies, their parts and their insides
+  # critiqued most often, with full scenes alongside; multi-galaxy group and cluster scenes join
+  # as a scale once G2/U5 render them.
   whole:
     label: whole galaxy
     checkpoint: S2
     camera: {zoom: 0.62}
     survey_view: true
+    weight: 1.5
   regional:
     label: regional crop (arm segment, bar end)
     checkpoint: S3
     survey_view: false
+    weight: 1.5
   closeup:
     label: single-star / single-knot close-up
     checkpoint: S4
+    survey_view: false
+  interior:
+    label: inside the disc, looking along it towards the centre
+    checkpoint: S5
     survey_view: false

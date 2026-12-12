@@ -536,3 +536,20 @@ def test_critique_render_submits_once_and_returns_stored_critique_on_repeat(tmp_
     assert again[0]["custom_id"] == cid and len(client.messages.batches.created) == 1
     changed = cr.critique_render(client, _scene(seed=5), tmp_path, **kw)
     assert changed[0]["custom_id"] != cid and len(client.messages.batches.created) == 2
+
+
+@pytest.mark.unit
+def test_sampler_weights_favour_single_galaxies_over_full_scenes():
+    rubrics = cr.load_rubrics(cfg=_ccfg())
+    cells = cm.valid_cells(rubrics)
+    weights = {"morphology": {k: v.weight for k, v in rubrics.morphologies.items()}}
+    assert weights["morphology"]["merger"] < 1.0
+
+    def mergers(w):
+        done: list[dict] = []
+        for _ in range(6):
+            picks = cm.sample_cells(cells, done, 13, seed=3, weights=w)
+            done += [{**c.__dict__, "cell_id": c.cell_id} for c in picks]
+        return sum(d["morphology"] == "merger" for d in done)
+
+    assert mergers(weights) < mergers(None)

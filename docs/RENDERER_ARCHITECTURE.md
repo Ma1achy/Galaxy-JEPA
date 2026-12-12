@@ -332,6 +332,8 @@ These come first. Their purpose is to make everything after them parallel.
 
 After C, four tracks run in separate worktrees. They merge into the feature branch in this order whenever two are ready together: S, then O, then G, then U.
 
+All four start the moment C lands; merge order only breaks ties. The SpaceEngine-style engine is the owner's headline goal (2026-12-12), so U is never left waiting: U1–U2 start with O. U4 waits only on G4 (on-demand star streaming), and G2 (N galaxies) is pulled forward by the merger rework. What the owner sees, in order: several galaxies in one scene (merger rework + G2); smooth zoom from a galaxy out to a group (U1–U2); diving into a galaxy to single stars (G4 + U4); clusters and the full zoom range (U5).
+
 **G — galaxy model.** G1 → G2 → G3 are serial. G4 may start after G2.
 
 - G1: `GalaxySpec` and component registry.
@@ -362,6 +364,8 @@ After C, four tracks run in separate worktrees. They merge into the feature bran
 - U3: clipmap volume.
 - U4: star-system node.
 - U5: group and cluster nodes.
+- U7: procedural universe (owner goal, 2026-12-12). An unbounded, seeded universe to fly through. Space is cut into cells, and each cell's content is a pure function of (seed, cell coordinates), so it is infinite, stable and needs no storage. A cosmic web places dark-matter haloes by a halo mass function along filaments and nodes. Galaxies are drawn into haloes from observed scaling relations: stellar mass function, morphology–density relation, colour bimodality, size–mass, gas fractions, satellites and merger rates. Each galaxy becomes an ordinary GalaxySpec, so it renders, conserves and observes exactly like a hand-made one. Single galaxies stay first-class: a hand-authored or catalogue galaxy is just a spec placed in a node.
+- U8: search (owner goal, 2026-12-12). Find galaxies by parameters: morphology, stellar mass, colour, SFR, size, inclination, bar and arm properties, environment (field, group, cluster), merger stage, distance or redshift. Because generation is deterministic per cell, search runs over cell summaries cheaply computed from the seed, expanding outward from the camera, and returns galaxies with their coordinates to fly to. The same query interface covers the preset library and real catalogue targets (e.g. GZ2 galaxies as specs), and the realism loop can use it to pick render targets.
 
 ### Backlog coverage (2026-12-12)
 

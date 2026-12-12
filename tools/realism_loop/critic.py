@@ -196,6 +196,8 @@ class MorphologySpec(_Strict):
     # Regional and close-up checkpoint cameras pan to a spiral-arm position; compact galaxies
     # need that pan pulled in or the frame shows empty sky.
     pan_factor: float = Field(default=1.0, ge=0)
+    # Sampling weight: how often the matrix visits this value relative to its peers.
+    weight: float = Field(default=1.0, gt=0)
 
 
 class ScaleSpec(_Strict):
@@ -203,6 +205,7 @@ class ScaleSpec(_Strict):
     checkpoint: str
     camera: dict[str, Any] = {}
     survey_view: bool
+    weight: float = Field(default=1.0, gt=0)
 
 
 class Rubrics(_Strict):
