@@ -237,6 +237,14 @@ async function main() {
           telemetry: meta.telemetry,
           ...(job.echoState ? { state: meta.state, adapter: meta.adapter } : {}),
         });
+      } catch (error) {
+        // Some historical builds reject optics explicitly. Report only that error to callers
+        // that requested it, so they can decide whether a legacy capture is acceptable.
+        if (!job.reportUnsupportedStage || job.linearStage !== 'optics' ||
+            !/(?:^|: )RangeError: Unknown linear readback stage: optics(?:\r?\n|$)/.test(error.message)) {
+          throw error;
+        }
+        results.push({ id: job.id, unsupportedStage: job.linearStage });
       } finally {
         if (!shared) await context.close();
       }

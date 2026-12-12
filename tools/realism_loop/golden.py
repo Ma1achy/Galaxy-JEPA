@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Golden render harness (migration step J0): pinned scenes, rerun variance, and a tolerance diff.
 
-    golden.py capture [--out DIR]          # every scene at the raster, scene and display taps
+    golden.py capture [--out DIR]          # raster, scene, optics and display for every scene
     golden.py variance [--runs 5]          # capture the same tree N times; write the tolerances
     golden.py diff A B [--out DIR]         # per scene and tap, A is the reference
     golden.py check                        # capture the current tree and diff it against the anchor
@@ -13,11 +13,15 @@ repo, and its commit is that repo's. `--entry headless` drives the package's hea
 RendererSession with no UI, Rosse photoreal/ from J1) instead of the app; metadata records it.
 
 Scenes live in configs/golden_scenes.yaml and render headless through
-tools/realism_loop/webgpu_batch_render.mjs, which builds the current tree. Each scene is two
-batch jobs in fresh browser sessions: the 'raster' readback plus a screenshot of the display
-canvas, then the 'scene' readback. Linear taps are stored as (3, H, W) float32 .npy in the
-readback's units (nMgy/px per the renderer; the readback itself carries no unit or pixel scale);
-the display tap is the 8-bit canvas PNG, read back as [0, 1].
+tools/realism_loop/webgpu_batch_render.mjs, which builds the current tree. Each linear tap
+gets a fresh browser session, with a screenshot of the display canvas in the 'raster' job.
+The 'optics' tap follows global PSF convolution and precedes detector noise and display.
+Use --allow-legacy-optics to capture a historical renderer that explicitly rejects optics.
+The check command also allows this for scenes whose anchor predates the tap.
+Linear taps are stored as (3, H, W) float32 .npy in the readback's units. Rosse's three linear
+taps share a zoom-relative flux scale. The display tap is the 8-bit canvas PNG, read back as
+[0, 1]. A scene can document expected
+PSF flux loss outside the frame in its `optics_frame_edge_loss` field (a reason in prose).
 
 Each job first renders `settle_frames` display frames: the LOD hierarchy and camera starfield
 fill in over display frames under a wall-clock budget, and the default 3 left the resident set
@@ -26,7 +30,7 @@ byte-identical to a 120-frame settle.
 
 Tolerances come from the measured rerun variance (configs/golden_tolerances.json): for each
 scene, tap and metric, tol = max(factor x worst pairwise spread, a named floor), with spreads
-pooled across bands, centroid axes and second moments, and across the raster and scene taps of
+pooled across bands, centroid axes and second moments, and across the linear taps of
 a scene that races anywhere. Bit-identical reruns are recorded as exact, so the diff can say
 IDENTICAL as well as PASS/FAIL and flags any change on a scene that never varied; the floors
 exist because J2-J4 may legitimately reorder float operations.
@@ -71,9 +75,11 @@ TOLERANCES_PATH = REPO_ROOT / "configs" / "golden_tolerances.json"
 CHECKPOINTS_PATH = REPO_ROOT / "configs" / "realism_checkpoints_s1_s6.json"
 BATCH_RENDERER = REPO_ROOT / "tools" / "realism_loop" / "webgpu_batch_render.mjs"
 
-LINEAR_TAPS = ("raster", "scene")
+LINEAR_TAPS = ("raster", "scene", "optics")
 TAPS = (*LINEAR_TAPS, "display")
 LOCK_STALE_SEC = 30 * 60
+PSF_FLUX_RTOL = 1e-3
+PSF_NEGATIVE_RTOL = 1e-6
 
 # --------------------------------------------------------------------------- scene spec
 
@@ -92,6 +98,14 @@ class SceneSpec(_Strict):
     survey: str | None = None
     params: dict[str, Any] = {}
     obs: dict[str, Any] = {}
+    optics_frame_edge_loss: str | None = None
+
+    @field_validator("optics_frame_edge_loss")
+    @classmethod
+    def _edge_loss_reason(cls, v: str | None) -> str | None:
+        if v is not None and not v.strip():
+            raise ValueError("Document the reason for frame-edge flux loss")
+        return v.strip() if v is not None else None
 
     @field_validator("params")
     @classmethod
@@ -206,6 +220,8 @@ def build_jobs(cfg: GoldenConfig, checkpoints: dict[str, Any], out: Path) -> lis
             }
             if tap == "raster":
                 job["pngOutPath"] = str(out / scene.id / "display.png")
+            if tap == "optics":
+                job["reportUnsupportedStage"] = True
             jobs.append(job)
     return jobs
 
@@ -302,6 +318,49 @@ def load_tap(capture: Path, scene_id: str, tap: str) -> np.ndarray:
     if tap == "display":
         return read_png(capture / scene_id / "display.png")
     return np.load(capture / scene_id / f"{tap}.npy")
+
+
+def has_optics(capture: Path, meta: dict[str, Any], scene_id: str) -> bool:
+    """A declared tap is expected even if its file is missing."""
+    return "optics" in meta.get("taps", ()) or (capture / scene_id / "optics.npy").is_file()
+
+
+def optics_physics(
+    scene: np.ndarray, optics: np.ndarray, edge_loss: str | None = None
+) -> dict[str, Any]:
+    """Check the PSF on the captured grid; a zero scene sum has no defined ratio."""
+    if scene.shape != optics.shape or scene.ndim != 3 or scene.shape[0] != 3:
+        return {"failed": [f"invalid scene/optics shapes {scene.shape} and {optics.shape}"]}
+    failed = []
+    ratios: list[float | None] = []
+    for band, (before, after) in enumerate(zip(scene, optics, strict=True)):
+        if not np.isfinite(before).all() or not np.isfinite(after).all():
+            failed.append(f"band {band} has non-finite scene or optics pixels")
+            ratios.append(None)
+            continue
+        scene_sum = float(before.sum(dtype=np.float64))
+        optics_sum = float(after.sum(dtype=np.float64))
+        ratios.append(optics_sum / scene_sum if scene_sum else None)
+        if not edge_loss and abs(optics_sum - scene_sum) > PSF_FLUX_RTOL * abs(scene_sum):
+            failed.append(f"band {band} flux differs by more than {PSF_FLUX_RTOL:g} relative")
+        minimum = float(after.min())
+        limit = -PSF_NEGATIVE_RTOL * max(float(after.max()), 0.0)
+        if minimum < limit:
+            failed.append(f"band {band} negative optics pixel {minimum:.6g} below {limit:.6g}")
+    return {"flux_ratio": ratios, "frame_edge_loss": edge_loss, "failed": failed}
+
+
+def print_optics_physics(label: str, detail: dict[str, Any]) -> None:
+    status = "FAIL" if detail["failed"] else "PASS"
+    print(f"{label} PSF {status}", end="")
+    if "flux_ratio" in detail:
+        ratios = ", ".join("undefined" if r is None else f"{r:.9g}" for r in detail["flux_ratio"])
+        print(f" | optics/scene band sums [{ratios}]", end="")
+    if reason := detail.get("frame_edge_loss"):
+        print(f" | flux check skipped for frame-edge loss ({reason})", end="")
+    for failure in detail["failed"]:
+        print(f" | {failure}", end="")
+    print()
 
 
 # --------------------------------------------------------------------------- metrics
@@ -657,9 +716,12 @@ def capture(
     lock_path: Path = GPU_LOCK_PATH,
     web_root: Path | None = None,
     entry: Entry = "app",
+    allow_legacy_optics: bool = False,
+    enforce_physics: bool = True,
 ) -> Path:
     """Render every scene once and return the capture directory. An existing capture is never
-    overwritten."""
+    overwritten. Keep completed captures that fail the PSF checks for inspection.
+    The check command defers the physics verdict to diff."""
     cfg = cfg or load_config()
     checkpoints = load_checkpoints()
     if out is not None and out.exists() and any(out.iterdir()):
@@ -675,14 +737,30 @@ def capture(
         if not report.get("ok"):
             raise RuntimeError("Batch renderer reported failure")
         results = {r["id"]: r for r in report["results"]}
+        missing_optics = [
+            s.id
+            for s in cfg.scenes
+            if results[f"{s.id}:optics"].get("unsupportedStage") == "optics"
+        ]
+        linear_taps = LINEAR_TAPS
+        if missing_optics:
+            if not allow_legacy_optics or len(missing_optics) != len(cfg.scenes):
+                raise RuntimeError(
+                    "Renderer rejected the required optics stage for " + ", ".join(missing_optics)
+                )
+            print("WARNING: Legacy renderer rejected optics; it was omitted from the capture")
+            linear_taps = ("raster", "scene")
         scenes_meta = {}
+        physics_failures = []
         for scene in cfg.scenes:
             resolved = resolve_scene(scene, cfg, checkpoints)
             states = []
-            for tap in LINEAR_TAPS:
+            linear = {}
+            for tap in linear_taps:
                 raw = staging / scene.id / f"{tap}.f32"
                 res = cfg.resolution
                 arr = np.fromfile(raw, dtype="<f4").reshape(3, res, res)
+                linear[tap] = arr
                 np.save(staging / scene.id / f"{tap}.npy", arr)
                 write_png(staging / scene.id / f"{tap}_preview.png", asinh_preview(arr))
                 raw.unlink()
@@ -698,16 +776,28 @@ def capture(
             ].get("exposureScale"):
                 raise RuntimeError(f"Scene {scene.id}: exposure not pinned in the renderer state")
             r = results[f"{scene.id}:raster"]
+            state_hash = canonical_hash(states[0])
             scenes_meta[scene.id] = {
                 "scene_hash": canonical_hash(resolved),
-                "resolved_state_hash": canonical_hash(states[0]),
-                "state_consistent_across_taps": canonical_hash(states[0])
-                == canonical_hash(states[1]),
+                "resolved_state_hash": state_hash,
+                "state_consistent_across_taps": all(
+                    canonical_hash(state) == state_hash for state in states[1:]
+                ),
                 "spec": resolved,
                 "resolved_state": states[0],
-                "elapsed_ms": {t: results[f"{scene.id}:{t}"]["elapsedMs"] for t in LINEAR_TAPS},
+                "optics_frame_edge_loss": scene.optics_frame_edge_loss,
+                "elapsed_ms": {t: results[f"{scene.id}:{t}"]["elapsedMs"] for t in linear_taps},
                 "active_splats": (r.get("telemetry") or {}).get("activeSplatCount"),
             }
+            if "optics" in linear:
+                physics = optics_physics(
+                    linear["scene"], linear["optics"], scene.optics_frame_edge_loss
+                )
+                scenes_meta[scene.id]["optics_physics"] = physics
+                if enforce_physics:
+                    print_optics_physics(f"{scene.id}/optics", physics)
+                if physics["failed"]:
+                    physics_failures.append(scene.id)
         source = report["rendererSource"]
         first = results[f"{cfg.scenes[0].id}:raster"]
         meta = {
@@ -719,7 +809,7 @@ def capture(
             "gpu_adapter": first.get("adapter"),
             "host": {"platform": sys.platform, "machine": os.uname().machine},
             "resolution": cfg.resolution,
-            "taps": list(TAPS),
+            "taps": [*linear_taps, "display"],
             "scenes_config_hash": canonical_hash(cfg.model_dump()),
             "elapsed_sec": round(elapsed, 1),
             "gpu_warnings": report.get("gpuWarnings", []),
@@ -735,6 +825,8 @@ def capture(
             dest.rmdir()
         shutil.move(staging, dest)
         print(f"Captured {len(cfg.scenes)} scenes in {elapsed:.0f} s -> {dest}")
+        if enforce_physics and physics_failures:
+            raise RuntimeError("Optics physics checks failed for " + ", ".join(physics_failures))
         return dest
     finally:
         if staging.exists():
@@ -764,13 +856,17 @@ def variance(
             "scene_hash": metas[0]["scenes"][sid]["scene_hash"],
             "resolved_state_stable": len(hashes) == 1,
         }
-        spreads = {tap: measure_spread([load_tap(r, sid, tap) for r in runs], tap) for tap in TAPS}
-        # A scene that races anywhere races in its raster pass, which both linear taps contain:
+        optics_present = {has_optics(r, m, sid) for r, m in zip(runs, metas, strict=True)}
+        if len(optics_present) != 1:
+            raise ValueError(f"Scene {sid!r} has inconsistent optics availability across runs")
+        taps = TAPS if True in optics_present else ("raster", "scene", "display")
+        spreads = {tap: measure_spread([load_tap(r, sid, tap) for r in runs], tap) for tap in taps}
+        # A scene that races anywhere races in its raster pass, which all linear taps contain:
         # a tap that happened to repeat across n runs is not evidence it always will.
         racy = not all(sp.bit_identical for sp in spreads.values())
-        linear_basis = pool_spreads([spreads[t] for t in LINEAR_TAPS])
+        linear_basis = pool_spreads([spreads[t] for t in LINEAR_TAPS if t in spreads])
         table[sid]["racy"] = racy
-        for tap in TAPS:
+        for tap in taps:
             basis = linear_basis if racy and tap in LINEAR_TAPS else spreads[tap]
             table[sid][tap] = tolerance_from_spread(
                 spreads[tap], DEFAULT_FLOORS[floor_group(tap)], factor, basis
@@ -793,7 +889,7 @@ def variance(
         "floors": DEFAULT_FLOORS,
         "rule": "tol = max(factor * worst pairwise rerun spread, floor), spreads pooled within "
         "metric groups (bands, centroid axes, second moments) and, for racy scenes, across the "
-        "raster and scene taps; psnr/ssim minimums are min(floor, worst value widened by factor)",
+        "linear taps; psnr/ssim minimums are min(floor, worst value widened by factor)",
         "scenes": table,
     }
     if tolerances_out is not None:
@@ -812,6 +908,8 @@ def print_variance(doc: dict[str, Any]) -> None:
     )
     for sid, row in doc["scenes"].items():
         for tap in TAPS:
+            if tap not in row:
+                continue
             t = row[tap]
             m = t["metrics"]
             print(
@@ -865,7 +963,7 @@ def diff(
     if tolerances is None:
         warnings.append("No configs/golden_tolerances.json; using floors only")
     rows = []
-    ok = True
+    physics_rows = []
     for sid in sorted(set(ma["scenes"]) | set(mb["scenes"]), key=_scene_order(ma, mb)):
         if sid not in ma["scenes"] or sid not in mb["scenes"]:
             rows.append(
@@ -876,7 +974,6 @@ def diff(
                     "detail": {"error": f"missing from {'A' if sid not in ma['scenes'] else 'B'}"},
                 }
             )
-            ok = False
             continue
         sa, sb = ma["scenes"][sid], mb["scenes"][sid]
         spec_note = None
@@ -884,15 +981,49 @@ def diff(
             spec_note = "scene spec changed"
         elif sa["resolved_state_hash"] != sb["resolved_state_hash"]:
             spec_note = "resolved renderer state changed"
-        for tap in TAPS:
-            scene_tol = (tolerances or {}).get("scenes", {}).get(sid, {})
-            if scene_tol and scene_tol.get("scene_hash") != sb["scene_hash"]:
-                warnings.append(
-                    f"{sid}: tolerances were measured on another scene spec; floors only"
+        optics = {}
+        for side, path, scene_meta in (("A", a, sa), ("B", b, sb)):
+            if (path / sid / "optics.npy").is_file():
+                optics[side] = load_tap(path, sid, "optics")
+                physics_rows.append(
+                    {
+                        "scene": sid,
+                        "capture": side,
+                        "detail": optics_physics(
+                            load_tap(path, sid, "scene"),
+                            optics[side],
+                            scene_meta.get("optics_frame_edge_loss"),
+                        ),
+                    }
                 )
-                scene_tol = {}
+        missing = [
+            side
+            for side, path, meta in (("A", a, ma), ("B", b, mb))
+            if has_optics(path, meta, sid) and side not in optics
+        ]
+        scene_tol = (tolerances or {}).get("scenes", {}).get(sid, {})
+        if scene_tol and scene_tol.get("scene_hash") != sb["scene_hash"]:
+            warnings.append(f"{sid}: tolerances were measured on another scene spec; floors only")
+            scene_tol = {}
+        for tap in TAPS:
+            if tap == "optics" and len(optics) != 2:
+                status = "FAIL"
+                if missing:
+                    detail = {"error": f"optics.npy missing from {', '.join(missing)}"}
+                elif "A" in optics:
+                    detail = {"error": "candidate has no optics tap required by the anchor"}
+                else:
+                    status = "NO-ANCHOR"
+                    detail = {"reason": "anchor predates the optics tap"}
+                rows.append({"scene": sid, "tap": tap, "status": status, "detail": detail})
+                continue
             tol = scene_tol.get(tap) or default_tolerance(tap)
-            status, detail = judge(load_tap(a, sid, tap), load_tap(b, sid, tap), tap, tol)
+            ref, new = (
+                (optics["A"], optics["B"])
+                if tap == "optics"
+                else (load_tap(a, sid, tap), load_tap(b, sid, tap))
+            )
+            status, detail = judge(ref, new, tap, tol)
             if spec_note:
                 detail["input_drift"] = spec_note
                 if status != "IDENTICAL":
@@ -907,8 +1038,9 @@ def diff(
                 and tol.get("measured", True)
                 and not scene_tol.get("racy", False)
             )
-            ok &= status != "FAIL"
             rows.append({"scene": sid, "tap": tap, "status": status, "detail": detail})
+    physics_failed = any(r["detail"]["failed"] for r in physics_rows)
+    ok = not physics_failed and all(r["status"] != "FAIL" for r in rows)
     report = {
         "a": str(a),
         "b": str(b),
@@ -917,6 +1049,7 @@ def diff(
         "warnings": list(dict.fromkeys(warnings)),
         "passed": ok,
         "rows": rows,
+        "optics_physics": physics_rows,
     }
     out = out or b / f"diff_vs_{a.name}"
     out.mkdir(parents=True, exist_ok=True)
@@ -942,7 +1075,8 @@ def print_diff(report: dict[str, Any]) -> None:
     for r in report["rows"]:
         d = r["detail"]
         if "changes" not in d:
-            print(f"{r['scene']:26} {r['tap']:8} {r['status']:9} {d.get('error', '')}")
+            note = d.get("error", d.get("reason", ""))
+            print(f"{r['scene']:26} {r['tap']:8} {r['status']:9} {note}")
             continue
         c = d["changes"]
         note = ",".join(d["failed"]) + (f" [{d['input_drift']}]" if d.get("input_drift") else "")
@@ -953,9 +1087,13 @@ def print_diff(report: dict[str, Any]) -> None:
             f"{_fmt(c['colour_01'])} {_fmt(c['cx'])} {_fmt(d['max_abs_diff_rel'])} "
             f"{_fmt_db(d['psnr'])} {d['ssim']:9.6f}  {note}"
         )
+    for r in report["optics_physics"]:
+        print_optics_physics(f"{r['scene']}/optics ({r['capture']})", r["detail"])
     counts = {
-        s: sum(r["status"] == s for r in report["rows"]) for s in ("IDENTICAL", "PASS", "FAIL")
+        s: sum(r["status"] == s for r in report["rows"])
+        for s in ("IDENTICAL", "PASS", "FAIL", "NO-ANCHOR")
     }
+    counts["PSF FAIL"] = sum(bool(r["detail"]["failed"]) for r in report["optics_physics"])
     print(f"{'PASSED' if report['passed'] else 'FAILED'}: {counts}")
 
 
@@ -977,7 +1115,11 @@ def _retryable(row: dict[str, Any]) -> bool:
 
 def immediate_failures(report: dict[str, Any]) -> list[str]:
     """Rows that fail the check whatever a recapture shows."""
-    out = []
+    out = [
+        f"{r['scene']}/optics ({r['capture']}): PSF FAIL"
+        for r in report.get("optics_physics", ())
+        if r["detail"]["failed"]
+    ]
     for r in report["rows"]:
         label = f"{r['scene']}/{r['tap']}"
         if r["status"] == "FAIL" and not _retryable(r):
@@ -1117,14 +1259,24 @@ def _web_root_arg(p: argparse.ArgumentParser) -> None:
     )
 
 
+def _legacy_optics_arg(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--allow-legacy-optics",
+        action="store_true",
+        help="allow a historical renderer to explicitly reject the optics stage",
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("capture", help="render every scene at every tap")
     p.add_argument("--out", type=Path)
     _web_root_arg(p)
+    _legacy_optics_arg(p)
     p = sub.add_parser("variance", help="capture N times, measure spread, write tolerances")
     _web_root_arg(p)
+    _legacy_optics_arg(p)
     p.add_argument("--runs", type=int, default=5)
     p.add_argument("--factor", type=float, default=DEFAULT_FACTOR)
     p.add_argument("--reuse", type=Path, nargs="+", help="existing captures instead of rendering")
@@ -1138,7 +1290,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.command == "capture":
-        capture(args.out, web_root=args.web_root, entry=args.entry)
+        capture(
+            args.out,
+            web_root=args.web_root,
+            entry=args.entry,
+            allow_legacy_optics=args.allow_legacy_optics,
+        )
     elif args.command == "variance":
         if args.reuse:
             runs = list(args.reuse)
@@ -1149,6 +1306,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                     GOLDEN_DIR / "_variance" / stamp / f"run{i + 1}",
                     web_root=args.web_root,
                     entry=args.entry,
+                    allow_legacy_optics=args.allow_legacy_optics,
                 )
                 for i in range(args.runs)
             ]
@@ -1162,23 +1320,31 @@ def main(argv: Sequence[str] | None = None) -> None:
     else:
         cfg = load_config()
         anchor = _anchor_dir(cfg)
+        anchor_meta = json.loads((anchor / "metadata.json").read_text())
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         tolerances = load_tolerances()
-        new = capture(
-            GOLDEN_DIR / "_checks" / stamp, cfg=cfg, web_root=args.web_root, entry=args.entry
-        )
+
+        def capture_for_check(name: str, subset: GoldenConfig) -> Path:
+            return capture(
+                GOLDEN_DIR / "_checks" / name,
+                cfg=subset,
+                web_root=args.web_root,
+                entry=args.entry,
+                allow_legacy_optics=all(
+                    s.id in anchor_meta["scenes"] and not has_optics(anchor, anchor_meta, s.id)
+                    for s in subset.scenes
+                ),
+                enforce_physics=False,
+            )
+
+        new = capture_for_check(stamp, cfg)
         _, first = diff(anchor, new, tolerances=tolerances)
         retries = itertools.count(2)
 
         def recapture(scenes: list[str]) -> tuple[bool, dict[str, Any]]:
             print(f"Re-capturing racy scenes that FAILed: {', '.join(scenes)}")
             sub_cfg = cfg.model_copy(update={"scenes": [s for s in cfg.scenes if s.id in scenes]})
-            b = capture(
-                GOLDEN_DIR / "_checks" / f"{stamp}-capture{next(retries)}",
-                cfg=sub_cfg,
-                web_root=args.web_root,
-                entry=args.entry,
-            )
+            b = capture_for_check(f"{stamp}-capture{next(retries)}", sub_cfg)
             return diff(anchor, b, tolerances=tolerances, scenes=scenes)
 
         verdict = apply_flake_rule(first, recapture)

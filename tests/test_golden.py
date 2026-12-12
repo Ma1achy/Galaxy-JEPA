@@ -6,6 +6,7 @@ import math
 import os
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -251,11 +252,12 @@ def test_duplicate_scene_ids_rejected():
         g.GoldenConfig.model_validate(doc)
 
 
-def test_jobs_cover_both_linear_taps_and_display(tmp_path):
+def test_jobs_cover_linear_taps_and_display(tmp_path):
     cfg = g.GoldenConfig.model_validate(_cfg())
     jobs = g.build_jobs(cfg, _CHECKPOINTS, tmp_path)
-    assert [j["linearStage"] for j in jobs] == ["raster", "scene"]
-    assert jobs[0]["pngOutPath"].endswith("a/display.png") and "pngOutPath" not in jobs[1]
+    assert [j["linearStage"] for j in jobs] == ["raster", "scene", "optics"]
+    assert jobs[0]["pngOutPath"].endswith("a/display.png")
+    assert all("pngOutPath" not in j for j in jobs[1:])
     assert all(j["params"]["seed"] == 1 and j["obs"]["autoExposure"] is False for j in jobs)
     assert all(j["echoState"] and j["cameraMode"] == "orbit" for j in jobs)
 
@@ -300,16 +302,83 @@ def test_render_names_the_headless_entry_only_when_asked(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "batch_spec.json").read_text())["entry"] == "headless"
 
 
+@pytest.fixture
+def fake_batch_render(monkeypatch):
+    def configure(*, optics_scale=1.0, unsupported=False):
+        def render(cmd, **_):
+            spec = json.loads(Path(cmd[-2]).read_text())
+            results = []
+            for job in spec["jobs"]:
+                result = {"id": job["id"], "elapsedMs": 0.0}
+                tap = job["linearStage"]
+                if tap == "optics" and unsupported:
+                    results.append({**result, "unsupportedStage": tap})
+                    continue
+                raw = Path(job["linearOutPath"])
+                raw.parent.mkdir(exist_ok=True)
+                image = _blob(size=job["linearWidth"])
+                if tap == "optics":
+                    image *= optics_scale
+                image.astype("<f4").tofile(raw)
+                if "pngOutPath" in job:
+                    g.write_png(Path(job["pngOutPath"]), g.asinh_preview(image))
+                results.append({**result, "state": {"params": job["params"], "obs": job["obs"]}})
+            report = {"ok": True, "rendererSource": {"commit": "abc123"}, "results": results}
+            Path(cmd[-1]).write_text(json.dumps(report))
+
+        monkeypatch.setattr(g.subprocess, "run", render)
+        monkeypatch.setattr(g, "load_checkpoints", lambda: _CHECKPOINTS)
+
+    return configure
+
+
+def test_capture_saves_optics_and_physics(tmp_path, fake_batch_render):
+    fake_batch_render()
+    cfg = g.GoldenConfig.model_validate(_cfg())
+    capture = g.capture(cfg=cfg, root=tmp_path, lock_path=tmp_path / ".gpu.lock")
+    meta = json.loads((capture / "metadata.json").read_text())
+    assert meta["taps"] == list(g.TAPS)
+    assert meta["scenes"]["a"]["optics_physics"]["flux_ratio"] == [1.0, 1.0, 1.0]
+    np.testing.assert_array_equal(g.load_tap(capture, "a", "optics"), _blob(size=128))
+    assert (capture / "a" / "optics_preview.png").is_file()
+
+
+def test_capture_rejects_unsupported_optics_unless_legacy(tmp_path, fake_batch_render):
+    fake_batch_render(unsupported=True)
+    cfg = g.GoldenConfig.model_validate(_cfg())
+    kwargs = {"cfg": cfg, "root": tmp_path, "lock_path": tmp_path / ".gpu.lock"}
+    with pytest.raises(RuntimeError, match="rejected the required optics stage for a"):
+        g.capture(**kwargs)
+    capture = g.capture(**kwargs, allow_legacy_optics=True)
+    meta = json.loads((capture / "metadata.json").read_text())
+    assert meta["taps"] == ["raster", "scene", "display"]
+    assert not (capture / "a" / "optics.npy").exists()
+
+
+def test_capture_fails_on_flux_loss_and_keeps_the_report(tmp_path, fake_batch_render, capsys):
+    fake_batch_render(optics_scale=0.99)
+    cfg = g.GoldenConfig.model_validate(_cfg())
+    out = tmp_path / "capture"
+    with pytest.raises(RuntimeError, match="Optics physics checks failed for a"):
+        g.capture(out, cfg=cfg, root=tmp_path, lock_path=tmp_path / ".gpu.lock")
+    assert "a/optics PSF FAIL" in capsys.readouterr().out
+    meta = json.loads((out / "metadata.json").read_text())
+    physics = meta["scenes"]["a"]["optics_physics"]
+    assert physics["flux_ratio"] == pytest.approx([0.99] * 3)
+    assert len(physics["failed"]) == 3
+
+
 # --------------------------------------------------------------------------- diff end to end
 
 
-def _fake_capture(root, name, scale=1.0):
+def _fake_capture(root, name, scale=1.0, *, optics=True):
     d = root / name
     scenes = {}
+    linear_taps = g.LINEAR_TAPS if optics else ("raster", "scene")
     for sid in ("s1", "s2"):
         (d / sid).mkdir(parents=True)
         img = _blob() * scale
-        for tap in g.LINEAR_TAPS:
+        for tap in linear_taps:
             np.save(d / sid / f"{tap}.npy", img)
         g.write_png(d / sid / "display.png", np.clip(img / img.max(), 0, 1))
         scenes[sid] = {"scene_hash": "h", "resolved_state_hash": "r"}
@@ -319,6 +388,7 @@ def _fake_capture(root, name, scale=1.0):
         "browser_version": "x",
         "gpu_adapter": None,
         "resolution": 64,
+        "taps": [*linear_taps, "display"],
         "scenes": scenes,
     }
     (d / "metadata.json").write_text(json.dumps(meta))
@@ -336,6 +406,78 @@ def test_diff_end_to_end(tmp_path, capsys):
     assert not ok
     assert any(r["status"] == "FAIL" and "flux_1" in r["detail"]["failed"] for r in report["rows"])
     assert "FAILED" in capsys.readouterr().out
+
+
+def test_diff_compares_optics_with_the_linear_tolerances(tmp_path):
+    a = _fake_capture(tmp_path, "a")
+    b = _fake_capture(tmp_path, "b")
+    np.save(b / "s1" / "optics.npy", np.roll(_blob(), 1, axis=2))
+    ok, report = g.diff(a, b)
+    assert not ok
+    failures = [r for r in report["rows"] if r["status"] == "FAIL"]
+    assert len(failures) == 1 and failures[0]["tap"] == "optics"
+    assert "cx" in failures[0]["detail"]["failed"]
+    assert all(not r["detail"]["failed"] for r in report["optics_physics"])
+
+
+@pytest.mark.parametrize("optics", [True, False])
+def test_diff_allows_legacy_anchors(tmp_path, capsys, optics):
+    a = _fake_capture(tmp_path, "legacy", optics=False)
+    b = _fake_capture(tmp_path, "candidate", optics=optics)
+    ok, report = g.diff(a, b)
+    assert ok
+    assert [r["status"] for r in report["rows"] if r["tap"] == "optics"] == ["NO-ANCHOR"] * 2
+    assert len(report["optics_physics"]) == (2 if optics else 0)
+    assert "'NO-ANCHOR': 2" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("side", ["a", "b"])
+def test_diff_fails_if_a_declared_optics_file_is_missing(tmp_path, side):
+    a, b = [_fake_capture(tmp_path, name) for name in ("a", "b")]
+    (tmp_path / side / "s1" / "optics.npy").unlink()
+    ok, report = g.diff(a, b)
+    assert not ok
+    assert [r["detail"]["error"] for r in report["rows"] if r["status"] == "FAIL"] == [
+        f"optics.npy missing from {side.upper()}"
+    ]
+
+
+@pytest.mark.parametrize("scale,passes", [(0.9995, True), (0.998, False), (1.002, False)])
+def test_diff_reports_flux_ratios_even_without_an_optics_anchor(tmp_path, capsys, scale, passes):
+    a = _fake_capture(tmp_path, "legacy", optics=False)
+    b = _fake_capture(tmp_path, "candidate")
+    image = _blob()
+    image[1] *= scale
+    np.save(b / "s1" / "optics.npy", image)
+    ok, report = g.diff(a, b)
+    assert ok is passes
+    detail = report["optics_physics"][0]["detail"]
+    assert detail["flux_ratio"] == pytest.approx([1.0, scale, 1.0])
+    assert bool(detail["failed"]) is not passes
+    assert g.flake_verdict([report]).passed is passes
+    assert "optics/scene band sums" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("negative,passes", [(-0.5e-6, True), (-2e-6, False)])
+def test_documented_edge_loss_still_checks_negative_pixels(tmp_path, negative, passes):
+    a = _fake_capture(tmp_path, "legacy", optics=False)
+    b = _fake_capture(tmp_path, "candidate")
+    image = _blob() * 0.5
+    image[1, 0, 0] = negative * image[1].max()
+    np.save(b / "s1" / "optics.npy", image)
+    meta_path = b / "metadata.json"
+    meta = json.loads(meta_path.read_text())
+    meta["scenes"]["s1"]["optics_frame_edge_loss"] = "Bright star clipped by the frame"
+    meta_path.write_text(json.dumps(meta))
+    ok, report = g.diff(a, b)
+    assert ok is passes
+    detail = report["optics_physics"][0]["detail"]
+    assert detail["flux_ratio"] == pytest.approx([0.5] * 3)
+    assert detail["frame_edge_loss"] == "Bright star clipped by the frame"
+    if passes:
+        assert not detail["failed"]
+    else:
+        assert len(detail["failed"]) == 1 and "band 1 negative optics pixel" in detail["failed"][0]
 
 
 def test_diff_flags_input_drift(tmp_path):
