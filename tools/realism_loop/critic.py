@@ -159,6 +159,13 @@ class Scene(_Strict):
     params: dict[str, Any] = {}
     obs: dict[str, Any] = {}
     camera: dict[str, Any] = {}  # patched onto the scale's camera, after the morphology's
+    # Patched after `camera`, per morphology: framings that depend on the galaxy's size (the
+    # outer-disc close-up's pan to the disc edge) cannot share one camera.
+    camera_by_morphology: dict[str, dict[str, Any]] = {}
+    obs_by_morphology: dict[str, dict[str, Any]] = {}  # patched after `obs`, as above
+    # Overrides the scale's survey_view: an artefact lives in detector pixels, so its close-up is
+    # a crop of the survey frame, not a zoomed native view.
+    survey_view: bool | None = None
 
 
 class Element(_Strict):
@@ -229,6 +236,10 @@ class Rubrics(_Strict):
                     raise ValueError(f"Element {name}: unknown {attr} {sorted(unknown)}")
             if unknown := set(el.scene_by_scale) - set(self.scales):
                 raise ValueError(f"Element {name}: scene_by_scale names {sorted(unknown)}")
+            for sc in (el.scene, *el.scene_by_scale.values()):
+                for attr in ("camera_by_morphology", "obs_by_morphology"):
+                    if unknown := set(getattr(sc, attr)) - set(self.morphologies):
+                        raise ValueError(f"Element {name}: {attr} names {sorted(unknown)}")
         for name, inst in self.instruments.items():
             if inst.band not in self.bands:
                 raise ValueError(f"Instrument {name}: unknown band {inst.band!r}")
@@ -252,7 +263,7 @@ def load_rubrics(path: Path | None = None, cfg: vj.CriticConfig | None = None) -
 
 #: Crop side as a fraction of the frame's long edge. 0.25 of a 256 px stamp is 64 survey px,
 #: which at 12x fills the 768 px crop view; of a 1024 px display frame it is 256 px at 3x.
-CROP_FRACTION = {"bar": 0.375, "spikes": 0.375, "tidal": 0.375}
+CROP_FRACTION = {"bar": 0.375, "spikes": 0.375, "tidal": 0.375, "artefact": 0.375}
 DEFAULT_CROP_FRACTION = 0.25
 
 
@@ -451,6 +462,8 @@ CROP_STRATEGIES: dict[str, str] = {
     # The label the calibration's prompts carried; kept byte-identical across tiers.
     "sharpest_star": "the brightest compact point source away from the nucleus",
     "spikes": "the brightest point source with room for its spikes",
+    # Placed only through Frame.windows (critic_matrix.artefact_window), never by find_crop.
+    "artefact": "the survey artefact overlay, located by differencing against a twin render",
 }
 
 
@@ -459,6 +472,8 @@ def find_crop(rgb: np.ndarray, strategy: str, geometry: Geometry | None = None) 
     strategy finds nothing (e.g. no field star): a missing crop is reported, never invented."""
     if strategy not in CROP_STRATEGIES:
         raise ValueError(f"Unknown crop strategy {strategy!r}")
+    if strategy == "artefact":
+        raise ValueError("The artefact crop is placed by an imposed window, not from pixels")
     g = geometry or measure(rgb)
     h, w = g.lum.shape
     size = round(max(h, w) * CROP_FRACTION.get(strategy, DEFAULT_CROP_FRACTION))

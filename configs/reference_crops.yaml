@@ -1,0 +1,98 @@
+# Physically matched reference crops for the critique matrix's regional and close-up cells
+# (tools/realism_loop/closeup_refs.py). A render frame's physical width comes from the renderer's
+# nominal scale (assumption, not measurement: web/src/rosse-core/camera.ts says "1 h_R ~ 3.5 kpc"
+# and no preset carries its own size); a reference is the same width at the target's distance.
+
+kpc_per_scale_length: 3.5
+px_per_scale_length_zoom1: 303.75   # baseScale256 75.9375 x 1024/256, on the 1024 px frame
+# A matched field narrower than this in real pixels is not shown: its crop is 1/4 of it, and at
+# 128 (tried first) the 32 px crops blown up to 768 were blocks that only say "the render is
+# sharper". 256 gives 64 px crops, the size of an SDSS stamp crop the critic already reads.
+min_field_px: 256
+
+distance_source: >-
+  NED-D 17.1.2 (NED redshift-independent distances, I. Steer, 2020-04-15;
+  ned.ipac.caltech.edu/Library/Distances/NED30.5.1-D-17.1.2-20200415.csv): median of the
+  primary-method estimates (TRGB, Cepheids, SBF, PNLF, GCLF, RR Lyrae, CMD) where any exist,
+  else of every estimate, marked secondary. Regenerate with `closeup_refs.py distances`.
+
+# Image-id prefix -> distance key where they differ (ngc604 is a region of M33).
+target_of:
+  ngc604: m33
+
+distances:
+  antennae: {mpc: 21.2, ned_name: "NGC 4038", n: 14, methods: "TRGB 11, Cepheids 3", quality: primary-method}
+  cena: {mpc: 3.66, ned_name: "NGC 5128", n: 41, methods: "TRGB 18, SBF 10, PNLF 6", quality: primary-method}
+  holmbergii: {mpc: 3.33, ned_name: "Holmberg II", n: 8, methods: "TRGB 5, Cepheids 2, CMD 1", quality: primary-method}
+  ic10: {mpc: 0.77, ned_name: "IC 0010", n: 29, methods: "TRGB 17, Cepheids 6, PNLF 4", quality: primary-method}
+  ic1613: {mpc: 0.73, ned_name: "IC 1613", n: 122, methods: "Cepheids 71, TRGB 29, RR Lyrae 19", quality: primary-method}
+  ic2574: {mpc: 3.89, ned_name: "IC 2574", n: 7, methods: "TRGB 6, CMD 1", quality: primary-method}
+  ic5332: {mpc: 4.31, ned_name: "IC 5332", n: 10, methods: "Tully-Fisher 10", quality: secondary-only}
+  m33: {mpc: 0.86, ned_name: "MESSIER 033", n: 114, methods: "Cepheids 58, TRGB 32, RR Lyrae 15", quality: primary-method}
+  m51: {mpc: 8.02, ned_name: "MESSIER 051a", n: 17, methods: "TRGB 9, SBF 4, PNLF 3", quality: primary-method}
+  m87: {mpc: 16.1, ned_name: "MESSIER 087", n: 49, methods: "GCLF 25, PNLF 11, SBF 9", quality: primary-method}
+  ngc1023: {mpc: 10.4, ned_name: "NGC 1023", n: 15, methods: "SBF 8, GCLF 3, PNLF 3", quality: primary-method}
+  ngc1316: {mpc: 20.8, ned_name: "NGC 1316", n: 19, methods: "SBF 12, PNLF 5, GCLF 2", quality: primary-method}
+  ngc1365: {mpc: 18.3, ned_name: "NGC 1365", n: 41, methods: "Cepheids 40, TRGB 1", quality: primary-method}
+  ngc1512: {mpc: 11.6, ned_name: "NGC 1512", n: 3, methods: "TRGB 3", quality: primary-method}
+  ngc1569: {mpc: 3.21, ned_name: "NGC 1569", n: 9, methods: "TRGB 5, CMD 4", quality: primary-method}
+  ngc1672: {mpc: 11.4, ned_name: "NGC 1672", n: 7, methods: "Tully-Fisher 6, Tully est 1", quality: secondary-only}
+  ngc2366: {mpc: 3.2, ned_name: "NGC 2366", n: 11, methods: "TRGB 7, Cepheids 2, CMD 2", quality: primary-method}
+  ngc2841: {mpc: 14.1, ned_name: "NGC 2841", n: 5, methods: "Cepheids 5", quality: primary-method}
+  ngc3115: {mpc: 10.0, ned_name: "NGC 3115", n: 21, methods: "GCLF 10, SBF 5, PNLF 3", quality: primary-method}
+  ngc3384: {mpc: 10.75, ned_name: "NGC 3384", n: 18, methods: "SBF 8, PNLF 6, GCLF 3", quality: primary-method}
+  ngc3628: {mpc: 9.7, ned_name: "NGC 3628", n: 23, methods: "Tully-Fisher 21, Grav. Stability Gas. Disk 1, IRAS 1", quality: secondary-only}
+  ngc3738: {mpc: 4.99, ned_name: "NGC 3738", n: 6, methods: "TRGB 6", quality: primary-method}
+  ngc4111: {mpc: 15.0, ned_name: "NGC 4111", n: 1, methods: "SBF 1", quality: primary-method}
+  ngc4214: {mpc: 2.94, ned_name: "NGC 4214", n: 12, methods: "TRGB 10, CMD 1, PNLF 1", quality: primary-method}
+  ngc4254: {mpc: 14.4, ned_name: "MESSIER 099", n: 15, methods: "Tully-Fisher 13, SNII optical 1, Grav. Stability Gas. Disk 1", quality: secondary-only}
+  ngc4303: {mpc: 12.25, ned_name: "MESSIER 061", n: 14, methods: "SNII optical 7, Tully-Fisher 6, Grav. Stability Gas. Disk 1", quality: secondary-only}
+  ngc4414: {mpc: 18.0, ned_name: "NGC 4414", n: 22, methods: "Cepheids 22", quality: primary-method}
+  ngc4449: {mpc: 4.19, ned_name: "NGC 4449", n: 11, methods: "TRGB 8, CMD 2, GCLF 1", quality: primary-method}
+  ngc4472: {mpc: 16.3, ned_name: "MESSIER 049", n: 50, methods: "GCLF 23, SBF 22, PNLF 5", quality: primary-method}
+  ngc4526: {mpc: 15.0, ned_name: "NGC 4526", n: 11, methods: "GCLF 7, SBF 3, PNLF 1", quality: primary-method}
+  ngc4565: {mpc: 11.1, ned_name: "NGC 4565", n: 13, methods: "GCLF 5, SBF 4, PNLF 3", quality: primary-method}
+  ngc4656: {mpc: 7.87, ned_name: "NGC 4656", n: 1, methods: "TRGB 1", quality: primary-method}
+  ngc4697: {mpc: 11.7, ned_name: "NGC 4697", n: 8, methods: "SBF 5, PNLF 3", quality: primary-method}
+  ngc4762: {mpc: 23.55, ned_name: "NGC 4762", n: 4, methods: "GCLF 4", quality: primary-method}
+  ngc5068: {mpc: 5.3, ned_name: "NGC 5068", n: 2, methods: "PNLF 1, TRGB 1", quality: primary-method}
+  ngc5866: {mpc: 14.4, ned_name: "NGC 5866", n: 4, methods: "SBF 2, GCLF 1, PNLF 1", quality: primary-method}
+  wlm: {mpc: 0.96, ned_name: "WLM", n: 44, methods: "Cepheids 19, TRGB 19, CMD 5", quality: primary-method}
+
+# Targets with no usable distance, so no matched crop: Arp 220, the Cartwheel, Arp 87, the
+# Tadpole, NGC 6552 and I Zw 18 are absent from NED-D under their names (redshift look-ups timed
+# out on 2026-12-12); Stephan's Quintet (NGC 7319) has only Tully-Fisher estimates spanning
+# 17-75 Mpc; NGC 6397 is a Galactic globular cluster. secondary = no primary-method estimate:
+# NGC 4303, NGC 1672, NGC 4254, NGC 3628, IC 5332 rest on Tully-Fisher/SN II alone. IC 5332's
+# 4.3 Mpc may be ~2x low (later TRGB work is recalled near 9 Mpc; not checked here): its matched
+# field may span up to twice the render's width.
+
+# Hand placements, display pixels [y, x] (north-up for composites; array-derived displays are
+# flipped vertically), where the crop finder lands off the element. Artefact references need one:
+# the star and sky finders zoom on a saturated core instead.
+boxes:
+  m87_flc_cr: {survey_artefacts: [570, 150]}   # cosmic-ray tracks on the sky beside the halo
+  # Whole-frame star references (critic_matrix.reference_frames): the star finder excludes the
+  # frame centre as "nucleus" and lands on dust or a galaxy instead.
+  ngc4303_star_hst: {diffraction_spikes: [380, 380], star_closeup: [380, 380]}
+  barnard30_euclid_ero_nisp: {diffraction_spikes: [309, 312], star_closeup: [309, 312]}
+  barnard30_euclid_ero_vis: {diffraction_spikes: [648, 672], star_closeup: [648, 672]}
+  cartwheel_miri: {diffraction_spikes: [64, 459], star_closeup: [64, 459]}
+
+# Images not to use for an element ("all" = any element), with the reason.
+# Also honoured by critic_matrix.hires_references (whole-frame references).
+drops:
+  cena_jwst_miri: {nucleus_bulge: "saturated core is NaN, shown as a black hole in the display"}
+  catseye_euclid_nisp: {all: "saturated nebula renders as NaN blotches in false colour"}
+  catseye_euclid_vis: {all: "masked saturated core shows as a black bar"}
+  ngc5866_star_hst: {diffraction_spikes: "per-filter bleed trails in false colour hide the spikes"}
+  orion_trapezium_hst:
+    diffraction_spikes: "saturated Trapezium stars smeared by multi-exposure bleed streaks"
+    star_closeup: "saturated Trapezium stars smeared by multi-exposure bleed streaks"
+  abell2744_jwst_nircam: {star_closeup: "cluster galaxies; the star finder lands on a galaxy"}
+  cena_jwst_nircam:
+    nucleus_bulge: "saturated core shows as a flat green blob"
+    dust_lanes: "saturated core shows as a flat green blob; no lane in the matched field"
+  menkar_ghost_ls: {survey_artefacts: "saturated halo shows as flat false-colour blocks; the ghost ring is barely visible"}
+  ic5332_phangs_nircam: {all: "IC 5332's NED-D distance is Tully-Fisher only and may be ~2x low"}
+  ic5332_phangs_miri: {all: "IC 5332's NED-D distance is Tully-Fisher only and may be ~2x low"}

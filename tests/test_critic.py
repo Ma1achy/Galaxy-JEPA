@@ -416,8 +416,13 @@ def test_build_job_settles_and_frames_per_rubric(tmp_path):
 
 
 @pytest.mark.unit
-def test_hires_references_match_instrument_and_element_then_fall_back(tmp_path):
+def test_hires_references_match_instrument_and_element_then_fall_back(tmp_path, monkeypatch):
     from PIL import Image
+    from tools.realism_loop import reference_library as rl
+
+    # Only rows the library curated for the element count; "y" is curated for the bar only.
+    curated = {"x": ("dust_lanes",), "y": ("bar",), "z": ("dust_lanes", "edge_on")}
+    monkeypatch.setattr(rl, "ELEMENT_TAGS", curated)
 
     Image.fromarray(np.full((300, 200, 3), 80, np.uint8)).save(tmp_path / "a.png")
     np.save(tmp_path / "b.npy", np.random.default_rng(0).normal(1, 0.1, (2, 64, 80)))

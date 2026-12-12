@@ -21,7 +21,11 @@ survey preview (viewSurveyMode), regional and close-up cells the native Mode A v
 instrument's telescope optics. Real references come from references_hires/manifest.json when an
 image matches the instrument and element; otherwise from SDSS DEV reals of the morphology (told
 to the critic as a structure-only reference when the instrument differs); otherwise none, and
-the rubric stands alone.
+the rubric stands alone. Regional and close-up cells of a galaxy part instead get real crops at
+the render frame's physical width (closeup_refs.py); a close-up artefact cell is the whole survey
+frame with its crop placed on the overlay, beside references of the same artefact kind. Only
+library rows curated for the element (reference_library.ELEMENT_TAGS) count, less the drops and
+plus the hand windows of configs/reference_crops.yaml.
 
 Spend has its own ledger and hard cap (critic.matrix_cap_usd). Outputs (gitignored) go to
 datasets/splat_realism_bench/critic/matrix_v1/.
@@ -84,6 +88,19 @@ HIRES_TAGS: dict[str, dict[str, tuple[str, ...]]] = {
         "jwst_miri": ("jwst_miri", "phangs_jwst"),
         "euclid_vis": ("euclid",),
         "euclid_nisp": ("euclid",),
+        "euclid_ero_vis": ("euclid",),
+        "euclid_ero_nisp": ("euclid",),
+        # No renderer preset in these bands (or not images): spectra, models and tables.
+        "spitzer_irac": (),
+        "spitzer_mips": (),
+        "herschel_pacs": (),
+        "herschel_spire": (),
+        "chandra_acis": (),
+        "lofar_lotss": (),
+        "muse": (),
+        "alma": (),
+        "dust_model": (),
+        "table": (),
     },
     "elements": {
         "hii_regions": ("hii_regions",),
@@ -98,6 +115,11 @@ HIRES_TAGS: dict[str, dict[str, tuple[str, ...]]] = {
         "artefacts": ("survey_artefacts",),
         "edge_on": (),
         "outer_disc": ("outer_disc",),
+        "saturation_bleed": ("survey_artefacts", "star_closeup"),
+        "ghost": ("survey_artefacts",),
+        "satellite_trail": ("survey_artefacts",),
+        "cosmic_rays": ("survey_artefacts",),
+        "resolved_stars": (),
     },
     "morphology": {
         "grand_design_spiral": ("spiral_grand_design",),
@@ -111,6 +133,16 @@ HIRES_TAGS: dict[str, dict[str, tuple[str, ...]]] = {
         "star_field": (),
         "blank_field": (),
         "nebula": (),
+        "star_forming_region": (),
+        "group_cluster": (),
+        "globular_cluster": (),
+        "deep_field": (),
+        "resolved_stellar_population": (),
+        # GZ2-style sub-classes and non-images: no renderer preset of their own.
+        "ringed": (),
+        "lens": (),
+        "shells_streams": ("merger",),
+        "catalogue": (),
     },
 }
 _SDSS_OBJID = re.compile(r"\d{17,19}")
@@ -145,6 +177,32 @@ HARNESS_CAVEATS = (
     "covers the cell's instrument and element, else SDSS DEV fallback or the rubric alone. "
     "Library images without a composite are shown in false colour, and their pixel scale and "
     "field differ from the render's.",
+)
+
+
+#: The close-up round's caveats (closeup_v1), in place of HARNESS_CAVEATS, which describe
+#: matrix_v1's re-critique and its unmatched references.
+CLOSEUP_CAVEATS = (
+    "Frame widths are nominal: the renderer's only size convention is 1 h_R ~ 3.5 kpc, so an S4 "
+    "close-up spans ~0.66 kpc and an S3 regional crop ~2.6 kpc; the 35-38 degree view "
+    "foreshortens one axis by ~0.8. Matched references are cut to that width at NED-D distances "
+    "(configs/reference_crops.yaml), good to tens of per cent.",
+    "A matched nearby galaxy (NGC 1569, NGC 4214 at ~3 Mpc) resolves individual stars at 0.66 kpc "
+    "that the renderer's continuum close-up does not draw; 'no resolved stars' there is a real "
+    "difference at that distance, not at 15-20 Mpc.",
+    "Fallback references (another instrument, or optical <-> near-IR) are labelled as such; UV "
+    "and mid-IR cells never borrow another band. Array-derived references are false colour.",
+    "Artefact close-ups are the whole survey frame with the crop on the overlay (located by "
+    "differencing against a clean twin render); one kind per frame, assigned by morphology "
+    "(set after this round's draw so the three kinds each appear once).",
+    "Native Mode A close-ups carry no detector noise and, for sdss/decals/galex (optics off), no "
+    "seeing either; 'noise too clean' or 'stars sharper than the survey PSF' there is the "
+    "harness, not the renderer.",
+    "outer_disc close-up pans were picked by eye in the SDSS palette only.",
+    "Euclid cells run Mode A with jwst telescopeOptics (no Euclid pupil exists), so a JWST-like "
+    "spike pattern on a Euclid star is this harness's choice (as in matrix_v1).",
+    "Bar close-ups frame 0.66 kpc at the centre of a 2-6 kpc bar: 'no bar visible' is the "
+    "framing; the bar belongs at regional or whole scale.",
 )
 
 
@@ -235,6 +293,36 @@ def sample_cells(
 # --------------------------------------------------------------------------- rendering
 
 
+def survey_view(cell: Cell, rubrics: cr.Rubrics) -> bool:
+    """The survey forward-model preview or the native view: the scale's, unless the element's
+    scene overrides it (an artefact close-up stays in survey pixels)."""
+    el = rubrics.elements[cell.element]
+    scene = el.scene_by_scale.get(cell.scale, el.scene)
+    return (
+        rubrics.scales[cell.scale].survey_view if scene.survey_view is None else scene.survey_view
+    )
+
+
+def scene_obs(cell: Cell, rubrics: cr.Rubrics) -> dict:
+    el = rubrics.elements[cell.element]
+    scene = el.scene_by_scale.get(cell.scale, el.scene)
+    return {
+        "enableDeepField": True,
+        "deepFieldDensity": 0.35,
+        **el.scene.obs,
+        **scene.obs,
+        **el.scene.obs_by_morphology.get(cell.morphology, {}),
+        **scene.obs_by_morphology.get(cell.morphology, {}),
+    }
+
+
+def artefact_mode(cell: Cell, rubrics: cr.Rubrics) -> str | None:
+    """The artefact overlay of a close-up artefact cell, which renders a clean twin so its crop
+    can be placed on the overlay; None for every other cell."""
+    mode = scene_obs(cell, rubrics).get("artefactMode", "none")
+    return mode if cell.scale != "whole" and mode != "none" else None
+
+
 def build_job(cell: Cell, rubrics: cr.Rubrics, out_png: Path, checkpoints: dict) -> dict:
     el = rubrics.elements[cell.element]
     inst = rubrics.instruments[cell.instrument]
@@ -250,15 +338,22 @@ def build_job(cell: Cell, rubrics: cr.Rubrics, out_png: Path, checkpoints: dict)
     }
     if "panGal" in camera:
         camera["panGal"] = [v * morph.pan_factor for v in camera["panGal"]]
-    camera.update({**el.scene.camera, **scene.camera})
+    camera.update(
+        {
+            **el.scene.camera,
+            **scene.camera,
+            **el.scene.camera_by_morphology.get(cell.morphology, {}),
+            **scene.camera_by_morphology.get(cell.morphology, {}),
+        }
+    )
+    survey = survey_view(cell, rubrics)
     obs = {
-        "enableDeepField": True,
-        "deepFieldDensity": 0.35,
-        "enableMilkyWayStars": True,
-        "viewSurveyMode": inst.view if scale.survey_view else "mode_a",
-        **({} if scale.survey_view else {"telescopeOptics": inst.optics}),
-        **el.scene.obs,
-        **scene.obs,
+        **scene_obs(cell, rubrics),
+        # No Milky Way foreground stars in any critique scene (owner rule, 2026-12-12); set last
+        # so no element or scale override can turn them back on.
+        "enableMilkyWayStars": False,
+        "viewSurveyMode": inst.view if survey else "mode_a",
+        **({} if survey else {"telescopeOptics": inst.optics}),
     }
     return {
         "id": cell.cell_id,
@@ -282,9 +377,15 @@ def render_round(round_dir: Path, rubrics: cr.Rubrics) -> None:
 
     cells = [Cell(**c) for c in json.loads((round_dir / "cells.json").read_text())]
     checkpoints = json.loads(CHECKPOINTS.read_text())["checkpoints"]
-    jobs = [
-        build_job(c, rubrics, round_dir / "frames" / f"{c.cell_id}.png", checkpoints) for c in cells
-    ]
+    jobs = []
+    for c in cells:
+        jobs.append(build_job(c, rubrics, round_dir / "frames" / f"{c.cell_id}.png", checkpoints))
+        if artefact_mode(c, rubrics):
+            twin = json.loads(json.dumps(jobs[-1]))
+            twin["id"] += "-clean"
+            twin["obs"]["artefactMode"] = "none"
+            twin["pngOutPath"] = str(round_dir / "frames" / f"{c.cell_id}-clean.png")
+            jobs.append(twin)
     spec = {"viewportWidth": FRAME_PX, "viewportHeight": FRAME_PX, "jobs": jobs}
     (round_dir / "jobs.json").write_text(json.dumps(spec, indent=1) + "\n")
     with loop.GpuLock(owner=f"critic matrix render {round_dir.name}"):
@@ -301,7 +402,25 @@ def render_round(round_dir: Path, rubrics: cr.Rubrics) -> None:
     report = json.loads((round_dir / "report.json").read_text())
     if not report.get("ok") or report.get("count") != len(jobs):
         raise RuntimeError(f"Batch render report is not ok: {round_dir / 'report.json'}")
-    print(f"Rendered {len(jobs)} cells into {round_dir / 'frames'}")
+    print(f"Rendered {len(jobs)} frames into {round_dir / 'frames'}")
+
+
+def artefact_window(rgb: np.ndarray, clean: np.ndarray, size: int) -> cr.Window | None:
+    """Where the artefact overlay is: centred on the overlay piece holding the strongest smoothed
+    difference from the clean twin (its centroid, so a ghost doughnut or a trail's middle is in
+    view rather than its rim). None when the twin is indistinguishable (no overlay drawn)."""
+    from scipy.ndimage import center_of_mass, gaussian_filter, label
+
+    diff = gaussian_filter(np.abs(rgb.astype(np.float32) - clean).sum(-1), size / 32)
+    if float(diff.max()) < 3.0:  # display levels, summed over channels
+        return None
+    pieces, _ = label(diff > 0.5 * float(diff.max()))
+    peak = np.unravel_index(int(np.argmax(diff)), diff.shape)
+    y, x = (round(v) for v in center_of_mass(pieces == pieces[peak]))
+    h, w = diff.shape
+    return cr.Window(
+        int(np.clip(y - size // 2, 0, h - size)), int(np.clip(x - size // 2, 0, w - size)), size
+    )
 
 
 # --------------------------------------------------------------------------- references
@@ -333,13 +452,24 @@ def hires_references(
     rubrics: cr.Rubrics,
     holdout: frozenset[str],
     manifest_path: Path = HIRES_DIR / "manifest.json",
+    element_tags: dict[str, tuple[str, ...]] | None = None,
 ) -> list[dict]:
     """Archive images for the same instrument showing the element; same morphology first.
 
     Every row is translated through HIRES_TAGS, and any SDSS object id in a row's id, target or
-    path is checked against the bench HOLDOUT (its cutouts sit beside the DEV ones)."""
+    path is checked against the bench HOLDOUT (its cutouts sit beside the DEV ones). A row only
+    counts for the element if the library curated it so (reference_library.ELEMENT_TAGS, also in
+    the manifest) and configs/reference_crops.yaml does not drop it."""
+    from tools.realism_loop import closeup_refs as crf
+
     if not manifest_path.exists() or n == 0:
         return []
+    if element_tags is None:
+        from tools.realism_loop import reference_library as rl
+
+        element_tags = rl.ELEMENT_TAGS
+    drops = crf.load_config().drops
+    library_tags = crf.library_tags_for(cell.element)
     images = json.loads(manifest_path.read_text())["images"]
     ids = [
         m
@@ -351,7 +481,13 @@ def hires_references(
     hits = []
     for im in images:
         tags = _hires_tags(im, rubrics, manifest_path)
-        if cell.instrument in tags["instrument"] and cell.element in tags["elements"]:
+        dropped = drops.get(str(im.get("id")), {}).keys() & {cell.element, "all"}
+        if (
+            cell.instrument in tags["instrument"]
+            and cell.element in tags["elements"]
+            and crf.trusted(im, element_tags, library_tags)
+            and not dropped
+        ):
             hits.append((cell.morphology not in tags["morphology"], str(im.get("id")), im))
     return [im for *_, im in sorted(hits, key=lambda h: h[:2])][:n]
 
@@ -395,9 +531,25 @@ def reference_frames(
         holdout = bench_holdout()
     hires = hires_references(cell, ccfg.n_references, rubrics, holdout, manifest_path)
     if hires:
+        from tools.realism_loop import closeup_refs as crf
+
+        boxes = crf.load_config().boxes
         frames = []
         for i, im in enumerate(hires):
-            rgb, how = hires_rgb(im, manifest_path.parent)
+            # North-up display, so hand boxes (reference_crops.yaml) mean the same pixels.
+            rgb, how = crf.display_rgb(im, manifest_path.parent)
+            windows = None
+            if crops and (box := boxes.get(str(im.get("id")), {}).get(cell.element)):
+                h, w = rgb.shape[:2]
+                frac = cr.CROP_FRACTION.get(crops[0], cr.DEFAULT_CROP_FRACTION)
+                size = min(h, w, round(max(h, w) * frac))
+                windows = {
+                    crops[0]: cr.Window(
+                        int(np.clip(box[0] - size // 2, 0, h - size)),
+                        int(np.clip(box[1] - size // 2, 0, w - size)),
+                        size,
+                    )
+                }
             frames.append(
                 cr.Frame(
                     "ABCD"[i],
@@ -409,6 +561,7 @@ def reference_frames(
                     crops=crops,
                     whole_px=ccfg.reference_px,
                     crop_px=ccfg.crop_px,
+                    windows=windows,
                 )
             )
         return frames, "references_hires"
@@ -442,6 +595,142 @@ def reference_frames(
     return frames, "sdss_dev_fallback"
 
 
+#: Renderer artefactMode -> the library's artefact sub-tag showing the same kind.
+ARTEFACT_TAGS = {"trail": "satellite_trail", "ghost": "ghost", "cosmic": "cosmic_rays"}
+
+
+def cell_references(
+    cell: Cell,
+    frame_png: Path,
+    rubrics: cr.Rubrics,
+    ccfg: vj.CriticConfig,
+    pool: tuple[dict[str, np.ndarray], dict[str, str]] | None,
+    holdout: frozenset[str],
+    checkpoints: dict,
+    manifest_path: Path = HIRES_DIR / "manifest.json",
+) -> tuple[list[cr.Frame], str, str, dict[str, cr.Window] | None, dict]:
+    """References, their source, a note for the render, imposed render crops and provenance.
+
+    Regional and close-up cells of a galaxy part get real crops at the render's physical width
+    (closeup_refs.py); a close-up artefact cell gets its crop on the overlay and references of the
+    same artefact kind; every other cell keeps reference_frames."""
+    from tools.realism_loop import closeup_refs as crf
+
+    if mode := artefact_mode(cell, rubrics):
+        rgb = cr.decode_png(frame_png.read_bytes())
+        clean = cr.decode_png(frame_png.with_name(f"{frame_png.stem}-clean.png").read_bytes())
+        size = round(max(rgb.shape[:2]) * cr.CROP_FRACTION["artefact"])
+        windows = {}
+        if (win := artefact_window(rgb, clean, size)) is not None:
+            windows["artefact"] = win
+        if (star := cr.find_crop(rgb, "brightest_star")) is not None:
+            windows["brightest_star"] = star
+        refs, prov = artefact_references(cell, mode, ccfg, holdout, manifest_path)
+        note = (
+            f"This is the whole survey frame, not a zoom: the renderer draws artefacts in screen "
+            "space, so the close-up is the first crop, placed on the frame's "
+            f"'{mode}' artefact overlay (one artefact kind per frame)."
+        )
+        return refs, "artefact kind" if refs else "rubric only", note, windows, prov
+    if cell.scale in crf.MATCHED_SCALES and cell.element not in crf.UNMATCHED_ELEMENTS:
+        cfg = crf.load_config()
+        picked, rec = crf.matched_references(
+            cell, rubrics, checkpoints, ccfg.n_references, cfg, manifest_path, holdout
+        )
+        strategy = rubrics.elements[cell.element].crops[0]
+        refs = [
+            crf.reference_frame("ABCD"[i], m, crop, strategy, ccfg)
+            for i, (m, crop) in enumerate(picked)
+        ]
+        source = (
+            "rubric only"
+            if not picked
+            else ("matched" if any(not m.fallback for m, _ in picked) else "matched fallback")
+        )
+        note = (
+            f"The frame spans about {rec['field_kpc']:.2f} kpc (nominal: the renderer's 1 disc "
+            f"scale length = {cfg.kpc_per_scale_length:g} kpc convention; the inclined view "
+            "foreshortens one axis)."
+        )
+        return refs, source, note, None, {**rec, "used": [vars(m) for m, _ in picked]}
+    refs, source = reference_frames(cell, rubrics, ccfg, pool, manifest_path, holdout)
+    return refs, source, "", None, {}
+
+
+def artefact_references(
+    cell: Cell,
+    mode: str,
+    ccfg: vj.CriticConfig,
+    holdout: frozenset[str],
+    manifest_path: Path,
+) -> tuple[list[cr.Frame], dict]:
+    """Library images tagged (curated, not defaulted) with the same artefact kind, any instrument
+    (artefacts are typed by kind first; the note names the instrument). Each needs a hand-placed
+    artefact window in configs/reference_crops.yaml (boxes: id: survey_artefacts: [y, x]): the
+    star and sky finders would zoom on a saturated core instead."""
+    from tools.realism_loop import closeup_refs as crf
+    from tools.realism_loop import reference_library as rl
+
+    tag = ARTEFACT_TAGS[mode]
+    cfg = crf.load_config()
+    images = json.loads(manifest_path.read_text())["images"] if manifest_path.exists() else []
+    vj.assert_no_holdout(
+        [
+            m
+            for im in images
+            for f in ("id", "target", "path")
+            for m in _SDSS_OBJID.findall(str(im.get(f) or ""))
+        ],
+        holdout,
+        str(manifest_path),
+    )
+    tagged = [im for im in images if tag in (im.get("elements") or [])]
+    why: dict[str, str] = {}
+    hits = []
+    for im in sorted(tagged, key=lambda im: str(im["id"])):
+        iid = str(im["id"])
+        drop = cfg.drops.get(iid, {})
+        if not crf.trusted(im, rl.ELEMENT_TAGS, {tag}):
+            why[iid] = "tag not curated"
+        elif drop.keys() & {cell.element, "all"}:
+            why[iid] = "dropped: " + "; ".join(drop.values())
+        elif cell.element not in cfg.boxes.get(iid, {}):
+            why[iid] = "no hand-placed artefact window"
+        else:
+            hits.append(im)
+    frames = []
+    for i, im in enumerate(hits[: ccfg.n_references]):
+        rgb, how = crf.display_rgb(im, manifest_path.parent)
+        y, x = cfg.boxes[str(im["id"])][cell.element]
+        size = min(rgb.shape[:2] + (round(max(rgb.shape[:2]) * cr.CROP_FRACTION["artefact"]),))
+        h, w = rgb.shape[:2]
+        win = cr.Window(
+            int(np.clip(y - size // 2, 0, h - size)), int(np.clip(x - size // 2, 0, w - size)), size
+        )
+        same = cell.instrument in HIRES_TAGS["instrument"].get(str(im.get("instrument")), ())
+        frames.append(
+            cr.Frame(
+                "ABCD"[i],
+                rgb,
+                f"real {im.get('instrument')} image showing {tag.replace('_', ' ')} "
+                f"({im.get('id')}, {im.get('target')}, {im.get('pixel_scale_arcsec')} arcsec/px); "
+                f"shown via {how}; its crop is hand-placed on the artefact. "
+                + (
+                    ""
+                    if same
+                    else f"A different instrument from the render's ({cell.instrument}): "
+                    "compare the artefact's form, not its scale, colour or the field. "
+                ),
+                crops=["artefact"],
+                whole_px=ccfg.reference_px,
+                crop_px=ccfg.crop_px,
+                windows={"artefact": win},
+            )
+        )
+        why[str(im["id"])] = "used"
+    return frames, {"artefact_tag": tag, "rows": why}
+
+
 def bench_holdout() -> frozenset[str]:
     return vj.holdout_ids(json.loads(vj.MANIFEST_PATH.read_text()))
 
@@ -458,10 +747,11 @@ def sdss_pool() -> tuple[dict[str, np.ndarray], dict[str, str]]:
 def render_note(cell: Cell, rubrics: cr.Rubrics) -> str:
     inst = rubrics.instruments[cell.instrument]
     scale = rubrics.scales[cell.scale]
+    survey = survey_view(cell, rubrics)
     view = (
         f"the renderer's {inst.view} survey preview (its forward model of that survey: PSF, "
         "pixel sampling and noise applied for display)"
-        if scale.survey_view
+        if survey
         else f"the renderer's native Mode A display with {inst.optics} telescope optics (clean, "
         "idealised; detector noise is not simulated here, so do not report its absence)"
     )
@@ -482,15 +772,19 @@ def critique_request(
     refs: list[cr.Frame],
     ref_source: str,
     tag: str = "",
+    note_extra: str = "",
+    windows: dict[str, cr.Window] | None = None,
 ) -> cr.Request:
+    """`windows` imposes the render's crops (their keys, in order) instead of the finders."""
     rgb = cr.decode_png(frame_png.read_bytes())
     render = cr.Frame(
         "R",
         rgb,
-        render_note(cell, rubrics),
-        crops=rubrics.elements[cell.element].crops,
+        f"{render_note(cell, rubrics)} {note_extra}".strip(),
+        crops=list(windows) if windows is not None else rubrics.elements[cell.element].crops,
         whole_px=ccfg.whole_px,
         crop_px=ccfg.crop_px,
+        windows=windows,
     )
     extra = (
         "No real reference matched this instrument and element; judge against the rubric and "
@@ -529,14 +823,19 @@ def custom_id(model: str, cell: Cell, tag: str = "") -> str:
 SEVERITY_RANK = {s: i for i, s in enumerate(cr.SEVERITIES)}
 
 
-def report(out: Path, rubrics: cr.Rubrics) -> str:
+def report(
+    out: Path,
+    rubrics: cr.Rubrics,
+    cap: float | None = None,
+    caveats: Sequence[str] = HARNESS_CAVEATS,
+) -> str:
     results = cr.load_results(out / "results.jsonl")
     # A re-critique (tagged) supersedes the earlier one for the same cell and model.
     latest: dict[tuple[str, str], dict] = {}
     for d in load_coverage(out):
         latest[(d["cell_id"], d["model"])] = d
     coverage = list(latest.values())
-    ledger = js.Ledger.load(out / "ledger.json", cr.critic_config().matrix_cap_usd)
+    ledger = js.Ledger.load(out / "ledger.json", cap or cr.critic_config().matrix_cap_usd)
     lines = [
         "# Critique matrix",
         "",
@@ -604,7 +903,7 @@ def report(out: Path, rubrics: cr.Rubrics) -> str:
         "",
         "## Harness caveats (issues that are the critique set-up, not the renderer)",
         "",
-        *(f"- {c}" for c in HARNESS_CAVEATS),
+        *(f"- {c}" for c in caveats),
         "",
         "## Renderer capability gaps (listed, not patched)",
         "",
@@ -639,8 +938,9 @@ def cmd_sample(args: argparse.Namespace) -> None:
         for c in json.loads(p.read_text())
     ]
     seen = {d["cell_id"] for d in done}
+    cells = [c for c in valid_cells(rubrics) if not args.scales or c.scale in args.scales]
     picks = sample_cells(
-        valid_cells(rubrics),
+        cells,
         done + [d for d in drawn if d["cell_id"] not in seen],
         args.n,
         cfg.seed,
@@ -671,20 +971,31 @@ def cmd_critique(args: argparse.Namespace) -> None:
     if args.cells:
         cells = [c for c in cells if c.cell_id in set(args.cells)]
     pool, holdout = sdss_pool(), bench_holdout()
-    requests, meta = [], []
+    checkpoints = json.loads(CHECKPOINTS.read_text())["checkpoints"]
+    # The library rewrites its manifest while rounds run: record which one each cell saw.
+    manifest = HIRES_DIR / "manifest.json"
+    manifest_sha = (
+        hashlib.sha256(manifest.read_bytes()).hexdigest()[:16] if manifest.exists() else ""
+    )
+    requests, meta, provenance = [], [], []
     for i, cell in enumerate(cells):
-        refs, source = reference_frames(cell, rubrics, ccfg, pool, holdout=holdout)
+        png = round_dir / "frames" / f"{cell.cell_id}.png"
+        refs, source, note, windows, prov = cell_references(
+            cell, png, rubrics, ccfg, pool, holdout, checkpoints
+        )
+        provenance.append(
+            {
+                "cell_id": cell.cell_id,
+                "tag": args.tag,
+                "manifest_sha256_16": manifest_sha,
+                "ref_source": source,
+                **prov,
+            }
+        )
         models = list(args.models) + (["claude-opus-5-5"] if i < args.opus_first else [])
         for m in dict.fromkeys(models):
             req = critique_request(
-                cell,
-                round_dir / "frames" / f"{cell.cell_id}.png",
-                m,
-                rubrics,
-                ccfg,
-                refs,
-                source,
-                args.tag,
+                cell, png, m, rubrics, ccfg, refs, source, args.tag, note, windows
             )
             requests.append(req)
             meta.append(
@@ -698,13 +1009,24 @@ def cmd_critique(args: argparse.Namespace) -> None:
                     "tag": args.tag,
                 }
             )
+    # One record per (cell, tag), merged across calls (an Opus pass on a few cells must not
+    # replace the round's record).
+    prov_path = round_dir / "references.json"
+    merged = {
+        (p["cell_id"], p.get("tag", "")): p
+        for p in (json.loads(prov_path.read_text()) if prov_path.exists() else [])
+    }
+    merged.update({(p["cell_id"], p["tag"]): p for p in provenance})
+    prov_path.write_text(json.dumps(list(merged.values()), indent=1))
     if args.dry_run:
         print(
             f"Dry run: {len(requests)} requests; "
-            f"images {Counter(cr.n_images(r.params) for r in requests)}"
+            f"images {Counter(cr.n_images(r.params) for r in requests)}; "
+            f"references {Counter(p['ref_source'] for p in provenance)}"
         )
         return
-    client, ledger = vj.make_client(), js.Ledger.load(args.out / "ledger.json", ccfg.matrix_cap_usd)
+    cap = ccfg.matrix_cap_usd if args.cap is None else args.cap
+    client, ledger = vj.make_client(), js.Ledger.load(args.out / "ledger.json", cap)
     try:
         cr.run_batches(
             client,
@@ -731,7 +1053,8 @@ def cmd_critique(args: argparse.Namespace) -> None:
 
 
 def cmd_report(args: argparse.Namespace) -> None:
-    md = report(args.out, cr.load_rubrics())
+    caveats = CLOSEUP_CAVEATS if args.closeup else HARNESS_CAVEATS
+    md = report(args.out, cr.load_rubrics(), args.cap, caveats)
     (args.out / "table.md").write_text(md)
     print(md)
 
@@ -745,6 +1068,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     sub.add_parser("cells").set_defaults(fn=cmd_cells)
     p = sub.add_parser("sample")
     p.add_argument("--n", type=int, default=20)
+    p.add_argument("--scales", nargs="*", default=None, help="only cells at these scales")
     p.set_defaults(fn=cmd_sample)
     p = sub.add_parser("render")
     p.add_argument("--round", required=True)
@@ -757,8 +1081,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     p.add_argument("--tag", default="", help="re-critique: a new id for an already-run cell")
     p.add_argument("--chunk", type=int, default=40)
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--cap", type=float, default=None, help="this --out's own cap, USD")
     p.set_defaults(fn=cmd_critique)
-    sub.add_parser("report").set_defaults(fn=cmd_report)
+    p = sub.add_parser("report")
+    p.add_argument("--cap", type=float, default=None)
+    p.add_argument("--closeup", action="store_true", help="the close-up round's caveats")
+    p.set_defaults(fn=cmd_report)
     args = ap.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     args.fn(args)

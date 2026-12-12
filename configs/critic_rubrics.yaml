@@ -94,7 +94,7 @@ elements:
     label: field stars and background galaxies
     crops: [background, brightest_star]
     scales: [whole]
-    scene: {obs: {enableDeepField: true, deepFieldDensity: 0.35, enableMilkyWayStars: true}}
+    scene: {obs: {enableDeepField: true, deepFieldDensity: 0.35, enableMilkyWayStars: false}}
     rubric:
       - "Star counts depend on galactic latitude: a handful to dozens of stars per arcmin^2 at survey depth, with a steep magnitude distribution (many faint, few bright)."
       - "All stars share the instrument PSF (same size at the same flux, same spikes); none are resolved."
@@ -137,10 +137,19 @@ elements:
     morphologies: [spiral_grand_design, flocculent, barred, lenticular, edge_on, irregular]
     scales: [whole, regional, closeup]
     scene_by_scale:
-      # The S4 close-up pans to an inner arm; push it out to the disc edge. The pan is an
-      # estimate (about twice the arm radius): check the first rendered round and adjust.
+      # The S4 close-up pans to an inner arm; push it out to where the disc thins into the sky.
+      # A 0.66 kpc frame cannot hold a whole disc edge, so each pan was picked by eye from a sweep
+      # of 0.5-1.0x [2.3, 0.9] (2026-12-12): the frame shows disc structure on one side fading to
+      # faint disc or sky on the other. Galaxy sizes differ per preset, so the pans do too; the
+      # edge-on pan runs along the major axis to the disc's end. Absolute, so pan_factor is moot.
       closeup:
         camera: {panGal: [2.3, 0.9, 0.0]}
+        camera_by_morphology:
+          flocculent: {panGal: [1.84, 0.72, 0.0]}
+          barred: {panGal: [1.22, 0.48, 0.0]}
+          lenticular: {panGal: [1.84, 0.72, 0.0]}
+          irregular: {panGal: [2.07, 0.81, 0.0]}
+          edge_on: {panGal: [2.3, 0.0, 0.0]}
     rubric:
       - "The disc follows an exponential profile and fades smoothly into the sky; a break or truncation, where present, steepens the profile over a finite range and is not a hard edge."
       - "Outer discs are bluer and patchier (scattered young knots, XUV discs in UV) with low-surface-brightness arm extensions; warps appear in edge-on systems."
@@ -167,10 +176,28 @@ elements:
   survey_artefacts:
     label: survey artefacts (trails, ghosts, bleeds)
     crops: [brightest_star, background]
-    scales: [whole]
+    scales: [whole, closeup]
     scene:
       params: {ovStar: 1.0, ovStarDist: 1.45}
       obs: {artefactMode: trail, ccdBleed: 0.6, starRings: 0.4}
+    scene_by_scale:
+      # Artefacts are screen-space overlays on the survey frame (sky-and-lensing.wgsl): zooming
+      # the camera does not enlarge them. So the close-up is the whole-galaxy survey frame again
+      # and the crop does the zooming, placed on the artefact by differencing against a twin
+      # render without it (critic_matrix.artefact_window). One kind per frame, rotated by
+      # morphology so successive cells see each.
+      closeup:
+        survey_view: true
+        camera: {zoom: 0.62, panGal: [0.0, 0.0, 0.0], persp: 0.0}
+        obs_by_morphology:
+          spiral_grand_design: {artefactMode: trail}
+          flocculent: {artefactMode: cosmic}
+          barred: {artefactMode: ghost}
+          elliptical: {artefactMode: ghost}
+          lenticular: {artefactMode: trail}
+          irregular: {artefactMode: cosmic}
+          edge_on: {artefactMode: trail}
+          merger: {artefactMode: cosmic}
     rubric:
       - "Satellite and aircraft trails are straight, constant-width lines crossing the whole frame, possibly broken or shifted between bands (different colours offset along the trail in composites taken sequentially)."
       - "Ghosts and reflections are out-of-focus pupil images (rings or doughnuts) offset from a bright star along a fixed direction from the field centre, fainter and larger than the star."
