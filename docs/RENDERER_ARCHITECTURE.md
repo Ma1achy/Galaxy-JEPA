@@ -23,6 +23,20 @@ Two contracts carry the load:
 - **Stage-0 scene radiance** (`gpu` → `observe`).
 - **Canonical coordinates + deformation**, inside the galaxy model.
 
+## The physical chain (owner requirement, 2026-12-12)
+
+The renderer is full light transport into a physical telescope: one chain from emitted photon to recorded pixel. No stage is faked, skipped or applied out of order, and every stage reads only the output of the one before it.
+
+1. **Emission:** stellar populations (mass through M/L, SPS spectra); nebular lines from ionising photons; thermal dust from absorbed energy; hot gas, synchrotron and free-free.
+2. **Transport in the galaxy:** 3D absorption and scattering by dust and gas with wavelength-dependent opacity (one law), scattered light into the line of sight, and absorbed energy re-emitted in the IR.
+3. **Propagation:** redshift, cosmological dimming, angular-diameter distance, IGM absorption, and gravitational lensing of the actual scene.
+4. **Telescope:** collecting area, pupil (spiders, segments) giving one wavelength-dependent PSF for the whole image, optical ghosts, and filter throughput curves.
+5. **Detector:** pixel sampling, QE and exposure into electrons; shot, read and dark noise; saturation and bleed; cosmic rays and satellite trails at their physical stage.
+6. **Calibration:** electrons into flux units, as a survey pipeline would.
+7. **Display:** the survey's own stretch and palette, or auto-exposure for the free-flying view, last.
+
+Layers (d) and (e) implement 2–7. The Conservation rules below hold across the whole chain.
+
 ## Conservation (owner requirement, 2026-12-12)
 
 The pipeline is physically based end to end: mass, energy and light are conserved, and every visible quantity derives from a physical one rather than from its own knob. Each rule is a budget the code reports and a test asserts to a stated tolerance; a broken budget is a bug, not a look.
@@ -329,7 +343,7 @@ After C, four tracks run in separate worktrees. They merge into the feature bran
 **O — observation.** Gate throughout: `tools/realism_loop/forward_model.py` on the same `scene` tap. O3 and O4 run in parallel after O2.
 
 - O1: `TelescopePreset` data.
-- O2: point-source list, stamping and extended convolution, checked against the FFT and `detector_psf_reference.py`.
+- O2: the PSF is one full-screen operation on the whole linear scene image, per band (owner, 2026-12-12). Stars, dust-attenuated disc light, gas, HII knots, nuclei and sky are all convolved by the same wavelength-dependent PSF: core, wings and spikes from the pupil. Nothing carries its own PSF: no star sprites with built-in PSFs, no separate Gaussian for extended light, no per-splat PSF inflation. Bright compact sources may be stamped from a point-source list for dynamic range and speed only as an exact decomposition of the same convolution (image = PSF ⊛ (diffuse + Σ points)). The gate checks the result against a direct FFT convolution of the full image and against `detector_psf_reference.py`, and checks that flux is preserved. Wide wings use a multi-scale (pyramid or FFT) convolution so the look is never truncated for speed.
 - O3: detector grid, electrons and noise.
 - O4: artefacts moved to their stages.
 - O5: calibration, palette and metering.
@@ -355,17 +369,17 @@ After C, four tracks run in separate worktrees. They merge into the feature bran
 
 - **G, element realism.** G6 gives each component its own physical model, reference cells in the critic matrix and closure tests. The components are bulge and nucleus (A4), bar, arms, the disc, outer disc and edge-on vertical structure, ellipticals, the HII hierarchy (H1, with sizes drawn from the observed HII luminosity function rather than identical dots) and dust lanes as volumetric structure (D1). G6 also covers the physical relations between components and detail that keeps increasing with zoom. It starts after G2, one component per worktree.
 - **G4 + U4, star count (S1).** Resolved stars are set by limiting magnitude, with flux conservation, as in the Conservation section. The gate counts stars against HST and JWST images of resolved nearby galaxies at matched distance.
-- **G3, dynamics (M4).** `interacting` means collisionless N-halo orbits with the deformation map. Gas follows its disc's deformation plus shock and compression terms. A full N-body with hydrodynamic gas stays out (Risk 2); it can come back later as an offline producer feeding the same deformation contract.
+- **G3, dynamics (M4).** `interacting` means collisionless N-halo orbits with the deformation map. Gas follows its disc's deformation plus shock and compression terms. The end goal is a full simulation (owner, 2026-12-12): G7 is a self-consistent N-body of stars, dark matter and gas, with gas hydrodynamics, cooling and star formation, and feedback that conserves mass and energy. It produces the deformation map and the shock, compression and star-formation fields directly, so emitters and rendering never change; first offline or precomputed per scenario, then on the GPU where budgets allow. G3's orbits are the stepping stone, and the deformation contract is the seam.
 - **S5, energy balance and reactive lighting (D5, GS-12).** The probe cache from amendment (a) is built: absorbed starlight per volume cell gives the dust temperature and IR emission (Conservation, Energy). S5 follows S1.
 - **S4, extended:** CO and cold-dust tracers (W5) and radio interferometer beams (C8).
 - **O5, extended.** It also retires `tools/realism_loop/forward_model.py` (P3): once the GPU stack matches it on the `scene` tap, the loop builds survey stamps from the GPU `calibrated` tap and the Python model is deleted. It also adds FITS export with masks (C7) and field-population calibration against galaxy number counts and stellar counts by galactic latitude (N3, S11).
 - **O6, lensing (R4).** Lensing deflects the actual scene's radiance on a lens plane from a physical mass model; the display-space remap and the ghost halo are deleted. O6 follows O2.
-- **U6, Milky Way foreground (S10).** The foreground is a scene-tree node with physical star counts by latitude, shown only when the camera's context implies it. There are no decorative giant stars.
+- **Milky Way foreground removed (S10, owner decision 2026-12-12).** The camera is a spaceship, so the scene has no Milky Way stars. They are deleted from the scene and the GUI as a declared change, after J3 and before the merger re-anchor. Earth-based survey emulation still needs the foreground real images contain, so it belongs to the observing context (O5): a telescope preset observing from Earth adds a field drawn from real star counts at the target's galactic latitude, after the scene and before the optics. The free-flying view has none.
 - **A, extended:** flight and camera feel (U2), slider behaviour (I2, I3) and mobile controls.
 - **P, performance (new track, F1, GS-08).** P1 sets per-scene frame budgets (orbit, fly, deep zoom, mobile) and a profiling harness. P2 finds the root causes of the blocky LOD patches (U4; check tile-list overflow first, as for the J0 golden races) and of banding at grazing angles (U5). Performance never changes a golden without a declared change. P starts after J2, in parallel with everything else.
 - **Out of scope for photoreal:** porting the physics back to the ink look (R6), recorded for later.
 
-Decisions on the recorded contradictions: realism comes first and the P track protects frame rate with budgets; the Milky Way foreground stays, but physically counted and context-gated; the C4 LeJEPA judge is one coarse judge among several, not the main one.
+Decisions on the recorded contradictions: looks and performance are both priorities, but looks are never traded for speed (owner, 2026-12-12). From P1 on, every step's gate includes the frame budgets. A realism change that breaks a budget is not done until it fits, and it is made to fit by a better algorithm, never by cutting quality. A performance change must leave the image unchanged, as its goldens prove: no lower splat counts, resolution, sample counts or effects to make a budget. Where no look-preserving route exists yet, the look stays and the budget miss is recorded as open; the Milky Way foreground is removed from the scene (the camera is a spaceship) and survives only as Earth-observer survey context in O5; the C4 LeJEPA judge is one coarse judge among several, not the main one.
 
 ### Where known failures land
 
@@ -374,6 +388,13 @@ Decisions on the recorded contradictions: realism comes first and the P track pr
 | Compact, blue SDSS galaxies | O2–O3 (real pixelisation and PSF) + S1 |
 | S6 popping from the exterior foreground star term | Point-source list in O2 |
 | Raster cost | J2 + U2 |
+| No mass anywhere; light lost in 4 scenarios (cartwheel −4.2 %) (note 20) | G1 |
+| Merger burst is a twice-clamped relay that never decays; implied M* −33 to −41 % (note 20) | G3 + G5 |
+| IR is a slider (0.43–1.81× of real absorption); dust T hand-set (note 20) | S1 + S5 |
+| Nebular lines 34–92 % of the young population's; display Hα ×40 (note 20) | S2 |
+| Display PSF adds 26–99 % flux per bright star; stars and extended light use different PSFs; linear taps have no PSF (note 20) | O2–O4 |
+| Resolved-star share is a knob (17–22 % of light in points up to 1.3e7 L☉); octree stars additive (note 20) | G4 + O2 |
+| Linear tap labelled nMgy/px but scales as (zoom/1.06)²: 0.05× to 290× (note 20) | Label corrected right after J3; real unit in O1/O5 + U1 |
 
 ## Research amendments (2026-12-11)
 

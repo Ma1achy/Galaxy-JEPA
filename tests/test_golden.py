@@ -4,6 +4,7 @@ on small synthetic arrays and tmp directories (no GPU, no browser)."""
 import json
 import math
 import os
+import sys
 import time
 
 import numpy as np
@@ -406,3 +407,175 @@ def test_lock_taken_over_by_another_owner_is_not_removed(tmp_path):
 def test_scene_yaml_round_trips_through_yaml():
     doc = yaml.safe_load(g.SCENES_PATH.read_text())
     assert g.GoldenConfig.model_validate(doc).resolution == doc["resolution"]
+
+
+# --------------------------------------------------------------------------- flake rule
+
+
+def _row(scene, status="IDENTICAL", tap="raster", racy=False, **detail):
+    d = {"changes": {}, "failed": [], "racy": racy, "was_bit_identical": not racy, **detail}
+    return {"scene": scene, "tap": tap, "status": status, "detail": d}
+
+
+def _report(*rows):
+    return {"rows": list(rows)}
+
+
+def _racy_fail(scene="antennae"):
+    return _row(scene, "FAIL", racy=True, was_bit_identical=False)
+
+
+def _recapturer(*reports):
+    """A recapture callable that replays `reports` and records the scenes it was asked for."""
+    asked = []
+    it = iter(reports)
+
+    def recapture(scenes):
+        asked.append(list(scenes))
+        return False, next(it)
+
+    return recapture, asked
+
+
+def test_flake_rule_passes_without_recapture():
+    recapture, asked = _recapturer()
+    first = _report(_row("spiral"), _row("antennae", "PASS", racy=True, was_bit_identical=False))
+    v = g.apply_flake_rule(first, recapture)
+    assert v.passed and v.captures == 1 and asked == []
+
+
+def test_flake_rule_one_of_three_is_a_flake():
+    recapture, asked = _recapturer(_report(_row("antennae", racy=True)), _report())
+    v = g.apply_flake_rule(_report(_row("spiral"), _racy_fail()), recapture)
+    assert v.passed and v.captures == 3 and v.fails == {"antennae": 1}
+    assert asked == [["antennae"], ["antennae"]]
+
+
+def test_flake_rule_two_of_two_counts_without_a_third_capture():
+    recapture, asked = _recapturer(_report(_racy_fail()))
+    v = g.apply_flake_rule(_report(_racy_fail()), recapture)
+    assert not v.passed and v.counted == ["antennae"] and v.captures == 2 and len(asked) == 1
+
+
+def test_flake_rule_fail_pass_fail_counts():
+    recapture, asked = _recapturer(_report(_row("antennae", racy=True)), _report(_racy_fail()))
+    v = g.apply_flake_rule(_report(_racy_fail()), recapture)
+    assert not v.passed and v.fails == {"antennae": 2} and v.captures == 3
+
+
+def test_flake_rule_recaptures_only_undecided_suspects():
+    recapture, asked = _recapturer(
+        _report(_racy_fail("mice"), _row("antennae", racy=True)),
+        _report(_row("antennae", racy=True)),
+    )
+    v = g.apply_flake_rule(_report(_racy_fail("mice"), _racy_fail("antennae")), recapture)
+    assert asked == [["mice", "antennae"], ["antennae"]]
+    assert not v.passed and v.counted == ["mice"] and v.fails["antennae"] == 1
+
+
+def test_flake_rule_non_racy_fail_is_immediate():
+    recapture, asked = _recapturer()
+    v = g.apply_flake_rule(_report(_row("spiral", "FAIL"), _racy_fail()), recapture)
+    assert not v.passed and asked == [] and v.immediate == ["spiral/raster: FAIL"]
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        _row(
+            "antennae", "FAIL", racy=True, was_bit_identical=False, input_drift="scene spec changed"
+        ),
+        {"scene": "antennae", "tap": "-", "status": "FAIL", "detail": {"error": "missing from B"}},
+        {
+            "scene": "antennae",
+            "tap": "raster",
+            "status": "FAIL",
+            "detail": {"error": "shape", "racy": True},
+        },
+    ],
+)
+def test_flake_rule_drift_and_broken_captures_are_immediate_on_racy_scenes(row):
+    recapture, asked = _recapturer()
+    v = g.apply_flake_rule(_report(row), recapture)
+    assert not v.passed and asked == [] and v.immediate
+
+
+def test_flake_rule_any_change_on_a_bit_identical_scene_is_immediate():
+    recapture, asked = _recapturer()
+    v = g.apply_flake_rule(_report(_row("spiral", "PASS")), recapture)
+    assert not v.passed and asked == []
+    assert v.immediate == ["spiral/raster: changed on a scene whose reruns were bit-identical"]
+
+
+def test_flake_rule_checks_recaptures_for_immediate_failures():
+    drift = _row("antennae", "FAIL", racy=True, was_bit_identical=False, input_drift="x")
+    recapture, asked = _recapturer(_report(drift))
+    v = g.apply_flake_rule(_report(_racy_fail()), recapture)
+    assert not v.passed and v.immediate and v.captures == 2
+
+
+def test_diff_marks_racy_scenes_and_limits_to_requested_scenes(tmp_path):
+    runs = [_fake_capture(tmp_path / f"r{i}", "t") for i in range(2)]
+    tol = g.variance(runs)
+    tol["scenes"]["s1"]["racy"] = True
+    _, report = g.diff(runs[0], runs[1], tolerances=tol, out=tmp_path / "d", scenes=["s1"])
+    assert {r["scene"] for r in report["rows"]} == {"s1"}
+    assert all(r["detail"]["racy"] for r in report["rows"])
+    _, report = g.diff(runs[0], runs[1], tolerances=tol, out=tmp_path / "d2")
+    assert {r["scene"]: r["detail"]["racy"] for r in report["rows"]} == {"s1": True, "s2": False}
+
+
+def _faked_check(tmp_path, monkeypatch, first_scale, retry_scales):
+    """Drive `golden.py check` with captures faked on disk: s1 is racy, so a FAIL there is
+    retried; returns the exit code and the scene lists each recapture was asked for."""
+    anchor = _fake_capture(tmp_path, "anchor")
+    tol = g.variance([anchor, _fake_capture(tmp_path / "r", "anchor")])
+    tol["scenes"]["s1"]["racy"] = True
+    tol["scenes"]["s2"]["bit_identical"] = False  # s2 neither racy nor bit-identical here
+    for tap in g.TAPS:
+        tol["scenes"]["s2"][tap]["bit_identical"] = False
+    asked = []
+    scales = iter([first_scale, *retry_scales])
+
+    def fake_capture(out, *, cfg, web_root=None, entry="app", **_):
+        asked.append([s.id for s in cfg.scenes])
+        return _fake_capture(out.parent, out.name, next(scales))
+
+    cfg = g.GoldenConfig.model_validate(
+        _cfg(scenes=[{**_cfg()["scenes"][0], "id": sid} for sid in ("s1", "s2")])
+    )
+    monkeypatch.setattr(g, "capture", fake_capture)
+    monkeypatch.setattr(g, "load_config", lambda: cfg)
+    monkeypatch.setattr(g, "_anchor_dir", lambda c: anchor)
+    monkeypatch.setattr(g, "load_tolerances", lambda: tol)
+    monkeypatch.setattr(g, "GOLDEN_DIR", tmp_path / "golden")
+    with pytest.raises(SystemExit) as exc:
+        g.main(["check"])
+    return exc.value.code, asked
+
+
+def test_check_cli_fails_at_once_when_a_non_racy_scene_fails(tmp_path, monkeypatch, capsys):
+    # The fake capture moves both scenes by 5%; s2 is not racy, so nothing is re-captured.
+    code, asked = _faked_check(tmp_path, monkeypatch, 1.05, [1.0, 1.0])
+    assert code == 1 and asked == [["s1", "s2"]]
+    assert "IMMEDIATE FAIL: s2/" in capsys.readouterr().out
+
+
+def test_check_cli_recaptures_a_racy_fail(tmp_path, monkeypatch, capsys):
+    real_fake = _fake_capture
+
+    def racy_only(root, name, scale=1.0):
+        d = real_fake(root, name, 1.0)
+        if scale != 1.0:  # move only the racy scene
+            img = _blob() * scale
+            for tap in g.LINEAR_TAPS:
+                np.save(d / "s1" / f"{tap}.npy", img)
+        return d
+
+    monkeypatch.setattr(sys.modules[__name__], "_fake_capture", racy_only)
+    code, asked = _faked_check(tmp_path, monkeypatch, 1.05, [1.0, 1.0])
+    assert code == 0 and asked == [["s1", "s2"], ["s1"], ["s1"]]
+    assert "racy s1: FAIL in 1 of 3 captures (flake)" in capsys.readouterr().out
+
+    code, asked = _faked_check(tmp_path / "again", monkeypatch, 1.05, [1.05])
+    assert code == 1 and asked == [["s1", "s2"], ["s1"]]

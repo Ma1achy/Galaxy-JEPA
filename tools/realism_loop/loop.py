@@ -86,7 +86,9 @@ APERTURE_PETRO = 2.0
 
 #: Field content as the viewer defaults it (web/src/main.ts makeDefaultObs). nFgStars stays 0:
 #: those are galaxy-scale test stars for the PSF unit tests, not a survey field.
-FIELD_ON = {"enableDeepField": True, "deepFieldDensity": 0.35, "enableMilkyWayStars": True}
+# Milky Way stars are off: the owner ruled them out of the scene (the camera is a spaceship).
+# Earth-observer foreground stars return as survey context in O5.
+FIELD_ON = {"enableDeepField": True, "deepFieldDensity": 0.35, "enableMilkyWayStars": False}
 #: Morphology recipes. A cell whose morphology is missing here fails loudly; add one when needed.
 RECIPES = {
     "spiral": {"preset": "spiral", "params": {"arms": 2, "bar": 0.0, "nFgStars": 0}},

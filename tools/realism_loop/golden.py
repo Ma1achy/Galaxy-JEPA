@@ -5,6 +5,7 @@
     golden.py variance [--runs 5]          # capture the same tree N times; write the tolerances
     golden.py diff A B [--out DIR]         # per scene and tap, A is the reference
     golden.py check                        # capture the current tree and diff it against the anchor
+                                           # (flake rule: racy-scene FAILs retried, 2 of 3 count)
 
 capture, variance and check take `--web-root DIR` to render another renderer package than this
 repo's web/ (e.g. Rosse's photoreal/); the capture's renderer_source then names that root and its
@@ -50,7 +51,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -842,11 +843,21 @@ def load_tolerances(path: Path = TOLERANCES_PATH) -> dict[str, Any] | None:
 
 
 def diff(
-    a: Path, b: Path, *, tolerances: dict[str, Any] | None = None, out: Path | None = None
+    a: Path,
+    b: Path,
+    *,
+    tolerances: dict[str, Any] | None = None,
+    out: Path | None = None,
+    scenes: Sequence[str] | None = None,
 ) -> tuple[bool, dict[str, Any]]:
-    """Compare capture `b` against reference `a`. Returns (all passed, report)."""
+    """Compare capture `b` against reference `a`. Returns (all passed, report). `scenes` limits
+    the comparison to those scenes (a flake-rule recapture renders only the suspects)."""
     ma = json.loads((a / "metadata.json").read_text())
     mb = json.loads((b / "metadata.json").read_text())
+    if scenes is not None:
+        keep = set(scenes)
+        ma = {**ma, "scenes": {k: v for k, v in ma["scenes"].items() if k in keep}}
+        mb = {**mb, "scenes": {k: v for k, v in mb["scenes"].items() if k in keep}}
     warnings = []
     for key in ("browser_version", "gpu_adapter", "resolution"):
         if ma.get(key) != mb.get(key):
@@ -887,6 +898,8 @@ def diff(
                 if status != "IDENTICAL":
                     status = "FAIL"
             detail["tolerance_measured"] = tol.get("measured", True)
+            # Known to vary between reruns of one tree, so the flake rule may retry its FAILs.
+            detail["racy"] = bool(scene_tol.get("racy", False))
             # Reruns were bit-identical here, so any change at all is the renderer's doing even
             # when it sits inside the floors; J1/J2 ("goldens unchanged") should see none.
             detail["was_bit_identical"] = (
@@ -944,6 +957,89 @@ def print_diff(report: dict[str, Any]) -> None:
         s: sum(r["status"] == s for r in report["rows"]) for s in ("IDENTICAL", "PASS", "FAIL")
     }
     print(f"{'PASSED' if report['passed'] else 'FAILED'}: {counts}")
+
+
+# --------------------------------------------------------------------------- flake rule
+
+# A racy scene (one whose reruns of a single tree differed when the tolerances were measured) can
+# race past its tolerance on one capture, so its tolerance FAIL counts only when it reproduces in
+# FLAKE_NEEDED of FLAKE_CAPTURES captures. Everything else fails at once: a FAIL on a scene that
+# never varied, input drift or a broken capture on any scene, and any change at all on a scene
+# whose reruns were bit-identical. Tolerances are untouched; only the retry is new.
+FLAKE_CAPTURES = 3
+FLAKE_NEEDED = 2
+
+
+def _retryable(row: dict[str, Any]) -> bool:
+    d = row["detail"]
+    return bool(d.get("racy")) and "changes" in d and not d.get("input_drift")
+
+
+def immediate_failures(report: dict[str, Any]) -> list[str]:
+    """Rows that fail the check whatever a recapture shows."""
+    out = []
+    for r in report["rows"]:
+        label = f"{r['scene']}/{r['tap']}"
+        if r["status"] == "FAIL" and not _retryable(r):
+            out.append(f"{label}: FAIL")
+        elif r["status"] != "IDENTICAL" and r["detail"].get("was_bit_identical"):
+            out.append(f"{label}: changed on a scene whose reruns were bit-identical")
+    return out
+
+
+def flaky_scenes(report: dict[str, Any]) -> list[str]:
+    """Racy scenes with a tolerance FAIL in this report."""
+    return list(
+        dict.fromkeys(r["scene"] for r in report["rows"] if r["status"] == "FAIL" and _retryable(r))
+    )
+
+
+@dataclass(frozen=True)
+class FlakeVerdict:
+    passed: bool
+    immediate: list[str]
+    fails: dict[str, int]  # suspect scene -> captures in which it FAILed
+    counted: list[str]  # suspects that FAILed in FLAKE_NEEDED captures
+    pending: list[str]  # suspects a further capture could still decide
+    captures: int
+
+
+def flake_verdict(reports: Sequence[dict[str, Any]]) -> FlakeVerdict:
+    """Apply the flake rule to the check's diff report and any recapture reports after it (the
+    recaptures cover only the suspects the first report raised)."""
+    immediate = [f for rep in reports for f in immediate_failures(rep)]
+    flaky = [set(flaky_scenes(rep)) for rep in reports]
+    fails = {sid: sum(sid in f for f in flaky) for sid in flaky_scenes(reports[0])}
+    left = FLAKE_CAPTURES - len(reports)
+    counted = [sid for sid, n in fails.items() if n >= FLAKE_NEEDED]
+    pending = [sid for sid, n in fails.items() if n < FLAKE_NEEDED <= n + left]
+    passed = not immediate and not counted and not pending
+    return FlakeVerdict(passed, immediate, fails, counted, pending, len(reports))
+
+
+def apply_flake_rule(
+    first: dict[str, Any],
+    recapture: Callable[[list[str]], tuple[bool, dict[str, Any]]],
+) -> FlakeVerdict:
+    """Re-capture only while a racy scene's FAIL is undecided and nothing has failed outright.
+    `recapture(scenes)` renders and diffs just those scenes against the anchor."""
+    reports = [first]
+    while True:
+        v = flake_verdict(reports)
+        if v.immediate or not v.pending:
+            return v
+        reports.append(recapture(v.pending)[1])
+
+
+def print_flake_verdict(v: FlakeVerdict) -> None:
+    for f in v.immediate:
+        print(f"IMMEDIATE FAIL: {f}")
+    for sid, n in v.fails.items():
+        state = "counted" if sid in v.counted else "undecided" if sid in v.pending else "flake"
+        print(f"racy {sid}: FAIL in {n} of {v.captures} captures ({state})")
+    print(
+        f"CHECK {'PASSED' if v.passed else 'FAILED'} under the flake rule ({v.captures} captures)"
+    )
 
 
 def contact_sheet(
@@ -1067,11 +1163,27 @@ def main(argv: Sequence[str] | None = None) -> None:
         cfg = load_config()
         anchor = _anchor_dir(cfg)
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        tolerances = load_tolerances()
         new = capture(
             GOLDEN_DIR / "_checks" / stamp, cfg=cfg, web_root=args.web_root, entry=args.entry
         )
-        ok, _ = diff(anchor, new, tolerances=load_tolerances())
-        sys.exit(0 if ok else 1)
+        _, first = diff(anchor, new, tolerances=tolerances)
+        retries = itertools.count(2)
+
+        def recapture(scenes: list[str]) -> tuple[bool, dict[str, Any]]:
+            print(f"Re-capturing racy scenes that FAILed: {', '.join(scenes)}")
+            sub_cfg = cfg.model_copy(update={"scenes": [s for s in cfg.scenes if s.id in scenes]})
+            b = capture(
+                GOLDEN_DIR / "_checks" / f"{stamp}-capture{next(retries)}",
+                cfg=sub_cfg,
+                web_root=args.web_root,
+                entry=args.entry,
+            )
+            return diff(anchor, b, tolerances=tolerances, scenes=scenes)
+
+        verdict = apply_flake_rule(first, recapture)
+        print_flake_verdict(verdict)
+        sys.exit(0 if verdict.passed else 1)
 
 
 if __name__ == "__main__":

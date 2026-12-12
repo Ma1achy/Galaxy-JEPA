@@ -43,7 +43,7 @@ def _job(**overrides):
 def test_field_content_is_on_by_default():
     job = _job()
     assert job["obs"]["enableDeepField"] is True
-    assert job["obs"]["enableMilkyWayStars"] is True
+    assert job["obs"]["enableMilkyWayStars"] is False  # owner: no Milky Way stars; the camera is a spaceship
     assert job["obs"]["deepFieldDensity"] > 0
     assert job["params"]["nFgStars"] == 0  # test-hook stars, not a survey field
 
@@ -73,7 +73,7 @@ def test_inclination_from_axis_ratio():
 def test_overrides_merge_and_unknown_keys_fail():
     job = _job(obs={"enableDeepField": False}, params={"arms": 4}, base_scale_factor=2.0)
     assert job["obs"]["enableDeepField"] is False
-    assert job["obs"]["enableMilkyWayStars"] is True  # a patch, not a replacement
+    assert job["obs"]["enableMilkyWayStars"] is False  # a patch, not a replacement
     assert job["params"]["arms"] == 4 and job["params"]["bar"] == 0.0
     assert job["camera"]["baseScale256"] == pytest.approx(2 * 12.0 / 0.396 / 3.5)
     with pytest.raises(KeyError, match="Unknown override"):
