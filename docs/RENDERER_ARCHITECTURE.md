@@ -23,6 +23,16 @@ Two contracts carry the load:
 - **Stage-0 scene radiance** (`gpu` → `observe`).
 - **Canonical coordinates + deformation**, inside the galaxy model.
 
+## Conservation (owner requirement, 2026-12-12)
+
+The pipeline is physically based end to end: mass, energy and light are conserved, and every visible quantity derives from a physical one rather than from its own knob. Each rule is a budget the code reports and a test asserts to a stated tolerance; a broken budget is a bug, not a look.
+
+- **Mass.** Each component carries a stellar and gas mass. Light follows from mass through the population's mass-to-light ratio, not the other way round. Mergers conserve the progenitors' stars and gas, and their unbound fraction is accounted for. Star formation moves gas mass into young stars at a rate tied to gas surface density (Kennicutt–Schmidt), including a shock-triggered starburst. Dust mass is gas mass × dust-to-gas ratio at that metallicity.
+- **Energy and light.** Starlight absorbed by dust is re-emitted in the IR (energy balance, as in CIGALE and MAGPHYS); IR brightness is never an independent amplitude. Line emission (Hα, [N II], [O III], Paα) is set by the ionising photon rate of the young population, and thermal radio by the same HII regions. The PSF, scattering and the detector redistribute flux without creating it. Flux units are carried from the scene through calibration, so every tap states its unit.
+- **Heat.** Dust temperature follows the local radiation field (DL07 U). Shock and compression heating in the deformation map feeds X-ray-emitting hot gas, with its energy bounded by the orbital energy dissipated.
+- **Resolved stars.** Which stars are drawn as points is set by the camera's limiting magnitude at the current distance and resolution. They are sampled on demand per LOD cell from the population's luminosity function and seeded, and their flux is subtracted from the diffuse component, so the total is unchanged as you zoom. Point-star brightnesses follow the luminosity function and are never identical.
+- **Tests.** One closure test per budget (stellar and gas mass across a merger; absorbed equals re-emitted energy per galaxy; ionising photons to line flux; resolved plus diffuse equals the total at every LOD level; PSF and detector flux-preserving) runs in the unit suite. The current renderer's violations are audited and listed under each track's step before that track starts.
+
 ## (a) Universe and scene
 
 ### Nodes
@@ -280,12 +290,15 @@ The owner decided on 2026-12-11 that the whole migration, including track U, com
 
 ### How steps are executed
 
-1. **One branch and worktree per step**, named `arch/<step>`, branched from `feat/s0-photometric-splats`. WIP is committed there.
-2. **Fast-forward on pass only.** The feature branch fast-forwards only when the step passes its gate. The owner's live view (:5173) serves the feature worktree, so it never breaks mid-refactor.
+Since J1 the renderer lives in Rosse, package `photoreal/`, on the long-lived branch `feat/photoreal-splats`. The `P/` and `W/` paths above map to `photoreal/src/photometric` and `photoreal/src/shaders/photometric` there. Galaxy-JEPA keeps the golden harness and the Python twin. Every push to `feat/photoreal-splats` deploys GitHub Pages, which is the owner's live view.
+
+1. **One branch and worktree per step**, named `arch/<step>`, branched in Rosse from `feat/photoreal-splats`. WIP is committed there.
+2. **Fast-forward on pass only.** `feat/photoreal-splats` fast-forwards only when the step passes its gate, then is pushed (never force-pushed, never to `main`). Each push deploys the owner's live view, so it never breaks mid-refactor.
 3. **Update the Status column on every merge.** This table is the handoff for Claude, Codex and Gemini.
 4. **J1–J4 preserve behaviour strictly.** No fixes, including the known-wrong artefact ordering. A failing test is never skipped. It is fixed, or retired with a stated reason in the commit.
 5. **Track steps declare their intended changes up front.** Each one says which golden scenes and taps must stay identical and which are meant to move. Re-anchoring the goldens happens only after someone has looked at a diff contact sheet.
 6. **GPU work is serial** through the lock at `datasets/splat_realism_bench/.gpu.lock`.
+7. **Golden gate.** Run `golden.py check --web-root <Rosse worktree>/photoreal [--entry headless]` on the committed step branch, through both entries. The check applies the flake rule itself. A tolerance FAIL on a racy scene (one marked `racy` in `configs/golden_tolerances.json`) counts only if it reproduces in 2 of 3 captures, and only those scenes are re-captured. Any other FAIL, input drift, or change on a scene whose reruns were bit-identical fails at once.
 
 ### Serial joints
 
@@ -295,7 +308,7 @@ These come first. Their purpose is to make everything after them parallel.
 |---|---|---|---|
 | J0 | Golden harness covering isolated, barred, elliptical and irregular galaxies, merger stages, star, artefacts, lensing, sky layers, S3–S5 close range, S6 frames, and each survey. Captures the `raster`, `scene` and **display** taps with exposure pinned. Records the rerun variance and the current test baseline (tsc, WGSL, vitest, pytest splats, Playwright parity). | Tolerances come from the measured variance | in progress |
 | J1 | `RendererSession` + headless entry. The readback also carries pixel scale and flux unit (additive only). | Goldens unchanged | done 2026-12-11: Rosse `feat/photoreal-splats` @ `2a2c407`; goldens pass via app and headless entry (`golden.py check --web-root <Rosse>/photoreal [--entry headless]`) |
-| J2 | `P/renderer.ts` → pass graph, with no behaviour change | Goldens unchanged; perf within noise | todo |
+| J2 | `P/renderer.ts` → pass graph, with no behaviour change | Goldens unchanged; perf within noise | done 2026-12-12: Rosse `feat/photoreal-splats` @ `d6a2d8e`; goldens pass via app and headless entry under the flake rule (no FAIL, no change on a bit-identical scene); perf within noise |
 | J3 | Split `W/sky-and-lensing.wgsl` into stage passes with taps, keeping the current ordering. Check that each sampled or blended rgba32float intermediate is legal on core WebGPU; use an optional feature or another format if not. | Display within tolerance | todo |
 | J4 | Config codegen; ABI v2 (u32 meta word: frame id, emitter family, component, level, flags; wider index). The Python twin and `parity_v1` fixtures are regenerated for ABI v2 in the same step. | Goldens unchanged; drift test and parity pass | todo |
 | C | **Contracts commit.** Interfaces only, no behaviour: `GalaxySpec`, the Deformation interface, `TelescopePreset`, the point-source buffer, stage tap names, and the frame-table entry (with the hi/lo camera). The tracks share `spectra.ts`, the star emission path and the emitters, so these interfaces land once, serially, before the tracks fan out. | Goldens unchanged | todo |
@@ -335,6 +348,24 @@ After C, four tracks run in separate worktrees. They merge into the feature bran
 - U3: clipmap volume.
 - U4: star-system node.
 - U5: group and cluster nodes.
+
+### Backlog coverage (2026-12-12)
+
+`docs/USER_ISSUES.md` lists 134 items raised across this session, the Codex and Antigravity sessions and the critic. It flagged 44 with no step. Each now has one. Ids refer to that file.
+
+- **G, element realism.** G6 gives each component its own physical model, reference cells in the critic matrix and closure tests. The components are bulge and nucleus (A4), bar, arms, the disc, outer disc and edge-on vertical structure, ellipticals, the HII hierarchy (H1, with sizes drawn from the observed HII luminosity function rather than identical dots) and dust lanes as volumetric structure (D1). G6 also covers the physical relations between components and detail that keeps increasing with zoom. It starts after G2, one component per worktree.
+- **G4 + U4, star count (S1).** Resolved stars are set by limiting magnitude, with flux conservation, as in the Conservation section. The gate counts stars against HST and JWST images of resolved nearby galaxies at matched distance.
+- **G3, dynamics (M4).** `interacting` means collisionless N-halo orbits with the deformation map. Gas follows its disc's deformation plus shock and compression terms. A full N-body with hydrodynamic gas stays out (Risk 2); it can come back later as an offline producer feeding the same deformation contract.
+- **S5, energy balance and reactive lighting (D5, GS-12).** The probe cache from amendment (a) is built: absorbed starlight per volume cell gives the dust temperature and IR emission (Conservation, Energy). S5 follows S1.
+- **S4, extended:** CO and cold-dust tracers (W5) and radio interferometer beams (C8).
+- **O5, extended.** It also retires `tools/realism_loop/forward_model.py` (P3): once the GPU stack matches it on the `scene` tap, the loop builds survey stamps from the GPU `calibrated` tap and the Python model is deleted. It also adds FITS export with masks (C7) and field-population calibration against galaxy number counts and stellar counts by galactic latitude (N3, S11).
+- **O6, lensing (R4).** Lensing deflects the actual scene's radiance on a lens plane from a physical mass model; the display-space remap and the ghost halo are deleted. O6 follows O2.
+- **U6, Milky Way foreground (S10).** The foreground is a scene-tree node with physical star counts by latitude, shown only when the camera's context implies it. There are no decorative giant stars.
+- **A, extended:** flight and camera feel (U2), slider behaviour (I2, I3) and mobile controls.
+- **P, performance (new track, F1, GS-08).** P1 sets per-scene frame budgets (orbit, fly, deep zoom, mobile) and a profiling harness. P2 finds the root causes of the blocky LOD patches (U4; check tile-list overflow first, as for the J0 golden races) and of banding at grazing angles (U5). Performance never changes a golden without a declared change. P starts after J2, in parallel with everything else.
+- **Out of scope for photoreal:** porting the physics back to the ink look (R6), recorded for later.
+
+Decisions on the recorded contradictions: realism comes first and the P track protects frame rate with budgets; the Milky Way foreground stays, but physically counted and context-gated; the C4 LeJEPA judge is one coarse judge among several, not the main one.
 
 ### Where known failures land
 
