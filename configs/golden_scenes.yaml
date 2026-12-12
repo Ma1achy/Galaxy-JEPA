@@ -12,15 +12,14 @@
 # exposure off), applied after the preset's obs patch and before the scene's own `obs`.
 
 # Capture id under datasets/splat_realism_bench/golden/ that `make golden` diffs against.
-# Re-anchored 2026-12-12 at Rosse feat/photoreal-splats 268ed1ae837a45abfce413412cfcddf6f4233396
-# (photoreal/ clean, web input sha256 6c2d9851...; Chrome 158, Apple metal-3), after the declared
-# lossless tile-overflow change (P2, 268ed1a) landed against the previous anchor 3f166a2c6d50: only
-# survey_sdss, s6_frame12/24/36, antennae_early/late and mice_late changed; 19 scenes IDENTICAL.
-# P2 removed the per-tile overflow race: two independent captures of 268ed1a are bit-identical in all
-# 26 scenes, including the formerly racy ones. Earlier history: 3f166a2c6d50 (merger unification
-# 8fb8985 + Milky Way removal 3f166a2), a6241680742d. The capture is machine-local and gitignored;
-# on another machine recapture it and rerun `golden.py variance`.
-anchor: 268ed1ae837a
+# Re-anchored 2026-12-12 at Rosse feat/photoreal-splats e5b3a1ac8db1648e823aca01efd64d736e0734bf
+# (photoreal/ clean; Chrome 158, Apple metal-3), after the declared global physical PSF change (O2,
+# eb69d65 + e5b3a1a) landed against the previous anchor 268ed1ae837a: raster and scene taps IDENTICAL
+# in all 26 scenes, every display tap changed (optics now convolve the full linear scene once with
+# unit-integral per-band kernels). Earlier: 268ed1ae837a (P2 lossless overflow; two captures
+# bit-identical in all 26 scenes), 3f166a2c6d50, a6241680742d. The capture is machine-local and
+# gitignored; on another machine recapture it and rerun `golden.py variance`.
+anchor: e5b3a1ac8db1
 resolution: 512
 # Display frames rendered before each readback. The LOD hierarchy and camera starfield fill in
 # progressively over display frames (time-budgeted), so after the batch renderer's default 3
