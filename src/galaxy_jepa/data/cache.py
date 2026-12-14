@@ -644,12 +644,19 @@ class TensorCache:
         self.index = index
         self._row_of: dict[int, int] = {oid: r for r, oid in enumerate(index.object_ids)}
         self._scalars: np.ndarray | None = None
-        self.data: np.ndarray = np.memmap(
-            self.cache_dir / _DATA_FILE,
-            dtype=np.dtype(index.dtype),
-            mode="r",
-            shape=(index.n, *index.shape),
-        )
+        self._data: np.ndarray | None = None
+
+    @property
+    def data(self) -> np.ndarray:
+        """Lazy read-only memmap over ``stamps.f16``, opened on first pixel access."""
+        if self._data is None:
+            self._data = np.memmap(
+                self.cache_dir / _DATA_FILE,
+                dtype=np.dtype(self.index.dtype),
+                mode="r",
+                shape=(self.index.n, *self.index.shape),
+            )
+        return self._data
 
     def __len__(self) -> int:
         return self.index.n
