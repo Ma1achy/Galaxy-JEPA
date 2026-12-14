@@ -42,7 +42,8 @@ EXP_V1_ENCODERS: dict[str, str] = {
 }
 
 SHARED_PINS = {
-    "E4": "runs/ladder_v2/shared/p1_untrained_bank.json",
+    "E4_full": "runs/exp_v1/phase6_ladder/shared/p1_untrained_bank_full.json",
+    "E4_cond": "runs/exp_v1/phase6_ladder/shared/p1_untrained_bank_conditional.json",
     "E7": "runs/ladder_v2/a1/r_untrained_seeds.npz",
 }
 
@@ -552,7 +553,8 @@ def main() -> None:
 
     M.ENCODERS.clear()
     M.ENCODERS.update(EXP_V1_ENCODERS)
-    M.COMMON_ENV["LADDER_UNTRAINED_BANK"] = SHARED_PINS["E4"]
+    M.COMMON_ENV["LADDER_UNTRAINED_BANK"] = SHARED_PINS["E4_full"]
+    M.COMMON_ENV["LADDER_CONDITIONAL_UNTRAINED_BANK"] = SHARED_PINS["E4_cond"]
 
     b = Phase6Builder(args.root)
     full_encs = [x.strip() for x in args.full_encoders.split(",") if x.strip()]

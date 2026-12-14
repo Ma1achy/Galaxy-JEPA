@@ -24,6 +24,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import os
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
@@ -142,9 +143,12 @@ def _load_untrained_bank(
     """
     if config.existence_method != nulls_mod.EXISTENCE_UNTRAINED_Z:
         return None
+    cond_bank = config.conditional_untrained_bank_path or os.environ.get(
+        "LADDER_CONDITIONAL_UNTRAINED_BANK"
+    )
     bank_path_str = (
-        config.conditional_untrained_bank_path
-        if population == "conditional" and config.conditional_untrained_bank_path
+        cond_bank
+        if population == "conditional" and cond_bank
         else config.untrained_bank_path
     )
     if not bank_path_str:
