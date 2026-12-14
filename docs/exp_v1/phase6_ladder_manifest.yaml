@@ -51,7 +51,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -78,7 +78,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aligned_c2.py: 029adeb522a3026603e36f7bf9187e3e9ae39c8a
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -113,7 +113,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aligned_c2.py: 029adeb522a3026603e36f7bf9187e3e9ae39c8a
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -151,7 +151,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -178,7 +178,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -208,7 +208,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -245,7 +245,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -281,7 +281,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -318,7 +318,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -360,7 +360,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -399,7 +399,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -437,7 +437,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -471,7 +471,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -506,7 +506,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -541,7 +541,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -577,7 +577,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -616,7 +616,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -652,7 +652,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -689,7 +689,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -727,7 +727,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -767,7 +767,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -804,7 +804,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -841,7 +841,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -880,7 +880,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -920,7 +920,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -960,7 +960,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -1002,7 +1002,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -1051,7 +1051,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -1100,7 +1100,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -1147,7 +1147,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -1195,7 +1195,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -1239,7 +1239,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1274,7 +1274,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1312,7 +1312,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa3a_pose.py: 95904aef99b459a39dea8f7f475238aeda7d0b62
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1352,7 +1352,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa3a_pose.py: 95904aef99b459a39dea8f7f475238aeda7d0b62
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1400,7 +1400,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa3b_pose_average.py: 74c2cdd0a2927c62a0a557dfa8e4e178d5466c02
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1455,7 +1455,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa3b_pose_average.py: 74c2cdd0a2927c62a0a557dfa8e4e178d5466c02
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1510,7 +1510,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aa3b_pose_average.py: 74c2cdd0a2927c62a0a557dfa8e4e178d5466c02
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -1553,7 +1553,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -1585,7 +1585,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -1629,7 +1629,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1673,7 +1673,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1717,7 +1717,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1761,7 +1761,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1805,7 +1805,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1847,7 +1847,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1889,7 +1889,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1931,7 +1931,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -1973,7 +1973,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -2015,7 +2015,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -2057,7 +2057,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -2099,7 +2099,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -2141,7 +2141,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -2182,7 +2182,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -2226,7 +2226,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -2274,7 +2274,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -2322,7 +2322,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -2370,7 +2370,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -2418,7 +2418,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -2466,7 +2466,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -2507,7 +2507,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -2549,7 +2549,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -2591,7 +2591,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -2629,7 +2629,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aligned_c2.py: 029adeb522a3026603e36f7bf9187e3e9ae39c8a
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -2664,7 +2664,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aligned_c2.py: 029adeb522a3026603e36f7bf9187e3e9ae39c8a
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -2699,7 +2699,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c4_lejepa_d4/encoder.pt: b7f041be44c1a8e2ad95eaa7401fff80046d3ad4
     artifacts/aligned_c2.py: 029adeb522a3026603e36f7bf9187e3e9ae39c8a
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -2726,7 +2726,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -2757,7 +2757,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -2784,7 +2784,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -2814,7 +2814,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -2851,7 +2851,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -2887,7 +2887,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -2924,7 +2924,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -2961,7 +2961,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -2996,7 +2996,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -3031,7 +3031,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -3063,7 +3063,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -3095,7 +3095,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -3139,7 +3139,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3183,7 +3183,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3227,7 +3227,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3271,7 +3271,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3315,7 +3315,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3357,7 +3357,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3399,7 +3399,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3441,7 +3441,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3483,7 +3483,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3525,7 +3525,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3567,7 +3567,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3609,7 +3609,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3651,7 +3651,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -3692,7 +3692,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -3736,7 +3736,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -3784,7 +3784,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -3832,7 +3832,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -3880,7 +3880,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -3928,7 +3928,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -3976,7 +3976,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -4017,7 +4017,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -4059,7 +4059,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -4101,7 +4101,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/b1_beta0/encoder.pt: b03c4dc2d60d057b9dad4637c0c6de446926a1d8
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -4131,7 +4131,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -4162,7 +4162,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -4189,7 +4189,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -4219,7 +4219,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -4256,7 +4256,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -4292,7 +4292,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -4329,7 +4329,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -4366,7 +4366,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -4401,7 +4401,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -4436,7 +4436,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -4468,7 +4468,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -4500,7 +4500,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -4544,7 +4544,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4588,7 +4588,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4632,7 +4632,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4676,7 +4676,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4720,7 +4720,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4762,7 +4762,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4804,7 +4804,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4846,7 +4846,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4888,7 +4888,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4930,7 +4930,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -4972,7 +4972,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -5014,7 +5014,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -5056,7 +5056,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -5097,7 +5097,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -5141,7 +5141,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -5189,7 +5189,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -5237,7 +5237,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -5285,7 +5285,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -5333,7 +5333,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -5381,7 +5381,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -5422,7 +5422,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -5464,7 +5464,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -5506,7 +5506,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c1_ijepa_d4/encoder.pt: 6cbc91249dfaaaeec2b4bf87bcf056a4e0311663
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -5536,7 +5536,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -5567,7 +5567,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -5594,7 +5594,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -5624,7 +5624,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -5661,7 +5661,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -5697,7 +5697,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -5734,7 +5734,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -5771,7 +5771,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -5806,7 +5806,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -5841,7 +5841,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -5873,7 +5873,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -5905,7 +5905,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -5949,7 +5949,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -5993,7 +5993,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6037,7 +6037,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6081,7 +6081,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6125,7 +6125,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6167,7 +6167,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6209,7 +6209,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6251,7 +6251,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6293,7 +6293,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6335,7 +6335,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6377,7 +6377,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6419,7 +6419,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6461,7 +6461,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -6502,7 +6502,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -6546,7 +6546,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -6594,7 +6594,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -6642,7 +6642,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -6690,7 +6690,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -6738,7 +6738,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -6786,7 +6786,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -6827,7 +6827,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -6869,7 +6869,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -6911,7 +6911,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c2_moco_d4/encoder.pt: 954e977c4099262961d39737c423d5dcf4b98a9d
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -6941,7 +6941,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -6972,7 +6972,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -6999,7 +6999,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -7029,7 +7029,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -7066,7 +7066,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -7102,7 +7102,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -7139,7 +7139,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -7176,7 +7176,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
     artifacts/j4_spread_controls.py: de65785469401de2a480dfdea227a5f3f3ddd14a
@@ -7211,7 +7211,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -7246,7 +7246,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/aa1_label_efficiency.py: 04d0eb19b04ac0fcbc6be6b2dfc8282347cca754
     artifacts/f0_preconditions.py: b5491b4f50f4630258928fdf0a32ec1b36a0cdf5
@@ -7278,7 +7278,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     runs/ladder_v2/shared/p1_untrained_bank.json: 7a8efc748b4a65391abd4fc98c35214e5dc53c8f
     runs/ladder_v2/a1/r_untrained_seeds.npz: 9921e585354c668985be6cd80cc52f54fa21dd7a
@@ -7310,7 +7310,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -7354,7 +7354,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7398,7 +7398,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7442,7 +7442,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7486,7 +7486,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7530,7 +7530,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7572,7 +7572,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7614,7 +7614,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7656,7 +7656,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7698,7 +7698,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7740,7 +7740,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7782,7 +7782,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7824,7 +7824,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7866,7 +7866,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_sae.py: a0436325f756e2652f82b0a18ce9421157ad9a69
@@ -7907,7 +7907,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -7951,7 +7951,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -7999,7 +7999,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -8047,7 +8047,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -8095,7 +8095,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -8143,7 +8143,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_circuits.py: b2f6d5f0f89d56490c2ebe7d5f4e2fd963526445
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
@@ -8191,7 +8191,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -8232,7 +8232,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -8274,7 +8274,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
@@ -8316,7 +8316,7 @@ entries:
     configs/pretrain.yaml: 13c483b63a3e07b19a3a8f5a1ac7fc7a9b2ab1d0
     configs/probe.yaml: c0ddb4e322b70e90adfaf6b2d7760ba42003d28b
     configs/effect_floor.json: e6b8b8ab7f0f0a9fea733a5d7d68135098b43cd1
-    src/galaxy_jepa/**.py: dfa726750b1d2d89959e507433ebd73992460878
+    src/galaxy_jepa/**.py: 03e653555356d7bd104c85186c184c6d96746771
     runs/exp_v1/c3_mae_d4/encoder.pt: b61a1456ac8a62d29b5bd3adaac43c5633a8f3d1
     artifacts/dd_core.py: 1694ba80f78168f15d7d83fbff925a8fafea328b
     artifacts/dd_part1.py: 9981cc744ff2115f5abb1bf95bc85837e74c8027
