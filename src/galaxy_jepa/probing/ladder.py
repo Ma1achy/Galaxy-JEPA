@@ -21,6 +21,7 @@ pre-registered audit trail) and a named ``mechanism``.
 
 from __future__ import annotations
 
+import concurrent.futures
 import dataclasses
 import hashlib
 import json
@@ -771,13 +772,18 @@ def run_ladder(
     features = labels.features
     n_tests = config.n_primary_tests if config.n_primary_tests is not None else len(features)
 
+    workers = max(1, int(os.environ.get("LADDER_WORKERS", "1")))
+
     # Phase 1: per-feature linear probe + direction + the 3C battery.
-    directions: dict[str, ConceptDirection] = {}
-    real_aucs: dict[str, float] = {}
-    real_ses: dict[str, float] = {}
-    counts: dict[str, tuple[int, int, int, int]] = {}
-    feature_controls: dict[str, ctl.FeatureControls] = {}
-    for i, feature in enumerate(features):
+    def _phase1_one(item: tuple[int, str]) -> tuple[
+        str,
+        float,
+        float,
+        tuple[int, int, int, int],
+        ConceptDirection | None,
+        ctl.FeatureControls,
+    ]:
+        i, feature = item
         auc, se, direction, tr_emb, te_emb = _linear_probe(
             feature,
             controls,
@@ -788,19 +794,13 @@ def run_ladder(
             seed=config.seed,
             n_boot=config.n_boot,
         )
-        real_aucs[feature] = auc
-        real_ses[feature] = se
-        # N and positives per bucket, because an R4 on 160 positives and an R4 on 9,019 are
-        # different findings and nothing downstream could tell them apart otherwise.
-        counts[feature] = (
+        cnt = (
             int(len(tr_emb.y)),
             int(tr_emb.y.sum()),
             int(len(te_emb.y)),
             int(te_emb.y.sum()),
         )
-        if direction is not None:
-            directions[feature] = direction
-        feature_controls[feature] = ctl.build_feature_controls(
+        fc = ctl.build_feature_controls(
             feature,
             real_auc=auc,
             train_ids=train_ids,
@@ -812,6 +812,27 @@ def run_ladder(
             n_draws=config.n_null_draws,
             seed=config.seed + i,
         )
+        return feature, auc, se, cnt, direction, fc
+
+    items = list(enumerate(features))
+    if workers > 1 and len(items) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            p1_results = list(pool.map(_phase1_one, items))
+    else:
+        p1_results = [_phase1_one(it) for it in items]
+
+    directions: dict[str, ConceptDirection] = {}
+    real_aucs: dict[str, float] = {}
+    real_ses: dict[str, float] = {}
+    counts: dict[str, tuple[int, int, int, int]] = {}
+    feature_controls: dict[str, ctl.FeatureControls] = {}
+    for feature, auc, se, cnt, direction, fc in p1_results:
+        real_aucs[feature] = auc
+        real_ses[feature] = se
+        counts[feature] = cnt
+        if direction is not None:
+            directions[feature] = direction
+        feature_controls[feature] = fc
 
     # Phase 2: family-corrected existence verdict (3B/2B) — the gate input.
     population = getattr(labels, "population", "full")
@@ -877,9 +898,14 @@ def run_ladder(
             cav_disagreement=cav_disagreement,
         )
     # C for every feature, once: both matched legs judge retention against it (D24, D25).
-    bars = {
-        f: _untrained_bar(controls, labels, f, train_ids, test_ids, config=config) for f in features
-    }
+    def _bar_one(f: str) -> tuple[str, float]:
+        return f, _untrained_bar(controls, labels, f, train_ids, test_ids, config=config)
+
+    if workers > 1 and len(features) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            bars = dict(pool.map(_bar_one, features))
+    else:
+        bars = dict(_bar_one(f) for f in features)
     entangled, pair_verdicts = _entangled_map(
         geometry,
         directions,
@@ -894,8 +920,7 @@ def run_ladder(
     )
 
     # Phases 4 & 5: per-feature rung.
-    verdicts: dict[str, RungVerdict] = {}
-    for feature in features:
+    def _phase45_one(feature: str) -> tuple[str, RungVerdict]:
         fc = feature_controls[feature]
         cleared, matched = _nuisance_clearance(
             feature,
@@ -909,7 +934,7 @@ def run_ladder(
             bar=bars[feature],
         )
         if existence[feature].exceeds_null and feature in directions:
-            verdicts[feature] = _passing_rung(
+            v = _passing_rung(
                 feature,
                 existence[feature],
                 fc,
@@ -919,7 +944,7 @@ def run_ladder(
                 config=config,
             )
         else:
-            verdicts[feature] = _failing_rung(
+            v = _failing_rung(
                 feature, fc, controls, labels, train_ids, test_ids, cleared, matched, config=config
             )
 
@@ -941,8 +966,8 @@ def run_ladder(
             n_tests=feat_n_tests,
             df=(len(bank[feature]) - 1) if bank is not None else None,
         )
-        verdicts[feature] = dataclasses.replace(
-            verdicts[feature],
+        return feature, dataclasses.replace(
+            v,
             n_train=n_tr,
             positives_train=pos_tr,
             n_test=n_te,
@@ -951,6 +976,12 @@ def run_ladder(
             resolvable_margin=margin,
             underpowered=nulls_mod.is_underpowered(margin),
         )
+
+    if workers > 1 and len(features) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            verdicts = dict(pool.map(_phase45_one, features))
+    else:
+        verdicts = dict(_phase45_one(f) for f in features)
 
     return LadderResult(
         verdicts=verdicts,

@@ -555,6 +555,7 @@ def main() -> None:
     M.ENCODERS.update(EXP_V1_ENCODERS)
     M.COMMON_ENV["LADDER_UNTRAINED_BANK"] = SHARED_PINS["E4_full"]
     M.COMMON_ENV["LADDER_CONDITIONAL_UNTRAINED_BANK"] = SHARED_PINS["E4_cond"]
+    M.COMMON_ENV["LADDER_WORKERS"] = "4"
 
     b = Phase6Builder(args.root)
     full_encs = [x.strip() for x in args.full_encoders.split(",") if x.strip()]
