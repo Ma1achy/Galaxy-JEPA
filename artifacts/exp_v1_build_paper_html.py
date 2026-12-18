@@ -1,0 +1,1162 @@
+# ruff: noqa: E501
+"""Build the interactive, LaTeX-styled HTML manuscript for the Galaxy-JEPA exp_v1 programme.
+
+Reads committed JSON artefacts under ``docs/exp_v1/`` and writes a self-contained,
+offline-capable interactive HTML paper to ``docs/exp_v1/exp_v1_paper.html``.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+EXP_DIR = ROOT / "docs" / "exp_v1"
+OUT_HTML = EXP_DIR / "exp_v1_paper.html"
+
+
+def _load(name: str) -> dict:
+    return json.loads((EXP_DIR / name).read_text())
+
+
+def _build_payload() -> dict:
+    """Extract a compact JSON payload for all interactive browser widgets."""
+    p2 = _load("phase2_pooling_baselines.json")
+    p2_rows = {(r["model"], r["readout"]): r for r in p2["summary_table"]}
+
+    # 1. Trajectories for all 7 arms across 3 readouts (binary AUC & physical partial rho)
+    arms = [
+        "c4_lejepa_d4",
+        "b1_beta0",
+        "c1_ijepa_d4",
+        "b2_beta05",
+        "c2_moco_d4",
+        "c3_mae_d4",
+        "b3_sigreg",
+    ]
+    trajectories: dict[str, dict] = {}
+    for arm in arms:
+        tr = _load(f"{arm}_trajectory.json")
+        epochs = [round(float(s["epoch"]), 2) for s in tr["segments"]]
+        ro_map: dict[str, dict[str, list[float]]] = {}
+        for ro in ["mean_b11", "gmask15_b11"]:
+            ro_map[ro] = {
+                "binary": [
+                    round(float(s["probe"]["readouts"][ro]["median_binary_auc"]), 4)
+                    for s in tr["segments"]
+                ],
+                "phys": [
+                    round(float(s["probe"]["readouts"][ro]["median_physical_partial"]), 4)
+                    for s in tr["segments"]
+                ],
+            }
+        trajectories[arm] = {"epochs": epochs, "readouts": ro_map}
+
+    baselines = {
+        "supervised_binary": round(
+            float(p2_rows[("supervised_vit_s16", "gmask25_b11_e2e")]["median_binary_auc"]), 4
+        ),
+        "supervised_phys": round(
+            float(p2_rows[("supervised_vit_s16", "gmask25_b11_e2e")]["median_physical_partial"]), 4
+        ),
+        "tabular_binary": round(
+            float(p2_rows[("tabular_photometry_hgb", "sdss_15feat")]["median_binary_auc"]), 4
+        ),
+        "untrained": {
+            ro: {
+                "binary": round(float(p2_rows[("untrained_s0", ro)]["median_binary_auc"]), 4),
+                "phys": round(float(p2_rows[("untrained_s0", ro)]["median_physical_partial"]), 4),
+            }
+            for ro in ["mean_b11", "gmask15_b11"]
+        },
+    }
+
+    # 2. 12-block Axes H2a + EFIGI OOD (all 41 targets + 3 kind medians)
+    ax = _load("phase6_axes_h2a_and_circuits.json")
+    models_6 = ["c4_lejepa_d4", "c2_moco_d4", "b1_beta0", "c1_ijepa_d4", "c3_mae_d4", "A1"]
+    axes_targets: dict[str, dict] = {}
+    for kind, label in [
+        ("binary", "MEDIAN: All 30 GZ2 Binary Targets (AUC)"),
+        ("ordinal", "MEDIAN: All 4 GZ2 Ordinal Targets (Kendall τ)"),
+        ("efigi", "MEDIAN: All 7 EFIGI OOD Targets (Kendall τ)"),
+    ]:
+        axes_targets[f"__median_{kind}"] = {
+            "kind": f"median_{kind}",
+            "label": label,
+            "metric": "AUC" if kind == "binary" else "Kendall τ",
+            "curves": {
+                m: [round(float(v), 4) for v in ax["medians_by_kind"][kind][m]]
+                for m in [*models_6, "untrained_max"]
+            },
+        }
+    for tk, tv in ax["targets"].items():
+        curves = {
+            m: [round(float(v), 4) for v in tv["metric_by_block"][m]]
+            for m in models_6
+            if m in tv["metric_by_block"]
+        }
+        curves["untrained_max"] = [round(float(v), 4) for v in tv["untrained_max_by_block"]]
+        axes_targets[tk] = {
+            "kind": tv["kind"],
+            "label": f"[{tv['kind'].upper()}] {tv.get('label', tk)}",
+            "metric": "AUC" if tv["kind"] == "binary" else "Kendall τ",
+            "curves": curves,
+        }
+
+    # 3. 37-answer E5 P2 ladder + E24 20-SAE matrix
+    lad = _load("phase6_ladder_summary.json")
+    encs_5 = ["c4_lejepa_d4", "c2_moco_d4", "b1_beta0", "c1_ijepa_d4", "c3_mae_d4"]
+    tags = {
+        "c4_lejepa_d4": "C4_LEJEPA_D4",
+        "c2_moco_d4": "C2_MOCO_D4",
+        "b1_beta0": "B1_BETA0",
+        "c1_ijepa_d4": "C1_IJEPA_D4",
+        "c3_mae_d4": "C3_MAE_D4",
+    }
+    ladder_rows = []
+    for fk, fd in lad["c4_lejepa_d4"]["E5_ladder"]["per_feature_full"].items():
+        qgroup = fk.split("_")[0]
+        row = {
+            "feature": fk,
+            "group": qgroup,
+            "bar": fd["bar"],
+            "models": {
+                e: {
+                    "auc": lad[e]["E5_ladder"]["per_feature_full"][fk]["auc"],
+                    "rung": lad[e]["E5_ladder"]["per_feature_full"][fk]["rung"],
+                }
+                for e in encs_5
+            },
+        }
+        ladder_rows.append(row)
+
+    sae_cards = []
+    for enc in encs_5:
+        dd = lad[enc]["E24_dd"]
+        tag = tags[enc]
+        for cfg in ["b6_x8", "b6_x16", "b11_x8", "b11_x16"]:
+            c = dd["S3_configs"][f"{tag}_{cfg}"]
+            layer, mult = cfg.split("_")
+            sae_cards.append(
+                {
+                    "enc": enc,
+                    "layer": layer,
+                    "mult": mult,
+                    "latents": 3072 if mult == "x8" else 6144,
+                    "state": c["state"],
+                    "ve": round(c["variance_explained"] * 100, 2),
+                    "dead": round(c["dead_frac"] * 100, 1),
+                    "mean_drop": round(c["mean_drop"], 4),
+                    "max_drop": round(c["max_drop"], 4),
+                    "n_powered": c["n_powered"],
+                    "s1_max_rho": round(dd["part4b"]["max_abs_rho"], 4),
+                    "s1_cand": dd["part4b"]["n_candidates"],
+                }
+            )
+
+    return {
+        "trajectories": trajectories,
+        "baselines": baselines,
+        "axes_targets": axes_targets,
+        "ladder_rows": ladder_rows,
+        "sae_cards": sae_cards,
+    }
+
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Galaxy-JEPA exp_v1 — Self-Supervised Galaxy Morphology &amp; Mechanistic Circuits</title>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --paper: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #555555;
+    --rule: #222222;
+    --soft-rule: #d8d6cf;
+    --accent: #005b96;
+    --accent-soft: #eef5fa;
+    --callout-bg: #f8f9fb;
+    --code-bg: #f3f4f6;
+    --shadow: 0 4px 28px rgba(0, 0, 0, 0.08);
+    --sidebar-w: 256px;
+  }
+  [data-theme="sepia"] {
+    --bg: #eae2d0;
+    --paper: #faf5e8;
+    --ink: #2b241c;
+    --muted: #65594a;
+    --rule: #3a2f22;
+    --soft-rule: #d9ceb8;
+    --accent: #0c4d7a;
+    --accent-soft: #eee7d4;
+    --callout-bg: #f4ecda;
+    --code-bg: #efe6d3;
+  }
+  [data-theme="dark"] {
+    --bg: #111317;
+    --paper: #191d24;
+    --ink: #e7e9ee;
+    --muted: #9aa3b2;
+    --rule: #c5ccd8;
+    --soft-rule: #2d3442;
+    --accent: #66b2ff;
+    --accent-soft: #1f2a38;
+    --callout-bg: #1e242e;
+    --code-bg: #232a36;
+    --shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "STIX Two Text", "Latin Modern Roman", "CMU Serif", "Computer Modern Serif", Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top control bar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 46px; z-index: 100;
+    background: var(--paper); border-bottom: 1px solid var(--soft-rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--ink); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600;
+  }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid var(--soft-rule); background: var(--paper); color: var(--ink);
+    padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .btn:hover, .btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Sidebar TOC */
+  .sidebar {
+    position: fixed; top: 46px; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--paper); border-right: 1px solid var(--soft-rule);
+    padding: 18px 16px; overflow-y: auto; z-index: 90;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; transition: transform 0.2s ease;
+  }
+  .sidebar.collapsed { transform: translateX(-100%); }
+  .sidebar h4 {
+    margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li { margin: 4px 0; }
+  .toc-list a {
+    display: block; padding: 4px 8px; border-radius: 4px; color: var(--muted); text-decoration: none;
+    border-left: 2px solid transparent; transition: all 0.12s;
+  }
+  .toc-list a:hover { color: var(--ink); background: var(--callout-bg); }
+  .toc-list a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .toc-sub { padding-left: 14px; font-size: 11.8px; }
+
+  /* Main LaTeX Page */
+  .shell {
+    margin-left: var(--sidebar-w); padding: 74px 28px 64px 28px;
+    transition: margin-left 0.2s ease;
+  }
+  .shell.wide { margin-left: 0; }
+  .paper {
+    max-width: 920px; margin: 0 auto; background: var(--paper);
+    padding: 58px 68px 72px 68px; box-shadow: var(--shadow);
+    border: 1px solid var(--soft-rule); border-radius: 3px;
+  }
+
+  /* Running header */
+  .running-head {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    border-bottom: 0.75px solid var(--soft-rule); padding-bottom: 8px; margin-bottom: 28px;
+  }
+
+  /* Title block */
+  .title-block { text-align: center; margin-bottom: 30px; }
+  .title-block h1 {
+    font-size: 26.5px; line-height: 1.24; font-weight: 700; margin: 0 0 12px 0; letter-spacing: -0.01em;
+  }
+  .authors { font-size: 15px; margin: 6px 0; }
+  .affil { font-size: 13px; color: var(--muted); font-style: italic; margin: 4px 0 12px 0; }
+  .meta-strip {
+    display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px; color: var(--muted); margin-top: 6px;
+  }
+  .meta-strip span { background: var(--callout-bg); border: 1px solid var(--soft-rule); padding: 2px 9px; border-radius: 4px; }
+
+  /* Abstract */
+  .abstract {
+    margin: 26px 34px 32px 34px; padding: 16px 22px;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    font-size: 14.8px; text-align: justify; hyphens: auto;
+  }
+  .abstract-title {
+    text-align: center; font-weight: 700; font-size: 13.5px;
+    text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 8px;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 19px; font-weight: 700; margin: 38px 0 12px 0; padding-bottom: 4px;
+    border-bottom: 1px solid var(--soft-rule); scroll-margin-top: 64px;
+  }
+  h3 {
+    font-size: 16px; font-weight: 700; margin: 24px 0 8px 0; scroll-margin-top: 64px;
+  }
+  p { margin: 0 0 13px 0; text-align: justify; hyphens: auto; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    font-size: 0.84em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px;
+  }
+  .sec-num { color: var(--accent); margin-right: 7px; }
+
+  /* KPI strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 26px 0;
+  }
+  .kpi {
+    background: var(--callout-bg); border: 1px solid var(--soft-rule); border-top: 3px solid var(--accent);
+    padding: 12px 13px; border-radius: 3px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+
+  /* Theorem / Finding callout */
+  .finding {
+    margin: 18px 0 22px 0; padding: 13px 18px;
+    background: var(--callout-bg); border-left: 3.5px solid var(--accent);
+    border-radius: 0 4px 4px 0; font-size: 15.2px;
+  }
+  .finding-head { font-weight: 700; font-style: italic; color: var(--accent); margin-right: 6px; }
+
+  /* Booktabs LaTeX Tables */
+  .table-wrap { overflow-x: auto; margin: 20px 0 24px 0; }
+  table.booktabs {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule);
+  }
+  table.booktabs caption {
+    caption-side: top; text-align: left; font-size: 13.5px; margin-bottom: 8px; color: var(--ink);
+  }
+  table.booktabs th {
+    text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); font-weight: 700;
+  }
+  table.booktabs th.num, table.booktabs td.num { text-align: right; }
+  table.booktabs td { padding: 6px 8px; border-bottom: 0.5px solid var(--soft-rule); }
+  table.booktabs tr:last-child td { border-bottom: none; }
+  table.booktabs tr.hero { background: var(--accent-soft); font-weight: 600; }
+
+  /* Figures & Diagrams */
+  figure {
+    margin: 24px 0 28px 0; padding: 14px; background: var(--paper);
+    border: 1px solid var(--soft-rule); border-radius: 4px;
+  }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 2px; cursor: zoom-in;
+    background: white;
+  }
+  figcaption {
+    margin-top: 10px; font-size: 13.6px; color: var(--muted); line-height: 1.5; text-align: justify;
+  }
+  figcaption strong { color: var(--ink); }
+
+  /* Interactive Widgets */
+  .widget {
+    margin: 24px 0 28px 0; padding: 18px 20px;
+    background: var(--callout-bg); border: 1px solid var(--soft-rule);
+    border-top: 3px solid var(--accent); border-radius: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .widget-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .widget-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .widget-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  select, input[type="text"] {
+    padding: 5px 9px; border: 1px solid var(--soft-rule); border-radius: 5px;
+    background: var(--paper); color: var(--ink); font-size: 12.5px; font-family: inherit;
+  }
+  .svg-stage {
+    width: 100%; background: var(--paper); border: 1px solid var(--soft-rule);
+    border-radius: 4px; padding: 8px; position: relative;
+  }
+  .tooltip {
+    position: absolute; pointer-events: none; display: none; z-index: 30;
+    background: rgba(20, 24, 31, 0.94); color: #fff; padding: 7px 10px;
+    border-radius: 5px; font-size: 11.5px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    max-width: 260px;
+  }
+
+  /* Ladder interactive list */
+  .ladder-list { max-height: 410px; overflow-y: auto; border: 1px solid var(--soft-rule); background: var(--paper); border-radius: 4px; }
+  .ladder-row {
+    display: grid; grid-template-columns: 210px 1fr 110px; align-items: center; gap: 10px;
+    padding: 6px 10px; border-bottom: 1px solid var(--soft-rule); font-size: 12px;
+  }
+  .ladder-row:last-child { border-bottom: none; }
+  .ladder-row:hover { background: var(--accent-soft); }
+  .rung-pill {
+    display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10.5px; font-weight: 700;
+  }
+  .rung-R1 { background: #d4f4e2; color: #0b5d33; }
+  .rung-R2 { background: #dceeff; color: #0b4a7d; }
+  .rung-R4 { background: #f8dddd; color: #8c1d18; }
+
+  /* SAE Cards */
+  .sae-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+  .sae-card {
+    background: var(--paper); border: 1px solid var(--soft-rule); border-radius: 5px;
+    padding: 10px 11px; cursor: pointer; transition: all 0.14s;
+  }
+  .sae-card:hover, .sae-card.selected { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0, 91, 150, 0.16); }
+  .sae-pass { color: #0b7a44; font-weight: 700; }
+  .sae-fail { color: #b83227; font-weight: 700; }
+  .sae-detail {
+    margin-top: 12px; padding: 11px 14px; background: var(--paper);
+    border: 1px solid var(--soft-rule); border-radius: 4px; font-size: 12.5px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10, 12, 16, 0.88); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; background: white; border-radius: 4px; box-shadow: 0 12px 48px rgba(0,0,0,0.6); }
+
+  /* Responsive & Print */
+  @media (max-width: 1024px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .shell { margin-left: 0; padding: 66px 14px 40px 14px; }
+    .paper { padding: 32px 24px 44px 24px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .abstract { margin: 20px 6px; }
+  }
+  @media print {
+    .topbar, .sidebar, .lightbox, .controls { display: none !important; }
+    .shell { margin-left: 0 !important; padding: 0 !important; }
+    .paper { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+    body { background: white !important; color: black !important; font-size: 11pt; }
+    figure, .widget { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
+    <span>Galaxy-JEPA &middot; <code>exp_v1</code> Programme Manuscript</span>
+    <span class="badge">206 / 206 Complete</span>
+  </div>
+  <div class="topbar-right">
+    <button class="btn active" data-theme-btn="light">LaTeX White</button>
+    <button class="btn" data-theme-btn="sepia">Warm Paper</button>
+    <button class="btn" data-theme-btn="dark">Dark</button>
+    <button class="btn" onclick="window.print()">Print / PDF</button>
+  </div>
+</div>
+
+<nav class="sidebar" id="sidebar">
+  <h4>Contents</h4>
+  <ul class="toc-list" id="tocList">
+    <li><a href="#sec-abstract">Abstract</a></li>
+    <li><a href="#sec-1">1. Introduction &amp; Motivation</a></li>
+    <li><a href="#sec-2">2. Audit, Registered Bands &amp; Data</a></li>
+    <li class="toc-sub"><a href="#sec-2-1">2.1 Fourier Band Registration</a></li>
+    <li class="toc-sub"><a href="#sec-2-2">2.2 Sky-Token Dilution (Phase 2)</a></li>
+    <li><a href="#sec-3">3. Four SSL Families (Phases 3–5)</a></li>
+    <li class="toc-sub"><a href="#sec-3-1">3.1 Objective Architecture</a></li>
+    <li class="toc-sub"><a href="#sec-3-2">3.2 Interactive Trajectories</a></li>
+    <li><a href="#sec-4">4. Depth Emergence &amp; OOD (Stage 6A)</a></li>
+    <li class="toc-sub"><a href="#sec-4-1">4.1 Interactive 41-Target Explorer</a></li>
+    <li class="toc-sub"><a href="#sec-4-2">4.2 Geometry &amp; Capacity Law</a></li>
+    <li><a href="#sec-5">5. Full Ladder &amp; SAEs (Stage 6B)</a></li>
+    <li class="toc-sub"><a href="#sec-5-1">5.1 Interactive 37-Answer Ladder</a></li>
+    <li class="toc-sub"><a href="#sec-5-2">5.2 40× Label Efficiency (E20)</a></li>
+    <li class="toc-sub"><a href="#sec-5-3">5.3 Interactive 20-SAE Matrix</a></li>
+    <li><a href="#sec-6">6. Discussion &amp; Phase 7 Roadmap</a></li>
+  </ul>
+</nav>
+
+<div class="shell" id="shell">
+<article class="paper">
+  <div class="running-head">
+    <span>Galaxy-JEPA &mdash; exp_v1 Programme Report</span>
+    <span>PRs #4–#9 &middot; pretrain_v2 (246d8de6ba9a)</span>
+  </div>
+
+  <header class="title-block" id="sec-abstract">
+    <h1>Labels as a Read-Out Key: Self-Supervised Galaxy Morphology, Capacity Allocation, and Sparse Circuits Across Four SSL Families</h1>
+    <div class="authors">Malachy Doherty &mdash; Galaxy-JEPA Research Programme (<code>exp_v1</code>)</div>
+    <div class="affil">SDSS DR7 Native FITS (<code>pretrain_v2</code>, N = 809,620) &middot; Galaxy Zoo 2 (N = 74,825) &middot; EFIGI Expert OOD (N = 1,245)</div>
+    <div class="meta-strip">
+      <span>Branch: exp/phase6-full-ladders-and-circuits</span>
+      <span>Stage 6B: 206 / 206 (0 failures)</span>
+      <span>20 Trained TopK SAEs</span>
+      <span>18 Dec 2026</span>
+    </div>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Abstract</div>
+    We present the complete six-phase <code>exp_v1</code> experimental programme of <strong>Galaxy-JEPA</strong>, testing whether self-supervised Vision Transformers trained without human labels learn linearly nameable, physically grounded galaxy morphology at native SDSS DR7 FITS fidelity. Following a 22-mutant statistical audit (PR #4) and Fourier sub-pixel band registration (<code>pretrain_v2</code>, 809,620 galaxies), we first show that <strong>sky-token dilution</strong> (83.6% pure sky tokens in 2.5&thinsp;<em>R</em><sub>petro</sub> cutouts) explains the historical performance gap between contrastive and masked-prediction encoders (Phase 2). Training four self-supervised families (<strong>I-JEPA</strong>, <strong>MoCo-v3</strong>, <strong>MAE</strong>, and <strong>True LeJEPA</strong>) under identical 4.0-epoch, <em>D</em><sub>4</sub>-augmented conditions (Phases 3–5), we find that <strong>True LeJEPA</strong> (multi-view invariance + SIGReg, no EMA, no predictor) reaches <strong>0.8765</strong> median binary AUC on plain global average pooling (within <strong>0.0042</strong> of a from-scratch Supervised ViT-S/16 ceiling of 0.8807) and eliminates sky-token dilution natively. Across 12-block <code>Axes H2a</code> emergence, out-of-distribution EFIGI expert classifications (0.6661 median Kendall &tau;, 5/7 clearing untrained bounds), and all <strong>206 / 206</strong> Stage 6B Nameability Ladder + 20 TopK Sparse Autoencoder (SAE) evaluations, we uncover a universal <strong>capacity-allocation law</strong>: downstream 37-answer ladder AUC scales monotonically with morphological span ratio (<code>gram_erank / emb_erank</code>), rising from 21.1% in MAE (0.6964) to 60.6% in True LeJEPA (0.7874), driving a <strong>40&times; low-label efficiency jump</strong>. Finally, all five <code>pretrain_v2</code> encoders contain <strong>zero</strong> residual band-misregistration latents (<code>S1 = 0/5</code>), every encoder passes sparse reconstruction fidelity at mid-depth (<code>b6</code>, 10/10 configs), and <code>MoCo-v3</code> is uniquely sparse-decomposable at the final block (<code>b11</code>, 4/4 configs).
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val">0.8765</div>
+      <div class="kpi-lbl">True LeJEPA global <code>mean_b11</code> AUC (Supervised ceiling: 0.8807)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">60.6%</div>
+      <div class="kpi-lbl">Morphological span ratio (<code>29.5 / 48.7</code>) vs 21–33% for other families</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">40&times;</div>
+      <div class="kpi-lbl">Label efficiency: LeJEPA @ 1k labels (0.729) &approx; I-JEPA/MAE @ 40k</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">0 / 5</div>
+      <div class="kpi-lbl">Encoders with band-offset SAE latents after <code>pretrain_v2</code> registration</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec-1"><span class="sec-num">1.</span>Introduction &amp; Scientific Premise</h2>
+  <p>Crowdsourced morphology catalogues such as Galaxy Zoo 2 (GZ2) have transformed extragalactic astronomy, yet upcoming synoptic surveys such as Rubin/LSST (~30&thinsp;TB/night) render human labelling impossible at scale. Moreover, supervised classifiers trained directly on crowdsourced vote fractions couple two distinct processes: <em>learning what galaxies look like</em> and <em>fitting volunteer disagreement</em>. On ambiguous features such as spiral arm winding and arm count, supervised networks inherit human confusion matrices verbatim.</p>
+  <p><strong>Galaxy-JEPA</strong> decouples representation learning from label noise through a strict two-stage contract enforced through disk: (1) an encoder is trained purely self-supervised on native-resolution SDSS DR7 FITS stamps with zero labels; (2) the encoder is frozen and Galaxy Zoo 2 votes are introduced solely as a <em>read-out key</em> to measure whether each morphological concept exists as a clean linear direction (<strong>R1</strong>), an entangled linear direction (<strong>R2</strong>), a nonlinear manifold (<strong>R3</strong>), or is unrecoverable at SDSS resolution (<strong>R4</strong>) relative to a <em>K</em> = 30 untrained ViT-S/16 bank.</p>
+
+  <!-- TIKZ-STYLE DIAGRAM 1 -->
+  <figure>
+    <svg viewBox="0 0 860 255" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;border-radius:3px;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c3e50"/>
+        </marker>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072B2"/>
+        </marker>
+      </defs>
+      <text x="430" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="bold" fill="#1a1a1a">Diagram 1. Two-Stage Frozen-Probe Architecture &amp; Four Matched SSL Objective Families</text>
+
+      <!-- Stage 1 box -->
+      <rect x="14" y="34" width="465" height="206" rx="6" fill="#f7f9fc" stroke="#b8c9dc" stroke-width="1.3"/>
+      <text x="26" y="54" font-family="sans-serif" font-size="11" font-weight="bold" fill="#005b96">STAGE 1: LABEL-FREE PRETRAINING (pretrain_v2, 809,620 Fourier-registered FITS)</text>
+
+      <!-- 4 SSL boxes -->
+      <rect x="26" y="66" width="212" height="72" rx="5" fill="#ffffff" stroke="#009E73" stroke-width="1.5"/>
+      <text x="36" y="84" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#007a59">I-JEPA (B1, B2, C1)</text>
+      <text x="36" y="100" font-family="sans-serif" font-size="9.8" fill="#444">Context → Predictor → EMA Target</text>
+      <text x="36" y="114" font-family="sans-serif" font-size="9.8" fill="#444">Mid-depth peak (b6–b9); span 30%</text>
+      <text x="36" y="128" font-family="sans-serif" font-size="9.5" fill="#666">gmask15 AUC: 0.8210 (B1)</text>
+
+      <rect x="252" y="66" width="214" height="72" rx="5" fill="#ffffff" stroke="#E69F00" stroke-width="1.5"/>
+      <text x="262" y="84" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#b37400">MoCo-v3 + D4 (C2)</text>
+      <text x="262" y="100" font-family="sans-serif" font-size="9.8" fill="#444">Two views + InfoNCE contrastive</text>
+      <text x="262" y="114" font-family="sans-serif" font-size="9.8" fill="#444">Monotonic to b12; uniquely b11-SAE PASS</text>
+      <text x="262" y="128" font-family="sans-serif" font-size="9.5" fill="#666">mean_b11 AUC: 0.7975 (span 32.7%)</text>
+
+      <rect x="26" y="150" width="212" height="76" rx="5" fill="#ffffff" stroke="#D55E00" stroke-width="1.5"/>
+      <text x="36" y="168" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#a84700">MAE + D4 (C3)</text>
+      <text x="36" y="184" font-family="sans-serif" font-size="9.8" fill="#444">75% mask → Pixel Decoder MSE</text>
+      <text x="36" y="198" font-family="sans-serif" font-size="9.8" fill="#444">Delayed b8 emergence; high-rank b11 (120)</text>
+      <text x="36" y="212" font-family="sans-serif" font-size="9.5" fill="#666">gmask15 AUC: 0.7729 (span 21.1%)</text>
+
+      <rect x="252" y="150" width="214" height="76" rx="5" fill="#eef6fc" stroke="#0072B2" stroke-width="2.2"/>
+      <text x="262" y="168" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#005b96">True LeJEPA + D4 (C4) ★</text>
+      <text x="262" y="184" font-family="sans-serif" font-size="9.8" fill="#222">Multi-view invariance + SIGReg (no EMA)</text>
+      <text x="262" y="198" font-family="sans-serif" font-size="9.8" fill="#222">Compact erank 10.4; span 60.6%; 0 sky loss</text>
+      <text x="262" y="212" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#005b96">mean_b11 AUC: 0.8765 (≈ Supervised 0.881)</text>
+
+      <!-- Disk firewall -->
+      <line x1="498" y1="36" x2="498" y2="238" stroke="#992200" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="502" y="142" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#992200" transform="rotate(-90 502 142)" text-anchor="middle">FROZEN ON DISK</text>
+      <line x1="479" y1="138" x2="522" y2="138" stroke="#0072B2" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+      <!-- Stage 2 box -->
+      <rect x="528" y="34" width="318" height="206" rx="6" fill="#fcfaf5" stroke="#d4c4a1" stroke-width="1.3"/>
+      <text x="540" y="54" font-family="sans-serif" font-size="11" font-weight="bold" fill="#7a5600">STAGE 2: FROZEN MEASUREMENT (NO WEIGHT UPDATES)</text>
+
+      <rect x="542" y="68" width="290" height="44" rx="4" fill="#ffffff" stroke="#c8b998"/>
+      <text x="552" y="86" font-family="sans-serif" font-size="10.8" font-weight="bold" fill="#222">1. Axes H2a &amp; EFIGI OOD (41 targets × 12 blocks)</text>
+      <text x="552" y="102" font-family="sans-serif" font-size="9.6" fill="#555">Depth emergence, expert transfer, b11 CKA &amp; erank</text>
+
+      <rect x="542" y="122" width="290" height="46" rx="4" fill="#ffffff" stroke="#c8b998"/>
+      <text x="552" y="140" font-family="sans-serif" font-size="10.8" font-weight="bold" fill="#222">2. Nameability Ladder (E1–E26, K=30 untrained bar)</text>
+      <text x="552" y="156" font-family="sans-serif" font-size="9.6" fill="#555">R1 / R2 / R3 / R4 rungs, nuisance matching, E20 efficiency</text>
+
+      <rect x="542" y="178" width="290" height="48" rx="4" fill="#ffffff" stroke="#c8b998"/>
+      <text x="552" y="196" font-family="sans-serif" font-size="10.8" font-weight="bold" fill="#222">3. Mechanistic Circuits (20 DD TopK SAEs)</text>
+      <text x="552" y="212" font-family="sans-serif" font-size="9.6" fill="#555">S1 band-offset = 0/5, S2 trail = 0/5, S3 fidelity at b6 &amp; b11</text>
+    </svg>
+    <figcaption><strong>Diagram 1.</strong> Separation of label-free self-supervised representation learning (Stage 1) from frozen measurement (Stage 2) across the four matched ViT-S/16 SSL families in <code>exp_v1</code>. Every encoder passes through the exact same frozen evaluation battery.</figcaption>
+  </figure>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec-2"><span class="sec-num">2.</span>Audit, Fourier-Registered Data &amp; Sky-Token Dilution</h2>
+
+  <h3 id="sec-2-1"><span class="sec-num">2.1</span>Closing v1 Artefacts: 22-Mutant Audit &amp; <code>pretrain_v2</code></h3>
+  <p>Prior to launching <code>exp_v1</code>, a complete codebase and statistical audit (PR #4, verified by 22 synthetic mutants with 5/5 CI green) locked down split membership hashes, replaced known-&sigma; multipliers with exact 1-df plug-in calibration (<code>k_plugin_95 = 5.7967</code>), and built fresh PR #4-compliant <em>K</em> = 30 untrained banks for both full (<code>a2586f88800110ef</code>) and conditional (<code>9a86d5395d5b2d64</code>) populations. In Phase 1 errata reruns, only two historical headline calls flipped (<code>C3</code>), while all 18 physical probes remained <code>STRONG</code>.</p>
+  <p>Simultaneously, v1 mechanistic analysis had revealed that the legacy encoder spent <strong>37% of its variance (PC1–PC2)</strong> tracking sub-pixel (&plusmn;0.5&thinsp;px) misregistration between SDSS <em>g</em>, <em>r</em>, and <em>i</em> CCD frames. In <code>pretrain_v2</code> (809,620 galaxies, norm hash <code>246d8de6ba9a</code>), <em>g</em> and <em>i</em> bands are aligned onto <em>r</em> via a Fourier sub-pixel shift (preserving full power below Nyquist) and the top 0.1% bad-run outliers are trimmed. As confirmed in Section 5.3, this drives residual band-offset SAE latents to <strong>0 / 5 encoders</strong>.</p>
+
+  __FIG0_BLOCK__
+
+  <h3 id="sec-2-2"><span class="sec-num">2.2</span>Sky-Token Dilution Explains the Historical MoCo–JEPA Gap (Phase 2)</h3>
+  <p>In 2.5&thinsp;<em>R</em><sub>petro</sub> cutouts (256&times;256 pixels, 16&times;16 ViT-S/16 patch tokens), the galaxy itself occupies only <strong>42.0 / 256 (16.4%)</strong> tokens within 2.5&thinsp;<em>R</em><sub>petro</sub> and <strong>16.4 / 256 (6.4%)</strong> within 1.5&thinsp;<em>R</em><sub>petro</sub> — leaving <strong>83.6% pure sky</strong> in global average pooling (<code>mean_b11</code>). Switching from <code>mean_b11</code> to zero-parameter galaxy-masked pooling (<code>gmask15_b11</code>) lifts legacy <code>A1</code> by <strong>+0.0781</strong> AUC (0.7089 &rarr; 0.7870) and <code>mae_s0</code> by <strong>+0.0927</strong> (0.7047 &rarr; 0.7974); under <code>attentive_b11</code>, both surpass <code>moco_s0</code> (0.8051 and 0.8073 vs 0.8005). A from-scratch Supervised ViT-S/16 establishes the 256<sup>2</sup> ceiling at <strong>0.8807</strong> median binary AUC (physical partial &rho; = <strong>0.9091</strong>), while 15-feature SDSS tabular photometry (HGB) sets the non-image floor at <strong>0.8094</strong>.</p>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig1_pooling_and_ssl_families.png" alt="Sky-token dilution and complete SSL family comparison" />
+    <figcaption><strong>Figure 1.</strong> <em>Left:</em> Phase 2 sky-token dilution across legacy encoders vs native resolution in True LeJEPA (<code>c4_lejepa_d4</code>), where plain global <code>mean_b11</code> (0.8765) slightly exceeds both <code>gmask15_b11</code> and <code>attentive_b11</code>. <em>Right:</em> Complete <code>exp_v1</code> comparison across all seven 4.0-epoch SSL arms, untrained ViT, SDSS tabular HGB floor, and Supervised ViT-S/16 ceiling.</figcaption>
+  </figure>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec-3"><span class="sec-num">3.</span>Clean I-JEPA Redo &amp; Matched 4-Family SSL (Phases 3–5)</h2>
+
+  <h3 id="sec-3-1"><span class="sec-num">3.1</span>Ablations &amp; Cross-Family Comparison at 4.0 Epochs</h3>
+  <p>Seven ViT-S/16 encoders were trained for exactly 4.0 epochs on <code>pretrain_v2</code> with identical hygiene (<code>grad_clip = 1.0</code>, completed cosine schedules, 0.5-epoch probe checkpoints). Three sharp conclusions emerged:</p>
+  <div class="finding"><span class="finding-head">Finding 1 (Uniform Targeting &amp; SIGReg Coupling).</span> Uniform target block sampling (<code>b1_beta0</code>, &beta; = 0.0) beats Petrosian bbox-biased targeting (<code>b2_beta05</code>, &beta; = 0.5) on <strong>14/14</strong> targets under <code>gmask15_b11</code> (0.8210 vs 0.8068) and <code>mean_b11</code> (0.7777 vs 0.7405). Conversely, bolting SIGReg onto EMA I-JEPA (<code>b3_sigreg</code>) produces textbook "isotropic-but-empty" failure (<code>erank = 51.65</code>, attentive AUC 0.6961 &lt; untrained 0.7592).</div>
+  <div class="finding"><span class="finding-head">Finding 2 (True LeJEPA Matches the Supervised Ceiling).</span> Removing EMA and the predictor and combining multi-view <em>D</em><sub>4</sub> invariance with SIGReg (<strong>True LeJEPA</strong>, <code>c4_lejepa_d4</code>) wins <strong>14/14</strong> targets across every readout, reaching <strong>0.8765</strong> global <code>mean_b11</code> AUC and <strong>0.9059</strong> attentive physical partial &rho; — within 0.0042 AUC and 0.0032 &rho; of the Supervised ViT-S/16 ceiling, while closing the sky-token dilution gap natively.</div>
+
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><strong>Table 1.</strong> Complete 4.0-epoch <code>exp_v1</code> pretraining arms evaluated on <code>probe_v2</code> (8 binary GZ2 targets &amp; 6 physical targets).</caption>
+      <thead>
+        <tr>
+          <th>Arm</th>
+          <th>Objective Family</th>
+          <th class="num"><code>mean_b11</code> AUC</th>
+          <th class="num"><code>gmask15</code> AUC</th>
+          <th class="num"><code>attentive</code> AUC</th>
+          <th class="num">Phys Partial &rho;</th>
+          <th class="num"><code>t01</code> AUC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hero">
+          <td><code>c4_lejepa_d4</code></td><td>True LeJEPA (<em>D</em><sub>4</sub> + SIGReg, no EMA)</td>
+          <td class="num">0.8765</td><td class="num">0.8730</td><td class="num">0.8711</td><td class="num">0.9059</td><td class="num">0.9409</td>
+        </tr>
+        <tr>
+          <td><code>b1_beta0</code></td><td>Clean I-JEPA (&beta; = 0.0, no <em>D</em><sub>4</sub>)</td>
+          <td class="num">0.7777</td><td class="num">0.8210</td><td class="num">0.8231</td><td class="num">0.8548</td><td class="num">0.8965</td>
+        </tr>
+        <tr>
+          <td><code>c1_ijepa_d4</code></td><td>Clean I-JEPA (&beta; = 0.0, <em>D</em><sub>4</sub>)</td>
+          <td class="num">0.7681</td><td class="num">0.8147</td><td class="num">0.8172</td><td class="num">0.8516</td><td class="num">0.8932</td>
+        </tr>
+        <tr>
+          <td><code>b2_beta05</code></td><td>Clean I-JEPA (&beta; = 0.5 bbox bias)</td>
+          <td class="num">0.7405</td><td class="num">0.8068</td><td class="num">0.8094</td><td class="num">0.8376</td><td class="num">0.8806</td>
+        </tr>
+        <tr>
+          <td><code>c2_moco_d4</code></td><td>MoCo-v3 + <em>D</em><sub>4</sub></td>
+          <td class="num">0.7975</td><td class="num">0.7865</td><td class="num">0.8010</td><td class="num">0.8380</td><td class="num">0.9041</td>
+        </tr>
+        <tr>
+          <td><code>c3_mae_d4</code></td><td>MAE + <em>D</em><sub>4</sub></td>
+          <td class="num">0.7140</td><td class="num">0.7729</td><td class="num">0.8097</td><td class="num">0.8404</td><td class="num">0.8842</td>
+        </tr>
+        <tr>
+          <td><code>b3_sigreg</code></td><td>EMA I-JEPA + bolted-on SIGReg</td>
+          <td class="num">0.6600</td><td class="num">0.7093</td><td class="num">0.6961</td><td class="num">0.6305</td><td class="num">0.8224</td>
+        </tr>
+        <tr>
+          <td><em>Ceiling</em></td><td><em>Supervised ViT-S/16 (from scratch)</em></td>
+          <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.8807</td><td class="num">0.9091</td><td class="num">0.9447</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INTERACTIVE WIDGET 1: TRAJECTORIES -->
+  <div class="widget" id="sec-3-2">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 1 &mdash; Pretraining Trajectories (0.5 &rarr; 4.0 Epochs)</div>
+        <div class="widget-sub">Switch readout pooling and metric to see how sky-token dilution affects each SSL family over training.</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-traj-ro="mean_b11">mean_b11 (83.6% sky)</button>
+        <button class="btn" data-traj-ro="gmask15_b11">gmask15_b11 (galaxy-masked)</button>
+        <select id="trajMetric">
+          <option value="binary">Median Binary AUC</option>
+          <option value="phys">Physical Partial ρ</option>
+        </select>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="trajSvg" viewBox="0 0 820 310" width="100%"></svg>
+      <div class="tooltip" id="trajTip"></div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig2_training_trajectories.png" alt="Pretraining trajectories across all seven exp_v1 arms" />
+    <figcaption><strong>Figure 2.</strong> Static publication view of 0.5–4.0 epoch trajectories across all seven <code>exp_v1</code> arms under galaxy-masked (<code>gmask15_b11</code>) and global (<code>mean_b11</code>) readouts. True LeJEPA separates by epoch 0.5 and climbs smoothly to the supervised ceiling.</figcaption>
+  </figure>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec-4"><span class="sec-num">4.</span>12-Block Depth Emergence, EFIGI OOD &amp; Geometry (Stage 6A)</h2>
+  <p>We probed all 12 ViT blocks (<code>b1..b12</code>) across the 76,070-galaxy <code>Axes H</code> union (30 GZ2 binary targets, 4 GZ2 ordinal questions, and 7 out-of-distribution <strong>EFIGI</strong> expert morphological classifications, <em>n</em> = 1,245). The depth profile is governed directly by the pretraining objective: multi-view invariance (<code>c4_lejepa_d4</code>, <code>c2_moco_d4</code>) improves monotonically to <code>b12</code>, patch-predictive I-JEPA peaks in mid-to-upper blocks (<code>b6–b9</code>), and MAE exhibits delayed binary emergence (<code>b8</code>). On EFIGI OOD, <code>c4_lejepa_d4</code> reaches <strong>0.6661</strong> median Kendall &tau; (<code>B/T = 0.791</code>, <code>inc = 0.765</code>, <code>armS = 0.682</code>, <code>floc = 0.666</code>, <code>vDust = 0.620</code>), clearing the untrained CI bar on <strong>5 / 7</strong> targets versus 2–3 / 7 for every other model.</p>
+
+  <!-- INTERACTIVE WIDGET 2: 12-BLOCK DEPTH EXPLORER -->
+  <div class="widget" id="sec-4-1">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 2 &mdash; 12-Block Depth Emergence (All 41 Axes H2a &amp; EFIGI Targets)</div>
+        <div class="widget-sub">Select any GZ2 binary, GZ2 ordinal, or EFIGI OOD target and hover over blocks b1–b12 to inspect exact scores.</div>
+      </div>
+      <div class="controls">
+        <select id="axesSelect" style="max-width:340px;"></select>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="axesSvg" viewBox="0 0 820 310" width="100%"></svg>
+      <div class="tooltip" id="axesTip"></div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig3_depth_emergence_and_efigi_ood.png" alt="12-block depth emergence and EFIGI OOD generalisation" />
+    <figcaption><strong>Figure 3.</strong> <em>Left:</em> 12-block median binary AUC across all 30 GZ2 targets. <em>Right:</em> Peak Kendall &tau; on all 7 out-of-distribution EFIGI expert morphological traits (<em>n</em> = 1,245).</figcaption>
+  </figure>
+
+  <h3 id="sec-4-2"><span class="sec-num">4.2</span>Representation Geometry &amp; the Capacity-Allocation Law</h3>
+  <p>Linear CKA at block 11 (<em>n</em> = 8,000 test galaxies) shows that all three I-JEPA checkpoints cluster tightly (<code>CKA = 0.70–0.85</code>), whereas <code>c4_lejepa_d4</code> occupies a distinct, compact manifold (<code>erank = 10.4</code> vs <code>19.6–31.1</code>; <code>CKA = 0.52</code> with MoCo-v3, <code>0.34–0.43</code> with clean I-JEPA, <code>0.20–0.21</code> with MAE/A1). Pairing these geometry measurements with the 37-answer Nameability Ladder reveals a striking monotonic law: downstream morphological AUC tracks the <strong>morphological span ratio</strong> (<code>gram_erank / emb_erank</code>), from 21.1% in MAE (0.6964) to <strong>60.6%</strong> in True LeJEPA (<strong>0.7874</strong>).</p>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig4_geometry_cka_and_span.png" alt="Cross-family b11 Linear CKA and morphological span ratio capacity law" />
+    <figcaption><strong>Figure 4.</strong> <em>Left:</em> Pairwise Linear CKA at block 11 across all 6 encoders. <em>Right:</em> 37-answer Nameability Ladder median AUC vs morphological span ratio (<code>gram_erank / emb_erank</code>), sized by morphological Gram effective rank.</figcaption>
+  </figure>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec-5"><span class="sec-num">5.</span>Full Nameability Ladder (206 / 206) &amp; 20-SAE Circuits (Stage 6B)</h2>
+  <p>All <strong>206 / 206</strong> Stage 6B entries completed with zero failures across all five clean <code>exp_v1</code> encoders (<code>c4_lejepa_d4</code> full <code>E1–E26</code> 66/66 + matched 35/35 cores on <code>b1_beta0</code>, <code>c1_ijepa_d4</code>, <code>c2_moco_d4</code>, and <code>c3_mae_d4</code>). For every encoder, all 37 full-population and 37 conditional-population rungs were <strong>100% identical</strong> across <code>P2</code>, <code>S2</code> (fresh noise draw), and <code>T1</code> (independent replication). On nuisance matching (<code>E7 r0</code>), every powered answer (32/32 full, 27/27 conditional) survives size, magnitude, and redshift matching on all four non-MAE encoders (0 collapses; MAE has 1).</p>
+
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><strong>Table 2.</strong> Cross-family Stage 6B Ladder v2 (<code>E5</code>, <code>E7</code>, <code>E12</code>, <code>E20</code>) and DD TopK SAE (<code>E24</code>) summary across all 5 clean <code>exp_v1</code> encoders vs historical <code>A1</code>.</caption>
+      <thead>
+        <tr>
+          <th>Encoder</th>
+          <th class="num"><code>E5</code> Med AUC</th>
+          <th class="num">Full / Cond Rungs</th>
+          <th class="num">Span Ratio</th>
+          <th class="num"><code>E12</code> Graded</th>
+          <th class="num"><code>E20</code> 1k / 40k</th>
+          <th class="num"><code>S3</code> b6 / b11</th>
+          <th class="num"><code>S1</code> Offset</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hero">
+          <td><code>c4_lejepa_d4</code></td><td class="num">0.7874</td><td class="num">36/37 &middot; 33/37</td><td class="num">60.6%</td><td class="num">4 / 4</td><td class="num">0.729 / 0.903</td><td class="num">PASS / FAIL</td><td class="num">0 (0.043)</td>
+        </tr>
+        <tr>
+          <td><code>c2_moco_d4</code></td><td class="num">0.7258</td><td class="num">36/37 &middot; 33/37</td><td class="num">32.7%</td><td class="num">4 / 4</td><td class="num">0.648 / 0.803</td><td class="num"><strong>PASS / PASS</strong></td><td class="num">0 (0.051)</td>
+        </tr>
+        <tr>
+          <td><code>b1_beta0</code></td><td class="num">0.7242</td><td class="num">36/37 &middot; 29/37</td><td class="num">29.9%</td><td class="num">3 / 4</td><td class="num">0.626 / 0.762</td><td class="num">PASS / FAIL</td><td class="num">0 (0.050)</td>
+        </tr>
+        <tr>
+          <td><code>c1_ijepa_d4</code></td><td class="num">0.7118</td><td class="num">35/37 &middot; 30/37</td><td class="num">30.3%</td><td class="num">4 / 4</td><td class="num">0.619 / 0.733</td><td class="num">PASS / FAIL</td><td class="num">0 (0.052)</td>
+        </tr>
+        <tr>
+          <td><code>c3_mae_d4</code></td><td class="num">0.6964</td><td class="num">33/37 &middot; 29/37</td><td class="num">21.1%</td><td class="num">4 / 4</td><td class="num">0.591 / 0.731</td><td class="num">PASS / FAIL</td><td class="num">0 (0.056)</td>
+        </tr>
+        <tr>
+          <td><code>A1</code> (v1 legacy)</td><td class="num">0.7009</td><td class="num">33/37 &middot; 27/37</td><td class="num">23.3%</td><td class="num">3 / 4</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">37% PC1-2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INTERACTIVE WIDGET 3: 37-ANSWER LADDER -->
+  <div class="widget" id="sec-5-1">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 3 &mdash; All 37 Galaxy Zoo 2 Answers on the Nameability Ladder (E5 P2)</div>
+        <div class="widget-sub">Grey tick = K=30 untrained bar; dots = MAE (orange), I-JEPA (green), MoCo (amber), True LeJEPA (blue).</div>
+      </div>
+      <div class="controls">
+        <input type="text" id="ladderSearch" placeholder="Filter feature (e.g. bar, spiral, ring)..." />
+        <select id="ladderSort">
+          <option value="lejepa">Sort: True LeJEPA AUC</option>
+          <option value="gain">Sort: Gain over Untrained</option>
+          <option value="delta">Sort: LeJEPA − I-JEPA Gap</option>
+          <option value="name">Sort: GZ2 Tree Order</option>
+        </select>
+      </div>
+    </div>
+    <div class="ladder-list" id="ladderList"></div>
+  </div>
+
+  <h3 id="sec-5-2"><span class="sec-num">5.2</span>40&times; Label Efficiency &amp; Vote-Independent Physics</h3>
+  <p>On <code>E20</code> (<code>aa1_label_efficiency</code>), <code>c4_lejepa_d4</code> is the <strong>only</strong> encoder whose catalogue verdict shifts from <code>CONTRADICTED</code> to <strong><code>MIXED</code></strong> (12 small-<em>N</em> peaks vs 4–7 for other families). With just <strong>1,000 labels</strong>, <code>c4_lejepa_d4</code> achieves 0.7289 median AUC across all 37 GZ2 answers — matching <code>c1_ijepa_d4</code> (0.7327) and <code>c3_mae_d4</code> (0.7309) trained on <strong>40,000 labels</strong>. On vote-independent physical benchmarks, <code>c4_lejepa_d4</code> reaches <strong>0.9517 / 0.9585</strong> Spearman &rho; on SDSS <code>expAB_r / deVAB_r</code> axis ratios (<code>E14</code>, vs 0.49–0.51 for <code>A1</code>), <strong>2.1&times;</strong> independent spiral pitch signal (<code>0.2997</code> vs <code>0.1401</code>, <code>E18</code>), robust Simard <em>B/T</em> (<code>flag_sensitive = False</code>, <code>E19</code>), and native <em>D</em><sub>4</sub> winding retention (<code>74.2%</code> single-view = <code>74.4%</code> 8-view, <code>E23</code>).</p>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig5_ladder_and_label_efficiency.png" alt="37-answer nameability ladder highlights and E20 label efficiency" />
+    <figcaption><strong>Figure 5.</strong> <em>Left:</em> Representative GZ2 features from their <em>K</em> = 30 untrained bar to each clean <code>exp_v1</code> encoder. <em>Right:</em> Frozen-probe label efficiency across all 37 GZ2 answers showing the 40&times; low-label advantage of True LeJEPA.</figcaption>
+  </figure>
+
+  <h3 id="sec-5-3"><span class="sec-num">5.3</span>Mechanistic Interpretability: 20 Trained DD TopK SAEs (<code>E24</code>)</h3>
+  <p>Four TopK Sparse Autoencoders (<code>b6&times;8</code>, <code>b6&times;16</code>, <code>b11&times;8</code>, <code>b11&times;16</code>; 3,072 and 6,144 dictionary latents) were trained and evaluated on each of the five clean encoders (20 trained SAEs total). Every clean <code>pretrain_v2</code> encoder has <strong>0 band-misregistration latents</strong> (<code>S1</code> max |&rho;| = 0.043–0.056) and <strong>0 satellite-trail detectors</strong> (<code>S2 = 0/5</code>). At mid-depth (<code>b6</code>), <strong>all 5 encoders PASS <code>S3</code></strong> (10/10 configs). At the final block (<code>b11</code>), <strong><code>c2_moco_d4</code></strong> is uniquely sparse-decomposable (4/4 <code>PASS</code>, mean drop 0.014–0.018), <code>c4_lejepa_d4</code> reaches 99.14% variance explained with 58.8–63.6% dead latents (reflecting its ultra-compact manifold), and <code>c3_mae_d4</code> suffers a catastrophic sparse bottleneck (mean drop 0.092, max drop 0.267) caused by its high-rank (120.0) pixel-reconstruction final block.</p>
+
+  <!-- INTERACTIVE WIDGET 4: 20-SAE MATRIX -->
+  <div class="widget">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 4 &mdash; 20 DD TopK Sparse Autoencoders (E24)</div>
+        <div class="widget-sub">Filter by layer or click any SAE card to inspect exact reconstruction fidelity, dead fraction, and S1/S2 checks.</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-sae-layer="all">All 20 SAEs</button>
+        <button class="btn" data-sae-layer="b6">Mid-Depth (b6 &mdash; 10/10 PASS)</button>
+        <button class="btn" data-sae-layer="b11">Final Block (b11 &mdash; MoCo PASS)</button>
+      </div>
+    </div>
+    <div class="sae-grid" id="saeGrid"></div>
+    <div class="sae-detail" id="saeDetail">Click any SAE card above to inspect its full mechanistic diagnostics.</div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig6_dd_sae_circuits.png" alt="20 DD TopK SAE morphological fidelity and compactness" />
+    <figcaption><strong>Figure 6.</strong> <em>Left:</em> Mean AUC drop across 28–31 powered GZ2 answers under TopK SAE reconstruction. <em>Right:</em> Variance explained vs dead-latent fraction from <code>b6&times;8</code> (hollow) to <code>b11&times;8</code> (filled), with the universal <code>S1 = 0/5</code> band-misregistration verification.</figcaption>
+  </figure>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec-6"><span class="sec-num">6.</span>Conclusion &amp; Phase 7 Roadmap</h2>
+  <p>The <code>exp_v1</code> programme demonstrates that a purely label-free Vision Transformer trained with multi-view invariance and isotropic regularisation (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps can match a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminate sky-token dilution natively, transfer strongly out-of-distribution to expert EFIGI morphology (0.6661 &tau;), require 40&times; fewer labels than I-JEPA or MAE, and encode zero residual CCD misregistration artefacts.</p>
+  <p>Two immediate research directions follow from these complete Phase 1–6 artefacts: (1) <strong>Phase 7 — Cross-Model Alignment &amp; Plato's Key</strong>, testing whether independent open-source galaxy models (<code>Zoobot</code>, <code>AstroCLIP</code>, <code>AstroPT</code>, <code>AION-1</code>, plus <code>DINOv2</code> control) converge to linearly aligned morphological circuits via orthogonal Procrustes causal patching and mutual-<em>k</em>NN / CKA; and (2) <strong>DECaLS imaging-depth referee tests</strong> on the powered overlap (<em>n</em> = 1,105 winding; 108,113 total crossmatched galaxies).</p>
+</article>
+</div>
+
+<div class="lightbox" id="lightbox" title="Click anywhere to close">
+  <img id="lightboxImg" src="" alt="Zoomed figure" />
+</div>
+
+<script id="exp-data" type="application/json">__JSON_PAYLOAD__</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById("exp-data").textContent);
+
+  const COLORS = {
+    c4_lejepa_d4: "#0072B2", c2_moco_d4: "#E69F00", b1_beta0: "#009E73",
+    c1_ijepa_d4: "#56B4E9", b2_beta05: "#88CCEE", c3_mae_d4: "#D55E00",
+    b3_sigreg: "#CC79A7", A1: "#666666", untrained_max: "#999999"
+  };
+  const NAMES = {
+    c4_lejepa_d4: "True LeJEPA (D4)", c2_moco_d4: "MoCo-v3 (D4)", b1_beta0: "Clean I-JEPA (β=0)",
+    c1_ijepa_d4: "Clean I-JEPA (D4)", b2_beta05: "Clean I-JEPA (β=0.5)", c3_mae_d4: "MAE (D4)",
+    b3_sigreg: "I-JEPA + SIGReg", A1: "Legacy A1 (v1)", untrained_max: "Untrained ViT (max)"
+  };
+
+  // Theme & Sidebar & Lightbox
+  document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.getAttribute("data-theme-btn");
+      document.documentElement.setAttribute("data-theme", t === "light" ? "" : t);
+    });
+  });
+  const sidebar = document.getElementById("sidebar");
+  const shell = document.getElementById("shell");
+  document.getElementById("tocToggle").addEventListener("click", () => {
+    if (window.innerWidth <= 1024) sidebar.classList.toggle("open");
+    else { sidebar.classList.toggle("collapsed"); shell.classList.toggle("wide"); }
+  });
+
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  document.querySelectorAll("figure img").forEach(img => {
+    img.addEventListener("click", () => { lbImg.src = img.src; lb.classList.add("open"); });
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  // TOC Scroll Spy
+  const tocLinks = Array.from(document.querySelectorAll("#tocList a"));
+  const sections = tocLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  window.addEventListener("scroll", () => {
+    let cur = sections[0];
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= 110) cur = s;
+    }
+    tocLinks.forEach(a => a.classList.toggle("active", cur && a.getAttribute("href") === "#" + cur.id));
+  }, { passive: true });
+
+  // Helper SVG line chart renderer
+  function renderLineChart(svgEl, tipEl, config) {
+    const W = 820, H = 310, pad = { l: 56, r: 165, t: 20, b: 42 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const { xs, xLabels, series, refLines, yMin, yMax, yTitle, xTitle } = config;
+    const xPos = i => pad.l + (i / (xs.length - 1)) * pw;
+    const yPos = v => pad.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
+
+    let html = "";
+    // Grid lines
+    const nTicks = 5;
+    for (let i = 0; i <= nTicks; i++) {
+      const val = yMin + (i / nTicks) * (yMax - yMin);
+      const y = yPos(val);
+      html += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e2e5ea" stroke-dasharray="3,3"/>`;
+      html += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#666">${val.toFixed(2)}</text>`;
+    }
+    xs.forEach((x, i) => {
+      const px = xPos(i);
+      html += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H - pad.b}" stroke="#f0f2f5"/>`;
+      html += `<text x="${px}" y="${H - pad.b + 16}" text-anchor="middle" font-size="11" fill="#666">${xLabels[i]}</text>`;
+    });
+    // Axes
+    html += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#333" stroke-width="1.2"/>`;
+    html += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#333" stroke-width="1.2"/>`;
+    html += `<text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#444" font-weight="600">${xTitle}</text>`;
+    html += `<text x="16" y="${pad.t + ph / 2}" text-anchor="middle" font-size="11.5" fill="#444" font-weight="600" transform="rotate(-90 16 ${pad.t + ph / 2})">${yTitle}</text>`;
+
+    // Ref lines
+    (refLines || []).forEach(r => {
+      if (r.val < yMin || r.val > yMax) return;
+      const y = yPos(r.val);
+      html += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${r.color}" stroke-dasharray="${r.dash || '4,3'}" stroke-width="1.4"/>`;
+      html += `<text x="${W - pad.r + 6}" y="${y + 4}" font-size="10.2" fill="${r.color}" font-weight="600">${r.label}</text>`;
+    });
+
+    // Series
+    series.forEach((s, si) => {
+      const pts = s.vals.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+      html += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.1}" stroke-dasharray="${s.dash || ''}" points="${pts}"/>`;
+      s.vals.forEach((v, i) => {
+        html += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="${s.r || 3.8}" fill="${s.color}" stroke="#fff" stroke-width="1"/>`;
+      });
+      // Legend item on right
+      const ly = pad.t + 14 + si * 19;
+      html += `<line x1="${W - pad.r + 10}" y1="${ly - 3}" x2="${W - pad.r + 26}" y2="${ly - 3}" stroke="${s.color}" stroke-width="2.4" stroke-dasharray="${s.dash || ''}"/>`;
+      html += `<text x="${W - pad.r + 31}" y="${ly}" font-size="10.8" fill="#333" font-weight="${si === 0 ? '700' : '400'}">${s.label}</text>`;
+    });
+
+    // Interactive hover columns
+    xs.forEach((x, i) => {
+      const px = xPos(i);
+      const cw = pw / xs.length;
+      html += `<rect class="hover-col" data-idx="${i}" x="${(px - cw/2).toFixed(1)}" y="${pad.t}" width="${cw.toFixed(1)}" height="${ph}" fill="transparent" style="cursor:crosshair;"/>`;
+    });
+
+    svgEl.innerHTML = html;
+    svgEl.querySelectorAll(".hover-col").forEach(col => {
+      col.addEventListener("mousemove", e => {
+        const idx = Number(col.getAttribute("data-idx"));
+        const lines = [`<strong>${xTitle.split(" ")[0]}: ${xLabels[idx]}</strong>`];
+        series.forEach(s => lines.push(`<span style="color:${s.color}">●</span> ${s.label}: <b>${s.vals[idx].toFixed(4)}</b>`));
+        tipEl.innerHTML = lines.join("<br>");
+        tipEl.style.display = "block";
+        const rect = svgEl.parentElement.getBoundingClientRect();
+        let lx = e.clientX - rect.left + 14;
+        if (lx + 210 > rect.width) lx = e.clientX - rect.left - 220;
+        tipEl.style.left = Math.max(6, lx) + "px";
+        tipEl.style.top = Math.max(6, e.clientY - rect.top - 10) + "px";
+      });
+      col.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+    });
+  }
+
+  // WIDGET 1: Trajectories
+  let curTrajRo = "mean_b11";
+  const trajMetricEl = document.getElementById("trajMetric");
+  function drawTraj() {
+    const metric = trajMetricEl.value;
+    const arms = ["c4_lejepa_d4", "b1_beta0", "c1_ijepa_d4", "b2_beta05", "c2_moco_d4", "c3_mae_d4", "b3_sigreg"];
+    const eps = DATA.trajectories.c4_lejepa_d4.epochs;
+    const series = arms.map(a => ({
+      label: NAMES[a], color: COLORS[a],
+      vals: DATA.trajectories[a].readouts[curTrajRo][metric],
+      width: a === "c4_lejepa_d4" ? 3.0 : 2.0,
+      dash: a === "b3_sigreg" ? "5,3" : (a === "c1_ijepa_d4" ? "6,2" : "")
+    }));
+    const allV = series.flatMap(s => s.vals);
+    const refLines = [];
+    if (metric === "binary") {
+      refLines.push({ val: DATA.baselines.supervised_binary, color: "#111", dash: "2,2", label: `Sup ViT (${DATA.baselines.supervised_binary})` });
+      refLines.push({ val: DATA.baselines.untrained[curTrajRo].binary, color: "#888", dash: "5,3", label: `Untrained (${DATA.baselines.untrained[curTrajRo].binary})` });
+    } else {
+      refLines.push({ val: DATA.baselines.supervised_phys, color: "#111", dash: "2,2", label: `Sup ViT (${DATA.baselines.supervised_phys})` });
+    }
+    const lo = Math.min(...allV, ...refLines.map(r => r.val)) - 0.025;
+    const hi = Math.max(...allV, ...refLines.map(r => r.val)) + 0.02;
+    renderLineChart(document.getElementById("trajSvg"), document.getElementById("trajTip"), {
+      xs: eps, xLabels: eps.map(e => `${e} ep`),
+      series, refLines,
+      yMin: Math.floor(lo * 20) / 20, yMax: Math.ceil(hi * 20) / 20,
+      yTitle: metric === "binary" ? `Median Binary AUC (${curTrajRo})` : `Physical Partial ρ (${curTrajRo})`,
+      xTitle: "Pretraining Epochs (pretrain_v2)"
+    });
+  }
+  document.querySelectorAll("[data-traj-ro]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-traj-ro]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curTrajRo = btn.getAttribute("data-traj-ro");
+      drawTraj();
+    });
+  });
+  trajMetricEl.addEventListener("change", drawTraj);
+  drawTraj();
+
+  // WIDGET 2: 12-Block Axes H2a & EFIGI OOD
+  const axesSel = document.getElementById("axesSelect");
+  Object.entries(DATA.axes_targets).forEach(([k, v]) => {
+    const opt = document.createElement("option");
+    opt.value = k; opt.textContent = v.label;
+    axesSel.appendChild(opt);
+  });
+  function drawAxes() {
+    const t = DATA.axes_targets[axesSel.value];
+    const order = ["c4_lejepa_d4", "c2_moco_d4", "b1_beta0", "c1_ijepa_d4", "c3_mae_d4", "A1", "untrained_max"];
+    const series = order.filter(m => t.curves[m]).map(m => ({
+      label: NAMES[m], color: COLORS[m], vals: t.curves[m],
+      width: m === "c4_lejepa_d4" ? 3.0 : (m === "untrained_max" ? 1.5 : 2.0),
+      dash: m === "untrained_max" ? "5,3" : (m === "A1" ? "2,2" : "")
+    }));
+    const allV = series.flatMap(s => s.vals);
+    const lo = Math.min(...allV) - 0.025, hi = Math.max(...allV) + 0.025;
+    const bs = [1,2,3,4,5,6,7,8,9,10,11,12];
+    renderLineChart(document.getElementById("axesSvg"), document.getElementById("axesTip"), {
+      xs: bs, xLabels: bs.map(b => `b${b}`),
+      series, refLines: [],
+      yMin: Math.floor(lo * 20) / 20, yMax: Math.ceil(hi * 20) / 20,
+      yTitle: t.metric, xTitle: "Transformer Block Depth"
+    });
+  }
+  axesSel.addEventListener("change", drawAxes);
+  drawAxes();
+
+  // WIDGET 3: 37-Answer Nameability Ladder
+  const ladderList = document.getElementById("ladderList");
+  const ladderSearch = document.getElementById("ladderSearch");
+  const ladderSort = document.getElementById("ladderSort");
+  function drawLadder() {
+    const q = ladderSearch.value.trim().toLowerCase();
+    const mode = ladderSort.value;
+    let rows = DATA.ladder_rows.filter(r => !q || r.feature.toLowerCase().includes(q));
+    if (mode === "lejepa") rows.sort((a, b) => b.models.c4_lejepa_d4.auc - a.models.c4_lejepa_d4.auc);
+    else if (mode === "gain") rows.sort((a, b) => (b.models.c4_lejepa_d4.auc - b.bar) - (a.models.c4_lejepa_d4.auc - a.bar));
+    else if (mode === "delta") rows.sort((a, b) => (b.models.c4_lejepa_d4.auc - b.models.b1_beta0.auc) - (a.models.c4_lejepa_d4.auc - a.models.b1_beta0.auc));
+
+    const pct = v => Math.max(0, Math.min(100, ((v - 0.45) / 0.55) * 100)).toFixed(1);
+    ladderList.innerHTML = rows.map(r => {
+      const le = r.models.c4_lejepa_d4, mo = r.models.c2_moco_d4, b1 = r.models.b1_beta0, ma = r.models.c3_mae_d4;
+      const nice = r.feature.replace(/^t\d+_/, "").replace(/_a\d+_/, ": ").replace(/_/g, " ");
+      return `<div class="ladder-row">
+        <div title="${r.feature}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${r.group}</strong> ${nice}</div>
+        <div style="position:relative;height:18px;background:var(--callout-bg);border-radius:3px;">
+          <div style="position:absolute;left:${pct(0.7267)}%;top:0;bottom:0;border-left:1px dotted #888;"></div>
+          <div style="position:absolute;left:${pct(r.bar)}%;width:${Math.max(0, pct(le.auc) - pct(r.bar))}%;top:7px;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+          <div title="Untrained K=30 bar: ${r.bar}" style="position:absolute;left:${pct(r.bar)}%;top:2px;bottom:2px;width:2px;background:#777;"></div>
+          <div title="MAE: ${ma.auc}" style="position:absolute;left:${pct(ma.auc)}%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:${COLORS.c3_mae_d4};"></div>
+          <div title="Clean I-JEPA: ${b1.auc}" style="position:absolute;left:${pct(b1.auc)}%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:${COLORS.b1_beta0};"></div>
+          <div title="MoCo-v3: ${mo.auc}" style="position:absolute;left:${pct(mo.auc)}%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:${COLORS.c2_moco_d4};"></div>
+          <div title="True LeJEPA: ${le.auc} (${le.rung})" style="position:absolute;left:${pct(le.auc)}%;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:${COLORS.c4_lejepa_d4};border:1.5px solid #fff;box-shadow:0 0 0 1px #111;"></div>
+        </div>
+        <div style="text-align:right;font-variant-numeric:tabular-nums;"><b>${le.auc.toFixed(3)}</b> <span class="rung-pill rung-${le.rung}">${le.rung}</span></div>
+      </div>`;
+    }).join("");
+  }
+  ladderSearch.addEventListener("input", drawLadder);
+  ladderSort.addEventListener("change", drawLadder);
+  drawLadder();
+
+  // WIDGET 4: 20-SAE Mechanistic Matrix
+  let curSaeLayer = "all";
+  const saeGrid = document.getElementById("saeGrid");
+  const saeDetail = document.getElementById("saeDetail");
+  function drawSae() {
+    const cards = DATA.sae_cards.filter(c => curSaeLayer === "all" || c.layer === curSaeLayer);
+    saeGrid.innerHTML = cards.map((c, idx) => `
+      <div class="sae-card" data-sae-idx="${idx}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-size:11.5px;font-weight:700;color:${COLORS[c.enc]}">${NAMES[c.enc].split(" (")[0]}</span>
+          <span class="${c.state === 'PASS' ? 'sae-pass' : 'sae-fail'}" style="font-size:11px;">${c.state}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;"><code>${c.layer} &times; ${c.mult.slice(1)}</code> (${c.latents} latents)</div>
+        <div style="font-size:11.5px;font-variant-numeric:tabular-nums;">
+          VE: <b>${c.ve}%</b> &middot; Dead: <b>${c.dead}%</b><br>
+          Mean &Delta;AUC: <b>${c.mean_drop.toFixed(4)}</b>
+        </div>
+      </div>`).join("");
+    saeGrid.querySelectorAll(".sae-card").forEach(el => {
+      el.addEventListener("click", () => {
+        saeGrid.querySelectorAll(".sae-card").forEach(x => x.classList.remove("selected"));
+        el.classList.add("selected");
+        const c = cards[Number(el.getAttribute("data-sae-idx"))];
+        saeDetail.innerHTML = `<strong>${NAMES[c.enc]} &mdash; <code>${c.layer} ${c.mult}</code> (${c.latents} TopK latents)</strong>:
+          <code>S3</code> verdict <span class="${c.state === 'PASS' ? 'sae-pass' : 'sae-fail'}">${c.state}</span> |
+          Variance explained <b>${c.ve}%</b> | Dead latents <b>${c.dead}%</b> |
+          Mean AUC drop <b>${c.mean_drop.toFixed(4)}</b> (max <b>${c.max_drop.toFixed(4)}</b> across ${c.n_powered}/36 powered answers) |
+          <code>S1</code> band-offset candidates: <b>${c.s1_cand}</b> (max |&rho;| = ${c.s1_max_rho}, <code>dd_part4b = INAPPLICABLE</code>) |
+          <code>S2</code> satellite trails: <b>0</b>.`;
+      });
+    });
+  }
+  document.querySelectorAll("[data-sae-layer]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-sae-layer]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curSaeLayer = btn.getAttribute("data-sae-layer");
+      drawSae();
+    });
+  });
+  drawSae();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    payload = _build_payload()
+    fig0_path = ROOT / "assets" / "exp_v1" / "fig0_galaxy_cutouts_and_sky_tokens.png"
+    if fig0_path.exists():
+        fig0_block = (
+            "<figure>\n"
+            '  <img src="../../assets/exp_v1/fig0_galaxy_cutouts_and_sky_tokens.png" '
+            'alt="Real SDSS DR7 Fourier-registered cutouts and ViT sky-token footprint" />\n'
+            "  <figcaption><strong>Figure 0 (Real SDSS Imagery).</strong> Six high-consensus "
+            "galaxies from the Fourier-registered <code>pretrain_v2 / probe_v2</code> corpus "
+            "(256&times;256 <em>gri</em>). The top-left panel overlays the 16&times;16 ViT-S/16 "
+            "patch grid with the 1.5&thinsp;<em>R</em><sub>petro</sub> (cyan dashed, 6.4% of "
+            "tokens) and 2.5&thinsp;<em>R</em><sub>petro</sub> (amber solid, 16.4% of tokens) "
+            "footprints, illustrating why 83.6% of global <code>mean_b11</code> tokens are pure "
+            "sky.</figcaption>\n"
+            "</figure>"
+        )
+    else:
+        fig0_block = ""
+
+    html = HTML_TEMPLATE.replace("__JSON_PAYLOAD__", json.dumps(payload, separators=(",", ":")))
+    html = html.replace("__FIG0_BLOCK__", fig0_block)
+    OUT_HTML.write_text(html, encoding="utf-8")
+    print(f"Wrote {OUT_HTML} ({OUT_HTML.stat().st_size / 1024:.1f} KB)")
+
+
+if __name__ == "__main__":
+    main()

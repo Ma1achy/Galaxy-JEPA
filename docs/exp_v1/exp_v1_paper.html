@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Galaxy-JEPA exp_v1 — Self-Supervised Galaxy Morphology &amp; Mechanistic Circuits</title>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --paper: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #555555;
+    --rule: #222222;
+    --soft-rule: #d8d6cf;
+    --accent: #005b96;
+    --accent-soft: #eef5fa;
+    --callout-bg: #f8f9fb;
+    --code-bg: #f3f4f6;
+    --shadow: 0 4px 28px rgba(0, 0, 0, 0.08);
+    --sidebar-w: 256px;
+  }
+  [data-theme="sepia"] {
+    --bg: #eae2d0;
+    --paper: #faf5e8;
+    --ink: #2b241c;
+    --muted: #65594a;
+    --rule: #3a2f22;
+    --soft-rule: #d9ceb8;
+    --accent: #0c4d7a;
+    --accent-soft: #eee7d4;
+    --callout-bg: #f4ecda;
+    --code-bg: #efe6d3;
+  }
+  [data-theme="dark"] {
+    --bg: #111317;
+    --paper: #191d24;
+    --ink: #e7e9ee;
+    --muted: #9aa3b2;
+    --rule: #c5ccd8;
+    --soft-rule: #2d3442;
+    --accent: #66b2ff;
+    --accent-soft: #1f2a38;
+    --callout-bg: #1e242e;
+    --code-bg: #232a36;
+    --shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "STIX Two Text", "Latin Modern Roman", "CMU Serif", "Computer Modern Serif", Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top control bar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 46px; z-index: 100;
+    background: var(--paper); border-bottom: 1px solid var(--soft-rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--ink); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600;
+  }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid var(--soft-rule); background: var(--paper); color: var(--ink);
+    padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .btn:hover, .btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Sidebar TOC */
+  .sidebar {
+    position: fixed; top: 46px; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--paper); border-right: 1px solid var(--soft-rule);
+    padding: 18px 16px; overflow-y: auto; z-index: 90;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; transition: transform 0.2s ease;
+  }
+  .sidebar.collapsed { transform: translateX(-100%); }
+  .sidebar h4 {
+    margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li { margin: 4px 0; }
+  .toc-list a {
+    display: block; padding: 4px 8px; border-radius: 4px; color: var(--muted); text-decoration: none;
+    border-left: 2px solid transparent; transition: all 0.12s;
+  }
+  .toc-list a:hover { color: var(--ink); background: var(--callout-bg); }
+  .toc-list a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .toc-sub { padding-left: 14px; font-size: 11.8px; }
+
+  /* Main LaTeX Page */
+  .shell {
+    margin-left: var(--sidebar-w); padding: 74px 28px 64px 28px;
+    transition: margin-left 0.2s ease;
+  }
+  .shell.wide { margin-left: 0; }
+  .paper {
+    max-width: 920px; margin: 0 auto; background: var(--paper);
+    padding: 58px 68px 72px 68px; box-shadow: var(--shadow);
+    border: 1px solid var(--soft-rule); border-radius: 3px;
+  }
+
+  /* Running header */
+  .running-head {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    border-bottom: 0.75px solid var(--soft-rule); padding-bottom: 8px; margin-bottom: 28px;
+  }
+
+  /* Title block */
+  .title-block { text-align: center; margin-bottom: 30px; }
+  .title-block h1 {
+    font-size: 26.5px; line-height: 1.24; font-weight: 700; margin: 0 0 12px 0; letter-spacing: -0.01em;
+  }
+  .authors { font-size: 15px; margin: 6px 0; }
+  .affil { font-size: 13px; color: var(--muted); font-style: italic; margin: 4px 0 12px 0; }
+  .meta-strip {
+    display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px; color: var(--muted); margin-top: 6px;
+  }
+  .meta-strip span { background: var(--callout-bg); border: 1px solid var(--soft-rule); padding: 2px 9px; border-radius: 4px; }
+
+  /* Abstract */
+  .abstract {
+    margin: 26px 34px 32px 34px; padding: 16px 22px;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    font-size: 14.8px; text-align: justify; hyphens: auto;
+  }
+  .abstract-title {
+    text-align: center; font-weight: 700; font-size: 13.5px;
+    text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 8px;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 19px; font-weight: 700; margin: 38px 0 12px 0; padding-bottom: 4px;
+    border-bottom: 1px solid var(--soft-rule); scroll-margin-top: 64px;
+  }
+  h3 {
+    font-size: 16px; font-weight: 700; margin: 24px 0 8px 0; scroll-margin-top: 64px;
+  }
+  p { margin: 0 0 13px 0; text-align: justify; hyphens: auto; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    font-size: 0.84em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px;
+  }
+  .sec-num { color: var(--accent); margin-right: 7px; }
+
+  /* KPI strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 26px 0;
+  }
+  .kpi {
+    background: var(--callout-bg); border: 1px solid var(--soft-rule); border-top: 3px solid var(--accent);
+    padding: 12px 13px; border-radius: 3px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+
+  /* Theorem / Finding callout */
+  .finding {
+    margin: 18px 0 22px 0; padding: 13px 18px;
+    background: var(--callout-bg); border-left: 3.5px solid var(--accent);
+    border-radius: 0 4px 4px 0; font-size: 15.2px;
+  }
+  .finding-head { font-weight: 700; font-style: italic; color: var(--accent); margin-right: 6px; }
+
+  /* Booktabs LaTeX Tables */
+  .table-wrap { overflow-x: auto; margin: 20px 0 24px 0; }
+  table.booktabs {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule);
+  }
+  table.booktabs caption {
+    caption-side: top; text-align: left; font-size: 13.5px; margin-bottom: 8px; color: var(--ink);
+  }
+  table.booktabs th {
+    text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); font-weight: 700;
+  }
+  table.booktabs th.num, table.booktabs td.num { text-align: right; }
+  table.booktabs td { padding: 6px 8px; border-bottom: 0.5px solid var(--soft-rule); }
+  table.booktabs tr:last-child td { border-bottom: none; }
+  table.booktabs tr.hero { background: var(--accent-soft); font-weight: 600; }
+
+  /* Figures & Diagrams */
+  figure {
+    margin: 24px 0 28px 0; padding: 14px; background: var(--paper);
+    border: 1px solid var(--soft-rule); border-radius: 4px;
+  }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 2px; cursor: zoom-in;
+    background: white;
+  }
+  figcaption {
+    margin-top: 10px; font-size: 13.6px; color: var(--muted); line-height: 1.5; text-align: justify;
+  }
+  figcaption strong { color: var(--ink); }
+
+  /* Interactive Widgets */
+  .widget {
+    margin: 24px 0 28px 0; padding: 18px 20px;
+    background: var(--callout-bg); border: 1px solid var(--soft-rule);
+    border-top: 3px solid var(--accent); border-radius: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .widget-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .widget-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .widget-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  select, input[type="text"] {
+    padding: 5px 9px; border: 1px solid var(--soft-rule); border-radius: 5px;
+    background: var(--paper); color: var(--ink); font-size: 12.5px; font-family: inherit;
+  }
+  .svg-stage {
+    width: 100%; background: var(--paper); border: 1px solid var(--soft-rule);
+    border-radius: 4px; padding: 8px; position: relative;
+  }
+  .tooltip {
+    position: absolute; pointer-events: none; display: none; z-index: 30;
+    background: rgba(20, 24, 31, 0.94); color: #fff; padding: 7px 10px;
+    border-radius: 5px; font-size: 11.5px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    max-width: 260px;
+  }
+
+  /* Ladder interactive list */
+  .ladder-list { max-height: 410px; overflow-y: auto; border: 1px solid var(--soft-rule); background: var(--paper); border-radius: 4px; }
+  .ladder-row {
+    display: grid; grid-template-columns: 210px 1fr 110px; align-items: center; gap: 10px;
+    padding: 6px 10px; border-bottom: 1px solid var(--soft-rule); font-size: 12px;
+  }
+  .ladder-row:last-child { border-bottom: none; }
+  .ladder-row:hover { background: var(--accent-soft); }
+  .rung-pill {
+    display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10.5px; font-weight: 700;
+  }
+  .rung-R1 { background: #d4f4e2; color: #0b5d33; }
+  .rung-R2 { background: #dceeff; color: #0b4a7d; }
+  .rung-R4 { background: #f8dddd; color: #8c1d18; }
+
+  /* SAE Cards */
+  .sae-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+  .sae-card {
+    background: var(--paper); border: 1px solid var(--soft-rule); border-radius: 5px;
+    padding: 10px 11px; cursor: pointer; transition: all 0.14s;
+  }
+  .sae-card:hover, .sae-card.selected { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0, 91, 150, 0.16); }
+  .sae-pass { color: #0b7a44; font-weight: 700; }
+  .sae-fail { color: #b83227; font-weight: 700; }
+  .sae-detail {
+    margin-top: 12px; padding: 11px 14px; background: var(--paper);
+    border: 1px solid var(--soft-rule); border-radius: 4px; font-size: 12.5px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10, 12, 16, 0.88); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; background: white; border-radius: 4px; box-shadow: 0 12px 48px rgba(0,0,0,0.6); }
+
+  /* Responsive & Print */
+  @media (max-width: 1024px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .shell { margin-left: 0; padding: 66px 14px 40px 14px; }
+    .paper { padding: 32px 24px 44px 24px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .abstract { margin: 20px 6px; }
+  }
+  @media print {
+    .topbar, .sidebar, .lightbox, .controls { display: none !important; }
+    .shell { margin-left: 0 !important; padding: 0 !important; }
+    .paper { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+    body { background: white !important; color: black !important; font-size: 11pt; }
+    figure, .widget { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
+    <span>Galaxy-JEPA &middot; <code>exp_v1</code> Programme Manuscript</span>
+    <span class="badge">206 / 206 Complete</span>
+  </div>
+  <div class="topbar-right">
+    <button class="btn active" data-theme-btn="light">LaTeX White</button>
+    <button class="btn" data-theme-btn="sepia">Warm Paper</button>
+    <button class="btn" data-theme-btn="dark">Dark</button>
+    <button class="btn" onclick="window.print()">Print / PDF</button>
+  </div>
+</div>
+
+<nav class="sidebar" id="sidebar">
+  <h4>Contents</h4>
+  <ul class="toc-list" id="tocList">
+    <li><a href="#sec-abstract">Abstract</a></li>
+    <li><a href="#sec-1">1. Introduction &amp; Motivation</a></li>
+    <li><a href="#sec-2">2. Audit, Registered Bands &amp; Data</a></li>
+    <li class="toc-sub"><a href="#sec-2-1">2.1 Fourier Band Registration</a></li>
+    <li class="toc-sub"><a href="#sec-2-2">2.2 Sky-Token Dilution (Phase 2)</a></li>
+    <li><a href="#sec-3">3. Four SSL Families (Phases 3–5)</a></li>
+    <li class="toc-sub"><a href="#sec-3-1">3.1 Objective Architecture</a></li>
+    <li class="toc-sub"><a href="#sec-3-2">3.2 Interactive Trajectories</a></li>
+    <li><a href="#sec-4">4. Depth Emergence &amp; OOD (Stage 6A)</a></li>
+    <li class="toc-sub"><a href="#sec-4-1">4.1 Interactive 41-Target Explorer</a></li>
+    <li class="toc-sub"><a href="#sec-4-2">4.2 Geometry &amp; Capacity Law</a></li>
+    <li><a href="#sec-5">5. Full Ladder &amp; SAEs (Stage 6B)</a></li>
+    <li class="toc-sub"><a href="#sec-5-1">5.1 Interactive 37-Answer Ladder</a></li>
+    <li class="toc-sub"><a href="#sec-5-2">5.2 40× Label Efficiency (E20)</a></li>
+    <li class="toc-sub"><a href="#sec-5-3">5.3 Interactive 20-SAE Matrix</a></li>
+    <li><a href="#sec-6">6. Discussion &amp; Phase 7 Roadmap</a></li>
+  </ul>
+</nav>
+
+<div class="shell" id="shell">
+<article class="paper">
+  <div class="running-head">
+    <span>Galaxy-JEPA &mdash; exp_v1 Programme Report</span>
+    <span>PRs #4–#9 &middot; pretrain_v2 (246d8de6ba9a)</span>
+  </div>
+
+  <header class="title-block" id="sec-abstract">
+    <h1>Labels as a Read-Out Key: Self-Supervised Galaxy Morphology, Capacity Allocation, and Sparse Circuits Across Four SSL Families</h1>
+    <div class="authors">Malachy Doherty &mdash; Galaxy-JEPA Research Programme (<code>exp_v1</code>)</div>
+    <div class="affil">SDSS DR7 Native FITS (<code>pretrain_v2</code>, N = 809,620) &middot; Galaxy Zoo 2 (N = 74,825) &middot; EFIGI Expert OOD (N = 1,245)</div>
+    <div class="meta-strip">
+      <span>Branch: exp/phase6-full-ladders-and-circuits</span>
+      <span>Stage 6B: 206 / 206 (0 failures)</span>
+      <span>20 Trained TopK SAEs</span>
+      <span>18 Dec 2026</span>
+    </div>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Abstract</div>
+    We present the complete six-phase <code>exp_v1</code> experimental programme of <strong>Galaxy-JEPA</strong>, testing whether self-supervised Vision Transformers trained without human labels learn linearly nameable, physically grounded galaxy morphology at native SDSS DR7 FITS fidelity. Following a 22-mutant statistical audit (PR #4) and Fourier sub-pixel band registration (<code>pretrain_v2</code>, 809,620 galaxies), we first show that <strong>sky-token dilution</strong> (83.6% pure sky tokens in 2.5&thinsp;<em>R</em><sub>petro</sub> cutouts) explains the historical performance gap between contrastive and masked-prediction encoders (Phase 2). Training four self-supervised families (<strong>I-JEPA</strong>, <strong>MoCo-v3</strong>, <strong>MAE</strong>, and <strong>True LeJEPA</strong>) under identical 4.0-epoch, <em>D</em><sub>4</sub>-augmented conditions (Phases 3–5), we find that <strong>True LeJEPA</strong> (multi-view invariance + SIGReg, no EMA, no predictor) reaches <strong>0.8765</strong> median binary AUC on plain global average pooling (within <strong>0.0042</strong> of a from-scratch Supervised ViT-S/16 ceiling of 0.8807) and eliminates sky-token dilution natively. Across 12-block <code>Axes H2a</code> emergence, out-of-distribution EFIGI expert classifications (0.6661 median Kendall &tau;, 5/7 clearing untrained bounds), and all <strong>206 / 206</strong> Stage 6B Nameability Ladder + 20 TopK Sparse Autoencoder (SAE) evaluations, we uncover a universal <strong>capacity-allocation law</strong>: downstream 37-answer ladder AUC scales monotonically with morphological span ratio (<code>gram_erank / emb_erank</code>), rising from 21.1% in MAE (0.6964) to 60.6% in True LeJEPA (0.7874), driving a <strong>40&times; low-label efficiency jump</strong>. Finally, all five <code>pretrain_v2</code> encoders contain <strong>zero</strong> residual band-misregistration latents (<code>S1 = 0/5</code>), every encoder passes sparse reconstruction fidelity at mid-depth (<code>b6</code>, 10/10 configs), and <code>MoCo-v3</code> is uniquely sparse-decomposable at the final block (<code>b11</code>, 4/4 configs).
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val">0.8765</div>
+      <div class="kpi-lbl">True LeJEPA global <code>mean_b11</code> AUC (Supervised ceiling: 0.8807)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">60.6%</div>
+      <div class="kpi-lbl">Morphological span ratio (<code>29.5 / 48.7</code>) vs 21–33% for other families</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">40&times;</div>
+      <div class="kpi-lbl">Label efficiency: LeJEPA @ 1k labels (0.729) &approx; I-JEPA/MAE @ 40k</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">0 / 5</div>
+      <div class="kpi-lbl">Encoders with band-offset SAE latents after <code>pretrain_v2</code> registration</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 id="sec-1"><span class="sec-num">1.</span>Introduction &amp; Scientific Premise</h2>
+  <p>Crowdsourced morphology catalogues such as Galaxy Zoo 2 (GZ2) have transformed extragalactic astronomy, yet upcoming synoptic surveys such as Rubin/LSST (~30&thinsp;TB/night) render human labelling impossible at scale. Moreover, supervised classifiers trained directly on crowdsourced vote fractions couple two distinct processes: <em>learning what galaxies look like</em> and <em>fitting volunteer disagreement</em>. On ambiguous features such as spiral arm winding and arm count, supervised networks inherit human confusion matrices verbatim.</p>
+  <p><strong>Galaxy-JEPA</strong> decouples representation learning from label noise through a strict two-stage contract enforced through disk: (1) an encoder is trained purely self-supervised on native-resolution SDSS DR7 FITS stamps with zero labels; (2) the encoder is frozen and Galaxy Zoo 2 votes are introduced solely as a <em>read-out key</em> to measure whether each morphological concept exists as a clean linear direction (<strong>R1</strong>), an entangled linear direction (<strong>R2</strong>), a nonlinear manifold (<strong>R3</strong>), or is unrecoverable at SDSS resolution (<strong>R4</strong>) relative to a <em>K</em> = 30 untrained ViT-S/16 bank.</p>
+
+  <!-- TIKZ-STYLE DIAGRAM 1 -->
+  <figure>
+    <svg viewBox="0 0 860 255" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;border-radius:3px;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c3e50"/>
+        </marker>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072B2"/>
+        </marker>
+      </defs>
+      <text x="430" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="bold" fill="#1a1a1a">Diagram 1. Two-Stage Frozen-Probe Architecture &amp; Four Matched SSL Objective Families</text>
+
+      <!-- Stage 1 box -->
+      <rect x="14" y="34" width="465" height="206" rx="6" fill="#f7f9fc" stroke="#b8c9dc" stroke-width="1.3"/>
+      <text x="26" y="54" font-family="sans-serif" font-size="11" font-weight="bold" fill="#005b96">STAGE 1: LABEL-FREE PRETRAINING (pretrain_v2, 809,620 Fourier-registered FITS)</text>
+
+      <!-- 4 SSL boxes -->
+      <rect x="26" y="66" width="212" height="72" rx="5" fill="#ffffff" stroke="#009E73" stroke-width="1.5"/>
+      <text x="36" y="84" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#007a59">I-JEPA (B1, B2, C1)</text>
+      <text x="36" y="100" font-family="sans-serif" font-size="9.8" fill="#444">Context → Predictor → EMA Target</text>
+      <text x="36" y="114" font-family="sans-serif" font-size="9.8" fill="#444">Mid-depth peak (b6–b9); span 30%</text>
+      <text x="36" y="128" font-family="sans-serif" font-size="9.5" fill="#666">gmask15 AUC: 0.8210 (B1)</text>
+
+      <rect x="252" y="66" width="214" height="72" rx="5" fill="#ffffff" stroke="#E69F00" stroke-width="1.5"/>
+      <text x="262" y="84" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#b37400">MoCo-v3 + D4 (C2)</text>
+      <text x="262" y="100" font-family="sans-serif" font-size="9.8" fill="#444">Two views + InfoNCE contrastive</text>
+      <text x="262" y="114" font-family="sans-serif" font-size="9.8" fill="#444">Monotonic to b12; uniquely b11-SAE PASS</text>
+      <text x="262" y="128" font-family="sans-serif" font-size="9.5" fill="#666">mean_b11 AUC: 0.7975 (span 32.7%)</text>
+
+      <rect x="26" y="150" width="212" height="76" rx="5" fill="#ffffff" stroke="#D55E00" stroke-width="1.5"/>
+      <text x="36" y="168" font-family="sans-serif" font-size="11.2" font-weight="bold" fill="#a84700">MAE + D4 (C3)</text>
+      <text x="36" y="184" font-family="sans-serif" font-size="9.8" fill="#444">75% mask → Pixel Decoder MSE</text>
+      <text x="36" y="198" font-family="sans-serif" font-size="9.8" fill="#444">Delayed b8 emergence; high-rank b11 (120)</text>
+      <text x="36" y="212" font-family="sans-serif" font-size="9.5" fill="#666">gmask15 AUC: 0.7729 (span 21.1%)</text>
+
+      <rect x="252" y="150" width="214" height="76" rx="5" fill="#eef6fc" stroke="#0072B2" stroke-width="2.2"/>
+      <text x="262" y="168" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#005b96">True LeJEPA + D4 (C4) ★</text>
+      <text x="262" y="184" font-family="sans-serif" font-size="9.8" fill="#222">Multi-view invariance + SIGReg (no EMA)</text>
+      <text x="262" y="198" font-family="sans-serif" font-size="9.8" fill="#222">Compact erank 10.4; span 60.6%; 0 sky loss</text>
+      <text x="262" y="212" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#005b96">mean_b11 AUC: 0.8765 (≈ Supervised 0.881)</text>
+
+      <!-- Disk firewall -->
+      <line x1="498" y1="36" x2="498" y2="238" stroke="#992200" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="502" y="142" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#992200" transform="rotate(-90 502 142)" text-anchor="middle">FROZEN ON DISK</text>
+      <line x1="479" y1="138" x2="522" y2="138" stroke="#0072B2" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+      <!-- Stage 2 box -->
+      <rect x="528" y="34" width="318" height="206" rx="6" fill="#fcfaf5" stroke="#d4c4a1" stroke-width="1.3"/>
+      <text x="540" y="54" font-family="sans-serif" font-size="11" font-weight="bold" fill="#7a5600">STAGE 2: FROZEN MEASUREMENT (NO WEIGHT UPDATES)</text>
+
+      <rect x="542" y="68" width="290" height="44" rx="4" fill="#ffffff" stroke="#c8b998"/>
+      <text x="552" y="86" font-family="sans-serif" font-size="10.8" font-weight="bold" fill="#222">1. Axes H2a &amp; EFIGI OOD (41 targets × 12 blocks)</text>
+      <text x="552" y="102" font-family="sans-serif" font-size="9.6" fill="#555">Depth emergence, expert transfer, b11 CKA &amp; erank</text>
+
+      <rect x="542" y="122" width="290" height="46" rx="4" fill="#ffffff" stroke="#c8b998"/>
+      <text x="552" y="140" font-family="sans-serif" font-size="10.8" font-weight="bold" fill="#222">2. Nameability Ladder (E1–E26, K=30 untrained bar)</text>
+      <text x="552" y="156" font-family="sans-serif" font-size="9.6" fill="#555">R1 / R2 / R3 / R4 rungs, nuisance matching, E20 efficiency</text>
+
+      <rect x="542" y="178" width="290" height="48" rx="4" fill="#ffffff" stroke="#c8b998"/>
+      <text x="552" y="196" font-family="sans-serif" font-size="10.8" font-weight="bold" fill="#222">3. Mechanistic Circuits (20 DD TopK SAEs)</text>
+      <text x="552" y="212" font-family="sans-serif" font-size="9.6" fill="#555">S1 band-offset = 0/5, S2 trail = 0/5, S3 fidelity at b6 &amp; b11</text>
+    </svg>
+    <figcaption><strong>Diagram 1.</strong> Separation of label-free self-supervised representation learning (Stage 1) from frozen measurement (Stage 2) across the four matched ViT-S/16 SSL families in <code>exp_v1</code>. Every encoder passes through the exact same frozen evaluation battery.</figcaption>
+  </figure>
+
+  <!-- SECTION 2 -->
+  <h2 id="sec-2"><span class="sec-num">2.</span>Audit, Fourier-Registered Data &amp; Sky-Token Dilution</h2>
+
+  <h3 id="sec-2-1"><span class="sec-num">2.1</span>Closing v1 Artefacts: 22-Mutant Audit &amp; <code>pretrain_v2</code></h3>
+  <p>Prior to launching <code>exp_v1</code>, a complete codebase and statistical audit (PR #4, verified by 22 synthetic mutants with 5/5 CI green) locked down split membership hashes, replaced known-&sigma; multipliers with exact 1-df plug-in calibration (<code>k_plugin_95 = 5.7967</code>), and built fresh PR #4-compliant <em>K</em> = 30 untrained banks for both full (<code>a2586f88800110ef</code>) and conditional (<code>9a86d5395d5b2d64</code>) populations. In Phase 1 errata reruns, only two historical headline calls flipped (<code>C3</code>), while all 18 physical probes remained <code>STRONG</code>.</p>
+  <p>Simultaneously, v1 mechanistic analysis had revealed that the legacy encoder spent <strong>37% of its variance (PC1–PC2)</strong> tracking sub-pixel (&plusmn;0.5&thinsp;px) misregistration between SDSS <em>g</em>, <em>r</em>, and <em>i</em> CCD frames. In <code>pretrain_v2</code> (809,620 galaxies, norm hash <code>246d8de6ba9a</code>), <em>g</em> and <em>i</em> bands are aligned onto <em>r</em> via a Fourier sub-pixel shift (preserving full power below Nyquist) and the top 0.1% bad-run outliers are trimmed. As confirmed in Section 5.3, this drives residual band-offset SAE latents to <strong>0 / 5 encoders</strong>.</p>
+
+  <figure>
+  <img src="../../assets/exp_v1/fig0_galaxy_cutouts_and_sky_tokens.png" alt="Real SDSS DR7 Fourier-registered cutouts and ViT sky-token footprint" />
+  <figcaption><strong>Figure 0 (Real SDSS Imagery).</strong> Six high-consensus galaxies from the Fourier-registered <code>pretrain_v2 / probe_v2</code> corpus (256&times;256 <em>gri</em>). The top-left panel overlays the 16&times;16 ViT-S/16 patch grid with the 1.5&thinsp;<em>R</em><sub>petro</sub> (cyan dashed, 6.4% of tokens) and 2.5&thinsp;<em>R</em><sub>petro</sub> (amber solid, 16.4% of tokens) footprints, illustrating why 83.6% of global <code>mean_b11</code> tokens are pure sky.</figcaption>
+</figure>
+
+  <h3 id="sec-2-2"><span class="sec-num">2.2</span>Sky-Token Dilution Explains the Historical MoCo–JEPA Gap (Phase 2)</h3>
+  <p>In 2.5&thinsp;<em>R</em><sub>petro</sub> cutouts (256&times;256 pixels, 16&times;16 ViT-S/16 patch tokens), the galaxy itself occupies only <strong>42.0 / 256 (16.4%)</strong> tokens within 2.5&thinsp;<em>R</em><sub>petro</sub> and <strong>16.4 / 256 (6.4%)</strong> within 1.5&thinsp;<em>R</em><sub>petro</sub> — leaving <strong>83.6% pure sky</strong> in global average pooling (<code>mean_b11</code>). Switching from <code>mean_b11</code> to zero-parameter galaxy-masked pooling (<code>gmask15_b11</code>) lifts legacy <code>A1</code> by <strong>+0.0781</strong> AUC (0.7089 &rarr; 0.7870) and <code>mae_s0</code> by <strong>+0.0927</strong> (0.7047 &rarr; 0.7974); under <code>attentive_b11</code>, both surpass <code>moco_s0</code> (0.8051 and 0.8073 vs 0.8005). A from-scratch Supervised ViT-S/16 establishes the 256<sup>2</sup> ceiling at <strong>0.8807</strong> median binary AUC (physical partial &rho; = <strong>0.9091</strong>), while 15-feature SDSS tabular photometry (HGB) sets the non-image floor at <strong>0.8094</strong>.</p>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig1_pooling_and_ssl_families.png" alt="Sky-token dilution and complete SSL family comparison" />
+    <figcaption><strong>Figure 1.</strong> <em>Left:</em> Phase 2 sky-token dilution across legacy encoders vs native resolution in True LeJEPA (<code>c4_lejepa_d4</code>), where plain global <code>mean_b11</code> (0.8765) slightly exceeds both <code>gmask15_b11</code> and <code>attentive_b11</code>. <em>Right:</em> Complete <code>exp_v1</code> comparison across all seven 4.0-epoch SSL arms, untrained ViT, SDSS tabular HGB floor, and Supervised ViT-S/16 ceiling.</figcaption>
+  </figure>
+
+  <!-- SECTION 3 -->
+  <h2 id="sec-3"><span class="sec-num">3.</span>Clean I-JEPA Redo &amp; Matched 4-Family SSL (Phases 3–5)</h2>
+
+  <h3 id="sec-3-1"><span class="sec-num">3.1</span>Ablations &amp; Cross-Family Comparison at 4.0 Epochs</h3>
+  <p>Seven ViT-S/16 encoders were trained for exactly 4.0 epochs on <code>pretrain_v2</code> with identical hygiene (<code>grad_clip = 1.0</code>, completed cosine schedules, 0.5-epoch probe checkpoints). Three sharp conclusions emerged:</p>
+  <div class="finding"><span class="finding-head">Finding 1 (Uniform Targeting &amp; SIGReg Coupling).</span> Uniform target block sampling (<code>b1_beta0</code>, &beta; = 0.0) beats Petrosian bbox-biased targeting (<code>b2_beta05</code>, &beta; = 0.5) on <strong>14/14</strong> targets under <code>gmask15_b11</code> (0.8210 vs 0.8068) and <code>mean_b11</code> (0.7777 vs 0.7405). Conversely, bolting SIGReg onto EMA I-JEPA (<code>b3_sigreg</code>) produces textbook "isotropic-but-empty" failure (<code>erank = 51.65</code>, attentive AUC 0.6961 &lt; untrained 0.7592).</div>
+  <div class="finding"><span class="finding-head">Finding 2 (True LeJEPA Matches the Supervised Ceiling).</span> Removing EMA and the predictor and combining multi-view <em>D</em><sub>4</sub> invariance with SIGReg (<strong>True LeJEPA</strong>, <code>c4_lejepa_d4</code>) wins <strong>14/14</strong> targets across every readout, reaching <strong>0.8765</strong> global <code>mean_b11</code> AUC and <strong>0.9059</strong> attentive physical partial &rho; — within 0.0042 AUC and 0.0032 &rho; of the Supervised ViT-S/16 ceiling, while closing the sky-token dilution gap natively.</div>
+
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><strong>Table 1.</strong> Complete 4.0-epoch <code>exp_v1</code> pretraining arms evaluated on <code>probe_v2</code> (8 binary GZ2 targets &amp; 6 physical targets).</caption>
+      <thead>
+        <tr>
+          <th>Arm</th>
+          <th>Objective Family</th>
+          <th class="num"><code>mean_b11</code> AUC</th>
+          <th class="num"><code>gmask15</code> AUC</th>
+          <th class="num"><code>attentive</code> AUC</th>
+          <th class="num">Phys Partial &rho;</th>
+          <th class="num"><code>t01</code> AUC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hero">
+          <td><code>c4_lejepa_d4</code></td><td>True LeJEPA (<em>D</em><sub>4</sub> + SIGReg, no EMA)</td>
+          <td class="num">0.8765</td><td class="num">0.8730</td><td class="num">0.8711</td><td class="num">0.9059</td><td class="num">0.9409</td>
+        </tr>
+        <tr>
+          <td><code>b1_beta0</code></td><td>Clean I-JEPA (&beta; = 0.0, no <em>D</em><sub>4</sub>)</td>
+          <td class="num">0.7777</td><td class="num">0.8210</td><td class="num">0.8231</td><td class="num">0.8548</td><td class="num">0.8965</td>
+        </tr>
+        <tr>
+          <td><code>c1_ijepa_d4</code></td><td>Clean I-JEPA (&beta; = 0.0, <em>D</em><sub>4</sub>)</td>
+          <td class="num">0.7681</td><td class="num">0.8147</td><td class="num">0.8172</td><td class="num">0.8516</td><td class="num">0.8932</td>
+        </tr>
+        <tr>
+          <td><code>b2_beta05</code></td><td>Clean I-JEPA (&beta; = 0.5 bbox bias)</td>
+          <td class="num">0.7405</td><td class="num">0.8068</td><td class="num">0.8094</td><td class="num">0.8376</td><td class="num">0.8806</td>
+        </tr>
+        <tr>
+          <td><code>c2_moco_d4</code></td><td>MoCo-v3 + <em>D</em><sub>4</sub></td>
+          <td class="num">0.7975</td><td class="num">0.7865</td><td class="num">0.8010</td><td class="num">0.8380</td><td class="num">0.9041</td>
+        </tr>
+        <tr>
+          <td><code>c3_mae_d4</code></td><td>MAE + <em>D</em><sub>4</sub></td>
+          <td class="num">0.7140</td><td class="num">0.7729</td><td class="num">0.8097</td><td class="num">0.8404</td><td class="num">0.8842</td>
+        </tr>
+        <tr>
+          <td><code>b3_sigreg</code></td><td>EMA I-JEPA + bolted-on SIGReg</td>
+          <td class="num">0.6600</td><td class="num">0.7093</td><td class="num">0.6961</td><td class="num">0.6305</td><td class="num">0.8224</td>
+        </tr>
+        <tr>
+          <td><em>Ceiling</em></td><td><em>Supervised ViT-S/16 (from scratch)</em></td>
+          <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.8807</td><td class="num">0.9091</td><td class="num">0.9447</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INTERACTIVE WIDGET 1: TRAJECTORIES -->
+  <div class="widget" id="sec-3-2">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 1 &mdash; Pretraining Trajectories (0.5 &rarr; 4.0 Epochs)</div>
+        <div class="widget-sub">Switch readout pooling and metric to see how sky-token dilution affects each SSL family over training.</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-traj-ro="mean_b11">mean_b11 (83.6% sky)</button>
+        <button class="btn" data-traj-ro="gmask15_b11">gmask15_b11 (galaxy-masked)</button>
+        <select id="trajMetric">
+          <option value="binary">Median Binary AUC</option>
+          <option value="phys">Physical Partial ρ</option>
+        </select>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="trajSvg" viewBox="0 0 820 310" width="100%"></svg>
+      <div class="tooltip" id="trajTip"></div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig2_training_trajectories.png" alt="Pretraining trajectories across all seven exp_v1 arms" />
+    <figcaption><strong>Figure 2.</strong> Static publication view of 0.5–4.0 epoch trajectories across all seven <code>exp_v1</code> arms under galaxy-masked (<code>gmask15_b11</code>) and global (<code>mean_b11</code>) readouts. True LeJEPA separates by epoch 0.5 and climbs smoothly to the supervised ceiling.</figcaption>
+  </figure>
+
+  <!-- SECTION 4 -->
+  <h2 id="sec-4"><span class="sec-num">4.</span>12-Block Depth Emergence, EFIGI OOD &amp; Geometry (Stage 6A)</h2>
+  <p>We probed all 12 ViT blocks (<code>b1..b12</code>) across the 76,070-galaxy <code>Axes H</code> union (30 GZ2 binary targets, 4 GZ2 ordinal questions, and 7 out-of-distribution <strong>EFIGI</strong> expert morphological classifications, <em>n</em> = 1,245). The depth profile is governed directly by the pretraining objective: multi-view invariance (<code>c4_lejepa_d4</code>, <code>c2_moco_d4</code>) improves monotonically to <code>b12</code>, patch-predictive I-JEPA peaks in mid-to-upper blocks (<code>b6–b9</code>), and MAE exhibits delayed binary emergence (<code>b8</code>). On EFIGI OOD, <code>c4_lejepa_d4</code> reaches <strong>0.6661</strong> median Kendall &tau; (<code>B/T = 0.791</code>, <code>inc = 0.765</code>, <code>armS = 0.682</code>, <code>floc = 0.666</code>, <code>vDust = 0.620</code>), clearing the untrained CI bar on <strong>5 / 7</strong> targets versus 2–3 / 7 for every other model.</p>
+
+  <!-- INTERACTIVE WIDGET 2: 12-BLOCK DEPTH EXPLORER -->
+  <div class="widget" id="sec-4-1">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 2 &mdash; 12-Block Depth Emergence (All 41 Axes H2a &amp; EFIGI Targets)</div>
+        <div class="widget-sub">Select any GZ2 binary, GZ2 ordinal, or EFIGI OOD target and hover over blocks b1–b12 to inspect exact scores.</div>
+      </div>
+      <div class="controls">
+        <select id="axesSelect" style="max-width:340px;"></select>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="axesSvg" viewBox="0 0 820 310" width="100%"></svg>
+      <div class="tooltip" id="axesTip"></div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig3_depth_emergence_and_efigi_ood.png" alt="12-block depth emergence and EFIGI OOD generalisation" />
+    <figcaption><strong>Figure 3.</strong> <em>Left:</em> 12-block median binary AUC across all 30 GZ2 targets. <em>Right:</em> Peak Kendall &tau; on all 7 out-of-distribution EFIGI expert morphological traits (<em>n</em> = 1,245).</figcaption>
+  </figure>
+
+  <h3 id="sec-4-2"><span class="sec-num">4.2</span>Representation Geometry &amp; the Capacity-Allocation Law</h3>
+  <p>Linear CKA at block 11 (<em>n</em> = 8,000 test galaxies) shows that all three I-JEPA checkpoints cluster tightly (<code>CKA = 0.70–0.85</code>), whereas <code>c4_lejepa_d4</code> occupies a distinct, compact manifold (<code>erank = 10.4</code> vs <code>19.6–31.1</code>; <code>CKA = 0.52</code> with MoCo-v3, <code>0.34–0.43</code> with clean I-JEPA, <code>0.20–0.21</code> with MAE/A1). Pairing these geometry measurements with the 37-answer Nameability Ladder reveals a striking monotonic law: downstream morphological AUC tracks the <strong>morphological span ratio</strong> (<code>gram_erank / emb_erank</code>), from 21.1% in MAE (0.6964) to <strong>60.6%</strong> in True LeJEPA (<strong>0.7874</strong>).</p>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig4_geometry_cka_and_span.png" alt="Cross-family b11 Linear CKA and morphological span ratio capacity law" />
+    <figcaption><strong>Figure 4.</strong> <em>Left:</em> Pairwise Linear CKA at block 11 across all 6 encoders. <em>Right:</em> 37-answer Nameability Ladder median AUC vs morphological span ratio (<code>gram_erank / emb_erank</code>), sized by morphological Gram effective rank.</figcaption>
+  </figure>
+
+  <!-- SECTION 5 -->
+  <h2 id="sec-5"><span class="sec-num">5.</span>Full Nameability Ladder (206 / 206) &amp; 20-SAE Circuits (Stage 6B)</h2>
+  <p>All <strong>206 / 206</strong> Stage 6B entries completed with zero failures across all five clean <code>exp_v1</code> encoders (<code>c4_lejepa_d4</code> full <code>E1–E26</code> 66/66 + matched 35/35 cores on <code>b1_beta0</code>, <code>c1_ijepa_d4</code>, <code>c2_moco_d4</code>, and <code>c3_mae_d4</code>). For every encoder, all 37 full-population and 37 conditional-population rungs were <strong>100% identical</strong> across <code>P2</code>, <code>S2</code> (fresh noise draw), and <code>T1</code> (independent replication). On nuisance matching (<code>E7 r0</code>), every powered answer (32/32 full, 27/27 conditional) survives size, magnitude, and redshift matching on all four non-MAE encoders (0 collapses; MAE has 1).</p>
+
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><strong>Table 2.</strong> Cross-family Stage 6B Ladder v2 (<code>E5</code>, <code>E7</code>, <code>E12</code>, <code>E20</code>) and DD TopK SAE (<code>E24</code>) summary across all 5 clean <code>exp_v1</code> encoders vs historical <code>A1</code>.</caption>
+      <thead>
+        <tr>
+          <th>Encoder</th>
+          <th class="num"><code>E5</code> Med AUC</th>
+          <th class="num">Full / Cond Rungs</th>
+          <th class="num">Span Ratio</th>
+          <th class="num"><code>E12</code> Graded</th>
+          <th class="num"><code>E20</code> 1k / 40k</th>
+          <th class="num"><code>S3</code> b6 / b11</th>
+          <th class="num"><code>S1</code> Offset</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hero">
+          <td><code>c4_lejepa_d4</code></td><td class="num">0.7874</td><td class="num">36/37 &middot; 33/37</td><td class="num">60.6%</td><td class="num">4 / 4</td><td class="num">0.729 / 0.903</td><td class="num">PASS / FAIL</td><td class="num">0 (0.043)</td>
+        </tr>
+        <tr>
+          <td><code>c2_moco_d4</code></td><td class="num">0.7258</td><td class="num">36/37 &middot; 33/37</td><td class="num">32.7%</td><td class="num">4 / 4</td><td class="num">0.648 / 0.803</td><td class="num"><strong>PASS / PASS</strong></td><td class="num">0 (0.051)</td>
+        </tr>
+        <tr>
+          <td><code>b1_beta0</code></td><td class="num">0.7242</td><td class="num">36/37 &middot; 29/37</td><td class="num">29.9%</td><td class="num">3 / 4</td><td class="num">0.626 / 0.762</td><td class="num">PASS / FAIL</td><td class="num">0 (0.050)</td>
+        </tr>
+        <tr>
+          <td><code>c1_ijepa_d4</code></td><td class="num">0.7118</td><td class="num">35/37 &middot; 30/37</td><td class="num">30.3%</td><td class="num">4 / 4</td><td class="num">0.619 / 0.733</td><td class="num">PASS / FAIL</td><td class="num">0 (0.052)</td>
+        </tr>
+        <tr>
+          <td><code>c3_mae_d4</code></td><td class="num">0.6964</td><td class="num">33/37 &middot; 29/37</td><td class="num">21.1%</td><td class="num">4 / 4</td><td class="num">0.591 / 0.731</td><td class="num">PASS / FAIL</td><td class="num">0 (0.056)</td>
+        </tr>
+        <tr>
+          <td><code>A1</code> (v1 legacy)</td><td class="num">0.7009</td><td class="num">33/37 &middot; 27/37</td><td class="num">23.3%</td><td class="num">3 / 4</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">37% PC1-2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INTERACTIVE WIDGET 3: 37-ANSWER LADDER -->
+  <div class="widget" id="sec-5-1">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 3 &mdash; All 37 Galaxy Zoo 2 Answers on the Nameability Ladder (E5 P2)</div>
+        <div class="widget-sub">Grey tick = K=30 untrained bar; dots = MAE (orange), I-JEPA (green), MoCo (amber), True LeJEPA (blue).</div>
+      </div>
+      <div class="controls">
+        <input type="text" id="ladderSearch" placeholder="Filter feature (e.g. bar, spiral, ring)..." />
+        <select id="ladderSort">
+          <option value="lejepa">Sort: True LeJEPA AUC</option>
+          <option value="gain">Sort: Gain over Untrained</option>
+          <option value="delta">Sort: LeJEPA − I-JEPA Gap</option>
+          <option value="name">Sort: GZ2 Tree Order</option>
+        </select>
+      </div>
+    </div>
+    <div class="ladder-list" id="ladderList"></div>
+  </div>
+
+  <h3 id="sec-5-2"><span class="sec-num">5.2</span>40&times; Label Efficiency &amp; Vote-Independent Physics</h3>
+  <p>On <code>E20</code> (<code>aa1_label_efficiency</code>), <code>c4_lejepa_d4</code> is the <strong>only</strong> encoder whose catalogue verdict shifts from <code>CONTRADICTED</code> to <strong><code>MIXED</code></strong> (12 small-<em>N</em> peaks vs 4–7 for other families). With just <strong>1,000 labels</strong>, <code>c4_lejepa_d4</code> achieves 0.7289 median AUC across all 37 GZ2 answers — matching <code>c1_ijepa_d4</code> (0.7327) and <code>c3_mae_d4</code> (0.7309) trained on <strong>40,000 labels</strong>. On vote-independent physical benchmarks, <code>c4_lejepa_d4</code> reaches <strong>0.9517 / 0.9585</strong> Spearman &rho; on SDSS <code>expAB_r / deVAB_r</code> axis ratios (<code>E14</code>, vs 0.49–0.51 for <code>A1</code>), <strong>2.1&times;</strong> independent spiral pitch signal (<code>0.2997</code> vs <code>0.1401</code>, <code>E18</code>), robust Simard <em>B/T</em> (<code>flag_sensitive = False</code>, <code>E19</code>), and native <em>D</em><sub>4</sub> winding retention (<code>74.2%</code> single-view = <code>74.4%</code> 8-view, <code>E23</code>).</p>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig5_ladder_and_label_efficiency.png" alt="37-answer nameability ladder highlights and E20 label efficiency" />
+    <figcaption><strong>Figure 5.</strong> <em>Left:</em> Representative GZ2 features from their <em>K</em> = 30 untrained bar to each clean <code>exp_v1</code> encoder. <em>Right:</em> Frozen-probe label efficiency across all 37 GZ2 answers showing the 40&times; low-label advantage of True LeJEPA.</figcaption>
+  </figure>
+
+  <h3 id="sec-5-3"><span class="sec-num">5.3</span>Mechanistic Interpretability: 20 Trained DD TopK SAEs (<code>E24</code>)</h3>
+  <p>Four TopK Sparse Autoencoders (<code>b6&times;8</code>, <code>b6&times;16</code>, <code>b11&times;8</code>, <code>b11&times;16</code>; 3,072 and 6,144 dictionary latents) were trained and evaluated on each of the five clean encoders (20 trained SAEs total). Every clean <code>pretrain_v2</code> encoder has <strong>0 band-misregistration latents</strong> (<code>S1</code> max |&rho;| = 0.043–0.056) and <strong>0 satellite-trail detectors</strong> (<code>S2 = 0/5</code>). At mid-depth (<code>b6</code>), <strong>all 5 encoders PASS <code>S3</code></strong> (10/10 configs). At the final block (<code>b11</code>), <strong><code>c2_moco_d4</code></strong> is uniquely sparse-decomposable (4/4 <code>PASS</code>, mean drop 0.014–0.018), <code>c4_lejepa_d4</code> reaches 99.14% variance explained with 58.8–63.6% dead latents (reflecting its ultra-compact manifold), and <code>c3_mae_d4</code> suffers a catastrophic sparse bottleneck (mean drop 0.092, max drop 0.267) caused by its high-rank (120.0) pixel-reconstruction final block.</p>
+
+  <!-- INTERACTIVE WIDGET 4: 20-SAE MATRIX -->
+  <div class="widget">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 4 &mdash; 20 DD TopK Sparse Autoencoders (E24)</div>
+        <div class="widget-sub">Filter by layer or click any SAE card to inspect exact reconstruction fidelity, dead fraction, and S1/S2 checks.</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-sae-layer="all">All 20 SAEs</button>
+        <button class="btn" data-sae-layer="b6">Mid-Depth (b6 &mdash; 10/10 PASS)</button>
+        <button class="btn" data-sae-layer="b11">Final Block (b11 &mdash; MoCo PASS)</button>
+      </div>
+    </div>
+    <div class="sae-grid" id="saeGrid"></div>
+    <div class="sae-detail" id="saeDetail">Click any SAE card above to inspect its full mechanistic diagnostics.</div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig6_dd_sae_circuits.png" alt="20 DD TopK SAE morphological fidelity and compactness" />
+    <figcaption><strong>Figure 6.</strong> <em>Left:</em> Mean AUC drop across 28–31 powered GZ2 answers under TopK SAE reconstruction. <em>Right:</em> Variance explained vs dead-latent fraction from <code>b6&times;8</code> (hollow) to <code>b11&times;8</code> (filled), with the universal <code>S1 = 0/5</code> band-misregistration verification.</figcaption>
+  </figure>
+
+  <!-- SECTION 6 -->
+  <h2 id="sec-6"><span class="sec-num">6.</span>Conclusion &amp; Phase 7 Roadmap</h2>
+  <p>The <code>exp_v1</code> programme demonstrates that a purely label-free Vision Transformer trained with multi-view invariance and isotropic regularisation (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps can match a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminate sky-token dilution natively, transfer strongly out-of-distribution to expert EFIGI morphology (0.6661 &tau;), require 40&times; fewer labels than I-JEPA or MAE, and encode zero residual CCD misregistration artefacts.</p>
+  <p>Two immediate research directions follow from these complete Phase 1–6 artefacts: (1) <strong>Phase 7 — Cross-Model Alignment &amp; Plato's Key</strong>, testing whether independent open-source galaxy models (<code>Zoobot</code>, <code>AstroCLIP</code>, <code>AstroPT</code>, <code>AION-1</code>, plus <code>DINOv2</code> control) converge to linearly aligned morphological circuits via orthogonal Procrustes causal patching and mutual-<em>k</em>NN / CKA; and (2) <strong>DECaLS imaging-depth referee tests</strong> on the powered overlap (<em>n</em> = 1,105 winding; 108,113 total crossmatched galaxies).</p>
+</article>
+</div>
+
+<div class="lightbox" id="lightbox" title="Click anywhere to close">
+  <img id="lightboxImg" src="" alt="Zoomed figure" />
+</div>
+
+<script id="exp-data" type="application/json">{"trajectories":{"c4_lejepa_d4":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.8274,0.8533,0.8625,0.866,0.8711,0.8753,0.8763,0.8765],"phys":[0.8177,0.8529,0.8653,0.873,0.8779,0.88,0.8818,0.8821]},"gmask15_b11":{"binary":[0.8333,0.8528,0.8594,0.8637,0.8678,0.872,0.8729,0.873],"phys":[0.8205,0.8577,0.8692,0.8738,0.8773,0.8786,0.8796,0.8798]}}},"b1_beta0":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.772,0.7791,0.764,0.7682,0.7724,0.7783,0.7777,0.7777],"phys":[0.6426,0.6606,0.6452,0.6781,0.6908,0.693,0.6932,0.6927]},"gmask15_b11":{"binary":[0.7875,0.8101,0.8111,0.8162,0.8187,0.8196,0.8212,0.821],"phys":[0.7423,0.7622,0.7645,0.7708,0.7795,0.7776,0.7798,0.7805]}}},"c1_ijepa_d4":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.7617,0.7814,0.7837,0.7708,0.7663,0.7662,0.7678,0.768],"phys":[0.6174,0.6771,0.7,0.6628,0.6631,0.6595,0.6613,0.6626]},"gmask15_b11":{"binary":[0.7796,0.8137,0.8208,0.8128,0.812,0.8137,0.8146,0.8147],"phys":[0.7333,0.7573,0.7781,0.7619,0.7703,0.7712,0.7712,0.7713]}}},"b2_beta05":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.7688,0.7882,0.7695,0.7477,0.745,0.7409,0.7406,0.7405],"phys":[0.6464,0.6779,0.6647,0.6602,0.6607,0.6521,0.6484,0.6469]},"gmask15_b11":{"binary":[0.7829,0.8141,0.815,0.8075,0.8052,0.8057,0.8065,0.8068],"phys":[0.7326,0.7712,0.765,0.761,0.7615,0.765,0.7649,0.765]}}},"c2_moco_d4":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.7621,0.784,0.7911,0.794,0.7961,0.7965,0.7973,0.7973],"phys":[0.7107,0.7378,0.7453,0.7505,0.7546,0.7553,0.7568,0.7568]},"gmask15_b11":{"binary":[0.7543,0.7713,0.7782,0.7821,0.7848,0.7855,0.7865,0.7865],"phys":[0.738,0.7579,0.7659,0.7707,0.7735,0.7742,0.7752,0.7751]}}},"c3_mae_d4":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.6999,0.7083,0.7148,0.7169,0.7146,0.7148,0.7143,0.7142],"phys":[0.6327,0.6543,0.6622,0.6643,0.6584,0.6615,0.6592,0.6599]},"gmask15_b11":{"binary":[0.719,0.7411,0.7545,0.7642,0.7698,0.7716,0.7728,0.7729],"phys":[0.6998,0.7205,0.7315,0.7367,0.741,0.743,0.744,0.7442]}}},"b3_sigreg":{"epochs":[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0],"readouts":{"mean_b11":{"binary":[0.651,0.6661,0.6523,0.661,0.6587,0.655,0.6657,0.6602],"phys":[0.4243,0.3877,0.3912,0.4044,0.3959,0.4092,0.4137,0.4057]},"gmask15_b11":{"binary":[0.7245,0.7214,0.7152,0.7134,0.7065,0.7107,0.7085,0.7093],"phys":[0.6919,0.6657,0.6603,0.6664,0.6651,0.6559,0.6643,0.6591]}}}},"baselines":{"supervised_binary":0.8807,"supervised_phys":0.9091,"tabular_binary":0.8094,"untrained":{"mean_b11":{"binary":0.627,"phys":0.3925},"gmask15_b11":{"binary":0.6981,"phys":0.6558}}},"axes_targets":{"__median_binary":{"kind":"median_binary","label":"MEDIAN: All 30 GZ2 Binary Targets (AUC)","metric":"AUC","curves":{"c4_lejepa_d4":[0.7302,0.7696,0.7849,0.8044,0.8135,0.8162,0.8213,0.8221,0.8215,0.8229,0.8247,0.8264],"c2_moco_d4":[0.6819,0.6917,0.6952,0.6967,0.6981,0.7024,0.7159,0.7331,0.7501,0.7526,0.7535,0.7565],"b1_beta0":[0.6607,0.6904,0.7079,0.7176,0.7211,0.7313,0.7307,0.7319,0.7377,0.7392,0.7391,0.738],"c1_ijepa_d4":[0.6603,0.69,0.7006,0.7121,0.7187,0.7207,0.7235,0.7229,0.725,0.7248,0.7287,0.7252],"c3_mae_d4":[0.6099,0.6329,0.6405,0.6544,0.66,0.6668,0.6734,0.6841,0.6956,0.6967,0.7027,0.7038],"A1":[0.6483,0.6766,0.6868,0.6949,0.6994,0.7023,0.7014,0.7017,0.6995,0.7007,0.6997,0.6973],"untrained_max":[0.5916,0.5999,0.6088,0.6148,0.618,0.6235,0.6237,0.6267,0.6261,0.6261,0.6277,0.6292]}},"__median_ordinal":{"kind":"median_ordinal","label":"MEDIAN: All 4 GZ2 Ordinal Targets (Kendall \u03c4)","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.3395,0.3707,0.3778,0.3866,0.3903,0.3915,0.3949,0.3968,0.3975,0.4005,0.4029,0.4043],"c2_moco_d4":[0.2465,0.262,0.2859,0.3007,0.3074,0.3203,0.3368,0.348,0.3521,0.3554,0.357,0.3589],"b1_beta0":[0.2087,0.2827,0.3023,0.3115,0.3172,0.3327,0.3327,0.3328,0.3354,0.3376,0.337,0.3361],"c1_ijepa_d4":[0.2025,0.2846,0.2971,0.3089,0.3174,0.325,0.3264,0.3242,0.3264,0.3251,0.327,0.3256],"c3_mae_d4":[0.1431,0.1697,0.1838,0.2048,0.2152,0.2305,0.2363,0.2516,0.2684,0.2708,0.2841,0.2898],"A1":[0.1862,0.2594,0.2735,0.2755,0.2801,0.2806,0.2778,0.2744,0.2719,0.2705,0.2699,0.2662],"untrained_max":[0.1276,0.138,0.1438,0.1488,0.1519,0.1536,0.157,0.1593,0.1616,0.1614,0.1622,0.1646]}},"__median_efigi":{"kind":"median_efigi","label":"MEDIAN: All 7 EFIGI OOD Targets (Kendall \u03c4)","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.5893,0.6354,0.6386,0.6493,0.648,0.653,0.6516,0.6503,0.6538,0.6571,0.6561,0.6661],"c2_moco_d4":[0.5352,0.5474,0.542,0.562,0.5585,0.5603,0.5738,0.5704,0.5688,0.5603,0.5722,0.5918],"b1_beta0":[0.4918,0.5404,0.5428,0.5568,0.5588,0.5726,0.5568,0.5607,0.563,0.5617,0.5612,0.558],"c1_ijepa_d4":[0.4981,0.5304,0.5348,0.5442,0.5586,0.5704,0.5673,0.5651,0.5695,0.5622,0.5624,0.5586],"c3_mae_d4":[0.4414,0.4873,0.4948,0.4966,0.5208,0.5368,0.5383,0.5355,0.5442,0.551,0.5665,0.5709],"A1":[0.4982,0.5313,0.5435,0.5366,0.5336,0.5219,0.5301,0.5351,0.5321,0.5297,0.5359,0.5325],"untrained_max":[0.43,0.4267,0.4367,0.4515,0.4578,0.4635,0.462,0.4595,0.4716,0.4709,0.4719,0.4786]}},"t01_smooth_or_features_a01_smooth":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.8997,0.9133,0.9233,0.9284,0.9313,0.9333,0.9353,0.9381,0.9391,0.9408,0.9404,0.9398],"c2_moco_d4":[0.8713,0.876,0.8832,0.8861,0.888,0.8905,0.8962,0.8998,0.9025,0.9028,0.9043,0.9045],"b1_beta0":[0.8475,0.8768,0.8897,0.8944,0.8942,0.8979,0.8973,0.8972,0.8971,0.8974,0.8971,0.8968],"c1_ijepa_d4":[0.8441,0.8764,0.8844,0.8904,0.8944,0.8961,0.8963,0.8942,0.8939,0.8932,0.8928,0.8917],"c3_mae_d4":[0.7608,0.7984,0.8127,0.845,0.8531,0.8597,0.863,0.8728,0.8803,0.88,0.885,0.8856],"A1":[0.8194,0.8673,0.8744,0.8774,0.8785,0.878,0.8758,0.8748,0.8732,0.8722,0.8724,0.8699],"untrained_max":[0.7366,0.7526,0.7595,0.7623,0.7678,0.7765,0.776,0.777,0.7798,0.7846,0.7847,0.7884]}},"t01_smooth_or_features_a02_features_or_disk":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.9004,0.914,0.9242,0.929,0.9318,0.9338,0.9357,0.9386,0.9396,0.9411,0.941,0.9402],"c2_moco_d4":[0.8728,0.8779,0.8852,0.8879,0.8897,0.8919,0.8977,0.9015,0.9044,0.9047,0.9056,0.9059],"b1_beta0":[0.849,0.8774,0.8908,0.8953,0.8953,0.8989,0.8982,0.8979,0.8977,0.8982,0.8981,0.8979],"c1_ijepa_d4":[0.8454,0.8775,0.8854,0.8914,0.8955,0.8971,0.8973,0.8954,0.8948,0.8941,0.894,0.8928],"c3_mae_d4":[0.7624,0.8001,0.815,0.8469,0.8551,0.8618,0.8653,0.8748,0.8825,0.8822,0.8872,0.8877],"A1":[0.8208,0.8683,0.8756,0.879,0.8805,0.88,0.878,0.8773,0.8757,0.8749,0.875,0.8725],"untrained_max":[0.7383,0.7537,0.761,0.7642,0.7701,0.7793,0.7791,0.7803,0.783,0.7873,0.7875,0.7911]}},"t02_edgeon_a04_yes":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.8718,0.9304,0.9375,0.9413,0.9434,0.9449,0.9466,0.9479,0.9485,0.9486,0.9488,0.9488],"c2_moco_d4":[0.7525,0.7681,0.8,0.8182,0.8355,0.8543,0.8718,0.8947,0.9028,0.9032,0.9061,0.9106],"b1_beta0":[0.6705,0.8078,0.8397,0.8466,0.8543,0.8696,0.8653,0.8629,0.8631,0.8605,0.8555,0.8534],"c1_ijepa_d4":[0.6606,0.8044,0.816,0.8386,0.8462,0.8547,0.8588,0.8565,0.8559,0.854,0.8544,0.852],"c3_mae_d4":[0.5999,0.6381,0.6538,0.6722,0.6939,0.7166,0.7268,0.7458,0.7765,0.7784,0.8029,0.8118],"A1":[0.6398,0.75,0.7686,0.7742,0.7778,0.78,0.776,0.7735,0.7705,0.7667,0.7654,0.7618],"untrained_max":[0.5766,0.5887,0.6001,0.6084,0.6161,0.6232,0.6272,0.6308,0.632,0.631,0.6329,0.6351]}},"t02_edgeon_a05_no":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.8956,0.9519,0.9595,0.9624,0.964,0.9652,0.9669,0.968,0.9685,0.9686,0.9686,0.9685],"c2_moco_d4":[0.7717,0.7885,0.8239,0.841,0.8606,0.8796,0.8966,0.9199,0.9271,0.9278,0.9311,0.935],"b1_beta0":[0.688,0.8315,0.8643,0.8715,0.8791,0.8941,0.8905,0.8885,0.889,0.8872,0.8822,0.8803],"c1_ijepa_d4":[0.6793,0.8296,0.8413,0.863,0.871,0.8799,0.884,0.8819,0.881,0.879,0.8794,0.8777],"c3_mae_d4":[0.6121,0.6529,0.67,0.6896,0.7131,0.7383,0.7489,0.7701,0.8018,0.8038,0.8298,0.8382],"A1":[0.6556,0.7728,0.7934,0.7982,0.8021,0.8041,0.8001,0.7974,0.7952,0.7916,0.7901,0.7865],"untrained_max":[0.5862,0.597,0.6083,0.6168,0.6238,0.6315,0.637,0.6408,0.6425,0.6415,0.643,0.6467]}},"t03_bar_a06_bar":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.6794,0.7228,0.7462,0.7534,0.7647,0.7673,0.7819,0.7962,0.7994,0.8017,0.8044,0.8058],"c2_moco_d4":[0.6241,0.6264,0.633,0.6353,0.6403,0.6461,0.6528,0.668,0.6744,0.6771,0.6794,0.6857],"b1_beta0":[0.6134,0.6374,0.6578,0.6685,0.6712,0.684,0.6836,0.686,0.6881,0.6876,0.6872,0.6868],"c1_ijepa_d4":[0.6166,0.6391,0.6512,0.6655,0.6705,0.6767,0.6784,0.679,0.6787,0.6774,0.6801,0.6784],"c3_mae_d4":[0.5578,0.5852,0.5884,0.6107,0.6128,0.6213,0.6283,0.6384,0.6449,0.6437,0.6475,0.6478],"A1":[0.6081,0.6355,0.6452,0.6567,0.6583,0.6605,0.6586,0.6573,0.6572,0.6567,0.6564,0.6543],"untrained_max":[0.5487,0.5611,0.5674,0.5644,0.5683,0.5688,0.571,0.5707,0.5707,0.5733,0.5735,0.5744]}},"t03_bar_a07_no_bar":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7223,0.7657,0.7912,0.7987,0.8095,0.8123,0.8267,0.8395,0.842,0.8433,0.846,0.8472],"c2_moco_d4":[0.6726,0.6748,0.6814,0.6845,0.6855,0.6921,0.6981,0.7126,0.7198,0.7234,0.7254,0.7286],"b1_beta0":[0.6575,0.6872,0.7057,0.7152,0.7173,0.7306,0.7297,0.7319,0.7335,0.7344,0.7341,0.7337],"c1_ijepa_d4":[0.66,0.6865,0.6979,0.7092,0.7157,0.7209,0.7235,0.7228,0.7228,0.7219,0.724,0.7228],"c3_mae_d4":[0.5897,0.6201,0.6275,0.6544,0.6573,0.6657,0.6721,0.683,0.6869,0.6882,0.692,0.693],"A1":[0.6484,0.6828,0.6921,0.7035,0.704,0.7042,0.7031,0.7001,0.6992,0.7002,0.6999,0.6984],"untrained_max":[0.5802,0.5934,0.5984,0.5981,0.6025,0.6029,0.605,0.6044,0.6045,0.6082,0.6082,0.6083]}},"t04_spiral_a08_spiral":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.828,0.8386,0.8418,0.8447,0.8465,0.8477,0.8484,0.8496,0.8498,0.8517,0.8515,0.8515],"c2_moco_d4":[0.8034,0.8065,0.8097,0.8112,0.8124,0.8146,0.8198,0.8223,0.8238,0.8241,0.8255,0.8271],"b1_beta0":[0.7762,0.802,0.8144,0.8187,0.8199,0.8261,0.826,0.8261,0.827,0.8266,0.8261,0.8263],"c1_ijepa_d4":[0.7718,0.8,0.808,0.8142,0.8188,0.8217,0.8235,0.8226,0.8223,0.8225,0.824,0.8238],"c3_mae_d4":[0.7021,0.7356,0.748,0.774,0.7819,0.7901,0.793,0.8017,0.8085,0.8085,0.8128,0.8132],"A1":[0.7517,0.7924,0.7993,0.8028,0.8054,0.8084,0.8081,0.8076,0.8071,0.8065,0.8061,0.8047],"untrained_max":[0.6874,0.6971,0.7025,0.7069,0.7133,0.719,0.7197,0.721,0.7245,0.7274,0.7283,0.7312]}},"t04_spiral_a09_no_spiral":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.8611,0.8718,0.8754,0.878,0.8799,0.8813,0.8819,0.8831,0.8836,0.8851,0.8849,0.8846],"c2_moco_d4":[0.8349,0.8379,0.8421,0.8436,0.8446,0.8472,0.852,0.8549,0.8567,0.8571,0.8584,0.8599],"b1_beta0":[0.8044,0.8316,0.8451,0.8507,0.8522,0.8585,0.8583,0.8586,0.8593,0.8589,0.8584,0.8585],"c1_ijepa_d4":[0.7984,0.8296,0.8381,0.8461,0.8507,0.8541,0.8561,0.8549,0.8547,0.8549,0.8559,0.8552],"c3_mae_d4":[0.7266,0.7612,0.7742,0.8018,0.8106,0.8186,0.8218,0.8312,0.8397,0.8401,0.8448,0.8451],"A1":[0.7762,0.8205,0.8283,0.8325,0.8352,0.8381,0.8379,0.8379,0.8372,0.8361,0.8362,0.8345],"untrained_max":[0.7099,0.7207,0.7266,0.7304,0.738,0.7445,0.7446,0.7457,0.7495,0.7541,0.7553,0.7564]}},"t05_bulge_prominence_a10_no_bulge":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.9032,0.9131,0.9195,0.9249,0.9259,0.9277,0.929,0.9303,0.9302,0.9307,0.9307,0.9306],"c2_moco_d4":[0.8316,0.8337,0.8392,0.8434,0.8461,0.8585,0.876,0.8902,0.8939,0.8941,0.8964,0.8975],"b1_beta0":[0.7605,0.8,0.8291,0.8418,0.8498,0.8662,0.8647,0.8654,0.8728,0.8732,0.8725,0.8713],"c1_ijepa_d4":[0.76,0.7995,0.8172,0.8311,0.8441,0.8566,0.8608,0.8585,0.8604,0.8585,0.8619,0.8608],"c3_mae_d4":[0.72,0.742,0.7601,0.7672,0.7753,0.7816,0.7857,0.8002,0.8259,0.8283,0.8536,0.8541],"A1":[0.7419,0.7821,0.8025,0.819,0.8235,0.826,0.8218,0.8239,0.8225,0.8213,0.8221,0.8216],"untrained_max":[0.6998,0.7134,0.7244,0.731,0.7344,0.7359,0.7421,0.7426,0.7463,0.7459,0.7462,0.7483]}},"t05_bulge_prominence_a11_just_noticeable":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7275,0.7439,0.7491,0.7553,0.7594,0.7623,0.7664,0.7715,0.773,0.776,0.7774,0.7772],"c2_moco_d4":[0.6861,0.6912,0.6951,0.6966,0.6969,0.7037,0.714,0.7209,0.7266,0.7283,0.7299,0.7313],"b1_beta0":[0.6614,0.677,0.6891,0.6968,0.7017,0.7188,0.7195,0.7202,0.7219,0.722,0.7214,0.721],"c1_ijepa_d4":[0.6586,0.6757,0.6851,0.6926,0.7018,0.7053,0.7081,0.7073,0.708,0.7082,0.7098,0.7092],"c3_mae_d4":[0.6197,0.6393,0.6477,0.6606,0.6684,0.6766,0.6787,0.6853,0.6955,0.6957,0.7052,0.7059],"A1":[0.6481,0.6717,0.6769,0.6827,0.6861,0.6881,0.688,0.6885,0.6874,0.6882,0.687,0.6857],"untrained_max":[0.6126,0.6203,0.6214,0.6238,0.6279,0.6334,0.634,0.6347,0.6361,0.6379,0.6401,0.6441]}},"t05_bulge_prominence_a12_obvious":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.8196,0.8297,0.8358,0.8406,0.8418,0.8437,0.8454,0.8463,0.8465,0.8463,0.8472,0.8468],"c2_moco_d4":[0.7833,0.7862,0.7893,0.7911,0.7911,0.7986,0.8086,0.8174,0.8199,0.8205,0.821,0.8222],"b1_beta0":[0.749,0.7695,0.7851,0.7907,0.7965,0.8137,0.8138,0.8135,0.8143,0.8149,0.814,0.814],"c1_ijepa_d4":[0.7446,0.7691,0.7773,0.7869,0.7935,0.8012,0.8011,0.8004,0.8006,0.7998,0.8009,0.8005],"c3_mae_d4":[0.7024,0.7224,0.7327,0.7456,0.7522,0.7612,0.765,0.7736,0.7861,0.7864,0.7954,0.7959],"A1":[0.7309,0.7603,0.7675,0.7762,0.777,0.7813,0.7805,0.7803,0.7799,0.7807,0.7799,0.7782],"untrained_max":[0.6895,0.6997,0.7049,0.7082,0.7117,0.714,0.7161,0.7186,0.7232,0.7242,0.7266,0.7276]}},"t05_bulge_prominence_a13_dominant":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.7896,0.8076,0.8127,0.8174,0.8197,0.8206,0.8226,0.8223,0.8218,0.8236,0.8244,0.8253],"c2_moco_d4":[0.7494,0.7543,0.7597,0.7588,0.7616,0.7654,0.7754,0.7869,0.7916,0.7946,0.7967,0.8002],"b1_beta0":[0.6969,0.7285,0.7462,0.7535,0.758,0.7679,0.7701,0.77,0.7706,0.7728,0.7722,0.7706],"c1_ijepa_d4":[0.6909,0.7287,0.7441,0.7508,0.7622,0.7703,0.7738,0.7709,0.7712,0.7687,0.7718,0.771],"c3_mae_d4":[0.6347,0.653,0.6689,0.6962,0.7062,0.716,0.7199,0.7365,0.7544,0.753,0.7684,0.7699],"A1":[0.6674,0.7177,0.7303,0.7342,0.7437,0.7478,0.7463,0.7473,0.745,0.7471,0.7438,0.7424],"untrained_max":[0.6182,0.6298,0.6368,0.64,0.648,0.6525,0.6497,0.6562,0.6576,0.6601,0.6624,0.6677]}},"t06_odd_a14_yes":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7309,0.7811,0.8121,0.8348,0.8505,0.859,0.8731,0.8908,0.8946,0.8992,0.9017,0.9049],"c2_moco_d4":[0.6597,0.6671,0.6804,0.6896,0.695,0.7011,0.7165,0.7331,0.7508,0.7586,0.769,0.7769],"b1_beta0":[0.66,0.6794,0.7022,0.7194,0.724,0.7324,0.7318,0.7319,0.7422,0.7467,0.7446,0.7432],"c1_ijepa_d4":[0.6648,0.6844,0.6971,0.7156,0.7219,0.7206,0.7235,0.723,0.7255,0.7266,0.733,0.7329],"c3_mae_d4":[0.6213,0.632,0.6409,0.6545,0.6571,0.6583,0.6661,0.6702,0.6876,0.6911,0.6987,0.7013],"A1":[0.6497,0.6609,0.6709,0.6881,0.6925,0.6897,0.69,0.6924,0.6933,0.693,0.6937,0.6911],"untrained_max":[0.6013,0.611,0.6126,0.6196,0.6243,0.6259,0.6248,0.6278,0.6264,0.6275,0.629,0.6302]}},"t06_odd_a15_no":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7294,0.7811,0.8126,0.8353,0.851,0.8593,0.8734,0.8912,0.8953,0.9007,0.9035,0.9068],"c2_moco_d4":[0.6581,0.6656,0.6791,0.6882,0.6937,0.7007,0.7154,0.7331,0.7509,0.7583,0.7687,0.7774],"b1_beta0":[0.6583,0.6775,0.7004,0.7181,0.7232,0.7319,0.7317,0.7319,0.7419,0.7463,0.7442,0.7422],"c1_ijepa_d4":[0.6628,0.6818,0.6944,0.7123,0.7196,0.7193,0.7229,0.7229,0.7255,0.7268,0.7326,0.7321],"c3_mae_d4":[0.6196,0.6299,0.6401,0.654,0.6555,0.6568,0.6641,0.6686,0.6858,0.6895,0.6965,0.6993],"A1":[0.6489,0.66,0.6692,0.6863,0.6909,0.6879,0.6874,0.6901,0.6916,0.6918,0.6922,0.6899],"untrained_max":[0.5979,0.6088,0.6097,0.6165,0.6219,0.6239,0.6226,0.6257,0.6241,0.6248,0.6264,0.6281]}},"t07_rounded_a16_completely_round":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7821,0.8856,0.9175,0.9301,0.9431,0.9455,0.9544,0.9564,0.9568,0.958,0.9577,0.9577],"c2_moco_d4":[0.7008,0.714,0.7404,0.7556,0.7647,0.775,0.7895,0.8159,0.831,0.8353,0.8389,0.8529],"b1_beta0":[0.6699,0.7668,0.8054,0.8132,0.8165,0.8257,0.8221,0.8184,0.8162,0.8144,0.8112,0.8093],"c1_ijepa_d4":[0.6665,0.7629,0.7757,0.791,0.7986,0.802,0.8039,0.8027,0.805,0.8028,0.8035,0.8012],"c3_mae_d4":[0.6077,0.6345,0.6464,0.6591,0.6719,0.6852,0.6895,0.7042,0.7162,0.7193,0.7296,0.737],"A1":[0.6505,0.7217,0.733,0.7327,0.7373,0.7374,0.7343,0.731,0.7281,0.7254,0.7248,0.7222],"untrained_max":[0.597,0.6027,0.6093,0.6131,0.615,0.6182,0.6213,0.6236,0.6258,0.6243,0.6247,0.627]}},"t07_rounded_a17_in_between":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.6347,0.7006,0.7672,0.8176,0.8319,0.8512,0.8931,0.9011,0.9071,0.9112,0.9149,0.9152],"c2_moco_d4":[0.5833,0.589,0.6014,0.6053,0.6144,0.6274,0.6355,0.6428,0.6489,0.6516,0.6555,0.6675],"b1_beta0":[0.5562,0.5998,0.6451,0.6567,0.6632,0.6693,0.6647,0.6615,0.6596,0.6599,0.6575,0.6552],"c1_ijepa_d4":[0.5532,0.5985,0.6144,0.638,0.6473,0.6533,0.6592,0.6569,0.6546,0.6544,0.6557,0.654],"c3_mae_d4":[0.5395,0.5469,0.551,0.5609,0.5627,0.5688,0.5701,0.58,0.5997,0.5998,0.6127,0.6133],"A1":[0.5439,0.5683,0.5889,0.5952,0.5993,0.6015,0.6002,0.6008,0.5999,0.598,0.5948,0.5926],"untrained_max":[0.5296,0.531,0.5357,0.5368,0.5402,0.54,0.5426,0.5446,0.5454,0.5456,0.5456,0.5458]}},"t07_rounded_a18_cigar_shaped":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.9105,0.9725,0.9811,0.9832,0.9846,0.9856,0.9869,0.9877,0.988,0.9882,0.9885,0.9886],"c2_moco_d4":[0.787,0.8072,0.8447,0.8676,0.886,0.9056,0.923,0.9479,0.9556,0.9561,0.9589,0.9628],"b1_beta0":[0.7216,0.8614,0.892,0.8978,0.9051,0.9181,0.9149,0.9131,0.9128,0.9116,0.9067,0.9053],"c1_ijepa_d4":[0.7163,0.8609,0.8713,0.8893,0.8978,0.9044,0.9075,0.9064,0.9059,0.904,0.9051,0.9027],"c3_mae_d4":[0.6349,0.6779,0.6953,0.7196,0.7409,0.7643,0.7731,0.797,0.8328,0.8341,0.8563,0.8638],"A1":[0.6939,0.8052,0.8233,0.8264,0.8296,0.8301,0.8259,0.8217,0.8171,0.8147,0.8128,0.8102],"untrained_max":[0.6144,0.622,0.6301,0.6365,0.642,0.6457,0.6495,0.6553,0.6573,0.6563,0.6579,0.6628]}},"t08_odd_feature_a19_ring":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7243,0.7398,0.7508,0.7586,0.7647,0.7648,0.7679,0.7738,0.7758,0.7748,0.7767,0.7794],"c2_moco_d4":[0.6498,0.6638,0.6736,0.6833,0.6847,0.6972,0.7067,0.7179,0.7229,0.7245,0.7258,0.7271],"b1_beta0":[0.6096,0.6511,0.6903,0.7057,0.7114,0.7183,0.7179,0.7163,0.7206,0.7242,0.7245,0.7242],"c1_ijepa_d4":[0.6054,0.6515,0.6782,0.6976,0.7082,0.7138,0.7137,0.7149,0.7156,0.7153,0.7163,0.7157],"c3_mae_d4":[0.5725,0.5958,0.6015,0.6175,0.6265,0.6342,0.6408,0.6588,0.6694,0.6703,0.6835,0.6832],"A1":[0.605,0.6451,0.661,0.6775,0.6864,0.6891,0.6904,0.6915,0.691,0.6916,0.6925,0.6884],"untrained_max":[0.5678,0.575,0.5816,0.5835,0.5857,0.59,0.5912,0.5949,0.596,0.5962,0.5961,0.5984]}},"t08_odd_feature_a20_lens_or_arc":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.7096,0.7276,0.7368,0.7477,0.7553,0.7579,0.7623,0.7683,0.7693,0.7732,0.7733,0.7777],"c2_moco_d4":[0.6874,0.6923,0.6954,0.6967,0.6993,0.7007,0.7054,0.7115,0.7126,0.7172,0.7205,0.7241],"b1_beta0":[0.6788,0.6981,0.7128,0.7163,0.7164,0.7172,0.7174,0.7167,0.7204,0.7199,0.7182,0.7189],"c1_ijepa_d4":[0.6787,0.6965,0.7032,0.7113,0.7148,0.7149,0.7144,0.7111,0.7118,0.7106,0.7094,0.7077],"c3_mae_d4":[0.6159,0.6515,0.665,0.6749,0.6808,0.6855,0.6857,0.689,0.6958,0.6976,0.7001,0.7017],"A1":[0.6703,0.692,0.6987,0.6984,0.7048,0.7076,0.708,0.7072,0.7083,0.7046,0.7044,0.7041],"untrained_max":[0.5987,0.6097,0.6144,0.6189,0.6198,0.6238,0.6279,0.6305,0.6368,0.6384,0.6384,0.6435]}},"t08_odd_feature_a21_disturbed":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.6415,0.6644,0.6704,0.6769,0.6811,0.6821,0.6862,0.6914,0.6927,0.6954,0.6951,0.6966],"c2_moco_d4":[0.6094,0.6165,0.6244,0.6309,0.6315,0.6357,0.638,0.6429,0.6463,0.6498,0.6526,0.6523],"b1_beta0":[0.6349,0.6418,0.6494,0.6546,0.6546,0.6575,0.6565,0.6579,0.6669,0.6676,0.6684,0.6674],"c1_ijepa_d4":[0.6324,0.6453,0.6507,0.6584,0.6598,0.6612,0.6641,0.6631,0.6644,0.6626,0.6632,0.6641],"c3_mae_d4":[0.6075,0.6249,0.6304,0.6322,0.6329,0.6305,0.6331,0.636,0.6399,0.6408,0.645,0.6461],"A1":[0.6261,0.6375,0.6398,0.6431,0.6469,0.6465,0.6473,0.6486,0.6472,0.6463,0.6435,0.6427],"untrained_max":[0.5855,0.5901,0.5924,0.5933,0.5967,0.5962,0.5957,0.5959,0.5963,0.5956,0.5961,0.5967]}},"t08_odd_feature_a22_irregular":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7643,0.7735,0.7786,0.7797,0.7821,0.7827,0.7842,0.784,0.7838,0.7838,0.7835,0.7853],"c2_moco_d4":[0.7432,0.7472,0.7512,0.7533,0.755,0.7591,0.7623,0.7653,0.7687,0.7692,0.769,0.7684],"b1_beta0":[0.7113,0.7361,0.7504,0.7556,0.7571,0.7588,0.759,0.7587,0.7611,0.7621,0.7611,0.7616],"c1_ijepa_d4":[0.7065,0.7372,0.7438,0.7524,0.7542,0.7587,0.7561,0.7543,0.7554,0.7566,0.7571,0.7571],"c3_mae_d4":[0.6916,0.7019,0.7086,0.7134,0.7159,0.7201,0.7189,0.7265,0.7389,0.7383,0.7459,0.7461],"A1":[0.6957,0.7259,0.7378,0.7425,0.7454,0.7467,0.7449,0.7445,0.7433,0.7435,0.7441,0.7427],"untrained_max":[0.6676,0.679,0.6827,0.6901,0.6912,0.6948,0.6957,0.6995,0.7022,0.7029,0.7044,0.7052]}},"t08_odd_feature_a23_other":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.6695,0.6802,0.6845,0.6896,0.693,0.6953,0.6997,0.7007,0.7029,0.7047,0.7044,0.7045],"c2_moco_d4":[0.653,0.6558,0.6615,0.6654,0.6631,0.6648,0.6683,0.6696,0.6702,0.6703,0.672,0.6722],"b1_beta0":[0.6323,0.6546,0.6666,0.6709,0.6711,0.6713,0.6712,0.6707,0.6709,0.672,0.6714,0.671],"c1_ijepa_d4":[0.6288,0.6552,0.6629,0.6687,0.6707,0.6725,0.6724,0.6722,0.6721,0.6721,0.6723,0.6721],"c3_mae_d4":[0.5964,0.6103,0.6213,0.635,0.6374,0.6434,0.6461,0.6525,0.6596,0.6602,0.6633,0.6632],"A1":[0.6134,0.6471,0.6543,0.6571,0.662,0.6635,0.6625,0.662,0.6626,0.6618,0.6611,0.6596],"untrained_max":[0.577,0.5813,0.5872,0.5907,0.5967,0.5983,0.5976,0.5997,0.603,0.6048,0.6051,0.605]}},"t08_odd_feature_a24_merger":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.6584,0.6852,0.6988,0.7041,0.7085,0.7118,0.7211,0.7276,0.729,0.7305,0.7302,0.7324],"c2_moco_d4":[0.6259,0.6346,0.6467,0.6505,0.6543,0.6605,0.6655,0.6706,0.6775,0.6818,0.6879,0.6939],"b1_beta0":[0.6147,0.6454,0.6615,0.669,0.6729,0.6669,0.6663,0.669,0.6689,0.6677,0.6695,0.6707],"c1_ijepa_d4":[0.6135,0.6518,0.6552,0.665,0.6681,0.6707,0.6703,0.6683,0.6688,0.6684,0.6699,0.6702],"c3_mae_d4":[0.5715,0.582,0.5896,0.604,0.6096,0.6196,0.6245,0.6338,0.6488,0.6491,0.6548,0.6562],"A1":[0.6029,0.6266,0.6396,0.6392,0.6433,0.6437,0.6424,0.6415,0.6416,0.6392,0.6397,0.6388],"untrained_max":[0.5588,0.565,0.5716,0.5728,0.5752,0.5783,0.5804,0.5795,0.5818,0.5843,0.5849,0.5838]}},"t08_odd_feature_a38_dust_lane":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.7599,0.7912,0.8025,0.81,0.8174,0.8201,0.82,0.822,0.8212,0.8222,0.8251,0.8274],"c2_moco_d4":[0.6777,0.6969,0.714,0.7137,0.7219,0.7323,0.7426,0.7582,0.76,0.7549,0.7562,0.7624],"b1_beta0":[0.6067,0.7,0.7301,0.7399,0.7491,0.7575,0.7553,0.7492,0.7483,0.7439,0.7452,0.7434],"c1_ijepa_d4":[0.5898,0.6974,0.7074,0.7253,0.7303,0.7401,0.7401,0.7366,0.7404,0.7398,0.7354,0.727],"c3_mae_d4":[0.5717,0.5886,0.5926,0.6198,0.625,0.6429,0.6545,0.6662,0.6958,0.6992,0.7234,0.7296],"A1":[0.5821,0.661,0.6841,0.6919,0.7003,0.708,0.7039,0.7064,0.6998,0.7012,0.6995,0.6964],"untrained_max":[0.5591,0.5703,0.5724,0.5732,0.5739,0.5768,0.5828,0.5875,0.5871,0.5869,0.5896,0.5956]}},"t09_bulge_shape_a25_rounded":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.7135,0.725,0.7357,0.7434,0.7457,0.7526,0.758,0.7613,0.762,0.7623,0.7636,0.7641],"c2_moco_d4":[0.6626,0.6638,0.6742,0.6755,0.6815,0.6933,0.705,0.7156,0.718,0.7187,0.7204,0.7189],"b1_beta0":[0.6257,0.6556,0.6764,0.6823,0.6846,0.6973,0.697,0.6977,0.6998,0.6994,0.6983,0.6973],"c1_ijepa_d4":[0.6282,0.6587,0.6699,0.6778,0.6859,0.6918,0.6916,0.6906,0.6927,0.6909,0.691,0.6908],"c3_mae_d4":[0.5933,0.6085,0.6111,0.6216,0.6318,0.6389,0.6437,0.6528,0.6689,0.6692,0.6802,0.6816],"A1":[0.611,0.6461,0.6535,0.663,0.6659,0.669,0.6666,0.6685,0.6675,0.6687,0.6687,0.6649],"untrained_max":[0.5813,0.5914,0.5964,0.6036,0.604,0.6066,0.6083,0.609,0.6093,0.6112,0.6114,0.6126]}},"t09_bulge_shape_a27_no_bulge":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.746,0.7592,0.7673,0.7736,0.7746,0.7788,0.7844,0.7865,0.7866,0.7872,0.7874,0.7872],"c2_moco_d4":[0.6959,0.6995,0.7086,0.7115,0.7165,0.7291,0.7365,0.747,0.7494,0.7503,0.7507,0.7505],"b1_beta0":[0.6616,0.6936,0.7101,0.717,0.719,0.7286,0.7293,0.7289,0.7306,0.7303,0.7294,0.7289],"c1_ijepa_d4":[0.6583,0.6935,0.706,0.712,0.7179,0.724,0.7252,0.7232,0.7246,0.7231,0.7247,0.7235],"c3_mae_d4":[0.6147,0.6338,0.6391,0.6519,0.6626,0.6679,0.6747,0.6861,0.7036,0.7047,0.714,0.7153],"A1":[0.6428,0.6815,0.6896,0.6978,0.6985,0.7005,0.6997,0.7033,0.7011,0.7013,0.7003,0.6982],"untrained_max":[0.6053,0.6169,0.6238,0.6304,0.6303,0.6344,0.636,0.635,0.6356,0.636,0.6354,0.6358]}},"t10_arms_winding_a28_tight":{"kind":"binary","label":"[BINARY] STRONG","metric":"AUC","curves":{"c4_lejepa_d4":[0.61,0.6373,0.6542,0.6635,0.669,0.6719,0.6764,0.6802,0.6836,0.6867,0.6874,0.6881],"c2_moco_d4":[0.5624,0.5722,0.5789,0.5856,0.591,0.597,0.6028,0.6083,0.6102,0.6104,0.6123,0.6111],"b1_beta0":[0.5439,0.5696,0.5852,0.6046,0.6065,0.6136,0.6138,0.6131,0.6122,0.6134,0.612,0.6109],"c1_ijepa_d4":[0.5436,0.5732,0.5871,0.5989,0.6035,0.6061,0.6056,0.6075,0.6098,0.6087,0.6095,0.6115],"c3_mae_d4":[0.526,0.537,0.5431,0.5568,0.5624,0.5677,0.5723,0.5804,0.5941,0.5949,0.5999,0.5994],"A1":[0.5337,0.5671,0.5769,0.5795,0.5825,0.5814,0.5815,0.5796,0.5803,0.5772,0.5763,0.5717],"untrained_max":[0.5283,0.533,0.5371,0.5388,0.5421,0.5408,0.5398,0.5403,0.541,0.542,0.544,0.5453]}},"t10_arms_winding_a30_loose":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.7098,0.7348,0.7401,0.7457,0.7498,0.7511,0.7544,0.7582,0.759,0.7606,0.7633,0.7635],"c2_moco_d4":[0.6147,0.6308,0.6449,0.6574,0.6632,0.6728,0.6855,0.6973,0.6997,0.6988,0.7034,0.708],"b1_beta0":[0.5777,0.6315,0.6647,0.6807,0.6857,0.6976,0.6942,0.6912,0.6928,0.6943,0.6933,0.6908],"c1_ijepa_d4":[0.5751,0.6329,0.6558,0.6805,0.6863,0.6891,0.6896,0.6902,0.6925,0.6909,0.6913,0.6901],"c3_mae_d4":[0.5358,0.5585,0.5708,0.5943,0.6112,0.6164,0.622,0.6338,0.6527,0.6535,0.6654,0.6688],"A1":[0.5643,0.5999,0.6169,0.6269,0.6331,0.6331,0.6328,0.6324,0.6295,0.6302,0.6279,0.6259],"untrained_max":[0.5363,0.5426,0.546,0.5482,0.5495,0.5548,0.5552,0.5582,0.5602,0.5614,0.562,0.5679]}},"t11_arms_number_a32_2":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.595,0.6283,0.6506,0.6603,0.6696,0.6721,0.6759,0.6828,0.6846,0.6896,0.6896,0.69],"c2_moco_d4":[0.5362,0.5449,0.5517,0.5562,0.5634,0.5672,0.5747,0.588,0.5963,0.5965,0.599,0.6013],"b1_beta0":[0.5244,0.5505,0.5795,0.5939,0.5942,0.6045,0.6041,0.6043,0.6091,0.6105,0.6091,0.6093],"c1_ijepa_d4":[0.5297,0.5536,0.5688,0.5865,0.5993,0.6004,0.6018,0.5998,0.6002,0.5996,0.6026,0.5993],"c3_mae_d4":[0.5047,0.5107,0.5114,0.5292,0.5383,0.5471,0.5512,0.5598,0.5745,0.575,0.5769,0.5787],"A1":[0.5226,0.5483,0.5557,0.568,0.5719,0.5728,0.5746,0.5781,0.578,0.5758,0.5732,0.572],"untrained_max":[0.5089,0.5096,0.5103,0.5104,0.5125,0.514,0.5158,0.5167,0.5176,0.5185,0.5183,0.5191]}},"t11_arms_number_a37_cant_tell":{"kind":"binary","label":"[BINARY] SEPARATE","metric":"AUC","curves":{"c4_lejepa_d4":[0.6177,0.6367,0.6585,0.6687,0.6764,0.6807,0.6845,0.6895,0.6936,0.6982,0.6966,0.696],"c2_moco_d4":[0.5948,0.5954,0.5973,0.5992,0.5995,0.6045,0.6086,0.6128,0.614,0.6144,0.6154,0.6151],"b1_beta0":[0.59,0.6043,0.6132,0.6195,0.6186,0.6216,0.6207,0.6213,0.6214,0.6214,0.6212,0.6213],"c1_ijepa_d4":[0.5873,0.6014,0.6082,0.6145,0.6195,0.6212,0.6235,0.6221,0.6204,0.6202,0.6204,0.6189],"c3_mae_d4":[0.5563,0.5653,0.5706,0.5833,0.5873,0.5914,0.5945,0.6006,0.6052,0.6043,0.6058,0.6073],"A1":[0.5816,0.598,0.5998,0.6038,0.6034,0.6031,0.6026,0.6036,0.6027,0.6029,0.6009,0.5991],"untrained_max":[0.5479,0.5549,0.5568,0.5596,0.5622,0.5638,0.5615,0.563,0.5637,0.5644,0.565,0.5653]}},"arm count":{"kind":"ordinal","label":"[ORDINAL] Part A","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.2191,0.2317,0.2377,0.2409,0.2435,0.2423,0.2456,0.248,0.2484,0.2515,0.2562,0.2586],"c2_moco_d4":[0.1803,0.187,0.1929,0.1957,0.196,0.2036,0.2122,0.2139,0.2155,0.2197,0.2203,0.2218],"b1_beta0":[0.1626,0.1833,0.2021,0.2079,0.209,0.2153,0.2144,0.2143,0.2124,0.215,0.2146,0.2136],"c1_ijepa_d4":[0.1541,0.1887,0.1975,0.2067,0.2123,0.2132,0.2151,0.2132,0.2134,0.2136,0.2131,0.2118],"c3_mae_d4":[0.1238,0.1346,0.1448,0.1649,0.167,0.1753,0.1773,0.1836,0.1897,0.1901,0.1942,0.194],"A1":[0.1465,0.1749,0.1842,0.1877,0.1906,0.1906,0.1906,0.1889,0.1883,0.1889,0.1889,0.185],"untrained_max":[0.1099,0.1216,0.1254,0.1296,0.1307,0.1316,0.134,0.1349,0.1353,0.1374,0.1376,0.1379]}},"winding":{"kind":"ordinal","label":"[ORDINAL] Part A","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.1481,0.1836,0.2085,0.2179,0.2267,0.23,0.2396,0.2444,0.2481,0.2526,0.2529,0.2545],"c2_moco_d4":[0.0642,0.0856,0.0986,0.1125,0.1197,0.1307,0.1399,0.1513,0.1544,0.1538,0.1597,0.1631],"b1_beta0":[0.0257,0.071,0.1092,0.1299,0.1363,0.1487,0.1467,0.1478,0.1475,0.1499,0.1486,0.1416],"c1_ijepa_d4":[0.0286,0.0845,0.1048,0.1229,0.1301,0.1304,0.1329,0.1331,0.1383,0.1362,0.1385,0.1379],"c3_mae_d4":[0.0121,0.0313,0.0385,0.0626,0.0728,0.0799,0.0845,0.0944,0.1136,0.1126,0.1233,0.1256],"A1":[0.03,0.0624,0.0764,0.0826,0.0925,0.0834,0.0814,0.0794,0.0762,0.0743,0.0728,0.0691],"untrained_max":[0.0233,0.0269,0.026,0.0271,0.0289,0.0315,0.0282,0.0304,0.0295,0.0332,0.0335,0.0341]}},"bulge prominence":{"kind":"ordinal","label":"[ORDINAL] Part A","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.476,0.5098,0.518,0.5323,0.5371,0.5408,0.5442,0.5457,0.5466,0.5485,0.5497,0.5499],"c2_moco_d4":[0.3998,0.406,0.4118,0.4174,0.4187,0.4369,0.4614,0.4821,0.4886,0.4911,0.4936,0.496],"b1_beta0":[0.3475,0.382,0.4026,0.415,0.4254,0.4502,0.451,0.4512,0.4584,0.4601,0.4595,0.4585],"c1_ijepa_d4":[0.3391,0.3804,0.3966,0.4111,0.4224,0.4368,0.4377,0.4352,0.4394,0.4367,0.4409,0.4395],"c3_mae_d4":[0.2769,0.3066,0.3227,0.3426,0.3521,0.3665,0.37,0.3834,0.4126,0.4134,0.4274,0.4284],"A1":[0.3146,0.362,0.3767,0.3911,0.3951,0.3998,0.3971,0.3986,0.3986,0.3989,0.3991,0.3963],"untrained_max":[0.2651,0.274,0.2807,0.2841,0.289,0.2945,0.2965,0.2986,0.3052,0.3064,0.3098,0.3119]}},"roundness":{"kind":"ordinal","label":"[ORDINAL] Part A","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.4599,0.6302,0.6802,0.704,0.7247,0.7334,0.7545,0.7614,0.7619,0.764,0.7649,0.767],"c2_moco_d4":[0.3126,0.3369,0.379,0.4058,0.4256,0.4485,0.4741,0.5231,0.5485,0.5536,0.5604,0.5786],"b1_beta0":[0.2547,0.4198,0.4721,0.4798,0.4909,0.5118,0.5064,0.5015,0.4984,0.495,0.4887,0.4855],"c1_ijepa_d4":[0.2509,0.4143,0.4326,0.4577,0.4681,0.4751,0.4787,0.4766,0.4788,0.474,0.4751,0.4707],"c3_mae_d4":[0.1625,0.2048,0.2229,0.2447,0.2634,0.2857,0.2953,0.3197,0.347,0.3516,0.374,0.3856],"A1":[0.2258,0.3438,0.3627,0.3633,0.3695,0.3707,0.3649,0.3599,0.3554,0.3521,0.3509,0.3473],"untrained_max":[0.1453,0.1544,0.1623,0.168,0.173,0.1756,0.1801,0.1836,0.188,0.1853,0.1869,0.1912]}},"efigi:armC":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75], [1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.473,0.4862,0.4748,0.4795,0.4758,0.4703,0.4714,0.4713,0.4752,0.4726,0.4769,0.4794],"c2_moco_d4":[0.4443,0.4499,0.4629,0.4739,0.463,0.4652,0.4697,0.4679,0.4653,0.4614,0.4627,0.4584],"b1_beta0":[0.4107,0.4374,0.4318,0.4444,0.4686,0.4739,0.4753,0.4738,0.4827,0.4647,0.4677,0.4697],"c1_ijepa_d4":[0.4074,0.4415,0.4532,0.4631,0.4764,0.4831,0.4803,0.4914,0.4717,0.482,0.4855,0.4843],"c3_mae_d4":[0.3962,0.4224,0.4374,0.4408,0.4505,0.4489,0.4578,0.4583,0.4643,0.4603,0.459,0.4634],"A1":[0.4071,0.4263,0.4525,0.4545,0.4999,0.468,0.4804,0.4636,0.4599,0.4647,0.4673,0.4614],"untrained_max":[0.43,0.4139,0.4235,0.4176,0.4192,0.4175,0.4172,0.4183,0.4137,0.422,0.4207,0.4183]}},"efigi:armS":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75, 1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.5893,0.6354,0.6554,0.6582,0.6699,0.6705,0.6743,0.6817,0.6806,0.6794,0.6659,0.6732],"c2_moco_d4":[0.5352,0.5474,0.542,0.562,0.5585,0.5603,0.5738,0.5704,0.5688,0.5603,0.5722,0.5918],"b1_beta0":[0.4918,0.5404,0.5428,0.5568,0.5588,0.5726,0.5568,0.5607,0.563,0.5617,0.5612,0.558],"c1_ijepa_d4":[0.4981,0.5304,0.5348,0.5442,0.5586,0.5704,0.5673,0.5651,0.5695,0.5622,0.5624,0.5586],"c3_mae_d4":[0.4761,0.4873,0.4948,0.4966,0.5208,0.5368,0.5383,0.5355,0.5442,0.551,0.5665,0.5709],"A1":[0.4982,0.5313,0.5435,0.5366,0.5336,0.5219,0.5301,0.5351,0.5321,0.5297,0.5359,0.5325],"untrained_max":[0.4868,0.486,0.4897,0.4904,0.4944,0.499,0.5011,0.5048,0.4991,0.502,0.4981,0.5003]}},"efigi:B/T":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75], [1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.7015,0.7393,0.7476,0.7673,0.7705,0.7763,0.7876,0.7902,0.7875,0.7875,0.7897,0.7914],"c2_moco_d4":[0.6476,0.6651,0.6725,0.6772,0.6848,0.6897,0.6983,0.6974,0.7068,0.7205,0.7224,0.7277],"b1_beta0":[0.6164,0.6452,0.6713,0.6912,0.6876,0.7061,0.7059,0.708,0.7054,0.7014,0.6969,0.6969],"c1_ijepa_d4":[0.5986,0.641,0.6735,0.6825,0.6899,0.7003,0.7008,0.7144,0.7126,0.711,0.7155,0.7096],"c3_mae_d4":[0.5489,0.5753,0.5994,0.6444,0.6577,0.6696,0.6712,0.6781,0.6967,0.6966,0.6975,0.697],"A1":[0.586,0.6447,0.6493,0.6862,0.6915,0.6983,0.7029,0.7025,0.7006,0.7,0.6979,0.6968],"untrained_max":[0.5251,0.542,0.5477,0.5639,0.564,0.5761,0.5803,0.5875,0.577,0.5841,0.5854,0.5889]}},"efigi:floc":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75], [1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.6369,0.6491,0.6386,0.6493,0.648,0.653,0.6516,0.6503,0.6538,0.6571,0.6561,0.6661],"c2_moco_d4":[0.6026,0.5998,0.6081,0.6079,0.6043,0.6033,0.6074,0.6156,0.6172,0.6223,0.6211,0.6188],"b1_beta0":[0.5743,0.5877,0.6058,0.6058,0.6092,0.621,0.6211,0.6268,0.6198,0.624,0.6229,0.6256],"c1_ijepa_d4":[0.5612,0.5951,0.6016,0.5995,0.6123,0.6189,0.6218,0.6247,0.6236,0.6225,0.6212,0.6197],"c3_mae_d4":[0.5338,0.545,0.558,0.5753,0.5917,0.5934,0.5948,0.6016,0.6024,0.6094,0.6131,0.6097],"A1":[0.56,0.5932,0.6075,0.6073,0.6081,0.6026,0.5986,0.6025,0.6053,0.6058,0.6003,0.6008],"untrained_max":[0.5394,0.5346,0.5367,0.5411,0.5454,0.5497,0.5497,0.5506,0.555,0.5537,0.5527,0.5589]}},"efigi:inc":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75], [1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.6603,0.7006,0.7147,0.7467,0.7551,0.7502,0.7596,0.7581,0.7607,0.7648,0.7594,0.7625],"c2_moco_d4":[0.6035,0.6364,0.669,0.6854,0.6947,0.708,0.7123,0.7196,0.7221,0.7162,0.715,0.7158],"b1_beta0":[0.5704,0.6401,0.6717,0.6762,0.6759,0.6857,0.6765,0.6644,0.667,0.6631,0.6719,0.6706],"c1_ijepa_d4":[0.539,0.651,0.6598,0.657,0.6682,0.6677,0.6763,0.6755,0.6678,0.6714,0.6756,0.6746],"c3_mae_d4":[0.4414,0.5108,0.5357,0.5776,0.5914,0.6007,0.6176,0.6325,0.6359,0.6371,0.632,0.6431],"A1":[0.5155,0.6255,0.6432,0.6455,0.6506,0.6623,0.6453,0.6389,0.6378,0.6338,0.6335,0.6302],"untrained_max":[0.4099,0.4267,0.4367,0.4515,0.4578,0.4635,0.462,0.4595,0.4716,0.4709,0.4719,0.4786]}},"efigi:Pert":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75, 1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.3889,0.3982,0.4063,0.4036,0.4026,0.4043,0.4028,0.4059,0.4128,0.4153,0.4134,0.414],"c2_moco_d4":[0.3799,0.3764,0.3786,0.3725,0.366,0.3766,0.3758,0.3777,0.3776,0.3771,0.3798,0.3811],"b1_beta0":[0.3473,0.3526,0.3638,0.3626,0.3611,0.3689,0.3703,0.3726,0.3803,0.3762,0.3754,0.3725],"c1_ijepa_d4":[0.3368,0.34,0.3569,0.3763,0.3656,0.3596,0.3595,0.3712,0.3675,0.3759,0.3687,0.369],"c3_mae_d4":[0.3335,0.3314,0.3434,0.3439,0.3448,0.3501,0.3565,0.3616,0.3633,0.3587,0.3621,0.3712],"A1":[0.3282,0.3477,0.3525,0.3603,0.3631,0.3683,0.3611,0.3601,0.358,0.36,0.3655,0.3595],"untrained_max":[0.3325,0.3387,0.3359,0.3389,0.3397,0.3336,0.3371,0.3333,0.3309,0.3355,0.3344,0.34]}},"efigi:vDust":{"kind":"efigi","label":"[EFIGI] categories [[0.0], [0.25], [0.5], [0.75], [1.0]]","metric":"Kendall \u03c4","curves":{"c4_lejepa_d4":[0.5266,0.5523,0.5638,0.5784,0.5832,0.5895,0.5993,0.595,0.6,0.6143,0.6125,0.62],"c2_moco_d4":[0.4333,0.4486,0.4619,0.4713,0.4769,0.4866,0.498,0.4965,0.502,0.5052,0.5039,0.5056],"b1_beta0":[0.4357,0.4675,0.4859,0.5033,0.5111,0.5252,0.5208,0.5273,0.5303,0.5228,0.5066,0.5239],"c1_ijepa_d4":[0.4222,0.4612,0.4832,0.4949,0.51,0.5156,0.5133,0.5358,0.5382,0.5413,0.5299,0.5236],"c3_mae_d4":[0.348,0.393,0.4247,0.4401,0.4594,0.4696,0.466,0.4752,0.4983,0.5012,0.5091,0.5061],"A1":[0.4235,0.4669,0.5055,0.5079,0.5072,0.5028,0.4819,0.4845,0.4843,0.477,0.4818,0.4867],"untrained_max":[0.3767,0.3984,0.4247,0.4251,0.4133,0.4269,0.4212,0.4211,0.4224,0.4288,0.4382,0.4318]}}},"ladder_rows":[{"feature":"t01_smooth_or_features_a01_smooth","group":"t01","bar":0.7824,"models":{"c4_lejepa_d4":{"auc":0.9402,"rung":"R2"},"c2_moco_d4":{"auc":0.9042,"rung":"R2"},"b1_beta0":{"auc":0.897,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8926,"rung":"R2"},"c3_mae_d4":{"auc":0.885,"rung":"R2"}}},{"feature":"t01_smooth_or_features_a02_features_or_disk","group":"t01","bar":0.7853,"models":{"c4_lejepa_d4":{"auc":0.9408,"rung":"R2"},"c2_moco_d4":{"auc":0.9056,"rung":"R2"},"b1_beta0":{"auc":0.898,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8938,"rung":"R2"},"c3_mae_d4":{"auc":0.8872,"rung":"R2"}}},{"feature":"t01_smooth_or_features_a03_star_or_artifact","group":"t01","bar":0.6888,"models":{"c4_lejepa_d4":{"auc":0.8297,"rung":"R4"},"c2_moco_d4":{"auc":0.8031,"rung":"R4"},"b1_beta0":{"auc":0.762,"rung":"R4"},"c1_ijepa_d4":{"auc":0.7118,"rung":"R4"},"c3_mae_d4":{"auc":0.7309,"rung":"R4"}}},{"feature":"t02_edgeon_a04_yes","group":"t02","bar":0.6275,"models":{"c4_lejepa_d4":{"auc":0.9487,"rung":"R2"},"c2_moco_d4":{"auc":0.9061,"rung":"R2"},"b1_beta0":{"auc":0.8553,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8543,"rung":"R2"},"c3_mae_d4":{"auc":0.8029,"rung":"R2"}}},{"feature":"t02_edgeon_a05_no","group":"t02","bar":0.637,"models":{"c4_lejepa_d4":{"auc":0.9686,"rung":"R2"},"c2_moco_d4":{"auc":0.931,"rung":"R2"},"b1_beta0":{"auc":0.882,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8793,"rung":"R2"},"c3_mae_d4":{"auc":0.8298,"rung":"R2"}}},{"feature":"t03_bar_a06_bar","group":"t03","bar":0.5721,"models":{"c4_lejepa_d4":{"auc":0.8042,"rung":"R2"},"c2_moco_d4":{"auc":0.6795,"rung":"R2"},"b1_beta0":{"auc":0.6871,"rung":"R2"},"c1_ijepa_d4":{"auc":0.68,"rung":"R2"},"c3_mae_d4":{"auc":0.6475,"rung":"R2"}}},{"feature":"t03_bar_a07_no_bar","group":"t03","bar":0.6076,"models":{"c4_lejepa_d4":{"auc":0.8457,"rung":"R2"},"c2_moco_d4":{"auc":0.7255,"rung":"R2"},"b1_beta0":{"auc":0.7342,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7239,"rung":"R2"},"c3_mae_d4":{"auc":0.6921,"rung":"R2"}}},{"feature":"t04_spiral_a08_spiral","group":"t04","bar":0.7264,"models":{"c4_lejepa_d4":{"auc":0.8514,"rung":"R2"},"c2_moco_d4":{"auc":0.8256,"rung":"R2"},"b1_beta0":{"auc":0.8261,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8239,"rung":"R2"},"c3_mae_d4":{"auc":0.8128,"rung":"R2"}}},{"feature":"t04_spiral_a09_no_spiral","group":"t04","bar":0.752,"models":{"c4_lejepa_d4":{"auc":0.8847,"rung":"R2"},"c2_moco_d4":{"auc":0.8583,"rung":"R2"},"b1_beta0":{"auc":0.8583,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8558,"rung":"R2"},"c3_mae_d4":{"auc":0.8448,"rung":"R2"}}},{"feature":"t05_bulge_prominence_a10_no_bulge","group":"t05","bar":0.7406,"models":{"c4_lejepa_d4":{"auc":0.9306,"rung":"R2"},"c2_moco_d4":{"auc":0.8965,"rung":"R2"},"b1_beta0":{"auc":0.8722,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8616,"rung":"R2"},"c3_mae_d4":{"auc":0.8535,"rung":"R2"}}},{"feature":"t05_bulge_prominence_a11_just_noticeable","group":"t05","bar":0.6377,"models":{"c4_lejepa_d4":{"auc":0.7771,"rung":"R2"},"c2_moco_d4":{"auc":0.73,"rung":"R2"},"b1_beta0":{"auc":0.7214,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7097,"rung":"R2"},"c3_mae_d4":{"auc":0.7052,"rung":"R2"}}},{"feature":"t05_bulge_prominence_a12_obvious","group":"t05","bar":0.7177,"models":{"c4_lejepa_d4":{"auc":0.8472,"rung":"R2"},"c2_moco_d4":{"auc":0.821,"rung":"R2"},"b1_beta0":{"auc":0.8139,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8009,"rung":"R2"},"c3_mae_d4":{"auc":0.7955,"rung":"R2"}}},{"feature":"t05_bulge_prominence_a13_dominant","group":"t05","bar":0.6547,"models":{"c4_lejepa_d4":{"auc":0.8244,"rung":"R1"},"c2_moco_d4":{"auc":0.7969,"rung":"R1"},"b1_beta0":{"auc":0.7722,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7715,"rung":"R2"},"c3_mae_d4":{"auc":0.7684,"rung":"R2"}}},{"feature":"t06_odd_a14_yes","group":"t06","bar":0.6238,"models":{"c4_lejepa_d4":{"auc":0.9015,"rung":"R2"},"c2_moco_d4":{"auc":0.7688,"rung":"R2"},"b1_beta0":{"auc":0.7442,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7327,"rung":"R2"},"c3_mae_d4":{"auc":0.6988,"rung":"R2"}}},{"feature":"t06_odd_a15_no","group":"t06","bar":0.6216,"models":{"c4_lejepa_d4":{"auc":0.9031,"rung":"R2"},"c2_moco_d4":{"auc":0.7686,"rung":"R2"},"b1_beta0":{"auc":0.7439,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7322,"rung":"R2"},"c3_mae_d4":{"auc":0.6964,"rung":"R2"}}},{"feature":"t07_rounded_a16_completely_round","group":"t07","bar":0.6242,"models":{"c4_lejepa_d4":{"auc":0.9576,"rung":"R2"},"c2_moco_d4":{"auc":0.8389,"rung":"R2"},"b1_beta0":{"auc":0.8112,"rung":"R2"},"c1_ijepa_d4":{"auc":0.8034,"rung":"R2"},"c3_mae_d4":{"auc":0.7296,"rung":"R2"}}},{"feature":"t07_rounded_a17_in_between","group":"t07","bar":0.543,"models":{"c4_lejepa_d4":{"auc":0.9147,"rung":"R2"},"c2_moco_d4":{"auc":0.6555,"rung":"R2"},"b1_beta0":{"auc":0.6575,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6556,"rung":"R2"},"c3_mae_d4":{"auc":0.6127,"rung":"R2"}}},{"feature":"t07_rounded_a18_cigar_shaped","group":"t07","bar":0.6539,"models":{"c4_lejepa_d4":{"auc":0.9884,"rung":"R2"},"c2_moco_d4":{"auc":0.9588,"rung":"R2"},"b1_beta0":{"auc":0.9067,"rung":"R2"},"c1_ijepa_d4":{"auc":0.9051,"rung":"R2"},"c3_mae_d4":{"auc":0.8563,"rung":"R2"}}},{"feature":"t08_odd_feature_a19_ring","group":"t08","bar":0.5939,"models":{"c4_lejepa_d4":{"auc":0.7767,"rung":"R2"},"c2_moco_d4":{"auc":0.7258,"rung":"R2"},"b1_beta0":{"auc":0.7242,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7161,"rung":"R2"},"c3_mae_d4":{"auc":0.6835,"rung":"R2"}}},{"feature":"t08_odd_feature_a20_lens_or_arc","group":"t08","bar":0.6324,"models":{"c4_lejepa_d4":{"auc":0.773,"rung":"R2"},"c2_moco_d4":{"auc":0.7199,"rung":"R2"},"b1_beta0":{"auc":0.718,"rung":"R2"},"c1_ijepa_d4":{"auc":0.709,"rung":"R2"},"c3_mae_d4":{"auc":0.7,"rung":"R2"}}},{"feature":"t08_odd_feature_a21_disturbed","group":"t08","bar":0.5955,"models":{"c4_lejepa_d4":{"auc":0.6947,"rung":"R2"},"c2_moco_d4":{"auc":0.6525,"rung":"R2"},"b1_beta0":{"auc":0.6685,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6632,"rung":"R2"},"c3_mae_d4":{"auc":0.6451,"rung":"R2"}}},{"feature":"t08_odd_feature_a22_irregular","group":"t08","bar":0.6962,"models":{"c4_lejepa_d4":{"auc":0.7833,"rung":"R2"},"c2_moco_d4":{"auc":0.769,"rung":"R2"},"b1_beta0":{"auc":0.7612,"rung":"R1"},"c1_ijepa_d4":{"auc":0.7571,"rung":"R1"},"c3_mae_d4":{"auc":0.746,"rung":"R1"}}},{"feature":"t08_odd_feature_a23_other","group":"t08","bar":0.6037,"models":{"c4_lejepa_d4":{"auc":0.7042,"rung":"R2"},"c2_moco_d4":{"auc":0.6723,"rung":"R2"},"b1_beta0":{"auc":0.6716,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6722,"rung":"R2"},"c3_mae_d4":{"auc":0.6633,"rung":"R2"}}},{"feature":"t08_odd_feature_a24_merger","group":"t08","bar":0.5824,"models":{"c4_lejepa_d4":{"auc":0.7296,"rung":"R2"},"c2_moco_d4":{"auc":0.6882,"rung":"R2"},"b1_beta0":{"auc":0.6694,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6699,"rung":"R2"},"c3_mae_d4":{"auc":0.6543,"rung":"R2"}}},{"feature":"t08_odd_feature_a38_dust_lane","group":"t08","bar":0.588,"models":{"c4_lejepa_d4":{"auc":0.826,"rung":"R2"},"c2_moco_d4":{"auc":0.755,"rung":"R2"},"b1_beta0":{"auc":0.7438,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7323,"rung":"R2"},"c3_mae_d4":{"auc":0.7237,"rung":"R2"}}},{"feature":"t09_bulge_shape_a25_rounded","group":"t09","bar":0.6094,"models":{"c4_lejepa_d4":{"auc":0.7635,"rung":"R2"},"c2_moco_d4":{"auc":0.7202,"rung":"R2"},"b1_beta0":{"auc":0.6983,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6908,"rung":"R2"},"c3_mae_d4":{"auc":0.6802,"rung":"R2"}}},{"feature":"t09_bulge_shape_a26_boxy","group":"t09","bar":0.5136,"models":{"c4_lejepa_d4":{"auc":0.6809,"rung":"R2"},"c2_moco_d4":{"auc":0.6373,"rung":"R2"},"b1_beta0":{"auc":0.6171,"rung":"R2"},"c1_ijepa_d4":{"auc":0.5996,"rung":"R2"},"c3_mae_d4":{"auc":0.5839,"rung":"R2"}}},{"feature":"t09_bulge_shape_a27_no_bulge","group":"t09","bar":0.635,"models":{"c4_lejepa_d4":{"auc":0.7874,"rung":"R2"},"c2_moco_d4":{"auc":0.7508,"rung":"R2"},"b1_beta0":{"auc":0.7295,"rung":"R2"},"c1_ijepa_d4":{"auc":0.7247,"rung":"R2"},"c3_mae_d4":{"auc":0.7138,"rung":"R2"}}},{"feature":"t10_arms_winding_a28_tight","group":"t10","bar":0.5388,"models":{"c4_lejepa_d4":{"auc":0.6872,"rung":"R2"},"c2_moco_d4":{"auc":0.6125,"rung":"R2"},"b1_beta0":{"auc":0.6117,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6094,"rung":"R2"},"c3_mae_d4":{"auc":0.6001,"rung":"R2"}}},{"feature":"t10_arms_winding_a29_medium","group":"t10","bar":0.5188,"models":{"c4_lejepa_d4":{"auc":0.5683,"rung":"R2"},"c2_moco_d4":{"auc":0.5345,"rung":"R2"},"b1_beta0":{"auc":0.5412,"rung":"R2"},"c1_ijepa_d4":{"auc":0.5299,"rung":"R4"},"c3_mae_d4":{"auc":0.5298,"rung":"R4"}}},{"feature":"t10_arms_winding_a30_loose","group":"t10","bar":0.5626,"models":{"c4_lejepa_d4":{"auc":0.7633,"rung":"R2"},"c2_moco_d4":{"auc":0.7033,"rung":"R2"},"b1_beta0":{"auc":0.6933,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6909,"rung":"R2"},"c3_mae_d4":{"auc":0.6656,"rung":"R2"}}},{"feature":"t11_arms_number_a31_1","group":"t11","bar":0.5609,"models":{"c4_lejepa_d4":{"auc":0.7161,"rung":"R2"},"c2_moco_d4":{"auc":0.6517,"rung":"R2"},"b1_beta0":{"auc":0.6422,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6527,"rung":"R2"},"c3_mae_d4":{"auc":0.6287,"rung":"R2"}}},{"feature":"t11_arms_number_a32_2","group":"t11","bar":0.5116,"models":{"c4_lejepa_d4":{"auc":0.6895,"rung":"R2"},"c2_moco_d4":{"auc":0.599,"rung":"R2"},"b1_beta0":{"auc":0.6089,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6025,"rung":"R2"},"c3_mae_d4":{"auc":0.577,"rung":"R2"}}},{"feature":"t11_arms_number_a33_3","group":"t11","bar":0.5235,"models":{"c4_lejepa_d4":{"auc":0.6324,"rung":"R2"},"c2_moco_d4":{"auc":0.6006,"rung":"R2"},"b1_beta0":{"auc":0.5703,"rung":"R2"},"c1_ijepa_d4":{"auc":0.5771,"rung":"R2"},"c3_mae_d4":{"auc":0.5676,"rung":"R4"}}},{"feature":"t11_arms_number_a34_4","group":"t11","bar":0.526,"models":{"c4_lejepa_d4":{"auc":0.6728,"rung":"R2"},"c2_moco_d4":{"auc":0.615,"rung":"R2"},"b1_beta0":{"auc":0.6232,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6176,"rung":"R2"},"c3_mae_d4":{"auc":0.5932,"rung":"R4"}}},{"feature":"t11_arms_number_a36_more_than_4","group":"t11","bar":0.5661,"models":{"c4_lejepa_d4":{"auc":0.7485,"rung":"R2"},"c2_moco_d4":{"auc":0.7207,"rung":"R2"},"b1_beta0":{"auc":0.6933,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6829,"rung":"R2"},"c3_mae_d4":{"auc":0.6948,"rung":"R2"}}},{"feature":"t11_arms_number_a37_cant_tell","group":"t11","bar":0.5641,"models":{"c4_lejepa_d4":{"auc":0.6966,"rung":"R2"},"c2_moco_d4":{"auc":0.6154,"rung":"R2"},"b1_beta0":{"auc":0.6211,"rung":"R2"},"c1_ijepa_d4":{"auc":0.6203,"rung":"R2"},"c3_mae_d4":{"auc":0.606,"rung":"R2"}}}],"sae_cards":[{"enc":"c4_lejepa_d4","layer":"b6","mult":"x8","latents":3072,"state":"PASS","ve":98.85,"dead":44.8,"mean_drop":0.0045,"max_drop":0.0204,"n_powered":31,"s1_max_rho":0.0426,"s1_cand":0},{"enc":"c4_lejepa_d4","layer":"b6","mult":"x16","latents":6144,"state":"PASS","ve":98.86,"dead":38.5,"mean_drop":0.0057,"max_drop":0.0264,"n_powered":31,"s1_max_rho":0.0426,"s1_cand":0},{"enc":"c4_lejepa_d4","layer":"b11","mult":"x8","latents":3072,"state":"FAIL","ve":99.14,"dead":58.8,"mean_drop":0.0211,"max_drop":0.0655,"n_powered":31,"s1_max_rho":0.0426,"s1_cand":0},{"enc":"c4_lejepa_d4","layer":"b11","mult":"x16","latents":6144,"state":"FAIL","ve":99.13,"dead":63.6,"mean_drop":0.0202,"max_drop":0.0548,"n_powered":31,"s1_max_rho":0.0426,"s1_cand":0},{"enc":"c2_moco_d4","layer":"b6","mult":"x8","latents":3072,"state":"PASS","ve":97.19,"dead":2.6,"mean_drop":-0.0003,"max_drop":0.019,"n_powered":30,"s1_max_rho":0.0515,"s1_cand":0},{"enc":"c2_moco_d4","layer":"b6","mult":"x16","latents":6144,"state":"PASS","ve":97.25,"dead":1.4,"mean_drop":-0.0003,"max_drop":0.0222,"n_powered":30,"s1_max_rho":0.0515,"s1_cand":0},{"enc":"c2_moco_d4","layer":"b11","mult":"x8","latents":3072,"state":"PASS","ve":97.67,"dead":19.7,"mean_drop":0.0179,"max_drop":0.0439,"n_powered":30,"s1_max_rho":0.0515,"s1_cand":0},{"enc":"c2_moco_d4","layer":"b11","mult":"x16","latents":6144,"state":"PASS","ve":97.64,"dead":17.6,"mean_drop":0.0144,"max_drop":0.0553,"n_powered":30,"s1_max_rho":0.0515,"s1_cand":0},{"enc":"b1_beta0","layer":"b6","mult":"x8","latents":3072,"state":"PASS","ve":97.53,"dead":20.6,"mean_drop":0.0195,"max_drop":0.0548,"n_powered":31,"s1_max_rho":0.0504,"s1_cand":0},{"enc":"b1_beta0","layer":"b6","mult":"x16","latents":6144,"state":"PASS","ve":97.51,"dead":18.1,"mean_drop":0.0186,"max_drop":0.0594,"n_powered":31,"s1_max_rho":0.0504,"s1_cand":0},{"enc":"b1_beta0","layer":"b11","mult":"x8","latents":3072,"state":"FAIL","ve":97.18,"dead":33.9,"mean_drop":0.0266,"max_drop":0.0721,"n_powered":31,"s1_max_rho":0.0504,"s1_cand":0},{"enc":"b1_beta0","layer":"b11","mult":"x16","latents":6144,"state":"FAIL","ve":97.18,"dead":28.3,"mean_drop":0.0221,"max_drop":0.0663,"n_powered":31,"s1_max_rho":0.0504,"s1_cand":0},{"enc":"c1_ijepa_d4","layer":"b6","mult":"x8","latents":3072,"state":"PASS","ve":97.66,"dead":23.9,"mean_drop":0.0104,"max_drop":0.0489,"n_powered":30,"s1_max_rho":0.0524,"s1_cand":0},{"enc":"c1_ijepa_d4","layer":"b6","mult":"x16","latents":6144,"state":"PASS","ve":97.63,"dead":17.7,"mean_drop":0.0099,"max_drop":0.0414,"n_powered":30,"s1_max_rho":0.0524,"s1_cand":0},{"enc":"c1_ijepa_d4","layer":"b11","mult":"x8","latents":3072,"state":"FAIL","ve":97.14,"dead":30.4,"mean_drop":0.0261,"max_drop":0.0818,"n_powered":30,"s1_max_rho":0.0524,"s1_cand":0},{"enc":"c1_ijepa_d4","layer":"b11","mult":"x16","latents":6144,"state":"FAIL","ve":97.11,"dead":26.6,"mean_drop":0.0239,"max_drop":0.074,"n_powered":30,"s1_max_rho":0.0524,"s1_cand":0},{"enc":"c3_mae_d4","layer":"b6","mult":"x8","latents":3072,"state":"PASS","ve":93.54,"dead":0.7,"mean_drop":0.0083,"max_drop":0.0399,"n_powered":28,"s1_max_rho":0.0565,"s1_cand":0},{"enc":"c3_mae_d4","layer":"b6","mult":"x16","latents":6144,"state":"PASS","ve":93.74,"dead":0.2,"mean_drop":0.0097,"max_drop":0.042,"n_powered":28,"s1_max_rho":0.0565,"s1_cand":0},{"enc":"c3_mae_d4","layer":"b11","mult":"x8","latents":3072,"state":"FAIL","ve":96.62,"dead":15.2,"mean_drop":0.0916,"max_drop":0.2672,"n_powered":28,"s1_max_rho":0.0565,"s1_cand":0},{"enc":"c3_mae_d4","layer":"b11","mult":"x16","latents":6144,"state":"FAIL","ve":96.67,"dead":7.8,"mean_drop":0.0921,"max_drop":0.259,"n_powered":28,"s1_max_rho":0.0565,"s1_cand":0}]}</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById("exp-data").textContent);
+
+  const COLORS = {
+    c4_lejepa_d4: "#0072B2", c2_moco_d4: "#E69F00", b1_beta0: "#009E73",
+    c1_ijepa_d4: "#56B4E9", b2_beta05: "#88CCEE", c3_mae_d4: "#D55E00",
+    b3_sigreg: "#CC79A7", A1: "#666666", untrained_max: "#999999"
+  };
+  const NAMES = {
+    c4_lejepa_d4: "True LeJEPA (D4)", c2_moco_d4: "MoCo-v3 (D4)", b1_beta0: "Clean I-JEPA (β=0)",
+    c1_ijepa_d4: "Clean I-JEPA (D4)", b2_beta05: "Clean I-JEPA (β=0.5)", c3_mae_d4: "MAE (D4)",
+    b3_sigreg: "I-JEPA + SIGReg", A1: "Legacy A1 (v1)", untrained_max: "Untrained ViT (max)"
+  };
+
+  // Theme & Sidebar & Lightbox
+  document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.getAttribute("data-theme-btn");
+      document.documentElement.setAttribute("data-theme", t === "light" ? "" : t);
+    });
+  });
+  const sidebar = document.getElementById("sidebar");
+  const shell = document.getElementById("shell");
+  document.getElementById("tocToggle").addEventListener("click", () => {
+    if (window.innerWidth <= 1024) sidebar.classList.toggle("open");
+    else { sidebar.classList.toggle("collapsed"); shell.classList.toggle("wide"); }
+  });
+
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  document.querySelectorAll("figure img").forEach(img => {
+    img.addEventListener("click", () => { lbImg.src = img.src; lb.classList.add("open"); });
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  // TOC Scroll Spy
+  const tocLinks = Array.from(document.querySelectorAll("#tocList a"));
+  const sections = tocLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  window.addEventListener("scroll", () => {
+    let cur = sections[0];
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= 110) cur = s;
+    }
+    tocLinks.forEach(a => a.classList.toggle("active", cur && a.getAttribute("href") === "#" + cur.id));
+  }, { passive: true });
+
+  // Helper SVG line chart renderer
+  function renderLineChart(svgEl, tipEl, config) {
+    const W = 820, H = 310, pad = { l: 56, r: 165, t: 20, b: 42 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const { xs, xLabels, series, refLines, yMin, yMax, yTitle, xTitle } = config;
+    const xPos = i => pad.l + (i / (xs.length - 1)) * pw;
+    const yPos = v => pad.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
+
+    let html = "";
+    // Grid lines
+    const nTicks = 5;
+    for (let i = 0; i <= nTicks; i++) {
+      const val = yMin + (i / nTicks) * (yMax - yMin);
+      const y = yPos(val);
+      html += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e2e5ea" stroke-dasharray="3,3"/>`;
+      html += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#666">${val.toFixed(2)}</text>`;
+    }
+    xs.forEach((x, i) => {
+      const px = xPos(i);
+      html += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H - pad.b}" stroke="#f0f2f5"/>`;
+      html += `<text x="${px}" y="${H - pad.b + 16}" text-anchor="middle" font-size="11" fill="#666">${xLabels[i]}</text>`;
+    });
+    // Axes
+    html += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#333" stroke-width="1.2"/>`;
+    html += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#333" stroke-width="1.2"/>`;
+    html += `<text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="#444" font-weight="600">${xTitle}</text>`;
+    html += `<text x="16" y="${pad.t + ph / 2}" text-anchor="middle" font-size="11.5" fill="#444" font-weight="600" transform="rotate(-90 16 ${pad.t + ph / 2})">${yTitle}</text>`;
+
+    // Ref lines
+    (refLines || []).forEach(r => {
+      if (r.val < yMin || r.val > yMax) return;
+      const y = yPos(r.val);
+      html += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${r.color}" stroke-dasharray="${r.dash || '4,3'}" stroke-width="1.4"/>`;
+      html += `<text x="${W - pad.r + 6}" y="${y + 4}" font-size="10.2" fill="${r.color}" font-weight="600">${r.label}</text>`;
+    });
+
+    // Series
+    series.forEach((s, si) => {
+      const pts = s.vals.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+      html += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.1}" stroke-dasharray="${s.dash || ''}" points="${pts}"/>`;
+      s.vals.forEach((v, i) => {
+        html += `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="${s.r || 3.8}" fill="${s.color}" stroke="#fff" stroke-width="1"/>`;
+      });
+      // Legend item on right
+      const ly = pad.t + 14 + si * 19;
+      html += `<line x1="${W - pad.r + 10}" y1="${ly - 3}" x2="${W - pad.r + 26}" y2="${ly - 3}" stroke="${s.color}" stroke-width="2.4" stroke-dasharray="${s.dash || ''}"/>`;
+      html += `<text x="${W - pad.r + 31}" y="${ly}" font-size="10.8" fill="#333" font-weight="${si === 0 ? '700' : '400'}">${s.label}</text>`;
+    });
+
+    // Interactive hover columns
+    xs.forEach((x, i) => {
+      const px = xPos(i);
+      const cw = pw / xs.length;
+      html += `<rect class="hover-col" data-idx="${i}" x="${(px - cw/2).toFixed(1)}" y="${pad.t}" width="${cw.toFixed(1)}" height="${ph}" fill="transparent" style="cursor:crosshair;"/>`;
+    });
+
+    svgEl.innerHTML = html;
+    svgEl.querySelectorAll(".hover-col").forEach(col => {
+      col.addEventListener("mousemove", e => {
+        const idx = Number(col.getAttribute("data-idx"));
+        const lines = [`<strong>${xTitle.split(" ")[0]}: ${xLabels[idx]}</strong>`];
+        series.forEach(s => lines.push(`<span style="color:${s.color}">●</span> ${s.label}: <b>${s.vals[idx].toFixed(4)}</b>`));
+        tipEl.innerHTML = lines.join("<br>");
+        tipEl.style.display = "block";
+        const rect = svgEl.parentElement.getBoundingClientRect();
+        let lx = e.clientX - rect.left + 14;
+        if (lx + 210 > rect.width) lx = e.clientX - rect.left - 220;
+        tipEl.style.left = Math.max(6, lx) + "px";
+        tipEl.style.top = Math.max(6, e.clientY - rect.top - 10) + "px";
+      });
+      col.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+    });
+  }
+
+  // WIDGET 1: Trajectories
+  let curTrajRo = "mean_b11";
+  const trajMetricEl = document.getElementById("trajMetric");
+  function drawTraj() {
+    const metric = trajMetricEl.value;
+    const arms = ["c4_lejepa_d4", "b1_beta0", "c1_ijepa_d4", "b2_beta05", "c2_moco_d4", "c3_mae_d4", "b3_sigreg"];
+    const eps = DATA.trajectories.c4_lejepa_d4.epochs;
+    const series = arms.map(a => ({
+      label: NAMES[a], color: COLORS[a],
+      vals: DATA.trajectories[a].readouts[curTrajRo][metric],
+      width: a === "c4_lejepa_d4" ? 3.0 : 2.0,
+      dash: a === "b3_sigreg" ? "5,3" : (a === "c1_ijepa_d4" ? "6,2" : "")
+    }));
+    const allV = series.flatMap(s => s.vals);
+    const refLines = [];
+    if (metric === "binary") {
+      refLines.push({ val: DATA.baselines.supervised_binary, color: "#111", dash: "2,2", label: `Sup ViT (${DATA.baselines.supervised_binary})` });
+      refLines.push({ val: DATA.baselines.untrained[curTrajRo].binary, color: "#888", dash: "5,3", label: `Untrained (${DATA.baselines.untrained[curTrajRo].binary})` });
+    } else {
+      refLines.push({ val: DATA.baselines.supervised_phys, color: "#111", dash: "2,2", label: `Sup ViT (${DATA.baselines.supervised_phys})` });
+    }
+    const lo = Math.min(...allV, ...refLines.map(r => r.val)) - 0.025;
+    const hi = Math.max(...allV, ...refLines.map(r => r.val)) + 0.02;
+    renderLineChart(document.getElementById("trajSvg"), document.getElementById("trajTip"), {
+      xs: eps, xLabels: eps.map(e => `${e} ep`),
+      series, refLines,
+      yMin: Math.floor(lo * 20) / 20, yMax: Math.ceil(hi * 20) / 20,
+      yTitle: metric === "binary" ? `Median Binary AUC (${curTrajRo})` : `Physical Partial ρ (${curTrajRo})`,
+      xTitle: "Pretraining Epochs (pretrain_v2)"
+    });
+  }
+  document.querySelectorAll("[data-traj-ro]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-traj-ro]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curTrajRo = btn.getAttribute("data-traj-ro");
+      drawTraj();
+    });
+  });
+  trajMetricEl.addEventListener("change", drawTraj);
+  drawTraj();
+
+  // WIDGET 2: 12-Block Axes H2a & EFIGI OOD
+  const axesSel = document.getElementById("axesSelect");
+  Object.entries(DATA.axes_targets).forEach(([k, v]) => {
+    const opt = document.createElement("option");
+    opt.value = k; opt.textContent = v.label;
+    axesSel.appendChild(opt);
+  });
+  function drawAxes() {
+    const t = DATA.axes_targets[axesSel.value];
+    const order = ["c4_lejepa_d4", "c2_moco_d4", "b1_beta0", "c1_ijepa_d4", "c3_mae_d4", "A1", "untrained_max"];
+    const series = order.filter(m => t.curves[m]).map(m => ({
+      label: NAMES[m], color: COLORS[m], vals: t.curves[m],
+      width: m === "c4_lejepa_d4" ? 3.0 : (m === "untrained_max" ? 1.5 : 2.0),
+      dash: m === "untrained_max" ? "5,3" : (m === "A1" ? "2,2" : "")
+    }));
+    const allV = series.flatMap(s => s.vals);
+    const lo = Math.min(...allV) - 0.025, hi = Math.max(...allV) + 0.025;
+    const bs = [1,2,3,4,5,6,7,8,9,10,11,12];
+    renderLineChart(document.getElementById("axesSvg"), document.getElementById("axesTip"), {
+      xs: bs, xLabels: bs.map(b => `b${b}`),
+      series, refLines: [],
+      yMin: Math.floor(lo * 20) / 20, yMax: Math.ceil(hi * 20) / 20,
+      yTitle: t.metric, xTitle: "Transformer Block Depth"
+    });
+  }
+  axesSel.addEventListener("change", drawAxes);
+  drawAxes();
+
+  // WIDGET 3: 37-Answer Nameability Ladder
+  const ladderList = document.getElementById("ladderList");
+  const ladderSearch = document.getElementById("ladderSearch");
+  const ladderSort = document.getElementById("ladderSort");
+  function drawLadder() {
+    const q = ladderSearch.value.trim().toLowerCase();
+    const mode = ladderSort.value;
+    let rows = DATA.ladder_rows.filter(r => !q || r.feature.toLowerCase().includes(q));
+    if (mode === "lejepa") rows.sort((a, b) => b.models.c4_lejepa_d4.auc - a.models.c4_lejepa_d4.auc);
+    else if (mode === "gain") rows.sort((a, b) => (b.models.c4_lejepa_d4.auc - b.bar) - (a.models.c4_lejepa_d4.auc - a.bar));
+    else if (mode === "delta") rows.sort((a, b) => (b.models.c4_lejepa_d4.auc - b.models.b1_beta0.auc) - (a.models.c4_lejepa_d4.auc - a.models.b1_beta0.auc));
+
+    const pct = v => Math.max(0, Math.min(100, ((v - 0.45) / 0.55) * 100)).toFixed(1);
+    ladderList.innerHTML = rows.map(r => {
+      const le = r.models.c4_lejepa_d4, mo = r.models.c2_moco_d4, b1 = r.models.b1_beta0, ma = r.models.c3_mae_d4;
+      const nice = r.feature.replace(/^t\d+_/, "").replace(/_a\d+_/, ": ").replace(/_/g, " ");
+      return `<div class="ladder-row">
+        <div title="${r.feature}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${r.group}</strong> ${nice}</div>
+        <div style="position:relative;height:18px;background:var(--callout-bg);border-radius:3px;">
+          <div style="position:absolute;left:${pct(0.7267)}%;top:0;bottom:0;border-left:1px dotted #888;"></div>
+          <div style="position:absolute;left:${pct(r.bar)}%;width:${Math.max(0, pct(le.auc) - pct(r.bar))}%;top:7px;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+          <div title="Untrained K=30 bar: ${r.bar}" style="position:absolute;left:${pct(r.bar)}%;top:2px;bottom:2px;width:2px;background:#777;"></div>
+          <div title="MAE: ${ma.auc}" style="position:absolute;left:${pct(ma.auc)}%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:${COLORS.c3_mae_d4};"></div>
+          <div title="Clean I-JEPA: ${b1.auc}" style="position:absolute;left:${pct(b1.auc)}%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:${COLORS.b1_beta0};"></div>
+          <div title="MoCo-v3: ${mo.auc}" style="position:absolute;left:${pct(mo.auc)}%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:${COLORS.c2_moco_d4};"></div>
+          <div title="True LeJEPA: ${le.auc} (${le.rung})" style="position:absolute;left:${pct(le.auc)}%;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:${COLORS.c4_lejepa_d4};border:1.5px solid #fff;box-shadow:0 0 0 1px #111;"></div>
+        </div>
+        <div style="text-align:right;font-variant-numeric:tabular-nums;"><b>${le.auc.toFixed(3)}</b> <span class="rung-pill rung-${le.rung}">${le.rung}</span></div>
+      </div>`;
+    }).join("");
+  }
+  ladderSearch.addEventListener("input", drawLadder);
+  ladderSort.addEventListener("change", drawLadder);
+  drawLadder();
+
+  // WIDGET 4: 20-SAE Mechanistic Matrix
+  let curSaeLayer = "all";
+  const saeGrid = document.getElementById("saeGrid");
+  const saeDetail = document.getElementById("saeDetail");
+  function drawSae() {
+    const cards = DATA.sae_cards.filter(c => curSaeLayer === "all" || c.layer === curSaeLayer);
+    saeGrid.innerHTML = cards.map((c, idx) => `
+      <div class="sae-card" data-sae-idx="${idx}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-size:11.5px;font-weight:700;color:${COLORS[c.enc]}">${NAMES[c.enc].split(" (")[0]}</span>
+          <span class="${c.state === 'PASS' ? 'sae-pass' : 'sae-fail'}" style="font-size:11px;">${c.state}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;"><code>${c.layer} &times; ${c.mult.slice(1)}</code> (${c.latents} latents)</div>
+        <div style="font-size:11.5px;font-variant-numeric:tabular-nums;">
+          VE: <b>${c.ve}%</b> &middot; Dead: <b>${c.dead}%</b><br>
+          Mean &Delta;AUC: <b>${c.mean_drop.toFixed(4)}</b>
+        </div>
+      </div>`).join("");
+    saeGrid.querySelectorAll(".sae-card").forEach(el => {
+      el.addEventListener("click", () => {
+        saeGrid.querySelectorAll(".sae-card").forEach(x => x.classList.remove("selected"));
+        el.classList.add("selected");
+        const c = cards[Number(el.getAttribute("data-sae-idx"))];
+        saeDetail.innerHTML = `<strong>${NAMES[c.enc]} &mdash; <code>${c.layer} ${c.mult}</code> (${c.latents} TopK latents)</strong>:
+          <code>S3</code> verdict <span class="${c.state === 'PASS' ? 'sae-pass' : 'sae-fail'}">${c.state}</span> |
+          Variance explained <b>${c.ve}%</b> | Dead latents <b>${c.dead}%</b> |
+          Mean AUC drop <b>${c.mean_drop.toFixed(4)}</b> (max <b>${c.max_drop.toFixed(4)}</b> across ${c.n_powered}/36 powered answers) |
+          <code>S1</code> band-offset candidates: <b>${c.s1_cand}</b> (max |&rho;| = ${c.s1_max_rho}, <code>dd_part4b = INAPPLICABLE</code>) |
+          <code>S2</code> satellite trails: <b>0</b>.`;
+      });
+    });
+  }
+  document.querySelectorAll("[data-sae-layer]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-sae-layer]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curSaeLayer = btn.getAttribute("data-sae-layer");
+      drawSae();
+    });
+  });
+  drawSae();
+})();
+</script>
+</body>
+</html>
