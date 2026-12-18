@@ -12,7 +12,7 @@ This is **v2 of my undergraduate dissertation** &mdash; a direct follow-on from 
 
 A [JEPA](https://arxiv.org/abs/2301.08243) (Joint-Embedding Predictive Architecture) is trained **self-supervised** on hundreds of thousands of galaxy images: mask out patches, and have the model predict the *representation* of the hidden region from the visible context &mdash; never the pixels, and never a human label. To predict a masked galaxy region well, the model has to build an internal representation of what galaxies actually look like &mdash; their shapes, structures and features. The encoder is then **frozen**, and the Galaxy Zoo labels are brought in only as a *read-out key*, relocating the label noise out of representation-learning and into a measurement stage where it can be quantified and controlled rather than baked into the weights.
 
-> **Status &mdash; research in progress.** The premise was proven at pilot scale (see [The First Result](#the-first-result)), the schedule problem was [resolved by measurement](#before-the-full-run), and the full-scale run has since happened: **826,968 galaxies**, stopped at 4 epochs by a pre-registered rule, **frozen-probe AUC 0.9646**. All 37 Galaxy Zoo answers have now been put through the ladder &mdash; [the catalogue](#the-catalogue) is the result, and it is not the result the design expected. The uncertainty geometry has since run too ([as a margin over untrained](#the-uncertainty-geometry-as-a-margin-over-untrained)), along with a [label-efficiency curve](#how-many-labels-does-it-take), a [coverage study of a second set of volunteers](#a-second-set-of-volunteers), and the discovery that the encoder's two largest components record [how the colour bands were cut](#what-the-two-largest-components-are), not morphology, at no cost to the readout. What remains needs rented compute: the MAE / contrastive baselines, supervised comparisons at matched label counts, and a retrain on registered bands.
+> **Status &mdash; `exp_v1` programme complete (Phases 1&ndash;6).** After the pilot ([The First Result](#the-first-result)), schedule resolution ([Before the Full Run](#before-the-full-run)), and initial v1 catalogue ([The Catalogue](#the-catalogue)), a full code & statistical audit (22-mutant verified, PR #4) and Fourier sub-pixel band registration (`pretrain_v2`, `809,620` galaxies) closed every v1 artefact (**`0 / 5`** encoders retain any band-misregistration latents). Across matched 4-epoch ViT-S/16 retrains of **I-JEPA, MoCo-v3, MAE, and True LeJEPA** plus a from-scratch **Supervised ViT-S/16 ceiling (`0.8807`)**, **True LeJEPA (`c4_lejepa_d4`)** reaches **`0.8765`** median binary AUC on plain global `mean_b11` (within `0.0042` of the supervised ceiling, eliminating sky-token dilution natively), **`0.6661`** out-of-distribution EFIGI expert Kendall &tau;, a **40&times; low-label efficiency jump**, and **`206 / 206`** completed Stage 6B Ladder v2 + 20-SAE mechanistic interpretability runs. See [The `exp_v1` Programme](#the-exp_v1-programme) and the full write-up in [`docs/exp_v1/exp_v1_programme_report.md`](docs/exp_v1/exp_v1_programme_report.md).
 
 # **The Problem**
 
@@ -284,6 +284,58 @@ The encoder's two largest principal components hold 37% of its variance, and eve
 
 Projecting the two components out of the embedding directly removes the code completely and changes nothing: median &Delta;AUC &minus;0.0007, no answer improved. The gain grows with the number of views averaged while the pose code is equally gone in every arm. **The pose code is harmless to the linear readout; the gain is ensembling.** That gain is available to any encoder, including the baselines, so it can only enter a comparison if every encoder gets it. Winding reads the same either way: mostly visibility.
 
+# **The `exp_v1` Programme**
+
+---
+
+Following the v1 catalogue above, a full codebase and statistical audit (22 synthetic mutants, PR #4) and a clean, Fourier-registered `pretrain_v2` corpus (`809,620` SDSS DR7 galaxies, norm `246d8de6ba9a`, top-0.1% bad-run trim) enabled an unconfounded six-phase experimental programme comparing **four SSL families** (I-JEPA, MoCo-v3, MAE, True LeJEPA) against an untrained ViT, a 15-feature SDSS tabular HGB floor, and a from-scratch Supervised ViT-S/16 ceiling. Every result and figure below is documented in [`docs/exp_v1/exp_v1_programme_report.md`](docs/exp_v1/exp_v1_programme_report.md) and regenerated from committed JSONs by [`artifacts/exp_v1_plots.py`](artifacts/exp_v1_plots.py).
+
+## Sky-token dilution &amp; True LeJEPA matching the supervised ceiling
+
+In $2.5 R_{\text{petro}}$ cutouts, galaxies occupy only **`42.0 / 256` (`16.4%`)** tokens (`16.4 / 256 = 6.4%` at $1.5 R_{\text{petro}}$), leaving **`83.6%` pure sky** in global average pooling (`mean_b11`). Switching legacy `A1` and `mae_s0` to zero-parameter galaxy-masked pooling (`gmask15_b11`) lifted them by `+0.078` and `+0.093` AUC respectively, explaining the historical MoCo&ndash;JEPA gap.
+
+Across matched 4.0-epoch ($D_4$ + hygiene) retrains on `pretrain_v2`, **True LeJEPA (`c4_lejepa_d4` &mdash; no EMA, no predictor, multi-view + SIGReg)** wins **14 / 14** targets across every readout, reaching **`0.8765`** median binary AUC (`t01 = 0.9409`, physical partial &rho; = **`0.9059`** attentive / **`0.8821`** global) on plain `mean_b11` &mdash; within **`0.0042` AUC** of the from-scratch **Supervised ViT-S/16 ceiling (`0.8807`)** while eliminating sky-token dilution natively.
+
+<p align="center">
+  <img src="assets/exp_v1/fig1_pooling_and_ssl_families.png" width="980" alt="Sky-token dilution fix and complete exp_v1 SSL family comparison against Supervised ViT ceiling" />
+</p>
+
+<p align="center">
+  <img src="assets/exp_v1/fig2_training_trajectories.png" width="980" alt="0.5 to 4.0 epoch pretraining trajectories across all seven exp_v1 arms" />
+</p>
+
+## 12-block emergence, EFIGI OOD transfer &amp; capacity allocation
+
+Evaluated across all 12 ViT blocks on `76,070` galaxies (`Axes H2a`) plus the independent expert-classified **EFIGI** catalogue (`n = 1,245`):
+
+- **Depth profile follows objective family:** multi-view invariance (`c4_lejepa_d4`, `c2_moco_d4`) rises monotonically to **`b12`**, patch-predictive I-JEPA (`b1_beta0`, `c1_ijepa_d4`, `A1`) peaks at mid-depth (`b6&ndash;b9`), and MAE (`c3_mae_d4`) shows delayed binary emergence (`b8`).
+- **Strong OOD generalisation:** `c4_lejepa_d4` reaches **`0.6661`** median Kendall &tau; on EFIGI (`B/T = 0.791`, `inc = 0.765`, `armS = 0.682`, `floc = 0.666`, `vDust = 0.620`; `5/7` clearing the untrained CI bar vs `2&ndash;3/7` for every other model).
+- **Capacity allocation drives readout:** across all 6 encoders, 37-answer ladder AUC scales monotonically with the **morphological span ratio** (`gram_erank / emb_erank`), from `21.1%` (`c3_mae_d4`, `0.6964`) to **`60.6%`** (`c4_lejepa_d4`, **`0.7874`**).
+
+<p align="center">
+  <img src="assets/exp_v1/fig3_depth_emergence_and_efigi_ood.png" width="980" alt="12-block morphological emergence curves and EFIGI OOD expert morphology results" />
+</p>
+
+<p align="center">
+  <img src="assets/exp_v1/fig4_geometry_cka_and_span.png" width="980" alt="Cross-family b11 Linear CKA similarity matrix and morphological span ratio capacity-allocation law" />
+</p>
+
+## Full `206 / 206` Nameability Ladder, 40&times; label efficiency &amp; 20 TopK SAEs
+
+All **`206 / 206`** Stage 6B Ladder v2 (`E1&ndash;E26`) and DD TopK SAE entries completed with **`0` failures** across all 5 clean encoders:
+
+- **37-answer Nameability Ladder (`E5`, `P2 = S2 = T1` identical across all 3 gates):** `c4_lejepa_d4` reaches **`0.7874`** median / **`0.8041`** mean AUC (`36/37` full, `33/37` conditional, `4/4 ORDERED` Scheme 2 axes, `32/32` powered nuisance-matching `SURVIVES`, vote-independent SDSS axis-ratio &rho; = **`0.9585`**, and native $D_4$ winding retention `74.2%` single-view = `74.4%` 8-view).
+- **40&times; low-label efficiency (`E20`):** `c4_lejepa_d4` is the only encoder whose catalogue verdict moves off `CONTRADICTED` to **`MIXED`** (`12` small-$N$ peaks); at **1,000 labels** (`0.7289` median across 37 answers) it already matches I-JEPA (`0.7327`) and MAE (`0.7309`) trained on **40,000 labels**.
+- **20 trained DD TopK SAEs (`E24`):** **`0 / 5`** clean `pretrain_v2` encoders have any band-misregistration latents (`S1` `max |ρ| = 0.043&ndash;0.056`, `dd_part4b = INAPPLICABLE`) or satellite-trail detectors (`S2 = 0/5`). All 5 encoders **PASS `S3` at `b6`** (`10/10` configs), **`c2_moco_d4`** is uniquely sparse-decomposable at `b11` (**`4/4 PASS`**), `c4_lejepa_d4` hits `99.14%` variance explained at `b11` with `58.8&ndash;63.6%` dead latents (reflecting its compact `erank = 10.4` manifold), and `c3_mae_d4` collapses under `b11` sparsity (`mean_drop = 0.0916`, `max_drop = 0.2672`).
+
+<p align="center">
+  <img src="assets/exp_v1/fig5_ladder_and_label_efficiency.png" width="980" alt="37-answer nameability ladder highlights and E20 frozen-probe label efficiency across all 5 clean encoders" />
+</p>
+
+<p align="center">
+  <img src="assets/exp_v1/fig6_dd_sae_circuits.png" width="980" alt="DD TopK SAE morphological fidelity, variance explained vs dead-latent compactness, and S1=0 band-misregistration confirmation across all 5 clean encoders" />
+</p>
+
 # **The Data Layer**
 
 ---
@@ -296,7 +348,7 @@ A self-supervised model trained to predict masked regions will happily learn *an
 
 **Server-side cutouts at native fidelity.** Direct frame download is throttled to the point of infeasibility at corpus scale, so cutouts are made *next to the data* on [SciServer Compute](https://www.sciserver.org/) &mdash; only ~50 KB stamps cross the link, byte-identical to the native frame, at ~17&times; the throughput.
 
-**A cost of not rebinning, found afterwards.** SDSS images each band on its own CCD, on its own pixel grid. The cutout cuts each band against that band's own coordinates and, by design, never resamples, so each band's stamp lands on the nearest whole pixel independently: g, r and i sit up to &plusmn;0.5 px apart, differently for every galaxy. The encoder noticed. Its two largest components, 37% of its variance, read that sub-pixel misregistration (Brief AA3a; R² 0.83 from the measured band offsets, and shifting the g band alone by one pixel moves them by exactly the predicted amount). It turns out not to cost the linear readout anything ([see above](#what-the-two-largest-components-are)), but 37% of the variance spent on a cutout artefact is capacity not spent on galaxies. A retrain should register the bands with a Fourier sub-pixel shift, which keeps all power below Nyquist. That changes a frozen data invariant, so it needs a decision entry first.
+**A cost of not rebinning &mdash; found in v1, fixed in `pretrain_v2`.** SDSS images each band on its own CCD, on its own pixel grid. In v1, cutting each band against its own nearest whole pixel left g, r and i up to &plusmn;0.5 px apart; the v1 encoder spent 37% of its variance (PC1&ndash;PC2) tracking that misregistration (Brief AA3a; R² 0.83). In **`pretrain_v2`**, g and i are registered onto r's grid via a Fourier sub-pixel shift (preserving full power below Nyquist). DD TopK SAE probing (`E24 S1`) across all five `exp_v1` encoders confirms **`0 / 5`** retain any band-offset latents (`max |ρ| = 0.043&ndash;0.056`, indistinguishable from untrained noise).
 
 **Leak-impossible splits.** The pretraining and probing corpora are deduplicated by object ID so the frozen encoder can never have seen a probe-test galaxy during pretraining; the uncertainty-geometry firewall (consensus galaxies fit the axis, ambiguous galaxies test it) is enforced *in code*, not by discipline. These guarantees are merge-blocking invariants &mdash; a split that could leak cannot be committed.
 
@@ -315,14 +367,13 @@ The codebase is built around a few structural commitments, several inherited as 
 
 ---
 
-The full experimental design of the probing stage is architected and largely built: the nameability ladder, a controls battery that gates every rung verdict (selectivity, negative controls, a nuisance battery), the uncertainty-geometry measurement, and MAE / contrastive baselines run through the same ladder to separate *intrinsic to the images* from *artefact of the objective*.
+Everything previously listed as waiting on compute &mdash; the Fourier-registered `pretrain_v2` retrain, matched **I-JEPA / MoCo-v3 / MAE / True LeJEPA** baselines, the **Supervised ViT-S/16** ceiling, 12-block `Axes H2a` + EFIGI OOD evaluation, and the full **`206 / 206`** Nameability Ladder + 20-SAE mechanistic interpretability suite &mdash; is now **complete** in [`docs/exp_v1/`](docs/exp_v1/README.md).
 
-The schedule is settled, the full-scale run is done and [the catalogue](#the-catalogue) is in. The **uncertainty geometry** is in too: it tracks on every answer, by a margin over untrained encoders that is real but modest. The local measurements have now decided what the rented compute is for:
+Natural next directions:
 
-- **MAE / contrastive baselines.** Without them the catalogue is what *one* objective can say and no more. The one-clean-direction finding in particular needs a baseline to interpret: whether it is a fact about JEPA or a fact about galaxy images is exactly the question a second objective answers.
-- **Supervised and fine-tuned comparisons at matched label counts.** The label-efficiency curve is measured against an untrained encoder only; "label-efficient" as a practical claim needs a supervised ViT and a fine-tuned M at the same n.
-- **A retrain on registered bands, as hygiene.** The encoder spends its two largest components on a cutout artefact. Removing it after the fact changes no linear readout, so this is not expected to move the catalogue; registering g and i onto r's grid removes it at the source for the baselines and any retrain. It changes a frozen data invariant and is recorded as needing a decision first.
-- **The DECaLS tests that are powered locally**: winding refereed by a second set of volunteers, the imaging-depth comparison, and a paired sign test for whether the encoder sides with the deeper image where SDSS voters were unsure.
+- **Cross-model representation alignment &amp; Plato's Key (Phase 7):** run CKA / mutual-$k$NN alignment, the Nameability Ladder, DD TopK SAEs, and orthogonal Procrustes causal activation patching across our 5 `exp_v1` encoders alongside external open-source galaxy foundation models (`Zoobot`, `AstroCLIP`, `AstroPT`, `AION-1`, plus `DINOv2` as a natural-image control) to test whether independent galaxy models converge to the same linearly-aligned morphological circuits.
+- **DECaLS imaging-depth referee tests:** run the powered DECaLS winding referee (`n = 1,105`) and paired sign test where SDSS voters were unsure and deeper DECaLS imaging settled the morphology.
+- **Scaling True LeJEPA:** scale `c4_lejepa_d4` beyond 4 epochs / ViT-S/16 (`ViT-B/16`) and test transfer to deeper multi-survey imagery (Legacy Surveys, Euclid, JWST).
 
 # **Dependencies**
 
@@ -364,8 +415,9 @@ The stack is PyTorch for the model (with [Apple MPS](https://developer.apple.com
 | `src/galaxy_jepa/harness.py` | The reusable train &rarr; freeze &rarr; probe &rarr; figures entrypoint |
 | `docs/galaxy-jepa-spec.pdf` | Consolidated design spec (science + paper skeleton) &mdash; the reconciled design source of truth |
 | `docs/spec/` | Specifications for the encoder, config, gates, data, splits and validation |
-| `artifacts/` | Networked, credential-touching pull glue and measurement scripts (kept out of the importable package) |
-| `assets/` | README figures, regenerated from real run artefacts by `artifacts/readme_figures.py` |
+| `docs/exp_v1/` | Complete `exp_v1` programme write-ups (`exp_v1_programme_report.md`, `phase1..6`), manifests, and machine-readable JSON results |
+| `artifacts/` | Networked, credential-touching pull glue, measurement scripts, and figure generators (`exp_v1_plots.py`) |
+| `assets/` | README and `exp_v1` programme figures (`assets/exp_v1/fig1..6.png`), regenerated from committed JSON artefacts |
 | `.devcontainer/` | Dev container (uv-based) |
 
 # **Help**
@@ -386,4 +438,4 @@ Display JPGs compress exactly the faint-structure range the hard morphological f
 
 **Is this finished?**
 
-No &mdash; it's research in progress. The premise is proven at pilot scale, the full-scale run is done, and all 37 answers have been through the ladder, the uncertainty geometry and a label-efficiency curve. What's missing is the comparison that makes it interpretable: the baselines, and a retrain on registered bands. See [What's Next](#whats-next).
+The core **`exp_v1` experimental programme (Phases 1&ndash;6)** is complete: the audit fixes, Fourier-registered `pretrain_v2` corpus, matched 4-family SSL comparison (I-JEPA, MoCo-v3, MAE, True LeJEPA vs Supervised ViT-S/16), 12-block `Axes H2a` + EFIGI OOD generalisation, and all `206 / 206` Stage 6B Ladder v2 + 20-SAE mechanistic interpretability runs are in and written up in [`docs/exp_v1/exp_v1_programme_report.md`](docs/exp_v1/exp_v1_programme_report.md). Future follow-on work (cross-model alignment / Plato's Key on external galaxy models, DECaLS depth refereeing, and True LeJEPA scaling) is outlined in [What's Next](#whats-next).
