@@ -159,6 +159,7 @@ def _build_payload() -> dict:
     dirs = _load("phase7_directions_and_shapes.json")
     p9 = _load("phase9_subspace.json")
     shapes3d = _load("phase9b_axis_shapes_3d.json")
+    p10 = _load("phase10_flagship5.json")
 
     return {
         "trajectories": trajectories,
@@ -178,6 +179,7 @@ def _build_payload() -> dict:
         "directions": dirs,
         "phase9_sweep": p9["pillar12_rank_sweep"]["pair_sweeps"],
         "shapes3d": shapes3d,
+        "phase10_tomo": p10["exp1_spectral_tomography"],
     }
 
 
@@ -536,7 +538,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–10 &middot; 10 Explorers (incl. 3D!) &middot; 17 Figures</span>
+    <span class="badge">Phases 1–10 &middot; 11 Explorers (incl. 3D!) &middot; 17 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -580,6 +582,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <li class="toc-sub"><a href="#sec-9-1">9.1 Interactive Rank Sweep</a></li>
     <li class="toc-sub"><a href="#sec-9-2">9.2 All 37 Shapes &amp; Pure Axes</a></li>
     <li><a href="#sec-10">10. Phase 10: Anatomy (H1&ndash;H4)</a></li>
+    <li class="toc-sub"><a href="#sec-10-1">10.1 Verdicts on H1&ndash;H4</a></li>
+    <li class="toc-sub"><a href="#sec-10-2">10.2 Interactive Tomography</a></li>
+    <li class="toc-sub"><a href="#sec-10-3">10.3 Nuisance &amp; Goodfire Nulls</a></li>
+    <li class="toc-sub"><a href="#sec-10-4">10.4 Live b6 Causal Proof</a></li>
+    <li class="toc-sub"><a href="#sec-10-5">10.5 Artefact Directions</a></li>
     <li><a href="#sec-11">11. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
@@ -1189,7 +1196,89 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <figcaption><strong>Figure 16.</strong> <em>Phase 10 &mdash; Anatomy of the Platonic Subspace (Locked 3-Way Split):</em> <strong>(A)</strong> 7-band Spectral Information Tomography of <code>c4_lejepa_d4</code>. <strong>(B)</strong> Nuisance-Conditioned Plato's Key (<code>N0</code> raw &rarr; <code>N3</code> stripping PSF, SNR, mag, redshift, and size). <strong>(C)</strong> 9-Model Consensus Anchor Efficiency (<code>N = 16..2,500</code>) &amp; Leave-One-Model-Out (LOMO). <strong>(D)</strong> Goodfire Null Hierarchy showing low-rank variance anisotropy explains ~99% of clean neuron poles (collapsing to 0.8%/1.5% under PCA whitening). <strong>(E)</strong> Live mid-layer <code>b6</code> causal subspace ablation (Core16 vs. Random16: 20&times; drop). <strong>(F)</strong> Live <code>b6</code> Core16 vs. Res368 interchange double dissociation.</figcaption>
   </figure>
 
-  <p><strong>Are Observational Artefacts Individual 1D Directions?</strong> Across 6 injected SDSS artefact types (Phase 7D), macro-artefacts form clean 1D displacement vectors in <code>c4_lejepa_d4</code> &mdash; <code>optical_ghost</code> (within-type cos <code>+0.73</code>, <code>0.984</code> AUC), <code>bright_star</code> (<code>+0.63</code>, <code>0.916</code> AUC; coupled with ghost at <code>+0.76</code>), and <code>bleed_column</code> (<code>+0.38</code>, orthogonal to star/ghost at <code>+0.15</code>) &mdash; whereas <code>satellite_trail</code> (<code>+0.16</code>) spans a multi-angle cone, <code>cosmic_ray</code> (<code>+0.12</code>, <code>0.26%</code> shift) is practically ignored, and <code>dead_column</code> (<code>+0.09</code>) points weakly opposite to extra-flux artefacts (<code>&minus;0.49</code> vs. ghost). By contrast, natural-image <code>DINOv2</code> turns 5 of 6 artefacts into razor-sharp separate 1D directions (<code>within-cos = 0.58&ndash;0.73</code>, <code>1.000</code> AUC).</p>
+  <h3 id="sec-10-1"><span class="sec-num">10.1</span>Executive Verdict on Hypotheses H1&ndash;H4 (Locked 3-Way Split)</h3>
+  <p>To eliminate any discovery-split overfitting, Phase 10 enforces a strict non-overlapping 3-way protocol across 10,000 galaxies: <strong>Anchor (2,500)</strong> exclusively for PCA, Generalised Procrustes Alignment (GPA), nuisance residualisation, and <code>b6</code> token bases; <strong>Train / Discovery (2,500)</strong> for frozen linear probes and neuron-pole concept selection; and <strong>Locked Confirm (5,000)</strong> for final evaluation only.</p>
+  <table>
+    <thead>
+      <tr><th>Hypothesis</th><th>Flagship Test</th><th>Verdict</th><th>Locked Confirm Evidence</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>H1 &mdash; Universality</strong></td><td>9-Model GPA, LOMO, Cycle Consistency, Anchor Efficiency (<code>P10.1&ndash;P10.4</code>)</td><td><strong>Confirmed</strong></td><td>9-model consensus = <code>0.8770</code> AUC; <strong>LOMO</strong> holds out Zoobot-S (<code>0.8988</code>) or LeJEPA (<code>0.8470</code>) with &lt;0.01 drop; just <strong>256 unlabelled anchors</strong> reaches <code>0.849</code> (saturating at 1,024).</td></tr>
+      <tr><td><strong>H2 &mdash; Physical Grounding</strong></td><td>Nuisance-Conditioned Plato's Key (<code>P10.26</code>)</td><td><strong>Confirmed</strong></td><td>Stripping PSF + SNR (<code>N1</code>) <em>raises</em> CKA (<code>0.464 &rarr; 0.479</code>); even under maximal removal (<code>N3</code>: &minus;PSF, SNR, mag, <em>z</em>, size), <code>LeJEPA &rarr; Zoobot-S = 0.8504</code> (beating native <code>0.8159</code>, <code>CCA4 = 0.767</code>).</td></tr>
+      <tr><td><strong>H3 &mdash; Causal Necessity</strong></td><td>Live <code>b6</code> Token-Level Subspace Ablation &amp; Interchange (<code>P10.11&ndash;P10.12</code>)</td><td><strong>Confirmed</strong></td><td>Ablating <code>b6 Core16</code> collapses frozen <code>b7..b10</code> output from <code>0.9240 &rarr; 0.7081</code> (<code>&minus;0.216</code>) vs. <code>&minus;0.011</code> for a random 16D subspace (<strong>20&times; causal specificity</strong>). Swapping <code>Core16</code> shifts predictions to Donor (<code>r = 0.602</code>); swapping <code>Res368</code> keeps Recipient (<code>r = 0.640</code>).</td></tr>
+      <tr><td><strong>H4 &mdash; Distributed Semantics</strong></td><td>Goodfire Null Hierarchy w/ Discovery&rarr;Confirm validation (<code>P10.15&ndash;P10.17</code>)</td><td><strong>Confirmed</strong></td><td>Synthetic <strong>LowRank-16 Gaussian Null</strong> reproduces ~99% of clean neuron poles (LeJEPA: Native <code>87.4%</code> &approx; Haar <code>87.2%</code> &approx; Null <code>86.3%</code>; Zoobot-S: <code>98.2% &approx; 98.0% &approx; 97.9%</code>); <strong>PCA whitening collapses both to 0.8% / 1.5%</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- INTERACTIVE WIDGET 11: PHASE 10 SPECTRAL INFORMATION TOMOGRAPHY -->
+  <div class="widget" id="sec-10-2">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 11 &mdash; Spectral Information Tomography Across All 7 PCA Bands (P10.8)</div>
+        <div class="widget-sub">Switch between True LeJEPA and Supervised Zoobot-S, and toggle Independent Band vs. Cumulative spectrum to see where common morphology, mergers, and pipeline flags live.</div>
+      </div>
+      <div class="controls">
+        <select id="p10Model">
+          <option value="c4_lejepa_d4">True LeJEPA (384D)</option>
+          <option value="zoobot_convnext_small">Zoobot ConvNeXt-Small (768D)</option>
+        </select>
+        <select id="p10Mode">
+          <option value="independent_bands">Independent Band Probes</option>
+          <option value="cumulative_bands">Cumulative Spectrum (1..k)</option>
+        </select>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="p10Svg" viewBox="0 0 820 310" width="100%"></svg>
+      <div class="tooltip" id="p10Tip"></div>
+    </div>
+  </div>
+
+  <h3 id="sec-10-3"><span class="sec-num">10.3</span>Nuisance Conditioning (P10.26) &amp; Goodfire Null Hierarchy (P10.15&ndash;P10.17)</h3>
+  <p>A critical alternative explanation for cross-model alignment is that independently trained encoders simply share observational shortcuts (seeing, noise, apparent magnitude, redshift, or angular size). Residualising all embeddings against progressively stricter nuisance sets fitted exclusively on the Anchor split disproves this:</p>
+  <table>
+    <thead>
+      <tr><th>Conditioning Level</th><th>Removed Variables</th><th>LeJEPA &rarr; Zoobot-S (16D Xfer / Native)</th><th>CKA (16D)</th><th>CCA Top-4</th><th>LeJEPA &rarr; DINOv2 (16D)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>N0 (Raw)</strong></td><td>None</td><td><code>0.9036</code> / <code>0.8790</code></td><td><code>0.4639</code></td><td><code>0.8341</code></td><td><code>0.7431</code></td></tr>
+      <tr><td><strong>N1 (Obs Only)</strong></td><td><code>psfWidth_r</code>, <code>snr_r</code></td><td><code>0.9025</code> / <code>0.8770</code></td><td><strong><code>0.4788</code></strong></td><td><code>0.8111</code></td><td><strong><code>0.7532</code></strong></td></tr>
+      <tr><td><strong>N2 (+ Phot &amp; z)</strong></td><td><code>+ modelMag_r, specz</code></td><td><code>0.8556</code> / <code>0.8206</code></td><td><code>0.4266</code></td><td><code>0.7899</code></td><td><code>0.6889</code></td></tr>
+      <tr><td><strong>N3 (Maximal)</strong></td><td><code>+ petroRad_r</code></td><td><strong><code>0.8504</code></strong> / <code>0.8159</code></td><td><strong><code>0.4253</code></strong></td><td><strong><code>0.7668</code></strong></td><td><code>0.6832</code></td></tr>
+    </tbody>
+  </table>
+  <p>Similarly, testing Goodfire's "Already Clean" hypothesis under strict Discovery&rarr;Confirm pole validation against a hierarchy of null models proves that apparent ~90&ndash;98% single-pole cleanliness is an emergent consequence of <strong>low-rank variance anisotropy</strong> (96.5% of variance inside 16 dimensions), not an axis-aligned privileged basis:</p>
+  <table>
+    <thead>
+      <tr><th>Representation / Null Model</th><th>True LeJEPA (384D) Confirm &ge; 0.65</th><th>Zoobot-S (768D) Confirm &ge; 0.65</th><th>Mechanistic Interpretation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Native Neurons</strong></td><td><code>87.4%</code></td><td><code>98.2%</code></td><td>Observed single-pole coherence on locked confirm split</td></tr>
+      <tr><td><strong>Haar-Random Orthogonal Rotation</strong></td><td><code>87.2%</code></td><td><code>98.0%</code></td><td>Arbitrary basis matches native pole cleanliness</td></tr>
+      <tr><td><strong>Synthetic LowRank-16 Gaussian Null</strong></td><td><strong><code>86.3%</code></strong></td><td><strong><code>97.9%</code></strong></td><td>16D core + isotropic Gaussian noise reproduces ~99% of clean poles</td></tr>
+      <tr><td><strong>PCA-Whitened + Rotated</strong></td><td><strong><code>0.8%</code></strong></td><td><strong><code>1.5%</code></strong></td><td>Destroying variance anisotropy collapses pole cleanliness completely</td></tr>
+      <tr><td><strong>Label-Permuted Chance</strong></td><td><code>8.2%</code></td><td><code>18.7%</code></td><td>Finite-sample chance floor</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="sec-10-4"><span class="sec-num">10.4</span>Live Mid-Layer (<code>b6</code>) Causal Necessity &amp; Double Dissociation (P10.11&ndash;P10.12)</h3>
+  <p>Fitting a dedicated <strong>token-level PCA basis</strong> on <code>blocks[6]</code> patch tokens of <code>c4_lejepa_d4</code> and intervening live before running frozen <code>blocks[7..10]</code> forward proves that downstream transformer computation causally relies on the 16D subspace: clean <code>b6</code> achieves <strong><code>0.9240</code></strong> 6-target AUC; ablating a random rank-16 subspace drops it by only <code>&minus;0.0107</code> (<code>0.9133</code>); keeping <em>only</em> <code>Core16</code> retains <code>0.8557</code> (<code>Keep Core32 = 0.903</code>); whereas <strong>ablating <code>Core16</code> collapses output AUC to <code>0.7081</code> (<code>&minus;0.2159</code>, a 20&times; larger drop)</strong>. Swapping <code>b6 Core16</code> between real galaxy pairs transfers the Donor's morphology (<code>r = 0.602</code> vs. Recipient <code>0.232</code>), while swapping all 368 residual dimensions leaves the Recipient's morphology intact (<code>r = 0.640</code> vs. Donor <code>0.215</code>).</p>
+
+  <h3 id="sec-10-5"><span class="sec-num">10.5</span>Are Observational Artefacts Individual 1D Directions? (Phase 7D Geometry)</h3>
+  <p>Across 6 physically distinct SDSS artefacts injected onto 80 clean real galaxies (Phase 7D), <strong>macro-artefacts form clean 1D displacement vectors</strong> (&Delta;z = <em>f</em>(<em>x</em> + art) &minus; <em>f</em>(<em>x</em>)) in True LeJEPA, whereas micro-artefacts are suppressed; by contrast, natural-image DINOv2 turns 5 of 6 artefacts into razor-sharp separate 1D directions:</p>
+  <table>
+    <thead>
+      <tr><th>Artefact Type</th><th>True LeJEPA (1vR AUC / Within-Cos / Shift)</th><th>Zoobot-S (AUC / Within-Cos)</th><th>DINOv2 (AUC / Within-Cos)</th><th>Geometric Structure in LeJEPA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Optical Ghost</strong></td><td><code>0.984</code> / <strong><code>+0.73</code></strong> / <code>51.8%</code></td><td><code>1.000</code> / <strong><code>+0.71</code></strong></td><td><code>1.000</code> / <strong><code>+0.66</code></strong></td><td>Strongest clean 1D direction</td></tr>
+      <tr><td><strong>Bright Star (+ Spikes)</strong></td><td><code>0.916</code> / <strong><code>+0.63</code></strong> / <code>8.5%</code></td><td><code>0.992</code> / <strong><code>+0.61</code></strong></td><td><code>1.000</code> / <strong><code>+0.73</code></strong></td><td>Clean 1D direction (<code>cos = +0.76</code> w/ ghost)</td></tr>
+      <tr><td><strong>CCD Bleed Column</strong></td><td><code>0.951</code> / <code>+0.38</code> / <code>7.9%</code></td><td><code>0.993</code> / <code>+0.37</code></td><td><code>1.000</code> / <strong><code>+0.63</code></strong></td><td>Moderate 1D direction (orthogonal to star/ghost, <code>+0.15</code>)</td></tr>
+      <tr><td><strong>Satellite Trail</strong></td><td><code>0.894</code> / <code>+0.16</code> / <code>12.7%</code></td><td><code>0.992</code> / <strong><code>+0.46</code></strong></td><td><code>1.000</code> / <strong><code>+0.64</code></strong></td><td>Multi-angle / multi-band cone (not 1D)</td></tr>
+      <tr><td><strong>Cosmic Ray</strong></td><td><code>0.776</code> / <code>+0.12</code> / <strong><code>0.26%</code></strong></td><td><code>0.845</code> / <code>+0.07</code></td><td><code>0.952</code> / <code>+0.15</code></td><td>Practically invariant (<code>0.26%</code> shift)</td></tr>
+      <tr><td><strong>Dead Column</strong></td><td><code>0.777</code> / <code>+0.09</code> / <code>7.4%</code></td><td><code>0.903</code> / <code>+0.30</code></td><td><code>1.000</code> / <strong><code>+0.58</code></strong></td><td>Weakly opposite to extra-flux artefacts (<code>&minus;0.49</code> vs. ghost)</td></tr>
+    </tbody>
+  </table>
 
   <!-- SECTION 11 -->
   <h2 id="sec-11"><span class="sec-num">11.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
@@ -1851,6 +1940,36 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById("rot3dReset").addEventListener("click", () => { yaw = -0.75; pitch = 0.42; draw3D(); });
     draw3D();
   })();
+
+  // WIDGET 11: Phase 10 Spectral Information Tomography (7 PCA Bands)
+  const p10ModelEl = document.getElementById("p10Model");
+  const p10ModeEl = document.getElementById("p10Mode");
+  function drawP10() {
+    if (!DATA.phase10_tomo) return;
+    const rows = DATA.phase10_tomo[p10ModelEl.value][p10ModeEl.value] || [];
+    const labels = rows.map(r => r.band.replace(/^b\d+_/, "").replace("_", "–"));
+    const series = [
+      { label: "Common Morph (AUC)", color: "#0072B2", vals: rows.map(r => r.common_auc), width: 2.8, r: 4.2 },
+      { label: "Rare Morph (AUC)", color: "#009E73", vals: rows.map(r => r.rare_auc), width: 2.2, r: 3.6 },
+      { label: "Merger (AUC)", color: "#D55E00", vals: rows.map(r => r.merger_auc), width: 2.2, dash: "5,3", r: 3.6 },
+      { label: "PetroSuspect (AUC)", color: "#CC79A7", vals: rows.map(r => r.petro_suspect_auc), width: 2.0, dash: "3,2", r: 3.4 },
+      { label: "expAB_r (R²)", color: "#E69F00", vals: rows.map(r => Math.max(0, r.expAB_r)), width: 1.9, r: 3.2 },
+      { label: "SNR_r (R²)", color: "#555555", vals: rows.map(r => Math.max(0, r.snr_r)), width: 1.8, dash: "2,2", r: 3.0 }
+    ];
+    renderLineChart(document.getElementById("p10Svg"), document.getElementById("p10Tip"), {
+      xs: rows.map((_, i) => i),
+      xLabels: labels,
+      series,
+      refLines: [],
+      yMin: 0.0,
+      yMax: 1.0,
+      yTitle: "Score (AUC or R²)",
+      xTitle: p10ModeEl.value === "independent_bands" ? "Independent PCA Band" : "Cumulative Spectrum (1..k)"
+    });
+  }
+  p10ModelEl.addEventListener("change", drawP10);
+  p10ModeEl.addEventListener("change", drawP10);
+  drawP10();
 })();
 </script>
 </body>
