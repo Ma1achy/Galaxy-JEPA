@@ -157,6 +157,7 @@ def _build_payload() -> dict:
     p7 = _load("phase7_platos_key.json")
     dec = _load("phase7_decals_referee.json")
     dirs = _load("phase7_directions_and_shapes.json")
+    p9 = _load("phase9_subspace.json")
 
     return {
         "trajectories": trajectories,
@@ -174,6 +175,7 @@ def _build_payload() -> dict:
         },
         "decals": dec,
         "directions": dirs,
+        "phase9_sweep": p9["pillar12_rank_sweep"]["pair_sweeps"],
     }
 
 
@@ -532,7 +534,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–7 Complete &middot; 8 Explorers</span>
+    <span class="badge">Phases 1–9 &middot; 9 Explorers &middot; 14 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -569,7 +571,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <li class="toc-sub"><a href="#sec-7-2">7.2 Interactive 2D Manifold</a></li>
     <li class="toc-sub"><a href="#sec-7-3">7.3 Interactive 1D Axis Shapes</a></li>
     <li class="toc-sub"><a href="#sec-7-4">7.4 Cosine Circuit Web</a></li>
-    <li><a href="#sec-8">8. Conclusion &amp; Phase 8 Scale-Up</a></li>
+    <li><a href="#sec-8">8. "Already Clean" &amp; Artefact Clusters</a></li>
+    <li class="toc-sub"><a href="#sec-8-1">8.1 Goodfire Clean-Basis Audit</a></li>
+    <li class="toc-sub"><a href="#sec-8-2">8.2 Observational Artefacts</a></li>
+    <li><a href="#sec-9">9. Phase 9: The 16D Platonic Subspace</a></li>
+    <li class="toc-sub"><a href="#sec-9-1">9.1 Interactive Rank Sweep</a></li>
+    <li><a href="#sec-10">10. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
 
@@ -1060,8 +1067,62 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- SECTION 8 -->
-  <h2 id="sec-8"><span class="sec-num">8.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
+  <!-- SECTION 8: PHASE 7C ALREADY CLEAN & PHASE 7D ARTEFACT CLUSTERS -->
+  <h2 id="sec-8"><span class="sec-num">8.</span>Are Galaxy Networks "Already Clean" &amp; Do Artefacts Cluster? (Phases 7C &amp; 7D)</h2>
+  <div class="tldr">
+    <strong class="tldr-tag">Plain-English TL;DR</strong>
+    <strong>1. Goodfire's "Already Clean" hypothesis (Phase 7C):</strong> Native neurons <em>do</em> beat our trained TopK SAEs head-to-head on single-unit morphology readout (<code>0.838</code> vs <code>0.808</code> in LeJEPA), and <code>97.9%–100%</code> of neuron poles have a coherent primary job (AUC &ge; 0.65). <strong>The twist:</strong> a Haar-random orthogonal rotation of the exact same space <em>also</em> gives <code>98.0%–99.9%</code> coherent poles! Why? Because the galaxy manifold is so low-rank (~16D) that almost any random vector projects onto it. Only ConvNeXt channels (<code>+0.014</code>) and LeJEPA's final GELU MLP (<code>b11_mlp +0.010</code>) show a modest genuine privileged basis.<br/>
+    <strong>2. Observational artefacts (Phase 7D):</strong> On real SDSS cutouts, LeJEPA clusters <code>star_or_artifact</code> <strong>71.8&times;</strong> above base rate (<code>0.9037</code> AUC) and <code>petrorad_suspect</code> at <code>0.9742</code> AUC. Under controlled injection of 6 artefact types (bright star + spikes, satellite trail, cosmic ray, optical ghost, CCD bleed column, dead column), <strong>DINOv2</strong> isolates every artefact into tight islands (<code>89.6%</code> 7-way acc), whereas <strong>True LeJEPA</strong> suppresses micro-artefacts (cosmic rays, dead columns) while tightly clustering macro-artefacts (<code>optical_ghost 0.73</code>, <code>bright_star 0.63</code>).
+  </div>
+
+  <h3 id="sec-8-1"><span class="sec-num">8.1</span>Testing "Neural Networks Are Already Clean" Across 9 Models, SAEs &amp; ViT MLPs</h3>
+  <figure>
+    <img src="../../assets/exp_v1/fig11_already_clean_audit.png" alt="Phase 7C Already Clean audit across 9 galaxy models, SAEs, ViT GELU MLPs, and causal pole ablations" />
+    <figcaption><strong>Figure 11.</strong> <em>Testing Cammarata's "Neural Networks Are Already Clean" (Goodfire, Oct 2026) on 9 galaxy models:</em> <strong>(A)</strong> Best single native neuron vs. Haar-random orthogonal rotation vs. full linear probe. <strong>(B)</strong> Coherent-pole rate (AUC &ge; 0.65): native poles match random rotations (98–100%) due to low-rank manifold geometry. <strong>(C)</strong> Native neurons beat trained DD TopK SAEs (<code>b11_x8</code>, <code>b11_x16</code>) head-to-head; <code>b11</code> GELU MLP hidden units (1,536-D) show a genuine <code>+0.010</code> privileged-basis lift. <strong>(D)</strong> Causal top-3 pole clamping ("Santa test") barely shifts continuous galaxy traits because morphology is redundantly distributed across the 16D subspace.</figcaption>
+  </figure>
+
+  <h3 id="sec-8-2"><span class="sec-num">8.2</span>Observational Artefact Clustering &amp; Displacement Geometry</h3>
+  <figure>
+    <img src="../../assets/exp_v1/fig12_artefact_clusters.png" alt="Phase 7D observational artefact clustering across 6 models and 6 injected artefact types" />
+    <figcaption><strong>Figure 12.</strong> <em>Observational artefact clustering (Phase 7D):</em> Top: clean real SDSS galaxy + 6 physically distinct injected artefacts. Bottom-left: 2D PCA of <code>c4_lejepa_d4</code> displacement vectors &Delta;z showing distinct islands for optical ghosts, CCD bleed columns, and bright stars. Bottom-middle: 7-way accuracy, raw 10-NN purity, and &Delta;z silhouette across 6 models (DINOv2 highest at 89.6% / 74.7%; LeJEPA most invariant in raw 10-NN at 18.1%). Bottom-right: within-type &Delta;z directional coherence heatmap.</figcaption>
+  </figure>
+
+  <!-- SECTION 9: PHASE 9 16D PLATONIC SUBSPACE -->
+  <h2 id="sec-9"><span class="sec-num">9.</span>Phase 9: The 16-Dimensional Platonic Galaxy Subspace</h2>
+  <div class="tldr">
+    <strong class="tldr-tag">Plain-English TL;DR</strong>
+    Why did compressing to 16 dimensions boost cross-model transfer? Our full <code>k = 1..384</code> rank sweep reveals that <strong>every</strong> Procrustes transfer pair out of True LeJEPA peaks sharply at <strong>k = 12&ndash;14</strong> (<code>+0.072</code> to <code>+0.092</code> AUC over full 384D!), matching its measured intrinsic dimensionality (<code>erank = 12.3</code>, TwoNN ID = <code>8.9</code>; top 16D hold <strong>96.5% of variance</strong> and <strong>93.8% of 10-nearest neighbours</strong>). Replacing orthogonal Procrustes with Ridge regression removes the high-<i>k</i> drop &mdash; separating the <em>physical low-rank core</em> from <em>orthogonal conditioning</em>. Decomposing <code>z = z_shared(16D) + z_residual</code> shows that in Zoobot, 16D beats full 768D on both common and rare morphology while pipeline flags (<code>petrorad_suspect</code>) live in the 752D residual; in LeJEPA, <code>mergers</code> carry extra signal in the 368D residual. Finally, across training (<code>ep 0.5 &rarr; 4.0</code>), the 16D subspace locks in by <strong>Epoch 2.0 (95.7% overlap)</strong> while unsupervised CKA with supervised Zoobot climbs monotonically from <code>0.235 &rarr; 0.331</code>.
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig13_phase9_platonic_subspace.png" alt="Phase 9 16-dimensional Platonic galaxy subspace rank sweep, residual decomposition, CCA basis, and training evolution" />
+    <figcaption><strong>Figure 13.</strong> <em>Phase 9 &mdash; The 16D Platonic Galaxy Subspace:</em> <strong>(A)</strong> Full rank sweep (<code>k = 1..384</code>): Procrustes transfer out of True LeJEPA peaks at <code>k = 12&ndash;14</code> across Zoobot-S, DINOv2, and MoCo-v3, while Ridge alignment rises monotonically. <strong>(B)</strong> Residual decomposition (<code>z = z_shared(16D) + z_residual</code>) across common morphology, rare anomalies, and pipeline flags. <strong>(C)</strong> Top 16 CCA canonical correlations between unlabelled LeJEPA and supervised Zoobot-S (<code>&rho; = 0.954, 0.928, 0.890</code>: inclination, size/mag, SNR &amp; spiral structure) + TwoNN intrinsic dimensionality. <strong>(D)</strong> Training-time principal-angle convergence of the 16D subspace (95.7% locked by Epoch 2.0) alongside rising unsupervised alignment with Zoobot-S.</figcaption>
+  </figure>
+
+  <!-- INTERACTIVE WIDGET 9: PHASE 9 RANK SWEEP -->
+  <div class="widget" id="sec-9-1">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 9 &mdash; Phase 9 Subspace Rank Sweep (k = 1 &rarr; 384)</div>
+        <div class="widget-sub">Hover any rank k to compare zero-shot Procrustes transfer, native compressed AUC, and Ridge-regularised control across model pairs.</div>
+      </div>
+      <div class="controls">
+        <select id="p9Pair">
+          <option value="c4_lejepa_d4_to_zoobot_convnext_small">LeJEPA &rarr; Zoobot-S (peak k=14)</option>
+          <option value="c4_lejepa_d4_to_dinov2_vits14">LeJEPA &rarr; DINOv2 (peak k=13)</option>
+          <option value="c4_lejepa_d4_to_c2_moco_d4">LeJEPA &rarr; MoCo-v3 (peak k=12)</option>
+          <option value="zoobot_convnext_small_to_c4_lejepa_d4">Zoobot-S &rarr; LeJEPA (+ Ridge control)</option>
+        </select>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="p9Svg" viewBox="0 0 820 310" width="100%"></svg>
+      <div class="tooltip" id="p9Tip"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 10 -->
+  <h2 id="sec-10"><span class="sec-num">10.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
   <p>Across Phases 1&ndash;7, the <code>exp_v1</code> programme establishes that a label-free Vision Transformer trained with multi-view invariance and SIGReg (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps matches a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminates sky-token dilution and band-misregistration artefacts completely (<code>S1 = 0/5</code>), requires 40&times; fewer labels than I-JEPA or MAE, sees past shallow SDSS volunteer uncertainty into deeper DECaLS structure (0.843 AUC on uncertain edge-on discs), and shares a low-rank (~16-D) <strong>Platonic morphology subspace</strong> with supervised Zoobot that supports 88% causal mid-layer activation patching into frozen upper ViT layers.</p>
   <p><strong>Phase 8 (Active):</strong> A 3&times; longer-horizon scaled-up True LeJEPA run (<code>d1_lejepa_12ep</code>, 12.0 epochs / 303,600 steps, probing every 1.0 epoch via <code>artifacts/exp_phase8_lejepa_scale.py</code>) is now training on <code>pretrain_v2</code> to test whether label-free True LeJEPA breaks past the 0.8807 Supervised ViT-S/16 ceiling and closes the remaining 0.022 gap to supervised Zoobot ConvNeXt-Small.</p>
 </article>
@@ -1585,6 +1646,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById("ringDetail").innerHTML = `<div style="font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:6px;">${dObj.label} (AUC ${dObj.auc})</div><div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Strongest cosine couplings in True LeJEPA's 384-D space (green = aligned, red = anti-aligned):</div>${rows}`;
   }
   selectRing("featured");
+
+  // WIDGET 9: Phase 9 Subspace Rank Sweep (k = 1..384)
+  const p9PairEl = document.getElementById("p9Pair");
+  function drawP9() {
+    const rows = DATA.phase9_sweep[p9PairEl.value] || [];
+    // Sample a clean 22-point subset across k=1..384 so hover columns stay crisp
+    const pick = new Set([1, 2, 3, 4, 6, 8, 10, 12, 13, 14, 16, 20, 24, 32, 48, 64, 80, 96, 128, 192, 256, 384]);
+    const sub = rows.filter(r => pick.has(r.k));
+    const series = [
+      { label: "Procrustes Transfer", color: "#0072B2", vals: sub.map(r => r.procrustes_xfer_auc), width: 2.8, r: 4.0 },
+      { label: "Native Compressed", color: "#555555", vals: sub.map(r => r.native_auc), width: 1.9, dash: "5,3", r: 3.0 }
+    ];
+    if (sub[0] && sub[0].ridge_xfer_auc !== undefined) {
+      series.push({ label: "Ridge Control", color: "#009E73", vals: sub.map(r => r.ridge_xfer_auc), width: 2.2, dash: "3,2", r: 3.2 });
+    }
+    const allV = series.flatMap(s => s.vals);
+    renderLineChart(document.getElementById("p9Svg"), document.getElementById("p9Tip"), {
+      xs: sub.map(r => r.k),
+      xLabels: sub.map(r => String(r.k)),
+      series,
+      refLines: [],
+      yMin: Math.max(0.40, Math.min(...allV) - 0.03),
+      yMax: Math.min(1.00, Math.max(...allV) + 0.03),
+      yTitle: "8-Target ROC-AUC",
+      xTitle: "Subspace Rank k"
+    });
+  }
+  p9PairEl.addEventListener("change", drawP9);
+  drawP9();
 })();
 </script>
 </body>

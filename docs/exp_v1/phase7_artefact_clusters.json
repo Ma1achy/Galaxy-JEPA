@@ -1,0 +1,759 @@
+{
+  "meta": {
+    "n_clean_galaxies_injected": 80,
+    "artefact_types": [
+      "clean",
+      "bright_star",
+      "satellite_trail",
+      "cosmic_ray",
+      "optical_ghost",
+      "bleed_column",
+      "dead_column"
+    ],
+    "elapsed_seconds": 313.6
+  },
+  "part1_real_sdss_artefacts": {
+    "c4_lejepa_d4": {
+      "star_or_artifact_03": {
+        "n_test_pos": 92,
+        "base_rate": 0.00264,
+        "linear_auc": 0.9037,
+        "knn20_pos_rate": 0.1897,
+        "knn20_enrichment_x": 71.8,
+        "intra_cos_mean": 0.5647,
+        "random_cos_mean": 0.4787,
+        "cos_excess": 0.086
+      },
+      "petrorad_suspect": {
+        "n_test_pos": 332,
+        "base_rate": 0.00953,
+        "linear_auc": 0.9742,
+        "knn20_pos_rate": 0.2798,
+        "knn20_enrichment_x": 29.35,
+        "intra_cos_mean": 0.6529,
+        "random_cos_mean": 0.4787,
+        "cos_excess": 0.1742
+      }
+    },
+    "c2_moco_d4": {
+      "star_or_artifact_03": {
+        "n_test_pos": 92,
+        "base_rate": 0.00264,
+        "linear_auc": 0.8876,
+        "knn20_pos_rate": 0.1288,
+        "knn20_enrichment_x": 48.76,
+        "intra_cos_mean": 0.646,
+        "random_cos_mean": 0.7523,
+        "cos_excess": -0.1063
+      },
+      "petrorad_suspect": {
+        "n_test_pos": 332,
+        "base_rate": 0.00953,
+        "linear_auc": 0.9736,
+        "knn20_pos_rate": 0.2839,
+        "knn20_enrichment_x": 29.78,
+        "intra_cos_mean": 0.767,
+        "random_cos_mean": 0.7523,
+        "cos_excess": 0.0147
+      }
+    },
+    "b1_beta0": {
+      "star_or_artifact_03": {
+        "n_test_pos": 92,
+        "base_rate": 0.00264,
+        "linear_auc": 0.7796,
+        "knn20_pos_rate": 0.0793,
+        "knn20_enrichment_x": 30.04,
+        "intra_cos_mean": 0.65,
+        "random_cos_mean": 0.737,
+        "cos_excess": -0.087
+      },
+      "petrorad_suspect": {
+        "n_test_pos": 332,
+        "base_rate": 0.00953,
+        "linear_auc": 0.96,
+        "knn20_pos_rate": 0.2744,
+        "knn20_enrichment_x": 28.79,
+        "intra_cos_mean": 0.7386,
+        "random_cos_mean": 0.737,
+        "cos_excess": 0.0016
+      }
+    },
+    "c1_ijepa_d4": {
+      "star_or_artifact_03": {
+        "n_test_pos": 92,
+        "base_rate": 0.00264,
+        "linear_auc": 0.8789,
+        "knn20_pos_rate": 0.0864,
+        "knn20_enrichment_x": 32.71,
+        "intra_cos_mean": 0.6529,
+        "random_cos_mean": 0.735,
+        "cos_excess": -0.0821
+      },
+      "petrorad_suspect": {
+        "n_test_pos": 332,
+        "base_rate": 0.00953,
+        "linear_auc": 0.9545,
+        "knn20_pos_rate": 0.2794,
+        "knn20_enrichment_x": 29.31,
+        "intra_cos_mean": 0.7448,
+        "random_cos_mean": 0.735,
+        "cos_excess": 0.0098
+      }
+    },
+    "c3_mae_d4": {
+      "star_or_artifact_03": {
+        "n_test_pos": 92,
+        "base_rate": 0.00264,
+        "linear_auc": 0.8015,
+        "knn20_pos_rate": 0.0783,
+        "knn20_enrichment_x": 29.63,
+        "intra_cos_mean": 0.9331,
+        "random_cos_mean": 0.9853,
+        "cos_excess": -0.0523
+      },
+      "petrorad_suspect": {
+        "n_test_pos": 332,
+        "base_rate": 0.00953,
+        "linear_auc": 0.935,
+        "knn20_pos_rate": 0.2873,
+        "knn20_enrichment_x": 30.14,
+        "intra_cos_mean": 0.9568,
+        "random_cos_mean": 0.9853,
+        "cos_excess": -0.0285
+      }
+    }
+  },
+  "part1_c4_subclusters": {
+    "n_real_artefacts": 184,
+    "kmeans4_cosine_silhouette": 0.3049,
+    "clusters": [
+      {
+        "cluster": 0,
+        "count": 67,
+        "mean_a03": 0.478,
+        "mean_petroRad_r": 5.06,
+        "mean_modelMag_r": 17.06,
+        "top_ids": [
+          1237655499206754380,
+          1237648722293030959,
+          1237665532255469630,
+          1237670360328306797
+        ]
+      },
+      {
+        "cluster": 1,
+        "count": 54,
+        "mean_a03": 0.471,
+        "mean_petroRad_r": 7.14,
+        "mean_modelMag_r": 16.79,
+        "top_ids": [
+          1237661064411545675,
+          1237661950781620264,
+          1237665096858664968,
+          1237658423007838262
+        ]
+      },
+      {
+        "cluster": 2,
+        "count": 42,
+        "mean_a03": 0.499,
+        "mean_petroRad_r": 4.89,
+        "mean_modelMag_r": 17.0,
+        "top_ids": [
+          1237663547433156881,
+          1237667429564547079,
+          1237651736835391505,
+          1237655497595551756
+        ]
+      },
+      {
+        "cluster": 3,
+        "count": 21,
+        "mean_a03": 0.451,
+        "mean_petroRad_r": 15.08,
+        "mean_modelMag_r": 15.76,
+        "top_ids": [
+          1237662236937945144,
+          1237667444044791888,
+          1237661850387546145,
+          1237668337393598510
+        ]
+      }
+    ]
+  },
+  "part2_controlled_injection": {
+    "c4_lejepa_d4": {
+      "raw_cosine_silhouette": -0.0611,
+      "raw_knn10_purity": 0.1811,
+      "raw_knn10_purity_per_type": {
+        "clean": 0.1175,
+        "bright_star": 0.1187,
+        "satellite_trail": 0.1013,
+        "cosmic_ray": 0.1138,
+        "optical_ghost": 0.5863,
+        "bleed_column": 0.1,
+        "dead_column": 0.13
+      },
+      "linear_7way_acc": 0.55,
+      "linear_ovr_auc": {
+        "clean": 0.7863,
+        "bright_star": 0.9158,
+        "satellite_trail": 0.8936,
+        "cosmic_ray": 0.7757,
+        "optical_ghost": 0.9841,
+        "bleed_column": 0.9514,
+        "dead_column": 0.7765
+      },
+      "delta_cosine_silhouette": 0.0849,
+      "delta_within_cos": {
+        "bright_star": 0.6332,
+        "satellite_trail": 0.1618,
+        "cosmic_ray": 0.12,
+        "optical_ghost": 0.7309,
+        "bleed_column": 0.3759,
+        "dead_column": 0.0881
+      },
+      "delta_rel_norm": {
+        "bright_star": 0.0846,
+        "satellite_trail": 0.1273,
+        "cosmic_ray": 0.0026,
+        "optical_ghost": 0.5182,
+        "bleed_column": 0.0788,
+        "dead_column": 0.0743
+      },
+      "delta_mean_dir_cosine": {
+        "bright_star": {
+          "bright_star": 1.0,
+          "satellite_trail": 0.4691,
+          "cosmic_ray": 0.7584,
+          "optical_ghost": 0.7601,
+          "bleed_column": 0.1502,
+          "dead_column": -0.2463
+        },
+        "satellite_trail": {
+          "bright_star": 0.4691,
+          "satellite_trail": 1.0,
+          "cosmic_ray": 0.462,
+          "optical_ghost": 0.3718,
+          "bleed_column": 0.4846,
+          "dead_column": -0.0747
+        },
+        "cosmic_ray": {
+          "bright_star": 0.7584,
+          "satellite_trail": 0.462,
+          "cosmic_ray": 1.0,
+          "optical_ghost": 0.3756,
+          "bleed_column": 0.1238,
+          "dead_column": 0.1533
+        },
+        "optical_ghost": {
+          "bright_star": 0.7601,
+          "satellite_trail": 0.3718,
+          "cosmic_ray": 0.3756,
+          "optical_ghost": 1.0,
+          "bleed_column": 0.1553,
+          "dead_column": -0.4905
+        },
+        "bleed_column": {
+          "bright_star": 0.1502,
+          "satellite_trail": 0.4846,
+          "cosmic_ray": 0.1238,
+          "optical_ghost": 0.1553,
+          "bleed_column": 1.0,
+          "dead_column": -0.1729
+        },
+        "dead_column": {
+          "bright_star": -0.2463,
+          "satellite_trail": -0.0747,
+          "cosmic_ray": 0.1533,
+          "optical_ghost": -0.4905,
+          "bleed_column": -0.1729,
+          "dead_column": 1.0
+        }
+      }
+    },
+    "c2_moco_d4": {
+      "raw_cosine_silhouette": -0.0918,
+      "raw_knn10_purity": 0.4279,
+      "raw_knn10_purity_per_type": {
+        "clean": 0.2325,
+        "bright_star": 0.5387,
+        "satellite_trail": 0.5938,
+        "cosmic_ray": 0.2313,
+        "optical_ghost": 0.7788,
+        "bleed_column": 0.39,
+        "dead_column": 0.23
+      },
+      "linear_7way_acc": 0.5607,
+      "linear_ovr_auc": {
+        "clean": 0.7982,
+        "bright_star": 0.9553,
+        "satellite_trail": 0.9196,
+        "cosmic_ray": 0.7948,
+        "optical_ghost": 0.9977,
+        "bleed_column": 0.9278,
+        "dead_column": 0.7845
+      },
+      "delta_cosine_silhouette": -0.0499,
+      "delta_within_cos": {
+        "bright_star": 0.4636,
+        "satellite_trail": 0.0984,
+        "cosmic_ray": 0.1704,
+        "optical_ghost": 0.5105,
+        "bleed_column": 0.3675,
+        "dead_column": 0.0323
+      },
+      "delta_rel_norm": {
+        "bright_star": 0.2467,
+        "satellite_trail": 0.2507,
+        "cosmic_ray": 0.0038,
+        "optical_ghost": 0.5527,
+        "bleed_column": 0.2058,
+        "dead_column": 0.0233
+      },
+      "delta_mean_dir_cosine": {
+        "bright_star": {
+          "bright_star": 1.0,
+          "satellite_trail": 0.8845,
+          "cosmic_ray": 0.8733,
+          "optical_ghost": 0.924,
+          "bleed_column": 0.8959,
+          "dead_column": 0.0832
+        },
+        "satellite_trail": {
+          "bright_star": 0.8845,
+          "satellite_trail": 1.0,
+          "cosmic_ray": 0.6691,
+          "optical_ghost": 0.8166,
+          "bleed_column": 0.8693,
+          "dead_column": 0.0562
+        },
+        "cosmic_ray": {
+          "bright_star": 0.8733,
+          "satellite_trail": 0.6691,
+          "cosmic_ray": 1.0,
+          "optical_ghost": 0.8306,
+          "bleed_column": 0.6998,
+          "dead_column": 0.2547
+        },
+        "optical_ghost": {
+          "bright_star": 0.924,
+          "satellite_trail": 0.8166,
+          "cosmic_ray": 0.8306,
+          "optical_ghost": 1.0,
+          "bleed_column": 0.8002,
+          "dead_column": -0.1061
+        },
+        "bleed_column": {
+          "bright_star": 0.8959,
+          "satellite_trail": 0.8693,
+          "cosmic_ray": 0.6998,
+          "optical_ghost": 0.8002,
+          "bleed_column": 1.0,
+          "dead_column": 0.1677
+        },
+        "dead_column": {
+          "bright_star": 0.0832,
+          "satellite_trail": 0.0562,
+          "cosmic_ray": 0.2547,
+          "optical_ghost": -0.1061,
+          "bleed_column": 0.1677,
+          "dead_column": 1.0
+        }
+      }
+    },
+    "b1_beta0": {
+      "raw_cosine_silhouette": 0.0363,
+      "raw_knn10_purity": 0.5471,
+      "raw_knn10_purity_per_type": {
+        "clean": 0.2412,
+        "bright_star": 0.6663,
+        "satellite_trail": 0.8237,
+        "cosmic_ray": 0.2462,
+        "optical_ghost": 0.865,
+        "bleed_column": 0.7712,
+        "dead_column": 0.2162
+      },
+      "linear_7way_acc": 0.6964,
+      "linear_ovr_auc": {
+        "clean": 0.8373,
+        "bright_star": 0.9944,
+        "satellite_trail": 0.9991,
+        "cosmic_ray": 0.8427,
+        "optical_ghost": 0.9991,
+        "bleed_column": 0.9992,
+        "dead_column": 0.8499
+      },
+      "delta_cosine_silhouette": 0.2639,
+      "delta_within_cos": {
+        "bright_star": 0.7342,
+        "satellite_trail": 0.3316,
+        "cosmic_ray": 0.3147,
+        "optical_ghost": 0.751,
+        "bleed_column": 0.7679,
+        "dead_column": 0.1017
+      },
+      "delta_rel_norm": {
+        "bright_star": 0.2235,
+        "satellite_trail": 0.6144,
+        "cosmic_ray": 0.0039,
+        "optical_ghost": 0.4944,
+        "bleed_column": 0.2967,
+        "dead_column": 0.0374
+      },
+      "delta_mean_dir_cosine": {
+        "bright_star": {
+          "bright_star": 1.0,
+          "satellite_trail": 0.6384,
+          "cosmic_ray": 0.121,
+          "optical_ghost": 0.685,
+          "bleed_column": 0.5971,
+          "dead_column": -0.3387
+        },
+        "satellite_trail": {
+          "bright_star": 0.6384,
+          "satellite_trail": 1.0,
+          "cosmic_ray": 0.2847,
+          "optical_ghost": 0.4456,
+          "bleed_column": 0.4799,
+          "dead_column": -0.2747
+        },
+        "cosmic_ray": {
+          "bright_star": 0.121,
+          "satellite_trail": 0.2847,
+          "cosmic_ray": 1.0,
+          "optical_ghost": -0.1021,
+          "bleed_column": -0.2453,
+          "dead_column": -0.3074
+        },
+        "optical_ghost": {
+          "bright_star": 0.685,
+          "satellite_trail": 0.4456,
+          "cosmic_ray": -0.1021,
+          "optical_ghost": 1.0,
+          "bleed_column": 0.4921,
+          "dead_column": -0.4171
+        },
+        "bleed_column": {
+          "bright_star": 0.5971,
+          "satellite_trail": 0.4799,
+          "cosmic_ray": -0.2453,
+          "optical_ghost": 0.4921,
+          "bleed_column": 1.0,
+          "dead_column": -0.0841
+        },
+        "dead_column": {
+          "bright_star": -0.3387,
+          "satellite_trail": -0.2747,
+          "cosmic_ray": -0.3074,
+          "optical_ghost": -0.4171,
+          "bleed_column": -0.0841,
+          "dead_column": 1.0
+        }
+      }
+    },
+    "c3_mae_d4": {
+      "raw_cosine_silhouette": -0.0761,
+      "raw_knn10_purity": 0.4143,
+      "raw_knn10_purity_per_type": {
+        "clean": 0.23,
+        "bright_star": 0.36,
+        "satellite_trail": 0.4788,
+        "cosmic_ray": 0.2487,
+        "optical_ghost": 0.8225,
+        "bleed_column": 0.545,
+        "dead_column": 0.215
+      },
+      "linear_7way_acc": 0.6571,
+      "linear_ovr_auc": {
+        "clean": 0.8216,
+        "bright_star": 0.9581,
+        "satellite_trail": 0.9783,
+        "cosmic_ray": 0.8219,
+        "optical_ghost": 0.9938,
+        "bleed_column": 0.9977,
+        "dead_column": 0.8269
+      },
+      "delta_cosine_silhouette": 0.1325,
+      "delta_within_cos": {
+        "bright_star": 0.4589,
+        "satellite_trail": 0.611,
+        "cosmic_ray": 0.2732,
+        "optical_ghost": 0.6979,
+        "bleed_column": 0.4717,
+        "dead_column": 0.1211
+      },
+      "delta_rel_norm": {
+        "bright_star": 0.0684,
+        "satellite_trail": 0.0785,
+        "cosmic_ray": 0.005,
+        "optical_ghost": 0.1519,
+        "bleed_column": 0.0969,
+        "dead_column": 0.0092
+      },
+      "delta_mean_dir_cosine": {
+        "bright_star": {
+          "bright_star": 1.0,
+          "satellite_trail": 0.7975,
+          "cosmic_ray": 0.4271,
+          "optical_ghost": 0.6044,
+          "bleed_column": 0.5259,
+          "dead_column": -0.4706
+        },
+        "satellite_trail": {
+          "bright_star": 0.7975,
+          "satellite_trail": 1.0,
+          "cosmic_ray": 0.5314,
+          "optical_ghost": 0.3435,
+          "bleed_column": 0.7971,
+          "dead_column": -0.25
+        },
+        "cosmic_ray": {
+          "bright_star": 0.4271,
+          "satellite_trail": 0.5314,
+          "cosmic_ray": 1.0,
+          "optical_ghost": -0.3037,
+          "bleed_column": 0.415,
+          "dead_column": -0.5653
+        },
+        "optical_ghost": {
+          "bright_star": 0.6044,
+          "satellite_trail": 0.3435,
+          "cosmic_ray": -0.3037,
+          "optical_ghost": 1.0,
+          "bleed_column": 0.124,
+          "dead_column": -0.0642
+        },
+        "bleed_column": {
+          "bright_star": 0.5259,
+          "satellite_trail": 0.7971,
+          "cosmic_ray": 0.415,
+          "optical_ghost": 0.124,
+          "bleed_column": 1.0,
+          "dead_column": -0.0953
+        },
+        "dead_column": {
+          "bright_star": -0.4706,
+          "satellite_trail": -0.25,
+          "cosmic_ray": -0.5653,
+          "optical_ghost": -0.0642,
+          "bleed_column": -0.0953,
+          "dead_column": 1.0
+        }
+      }
+    },
+    "zoobot_convnext_small": {
+      "raw_cosine_silhouette": 0.1107,
+      "raw_knn10_purity": 0.4702,
+      "raw_knn10_purity_per_type": {
+        "clean": 0.2325,
+        "bright_star": 0.6162,
+        "satellite_trail": 0.5125,
+        "cosmic_ray": 0.2338,
+        "optical_ghost": 1.0,
+        "bleed_column": 0.44,
+        "dead_column": 0.2562
+      },
+      "linear_7way_acc": 0.7286,
+      "linear_ovr_auc": {
+        "clean": 0.8601,
+        "bright_star": 0.9916,
+        "satellite_trail": 0.9921,
+        "cosmic_ray": 0.8451,
+        "optical_ghost": 1.0,
+        "bleed_column": 0.9932,
+        "dead_column": 0.9031
+      },
+      "delta_cosine_silhouette": 0.1881,
+      "delta_within_cos": {
+        "bright_star": 0.606,
+        "satellite_trail": 0.4584,
+        "cosmic_ray": 0.071,
+        "optical_ghost": 0.7053,
+        "bleed_column": 0.3733,
+        "dead_column": 0.3025
+      },
+      "delta_rel_norm": {
+        "bright_star": 0.585,
+        "satellite_trail": 0.776,
+        "cosmic_ray": 0.0294,
+        "optical_ghost": 1.2972,
+        "bleed_column": 0.6863,
+        "dead_column": 0.2379
+      },
+      "delta_mean_dir_cosine": {
+        "bright_star": {
+          "bright_star": 1.0,
+          "satellite_trail": 0.5228,
+          "cosmic_ray": -0.0118,
+          "optical_ghost": 0.012,
+          "bleed_column": 0.6334,
+          "dead_column": 0.6987
+        },
+        "satellite_trail": {
+          "bright_star": 0.5228,
+          "satellite_trail": 1.0,
+          "cosmic_ray": 0.0346,
+          "optical_ghost": 0.1912,
+          "bleed_column": 0.7638,
+          "dead_column": 0.6029
+        },
+        "cosmic_ray": {
+          "bright_star": -0.0118,
+          "satellite_trail": 0.0346,
+          "cosmic_ray": 1.0,
+          "optical_ghost": -0.1517,
+          "bleed_column": 0.1533,
+          "dead_column": -0.0925
+        },
+        "optical_ghost": {
+          "bright_star": 0.012,
+          "satellite_trail": 0.1912,
+          "cosmic_ray": -0.1517,
+          "optical_ghost": 1.0,
+          "bleed_column": 0.2284,
+          "dead_column": 0.1319
+        },
+        "bleed_column": {
+          "bright_star": 0.6334,
+          "satellite_trail": 0.7638,
+          "cosmic_ray": 0.1533,
+          "optical_ghost": 0.2284,
+          "bleed_column": 1.0,
+          "dead_column": 0.6452
+        },
+        "dead_column": {
+          "bright_star": 0.6987,
+          "satellite_trail": 0.6029,
+          "cosmic_ray": -0.0925,
+          "optical_ghost": 0.1319,
+          "bleed_column": 0.6452,
+          "dead_column": 1.0
+        }
+      }
+    },
+    "dinov2_vits14": {
+      "raw_cosine_silhouette": 0.2365,
+      "raw_knn10_purity": 0.7471,
+      "raw_knn10_purity_per_type": {
+        "clean": 0.3663,
+        "bright_star": 0.95,
+        "satellite_trail": 0.935,
+        "cosmic_ray": 0.4275,
+        "optical_ghost": 0.9237,
+        "bleed_column": 0.915,
+        "dead_column": 0.7125
+      },
+      "linear_7way_acc": 0.8964,
+      "linear_ovr_auc": {
+        "clean": 0.9334,
+        "bright_star": 1.0,
+        "satellite_trail": 1.0,
+        "cosmic_ray": 0.9524,
+        "optical_ghost": 1.0,
+        "bleed_column": 1.0,
+        "dead_column": 1.0
+      },
+      "delta_cosine_silhouette": 0.3854,
+      "delta_within_cos": {
+        "bright_star": 0.7333,
+        "satellite_trail": 0.6397,
+        "cosmic_ray": 0.1461,
+        "optical_ghost": 0.6601,
+        "bleed_column": 0.6329,
+        "dead_column": 0.5752
+      },
+      "delta_rel_norm": {
+        "bright_star": 0.5435,
+        "satellite_trail": 0.5204,
+        "cosmic_ray": 0.0623,
+        "optical_ghost": 0.4521,
+        "bleed_column": 0.441,
+        "dead_column": 0.3629
+      },
+      "delta_mean_dir_cosine": {
+        "bright_star": {
+          "bright_star": 1.0,
+          "satellite_trail": 0.4366,
+          "cosmic_ray": 0.0252,
+          "optical_ghost": 0.1784,
+          "bleed_column": 0.4537,
+          "dead_column": 0.4972
+        },
+        "satellite_trail": {
+          "bright_star": 0.4366,
+          "satellite_trail": 1.0,
+          "cosmic_ray": 0.2273,
+          "optical_ghost": 0.1558,
+          "bleed_column": 0.4701,
+          "dead_column": 0.2524
+        },
+        "cosmic_ray": {
+          "bright_star": 0.0252,
+          "satellite_trail": 0.2273,
+          "cosmic_ray": 1.0,
+          "optical_ghost": 0.125,
+          "bleed_column": 0.2589,
+          "dead_column": -0.0863
+        },
+        "optical_ghost": {
+          "bright_star": 0.1784,
+          "satellite_trail": 0.1558,
+          "cosmic_ray": 0.125,
+          "optical_ghost": 1.0,
+          "bleed_column": 0.3192,
+          "dead_column": 0.104
+        },
+        "bleed_column": {
+          "bright_star": 0.4537,
+          "satellite_trail": 0.4701,
+          "cosmic_ray": 0.2589,
+          "optical_ghost": 0.3192,
+          "bleed_column": 1.0,
+          "dead_column": 0.5397
+        },
+        "dead_column": {
+          "bright_star": 0.4972,
+          "satellite_trail": 0.2524,
+          "cosmic_ray": -0.0863,
+          "optical_ghost": 0.104,
+          "bleed_column": 0.5397,
+          "dead_column": 1.0
+        }
+      }
+    }
+  },
+  "part2_real_to_synthetic_bridge_c4": {
+    "bright_star": {
+      "mean_cos": 0.0347,
+      "p90_cos": 0.3472,
+      "frac_gt_020": 0.163
+    },
+    "satellite_trail": {
+      "mean_cos": -0.061,
+      "p90_cos": 0.0658,
+      "frac_gt_020": 0.0272
+    },
+    "cosmic_ray": {
+      "mean_cos": -0.0129,
+      "p90_cos": 0.193,
+      "frac_gt_020": 0.0978
+    },
+    "optical_ghost": {
+      "mean_cos": 0.1184,
+      "p90_cos": 0.3892,
+      "frac_gt_020": 0.375
+    },
+    "bleed_column": {
+      "mean_cos": 0.0106,
+      "p90_cos": 0.1114,
+      "frac_gt_020": 0.0109
+    },
+    "dead_column": {
+      "mean_cos": -0.0691,
+      "p90_cos": 0.1466,
+      "frac_gt_020": 0.0598
+    }
+  }
+}
