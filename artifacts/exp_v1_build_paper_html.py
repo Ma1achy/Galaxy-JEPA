@@ -165,6 +165,7 @@ def _build_payload() -> dict:
     p9 = _load("phase9_subspace.json")
     shapes3d = _load("phase9b_axis_shapes_3d.json")
     p10 = _load("phase10_flagship5.json")
+    atlas11b = _load("phase11b_neuron_atlas.json")
 
     return {
         "trajectories": trajectories,
@@ -185,6 +186,7 @@ def _build_payload() -> dict:
         "phase9_sweep": p9["pillar12_rank_sweep"]["pair_sweeps"],
         "shapes3d": shapes3d,
         "phase10_tomo": p10["exp1_spectral_tomography"],
+        "neuron_atlas": atlas11b["neurons"],
     }
 
 
@@ -543,7 +545,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–11 &middot; 11 Explorers (incl. 3D!) &middot; 18 Figures</span>
+    <span class="badge">Phases 1–11C &middot; 12 Explorers (incl. 3D &amp; 384-Neuron Browser) &middot; 21 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -593,6 +595,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <li class="toc-sub"><a href="#sec-10-4">10.4 Live b6 Causal Proof</a></li>
     <li class="toc-sub"><a href="#sec-10-5">10.5 Artefact Directions</a></li>
     <li><a href="#sec-11">11. Phase 11: Semantic Mechanics</a></li>
+    <li class="toc-sub"><a href="#sec-11-1">11.1 Neuron Poles &amp; Recursive Maps</a></li>
+    <li class="toc-sub"><a href="#sec-11-2">11.2 Interactive 384-Neuron Browser</a></li>
+    <li class="toc-sub"><a href="#sec-11-3">11.3 Spatial Maps &amp; Attention Heads</a></li>
     <li><a href="#sec-12">12. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
@@ -1301,6 +1306,45 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <figcaption><strong>Figure 17.</strong> <em>Phase 11 &mdash; Semantic Mechanics (Priorities 1&ndash;4, live <code>blocks[6]</code> interventions through frozen <code>blocks[7..10]</code>):</em> <strong>(A)</strong> Energy-matched &amp; norm-preserving causal controls (<code>Core16</code> holds 84.7% of <code>b6</code> token energy, equivalent to 326 random dims; norm-restored ablation still collapses AUC to 0.692). <strong>(B)</strong> Causal Sufficiency <em>S</em>(<em>k</em>) and Necessity <em>N</em>(<em>k</em>) across <code>k = 1..128</code> (<code>d_causal(90%) = 24</code>, <code>d_causal(95%) = 48</code>). <strong>(C)</strong> Within-LeJEPA 5&times;5 rank-1 Causal Interaction Matrix <em>C<sub>ij</sub></em>. <strong>(D)</strong> Cross-model rank-1 concept transplantation (<code>LeJEPA &rarr; MoCo-v3</code> via unlabelled <code>b6</code> Plato's Key): 75% gap bridged on <code>edge_on</code> and 40% on <code>round</code> (vs 0% random control).</figcaption>
   </figure>
 
+  <h3 id="sec-11-1"><span class="sec-num">11.1</span>Individual Neuron Poles, Maximally Activating Galaxies &amp; Recursive Generalisation (Phase 11B)</h3>
+  <p>Inspired by <code>already-clean.goodfire.com</code>, we audited every single one of True LeJEPA's 384 native neurons for its maximally activating (<code>+</code> pole) and minimally activating (<code>&minus;</code> pole) real SDSS galaxies, overlaid each neuron's 16&times;16 spatial activation map, and tracked the <strong>exact same neuron indices</strong> across training (<code>ep 0.5 &rarr; 1.0 &rarr; 2.0 &rarr; 4.0</code>) and across network depth (<code>Block 1 &rarr; 4 &rarr; 7 &rarr; 10</code>). Across training, <strong>68 neurons (17.7%) recursively generalise upward</strong> from Photometry/Scale at <code>ep 0.5</code> into Global Shape (24) and Disc/Bulge (36) by <code>ep 4.0</code>, while <strong>56.8%</strong> stay locked on their tier; across depth, Global Shape neurons expand <strong>9&times;</strong> from Block 1 (8 neurons) to Block 10 (72 neurons).</p>
+  <figure>
+    <img src="../../assets/exp_v1/fig18_neuron_pole_gallery.png" alt="Maximally and minimally activating real SDSS galaxies for 6 standout native neurons with 16x16 spatial activation overlays" />
+    <figcaption><strong>Figure 18.</strong> <em>Maximally &amp; Minimally Activating Real SDSS Galaxies for 6 Native Neurons:</em> Each row displays a native neuron's <code>+</code> pole top-3 galaxies (with 16&times;16 spatial activation heatmap overlay), <code>&minus;</code> pole top-3 galaxies, AUCs, and exact <code>ep 0.5 &rarr; 4.0</code> recursive evolution (e.g., Neuron #45: Edge-On Disc <code>0.927</code> vs. Bright Face-On Spiral <code>0.921</code>; Neuron #242: Large vs. Compact Size <code>0.983</code>).</figcaption>
+  </figure>
+  <figure>
+    <img src="../../assets/exp_v1/fig19_recursive_generalisation_map.png" alt="Recursive generalisation across training epochs and depth-wise compositional hierarchy across blocks 1 to 10" />
+    <figcaption><strong>Figure 19.</strong> <em>Recursive Generalisation Maps:</em> <strong>(A&ndash;B)</strong> Tracking the exact same 384 neurons from <code>ep 0.5 &rarr; 4.0</code> reveals 68 upward-generalising neurons migrating from Photometry/Scale into Global Shape and Disc/Bulge. <strong>(C)</strong> Depth-wise abstraction flow from Block 1 to Block 10 (Global Shape expands 9&times; from 2.1% to 18.8%).</figcaption>
+  </figure>
+
+  <!-- INTERACTIVE WIDGET 12: SEARCHABLE 384-NEURON BROWSER -->
+  <div class="widget" id="sec-11-2">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 12 &mdash; Searchable 384-Neuron Atlas &amp; Recursive Generalisation Browser</div>
+        <div class="widget-sub">Filter all 384 native neurons in True LeJEPA by job, tier, or evolution (Upward Generalised / Stable), and click any neuron to inspect its exact <code>ep 0.5 &rarr; 1.0 &rarr; 2.0 &rarr; 4.0</code> trajectory!</div>
+      </div>
+      <div class="controls">
+        <input type="text" id="neuronSearch" placeholder="Search job or #id (e.g. Edge-On, Spiral, 45)..." style="width:230px;" />
+        <select id="neuronEvol">
+          <option value="all">All 384 Neurons</option>
+          <option value="generalised_up">Generalised Upward (68)</option>
+          <option value="stable_tier">Stable Tier (218)</option>
+          <option value="shifted_lower">Shifted Lower (98)</option>
+        </select>
+      </div>
+    </div>
+    <div class="ladder-list" id="neuronList" style="max-height:310px;"></div>
+    <div class="sae-detail" id="neuronDetail"><strong>Click any neuron row above</strong> to inspect its <code>+</code> / <code>&minus;</code> pole jobs and exact <code>ep 0.5 &rarr; 1.0 &rarr; 2.0 &rarr; 4.0</code> recursive generalisation path.</div>
+  </div>
+
+  <h3 id="sec-11-3"><span class="sec-num">11.3</span>Spatial Semantic Maps, 6-Head Attention Heatmaps &amp; Spatially Restricted Causal Patching (Phase 11C)</h3>
+  <p>Inspecting all 6 self-attention heads explains <em>mechanistically</em> why True LeJEPA eliminates Sky-Token Dilution: by <code>blocks[10]</code>, <strong>four of the 6 attention heads put 96.7%&ndash;98.2% of ALL attention mass onto the central 8&times;8 galaxy</strong> (vs. 25% area base rate), ignoring foreground stars while Head 5 wraps specifically around the outer spiral arms! Spatially restricted causal patching at <code>blocks[6]</code> confirms the circuit: patching <strong>only the central 4&times;4 = 16 tokens (6.25% of the image)</strong> transfers Donor morphology at <strong><code>r = 0.513</code></strong> (<code>edge_on = 0.712</code>, <code>spiral = 0.679</code>), whereas patching a random 16 tokens transfers <strong><code>r = 0.001</code></strong> (Recipient <code>0.997</code>) and patching all 192 outer sky tokens (75% of the image!) leaves the Recipient dominant (<code>r = 0.624</code>).</p>
+  <figure>
+    <img src="../../assets/exp_v1/fig20_spatial_maps_attention_and_patching.png" alt="Spatial semantic maps, 6-head attention heatmaps on real SDSS galaxies, and spatially restricted causal patching at b6" />
+    <figcaption><strong>Figure 20.</strong> <em>Spatial Semantics &amp; Self-Attention Mechanics (Phase 11C):</em> <strong>Top-left:</strong> Real SDSS galaxies with concept spatial maps (<em>M<sub>c</sub></em> = <em>v<sub>c</sub></em><sup>T</sup><em>z<sub>ij</sub></em>) and <code>b6</code>/<code>b10</code> attention overlays (tracing the exact spine of edge-on discs and ignoring foreground stars). <strong>Top-right:</strong> All 6 individual <code>b10</code> attention heads on a Grand Spiral (Heads 0&ndash;4 lock onto core/disc at 79%&ndash;98% mass; Head 5 traces the outer spiral ring). <strong>Bottom (C&ndash;D):</strong> Spatially restricted <code>b6</code> causal patching proving the central 4&times;4 tokens (6% of image) drive Donor transfer (<code>r = 0.51</code>) while 16 random tokens give <code>r = 0.00</code>.</figcaption>
+  </figure>
+
   <!-- SECTION 12 -->
   <h2 id="sec-12"><span class="sec-num">12.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
   <p>Across Phases 1&ndash;7, the <code>exp_v1</code> programme establishes that a label-free Vision Transformer trained with multi-view invariance and SIGReg (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps matches a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminates sky-token dilution and band-misregistration artefacts completely (<code>S1 = 0/5</code>), requires 40&times; fewer labels than I-JEPA or MAE, sees past shallow SDSS volunteer uncertainty into deeper DECaLS structure (0.843 AUC on uncertain edge-on discs), and shares a low-rank (~16-D) <strong>Platonic morphology subspace</strong> with supervised Zoobot that supports 88% causal mid-layer activation patching into frozen upper ViT layers.</p>
@@ -1991,6 +2035,53 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   p10ModelEl.addEventListener("change", drawP10);
   p10ModeEl.addEventListener("change", drawP10);
   drawP10();
+
+  // WIDGET 12: Searchable 384-Neuron Atlas & Recursive Generalisation Browser
+  (function initNeuronBrowser() {
+    const listEl = document.getElementById("neuronList");
+    const detEl = document.getElementById("neuronDetail");
+    const qEl = document.getElementById("neuronSearch");
+    const evEl = document.getElementById("neuronEvol");
+    if (!listEl || !DATA.neuron_atlas) return;
+    const allN = DATA.neuron_atlas;
+
+    function showDetail(n) {
+      const steps = n.trajectory.map(t => `<span style="padding:3px 7px;border-radius:4px;background:var(--accent-soft);font-size:11.5px;"><b>ep ${t.ep}</b>: ${t.job} <span style="color:var(--muted);">(${t.tier}, ${t.auc.toFixed(3)})</span></span>`).join(" &rarr; ");
+      detEl.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:5px;">Native Neuron #${n.neuron} &mdash; Peak AUC ${n.peak_auc.toFixed(4)} (${n.evolution.replace("_", " ")})</div>` +
+        `<div style="margin-bottom:6px;"><b>+ Pole:</b> ${n.pos_job} (AUC ${n.pos_auc.toFixed(3)}) &nbsp;&middot;&nbsp; <b>&minus; Pole:</b> ${n.neg_job} (AUC ${n.neg_auc.toFixed(3)})</div>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${steps}</div>`;
+    }
+
+    function renderList() {
+      const q = (qEl.value || "").trim().toLowerCase();
+      const ev = evEl.value;
+      const filt = allN.filter(n => {
+        if (ev !== "all" && n.evolution !== ev) return false;
+        if (!q) return true;
+        return (`#${n.neuron} ${n.pos_job} ${n.neg_job} ${n.tier_ep4}`).toLowerCase().includes(q);
+      });
+      listEl.innerHTML = filt.slice(0, 120).map(n => {
+        const badgeCls = n.evolution === "generalised_up" ? "rung-R1" : (n.evolution === "stable_tier" ? "rung-R2" : "rung-R4");
+        const badgeTxt = n.evolution === "generalised_up" ? "UP" : (n.evolution === "stable_tier" ? "STABLE" : "LOWER");
+        return `<div class="ladder-row" data-nid="${n.neuron}" style="cursor:pointer;grid-template-columns:82px 1fr 1fr 90px;">` +
+          `<b>#${n.neuron}</b>` +
+          `<span><span style="color:#005b96;font-weight:600;">+</span> ${n.pos_job} (${n.pos_auc.toFixed(3)})</span>` +
+          `<span><span style="color:#b83227;font-weight:600;">&minus;</span> ${n.neg_job} (${n.neg_auc.toFixed(3)})</span>` +
+          `<span class="rung-pill ${badgeCls}" style="text-align:center;">${badgeTxt}</span></div>`;
+      }).join("");
+      listEl.querySelectorAll(".ladder-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const nid = Number(row.getAttribute("data-nid"));
+          const found = allN.find(x => x.neuron === nid);
+          if (found) showDetail(found);
+        });
+      });
+    }
+    qEl.addEventListener("input", renderList);
+    evEl.addEventListener("change", renderList);
+    renderList();
+    if (allN.length) showDetail(allN[0]);
+  })();
 })();
 </script>
 </body>

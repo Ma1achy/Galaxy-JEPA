@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "encoder": "c4_lejepa_d4",
+    "n_confirm": 240,
+    "elapsed_s": 90.6
+  },
+  "p11_14_spatial_localisation": {
+    "smooth": {
+      "core_4x4_strength": 2.2974,
+      "mid_disc_ring_strength": 1.206,
+      "outer_sky_strength": 1.0496,
+      "core_to_sky_ratio": 2.19,
+      "ring_to_sky_ratio": 1.15
+    },
+    "edge_on": {
+      "core_4x4_strength": 3.9578,
+      "mid_disc_ring_strength": 2.52,
+      "outer_sky_strength": 2.3033,
+      "core_to_sky_ratio": 1.72,
+      "ring_to_sky_ratio": 1.09
+    },
+    "bar": {
+      "core_4x4_strength": 3.9455,
+      "mid_disc_ring_strength": 2.0675,
+      "outer_sky_strength": 1.6231,
+      "core_to_sky_ratio": 2.43,
+      "ring_to_sky_ratio": 1.27
+    },
+    "spiral": {
+      "core_4x4_strength": 2.3677,
+      "mid_disc_ring_strength": 1.3373,
+      "outer_sky_strength": 1.1568,
+      "core_to_sky_ratio": 2.05,
+      "ring_to_sky_ratio": 1.16
+    },
+    "round": {
+      "core_4x4_strength": 4.3895,
+      "mid_disc_ring_strength": 2.8992,
+      "outer_sky_strength": 2.2594,
+      "core_to_sky_ratio": 1.94,
+      "ring_to_sky_ratio": 1.28
+    }
+  },
+  "attention_head_stats": {
+    "b6": [
+      {
+        "head": 0,
+        "galaxy_8x8_mass_pct": 99.7,
+        "core_4x4_mass_pct": 99.6,
+        "mean_attn_radius_tokens": 0.73
+      },
+      {
+        "head": 1,
+        "galaxy_8x8_mass_pct": 86.0,
+        "core_4x4_mass_pct": 67.7,
+        "mean_attn_radius_tokens": 2.54
+      },
+      {
+        "head": 2,
+        "galaxy_8x8_mass_pct": 73.4,
+        "core_4x4_mass_pct": 53.2,
+        "mean_attn_radius_tokens": 3.26
+      },
+      {
+        "head": 3,
+        "galaxy_8x8_mass_pct": 79.7,
+        "core_4x4_mass_pct": 61.5,
+        "mean_attn_radius_tokens": 2.38
+      },
+      {
+        "head": 4,
+        "galaxy_8x8_mass_pct": 71.6,
+        "core_4x4_mass_pct": 31.8,
+        "mean_attn_radius_tokens": 3.51
+      },
+      {
+        "head": 5,
+        "galaxy_8x8_mass_pct": 89.5,
+        "core_4x4_mass_pct": 77.5,
+        "mean_attn_radius_tokens": 1.72
+      }
+    ],
+    "b10": [
+      {
+        "head": 0,
+        "galaxy_8x8_mass_pct": 98.2,
+        "core_4x4_mass_pct": 97.5,
+        "mean_attn_radius_tokens": 0.84
+      },
+      {
+        "head": 1,
+        "galaxy_8x8_mass_pct": 79.0,
+        "core_4x4_mass_pct": 70.5,
+        "mean_attn_radius_tokens": 2.26
+      },
+      {
+        "head": 2,
+        "galaxy_8x8_mass_pct": 96.9,
+        "core_4x4_mass_pct": 95.6,
+        "mean_attn_radius_tokens": 0.94
+      },
+      {
+        "head": 3,
+        "galaxy_8x8_mass_pct": 97.6,
+        "core_4x4_mass_pct": 96.7,
+        "mean_attn_radius_tokens": 0.89
+      },
+      {
+        "head": 4,
+        "galaxy_8x8_mass_pct": 96.7,
+        "core_4x4_mass_pct": 95.2,
+        "mean_attn_radius_tokens": 0.96
+      },
+      {
+        "head": 5,
+        "galaxy_8x8_mass_pct": 85.4,
+        "core_4x4_mass_pct": 78.1,
+        "mean_attn_radius_tokens": 1.96
+      }
+    ]
+  },
+  "p11_15_spatial_causal_patching": {
+    "core_4x4_16tok": {
+      "n_tokens": 16,
+      "pct_image": 6.2,
+      "mean_corr_donor": 0.5132,
+      "mean_corr_recip": 0.3709,
+      "per_concept": {
+        "smooth": {
+          "corr_with_donor": 0.4424,
+          "corr_with_recip": 0.632
+        },
+        "edge_on": {
+          "corr_with_donor": 0.712,
+          "corr_with_recip": 0.1721
+        },
+        "bar": {
+          "corr_with_donor": 0.1667,
+          "corr_with_recip": 0.4594
+        },
+        "spiral": {
+          "corr_with_donor": 0.6795,
+          "corr_with_recip": 0.1673
+        },
+        "round": {
+          "corr_with_donor": 0.5652,
+          "corr_with_recip": 0.4237
+        }
+      }
+    },
+    "mid_ring_48tok": {
+      "n_tokens": 48,
+      "pct_image": 18.8,
+      "mean_corr_donor": 0.0524,
+      "mean_corr_recip": 0.9619,
+      "per_concept": {
+        "smooth": {
+          "corr_with_donor": 0.0732,
+          "corr_with_recip": 0.9811
+        },
+        "edge_on": {
+          "corr_with_donor": -0.0478,
+          "corr_with_recip": 0.9915
+        },
+        "bar": {
+          "corr_with_donor": 0.082,
+          "corr_with_recip": 0.8841
+        },
+        "spiral": {
+          "corr_with_donor": 0.0212,
+          "corr_with_recip": 0.9889
+        },
+        "round": {
+          "corr_with_donor": 0.1332,
+          "corr_with_recip": 0.9641
+        }
+      }
+    },
+    "galaxy_8x8_64tok": {
+      "n_tokens": 64,
+      "pct_image": 25.0,
+      "mean_corr_donor": 0.6512,
+      "mean_corr_recip": 0.2938,
+      "per_concept": {
+        "smooth": {
+          "corr_with_donor": 0.6527,
+          "corr_with_recip": 0.4517
+        },
+        "edge_on": {
+          "corr_with_donor": 0.8346,
+          "corr_with_recip": 0.0699
+        },
+        "bar": {
+          "corr_with_donor": 0.3238,
+          "corr_with_recip": 0.4452
+        },
+        "spiral": {
+          "corr_with_donor": 0.764,
+          "corr_with_recip": 0.1303
+        },
+        "round": {
+          "corr_with_donor": 0.6809,
+          "corr_with_recip": 0.3717
+        }
+      }
+    },
+    "outer_sky_192tok": {
+      "n_tokens": 192,
+      "pct_image": 75.0,
+      "mean_corr_donor": 0.2776,
+      "mean_corr_recip": 0.6241,
+      "per_concept": {
+        "smooth": {
+          "corr_with_donor": 0.4754,
+          "corr_with_recip": 0.6449
+        },
+        "edge_on": {
+          "corr_with_donor": 0.0559,
+          "corr_with_recip": 0.8636
+        },
+        "bar": {
+          "corr_with_donor": 0.306,
+          "corr_with_recip": 0.2158
+        },
+        "spiral": {
+          "corr_with_donor": 0.1259,
+          "corr_with_recip": 0.7804
+        },
+        "round": {
+          "corr_with_donor": 0.4249,
+          "corr_with_recip": 0.6157
+        }
+      }
+    },
+    "random_16tok": {
+      "n_tokens": 16,
+      "pct_image": 6.2,
+      "mean_corr_donor": 0.0012,
+      "mean_corr_recip": 0.9969,
+      "per_concept": {
+        "smooth": {
+          "corr_with_donor": 0.0015,
+          "corr_with_recip": 0.998
+        },
+        "edge_on": {
+          "corr_with_donor": -0.0667,
+          "corr_with_recip": 0.9988
+        },
+        "bar": {
+          "corr_with_donor": 0.0184,
+          "corr_with_recip": 0.9938
+        },
+        "spiral": {
+          "corr_with_donor": 0.0023,
+          "corr_with_recip": 0.9982
+        },
+        "round": {
+          "corr_with_donor": 0.0503,
+          "corr_with_recip": 0.9956
+        }
+      }
+    }
+  }
+}
