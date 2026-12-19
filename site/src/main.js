@@ -1,11 +1,21 @@
 import './styles/main.css';
+import { mountConceptDiagrams } from './components/ConceptDiagrams.js';
+import {
+  mountPatchSkyInspector,
+  mountCapacityAndLadder,
+  mountDecalsReferee,
+  mountTomographyAndNuisance,
+  mountArtefactDirections,
+} from './components/AdditionalInteractiveFigures.js';
+import { mountAlmagestPlate } from './components/AlmagestPlateStudio.js';
 import { mountAll9ManifoldsStudio } from './components/All9ManifoldsStudio.js';
 import { mountSubspaceExplorer } from './components/PlatoAndManifold.js';
 import { mountGoodfireWheels } from './components/GoodfireRadialWheel.js';
+import { mountViT3DLayerExplorer } from './components/ViT3DLayerExplorer.js';
 import { mountNeuronMicroscope } from './components/NeuronMicroscope.js';
 import { mountAll384Primitives } from './components/All384PrimitivesExplorer.js';
 import { mountLowRankToy } from './components/LowRankToyModel.js';
-import { mountInteractiveCircuit } from './components/InteractiveCircuit.js';
+import { mountInteractiveCircuit, mountVisualCircuitsGallery } from './components/InteractiveCircuit.js';
 import { mountAttention72 } from './components/Attention72Audit.js';
 import { mountPhase12 } from './components/Phase12Equivalence.js';
 
@@ -121,9 +131,9 @@ function mountTrajectoriesChart(container, coreData) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Four Self-Supervised Families on Native SDSS FITS Data (0.5 &rarr; 4.0 Epochs)</h3>
+          <h3 class="fig-title">Pretraining Trajectories Across Four Self-Supervised Families (0.5 &rarr; 4.0 Epochs)</h3>
           <p class="fig-sub">
-            Switch between plain global average pooling (where 83.6% of patches are empty sky) and galaxy-masked pooling (1.5 Petrosian radii). True LeJEPA eliminates sky-token dilution natively.
+            Switch between plain global average pooling (where 83.6% of patches are empty sky) and galaxy-masked pooling (1.5 Petrosian radii). True LeJEPA eliminates sky-token dilution natively without needing an aperture mask.
           </p>
         </div>
         <div class="seg-group">
@@ -204,19 +214,34 @@ function mountTrajectoriesChart(container, coreData) {
 function mountDepthEmergence(container, coreData) {
   if (!container || !coreData || !coreData.depth_medians) return;
   let kind = 'binary';
+  let singleTargetKey = '';
+  const targetEntries = Object.entries(coreData.depth_targets || {});
+
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Block-by-Block Emergence &amp; Out-of-Distribution EFIGI Generalisation</h3>
+          <h3 class="fig-title">Block-by-Block Emergence Across Depth (30 Binary, 4 Ordinal, 7 EFIGI OOD &amp; All 41 Individual Targets)</h3>
           <p class="fig-sub">
-            Morphological linear separability across Vision Transformer blocks 0 through 11 on Galaxy Zoo 2 and out-of-distribution EFIGI expert classifications.
+            Track when morphological linear separability emerges above the untrained random-projection bound across Vision Transformer blocks <code>b0</code> through <code>b11</code> — as a category median or for any individual target.
           </p>
         </div>
-        <div class="seg-group">
-          <button class="seg-btn active" data-dk="binary">30 GZ2 Binary (AUC)</button>
-          <button class="seg-btn" data-dk="ordinal">4 GZ2 Ordinal (&tau;)</button>
-          <button class="seg-btn" data-dk="efigi">7 EFIGI Expert OOD (&tau;)</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="seg-group">
+            <button class="seg-btn active" data-dk="binary">30 GZ2 Binary (AUC)</button>
+            <button class="seg-btn" data-dk="ordinal">4 GZ2 Ordinal (&tau;)</button>
+            <button class="seg-btn" data-dk="efigi">7 EFIGI Expert OOD (&tau;)</button>
+          </div>
+          ${
+            targetEntries.length
+              ? `<select id="depTargetSel" style="font-family:var(--sans);font-size:12px;padding:6px 8px;border-radius:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);max-width:225px;">
+                  <option value="">Summary Medians (Above)</option>
+                  ${targetEntries
+                    .map(([tk, tv]) => `<option value="${tk}">${tk.replace(/_/g, ' ')} (${tv.kind})</option>`)
+                    .join('')}
+                </select>`
+              : ''
+          }
         </div>
       </div>
       <div class="stage-panel">
@@ -228,6 +253,7 @@ function mountDepthEmergence(container, coreData) {
 
   const svg = container.querySelector('#depSvg');
   const leg = container.querySelector('#depLeg');
+  const selEl = container.querySelector('#depTargetSel');
   const series = [
     ['c4_lejepa_d4', 'True LeJEPA', '#1e4d7b', 3.2, 'none'],
     ['c2_moco_d4', 'MoCo-v3', '#186a46', 2.4, 'none'],
@@ -238,11 +264,29 @@ function mountDepthEmergence(container, coreData) {
   ];
 
   function draw() {
-    const curves = coreData.depth_medians[kind];
+    let curves = null;
+    let isAuc = kind === 'binary';
+    if (singleTargetKey && coreData.depth_targets?.[singleTargetKey]) {
+      const tObj = coreData.depth_targets[singleTargetKey];
+      isAuc = tObj.kind === 'binary';
+      curves = {
+        ...tObj.metric_by_block,
+        untrained_max: tObj.untrained_max_by_block,
+      };
+    } else {
+      curves = coreData.depth_medians[kind];
+    }
     if (!curves) return;
-    const isAuc = kind === 'binary';
-    const yMin = isAuc ? 0.62 : 0.15;
-    const yMax = isAuc ? 0.92 : 0.72;
+
+    const allVals = [];
+    series.forEach(([k]) => {
+      (curves[k] || []).forEach((v) => {
+        if (Number.isFinite(v)) allVals.push(v);
+      });
+    });
+    const yMin = Math.max(0.0, Math.min(...allVals) - 0.03);
+    const yMax = Math.min(1.0, Math.max(...allVals) + 0.03);
+
     const W = 880,
       H = 270,
       padL = 50,
@@ -252,14 +296,14 @@ function mountDepthEmergence(container, coreData) {
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (b) => padL + (b / 11) * pW;
-    const yOf = (v) => padT + (1 - (v - yMin) / (yMax - yMin)) * pH;
+    const yOf = (v) => padT + (1 - (v - yMin) / Math.max(0.05, yMax - yMin)) * pH;
 
     let s = '';
-    const ticks = isAuc ? [0.65, 0.75, 0.85, 0.9] : [0.2, 0.35, 0.5, 0.65];
-    ticks.forEach((v) => {
+    for (let ti = 0; ti <= 4; ti++) {
+      const v = yMin + (ti / 4) * (yMax - yMin);
       s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-dasharray="3,3"/>`;
       s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
-    });
+    }
     series.forEach(([k, lbl, col, w, dash]) => {
       const ys = curves[k];
       if (!ys) return;
@@ -276,7 +320,7 @@ function mountDepthEmergence(container, coreData) {
     leg.innerHTML = series
       .map(
         ([k, lbl, col]) =>
-          `<span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:6px;"></span><strong>${lbl}</strong> <span class="num">${curves[k]?.[11]?.toFixed(3)}</span></span>`
+          `<span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:6px;"></span><strong>${lbl}</strong> <span class="num">${curves[k]?.[10]?.toFixed(3) ?? '—'} (b10)</span></span>`
       )
       .join('');
   }
@@ -286,16 +330,37 @@ function mountDepthEmergence(container, coreData) {
       container.querySelectorAll('[data-dk]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       kind = btn.dataset.dk;
+      singleTargetKey = '';
+      if (selEl) selEl.value = '';
       draw();
     });
   });
+  if (selEl) {
+    selEl.addEventListener('change', () => {
+      singleTargetKey = selEl.value;
+      draw();
+    });
+  }
   draw();
 }
 
 async function init() {
   setupTheme();
   setupScrollSpy();
-  const [coreData, microData, geomWheels, deep384, m9Data, p12a, p12b] = await Promise.all([
+  safeMount('ConceptDiagrams', () => mountConceptDiagrams());
+
+  const [
+    coreData,
+    microData,
+    geomWheels,
+    deep384,
+    m9Data,
+    p12a,
+    p12b,
+    plateData,
+    vit3dData,
+    p12eData,
+  ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
     loadJson('./data/phase11h_geometric_wheels.json', true),
@@ -303,19 +368,44 @@ async function init() {
     loadJson('./data/phase12c_all9_manifolds.json', true),
     loadJson('./data/phase12a_computational_equiv.json', true),
     loadJson('./data/phase12b_commutation_and_dynamics.json', true),
+    loadJson('./data/almagest_plate_9models.json', true),
+    loadJson('./data/vit3d_layers.json', true),
+    loadJson('./data/phase12e_circuits_and_attention.json', true),
   ]);
 
   const openGalaxy = setupGalaxyModal(microData);
+
+  // Chapter 1
+  safeMount('PatchSkyInspector', () => mountPatchSkyInspector(document.getElementById('widgetPatchSky'), coreData, microData));
   safeMount('Trajectories', () => mountTrajectoriesChart(document.getElementById('widgetTrajectories'), coreData));
+
+  // Chapter 2
+  safeMount('CapacityAndLadder', () => mountCapacityAndLadder(document.getElementById('widgetCapacityLadder'), coreData));
   safeMount('DepthEmergence', () => mountDepthEmergence(document.getElementById('widgetEmergence'), coreData));
+  safeMount('DecalsReferee', () => mountDecalsReferee(document.getElementById('widgetDecals'), coreData));
+
+  // Chapter 3
+  safeMount('AlmagestPlate', () => mountAlmagestPlate(document.getElementById('widgetAlmagestPlate'), plateData));
   safeMount('All9Manifolds', () => mountAll9ManifoldsStudio(document.getElementById('widgetAll9Manifolds'), m9Data));
+
+  // Chapter 4
   safeMount('Subspace', () => mountSubspaceExplorer(document.getElementById('widgetSubspace'), coreData));
+  safeMount('TomographyAndNuisance', () => mountTomographyAndNuisance(document.getElementById('widgetTomography'), coreData));
+
+  // Chapter 5
   safeMount('GoodfireWheels', () => mountGoodfireWheels(document.getElementById('widgetWheels'), geomWheels));
+  safeMount('ViT3DLayerExplorer', () => mountViT3DLayerExplorer(document.getElementById('widgetViT3D'), vit3dData, deep384, plateData));
   safeMount('NeuronMicroscope', () => mountNeuronMicroscope(document.getElementById('widgetMicroscope'), microData, openGalaxy));
   safeMount('All384Primitives', () => mountAll384Primitives(document.getElementById('widgetAll384'), deep384));
   safeMount('LowRankToy', () => mountLowRankToy(document.getElementById('widgetLowRankToy')));
-  safeMount('InteractiveCircuit', () => mountInteractiveCircuit(document.getElementById('widgetCircuit'), coreData));
-  safeMount('Attention72', () => mountAttention72(document.getElementById('widgetAttention72'), deep384));
+  safeMount('ArtefactDirections', () => mountArtefactDirections(document.getElementById('widgetArtefacts'), coreData));
+
+  // Chapter 6
+  safeMount('InteractiveCircuit', () => mountInteractiveCircuit(document.getElementById('widgetCircuit'), coreData, p12eData));
+  safeMount('VisualCircuitsGallery', () => mountVisualCircuitsGallery(document.getElementById('widgetFoundCircuits'), p12eData, deep384));
+  safeMount('Attention72', () => mountAttention72(document.getElementById('widgetAttention72'), deep384, p12eData));
+
+  // Chapter 7
   safeMount('Phase12', () => mountPhase12(document.getElementById('widgetPhase12'), p12a, p12b));
 }
 
