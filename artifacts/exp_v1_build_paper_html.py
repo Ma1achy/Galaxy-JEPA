@@ -536,7 +536,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–9B &middot; 10 Explorers (incl. 3D!) &middot; 16 Figures</span>
+    <span class="badge">Phases 1–10 &middot; 10 Explorers (incl. 3D!) &middot; 17 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -579,7 +579,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <li><a href="#sec-9">9. Phase 9: The 16D Platonic Subspace</a></li>
     <li class="toc-sub"><a href="#sec-9-1">9.1 Interactive Rank Sweep</a></li>
     <li class="toc-sub"><a href="#sec-9-2">9.2 All 37 Shapes &amp; Pure Axes</a></li>
-    <li><a href="#sec-10">10. Conclusion &amp; Phase 8 Scale-Up</a></li>
+    <li><a href="#sec-10">10. Phase 10: Anatomy (H1&ndash;H4)</a></li>
+    <li><a href="#sec-11">11. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
 
@@ -1172,8 +1173,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- SECTION 10 -->
-  <h2 id="sec-10"><span class="sec-num">10.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
+  <!-- SECTION 10: PHASE 10 ANATOMY OF THE PLATONIC SUBSPACE -->
+  <h2 id="sec-10"><span class="sec-num">10.</span>Phase 10: Anatomy of the Platonic Subspace (H1&ndash;H4)</h2>
+  <div class="tldr">
+    <strong class="tldr-tag">Plain-English TL;DR</strong>
+    Under a strict locked 3-way split (2,500 Anchor / 2,500 Train-Discovery / 5,000 Locked Confirm), our five flagship Phase 10 experiments decisively test <strong>H1&ndash;H4</strong>:
+    <strong>H1 (Universality):</strong> All 9 models align into a single 16D consensus space (<code>0.877</code> AUC), Leave-One-Model-Out holds out Zoobot-S (<code>0.899</code>) or LeJEPA (<code>0.847</code>) with &lt;0.01 drop, and just <strong>256 unlabelled anchors</strong> recovers 99% of full alignment (<code>0.849</code>).
+    <strong>H2 (Physical Grounding):</strong> Stripping PSF, SNR, magnitude, redshift, <em>and</em> size still leaves <code>LeJEPA &rarr; Zoobot-S = 0.850</code> (beating native <code>0.816</code>, <code>CKA = 0.425</code>).
+    <strong>H3 (Causal Necessity):</strong> Ablating the 16D token subspace at mid-layer <code>b6</code> collapses frozen <code>b7..b10</code> accuracy by <strong>&minus;0.216</strong> (vs <code>&minus;0.011</code> for a random rank-16 subspace &mdash; a <strong>20&times; causal specificity ratio</strong>), and swapping <code>b6 Core16</code> transfers Donor morphology (<code>r = 0.602</code>) while swapping <code>Res368</code> keeps Recipient morphology (<code>r = 0.640</code>).
+    <strong>H4 (Distributed Semantics):</strong> A synthetic Low-Rank-16 Gaussian null reproduces <strong>99%</strong> of Goodfire-style clean neuron poles (LeJEPA: Native <code>87.4%</code> &approx; Haar <code>87.2%</code> &approx; Null <code>86.3%</code>; Zoobot-S: <code>98.2% &approx; 98.0% &approx; 97.9%</code>), while PCA whitening collapses both to <strong>0.8% / 1.5%</strong>!
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig16_phase10_anatomy.png" alt="Phase 10 Anatomy of the Platonic Subspace: 6-panel flagship results" />
+    <figcaption><strong>Figure 16.</strong> <em>Phase 10 &mdash; Anatomy of the Platonic Subspace (Locked 3-Way Split):</em> <strong>(A)</strong> 7-band Spectral Information Tomography of <code>c4_lejepa_d4</code>. <strong>(B)</strong> Nuisance-Conditioned Plato's Key (<code>N0</code> raw &rarr; <code>N3</code> stripping PSF, SNR, mag, redshift, and size). <strong>(C)</strong> 9-Model Consensus Anchor Efficiency (<code>N = 16..2,500</code>) &amp; Leave-One-Model-Out (LOMO). <strong>(D)</strong> Goodfire Null Hierarchy showing low-rank variance anisotropy explains ~99% of clean neuron poles (collapsing to 0.8%/1.5% under PCA whitening). <strong>(E)</strong> Live mid-layer <code>b6</code> causal subspace ablation (Core16 vs. Random16: 20&times; drop). <strong>(F)</strong> Live <code>b6</code> Core16 vs. Res368 interchange double dissociation.</figcaption>
+  </figure>
+
+  <p><strong>Are Observational Artefacts Individual 1D Directions?</strong> Across 6 injected SDSS artefact types (Phase 7D), macro-artefacts form clean 1D displacement vectors in <code>c4_lejepa_d4</code> &mdash; <code>optical_ghost</code> (within-type cos <code>+0.73</code>, <code>0.984</code> AUC), <code>bright_star</code> (<code>+0.63</code>, <code>0.916</code> AUC; coupled with ghost at <code>+0.76</code>), and <code>bleed_column</code> (<code>+0.38</code>, orthogonal to star/ghost at <code>+0.15</code>) &mdash; whereas <code>satellite_trail</code> (<code>+0.16</code>) spans a multi-angle cone, <code>cosmic_ray</code> (<code>+0.12</code>, <code>0.26%</code> shift) is practically ignored, and <code>dead_column</code> (<code>+0.09</code>) points weakly opposite to extra-flux artefacts (<code>&minus;0.49</code> vs. ghost). By contrast, natural-image <code>DINOv2</code> turns 5 of 6 artefacts into razor-sharp separate 1D directions (<code>within-cos = 0.58&ndash;0.73</code>, <code>1.000</code> AUC).</p>
+
+  <!-- SECTION 11 -->
+  <h2 id="sec-11"><span class="sec-num">11.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
   <p>Across Phases 1&ndash;7, the <code>exp_v1</code> programme establishes that a label-free Vision Transformer trained with multi-view invariance and SIGReg (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps matches a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminates sky-token dilution and band-misregistration artefacts completely (<code>S1 = 0/5</code>), requires 40&times; fewer labels than I-JEPA or MAE, sees past shallow SDSS volunteer uncertainty into deeper DECaLS structure (0.843 AUC on uncertain edge-on discs), and shares a low-rank (~16-D) <strong>Platonic morphology subspace</strong> with supervised Zoobot that supports 88% causal mid-layer activation patching into frozen upper ViT layers.</p>
   <p><strong>Phase 8 (Active):</strong> A 3&times; longer-horizon scaled-up True LeJEPA run (<code>d1_lejepa_12ep</code>, 12.0 epochs / 303,600 steps, probing every 1.0 epoch via <code>artifacts/exp_phase8_lejepa_scale.py</code>) is now training on <code>pretrain_v2</code> to test whether label-free True LeJEPA breaks past the 0.8807 Supervised ViT-S/16 ceiling and closes the remaining 0.022 gap to supervised Zoobot ConvNeXt-Small.</p>
 </article>
