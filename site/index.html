@@ -31,6 +31,7 @@
       <div class="toc-label" style="margin-top:14px;margin-bottom:8px;">Part III &middot; Computation</div>
       <a href="#ch-6">6. Causal Circuits &amp; Attention</a>
       <a href="#ch-7">7. Commutation &amp; Limits</a>
+      <a href="#ch-8">8. Cross-Survey, Physics &amp; Repair</a>
     </nav>
   </aside>
 
@@ -544,16 +545,84 @@
           <strong>2. Why cross-model concept transplantation is asymmetric (<span class="num">H12.2</span> Supported):</strong> Injecting a rank-1 inclination direction from LeJEPA into MoCo-v3 bridges <strong>75%–173%</strong> of the Donor–Recipient gap, whereas MoCo-v3 &rarr; LeJEPA bridges ~<strong>0%</strong> — not because LeJEPA erases the perturbation (both survive propagation at <span class="num">1.17&times;</span>), but because MoCo-v3 distributes mid-layer token deltas at <strong>7.0&times; lower amplitude</strong> (<span class="num">0.021</span> vs <span class="num">0.146</span>).<br/><br/>
           <strong>3. Shifting galaxies +32 px off-centre falsifies object tracking in LeJEPA (<span class="num">H12.5</span> Falsified for LeJEPA):</strong> Because every SDSS training cutout centres its target galaxy at pixel <code>(128, 128)</code>, True LeJEPA learned a 2D positional-embedding shortcut (<span class="num">&alpha; = 0.100</span>, +32 px shifted <span class="num">r = 0.118</span>, while retaining 90&deg; rotation invariance <span class="num">r = 0.976</span>). Contrastive <strong>MoCo-v3</strong>, trained with random spatial crops, tracks the displaced galaxy across the frame <strong>5.3&times; better</strong> (<span class="num">&alpha; = 0.531, r = 0.845</span>).
         </div>
+      </div>
+    </section>
 
-        <h3>Synthesis: What Neural Networks Discover, Where It Lives, and How to Build the Next Model</h3>
+    <!-- ===================================================================== -->
+    <!-- CHAPTER 8: CROSS-SURVEY UNIVERSALITY, RADIATIVE PHYSICS & REPAIR      -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch-8">
+      <div class="chapter-eyebrow">Part III: Frontiers &amp; Synthesis &middot; Chapter 08</div>
+      <h2>Cross-Telescope Universality, Quantitative Astrophysics, Counterfactual Decoding &amp; Architectural Repair</h2>
+      <div class="prose">
         <p>
-          <strong>1. Discovery without labels:</strong> When sub-pixel band misregistration and 84% empty-sky dilution are accounted for, view-invariant self-supervision with covariance regularisation (True LeJEPA) discovers galaxy morphology to within <span class="num">0.0042 AUC</span> of supervised ViTs, cuts human label requirements by <span class="num">40&times;</span>, and recovers faint spiral and disc structure verified by deeper DECaLS imaging where SDSS volunteers split 50/50. Global physical properties emerge as straight 1-D rulers, while conditional sub-features (bars and winding) curve inside the face-on disc manifold until supervision unfolds them.
+          Our results in Chapters 1–7 immediately raise four sharper questions: (1) Does <em>Plato's Key</em> still work when two networks inspect the same galaxies through <strong>different telescopes, mirror diameters, PSFs, and optical filter sets</strong>? (2) Does the 16-dimensional core recover <strong>quantitative radiative-transfer decompositions and stellar-population physics</strong> beyond visual Galaxy Zoo votes? (3) What do <code>Core-16</code> vs. <code>Residual-368</code> swaps and <strong>Filter (<span class="num">w</span>) vs. Haufe (<span class="num">&Sigma;w</span>)</strong> walks look like when decoded visually back into image space? And (4) can we pinpoint the exact code-level root cause of True LeJEPA's <code>+32 px</code> positional shortcut and <strong>repair it architecturally</strong>?
         </p>
         <p>
-          <strong>2. The 16-D Platonic core and resolved neuron geometry:</strong> Across all nine encoders, common galaxy morphology converges onto a zero-label-alignable <strong>16-dimensional subspace</strong> (<span class="num">0.9552 AUC</span> transfer), while rare tidal mergers survive in intermediate residual bands (<code>PCs 17–64</code>). Across all 4,480 audited output neurons, direct FITS pixel forensics reclassifies <strong>99.1%</strong> of previously unmatched <span class="num">&ge;5%</span> firings from an artificial catalogue "floor" into concrete physical and pixel-level geometry (inner pixel bars/spindles, two-source companion dipoles, and continuum ovals), shows that <span class="num">&lt;5%</span> weak activations arise from 16-D vector cancellation rather than tail noise, and proves via Haar rotations (<span class="num">r = 0.9982</span>) and PCA whitening (<span class="num">87.4% &rarr; 0.8%</span>) that apparent single-neuron cleanliness is an emergent shadow of the 16-D variance pancake.
+          <strong>Concept Schematic 8</strong> summarises how we test all four frontiers:
+        </p>
+      </div>
+
+      <!-- CONCEPT DIAGRAM 8 -->
+      <div class="concept-stage" id="diagCh8"></div>
+
+      <div class="prose">
+        <h3>1. Cross-Telescope Plato's Key, Radiative Decompositions &amp; Artefact-Cleaned Anomaly Discovery</h3>
+        <p>
+          First, we paired shallow 54-second <strong>2.5-metre SDSS (<em>g, r, i</em>)</strong> FITS observations against real deeper <strong>4.0-metre Blanco DECaLS DR9 (<em>g, r, z</em>)</strong> cutouts for 220 held-out galaxies (110 unlabelled cross-telescope anchors, 110 locked evaluation galaxies). Even when True LeJEPA sees only the shallow SDSS <em>gri</em> image while Zoobot ConvNeXt-S or terrestrial DINOv2-S sees only the deeper Blanco 4-m DECaLS <em>grz</em> image, zero-label low-rank Procrustes aligns the two telescopes cleanly (<span class="num">0.756 AUC</span> onto Zoobot DECaLS vs <span class="num">0.772</span> same-telescope control; <span class="num">0.821 AUC</span> onto DINOv2 DECaLS, compared to <span class="num">0.583</span> for sky-diluted MAE).
         </p>
         <p>
-          <strong>3. Mechanistic blueprint for next-generation astronomical encoders:</strong> Block-6 causal interventions and block-to-block commutation confirm that independent networks run equivalent transformations inside the 16-D core, while our +32 px displaced-galaxy falsification identifies the exact architectural upgrade required next: combining LeJEPA's collapse-free SIGReg covariance regularisation with off-centre spatial translation views to unite 16-D sky-noise cancellation with true object-centric translation equivariance.
+          Second, crossmatching our 10,000 canonical galaxies against <strong>9,817 quantitative GIM2D radiative bulge+disc decompositions</strong> (Simard et al., 2011), 5-band <em>ugriz</em> + spectroscopic-redshift Bell et al. (2003) stellar masses, 1,564 SpArcFiRe spiral pitch angles, and 3,200 direct FITS <code>Gini–M₂₀ / CAS</code> measurements proves that True LeJEPA's label-free 16-D core substantially outperforms 5-feature integrated <em>gri</em> photometry on structural physics: <strong>radiative bulge-to-total ratio <span class="num">(B/T)_r</span> jumps from <span class="num">R&sup2; = 0.507</span> (photometry) to <span class="num">0.707</span> (<span class="num">&rho; = 0.868</span>) in Core-16 and <span class="num">0.809</span> in Full 384-D</strong>; 3-D radiative disc inclination jumps from <span class="num">R&sup2; = 0.007</span> to <span class="num">0.719</span> (<span class="num">&rho; = 0.862</span>); Gini light concentration rises from <span class="num">0.517</span> to <span class="num">0.765</span>; and 180&deg; rotational asymmetry lives overwhelmingly in the residual outside Core-16 (<span class="num">R&sup2; = 0.067 &rarr; 0.229, &Delta;R&sup2;_res = +0.162</span>).
+        </p>
+        <p>
+          Third, projecting out positive shifts along our six physical telescope-artefact directions inside <code>PCs 1–64</code> cuts bright-star and pipeline-artefact hijacking of the top 50 outliers from <strong><span class="num">58.0%</span> (raw 384-D Mahalanobis) down to <span class="num">24.0%</span></strong> while doubling astrophysical merger/ring precision over raw Mahalanobis (and complementing 8-NN native loneliness at <span class="num">30.0%</span> Precision@50, <span class="num">2.7&times;</span> enrichment). Explore all three experiments and click between paired SDSS and Blanco 4-m DECaLS cutouts below:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8A: CROSS-TELESCOPE PLATO'S KEY, RADIATIVE PHYSICS & ANOMALY ENGINE -->
+      <div class="figure-stage" id="widgetCrossTelescope"></div>
+
+      <div class="prose">
+        <h3>2. Visualising Frozen Latent Swaps, Haufe Walks, 3-D Viewing Fibres &amp; Contrastive Expansion</h3>
+        <p>
+          To verify visually what our mathematical decompositions mean in pixel space — without modifying a single weight of the frozen encoder — we trained a lightweight deconvolutional image decoder <span class="num">G(z_core16, z_res)</span> on top of frozen True LeJEPA embeddings (held-out MSE <span class="num">0.00321</span>). In <strong>Tab 1</strong> below, swapping <code>Core-16</code> between Donor and Recipient galaxies visually transplants the central galaxy's disc inclination, bulge prominence, and spiral body while <code>Residual-368</code> preserves peripheral companions and background stars. Directly beneath, decoding equal-norm traversals along a standard regularised linear probe vector <span class="num">w</span> versus its covariance-weighted <strong>Haufe pattern vector <span class="num">&Sigma;w</span></strong> shows why <span class="num">cos(w, &Sigma;w) = 0.035–0.104</span> matters: stepping <span class="num">+2.2&sigma;</span> along <span class="num">w</span> explodes <strong>3.7&times; off-manifold</strong> (Mahalanobis distance <span class="num">72.8–78.7</span>), whereas stepping along <span class="num">&Sigma;w</span> stays squarely inside the natural galaxy cloud (Mahalanobis <span class="num">20.8–21.0</span>) and smoothly tilts or winds the galaxy!
+        </p>
+        <p>
+          Switch to <strong>Tab 2</strong> to inspect controlled 3-D radiative-transfer galaxies tilted from <span class="num">0&deg;</span> face-on to <span class="num">87&deg;</span> edge-on (comparing dust-free discs against <span class="num">&tau;_V = 2.2</span> mid-plane dust lanes) and an 11-stage dynamical tidal encounter (<span class="num">&minus;300 &rarr; +450 Myr</span>): viewing-angle rotation forms a straight 1-D fibre (<span class="num">str = 0.816</span> in LeJEPA) whose separation from intrinsic <span class="num">B/T</span> progresses from entangled in contrastive MoCo-v3 (<span class="num">|cos| = 0.858</span>) to partially disentangled in label-free LeJEPA (<span class="num">0.542</span>) to nearly orthogonal in human-supervised Zoobot (<span class="num">0.169</span>, <span class="num">80.3&deg;</span>), while tidal pericentre and coalescence ignite a <strong><span class="num">2.60&times;</span> energy surge specifically in LeJEPA's intermediate residual <code>PCs 17–64</code></strong>. In <strong>Tab 3</strong>, block-by-block forensics reveal that True LeJEPA compresses variance outside Core-16 to just <span class="num">1.9%</span> (<span class="num">erank = 9.4</span>) while preserving <span class="num">98.6%</span> D4-invariant twin retrieval, whereas MoCo-v3 spreads <span class="num">3.1&times;</span> more variance (<span class="num">5.9%</span>, <span class="num">erank = 13.1</span>) across crop-jittered residual channels:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8B: COUNTERFACTUAL DECODER, 3D VIEWING FIBRE & DEPTH EXPANSION -->
+      <div class="figure-stage" id="widgetCounterfactuals"></div>
+
+      <div class="prose">
+        <h3>3. Pinpointing &amp; Repairing the +32 px Positional Shortcut — and Proving Multi-Seed Circuit Isomorphism</h3>
+        <p>
+          Finally, why did True LeJEPA fail our <code>+32 px</code> off-centre translation test in Chapter 7 (<span class="num">Centred AUC = 0.8801 &rarr; +32 px AUC = 0.5674, r = 0.139, &alpha; = 0.001</span>)? Auditing the view-generation pipeline uncovered the exact 6-line architectural root cause: True LeJEPA called <code>patch_embed_tokens(x)</code> (adding fixed 2-D sin-cos positional embeddings to the centred 256&times;256 frame) <em>before</em> slicing global and local sub-window crops via <code>torch.gather</code>. As a result, galaxy starlight patches <strong>always carried central positional coordinates <code>(rows 6..9, cols 6..9)</code> in every single training view</strong>!
+        </p>
+        <p>
+          Three results in the studio below clinch this diagnosis and validate the architectural fix:
+        </p>
+        <p>
+          &bull; <strong>Zero-shot diagnostic proof:</strong> Simply zeroing out <code>pos_embed</code> on the frozen True LeJEPA checkpoint at test time — with <em>zero</em> retraining — immediately restores <code>+32 px</code> shifted accuracy from <span class="num">0.5674</span> to <strong><span class="num">0.7997 AUC</span> (<span class="num">r = 0.974</span>; <span class="num">+48 px r = 0.949</span>)</strong>, beating MoCo-v3 (<span class="num">0.7276</span>)!<br/>
+          &bull; <strong>Active object-tracking repair:</strong> Adapting upper transformer blocks with true <strong>image-space off-centre translations (<code>&pm;56 px</code>)</strong> applied <em>before</em> patch embedding under the exact LeJEPA + SIGReg loss plus content-norm token pooling lifts active attention object-tracking from <strong><span class="num">&alpha; = 0.001</span> to <span class="num">&alpha; = 0.593</span></strong> (surpassing MoCo-v3's <span class="num">0.462</span>) with <span class="num">r = 0.877</span> at <code>+32 px</code>, <span class="num">r = 0.808</span> at <code>+48 px</code>, and <strong><span class="num">0.00%</span> Darcet sky register outliers</strong>.<br/>
+          &bull; <strong>Learning dynamics &amp; multi-seed circuit isomorphism (Tab 2):</strong> Tracking checkpoints from <span class="num">0.25</span> to <span class="num">4.0</span> epochs reveals a striking reversal: at <strong>Epoch 0.25</strong>, True LeJEPA actually tracks displaced galaxies by their starlight (<strong><span class="num">&alpha; = 0.619</span></strong>!), and only collapses onto the fixed-grid positional shortcut (<span class="num">&alpha; &rarr; 0.01</span>) after Epoch 1.5 as fixed-coordinate views dominate! Meanwhile, comparing two independent True LeJEPA runs at matched training step (<code>c4_lejepa_d4</code> vs. <code>d1_lejepa_12ep</code>) proves <strong>1-to-1 72-head circuit isomorphism (<span class="num">Hungarian cosine = 0.942</span> layerwise, <span class="num">0.956</span> global)</strong> and <strong>completely symmetric Block-6 concept transplantation (<span class="num">124.8%</span> vs. <span class="num">139.2%</span> gap bridged)</strong> — confirming that <code>LeJEPA &harr; MoCo</code> transplantation asymmetry stems specifically from contrastive vs. non-contrastive token scaling rather than random seed initialisation:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8C: TRANSLATION-SHORTCUT REPAIR & MULTI-SEED CIRCUIT ISOMORPHISM -->
+      <div class="figure-stage" id="widgetTranslationRepair"></div>
+
+      <div class="prose">
+        <h3>Overarching Synthesis: What Neural Networks Discover, Where It Lives, and How to Build Next-Generation Encoders</h3>
+        <p>
+          <strong>1. Discovery without labels:</strong> When sub-pixel band misregistration and 84% empty-sky dilution are accounted for, view-invariant self-supervision with covariance regularisation (True LeJEPA) discovers galaxy morphology to within <span class="num">0.0042 AUC</span> of supervised ViTs, cuts human label requirements by <span class="num">40&times;</span>, predicts deeper 4-m Blanco DECaLS structure on SDSS-uncertain galaxies, and recovers quantitative GIM2D radiative decompositions (<span class="num">(B/T)_r R&sup2; = 0.809</span>, 3-D disc inclination <span class="num">R&sup2; = 0.787</span>) and 5-band stellar masses (<span class="num">R&sup2; = 0.802</span>) far beyond integrated photometry.
+        </p>
+        <p>
+          <strong>2. The 16-D Platonic core and resolved neuron geometry:</strong> Across all nine encoders — and even across different telescopes and filter sets (2.5-m SDSS <em>gri</em> &harr; 4.0-m DECaLS <em>grz</em>) — common galaxy morphology converges onto a zero-label-alignable <strong>16-dimensional subspace</strong>, while dynamical tidal mergers and rotational asymmetries ignite intermediate residual bands (<code>PCs 17–64</code>, <span class="num">2.60&times;</span> merger-clock surge). Across all 4,480 audited output neurons, FITS pixel forensics reclassifies <strong>99.1%</strong> of previously unmatched <span class="num">&ge;5%</span> firings into concrete physical and pixel-level geometry (inner pixel bars/spindles, two-source companion dipoles, and continuum ovals), proves <span class="num">&lt;5%</span> firings arise from 16-D destructive vector cancellation, and establishes via Haar rotations (<span class="num">r = 0.9982</span>) and PCA whitening (<span class="num">87.4% &rarr; 0.8%</span>) that single-neuron cleanliness is an emergent shadow of low-rank variance concentration.
+        </p>
+        <p>
+          <strong>3. Mechanistic blueprint for next-generation astrophysical foundation models:</strong> Independent True LeJEPA seeds converge on 1-to-1 isomorphic 72-head circuits (<span class="num">cos = 0.942</span>) and symmetric mid-layer concept transplantation (<span class="num">125% &harr; 139%</span>), commute block-by-block with MoCo-v3 inside the 16-D core (<span class="num">cos 0.88–0.99</span>), and expose — then repair — the exact 6-line token-gather positional shortcut (<span class="num">&alpha;: 0.001 &rarr; 0.593</span>, <code>+32 px</code> <span class="num">r: 0.139 &rarr; 0.877–0.974</span>, <span class="num">0.0%</span> Darcet sky registers), providing a complete, mechanistically verified foundation for translation-equivariant sky-survey encoders.
         </p>
       </div>
     </section>

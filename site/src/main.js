@@ -16,6 +16,11 @@ import { mountLowRankToy } from './components/LowRankToyModel.js';
 import { mountInteractiveCircuit, mountVisualCircuitsGallery } from './components/InteractiveCircuit.js';
 import { mountAttention72 } from './components/Attention72Audit.js';
 import { mountPhase12 } from './components/Phase12Equivalence.js';
+import {
+  mountCrossTelescopeAndPhysics,
+  mountCounterfactualsAnd3DFibre,
+  mountTranslationRepairAndMultiSeed,
+} from './components/Phase13Frontiers.js';
 
 async function loadJson(path, optional = false) {
   try {
@@ -440,6 +445,9 @@ async function init() {
     neuronMeta,
     neuronBin,
     p12eData,
+    p13aData,
+    p13bData,
+    p13cData,
   ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
@@ -454,6 +462,9 @@ async function init() {
     loadJson('./data/neurons_9models_meta.json', true),
     loadBinary('./data/neurons_9models.bin', true),
     loadJson('./data/phase12e_circuits_and_attention.json', true),
+    loadJson('./data/phase13a_cross_telescope_physics_anomalies.json', true),
+    loadJson('./data/phase13b_depth_decoder_and_3dfibre.json', true),
+    loadJson('./data/phase13c_translation_repair_and_multiseed.json', true),
   ]);
 
   // Chapter 1
@@ -497,6 +508,17 @@ async function init() {
 
   // Chapter 7
   safeMount('Phase12', () => mountPhase12(document.getElementById('widgetPhase12'), p12a, p12b));
+
+  // Chapter 8 — Phase 13 Frontiers (Cross-Telescope, Physics Grounding, Counterfactuals & Shortcut Repair)
+  safeMount('CrossTelescopeAndPhysics', () =>
+    mountCrossTelescopeAndPhysics(document.getElementById('widgetCrossTelescope'), p13aData)
+  );
+  safeMount('CounterfactualsAnd3DFibre', () =>
+    mountCounterfactualsAnd3DFibre(document.getElementById('widgetCounterfactuals'), p13bData)
+  );
+  safeMount('TranslationRepairAndMultiSeed', () =>
+    mountTranslationRepairAndMultiSeed(document.getElementById('widgetTranslationRepair'), p13cData)
+  );
 }
 
 init();

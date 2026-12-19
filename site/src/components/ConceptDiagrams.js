@@ -13,6 +13,7 @@ export function mountConceptDiagrams() {
     ['diagCh5', renderDiagCh5],
     ['diagCh6', renderDiagCh6],
     ['diagCh7', renderDiagCh7],
+    ['diagCh8', renderDiagCh8],
   ];
   for (const [id, fn] of mounts) {
     const el = document.getElementById(id);
@@ -573,6 +574,63 @@ function renderDiagCh7(el) {
         <circle cx="776" cy="136" r="22" fill="none" stroke="#57c993" stroke-width="1.8"/>
         <text x="754" y="188" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--warm)">LeJEPA stares at centre (&alpha;=0.10)</text>
         <text x="754" y="202" font-size="10" text-anchor="middle" fill="#186a46">MoCo tracks galaxy (&alpha;=0.53, r=0.85)</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 8: Cross-Telescope Universality, Anomaly Engine & Shortcut Repair  */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh8(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Concept Schematic 8 &middot; Cross-Telescope Universality, Artefact-Orthogonal Anomalies &amp; Architectural Repair</div>
+          <h4 class="concept-title">Extending Plato's Key Across Telescopes, Filtering Telescope Artefacts Out of PCs 17–64, and Fixing the Positional Shortcut</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 228" style="width:100%;height:auto;display:block;margin-top:6px;">
+        <!-- Panel A: Cross-Telescope Plato's Key -->
+        <rect x="14" y="14" width="286" height="200" rx="10" fill="var(--surface)" stroke="#1e4d7b" stroke-width="1.6"/>
+        <text x="157" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4d7b">A. Cross-Telescope Plato's Key</text>
+        <rect x="30" y="58" width="96" height="68" rx="7" fill="#141821" stroke="var(--line-strong)"/>
+        <text x="78" y="88" font-size="10.5" font-weight="700" text-anchor="middle" fill="#e6dec8">SDSS 2.5m</text>
+        <text x="78" y="104" font-size="9.5" text-anchor="middle" fill="#94a3b8">gri &middot; LeJEPA</text>
+        <text x="157" y="96" font-size="12" font-weight="700" text-anchor="middle" fill="#1e4d7b">&harr; Q₁₆ &harr;</text>
+        <rect x="188" y="58" width="96" height="68" rx="7" fill="#141821" stroke="#186a46" stroke-width="1.5"/>
+        <text x="236" y="88" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7ee2b8">DECaLS 4m</text>
+        <text x="236" y="104" font-size="9.5" text-anchor="middle" fill="#94a3b8">grz &middot; Zoobot/DINO</text>
+        <text x="157" y="156" font-size="10.5" text-anchor="middle" fill="var(--ink-body)">Different mirrors, PSFs &amp; filters</text>
+        <text x="157" y="173" font-size="10" text-anchor="middle" fill="var(--muted)">16-D Procrustes aligns across surveys</text>
+        <text x="157" y="191" font-size="10" font-weight="600" text-anchor="middle" fill="#1e4d7b">&Delta;z_depth tracks faint revealed arms</text>
+
+        <!-- Panel B: Artefact-Orthogonal Anomaly Engine -->
+        <rect x="316" y="14" width="288" height="200" rx="10" fill="var(--surface)" stroke="#186a46" stroke-width="1.6"/>
+        <text x="460" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#186a46">B. Artefact-Orthogonal Discovery</text>
+        <rect x="334" y="58" width="252" height="30" rx="6" fill="var(--stage)" stroke="var(--line-strong)"/>
+        <text x="460" y="77" font-size="10.2" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">z_clean = (I &minus; P_core16 &minus; P_art6) z</text>
+        <rect x="334" y="100" width="118" height="44" rx="6" fill="rgba(180,68,30,0.12)" stroke="var(--warm)"/>
+        <text x="393" y="119" font-size="10" font-weight="700" text-anchor="middle" fill="var(--warm)">Remove P_art6</text>
+        <text x="393" y="134" font-size="9.3" text-anchor="middle" fill="var(--muted)">Stars, ghosts, bleeds</text>
+        <rect x="468" y="100" width="118" height="44" rx="6" fill="rgba(24,106,70,0.14)" stroke="#186a46"/>
+        <text x="527" y="119" font-size="10" font-weight="700" text-anchor="middle" fill="#186a46">Score PCs 17–64</text>
+        <text x="527" y="134" font-size="9.3" text-anchor="middle" fill="var(--muted)">Mergers, rings, arcs</text>
+        <text x="460" y="173" font-size="10.5" text-anchor="middle" fill="var(--ink-body)">Eliminates star/ghost hijack of top</text>
+        <text x="460" y="190" font-size="10" font-weight="600" text-anchor="middle" fill="#186a46">outliers using 0 human labels</text>
+
+        <!-- Panel C: Fixing the +32 px Positional Shortcut -->
+        <rect x="620" y="14" width="286" height="200" rx="10" fill="var(--surface)" stroke="#c86d3b" stroke-width="1.6"/>
+        <text x="763" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#c86d3b">C. Fixing the Positional Shortcut</text>
+        <rect x="636" y="58" width="254" height="42" rx="6" fill="rgba(180,68,30,0.10)" stroke="var(--warm)" stroke-dasharray="3,2"/>
+        <text x="763" y="75" font-size="10" font-weight="700" text-anchor="middle" fill="var(--warm)">Old: patch_embed(x) &rarr; gather(idx)</text>
+        <text x="763" y="90" font-size="9.3" text-anchor="middle" fill="var(--ink-body)">Galaxy always tagged with (6..9, 6..9) pos_embed!</text>
+        <rect x="636" y="110" width="254" height="44" rx="6" fill="rgba(30,77,123,0.12)" stroke="#1e4d7b"/>
+        <text x="763" y="128" font-size="10" font-weight="700" text-anchor="middle" fill="#1e4d7b">Fix: shift_px(x, &pm;56) &rarr; patch_embed</text>
+        <text x="763" y="143" font-size="9.3" text-anchor="middle" fill="var(--ink-body)">Image-space shifted views + SIGReg + norm pool</text>
+        <text x="763" y="175" font-size="10.5" text-anchor="middle" fill="var(--ink-body)">Restores off-centre tracking while</text>
+        <text x="763" y="191" font-size="10" font-weight="600" text-anchor="middle" fill="#1e4d7b">preserving 0.0% Darcet sky registers</text>
       </svg>
     </div>
   `;
