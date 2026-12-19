@@ -7,8 +7,13 @@ offline-capable interactive HTML paper to ``docs/exp_v1/exp_v1_paper.html``.
 
 from __future__ import annotations
 
+import base64
+import io
 import json
 import pathlib
+import re
+
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXP_DIR = ROOT / "docs" / "exp_v1"
@@ -1999,8 +2004,23 @@ def main() -> None:
 
     html = HTML_TEMPLATE.replace("__JSON_PAYLOAD__", json.dumps(payload, separators=(",", ":")))
     html = html.replace("__FIG0_BLOCK__", fig0_block)
+
+    # Inline all 17 figures as crisp WebP data URIs so the HTML is 100% self-contained
+    # and every figure renders regardless of where the HTML file is opened or copied.
+    def _inline_img(match: re.Match[str]) -> str:
+        rel = match.group(1)
+        img_path = (OUT_HTML.parent / rel).resolve()
+        if not img_path.exists():
+            raise FileNotFoundError(f"Missing figure referenced in HTML: {rel} -> {img_path}")
+        im = Image.open(img_path).convert("RGB")
+        buf = io.BytesIO()
+        im.save(buf, format="WEBP", quality=88, method=4)
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        return f'src="data:image/webp;base64,{b64}"'
+
+    html = re.sub(r'src="(\.\./\.\./assets/exp_v1/[^"]+\.png)"', _inline_img, html)
     OUT_HTML.write_text(html, encoding="utf-8")
-    print(f"Wrote {OUT_HTML} ({OUT_HTML.stat().st_size / 1024:.1f} KB)")
+    print(f"Wrote self-contained {OUT_HTML} ({OUT_HTML.stat().st_size / 1024 / 1024:.2f} MB)")
 
 
 if __name__ == "__main__":
