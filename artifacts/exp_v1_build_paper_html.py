@@ -158,6 +158,7 @@ def _build_payload() -> dict:
     dec = _load("phase7_decals_referee.json")
     dirs = _load("phase7_directions_and_shapes.json")
     p9 = _load("phase9_subspace.json")
+    shapes3d = _load("phase9b_axis_shapes_3d.json")
 
     return {
         "trajectories": trajectories,
@@ -176,6 +177,7 @@ def _build_payload() -> dict:
         "decals": dec,
         "directions": dirs,
         "phase9_sweep": p9["pillar12_rank_sweep"]["pair_sweeps"],
+        "shapes3d": shapes3d,
     }
 
 
@@ -534,7 +536,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–9B &middot; 9 Explorers &middot; 15 Figures</span>
+    <span class="badge">Phases 1–9B &middot; 10 Explorers (incl. 3D!) &middot; 16 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -1132,6 +1134,44 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <figcaption><strong>Figure 14.</strong> <em>Exhaustive geometry of all 37 GZ2 morphologies &amp; pure conditional physical axes (Phase 9B):</em> <strong>(A)</strong> Pure 1D linear AUC vs. 32D nonlinear MLP ceiling across all 37 raw GZ2 answers (31/37 lie on the diagonal). <strong>(B)</strong> Single-direction Spearman |&rho;| and centroid-path straightness for 8 pure conditional physical &amp; ordinal scales. <strong>Bottom:</strong> 4&times;5 real SDSS galaxy traversal strips along Pure Bulge Prominence, Pure Spiral Winding, Pure Arm Count, and Pure Smooth Ellipticity.</figcaption>
   </figure>
 
+  <figure>
+    <img src="../../assets/exp_v1/fig15_axis_shapes_3d_2d.png" alt="3D and 2D visualisations of the shapes of found galaxy directions in True LeJEPA" />
+    <figcaption><strong>Figure 15.</strong> <em>3D &amp; 2D Shapes of Found Galaxy Directions in True LeJEPA:</em> <strong>(A&ndash;C)</strong> 3D trajectories in PC1&ndash;PC3 showing straight 1D lines (Ellipticity, Inclination), gentle 1D curves (Bulge, Size, Redshift), and curved 2D arcs / horseshoes (Spiral Winding, Arm Count, Brightness). <strong>(D)</strong> 2D slice showing <code>in_between</code> roundness as a middle band/slab. <strong>(E)</strong> Direct normalised 2D curvature comparison across pure physical axes. <strong>(F)</strong> 2D radial shell showing stars/artefacts (median r = 5.9 vs 3.6 normal) living on the outer halo.</figcaption>
+  </figure>
+
+  <!-- INTERACTIVE WIDGET 10: ROTATABLE 3D MANIFOLD & AXIS-SHAPES EXPLORER -->
+  <div class="widget" id="sec-9-3">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 10 &mdash; Rotatable 3D Galaxy Manifold &amp; Axis Shapes (Drag to Spin!)</div>
+        <div class="widget-sub">Click and drag anywhere on the canvas to rotate the 3D PC1&ndash;PC3 galaxy cloud and inspect the exact 3D shapes of all 8 pure physical/ordinal curves.</div>
+      </div>
+      <div class="controls">
+        <label style="font-size:11.5px;">Curves:
+          <select id="rot3dGroup">
+            <option value="all">All 8 Pure Axes</option>
+            <option value="straight">Straight 1D Lines (Ellipticity, Inclination)</option>
+            <option value="gentle">Gentle 1D Curves (Bulge, Size, Redshift)</option>
+            <option value="arc">Curved Arcs (Winding, Arm Count, Brightness)</option>
+          </select>
+        </label>
+        <label style="font-size:11.5px;">Cloud colour:
+          <select id="rot3dColor">
+            <option value="f">Featured</option>
+            <option value="e">Edge-On</option>
+            <option value="s">Spiral</option>
+            <option value="b">Bar</option>
+          </select>
+        </label>
+        <button class="btn" id="rot3dReset" type="button">Reset View</button>
+      </div>
+    </div>
+    <div class="svg-stage" style="text-align:center;">
+      <canvas id="rot3dCanvas" width="800" height="440" style="width:100%;max-width:800px;height:auto;cursor:grab;border-radius:4px;"></canvas>
+      <div id="rot3dLegend" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px;font-size:11.5px;"></div>
+    </div>
+  </div>
+
   <!-- SECTION 10 -->
   <h2 id="sec-10"><span class="sec-num">10.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
   <p>Across Phases 1&ndash;7, the <code>exp_v1</code> programme establishes that a label-free Vision Transformer trained with multi-view invariance and SIGReg (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps matches a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminates sky-token dilution and band-misregistration artefacts completely (<code>S1 = 0/5</code>), requires 40&times; fewer labels than I-JEPA or MAE, sees past shallow SDSS volunteer uncertainty into deeper DECaLS structure (0.843 AUC on uncertain edge-on discs), and shares a low-rank (~16-D) <strong>Platonic morphology subspace</strong> with supervised Zoobot that supports 88% causal mid-layer activation patching into frozen upper ViT layers.</p>
@@ -1686,6 +1726,112 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   p9PairEl.addEventListener("change", drawP9);
   drawP9();
+
+  // WIDGET 10: Interactive Rotatable 3D Manifold & Axis-Shapes Canvas
+  (function initRot3D() {
+    const canvas = document.getElementById("rot3dCanvas");
+    if (!canvas || !DATA.shapes3d) return;
+    const ctx = canvas.getContext("2d");
+    const grpSel = document.getElementById("rot3dGroup");
+    const colSel = document.getElementById("rot3dColor");
+    const legEl = document.getElementById("rot3dLegend");
+    const cloud = DATA.shapes3d.cloud;
+    const curves = DATA.shapes3d.curves;
+    const curveColors = {
+      smooth_ellipticity: "#e74c3c", inclination: "#005b96",
+      bulge_prominence: "#16a085", angular_size: "#8e44ad", redshift: "#d35400",
+      spiral_winding: "#c0392b", arm_count: "#2980b9", brightness: "#f39c12"
+    };
+    let yaw = -0.75, pitch = 0.42, dragging = false, lx = 0, ly = 0;
+
+    function project(x, y, z) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - y * sy;
+      const y1 = x * sy + y * cy;
+      const y2 = y1 * cp - z * sp;
+      const z2 = y1 * sp + z * cp;
+      const fov = 560, dist = 48;
+      const sc = fov / (dist + z2);
+      return [canvas.width * 0.5 + x1 * sc, canvas.height * 0.52 - y2 * sc, z2];
+    }
+
+    function draw3D() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      ctx.fillStyle = isDark ? "#141820" : "#fafbfc";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw 3D coordinate axes
+      const o = project(0, 0, 0);
+      [["PC1", 14, 0, 0], ["PC2", 0, 14, 0], ["PC3", 0, 0, 14]].forEach(([lbl, ax, ay, az]) => {
+        const p = project(ax, ay, az);
+        ctx.strokeStyle = isDark ? "#3c4658" : "#cbd2da";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+        ctx.fillStyle = isDark ? "#9aa3b2" : "#555";
+        ctx.font = "11px sans-serif";
+        ctx.fillText(lbl, p[0] + 4, p[1] + 4);
+      });
+
+      // Project & depth-sort cloud points
+      const ck = colSel.value;
+      const pts = cloud.map(pt => {
+        const [px, py, pz] = project(pt.x, pt.y, pt.z);
+        return { px, py, pz, v: pt[ck] };
+      });
+      pts.sort((a, b) => b.pz - a.pz);
+      for (const p of pts) {
+        const r = Math.round(52 + p.v * 185);
+        const g = Math.round(120 - p.v * 55);
+        const b = Math.round(215 - p.v * 175);
+        ctx.fillStyle = `rgba(${r},${g},${b},0.34)`;
+        ctx.beginPath(); ctx.arc(p.px, p.py, 2.7, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Draw selected 3D axis trajectories
+      const grp = grpSel.value;
+      const legItems = [];
+      Object.entries(curves).forEach(([k, info]) => {
+        if (grp !== "all" && info.group !== grp) return;
+        const col = curveColors[k] || "#111";
+        const projPts = info.pts_3d.map(([x, y, z]) => project(x, y, z));
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        projPts.forEach(([px, py], i) => { if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+        ctx.stroke();
+        projPts.forEach(([px, py], i) => {
+          ctx.fillStyle = col;
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(px, py, i === projPts.length - 1 ? 6.2 : 3.8, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        });
+        const end = projPts[projPts.length - 1];
+        ctx.fillStyle = col;
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText(info.label.split("(")[0].trim(), end[0] + 7, end[1] + 3);
+        legItems.push(`<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:50%;background:${col};display:inline-block;"></span>${info.label} (str=${info.straightness})</span>`);
+      });
+      legEl.innerHTML = legItems.join("");
+    }
+
+    canvas.addEventListener("mousedown", e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.style.cursor = "grabbing"; });
+    window.addEventListener("mouseup", () => { dragging = false; canvas.style.cursor = "grab"; });
+    window.addEventListener("mousemove", e => {
+      if (!dragging) return;
+      yaw += (e.clientX - lx) * 0.008;
+      pitch = Math.max(-1.45, Math.min(1.45, pitch + (e.clientY - ly) * 0.008));
+      lx = e.clientX; ly = e.clientY;
+      draw3D();
+    });
+    grpSel.addEventListener("change", draw3D);
+    colSel.addEventListener("change", draw3D);
+    document.getElementById("rot3dReset").addEventListener("click", () => { yaw = -0.75; pitch = 0.42; draw3D(); });
+    draw3D();
+  })();
 })();
 </script>
 </body>
