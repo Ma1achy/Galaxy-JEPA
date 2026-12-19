@@ -1,0 +1,15 @@
+{
+  "name": "galaxy-jepa-paper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Galaxy-JEPA: Interactive research publication on self-supervised galaxy morphology, shared geometric subspaces, and mechanistic circuits.",
+  "scripts": {
+    "dev": "vite --port 4173 --open",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

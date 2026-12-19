@@ -496,6 +496,8 @@ def _p12_1_and_2_cross_layer_and_asymmetry(
     v_e = cf_df["t02_edgeon_a04_yes_fraction"].to_numpy(np.float32)
     d_idx = np.where(v_e >= 0.70)[0][:40]
     r_idx = np.where(v_e <= 0.25)[0][:40]
+    n_p = min(len(d_idx), len(r_idx))
+    d_idx, r_idx = d_idx[:n_p], r_idx[:n_p]
 
     # Use layer 5 (mid-depth) -> track survival through blocks 6, 7, 8, 9, 10!
     li = 5
