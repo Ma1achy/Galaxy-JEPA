@@ -358,7 +358,7 @@ function renderDiagCh4(el) {
         <line x1="263" y1="110" x2="328" y2="110" stroke="#1e4d7b" stroke-width="2.4"/>
         <rect x="330" y="24" width="260" height="172" rx="10" fill="var(--accent-bg)" stroke="#1e4d7b" stroke-width="2"/>
         <text x="460" y="48" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e4d7b">Plato's Key (Unlabelled Anchors)</text>
-        <text x="460" y="74" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">min_{QᵀQ=I} || Z_A U_k Q − Z_B V_k ||_F</text>
+        <text x="460" y="74" font-size="10.6" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">min_{QᵀQ=I} || Z_A U_k Q − Z_B V_k ||_F</text>
         <rect x="354" y="92" width="212" height="44" rx="7" fill="var(--surface)" stroke="var(--line-strong)"/>
         <text x="460" y="111" font-size="11" font-weight="600" text-anchor="middle" fill="#186a46">At k = 12–16: Pure Geometry &rarr; 0.955 AUC</text>
         <text x="460" y="127" font-size="10.5" text-anchor="middle" fill="var(--warm)">At k = 384: Fits 368 noise axes &rarr; 0.822 AUC</text>
@@ -379,60 +379,62 @@ function renderDiagCh4(el) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* CHAPTER 5: What Is "The Floor" in Goodfire Radial Wheels + 16-D Pancake    */
+/* CHAPTER 5: Resolved Radial Firing Wheels (No Artificial Floor) + Pancake   */
 /* -------------------------------------------------------------------------- */
 function renderDiagCh5(el) {
   el.innerHTML = `
     <div class="concept-card">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">Concept Schematic 5 &middot; Reading Goodfire Firing Wheels, "The Floor", "Cliffs" &amp; the Low-Rank Pancake</div>
-          <h4 class="concept-title">What "The Floor" Means on a Neuron Firing Wheel — and Why a 16-D Variance Pancake Makes Random Axes Look Clean</h4>
+          <div class="concept-kicker">Concept Schematic 5 &middot; Resolved Radial Firing Wheels, Eliminating the Artificial "Floor" &amp; the 16-D Pancake</div>
+          <h4 class="concept-title">Why Coarse Human Labels Created an Artificial "Floor" — and Why a 16-D Variance Pancake Makes Random Axes Equally Clean</h4>
         </div>
       </div>
-      <svg viewBox="0 0 920 275" style="width:100%;height:auto;display:block;margin-top:6px;">
-        <!-- LEFT: Anatomy of a Goodfire Radial Firing Wheel & "The Floor" -->
-        <rect x="14" y="14" width="448" height="246" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
-        <text x="238" y="38" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">A. Anatomy of a Goodfire Radial Firing Wheel</text>
+      <svg viewBox="0 0 920 278" style="width:100%;height:auto;display:block;margin-top:6px;">
+        <!-- LEFT: Resolved Physical + FITS-Pixel Radial Wheel (99.1% Physical Geometry) -->
+        <rect x="14" y="14" width="448" height="250" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+        <text x="238" y="38" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">A. Resolved Physical + Pixel Firing Wheel (99.1% Named Geometry)</text>
 
         <!-- Concentric rings -->
-        <circle cx="145" cy="146" r="88" fill="rgba(156,163,175,0.14)" stroke="#9ca3af" stroke-width="1.4"/>
-        <circle cx="145" cy="146" r="66" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="3,3"/>
-        <circle cx="145" cy="146" r="44" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="3,3"/>
-        <circle cx="145" cy="146" r="22" fill="rgba(30,77,123,0.22)" stroke="#1e4d7b" stroke-width="1.6"/>
-        <circle cx="145" cy="146" r="5" fill="#1e4d7b"/>
+        <circle cx="136" cy="148" r="86" fill="var(--bg)" stroke="var(--line-strong)" stroke-width="1.3"/>
+        <circle cx="136" cy="148" r="65" fill="none" stroke="var(--line-strong)" stroke-dasharray="3,3"/>
+        <circle cx="136" cy="148" r="44" fill="none" stroke="var(--line-strong)" stroke-dasharray="3,3"/>
+        <circle cx="136" cy="148" r="22" fill="rgba(140,45,25,0.22)" stroke="#8c2d19" stroke-width="1.6"/>
+        <circle cx="136" cy="148" r="5" fill="#8c2d19"/>
 
-        <!-- Grey wedge for THE FLOOR -->
-        <path d="M145,146 L83,84 A88,88 0 0,1 145,58 Z" fill="rgba(148,163,184,0.38)" stroke="#64748b" stroke-width="1.4"/>
-        <text x="98" y="64" font-size="10.5" font-weight="700" text-anchor="end" fill="#475569">"The Floor"</text>
-
-        <!-- Coloured coherent wedges -->
-        <path d="M145,146 L145,58 A88,88 0 0,1 226,112 Z" fill="rgba(154,52,18,0.20)"/>
-        <path d="M145,146 L226,112 A88,88 0 0,1 212,204 Z" fill="rgba(30,77,123,0.18)"/>
-        <path d="M145,146 L212,204 A88,88 0 0,1 92,216 Z" fill="rgba(24,106,70,0.18)"/>
+        <!-- Named Physical + FITS Pixel Wedges (replacing the former grey floor!) -->
+        <path d="M136,148 L136,62 A86,86 0 0,1 215,114 Z" fill="rgba(140,45,25,0.22)"/>
+        <path d="M136,148 L215,114 A86,86 0 0,1 206,198 Z" fill="rgba(200,109,59,0.22)"/>
+        <path d="M136,148 L206,198 A86,86 0 0,1 112,230 Z" fill="rgba(30,77,123,0.20)"/>
+        <path d="M136,148 L112,230 A86,86 0 0,1 53,168 Z" fill="rgba(47,133,90,0.22)"/>
+        <path d="M136,148 L53,168 A86,86 0 0,1 124,63 Z" fill="rgba(124,82,149,0.22)"/>
+        <!-- Tiny <1% true low-SNR noise sliver -->
+        <path d="M136,148 L124,63 A86,86 0 0,1 136,62 Z" fill="rgba(148,163,184,0.45)"/>
+        <text x="116" y="54" font-size="9.5" font-weight="700" text-anchor="end" fill="#64748b">&lt;1% true noise</text>
 
         <!-- Ring labels -->
-        <text x="145" y="149" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">MAX</text>
-        <text x="169" y="144" font-size="8.5" fill="var(--ink)">50%</text>
-        <text x="191" y="144" font-size="8.5" fill="var(--muted)">20%</text>
-        <text x="213" y="144" font-size="8.5" fill="var(--muted)">5%</text>
+        <text x="136" y="151" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">MAX</text>
+        <text x="160" y="146" font-size="8.5" fill="var(--ink)">50%</text>
+        <text x="182" y="146" font-size="8.5" fill="var(--muted)">20%</text>
+        <text x="205" y="146" font-size="8.5" fill="var(--muted)">5%</text>
 
         <!-- Callout explanations on right half of box A -->
-        <text x="252" y="72" font-size="11" font-weight="700" fill="#1e4d7b">&bull; Bullseye (50–100% of max):</text>
-        <text x="260" y="87" font-size="10.5" fill="var(--ink-body)">Strict prototype (e.g. b/a &lt; 0.26 needle).</text>
+        <text x="236" y="70" font-size="11" font-weight="700" fill="#8c2d19">&bull; Bullseye (50–100% of max):</text>
+        <text x="244" y="85" font-size="10.3" fill="var(--ink-body)">Strict prototype (e.g. b/a &lt; 0.26 needle).</text>
 
-        <text x="252" y="112" font-size="11" font-weight="700" fill="#186a46">&bull; Middle rings (5%–50% of max):</text>
-        <text x="260" y="127" font-size="10.5" fill="var(--ink-body)">Recursive generalisation to looser</text>
-        <text x="260" y="141" font-size="10.5" fill="var(--ink-body)">sibling shapes (spindles &rarr; ovals).</text>
+        <text x="236" y="109" font-size="11" font-weight="700" fill="#1e4d7b">&bull; Continuum Rings (5–50% of max):</text>
+        <text x="244" y="124" font-size="10.3" fill="var(--ink-body)">Spindles &rarr; inclined discs &rarr; mild ovals.</text>
 
-        <text x="252" y="167" font-size="11" font-weight="700" fill="#475569">&bull; "The Floor" (grey wedge / &lt;5%):</text>
-        <text x="260" y="182" font-size="10.5" fill="var(--ink-body)">Low-activation background chatter</text>
-        <text x="260" y="196" font-size="10.5" fill="var(--ink-body)">where projections are random noise.</text>
-        <text x="260" y="210" font-size="10.5" fill="var(--ink-body)">A <tspan font-weight="700">"cliff"</tspan> = sudden drop into the floor;</text>
-        <text x="260" y="224" font-size="10.5" fill="var(--ink-body)"><tspan font-weight="700">"no cliff"</tspan> = clean all the way to 5%!</text>
+        <text x="236" y="148" font-size="11" font-weight="700" fill="#2f855a">&bull; Former "Floor" Reclassified (99.1%):</text>
+        <text x="244" y="163" font-size="10.3" fill="var(--ink-body)">FITS pixels reveal <tspan font-weight="700">inner pixel bars</tspan>,</text>
+        <text x="244" y="177" font-size="10.3" fill="var(--ink-body)"><tspan font-weight="700">2-source companion dipoles</tspan> &amp; ovals</text>
+        <text x="244" y="191" font-size="10.3" fill="var(--ink-body)">missed by single-ellipse catalogues!</text>
+
+        <text x="236" y="215" font-size="11" font-weight="700" fill="#7c5295">&bull; Below 5% = 16-D Vector Cancellation:</text>
+        <text x="244" y="230" font-size="10.3" fill="var(--ink-body)">Opposing Core-16 axes cancel (&lt;0.8% noise).</text>
 
         <!-- RIGHT: Why Low-Rank Pancake Makes Arbitrary Vectors Clean -->
-        <rect x="476" y="14" width="430" height="246" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
+        <rect x="476" y="14" width="430" height="250" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
         <text x="691" y="38" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">B. Why Random Directions Are Equally Clean (r = 0.998)</text>
 
         <!-- Raw 16-D pancake -->
@@ -451,7 +453,7 @@ function renderDiagCh5(el) {
         <line x1="768" y1="162" x2="852" y2="86" stroke="var(--warm)" stroke-width="2.2"/>
         <text x="810" y="192" font-size="11" font-weight="600" text-anchor="middle" fill="var(--warm)">PCA-Whitened (&Sigma; = I₃₈₄)</text>
         <text x="810" y="208" font-size="10" text-anchor="middle" fill="var(--ink-body)">368 noise axes inflated to unit var</text>
-        <text x="810" y="224" font-size="10" text-anchor="middle" fill="var(--warm)"><tspan font-weight="700">0.8% clean</tspan> (collapses into floor!)</text>
+        <text x="810" y="224" font-size="10" text-anchor="middle" fill="var(--warm)"><tspan font-weight="700">0.8% clean</tspan> (drowned by tail noise)</text>
       </svg>
     </div>
   `;

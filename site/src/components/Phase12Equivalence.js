@@ -56,11 +56,11 @@ export function mountPhase12(container, p12a, p12b) {
   if (hasComm) {
     const rows = p12b.p12_3_commutation.per_layer;
     const W = 840,
-      H = 265,
-      padL = 52,
+      H = 285,
+      padL = 66,
       padR = 24,
       padT = 20,
-      padB = 38;
+      padB = 52;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (i) => padL + (i / 10) * pW;
@@ -77,9 +77,11 @@ export function mountPhase12(container, p12a, p12b) {
     s += `<path d="${mk((r) => r.e_core16_ridge)}" fill="none" stroke="var(--emerald)" stroke-width="2.4"/>`;
     rows.forEach((r, i) => {
       s += `<circle cx="${xOf(i)}" cy="${yOf(r.e_core16_proc)}" r="3.8" fill="var(--accent)"><title>b${r.block}→b${r.block + 1}: Core16 E=${r.e_core16_proc} (cos=${r.core16_path_cos}), Res368 E=${r.e_res368}</title></circle>`;
-      s += `<text x="${xOf(i)}" y="${H - padB + 18}" font-size="10.5" text-anchor="middle" fill="var(--muted)">b${i}&rarr;${i + 1}</text>`;
+      s += `<text x="${xOf(i)}" y="${H - padB + 17}" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">b${i}&rarr;${i + 1}</text>`;
     });
-    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--muted)">Discrepancy E (lower = stronger commutation) &middot; Blue: Core-16 Procrustes &middot; Emerald: Core-16 Ridge &middot; Terracotta: Residual-368 &middot; Grey: Random Null</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 18}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Transformer Layer Transition (&ell; &rarr; &ell;+1 across all 12 blocks)</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.6" text-anchor="middle" fill="var(--muted)">Blue: Core-16 Procrustes &middot; Emerald: Core-16 Ridge &middot; Dashed Terracotta: Residual-368 &middot; Dotted Grey: Random Null</text>`;
+    s += `<text transform="translate(16, ${padT + pH / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Commutation Error E_&ell; (0=exact)</text>`;
     panes.comm.innerHTML = `
       <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:12px;">
         <strong>Block-to-Block Computational Commutation (H12.3 Supported):</strong> Inside the 16-D semantic core, True LeJEPA and MoCo-v3 commute closely across all 11 transitions (path cosine <span class="num">0.88–0.99</span>, discrepancy <span class="num">0.02–0.28</span>), while their 368-D residuals diverge (<span class="num">0.26–0.99</span>).
@@ -191,11 +193,11 @@ export function mountPhase12(container, p12a, p12b) {
     const lm = a.LeJEPA_to_MoCo,
       ml = a.MoCo_to_LeJEPA;
     const W = 780,
-      H = 240,
-      padL = 54,
-      padR = 20,
+      H = 264,
+      padL = 66,
+      padR = 24,
       padT = 20,
-      padB = 36;
+      padB = 50;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (al) => padL + ((al + 2) / 10) * pW;
@@ -208,7 +210,10 @@ export function mountPhase12(container, p12a, p12b) {
     const mk = (arr) => arr.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.alpha).toFixed(1)},${yOf(r.gap_frac).toFixed(1)}`).join(' ');
     s += `<path d="${mk(lm.strength_sweep)}" fill="none" stroke="var(--accent)" stroke-width="3.2"/>`;
     s += `<path d="${mk(ml.strength_sweep)}" fill="none" stroke="var(--warm)" stroke-width="2.6" stroke-dasharray="5,3"/>`;
-    [-2, 0, 1, 2, 4, 8].forEach((al) => (s += `<text x="${xOf(al)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--muted)">&alpha;=${al}</text>`));
+    [-2, 0, 1, 2, 4, 8].forEach((al) => (s += `<text x="${xOf(al)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">&alpha;=${al}</text>`));
+    s += `<text x="${padL + pW / 2}" y="${H - 18}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Transplanted Concept Multiplier &alpha; (injected at Block 6)</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.6" text-anchor="middle" fill="var(--muted)">Solid Blue: LeJEPA &rarr; MoCo-v3 &middot; Dashed Terracotta: MoCo-v3 &rarr; LeJEPA</text>`;
+    s += `<text transform="translate(16, ${padT + pH / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Donor–Recipient Gap Bridged (%)</text>`;
     panes.asym.innerHTML = `
       <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:12px;">
         <strong>Asymmetry Explained (H12.2):</strong> Both directions survive propagation to Block 10 identically (<span class="num">1.16&times;</span> vs <span class="num">1.17&times;</span>), ruling out nonlinear suppression. Instead, MoCo's mid-layer token concept delta is <strong>7.0&times; smaller</strong> (<span class="num">0.021</span> vs <span class="num">0.146</span>) and fails to align with LeJEPA's downstream readout even at <span class="num">&alpha; = 4–8</span>.

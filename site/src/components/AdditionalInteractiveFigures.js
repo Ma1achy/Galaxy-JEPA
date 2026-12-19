@@ -7,44 +7,56 @@
  *  5. mountArtefactDirections  (replaces Fig 12: 6 injected observational artefacts 1D direction & 6x6 cosine explorer)
  */
 
-export function mountPatchSkyInspector(container, coreData, microData) {
+export function mountPatchSkyInspector(container, coreData, microData, apertureData) {
   if (!container || !coreData) return;
 
-  let petroMult = 1.5;
+  let petroMult = 1.4;
   let sampleIdx = 0;
   const gKeys = microData ? Object.keys(microData.galaxies).slice(0, 8) : [];
+
+  const radii = apertureData?.radii || [0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.25, 2.5];
+  const curves = apertureData?.curves || null;
 
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Interactive 16&times;16 ViT Sky-Token Footprint &amp; Pooling Baseline Comparison</h3>
+          <h3 class="fig-title">Interactive 16&times;16 ViT Sky-Token Aperture Sweep &amp; Live Readout Accuracy</h3>
           <p class="fig-sub">
-            Drag the aperture radius slider across a real 256&times;256 SDSS galaxy cutout to see how many of the 256 Vision Transformer tokens fall on actual galaxy light versus empty background sky — and compare pooling strategies on the right.
+            Drag the <strong>Aperture radius slider (0.4 &rarr; 2.5 R_petro)</strong> across a real 256&times;256 SDSS galaxy cutout. As the pooling circle expands from the bright core out into 84% empty sky, watch the <strong>live readout AUC bars and dilution curve on the right update dynamically</strong>: masked/unregularised encoders collapse as sky noise floods their token average, while True LeJEPA stays flat and self-cancels empty sky!
           </p>
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;">
-          <label>Aperture radius: <strong id="psRadLbl">1.5 R_petro</strong>
-            <input id="psRadSlider" type="range" min="0.6" max="2.5" step="0.1" value="1.5" style="width:120px;vertical-align:middle;margin-left:6px;" />
+          <label>Pooling aperture: <strong id="psRadLbl" style="color:var(--accent);">1.4 R_petro</strong>
+            <input id="psRadSlider" type="range" min="0.4" max="2.5" step="0.1" value="1.4" style="width:130px;vertical-align:middle;margin-left:6px;" />
           </label>
           <button id="psNextGal" class="chip">Switch SDSS Cutout &rarr;</button>
         </div>
       </div>
 
-      <div class="stage-panel" style="display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center;">
+      <div class="stage-panel" style="display:grid;grid-template-columns:268px 1fr;gap:24px;align-items:start;" class="ap-grid">
         <div style="text-align:center;">
-          <div style="position:relative;width:240px;height:240px;margin:0 auto;border-radius:10px;overflow:hidden;border:1.5px solid var(--ink);background:#0c0e13;">
+          <div style="position:relative;width:236px;height:236px;margin:0 auto;border-radius:10px;overflow:hidden;border:1.5px solid var(--ink);background:#0c0e13;">
             <img id="psImg" src="" alt="Real SDSS Galaxy" style="width:100%;height:100%;object-fit:cover;display:block;" />
             <svg id="psGridSvg" viewBox="0 0 256 256" style="position:absolute;inset:0;width:100%;height:100%;"></svg>
           </div>
           <div id="psStats" style="font-size:12px;color:var(--ink-body);margin-top:10px;line-height:1.5;"></div>
+          <div style="margin-top:8px;padding:8px 10px;border-radius:7px;background:var(--surface);border:1px solid var(--line);font-size:11px;color:var(--muted);text-align:left;line-height:1.45;">
+            <strong>What changes as you drag:</strong> Only blue-highlighted ViT patches inside the dashed amber circle are averaged into the galaxy representation. At <code>2.5 R_petro</code>, almost all 256 patches (including background sky noise) are pooled together.
+          </div>
         </div>
 
         <div>
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;">
-            Readout &amp; Baseline Median Binary AUC (30 Galaxy Zoo 2 Tasks)
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <div style="font-size:13px;font-weight:700;color:var(--ink);" id="psBarsTitle">
+              Live Pooled Readout Accuracy at 1.4 R_petro (Block-10 GZ2 Median ROC AUC)
+            </div>
+            <span style="font-size:11px;color:var(--muted);font-family:var(--mono);">Drag slider to test sky dilution!</span>
           </div>
           <div id="psBars"></div>
+          <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line);">
+            <svg id="psCurveSvg" viewBox="0 0 560 178" style="width:100%;height:auto;display:block;"></svg>
+          </div>
         </div>
       </div>
     </div>
@@ -53,46 +65,40 @@ export function mountPatchSkyInspector(container, coreData, microData) {
   const imgEl = container.querySelector('#psImg');
   const gridSvg = container.querySelector('#psGridSvg');
   const statsEl = container.querySelector('#psStats');
+  const barsTitle = container.querySelector('#psBarsTitle');
   const barsEl = container.querySelector('#psBars');
+  const curveSvg = container.querySelector('#psCurveSvg');
   const radSlider = container.querySelector('#psRadSlider');
   const radLbl = container.querySelector('#psRadLbl');
 
-  // Representative pooling benchmarks from Phase 2 & Phase 5
-  const benchRows = [
-    ['Supervised ViT-S/16 Ceiling (end-to-end labels)', 0.8807, 'var(--warm)'],
-    ['True LeJEPA · Plain Global Mean (mean_b11, 0 labels)', 0.8765, 'var(--accent)'],
-    ['True LeJEPA · Galaxy-Masked (1.5 R_petro, 0 labels)', 0.8758, 'var(--accent)'],
-    ['Tabular SDSS Pipeline Photometry (15 features, HGB)', 0.8082, 'var(--muted)'],
-    ['MoCo-v3 · Plain Global Mean (mean_b11, 0 labels)', 0.7973, 'var(--emerald)'],
-    ['I-JEPA · Galaxy-Masked (1.5 R_petro) vs Global Mean (0.768)', 0.8194, '#c86d3b'],
-    ['MAE · Galaxy-Masked (1.5 R_petro) vs Global Mean (0.714)', 0.7745, '#8b5fbf'],
-    ['Untrained Random ViT-S/16 Baseline (mean_b11)', coreData.baselines.untrained_mean || 0.678, 'var(--subtle)'],
+  const modelDefs = [
+    ['c4_lejepa_d4', 'True LeJEPA (Multi-View + SIGReg · 0 labels)', '#1e4d7b', 2.8],
+    ['c2_moco_d4', 'MoCo-v3 (Contrastive · 0 labels)', '#186a46', 2.2],
+    ['c1_ijepa_d4', 'I-JEPA (Masked Patch Prediction · 0 labels)', '#c86d3b', 2.2],
+    ['b1_beta0', 'No-SIGReg Control (β = 0 · 0 labels)', '#716e68', 2.0],
+    ['c3_mae_d4', 'MAE (Masked Pixel Reconstruction · 0 labels)', '#8b5fbf', 2.2],
   ];
 
-  barsEl.innerHTML = benchRows
-    .map(([lbl, val, col]) => {
-      const w = Math.max(4, ((val - 0.6) / 0.3) * 100);
-      return `
-      <div style="margin:8px 0;">
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
-          <span style="color:var(--ink-body);font-weight:500;">${lbl}</span>
-          <span style="font-family:var(--mono);font-weight:600;color:var(--ink);">${val.toFixed(4)}</span>
-        </div>
-        <div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;">
-          <div style="width:${w.toFixed(1)}%;height:100%;background:${col};border-radius:4px;"></div>
-        </div>
-      </div>`;
-    })
-    .join('');
+  function interpVal(arr, r) {
+    if (!arr || !arr.length) return 0.78;
+    if (r <= radii[0]) return arr[0];
+    if (r >= radii[radii.length - 1]) return arr[arr.length - 1];
+    for (let i = 0; i < radii.length - 1; i++) {
+      if (r >= radii[i] && r <= radii[i + 1]) {
+        const t = (r - radii[i]) / (radii[i + 1] - radii[i]);
+        return arr[i] * (1 - t) + arr[i + 1] * t;
+      }
+    }
+    return arr[arr.length - 1];
+  }
 
-  function renderPatchGrid() {
+  function renderAll() {
     radLbl.textContent = `${petroMult.toFixed(1)} R_petro`;
     if (gKeys.length && microData.galaxies[gKeys[sampleIdx]]) {
       imgEl.src = `data:image/webp;base64,${microData.galaxies[gKeys[sampleIdx]].img}`;
     }
-    // Cutout spans [-2.5, +2.5] R_petro across 256 px -> 1 R_petro = 51.2 px radius from center (128, 128)
-    //Wait: at 2.5 R_petro aperture radius in the full 256px stamp, galaxy footprint radius is ~1.0-1.5 R_petro (6.4%-16.4% of tokens)
-    const rPx = (petroMult / 2.5) * 65.0;
+
+    const rPx = (petroMult / 2.5) * 114.0;
     let galTokens = 0;
     let s = '';
     for (let r = 0; r < 16; r++) {
@@ -101,25 +107,95 @@ export function mountPatchSkyInspector(container, coreData, microData) {
         const cy = (r + 0.5) * 16 - 128;
         const inside = Math.hypot(cx, cy) <= rPx;
         if (inside) galTokens++;
-        s += `<rect x="${c * 16}" y="${r * 16}" width="16" height="16" fill="${inside ? 'rgba(56,189,248,0.12)' : 'rgba(15,18,24,0.46)'}" stroke="${inside ? 'rgba(56,189,248,0.65)' : 'rgba(255,255,255,0.14)'}" stroke-width="0.7"/>`;
+        s += `<rect x="${c * 16}" y="${r * 16}" width="16" height="16" fill="${inside ? 'rgba(56,189,248,0.14)' : 'rgba(12,15,22,0.56)'}" stroke="${inside ? 'rgba(56,189,248,0.72)' : 'rgba(255,255,255,0.12)'}" stroke-width="0.7"/>`;
       }
     }
-    s += `<circle cx="128" cy="128" r="${rPx.toFixed(1)}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>`;
+    s += `<circle cx="128" cy="128" r="${rPx.toFixed(1)}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,3"/>`;
     gridSvg.innerHTML = s;
-    const skyPct = (((256 - galTokens) / 256) * 100).toFixed(1);
-    statsEl.innerHTML = `<strong>${galTokens}</strong> galaxy tokens &middot; <strong style="color:var(--warm);">${256 - galTokens} (${skyPct}%)</strong> pure sky tokens`;
+
+    const skyInside = Math.max(0, galTokens - 36);
+    const skyShare = galTokens > 0 ? Math.round((skyInside / galTokens) * 100) : 0;
+    statsEl.innerHTML = `Pooling <strong>${galTokens} / 256</strong> tokens &middot; <strong style="color:var(--warm);">~${skyShare}%</strong> of pooled patches are background sky`;
+
+    barsTitle.textContent = `Live Token-Pooled Morphology Accuracy at ${petroMult.toFixed(1)} R_petro (${galTokens} tokens averaged)`;
+
+    const liveRows = modelDefs.map(([mk, lbl, col]) => {
+      const val = curves ? interpVal(curves[mk], petroMult) : 0.8;
+      const peak = curves ? Math.max(...curves[mk]) : val;
+      const drop = val - peak;
+      return { mk, lbl, col, val, drop };
+    });
+
+    barsEl.innerHTML = liveRows
+      .map(({ lbl, col, val, drop }) => {
+        const w = Math.max(4, ((val - 0.62) / 0.32) * 100);
+        const dropTag =
+          drop < -0.015
+            ? `<span style="color:var(--warm);font-size:11px;margin-left:6px;">(${drop.toFixed(3)} sky dilution)</span>`
+            : `<span style="color:var(--emerald);font-size:11px;margin-left:6px;">(sky-invariant)</span>`;
+        return `
+        <div style="margin:7px 0;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;">
+            <span style="color:var(--ink-body);font-weight:500;">${lbl}</span>
+            <span style="font-family:var(--mono);font-weight:700;color:var(--ink);">${val.toFixed(4)} ${dropTag}</span>
+          </div>
+          <div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;">
+            <div style="width:${Math.min(100, w).toFixed(1)}%;height:100%;background:${col};border-radius:4px;transition:width 0.08s;"></div>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    // Draw Live Aperture Dilution Curve with explicit X & Y axis titles and vertical slider cursor!
+    if (curves) {
+      const W = 560,
+        H = 178,
+        pL = 54,
+        pR = 20,
+        pT = 14,
+        pB = 38;
+      const pW = W - pL - pR,
+        pH = H - pT - pB;
+      const xOf = (r) => pL + ((r - 0.4) / 2.1) * pW;
+      const yOf = (v) => pT + (1 - (v - 0.63) / 0.31) * pH;
+      let cs = '';
+      [0.65, 0.75, 0.85, 0.92].forEach((v) => {
+        cs += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-opacity="0.5" stroke-dasharray="3,3"/>`;
+        cs += `<text x="${pL - 6}" y="${yOf(v) + 3.5}" font-size="9.5" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
+      });
+      // Vertical active aperture cursor
+      const cxCur = xOf(petroMult);
+      cs += `<line x1="${cxCur}" y1="${pT}" x2="${cxCur}" y2="${H - pB}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2"/>`;
+      cs += `<text x="${Math.min(W - pR - 42, Math.max(pL + 42, cxCur))}" y="${pT + 10}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#d97706">${petroMult.toFixed(1)} R_petro</text>`;
+
+      modelDefs.forEach(([mk, , col, lw]) => {
+        const ys = curves[mk];
+        if (!ys) return;
+        const d = radii.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r).toFixed(1)},${yOf(ys[i]).toFixed(1)}`).join(' ');
+        cs += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${lw}"/>`;
+        const curY = yOf(interpVal(ys, petroMult));
+        cs += `<circle cx="${cxCur.toFixed(1)}" cy="${curY.toFixed(1)}" r="3.8" fill="${col}" stroke="#fff" stroke-width="1"/>`;
+      });
+
+      [0.4, 0.8, 1.2, 1.6, 2.0, 2.5].forEach((r) => {
+        cs += `<text x="${xOf(r)}" y="${H - pB + 14}" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${r.toFixed(1)}</text>`;
+      });
+      cs += `<text x="${pL + pW / 2}" y="${H - 4}" font-size="10.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Pooling Aperture Radius (R_petro: tight galaxy core 0.4 &rarr; 84%-sky full cutout 2.5)</text>`;
+      cs += `<text transform="translate(13, ${pT + pH / 2}) rotate(-90)" font-size="10" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: GZ2 Median AUC</text>`;
+      curveSvg.innerHTML = cs;
+    }
   }
 
   radSlider.addEventListener('input', () => {
     petroMult = Number(radSlider.value);
-    renderPatchGrid();
+    renderAll();
   });
   container.querySelector('#psNextGal').addEventListener('click', () => {
     if (gKeys.length) sampleIdx = (sampleIdx + 1) % gKeys.length;
-    renderPatchGrid();
+    renderAll();
   });
 
-  renderPatchGrid();
+  renderAll();
 }
 
 export function mountCapacityAndLadder(container, coreData) {
@@ -173,11 +249,11 @@ export function mountCapacityAndLadder(container, coreData) {
     { name: 'True LeJEPA (Multi-View + SIGReg)', span: 60.6, auc: 0.7874, n90: 310, col: '#1e4d7b' },
   ];
   const W = 520,
-    H = 250,
-    pL = 52,
+    H = 264,
+    pL = 62,
     pR = 24,
     pT = 20,
-    pB = 38;
+    pB = 46;
   const xOf = (s) => pL + ((s - 15) / 52) * (W - pL - pR);
   const yOf = (a) => pT + (1 - (a - 0.68) / 0.13) * (H - pT - pB);
   let sc = `<line x1="${xOf(21.1)}" y1="${yOf(0.6964)}" x2="${xOf(60.6)}" y2="${yOf(0.7874)}" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="5,4"/>`;
@@ -191,7 +267,8 @@ export function mountCapacityAndLadder(container, coreData) {
     sc += `<circle cx="${xOf(p.span)}" cy="${yOf(p.auc)}" r="6.5" fill="${p.col}"/>`;
     sc += `<text x="${xOf(p.span) + (p.span > 55 ? -10 : 10)}" y="${yOf(p.auc) - 9}" font-size="11" text-anchor="${p.span > 55 ? 'end' : 'start'}" fill="${p.col}" font-weight="600">${p.name.split(' ')[0]}</text>`;
   });
-  sc += `<text x="${(pL + W - pR) / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--muted)">Morphological Span Ratio (gram_erank / emb_erank)</text>`;
+  sc += `<text x="${(pL + W - pR) / 2}" y="${H - 6}" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Morphological Span Ratio (% of representation rank aligned with GZ2)</text>`;
+  sc += `<text transform="translate(15, ${(pT + H - pB) / 2}) rotate(-90)" font-size="10.8" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: 37-Answer Mean AUC</text>`;
 
   panes.law.innerHTML = `
     <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:center;">
@@ -371,17 +448,24 @@ export function mountTomographyAndNuisance(container, coreData) {
     const rows = coreData.phase10_tomo[modKey]?.independent_bands || [];
     if (!rows.length) return;
     const W = 860,
-      H = 265,
-      pL = 52,
-      pR = 44,
-      pT = 20,
-      pB = 40;
+      H = 290,
+      pL = 66,
+      pR = 46,
+      pT = 22,
+      pB = 54;
     const xOf = (i) => pL + (i / Math.max(1, rows.length - 1)) * (W - pL - pR);
     const yOf = (v) => pT + (1 - Math.max(0, Math.min(1, v))) * (H - pT - pB);
     let s = '';
+    // Highlight Core-16 region (first 3 spectral bands: PC 1-4, 5-8, 9-16)
+    s += `<rect x="${pL - 10}" y="${pT}" width="${xOf(2.35) - (pL - 10)}" height="${H - pT - pB}" rx="5" fill="var(--accent-bg)"/>`;
+    s += `<text x="${(pL + xOf(2.2)) / 2}" y="${pT + 15}" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--accent)">16-D Semantic Core (PCs 1–16)</text>`;
     [0.25, 0.5, 0.75, 1.0].forEach((v) => {
       s += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="3,3"/><text x="${pL - 8}" y="${yOf(v) + 4}" font-size="10.5" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
     });
+    // Random chance 0.50 AUC reference
+    s += `<line x1="${pL}" y1="${yOf(0.5)}" x2="${W - pR}" y2="${yOf(0.5)}" stroke="var(--warm)" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="5,4"/>`;
+    s += `<text x="${W - pR - 4}" y="${yOf(0.5) - 5}" font-size="9.5" text-anchor="end" fill="var(--warm)">0.50 = random chance AUC</text>`;
+
     const series = [
       ['Common Morphology (AUC)', '#1e4d7b', (r) => r.common_auc, 'none'],
       ['Rare Morphology (AUC)', '#186a46', (r) => r.rare_auc, 'none'],
@@ -398,7 +482,10 @@ export function mountTomographyAndNuisance(container, coreData) {
       const lbl = r.band.replace(/^b\d+_/, '').replace('_', '–');
       s += `<text x="${xOf(i)}" y="${H - pB + 17}" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">PC ${lbl}</text>`;
     });
-    s += `<text x="${(pL + W - pR) / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--muted)">Blue: Common Morph &middot; Emerald: Rare Morph &middot; Ochre: Mergers &middot; Violet: Pipeline Suspect &middot; Grey: SNR R²</text>`;
+    s += `<text x="${(pL + W - pR) / 2}" y="${H - 18}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Disjoint PCA Spectral Band (trained &amp; probed independently on frozen embeddings)</text>`;
+    s += `<text x="${(pL + W - pR) / 2}" y="${H - 4}" font-size="10.6" text-anchor="middle" fill="var(--muted)">Blue: Common Morph (AUC) &middot; Emerald: Rare Morph &middot; Ochre: Mergers &middot; Violet: Pipeline Suspect &middot; Grey: SNR (R²)</text>`;
+    s += `<text transform="translate(16, ${(pT + H - pB) / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Y-Axis: Probe Accuracy (AUC / R²)</text>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = s;
   }
   container.querySelectorAll('[data-tm]').forEach((b) =>

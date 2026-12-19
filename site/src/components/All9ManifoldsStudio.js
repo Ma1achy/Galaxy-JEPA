@@ -73,11 +73,15 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
       </div>
 
       <!-- Guided Scientific Discovery Presets -->
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--muted);">
-        <strong style="color:var(--ink);">Guided comparisons:</strong>
-        <button class="chip m9-preset" data-p="mae">Why MAE folds morphology (LeJEPA vs MAE)</button>
-        <button class="chip m9-preset" data-p="zoobot">What supervision straightens: Bars &amp; Winding (LeJEPA vs Zoobot)</button>
-        <button class="chip m9-preset" data-p="dino">Astronomy vs Natural Images (LeJEPA vs DINOv2)</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--muted);">
+        <strong style="color:var(--ink);">Guided tours:</strong>
+        <button class="chip m9-preset" data-p="default">0. Overview: Reading Native Manifolds</button>
+        <button class="chip m9-preset" data-p="mae">1. Why MAE folds morphology (LeJEPA vs MAE)</button>
+        <button class="chip m9-preset" data-p="zoobot">2. What supervision straightens: Bars &amp; Winding (LeJEPA vs Zoobot)</button>
+        <button class="chip m9-preset" data-p="dino">3. Astronomy vs Natural Images (LeJEPA vs DINOv2)</button>
+      </div>
+      <div id="m9TourNote" style="margin-bottom:12px;padding:10px 14px;border-radius:8px;background:var(--accent-bg);border-left:3px solid var(--accent);font-size:12.5px;line-height:1.55;color:var(--ink-body);">
+        <strong>How to read this 3D manifold:</strong> Each dot is one of 520 real held-out SDSS galaxies projected onto the selected encoder's top 3 native principal axes (<code>PC1, PC2, PC3</code>). Thick coloured curves connect 7 quantile centroids along each physical property — when <strong>Straightness</strong> (<code>||c₇&minus;c₁|| / &Sigma;||&Delta;c||</code>, right panel) approaches <code>1.0</code>, the network encodes that property as a clean 1-D ruler; when it drops below <code>0.5</code>, the property curves or folds inside a sub-population.
       </div>
 
       <!-- 9-Model Family Switcher -->
@@ -481,9 +485,35 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
   });
 
   // Guided scientific comparison presets
+  const tourNoteEl = container.querySelector('#m9TourNote');
+  const PRESET_NOTES = {
+    default:
+      '<strong>How to read this 3D manifold:</strong> Each dot is one of 520 real held-out SDSS galaxies projected onto the selected encoder\'s top 3 native principal axes (<code>PC1, PC2, PC3</code>). Thick coloured curves connect 7 quantile centroids along each physical property — when <strong>Straightness</strong> (<code>||c₇&minus;c₁|| / &Sigma;||&Delta;c||</code>, right panel) approaches <code>1.0</code>, the network encodes that property as a clean 1-D ruler; when it drops below <code>0.5</code>, the property curves or folds inside a sub-population.',
+    mae:
+      '<strong>Guided Tour 1 — Why MAE Folds Morphology (Left: True LeJEPA vs. Right: MAE):</strong> In True LeJEPA, <em>Inclination</em> spans a long, straight 1-D spine across the galaxy cloud (straightness <code>0.86</code>). In pixel-reconstructing MAE (right), PC1–PC3 are dominated by background sky brightness and noise variance, crumpling the inclination trajectory into a folded loop!',
+    zoobot:
+      '<strong>Guided Tour 2 — What Supervision Straightens (Left: True LeJEPA vs. Right: Zoobot ConvNeXt-S):</strong> Self-supervised LeJEPA discovers global disc inclination and bulge prominence as straight lines, but leaves conditional sub-features like <em>Central Bar</em> and <em>Spiral Winding</em> curved inside the face-on disc branch. Supervised Zoobot (trained directly on Galaxy Zoo bar votes) pulls the bar trajectory out into an explicit linear axis!',
+    dino:
+      '<strong>Guided Tour 3 — Astronomical SSL vs. Terrestrial Natural Images (Left: True LeJEPA vs. Right: DINOv2):</strong> Even though DINOv2 never saw a telescope image during pretraining, its generic shape and curvature detectors still organise galaxies into a continuous manifold — though spiral winding and subtle bulge structure remain compressed compared to domain-native LeJEPA.',
+  };
+
   container.querySelectorAll('.m9-preset').forEach((btn) => {
     btn.addEventListener('click', () => {
       const p = btn.dataset.p;
+      container.querySelectorAll('.m9-preset').forEach((b) => b.classList.toggle('active', b === btn));
+      if (tourNoteEl && PRESET_NOTES[p]) tourNoteEl.innerHTML = PRESET_NOTES[p];
+      if (p === 'default') {
+        splitMode = false;
+        spotlightAxis = null;
+        container.querySelectorAll('[data-smode]').forEach((b) => b.classList.toggle('active', b.dataset.smode === 'single'));
+        compareBar.style.display = 'none';
+        rightPane.style.display = 'none';
+        canvasWrap.style.gridTemplateColumns = '1fr';
+        renderModelBar();
+        renderRightSide();
+        drawAll();
+        return;
+      }
       splitMode = true;
       container.querySelectorAll('[data-smode]').forEach((b) => b.classList.toggle('active', b.dataset.smode === 'split'));
       compareBar.style.display = 'flex';

@@ -381,9 +381,9 @@ export function mountFloorForensicsExplorer(container, floorData) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Forensic Anatomy of "The Floor": FITS Pixel Blind Spots vs. Sub-5% Vector Cancellation</h3>
+          <h3 class="fig-title">Why We Reclassified the Former "Floor": FITS-Pixel Geometry (&ge;5%) vs. 16-D Vector Cancellation (&lt;5%)</h3>
           <p class="fig-sub">
-            Why do galaxies land in "the floor"? Decomposing <strong>all 384 neurons</strong> from 100% max all the way down to 0–2% near-zero activations — and inspecting the raw 256&times;256 FITS pixels of previously unmatched galaxies — separates <strong>catalogue blind spots above 5%</strong> from <strong>16-D vector cancellation below 5%</strong>.
+            Inspecting raw 256&times;256 FITS pixels proved that <strong>99.1%</strong> of galaxies previously left unmatched above 5% by single-ellipse SDSS catalogue rules are genuine physical geometry (now classified directly into named wedges in the Observatory above). Below 5% of max, weak activations arise from <strong>16-D vector cancellation</strong> rather than tail noise (&lt;0.8%).
           </p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="ffScopeChips">
@@ -414,20 +414,20 @@ export function mountFloorForensicsExplorer(container, floorData) {
             </div>
           </div>
 
-          <!-- RIGHT: Unmasking the >=5% Grey Wedge via Direct FITS Pixels -->
+          <!-- RIGHT: Reclassified Physical/Pixel Categories -->
           <div style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;">
-            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;" id="ffRightTitle">What Was Hiding Inside the &ge;5% Grey "Floor" Wedge?</strong>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;" id="ffRightTitle">Reclassified Physical &amp; FITS-Pixel Categories (&ge;5% Ring)</strong>
             <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
-              Direct FITS pixel &amp; Core-16 audit of galaxies left unmatched by single-ellipse SDSS catalogue rules:
+              Direct FITS pixel &amp; Core-16 decomposition of galaxies missed by single-ellipse SDSS catalogue cuts:
             </div>
             <div id="ffUnmaskedBars"></div>
           </div>
         </div>
 
-        <!-- BOTTOM: Real Annotated SDSS Cutouts of Each Unmasked Floor Mechanism -->
+        <!-- BOTTOM: Real Annotated SDSS Cutouts of Each Reclassified Physical Mechanism -->
         <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-            <strong style="font-size:13px;color:var(--ink);">Real SDSS Cutout Evidence: Inspect Former "Floor" Galaxies by Unmasked Mechanism</strong>
+            <strong style="font-size:13px;color:var(--ink);">Real SDSS Cutout Evidence: Inspect Reclassified Galaxies by Physical/Pixel Category</strong>
             <div id="ffMechTabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
           </div>
           <div id="ffMechDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;"></div>
@@ -506,8 +506,8 @@ export function mountFloorForensicsExplorer(container, floorData) {
       : nObj.unmasked_pct;
 
     rightTitle.textContent = isAll
-      ? 'Mean Breakdown of Former ≥5% Grey "Floor" (8 Showcase Wheels)'
-      : `Neuron #${nObj.neuron}: Former ≥5% Grey "Floor" Unmasked`;
+      ? 'Reclassified Physical & Pixel Categories (99.1% Resolved)'
+      : `Neuron #${nObj.neuron}: Reclassified Physical & Pixel Categories`;
 
     unmaskedEl.innerHTML = cats
       .map(

@@ -84,18 +84,18 @@ export function mountSubspaceExplorer(container, coreData) {
     const maxK = Math.max(...ks);
 
     const W = 880,
-      H = 285,
-      padL = 52,
-      padR = 24,
-      padT = 20,
-      padB = 42;
+      H = 300,
+      padL = 68,
+      padR = 28,
+      padT = 22,
+      padB = 52;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (k) => padL + (Math.log2(k) / Math.log2(maxK)) * pW;
     const yOf = (v) => padT + (1 - (v - 0.62) / 0.36) * pH;
 
     let s = `<rect x="${xOf(10)}" y="${padT}" width="${xOf(18) - xOf(10)}" height="${pH}" rx="4" fill="var(--accent-bg)"/>`;
-    s += `<text x="${(xOf(10) + xOf(18)) / 2}" y="${padT + 15}" font-size="11" text-anchor="middle" fill="var(--accent)" font-weight="600">k = 12–16 peak</text>`;
+    s += `<text x="${(xOf(10) + xOf(18)) / 2}" y="${padT + 15}" font-size="11" text-anchor="middle" fill="var(--accent)" font-weight="700">Optimal Core (k = 12–16)</text>`;
     [0.65, 0.75, 0.85, 0.95].forEach((v) => {
       s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-dasharray="3,3"/>`;
       s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
@@ -108,10 +108,20 @@ export function mountSubspaceExplorer(container, coreData) {
     rows.forEach((r) => {
       s += `<circle cx="${xOf(r.k)}" cy="${yOf(r.procrustes_xfer_auc)}" r="3.5" fill="var(--accent)"><title>k=${r.k} · Procrustes ${r.procrustes_xfer_auc} · Ridge ${r.ridge_xfer_auc}</title></circle>`;
     });
+    // Annotate peak vs full-rank collapse right on the chart!
+    const peakRow = rows.reduce((best, r) => (r.procrustes_xfer_auc > best.procrustes_xfer_auc ? r : best), rows[0]);
+    const fullRow = rows[rows.length - 1];
+    s += `<circle cx="${xOf(peakRow.k)}" cy="${yOf(peakRow.procrustes_xfer_auc)}" r="5.5" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+    s += `<text x="${xOf(peakRow.k) + 10}" y="${yOf(peakRow.procrustes_xfer_auc) - 6}" font-size="10.5" font-weight="700" fill="var(--accent)">Peak ${peakRow.procrustes_xfer_auc.toFixed(3)} (k=${peakRow.k})</text>`;
+    s += `<text x="${xOf(fullRow.k) - 8}" y="${yOf(fullRow.procrustes_xfer_auc) + 15}" font-size="10.5" font-weight="600" text-anchor="end" fill="var(--warm)">Full rank k=${fullRow.k}: ${fullRow.procrustes_xfer_auc.toFixed(3)} (tail noise interference)</text>`;
+
     [1, 2, 4, 8, 16, 32, 64, 128, maxK].forEach((k) => {
-      if (k <= maxK) s += `<text x="${xOf(k)}" y="${H - padB + 18}" font-size="11" text-anchor="middle" fill="var(--muted)">${k}</text>`;
+      if (k <= maxK) s += `<text x="${xOf(k)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${k}D</text>`;
     });
-    s += `<text x="${padL + pW / 2}" y="${H - 5}" font-size="11.5" text-anchor="middle" fill="var(--muted)">Subspace Rank k (log scale) &middot; Blue: Orthogonal Procrustes &middot; Terracotta dashed: Ridge &middot; Emerald dotted: Native Probe</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 18}" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Retained PCA Subspace Rank k (number of dimensions kept before Procrustes alignment, log₂ scale)</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.8" text-anchor="middle" fill="var(--muted)">Solid Blue: Zero-Label Orthogonal Procrustes &middot; Dashed Terracotta: Regularised Ridge &middot; Dotted Emerald: Recipient Native Probe Ceiling</text>`;
+    s += `<text transform="translate(17, ${padT + pH / 2}) rotate(-90)" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Y-Axis: Cross-Model Transfer ROC AUC</text>`;
+    rkSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     rkSvg.innerHTML = s;
   }
 
