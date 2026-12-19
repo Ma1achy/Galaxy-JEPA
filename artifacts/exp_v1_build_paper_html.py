@@ -543,7 +543,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–10 &middot; 11 Explorers (incl. 3D!) &middot; 17 Figures</span>
+    <span class="badge">Phases 1–11 &middot; 11 Explorers (incl. 3D!) &middot; 18 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -592,7 +592,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <li class="toc-sub"><a href="#sec-10-3">10.3 Nuisance &amp; Goodfire Nulls</a></li>
     <li class="toc-sub"><a href="#sec-10-4">10.4 Live b6 Causal Proof</a></li>
     <li class="toc-sub"><a href="#sec-10-5">10.5 Artefact Directions</a></li>
-    <li><a href="#sec-11">11. Conclusion &amp; Phase 8 Scale-Up</a></li>
+    <li><a href="#sec-11">11. Phase 11: Semantic Mechanics</a></li>
+    <li><a href="#sec-12">12. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
 
@@ -1285,8 +1286,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </tbody>
   </table>
 
-  <!-- SECTION 11 -->
-  <h2 id="sec-11"><span class="sec-num">11.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
+  <!-- SECTION 11: PHASE 11 SEMANTIC MECHANICS -->
+  <h2 id="sec-11"><span class="sec-num">11.</span>Phase 11: Semantic Mechanics &mdash; Controls, Causal Rank &amp; Cross-Model Concept Transplantation</h2>
+  <div class="tldr">
+    <strong class="tldr-tag">Plain-English TL;DR</strong>
+    Phase 11 closes Phase 10's energy/norm loopholes and tests whether <em>individual physical concepts</em> are causally transferable between independently trained networks at mid-layer <code>blocks[6]</code>:
+    <strong>(1) Energy &amp; Norm Controls:</strong> Restoring exact token L2 norms after removing <code>Core16</code> still collapses AUC to <code>0.692</code> (ruling out magnitude artefacts), and removing the exact same <code>84.7%</code> energy uniformly via isotropic attenuation only drops AUC to <code>0.864</code> (vs <code>0.705</code> for <code>Core16</code>) &mdash; while matching <code>Core16</code>'s energy with random axes requires <strong>326 of 384 dimensions</strong> (20.4&times; energy concentration).
+    <strong>(2) Causal Dimensionality (P11.1):</strong> Live <code>b6</code> causal rank sweep gives <strong><code>d_causal(S &ge; 90%) = 24</code></strong> and <strong><code>d_causal(S &ge; 95%) = 48</code></strong> &mdash; 1.5&ndash;3&times; wider than final pooled alignment rank (12&ndash;16) because mid-layer tokens still carry intermediate spatial features.
+    <strong>(3) Cross-Model Rank-1 Concept Transplantation (P11.5):</strong> Extracting <em>only</em> a single rank-1 concept delta from <code>LeJEPA</code> at <code>b6</code>, translating via unlabelled orthogonal Procrustes into <code>MoCo-v3</code>, and running frozen <code>MoCo b7..b10</code> bridges <strong>75.3% of the Donor&ndash;Recipient gap for <code>edge_on</code></strong> (<code>&Delta;P = +0.370</code> vs <code>+0.190</code> random control, <code>0.098</code> off-target) and <strong>39.7% for <code>round</code></strong> (<code>&Delta;P = +0.115</code> vs <code>&minus;0.002</code> random control!). The reverse direction (<code>MoCo &rarr; LeJEPA</code>) is near zero (&lt;0.006), exposing an asymmetry in mid-layer SNR and perturbation robustness.
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig17_phase11_semantic_mechanics.png" alt="Phase 11 Semantic Mechanics: energy controls, causal rank sweep, 5x5 C_ij, and cross-model concept transplantation" />
+    <figcaption><strong>Figure 17.</strong> <em>Phase 11 &mdash; Semantic Mechanics (Priorities 1&ndash;4, live <code>blocks[6]</code> interventions through frozen <code>blocks[7..10]</code>):</em> <strong>(A)</strong> Energy-matched &amp; norm-preserving causal controls (<code>Core16</code> holds 84.7% of <code>b6</code> token energy, equivalent to 326 random dims; norm-restored ablation still collapses AUC to 0.692). <strong>(B)</strong> Causal Sufficiency <em>S</em>(<em>k</em>) and Necessity <em>N</em>(<em>k</em>) across <code>k = 1..128</code> (<code>d_causal(90%) = 24</code>, <code>d_causal(95%) = 48</code>). <strong>(C)</strong> Within-LeJEPA 5&times;5 rank-1 Causal Interaction Matrix <em>C<sub>ij</sub></em>. <strong>(D)</strong> Cross-model rank-1 concept transplantation (<code>LeJEPA &rarr; MoCo-v3</code> via unlabelled <code>b6</code> Plato's Key): 75% gap bridged on <code>edge_on</code> and 40% on <code>round</code> (vs 0% random control).</figcaption>
+  </figure>
+
+  <!-- SECTION 12 -->
+  <h2 id="sec-12"><span class="sec-num">12.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
   <p>Across Phases 1&ndash;7, the <code>exp_v1</code> programme establishes that a label-free Vision Transformer trained with multi-view invariance and SIGReg (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps matches a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminates sky-token dilution and band-misregistration artefacts completely (<code>S1 = 0/5</code>), requires 40&times; fewer labels than I-JEPA or MAE, sees past shallow SDSS volunteer uncertainty into deeper DECaLS structure (0.843 AUC on uncertain edge-on discs), and shares a low-rank (~16-D) <strong>Platonic morphology subspace</strong> with supervised Zoobot that supports 88% causal mid-layer activation patching into frozen upper ViT layers.</p>
   <p><strong>Phase 8 (Active):</strong> A 3&times; longer-horizon scaled-up True LeJEPA run (<code>d1_lejepa_12ep</code>, 12.0 epochs / 303,600 steps, probing every 1.0 epoch via <code>artifacts/exp_phase8_lejepa_scale.py</code>) is now training on <code>pretrain_v2</code> to test whether label-free True LeJEPA breaks past the 0.8807 Supervised ViT-S/16 ceiling and closes the remaining 0.022 gap to supervised Zoobot ConvNeXt-Small.</p>
 </article>
