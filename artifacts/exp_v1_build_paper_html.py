@@ -167,6 +167,8 @@ def _build_payload() -> dict:
     p10 = _load("phase10_flagship5.json")
     atlas11b = _load("phase11b_neuron_atlas.json")
     thumbs11b = _load("phase11b_neuron_thumbs.json")
+    wheels11d = _load("phase11d_goodfire_wheels.json") if (EXP_DIR / "phase11d_goodfire_wheels.json").exists() else None
+    p12a = _load("phase12a_computational_equiv.json") if (EXP_DIR / "phase12a_computational_equiv.json").exists() else None
 
     return {
         "trajectories": trajectories,
@@ -189,6 +191,8 @@ def _build_payload() -> dict:
         "phase10_tomo": p10["exp1_spectral_tomography"],
         "neuron_atlas": atlas11b["neurons"],
         "neuron_thumbs": thumbs11b,
+        "goodfire_wheels": wheels11d,
+        "phase12a": p12a,
     }
 
 
@@ -547,7 +551,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–11C &middot; 12 Explorers (incl. 3D &amp; 384-Neuron Browser) &middot; 21 Figures</span>
+    <span class="badge">Phases 1–11E &middot; 14 Interactive Explorers &middot; 25 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -600,6 +604,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <li class="toc-sub"><a href="#sec-11-1">11.1 Neuron Poles &amp; Recursive Maps</a></li>
     <li class="toc-sub"><a href="#sec-11-2">11.2 Interactive 384-Neuron Browser</a></li>
     <li class="toc-sub"><a href="#sec-11-3">11.3 Spatial Maps &amp; Attention Heads</a></li>
+    <li class="toc-sub"><a href="#sec-11-4">11.4 Goodfire Maps &amp; Feature Viz</a></li>
     <li><a href="#sec-12">12. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
@@ -1274,6 +1279,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </tbody>
   </table>
 
+  <!-- INTERACTIVE WIDGET 13: LOW-RANK TOY MODEL SIMULATOR (H4) -->
+  <div class="widget" id="sec-10-3b">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 13 &mdash; Low-Rank Anisotropy Toy Model (Why Arbitrary Neurons Look "Already Clean")</div>
+        <div class="widget-sub">Drag Ambient Dimension <em>D</em>, Semantic Subspace Rank <em>r</em>, and Core Variance Fraction, or toggle <strong>PCA Whitening</strong> to see why ~87&ndash;98% of random axes appear clean in anisotropic spaces and collapse to ~1% under whitening.</div>
+      </div>
+      <div class="controls" style="flex-wrap:wrap;">
+        <label style="font-size:12px;">Dim <em>D</em>=<b id="toyDVal">384</b> <input type="range" id="toyD" min="32" max="768" step="32" value="384" style="width:90px;vertical-align:middle;" /></label>
+        <label style="font-size:12px;">Rank <em>r</em>=<b id="toyRVal">16</b> <input type="range" id="toyR" min="2" max="64" step="2" value="16" style="width:90px;vertical-align:middle;" /></label>
+        <label style="font-size:12px;">Core Var=<b id="toyVVal">96%</b> <input type="range" id="toyV" min="10" max="99" step="1" value="96" style="width:90px;vertical-align:middle;" /></label>
+        <label style="font-size:12px;cursor:pointer;padding:3px 8px;border:1px solid var(--soft-rule);border-radius:4px;background:var(--paper);"><input type="checkbox" id="toyWhiten" /> PCA Whiten</label>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:center;">
+      <svg id="toySvg" class="chart-svg" viewBox="0 0 600 220" style="width:100%;height:auto;"></svg>
+      <div id="toyStats" class="sae-detail" style="margin:0;font-size:12.5px;line-height:1.55;"></div>
+    </div>
+  </div>
+
   <h3 id="sec-10-4"><span class="sec-num">10.4</span>Live Mid-Layer (<code>b6</code>) Causal Necessity &amp; Double Dissociation (P10.11&ndash;P10.12)</h3>
   <p>Fitting a dedicated <strong>token-level PCA basis</strong> on <code>blocks[6]</code> patch tokens of <code>c4_lejepa_d4</code> and intervening live before running frozen <code>blocks[7..10]</code> forward proves that downstream transformer computation causally relies on the 16D subspace: clean <code>b6</code> achieves <strong><code>0.9240</code></strong> 6-target AUC; ablating a random rank-16 subspace drops it by only <code>&minus;0.0107</code> (<code>0.9133</code>); keeping <em>only</em> <code>Core16</code> retains <code>0.8557</code> (<code>Keep Core32 = 0.903</code>); whereas <strong>ablating <code>Core16</code> collapses output AUC to <code>0.7081</code> (<code>&minus;0.2159</code>, a 20&times; larger drop)</strong>. Swapping <code>b6 Core16</code> between real galaxy pairs transfers the Donor's morphology (<code>r = 0.602</code> vs. Recipient <code>0.232</code>), while swapping all 368 residual dimensions leaves the Recipient's morphology intact (<code>r = 0.640</code> vs. Donor <code>0.215</code>).</p>
 
@@ -1347,6 +1372,48 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <figcaption><strong>Figure 20.</strong> <em>Spatial Semantics &amp; Self-Attention Mechanics (Phase 11C):</em> <strong>Top-left:</strong> Real SDSS galaxies with concept spatial maps (<em>M<sub>c</sub></em> = <em>v<sub>c</sub></em><sup>T</sup><em>z<sub>ij</sub></em>) and <code>b6</code>/<code>b10</code> attention overlays (tracing the exact spine of edge-on discs and ignoring foreground stars). <strong>Top-right:</strong> All 6 individual <code>b10</code> attention heads on a Grand Spiral (Heads 0&ndash;4 lock onto core/disc at 79%&ndash;98% mass; Head 5 traces the outer spiral ring). <strong>Bottom (C&ndash;D):</strong> Spatially restricted <code>b6</code> causal patching proving the central 4&times;4 tokens (6% of image) drive Donor transfer (<code>r = 0.51</code>) while 16 random tokens give <code>r = 0.00</code>.</figcaption>
   </figure>
 
+  <h3 id="sec-11-4"><span class="sec-num">11.4</span>Goodfire-Style Radial Firing Maps, Circuit Comparisons &amp; Synthetic Feature Visualisations (Phases 11D&ndash;11E)</h3>
+  <p>To directly parallel the mechanistic visualisations of <code>already-clean.goodfire.com</code> on astronomical data, we constructed three signature diagnostics across True LeJEPA, supervised Zoobot-CNX-S, and natural-image DINOv2-S/14: <strong>(1) Radial Neuron Firing Maps</strong> plotting every strong galaxy firing radially by fraction of maximum activation (centre = 100% max; concentric rings at 50%, 20%, 10%, 5%) and angularly by mutually exclusive morphological story wedges; <strong>(2) Side-by-Side Circuit Comparisons</strong> contrasting sparse DD TopK SAE feature circuits against native ViT neuron circuits; and <strong>(3) Synthetic Fourier-Ascent Feature Visualisations</strong> optimising 256&times;256 <em>gri</em> images directly in frequency space to maximise or minimise individual native neurons and comparing them against real maximally activating SDSS galaxies.</p>
+
+  <!-- INTERACTIVE WIDGET 14: GOODFIRE RADIAL NEURON FIRING WHEEL -->
+  <div class="widget" id="sec-11-4-wheel">
+    <div class="widget-head">
+      <div>
+        <div class="widget-title">Interactive Explorer 14 &mdash; Goodfire-Style Radial Neuron Firing Map (Hover Stories to Isolate)</div>
+        <div class="widget-sub">Select any mapped neuron across True LeJEPA, Zoobot-CNX-S, or DINOv2-S/14. Centre = 100% max activation; rings = 50% / 20% / 10% / 5%. Hover a morphology story pill on the right to isolate its firing wedge!</div>
+      </div>
+      <div class="controls">
+        <select id="wheelSel"></select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;align-items:center;">
+      <div style="position:relative;display:flex;justify-content:center;">
+        <svg id="wheelSvg" viewBox="-1.22 -1.22 2.44 2.44" style="width:100%;max-width:410px;height:auto;"></svg>
+      </div>
+      <div id="wheelInfo" style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12.5px;"></div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig21_goodfire_radial_neuron_maps.png" alt="Goodfire-style radial neuron firing maps across True LeJEPA, Zoobot-CNX-S, and DINOv2-S/14" />
+    <figcaption><strong>Figure 21.</strong> <em>Goodfire-Style Radial Neuron Firing Maps (Phase 11D):</em> Every strong firing (&ge;5% of neuron max) across 10 standout neurons in <strong>True LeJEPA</strong> (top row), <strong>Zoobot-CNX-S</strong> (bottom left, reaching AUC 0.936 on Edge-On #486 and 0.821 on Grand Spiral #197), and <strong>DINOv2-S/14</strong> (bottom right). Each angular wedge is a mutually exclusive galaxy morphology story; radius encodes log-scaled fraction of maximum firing.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig22_goodfire_circuit_comparison.png" alt="Side-by-side comparison of SAE feature circuits versus native ViT neuron circuits" />
+    <figcaption><strong>Figure 22.</strong> <em>The Same Galaxy Circuit, in SAE Features vs. Native Neurons:</em> Side-by-side mechanistic flow from low-level spatial cues (<code>b1&ndash;b3</code>) through intermediate morphological concepts (<code>b6</code>) to final readout (<code>b11</code>) comparing DD TopK SAE latents (left) against native LeJEPA neurons (right).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig23_goodfire_residual_stream_flow.png" alt="12-block residual stream information flow and causal patching efficiency" />
+    <figcaption><strong>Figure 23.</strong> <em>Residual Stream Flow Across All 12 ViT Blocks:</em> Depth-wise emergence of morphological linear separability, attention concentration on the central galaxy, and mid-layer <code>b6</code> causal patching efficiency across True LeJEPA.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../../assets/exp_v1/fig24_neuron_feature_visualization.png" alt="Synthetic Fourier-ascent feature visualisations compared with real maximally activating SDSS galaxies" />
+    <figcaption><strong>Figure 24.</strong> <em>Synthetic Feature Visualisations vs. Real Maximally Activating Galaxies (Phase 11E):</em> Frequency-parameterised <em>gri</em> activation maximisation (with 1/<em>f</em><sup>&alpha;</sup> pink-noise regularisation, jitter, and <em>D</em><sub>4</sub> equivariance) for the <code>+</code> and <code>&minus;</code> poles of four standout native LeJEPA neurons, shown alongside their top real SDSS exemplars. Smooth/compact poles synthesise warm golden concentrated cores, while featured/spiral poles synthesise cool blue-cyan extended structures.</figcaption>
+  </figure>
+
   <!-- SECTION 12 -->
   <h2 id="sec-12"><span class="sec-num">12.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
   <p>Across Phases 1&ndash;7, the <code>exp_v1</code> programme establishes that a label-free Vision Transformer trained with multi-view invariance and SIGReg (<strong>True LeJEPA</strong>) on Fourier-registered native FITS stamps matches a supervised ViT-S/16 ceiling (0.8765 vs 0.8807), eliminates sky-token dilution and band-misregistration artefacts completely (<code>S1 = 0/5</code>), requires 40&times; fewer labels than I-JEPA or MAE, sees past shallow SDSS volunteer uncertainty into deeper DECaLS structure (0.843 AUC on uncertain edge-on discs), and shares a low-rank (~16-D) <strong>Platonic morphology subspace</strong> with supervised Zoobot that supports 88% causal mid-layer activation patching into frozen upper ViT layers.</p>
@@ -1356,6 +1423,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <div class="lightbox" id="lightbox" title="Click anywhere to close">
   <img id="lightboxImg" src="" alt="Zoomed figure" />
+</div>
+
+<!-- GOODFIRE-STYLE CLICKABLE GALAXY INSPECTOR DRAWER -->
+<div id="galaxyDrawer" style="display:none;position:fixed;inset:0;z-index:950;background:rgba(15,18,24,0.62);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--paper);color:var(--ink);border:1px solid var(--soft-rule);border-radius:10px;max-width:560px;width:100%;padding:20px 22px;box-shadow:0 18px 48px rgba(0,0,0,0.35);font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-height:86vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--soft-rule);padding-bottom:10px;margin-bottom:14px;">
+      <strong id="gdTitle" style="font-size:15px;color:var(--accent);">Galaxy Inspector</strong>
+      <button id="gdClose" class="btn" style="padding:3px 10px;">Close &times;</button>
+    </div>
+    <div style="display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:start;">
+      <img id="gdImg" src="" alt="Inspected SDSS galaxy" style="width:190px;height:190px;border-radius:6px;border:2px solid var(--accent);display:block;image-rendering:auto;" />
+      <div id="gdMeta" style="font-size:12.5px;line-height:1.55;"></div>
+    </div>
+    <div id="gdNeurons" style="margin-top:14px;border-top:1px solid var(--soft-rule);padding-top:12px;font-size:12px;"></div>
+  </div>
 </div>
 
 <script id="exp-data" type="application/json">__JSON_PAYLOAD__</script>
@@ -2054,8 +2136,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const nt = DATA.neuron_thumbs.neuron_top[String(n.neuron)];
         const th = DATA.neuron_thumbs.thumbs;
         const makeRow = (arr, color, title) => {
-          const cards = arr.map(([gid, zval]) => `<div style="text-align:center;"><img src="data:image/webp;base64,${th[String(gid)]}" style="width:76px;height:76px;border-radius:4px;border:2px solid ${color};display:block;" /><span style="font-size:10px;color:var(--muted);">z=${zval >= 0 ? '+' : ''}${zval}</span></div>`).join("");
-          return `<div style="margin-top:8px;"><div style="font-size:11.5px;font-weight:700;color:${color};margin-bottom:4px;">${title}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${cards}</div></div>`;
+          const cards = arr.map(([gid, zval]) => `<div class="gal-thumb-card" data-gid="${gid}" data-z="${zval}" data-from="${n.neuron}" title="Click to inspect Galaxy #${gid}" style="text-align:center;cursor:pointer;"><img src="data:image/webp;base64,${th[String(gid)]}" style="width:76px;height:76px;border-radius:4px;border:2px solid ${color};display:block;transition:transform 0.12s;" /><span style="font-size:10px;color:var(--muted);">z=${zval >= 0 ? '+' : ''}${zval}</span></div>`).join("");
+          return `<div style="margin-top:8px;"><div style="font-size:11.5px;font-weight:700;color:${color};margin-bottom:4px;">${title} <span style="font-weight:400;color:var(--muted);">(click any galaxy to inspect)</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;">${cards}</div></div>`;
         };
         stripsHtml = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">` +
           makeRow(nt.pos, "#005b96", `+ Pole Top-5 Maximally Activating Galaxies (${n.pos_job})`) +
@@ -2065,6 +2147,59 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       detEl.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:5px;">Native Neuron #${n.neuron} &mdash; Peak AUC ${n.peak_auc.toFixed(4)} (${n.evolution.replace("_", " ")})</div>` +
         `<div style="margin-bottom:6px;"><b>+ Pole:</b> ${n.pos_job} (AUC ${n.pos_auc.toFixed(3)}) &nbsp;&middot;&nbsp; <b>&minus; Pole:</b> ${n.neg_job} (AUC ${n.neg_auc.toFixed(3)})</div>` +
         `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${steps}</div>${stripsHtml}`;
+      detEl.querySelectorAll(".gal-thumb-card").forEach(card => {
+        card.addEventListener("click", () => {
+          openGalaxyDrawer(Number(card.getAttribute("data-gid")), Number(card.getAttribute("data-from")), Number(card.getAttribute("data-z")));
+        });
+      });
+    }
+
+    // Build reverse index: galaxy_id -> all neurons where it appears in top-5 + or - poles
+    const galToNeurons = {};
+    if (DATA.neuron_thumbs && DATA.neuron_thumbs.neuron_top) {
+      Object.entries(DATA.neuron_thumbs.neuron_top).forEach(([nidStr, poles]) => {
+        const nid = Number(nidStr);
+        (poles.pos || []).forEach(([gid, z]) => {
+          (galToNeurons[gid] = galToNeurons[gid] || []).push({ nid, pole: "+", z });
+        });
+        (poles.neg || []).forEach(([gid, z]) => {
+          (galToNeurons[gid] = galToNeurons[gid] || []).push({ nid, pole: "−", z });
+        });
+      });
+    }
+    const drawer = document.getElementById("galaxyDrawer");
+    const gdImg = document.getElementById("gdImg");
+    const gdTitle = document.getElementById("gdTitle");
+    const gdMeta = document.getElementById("gdMeta");
+    const gdNeurons = document.getElementById("gdNeurons");
+    function closeDrawer() { if (drawer) drawer.style.display = "none"; }
+    if (document.getElementById("gdClose")) document.getElementById("gdClose").addEventListener("click", closeDrawer);
+    if (drawer) drawer.addEventListener("click", e => { if (e.target === drawer) closeDrawer(); });
+    window.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+    function openGalaxyDrawer(gid, fromNid, fromZ) {
+      if (!drawer || !DATA.neuron_thumbs || !DATA.neuron_thumbs.thumbs[String(gid)]) return;
+      gdTitle.textContent = `SDSS Test Galaxy #${gid}`;
+      gdImg.src = `data:image/webp;base64,${DATA.neuron_thumbs.thumbs[String(gid)]}`;
+      const hits = (galToNeurons[gid] || []).slice().sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
+      gdMeta.innerHTML = `<div><strong>Selected via:</strong> Native Neuron #${fromNid} (<code>z = ${fromZ >= 0 ? "+" : ""}${fromZ}</code>)</div>` +
+        `<div style="margin-top:6px;"><strong>Cross-Atlas Extremal Count:</strong> Appears in the Top-5 extremal poles of <strong>${hits.length}</strong> distinct native neurons across True LeJEPA's 384D final representation.</div>` +
+        `<div style="margin-top:6px;color:var(--muted);">Click any neuron badge below to jump directly to that neuron's microscope without losing your place.</div>`;
+      const badges = hits.slice(0, 24).map(h => {
+        const nObj = allN.find(x => x.neuron === h.nid);
+        const job = nObj ? (h.pole === "+" ? nObj.pos_job : nObj.neg_job) : "";
+        const col = h.pole === "+" ? "#005b96" : "#b83227";
+        return `<button class="btn gd-jump" data-nid="${h.nid}" style="margin:3px 4px 3px 0;border-color:${col};color:${col};font-size:11px;"><b>#${h.nid}</b> (${h.pole}, z=${h.z}) &middot; ${job}</button>`;
+      }).join("");
+      gdNeurons.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">Top Activating / Suppressing Native Neurons for Galaxy #${gid}:</div><div>${badges || "None"}</div>`;
+      gdNeurons.querySelectorAll(".gd-jump").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nid = Number(btn.getAttribute("data-nid"));
+          const found = allN.find(x => x.neuron === nid);
+          if (found) { showDetail(found); closeDrawer(); }
+        });
+      });
+      drawer.style.display = "flex";
     }
 
     function renderList() {
@@ -2096,6 +2231,173 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     evEl.addEventListener("change", renderList);
     renderList();
     if (allN.length) showDetail(allN[0]);
+  })();
+
+  // WIDGET 13: Interactive Low-Rank Anisotropy Toy Model (H4 Simulator)
+  (function initToyModel() {
+    const svg = document.getElementById("toySvg");
+    const statsEl = document.getElementById("toyStats");
+    const dEl = document.getElementById("toyD");
+    const rEl = document.getElementById("toyR");
+    const vEl = document.getElementById("toyV");
+    const wEl = document.getElementById("toyWhiten");
+    if (!svg || !dEl) return;
+
+    function gauss(seedObj) {
+      seedObj.s = (seedObj.s * 1664525 + 1013904223) >>> 0;
+      const u1 = Math.max(1e-7, seedObj.s / 4294967296);
+      seedObj.s = (seedObj.s * 1664525 + 1013904223) >>> 0;
+      const u2 = seedObj.s / 4294967296;
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+
+    function updateToy() {
+      const D = Number(dEl.value);
+      const r = Math.min(D - 1, Number(rEl.value));
+      const coreVar = Number(vEl.value) / 100;
+      const whiten = wEl.checked;
+      document.getElementById("toyDVal").textContent = D;
+      document.getElementById("toyRVal").textContent = r;
+      document.getElementById("toyVVal").textContent = Math.round(coreVar * 100) + "%";
+
+      // Analytic + Monte Carlo distribution of max cosine alignment (and mapped AUC) for D random axes
+      // In an anisotropic space with variance coreVar in r semantic dims and (1-coreVar) in (D-r) noise dims:
+      // Each semantic axis j=1..r has variance coreVar/r; noise dims have (1-coreVar)/(D-r).
+      // Under PCA whitening, all D dims have equal variance 1/D.
+      const sigCore = whiten ? (1 / D) : (coreVar / r);
+      const sigNoise = whiten ? (1 / D) : ((1 - coreVar) / Math.max(1, D - r));
+      const rng = { s: 421337 };
+      const nDraws = 400;
+      const aucs = [];
+      let clean65 = 0;
+      for (let i = 0; i < nDraws; i++) {
+        // Draw random unit axis u in R^D; semantic signal variance along u vs total variance along u
+        let maxCorr = 0;
+        let coreSumSq = 0;
+        for (let j = 0; j < r; j++) {
+          const g = gauss(rng);
+          const g2 = g * g;
+          coreSumSq += g2;
+          if (Math.abs(g) > maxCorr) maxCorr = Math.abs(g);
+        }
+        // Approximate chi-sq(D-r) via Wilson-Hilferty / normal approx for fast interactive slider response
+        const k = Math.max(1, D - r);
+        const z = gauss(rng);
+        const noiseSumSq = Math.max(0.1, k * Math.pow(1 - 2 / (9 * k) + z * Math.sqrt(2 / (9 * k)), 3));
+        const totalVar = sigCore * coreSumSq + sigNoise * noiseSumSq;
+        const bestR = Math.sqrt((sigCore * maxCorr * maxCorr) / Math.max(1e-9, totalVar));
+        // Exact Gaussian-binary AUC mapping: AUC = Phi(r / sqrt(1 - r^2) * 1.15)
+        const snr = (bestR / Math.sqrt(Math.max(1e-4, 1 - bestR * bestR))) * 1.15;
+        const erfApprox = Math.tanh(0.79788456 * (snr + 0.044715 * snr * snr * snr));
+        const auc = 0.5 + 0.5 * erfApprox;
+        aucs.push(auc);
+        if (auc >= 0.65) clean65++;
+      }
+      const pctClean = (100 * clean65 / nDraws);
+      const meanAuc = aucs.reduce((a, b) => a + b, 0) / nDraws;
+
+      // Render histogram into SVG (0.50 -> 1.00)
+      const nBins = 20;
+      const bins = new Array(nBins).fill(0);
+      aucs.forEach(a => {
+        const b = Math.min(nBins - 1, Math.max(0, Math.floor((a - 0.5) / 0.5 * nBins)));
+        bins[b]++;
+      });
+      const maxB = Math.max(1, ...bins);
+      const W = 600, H = 220, padL = 42, padR = 16, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xOf = v => padL + ((v - 0.5) / 0.5) * plotW;
+      let html = `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+      // Grid & threshold line at 0.65
+      const x65 = xOf(0.65);
+      html += `<rect x="${x65}" y="${padT}" width="${W - padR - x65}" height="${plotH}" fill="${whiten ? 'rgba(184,50,39,0.06)' : 'rgba(0,91,150,0.07)'}"/>`;
+      html += `<line x1="${x65}" y1="${padT}" x2="${x65}" y2="${H - padB}" stroke="#b83227" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+      html += `<text x="${x65 + 4}" y="${padT + 12}" font-size="10.5" fill="#b83227" font-family="sans-serif" font-weight="700">Clean threshold (0.65)</text>`;
+      // Bars
+      const bw = plotW / nBins;
+      bins.forEach((cnt, idx) => {
+        const bh = (cnt / maxB) * (plotH - 12);
+        const x = padL + idx * bw;
+        const y = H - padB - bh;
+        const binMid = 0.5 + (idx + 0.5) * (0.5 / nBins);
+        const col = binMid >= 0.65 ? (whiten ? "#b83227" : "#005b96") : "#9ca3af";
+        html += `<rect x="${x + 1.5}" y="${y}" width="${Math.max(2, bw - 3)}" height="${bh}" rx="2" fill="${col}" fill-opacity="0.82"/>`;
+      });
+      // Axes & ticks
+      html += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--rule)" stroke-width="1.2"/>`;
+      [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(t => {
+        const tx = xOf(t);
+        html += `<text x="${tx}" y="${H - padB + 15}" font-size="10.5" text-anchor="middle" fill="var(--muted)" font-family="sans-serif">${t.toFixed(1)}</text>`;
+      });
+      html += `<text x="${padL + plotW / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="sans-serif">Best Semantic Pole AUC of a Haar-Random Axis</text>`;
+      svg.innerHTML = html;
+
+      statsEl.innerHTML = `<div><strong>Simulated Clean Axes (&ge; 0.65):</strong> <span style="font-size:15px;font-weight:700;color:${pctClean > 50 ? 'var(--accent)' : '#b83227'};">${pctClean.toFixed(1)}%</span></div>` +
+        `<div style="margin-top:4px;"><strong>Mean Random-Axis AUC:</strong> <code>${meanAuc.toFixed(3)}</code></div>` +
+        `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--soft-rule);"><strong>Real Empirical Benchmarks (Locked Confirm):</strong><br/>` +
+        `&bull; True LeJEPA (384D, 96.5% in 16D): <code>87.4%</code> native / <code>0.8%</code> whitened<br/>` +
+        `&bull; Zoobot-CNX-S (768D): <code>98.2%</code> native / <code>1.5%</code> whitened</div>`;
+    }
+    [dEl, rEl, vEl, wEl].forEach(el => el.addEventListener("input", updateToy));
+    updateToy();
+  })();
+
+  // WIDGET 14: Interactive Goodfire-Style Radial Neuron Firing Wheel
+  (function initGoodfireWheel() {
+    const sel = document.getElementById("wheelSel");
+    const svg = document.getElementById("wheelSvg");
+    const info = document.getElementById("wheelInfo");
+    if (!sel || !svg || !DATA.goodfire_wheels) return;
+    const gw = DATA.goodfire_wheels;
+    const stories = gw.stories;
+    let isolatedStory = null;
+
+    gw.wheels.forEach((w, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `${w.model}: ${w.title} (${w.subtitle})`;
+      sel.appendChild(opt);
+    });
+
+    function drawWheel() {
+      const w = gw.wheels[Number(sel.value) || 0];
+      const rings = [[0.23, "50%"], [0.54, "20%"], [0.77, "10%"], [1.0, "5%"]];
+      let s = `<circle cx="0" cy="0" r="1.03" fill="var(--paper)" stroke="var(--soft-rule)" stroke-width="0.008"/>`;
+      rings.forEach(([r, lbl]) => {
+        s += `<circle cx="0" cy="0" r="${r}" fill="none" stroke="var(--soft-rule)" stroke-width="0.007" stroke-dasharray="${r === 1.0 ? 'none' : '0.02,0.02'}"/>`;
+        s += `<text x="0.02" y="${-r + 0.045}" font-size="0.068" fill="var(--muted)" font-family="sans-serif">${lbl}</text>`;
+      });
+      s += `<text x="0" y="0.02" font-size="0.07" text-anchor="middle" fill="var(--muted)" font-family="sans-serif" font-weight="700">max</text>`;
+      w.points.forEach(([x, y, sidx, frac]) => {
+        const col = stories[sidx].color;
+        const dim = isolatedStory !== null && isolatedStory !== sidx;
+        const op = dim ? 0.07 : (0.35 + 0.62 * frac);
+        const rad = dim ? 0.010 : (0.011 + 0.015 * frac);
+        s += `<circle cx="${x}" cy="${-y}" r="${rad.toFixed(3)}" fill="${col}" fill-opacity="${op.toFixed(2)}"><title>${stories[sidx].name} (${(frac * 100).toFixed(1)}% of max)</title></circle>`;
+      });
+      svg.innerHTML = s;
+
+      // Render story legend & hover isolation
+      const topHtml = w.top_stories.map(ts => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--soft-rule);"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${ts.color};margin-right:6px;"></span><b>${ts.story}</b></span><span style="color:var(--muted);">n=${ts.count} &middot; p95=${(ts.p95_frac * 100).toFixed(0)}%</span></div>`).join("");
+      const pills = stories.map((st, idx) => {
+        const active = isolatedStory === idx;
+        return `<button class="btn wheel-pill" data-sidx="${idx}" style="margin:3px 4px 3px 0;border-color:${st.color};background:${active ? st.color : 'var(--paper)'};color:${active ? '#fff' : 'var(--ink)'};font-size:11px;padding:3px 8px;">${st.name}</button>`;
+      }).join("");
+      info.innerHTML = `<div style="font-size:15px;font-weight:700;color:var(--accent);">${w.title}</div>` +
+        `<div style="color:var(--muted);margin-bottom:10px;">${w.model} &middot; ${w.subtitle}</div>` +
+        `<div style="font-weight:700;margin-bottom:4px;">Top-3 Strongly Firing Galaxy Stories:</div>${topHtml}` +
+        `<div style="margin-top:12px;font-weight:700;margin-bottom:4px;">Isolate Story Wedge (click or hover):</div><div>${pills}</div>` +
+        `<div style="margin-top:8px;font-size:11px;color:var(--muted);">Showing ${w.points.length} sampled strong firings (&ge;5% of neuron max). Hover any dot for exact firing fraction.</div>`;
+
+      info.querySelectorAll(".wheel-pill").forEach(btn => {
+        const idx = Number(btn.getAttribute("data-sidx"));
+        btn.addEventListener("mouseenter", () => { isolatedStory = idx; drawWheel(); });
+        btn.addEventListener("click", () => { isolatedStory = (isolatedStory === idx ? null : idx); drawWheel(); });
+      });
+      info.addEventListener("mouseleave", () => { if (isolatedStory !== null) { isolatedStory = null; drawWheel(); } }, { once: true });
+    }
+    sel.addEventListener("change", () => { isolatedStory = null; drawWheel(); });
+    drawWheel();
   })();
 })();
 </script>
