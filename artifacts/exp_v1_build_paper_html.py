@@ -166,6 +166,7 @@ def _build_payload() -> dict:
     shapes3d = _load("phase9b_axis_shapes_3d.json")
     p10 = _load("phase10_flagship5.json")
     atlas11b = _load("phase11b_neuron_atlas.json")
+    thumbs11b = _load("phase11b_neuron_thumbs.json")
 
     return {
         "trajectories": trajectories,
@@ -187,6 +188,7 @@ def _build_payload() -> dict:
         "shapes3d": shapes3d,
         "phase10_tomo": p10["exp1_spectral_tomography"],
         "neuron_atlas": atlas11b["neurons"],
+        "neuron_thumbs": thumbs11b,
     }
 
 
@@ -2047,9 +2049,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function showDetail(n) {
       const steps = n.trajectory.map(t => `<span style="padding:3px 7px;border-radius:4px;background:var(--accent-soft);font-size:11.5px;"><b>ep ${t.ep}</b>: ${t.job} <span style="color:var(--muted);">(${t.tier}, ${t.auc.toFixed(3)})</span></span>`).join(" &rarr; ");
+      let stripsHtml = "";
+      if (DATA.neuron_thumbs && DATA.neuron_thumbs.neuron_top && DATA.neuron_thumbs.neuron_top[String(n.neuron)]) {
+        const nt = DATA.neuron_thumbs.neuron_top[String(n.neuron)];
+        const th = DATA.neuron_thumbs.thumbs;
+        const makeRow = (arr, color, title) => {
+          const cards = arr.map(([gid, zval]) => `<div style="text-align:center;"><img src="data:image/webp;base64,${th[String(gid)]}" style="width:76px;height:76px;border-radius:4px;border:2px solid ${color};display:block;" /><span style="font-size:10px;color:var(--muted);">z=${zval >= 0 ? '+' : ''}${zval}</span></div>`).join("");
+          return `<div style="margin-top:8px;"><div style="font-size:11.5px;font-weight:700;color:${color};margin-bottom:4px;">${title}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${cards}</div></div>`;
+        };
+        stripsHtml = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">` +
+          makeRow(nt.pos, "#005b96", `+ Pole Top-5 Maximally Activating Galaxies (${n.pos_job})`) +
+          makeRow(nt.neg, "#b83227", `&minus; Pole Top-5 Minimally Activating Galaxies (${n.neg_job})`) +
+          `</div>`;
+      }
       detEl.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:5px;">Native Neuron #${n.neuron} &mdash; Peak AUC ${n.peak_auc.toFixed(4)} (${n.evolution.replace("_", " ")})</div>` +
         `<div style="margin-bottom:6px;"><b>+ Pole:</b> ${n.pos_job} (AUC ${n.pos_auc.toFixed(3)}) &nbsp;&middot;&nbsp; <b>&minus; Pole:</b> ${n.neg_job} (AUC ${n.neg_auc.toFixed(3)})</div>` +
-        `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${steps}</div>`;
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${steps}</div>${stripsHtml}`;
     }
 
     function renderList() {
