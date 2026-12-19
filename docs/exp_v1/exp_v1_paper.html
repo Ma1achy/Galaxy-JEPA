@@ -353,7 +353,7 @@
   <div class="topbar-left">
     <button class="btn" id="tocToggle" title="Toggle Table of Contents">☰ Contents</button>
     <span>Galaxy-JEPA &middot; <code>exp_v1</code> Interactive Manuscript</span>
-    <span class="badge">Phases 1–9 &middot; 9 Explorers &middot; 14 Figures</span>
+    <span class="badge">Phases 1–9B &middot; 9 Explorers &middot; 15 Figures</span>
   </div>
   <div class="topbar-right">
     <button class="btn active" data-theme-btn="light">LaTeX White</button>
@@ -395,6 +395,7 @@
     <li class="toc-sub"><a href="#sec-8-2">8.2 Observational Artefacts</a></li>
     <li><a href="#sec-9">9. Phase 9: The 16D Platonic Subspace</a></li>
     <li class="toc-sub"><a href="#sec-9-1">9.1 Interactive Rank Sweep</a></li>
+    <li class="toc-sub"><a href="#sec-9-2">9.2 All 37 Shapes &amp; Pure Axes</a></li>
     <li><a href="#sec-10">10. Conclusion &amp; Phase 8 Scale-Up</a></li>
   </ul>
 </nav>
@@ -942,6 +943,16 @@
       <div class="tooltip" id="p9Tip"></div>
     </div>
   </div>
+
+  <h3 id="sec-9-2"><span class="sec-num">9.2</span>Do All 37 Morphologies Live on Lines? Pure Conditional Physical Axes (Phase 9B)</h3>
+  <div class="tldr">
+    <strong class="tldr-tag">Plain-English TL;DR</strong>
+    Testing 5 geometric families (Linear 1D, 1D Band/Slab, Radial Outlier Shell, 2D Curved Surface, and 32D Nonlinear MLP) across all <strong>37 raw GZ2 answers</strong> in <code>c4_lejepa_d4</code> reveals that <strong>31 / 37 (83.8%) are already pure 1D linear directions</strong> (MLP adds &le; 0.015). Only <strong>3 / 37</strong> are genuinely nonlinear: <code>4 arms</code> (+0.035), <code>dust_lane</code> (+0.033, an AND-gate of edge-on disc + absorption band), and <code>in_between</code> roundness (+0.016, the middle slab between round and cigar). The final <strong>3 / 37</strong> (<code>3 arms</code>, <code>more_than_4</code>, <code>boxy</code> bulge) are SDSS resolution-limited &mdash; though a <strong>1D Band/Slab</strong> beats linear on <code>3 arms</code> by +0.039! Conditioning on the right parent branch extracts <strong>nearly orthogonal pure physical axes</strong> (<code>bulge &harr; winding cos = &minus;0.02</code>, <code>winding &harr; brightness cos = 0.00</code>, <code>arm_count &harr; inclination cos = &minus;0.03</code>): <strong>Ellipticity &amp; Inclination</strong> are razor-straight 1D lines (straightness 0.87, PC1 93%), <strong>Bulge, Size &amp; Redshift</strong> are gentle 1D curves (0.73&ndash;0.76), and <strong>Spiral Winding &amp; Arm Count</strong> form curved 2D arcs (0.37&ndash;0.49).
+  </div>
+  <figure>
+    <img src="../../assets/exp_v1/fig14_shapes_and_pure_directions.png" alt="Phase 9B exhaustive geometry of all 37 GZ2 morphologies and pure conditional physical directions" />
+    <figcaption><strong>Figure 14.</strong> <em>Exhaustive geometry of all 37 GZ2 morphologies &amp; pure conditional physical axes (Phase 9B):</em> <strong>(A)</strong> Pure 1D linear AUC vs. 32D nonlinear MLP ceiling across all 37 raw GZ2 answers (31/37 lie on the diagonal). <strong>(B)</strong> Single-direction Spearman |&rho;| and centroid-path straightness for 8 pure conditional physical &amp; ordinal scales. <strong>Bottom:</strong> 4&times;5 real SDSS galaxy traversal strips along Pure Bulge Prominence, Pure Spiral Winding, Pure Arm Count, and Pure Smooth Ellipticity.</figcaption>
+  </figure>
 
   <!-- SECTION 10 -->
   <h2 id="sec-10"><span class="sec-num">10.</span>Conclusion &amp; Phase 8 Scale-Up</h2>
