@@ -10,7 +10,7 @@ import {
 import { mountAlmagestPlate } from './components/AlmagestPlateStudio.js';
 import { mountAll9ManifoldsStudio } from './components/All9ManifoldsStudio.js';
 import { mountSubspaceExplorer } from './components/PlatoAndManifold.js';
-import { mountGoodfireWheels } from './components/GoodfireRadialWheel.js';
+import { mountGoodfireWheels, mountFloorForensicsExplorer } from './components/GoodfireRadialWheel.js';
 import { mountViT3DLayerExplorer } from './components/ViT3DLayerExplorer.js';
 import { mountNeuronMicroscope } from './components/NeuronMicroscope.js';
 import { mountAll384Primitives } from './components/All384PrimitivesExplorer.js';
@@ -353,6 +353,7 @@ async function init() {
     coreData,
     microData,
     geomWheels,
+    floorData,
     deep384,
     m9Data,
     p12a,
@@ -364,6 +365,7 @@ async function init() {
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
     loadJson('./data/phase11h_geometric_wheels.json', true),
+    loadJson('./data/phase11i_floor_forensics.json', true),
     loadJson('./data/phase11g_full384_deep_dive.json', true),
     loadJson('./data/phase12c_all9_manifolds.json', true),
     loadJson('./data/phase12a_computational_equiv.json', true),
@@ -394,6 +396,7 @@ async function init() {
 
   // Chapter 5
   safeMount('GoodfireWheels', () => mountGoodfireWheels(document.getElementById('widgetWheels'), geomWheels));
+  safeMount('FloorForensics', () => mountFloorForensicsExplorer(document.getElementById('widgetFloorForensics'), floorData));
   safeMount('ViT3DLayerExplorer', () => mountViT3DLayerExplorer(document.getElementById('widgetViT3D'), vit3dData, deep384, plateData));
   safeMount('NeuronMicroscope', () => mountNeuronMicroscope(document.getElementById('widgetMicroscope'), microData, openGalaxy));
   safeMount('All384Primitives', () => mountAll384Primitives(document.getElementById('widgetAll384'), deep384));
