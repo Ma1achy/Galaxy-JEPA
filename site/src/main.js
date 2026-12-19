@@ -1,12 +1,13 @@
 import './styles/main.css';
+import { mountAll9ManifoldsStudio } from './components/All9ManifoldsStudio.js';
+import { mountSubspaceExplorer } from './components/PlatoAndManifold.js';
 import { mountGoodfireWheels } from './components/GoodfireRadialWheel.js';
 import { mountNeuronMicroscope } from './components/NeuronMicroscope.js';
-import { mountInteractiveCircuit } from './components/InteractiveCircuit.js';
-import { mountLowRankToy } from './components/LowRankToyModel.js';
-import { mountSubspaceExplorer } from './components/PlatoAndManifold.js';
-import { mountPhase12 } from './components/Phase12Equivalence.js';
 import { mountAll384Primitives } from './components/All384PrimitivesExplorer.js';
+import { mountLowRankToy } from './components/LowRankToyModel.js';
+import { mountInteractiveCircuit } from './components/InteractiveCircuit.js';
 import { mountAttention72 } from './components/Attention72Audit.js';
+import { mountPhase12 } from './components/Phase12Equivalence.js';
 
 async function loadJson(path, optional = false) {
   try {
@@ -23,6 +24,14 @@ async function loadJson(path, optional = false) {
   }
 }
 
+function safeMount(label, fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.error(`[Galaxy-JEPA] Error mounting ${label}:`, err);
+  }
+}
+
 function setupTheme() {
   const btn = document.getElementById('themeToggle');
   if (!btn) return;
@@ -30,8 +39,23 @@ function setupTheme() {
   btn.addEventListener('click', () => {
     dark = !dark;
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    btn.textContent = dark ? 'Light Paper' : 'Dark Mode';
+    btn.textContent = dark ? 'Light Paper' : 'Dark Theme';
   });
+}
+
+function setupScrollSpy() {
+  const links = Array.from(document.querySelectorAll('.toc-links a'));
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!sections.length) return;
+  const onScroll = () => {
+    let activeId = sections[0].id;
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 140) activeId = sec.id;
+    }
+    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 function setupGalaxyModal(microData) {
@@ -60,11 +84,11 @@ function setupGalaxyModal(microData) {
     imgEl.src = `data:image/webp;base64,${g.img}`;
     imgEl.style.borderColor = st.color;
     metaEl.innerHTML = `
-      <div style="font-weight:700;color:${st.color};margin-bottom:6px;">${st.name}</div>
-      <div><strong>r-band mag:</strong> <code>${g.mag_r}</code></div>
-      <div><strong>Petrosian radius:</strong> <code>${g.petro_r}"</code></div>
-      <div><strong>Axis ratio (b/a):</strong> <code>${g.expAB_r}</code></div>
-      <div><strong>Star / Artefact vote:</strong> <code>${Math.round(g.star_art * 100)}%</code></div>
+      <div style="font-weight:600;color:var(--ink);margin-bottom:6px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${st.color};margin-right:6px;"></span>${st.name}</div>
+      <div>r-band mag: <span class="num">${g.mag_r}</span></div>
+      <div>Petrosian radius: <span class="num">${g.petro_r}"</span></div>
+      <div>Axis ratio (b/a): <span class="num">${g.expAB_r}</span></div>
+      <div>Star / Artefact vote: <span class="num">${Math.round(g.star_art * 100)}%</span></div>
     `;
     const bars = [
       ['Smooth', g.smooth],
@@ -75,14 +99,14 @@ function setupGalaxyModal(microData) {
       ['Merger', g.merger],
     ];
     votesEl.innerHTML =
-      `<div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--ink-soft);">Raw Galaxy Zoo 2 Vote Fractions</div>` +
+      `<div style="font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;color:var(--muted);">Raw Galaxy Zoo 2 Votes</div>` +
       bars
         .map(
           ([lbl, v]) => `
         <div class="vote-bar-row">
           <span>${lbl}</span>
           <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${Math.round(v * 100)}%;"></div></div>
-          <span style="text-align:right;font-family:var(--mono);">${Math.round(v * 100)}%</span>
+          <span style="text-align:right;font-family:var(--mono);font-size:11.5px;">${Math.round(v * 100)}%</span>
         </div>`
         )
         .join('');
@@ -94,52 +118,55 @@ function mountTrajectoriesChart(container, coreData) {
   if (!container || !coreData) return;
   let readout = 'mean_b11';
   container.innerHTML = `
-    <div class="ic-head">
-      <div>
-        <div class="ic-title">Four Self-Supervised Families on Identical Native SDSS FITS Data (0.5 &rarr; 4.0 Epochs)</div>
-        <p class="ic-sub">
-          Compare global average pooling (<code>mean_b11</code>, where 83.6% of patches are empty sky) against galaxy-masked pooling (<code>gmask15_b11</code>). True LeJEPA eliminates sky-token dilution natively.
-        </p>
+    <div class="fig-shell">
+      <div class="fig-header">
+        <div>
+          <h3 class="fig-title">Four Self-Supervised Families on Native SDSS FITS Data (0.5 &rarr; 4.0 Epochs)</h3>
+          <p class="fig-sub">
+            Switch between plain global average pooling (where 83.6% of patches are empty sky) and galaxy-masked pooling (1.5 Petrosian radii). True LeJEPA eliminates sky-token dilution natively.
+          </p>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-ro="mean_b11">Global Average Pooling</button>
+          <button class="seg-btn" data-ro="gmask15_b11">Galaxy-Masked (1.5 R_petro)</button>
+        </div>
       </div>
-      <div class="ic-controls">
-        <button class="pill-btn active" data-ro="mean_b11">Global Mean Pooling</button>
-        <button class="pill-btn" data-ro="gmask15_b11">Galaxy-Masked (1.5 R_petro)</button>
+      <div class="stage-panel">
+        <svg id="trajSvg" viewBox="0 0 880 270" style="width:100%;height:auto;display:block;"></svg>
+        <div id="trajLeg" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:var(--ink-body);"></div>
       </div>
     </div>
-    <svg id="trajSvg" viewBox="0 0 880 290" style="width:100%;height:auto;display:block;"></svg>
-    <div id="trajLeg" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;"></div>
   `;
 
   const svg = container.querySelector('#trajSvg');
   const leg = container.querySelector('#trajLeg');
   const arms = [
-    ['c4_lejepa_d4', 'True LeJEPA (Multi-View + SIGReg)', '#1d5b8c', 3.2],
-    ['c2_moco_d4', 'MoCo-v3 (Contrastive)', '#23744b', 2.4],
-    ['b1_beta0', 'No-SIGReg Control', '#78736a', 2.0],
-    ['c1_ijepa_d4', 'I-JEPA (Masked Prediction)', '#c86d3b', 2.4],
-    ['c3_mae_d4', 'MAE (Pixel Reconstruction)', '#8b5fbf', 2.2],
+    ['c4_lejepa_d4', 'True LeJEPA', '#1e4d7b', 3.2],
+    ['c2_moco_d4', 'MoCo-v3', '#186a46', 2.4],
+    ['b1_beta0', 'No-SIGReg', '#716e68', 2.0],
+    ['c1_ijepa_d4', 'I-JEPA', '#c86d3b', 2.4],
+    ['c3_mae_d4', 'MAE', '#8b5fbf', 2.2],
   ];
 
   function draw() {
     const W = 880,
-      H = 290,
-      padL = 56,
+      H = 270,
+      padL = 50,
       padR = 24,
-      padT = 22,
-      padB = 40;
+      padT = 20,
+      padB = 36;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (ep) => padL + ((ep - 0.5) / 3.5) * pW;
     const yOf = (v) => padT + (1 - (v - 0.65) / 0.25) * pH;
     let s = '';
     [0.7, 0.75, 0.8, 0.85, 0.9].forEach((v) => {
-      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-dasharray="3,3"/>`;
       s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
     });
-    // Supervised ViT ceiling line
     const sup = coreData.baselines.supervised_vit;
     s += `<line x1="${padL}" y1="${yOf(sup)}" x2="${W - padR}" y2="${yOf(sup)}" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="6,4"/>`;
-    s += `<text x="${W - padR - 4}" y="${yOf(sup) - 6}" font-size="11" text-anchor="end" fill="var(--warm)" font-weight="700">Supervised ViT-S/16 ceiling (${sup})</text>`;
+    s += `<text x="${W - padR - 4}" y="${yOf(sup) - 6}" font-size="11" text-anchor="end" fill="var(--warm)" font-weight="600">Supervised ViT-S/16 ceiling (${sup})</text>`;
 
     arms.forEach(([key, label, col, width]) => {
       const tr = coreData.trajectories[key];
@@ -148,18 +175,17 @@ function mountTrajectoriesChart(container, coreData) {
       const path = tr.epochs.map((ep, i) => `${i === 0 ? 'M' : 'L'}${xOf(ep).toFixed(1)},${yOf(ys[i]).toFixed(1)}`).join(' ');
       s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${width}"/>`;
       tr.epochs.forEach((ep, i) => {
-        s += `<circle cx="${xOf(ep)}" cy="${yOf(ys[i])}" r="4.2" fill="${col}"><title>${label} @ ep ${ep}: AUC ${ys[i]}</title></circle>`;
+        s += `<circle cx="${xOf(ep)}" cy="${yOf(ys[i])}" r="3.8" fill="${col}"><title>${label} @ ep ${ep}: ${ys[i]}</title></circle>`;
       });
     });
     [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0].forEach((ep) => {
-      s += `<text x="${xOf(ep)}" y="${H - padB + 18}" font-size="11" text-anchor="middle" fill="var(--muted)">${ep.toFixed(1)}</text>`;
+      s += `<text x="${xOf(ep)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--muted)">${ep.toFixed(1)} ep</text>`;
     });
-    s += `<text x="${padL + pW / 2}" y="${H - 6}" font-size="11.5" text-anchor="middle" fill="var(--ink-soft)">Pretraining Epochs (809,620 Native SDSS DR7 FITS Galaxies)</text>`;
     svg.innerHTML = s;
     leg.innerHTML = arms
       .map(
         ([k, lbl, col]) =>
-          `<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${col};margin-right:5px;"></span>${lbl}: <code>${coreData.trajectories[k]?.[readout]?.slice(-1)[0]}</code></span>`
+          `<span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:6px;"></span><strong>${lbl}</strong> <span class="num">${coreData.trajectories[k]?.[readout]?.slice(-1)[0]}</span></span>`
       )
       .join('');
   }
@@ -175,26 +201,122 @@ function mountTrajectoriesChart(container, coreData) {
   draw();
 }
 
+function mountDepthEmergence(container, coreData) {
+  if (!container || !coreData || !coreData.depth_medians) return;
+  let kind = 'binary';
+  container.innerHTML = `
+    <div class="fig-shell">
+      <div class="fig-header">
+        <div>
+          <h3 class="fig-title">Block-by-Block Emergence &amp; Out-of-Distribution EFIGI Generalisation</h3>
+          <p class="fig-sub">
+            Morphological linear separability across Vision Transformer blocks 0 through 11 on Galaxy Zoo 2 and out-of-distribution EFIGI expert classifications.
+          </p>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-dk="binary">30 GZ2 Binary (AUC)</button>
+          <button class="seg-btn" data-dk="ordinal">4 GZ2 Ordinal (&tau;)</button>
+          <button class="seg-btn" data-dk="efigi">7 EFIGI Expert OOD (&tau;)</button>
+        </div>
+      </div>
+      <div class="stage-panel">
+        <svg id="depSvg" viewBox="0 0 880 270" style="width:100%;height:auto;display:block;"></svg>
+        <div id="depLeg" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:var(--ink-body);"></div>
+      </div>
+    </div>
+  `;
+
+  const svg = container.querySelector('#depSvg');
+  const leg = container.querySelector('#depLeg');
+  const series = [
+    ['c4_lejepa_d4', 'True LeJEPA', '#1e4d7b', 3.2, 'none'],
+    ['c2_moco_d4', 'MoCo-v3', '#186a46', 2.4, 'none'],
+    ['b1_beta0', 'No-SIGReg', '#716e68', 2.0, 'none'],
+    ['c1_ijepa_d4', 'I-JEPA', '#c86d3b', 2.4, 'none'],
+    ['c3_mae_d4', 'MAE', '#8b5fbf', 2.2, 'none'],
+    ['untrained_max', 'Untrained Bound', '#b4441e', 2.0, '5,4'],
+  ];
+
+  function draw() {
+    const curves = coreData.depth_medians[kind];
+    if (!curves) return;
+    const isAuc = kind === 'binary';
+    const yMin = isAuc ? 0.62 : 0.15;
+    const yMax = isAuc ? 0.92 : 0.72;
+    const W = 880,
+      H = 270,
+      padL = 50,
+      padR = 24,
+      padT = 20,
+      padB = 36;
+    const pW = W - padL - padR,
+      pH = H - padT - padB;
+    const xOf = (b) => padL + (b / 11) * pW;
+    const yOf = (v) => padT + (1 - (v - yMin) / (yMax - yMin)) * pH;
+
+    let s = '';
+    const ticks = isAuc ? [0.65, 0.75, 0.85, 0.9] : [0.2, 0.35, 0.5, 0.65];
+    ticks.forEach((v) => {
+      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-dasharray="3,3"/>`;
+      s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
+    });
+    series.forEach(([k, lbl, col, w, dash]) => {
+      const ys = curves[k];
+      if (!ys) return;
+      const p = ys.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+      s += `<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+      ys.forEach((v, i) => {
+        s += `<circle cx="${xOf(i)}" cy="${yOf(v)}" r="3.5" fill="${col}"><title>${lbl} @ b${i}: ${v.toFixed(4)}</title></circle>`;
+      });
+    });
+    for (let b = 0; b <= 11; b++) {
+      s += `<text x="${xOf(b)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--muted)">b${b}</text>`;
+    }
+    svg.innerHTML = s;
+    leg.innerHTML = series
+      .map(
+        ([k, lbl, col]) =>
+          `<span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:6px;"></span><strong>${lbl}</strong> <span class="num">${curves[k]?.[11]?.toFixed(3)}</span></span>`
+      )
+      .join('');
+  }
+
+  container.querySelectorAll('[data-dk]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('[data-dk]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      kind = btn.dataset.dk;
+      draw();
+    });
+  });
+  draw();
+}
+
 async function init() {
   setupTheme();
-  const [coreData, microData, deep384, p12a, p12b] = await Promise.all([
+  setupScrollSpy();
+  const [coreData, microData, geomWheels, deep384, m9Data, p12a, p12b] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
+    loadJson('./data/phase11h_geometric_wheels.json', true),
     loadJson('./data/phase11g_full384_deep_dive.json', true),
+    loadJson('./data/phase12c_all9_manifolds.json', true),
     loadJson('./data/phase12a_computational_equiv.json', true),
     loadJson('./data/phase12b_commutation_and_dynamics.json', true),
   ]);
 
   const openGalaxy = setupGalaxyModal(microData);
-  mountTrajectoriesChart(document.getElementById('widgetTrajectories'), coreData);
-  mountSubspaceExplorer(document.getElementById('widgetSubspace'), coreData);
-  mountGoodfireWheels(document.getElementById('widgetWheels'), microData, openGalaxy);
-  mountNeuronMicroscope(document.getElementById('widgetMicroscope'), microData, openGalaxy);
-  mountAll384Primitives(document.getElementById('widgetAll384'), deep384);
-  mountLowRankToy(document.getElementById('widgetLowRankToy'));
-  mountInteractiveCircuit(document.getElementById('widgetCircuit'), coreData);
-  mountAttention72(document.getElementById('widgetAttention72'), deep384);
-  mountPhase12(document.getElementById('widgetPhase12'), p12a, p12b);
+  safeMount('Trajectories', () => mountTrajectoriesChart(document.getElementById('widgetTrajectories'), coreData));
+  safeMount('DepthEmergence', () => mountDepthEmergence(document.getElementById('widgetEmergence'), coreData));
+  safeMount('All9Manifolds', () => mountAll9ManifoldsStudio(document.getElementById('widgetAll9Manifolds'), m9Data));
+  safeMount('Subspace', () => mountSubspaceExplorer(document.getElementById('widgetSubspace'), coreData));
+  safeMount('GoodfireWheels', () => mountGoodfireWheels(document.getElementById('widgetWheels'), geomWheels));
+  safeMount('NeuronMicroscope', () => mountNeuronMicroscope(document.getElementById('widgetMicroscope'), microData, openGalaxy));
+  safeMount('All384Primitives', () => mountAll384Primitives(document.getElementById('widgetAll384'), deep384));
+  safeMount('LowRankToy', () => mountLowRankToy(document.getElementById('widgetLowRankToy')));
+  safeMount('InteractiveCircuit', () => mountInteractiveCircuit(document.getElementById('widgetCircuit'), coreData));
+  safeMount('Attention72', () => mountAttention72(document.getElementById('widgetAttention72'), deep384));
+  safeMount('Phase12', () => mountPhase12(document.getElementById('widgetPhase12'), p12a, p12b));
 }
 
 init();

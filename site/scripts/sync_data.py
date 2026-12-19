@@ -65,8 +65,10 @@ def main() -> None:
     for fname in [
         "phase11f_goodfire_microscope.json",
         "phase11g_full384_deep_dive.json",
+        "phase11h_geometric_wheels.json",
         "phase12a_computational_equiv.json",
         "phase12b_commutation_and_dynamics.json",
+        "phase12c_all9_manifolds.json",
     ]:
         src = EXP_DIR / fname
         if src.exists():

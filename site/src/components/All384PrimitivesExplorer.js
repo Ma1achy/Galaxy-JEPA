@@ -1,12 +1,5 @@
 /**
- * Complete 384-Neuron Deep Dive:
- *  - All 12 synthetic astrophysical shape primitives (clickable visual filter cards!)
- *  - Searchable, filterable table of ALL 384 native neurons in True LeJEPA
- *  - Every neuron displays:
- *      * Top-2 basic geometric shape primitives (delta-z above blank sky) + opposite primitive
- *      * True 34,828-galaxy firing-spectrum recursive generalisation (Core -> Near -> Broad entropy & story)
- *      * Top-3 clean Maximally Activating (+ pole) & Minimally Activating (- pole) real SDSS galaxies
- *      * Star-hijack flag (whether a foreground star dominates its raw extreme tail)
+ * Complete 384-Neuron Primitive & Firing-Spectrum Explorer — Goodfire editorial styling.
  */
 
 export function mountAll384Primitives(container, deepData) {
@@ -18,31 +11,33 @@ export function mountAll384Primitives(container, deepData) {
   let selectedNeuron = deepData.neurons[19] || deepData.neurons[0];
 
   container.innerHTML = `
-    <div class="ic-head">
-      <div>
-        <div class="ic-title">Complete 384-Neuron Atlas: Basic Shape Primitives &amp; Firing-Spectrum Generalisation</div>
-        <p class="ic-sub">
-          Inspired by Goodfire's primitive decomposition: every single one of True LeJEPA's <strong>384 native neurons</strong> was probed with <strong>12 controlled astrophysical shape primitives</strong> and searched across all <strong>${deepData.n_corpus.toLocaleString()}</strong> held-out SDSS galaxies. Click any primitive below to filter all neurons driven by that building block, or click any neuron row to inspect its real SDSS exemplars.
-        </p>
-      </div>
-      <div class="ic-controls">
-        <input id="p384Search" type="text" placeholder="Filter #id, story, or primitive..." style="font-family:var(--sans);font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);width:210px;" />
-        <button id="p384StarBtn" class="pill-btn">Star-Hijacked Only (${deepData.n_star_hijack}/384)</button>
-        <button id="p384ResetBtn" class="pill-btn">All 384</button>
-      </div>
-    </div>
-
-    <div id="p384PrimStrip" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px;"></div>
-
-    <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:18px;align-items:start;">
-      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:56px 1fr 1fr 74px;padding:8px 12px;background:var(--surface-alt);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);">
-          <span>Neuron</span><span>#1 Shape Primitive</span><span>34k Galaxy Story</span><span style="text-align:right;">AUC</span>
+    <div class="fig-shell">
+      <div class="fig-header">
+        <div>
+          <h3 class="fig-title">All 384 Native Neurons — Basic Geometric Primitives &amp; 34k Exemplars</h3>
+          <p class="fig-sub">
+            Click any of the <strong>12 synthetic astrophysical shape primitives</strong> below to filter all 384 neurons by their strongest geometric building block, or click any neuron row to view its real SDSS exemplars.
+          </p>
         </div>
-        <div id="p384List" style="max-height:390px;overflow-y:auto;"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input id="p384Search" type="text" placeholder="Search #id or primitive..." style="font-family:var(--sans);font-size:12.5px;padding:6px 11px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);width:185px;" />
+          <button id="p384StarBtn" class="chip">★ Star-Hijacked (${deepData.n_star_hijack})</button>
+          <button id="p384ResetBtn" class="chip active">All 384</button>
+        </div>
       </div>
 
-      <div id="p384Detail" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:16px;"></div>
+      <div id="p384PrimStrip" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px;"></div>
+
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:20px;align-items:start;">
+        <div style="background:var(--stage);border-radius:12px;overflow:hidden;">
+          <div style="display:grid;grid-template-columns:54px 1fr 1fr 68px;padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--line);">
+            <span>ID</span><span>#1 Primitive</span><span>34k Story</span><span style="text-align:right;">AUC</span>
+          </div>
+          <div id="p384List" style="max-height:410px;overflow-y:auto;"></div>
+        </div>
+
+        <div id="p384Detail" class="stage-panel"></div>
+      </div>
     </div>
   `;
 
@@ -59,16 +54,17 @@ export function mountAll384Primitives(container, deepData) {
         const cnt = deepData.prim_counts[p.name] || 0;
         const active = activePrim === p.name;
         return `
-        <div class="gal-tile p384-pcard" data-pname="${p.name}" style="padding:6px;border-color:${active ? 'var(--accent)' : 'var(--border)'};background:${active ? 'var(--accent-soft)' : 'var(--surface-alt)'};">
-          <img src="data:image/webp;base64,${p.img}" alt="${p.name}" style="width:100%;aspect-ratio:1;border-radius:5px;" />
-          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-top:4px;line-height:1.2;">${p.name}</div>
-          <div style="font-size:10.5px;color:var(--muted);">${cnt} neurons</div>
+        <div class="p384-pcard" data-pname="${p.name}" style="padding:8px;border-radius:10px;cursor:pointer;border:1.5px solid ${active ? 'var(--ink)' : 'transparent'};background:${active ? 'var(--surface)' : 'var(--stage)'};transition:all 0.14s;">
+          <img src="data:image/webp;base64,${p.img}" alt="${p.name}" style="width:100%;aspect-ratio:1;border-radius:6px;display:block;" />
+          <div style="font-size:11.5px;font-weight:600;color:var(--ink);margin-top:6px;line-height:1.25;">${p.name}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${cnt} neurons</div>
         </div>`;
       })
       .join('');
     primStrip.querySelectorAll('.p384-pcard').forEach((card) => {
       card.addEventListener('click', () => {
         activePrim = activePrim === card.dataset.pname ? 'ALL' : card.dataset.pname;
+        resetBtn.classList.toggle('active', activePrim === 'ALL' && !starOnly);
         renderPrims();
         renderList();
       });
@@ -77,45 +73,43 @@ export function mountAll384Primitives(container, deepData) {
 
   function renderDetail(n) {
     selectedNeuron = n;
-    const makeRow = (arr, col, title) => {
+    const makeRow = (arr, title) => {
       const cards = arr
         .map(([g, z]) => {
           const b64 = deepData.thumbs[String(g)];
           if (!b64) return '';
           return `<div style="text-align:center;">
-            <img src="data:image/webp;base64,${b64}" style="width:76px;height:76px;border-radius:6px;border:2px solid ${col};display:block;" />
-            <span style="font-size:10.5px;color:var(--muted);font-family:var(--mono);">z=${z >= 0 ? '+' : ''}${z}</span>
+            <img src="data:image/webp;base64,${b64}" style="width:82px;height:82px;border-radius:7px;border:1px solid var(--line-strong);display:block;" />
+            <span style="font-size:11px;color:var(--muted);font-family:var(--mono);">z=${z >= 0 ? '+' : ''}${z}</span>
           </div>`;
         })
         .join('');
-      return `<div style="margin-top:12px;"><div style="font-size:11.5px;font-weight:700;color:${col};margin-bottom:5px;">${title}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${cards}</div></div>`;
+      return `<div style="margin-top:14px;"><div style="font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:6px;">${title}</div><div style="display:flex;gap:10px;flex-wrap:wrap;">${cards}</div></div>`;
     };
 
     const starBadge = n.star_hijack
-      ? `<span class="verdict v-fal" style="margin-left:6px;">★ Raw Top-1 Star Hijack</span>`
-      : `<span class="verdict v-sup" style="margin-left:6px;">Clean Top-1</span>`;
+      ? `<span class="verdict v-fal">★ Star-Hijacked Top-1</span>`
+      : `<span class="verdict v-sup">Clean Top-1</span>`;
 
     detEl.innerHTML = `
-      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:6px;">
-        <strong style="font-size:16px;color:var(--accent);">Neuron #${n.n} (${n.sgn > 0 ? '+' : '−'})</strong>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="font-size:16px;color:var(--ink);">Neuron #${n.n} (${n.sgn > 0 ? '+' : '−'})</strong>
         ${starBadge}
       </div>
-      <div style="font-size:13px;margin-bottom:10px;">
-        <strong>Primary 34k Galaxy Story:</strong> ${n.story} (<code>AUC ${n.auc.toFixed(4)}</code>)
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        34k Story: <strong style="color:var(--ink);">${n.story}</strong> &middot; AUC <span class="num">${n.auc.toFixed(4)}</span>
       </div>
-      <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:12.5px;line-height:1.55;">
-        <div><strong>Basic Building Blocks (Synthetic Primitives):</strong></div>
-        <div>&bull; <strong>#1 Driver:</strong> ${n.prims[0].prim} (<code>&Delta;z = ${n.prims[0].dz >= 0 ? '+' : ''}${n.prims[0].dz}</code>)</div>
-        <div>&bull; <strong>#2 Driver:</strong> ${n.prims[1].prim} (<code>&Delta;z = ${n.prims[1].dz >= 0 ? '+' : ''}${n.prims[1].dz}</code>)</div>
-        <div>&bull; <strong>Most Suppressed:</strong> ${n.neg_prim.prim} (<code>&Delta;z = ${n.neg_prim.dz}</code>)</div>
+      <div style="background:var(--surface);border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.6;">
+        <div><strong>#1 Shape Primitive:</strong> ${n.prims[0].prim} (<span class="num">&Delta;z = ${n.prims[0].dz >= 0 ? '+' : ''}${n.prims[0].dz}</span>)</div>
+        <div><strong>#2 Shape Primitive:</strong> ${n.prims[1].prim} (<span class="num">&Delta;z = ${n.prims[1].dz >= 0 ? '+' : ''}${n.prims[1].dz}</span>)</div>
+        <div><strong>Suppressed by:</strong> ${n.neg_prim.prim} (<span class="num">&Delta;z = ${n.neg_prim.dz}</span>)</div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
+          <strong>Core (50–100%):</strong> ${n.dom_core} &middot; H=<span class="num">${n.h_core}b</span><br/>
+          <strong>Broad (5–10%):</strong> ${n.dom_broad} &middot; H=<span class="num">${n.h_broad}b</span>
+        </div>
       </div>
-      <div style="margin-top:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:12.5px;line-height:1.55;">
-        <div><strong>Firing-Spectrum Recursive Generalisation:</strong></div>
-        <div>&bull; <strong>Core (50–100%):</strong> ${n.dom_core} &middot; H=<code>${n.h_core}b</code> &middot; floor <code>${n.fl_core}%</code></div>
-        <div>&bull; <strong>Broad (5–10%):</strong> ${n.dom_broad} &middot; H=<code>${n.h_broad}b</code> &middot; floor <code>${n.fl_broad}%</code></div>
-      </div>
-      ${makeRow(n.pos3, 'var(--accent)', '+ Pole Top-3 Real SDSS Galaxies (out of 34,828)')}
-      ${makeRow(n.neg3, 'var(--warm)', '− Pole Top-3 Real SDSS Galaxies (out of 34,828)')}
+      ${makeRow(n.pos3, 'Positive Pole (+ Top 3 Clean SDSS Galaxies)')}
+      ${makeRow(n.neg3, 'Negative Pole (− Top 3 Clean SDSS Galaxies)')}
     `;
   }
 
@@ -133,11 +127,11 @@ export function mountAll384Primitives(container, deepData) {
     listEl.innerHTML = filt
       .map((n) => {
         const isSel = selectedNeuron && selectedNeuron.n === n.n;
-        return `<div class="p384-row" data-nid="${n.n}" style="display:grid;grid-template-columns:56px 1fr 1fr 74px;padding:7px 12px;font-size:12.5px;border-bottom:1px solid var(--border);cursor:pointer;background:${isSel ? 'var(--accent-soft)' : 'transparent'};">
-          <strong>#${n.n}</strong>
-          <span style="color:var(--ink-soft);">${n.prims[0].prim}${n.star_hijack ? ' ★' : ''}</span>
-          <span>${n.story}</span>
-          <span style="text-align:right;font-family:var(--mono);font-weight:600;">${n.auc.toFixed(3)}</span>
+        return `<div class="p384-row" data-nid="${n.n}" style="display:grid;grid-template-columns:54px 1fr 1fr 68px;padding:8px 14px;font-size:12.5px;border-bottom:1px solid var(--line);cursor:pointer;background:${isSel ? 'var(--surface)' : 'transparent'};font-weight:${isSel ? '600' : '400'};">
+          <span style="font-family:var(--mono);">#${n.n}</span>
+          <span style="color:var(--ink-body);">${n.prims[0].prim}${n.star_hijack ? ' ★' : ''}</span>
+          <span style="color:var(--muted);">${n.story}</span>
+          <span style="text-align:right;font-family:var(--mono);">${n.auc.toFixed(3)}</span>
         </div>`;
       })
       .join('');
@@ -160,6 +154,7 @@ export function mountAll384Primitives(container, deepData) {
   starBtn.addEventListener('click', () => {
     starOnly = !starOnly;
     starBtn.classList.toggle('active', starOnly);
+    resetBtn.classList.toggle('active', activePrim === 'ALL' && !starOnly);
     renderList();
   });
   resetBtn.addEventListener('click', () => {
@@ -168,6 +163,7 @@ export function mountAll384Primitives(container, deepData) {
     query = '';
     searchEl.value = '';
     starBtn.classList.remove('active');
+    resetBtn.classList.add('active');
     renderPrims();
     renderList();
   });

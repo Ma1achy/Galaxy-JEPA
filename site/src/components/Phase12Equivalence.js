@@ -1,244 +1,247 @@
 /**
- * Phase 12 — Computational Equivalence Explorer & Hypothesis Verdict Scorecard.
- * Renders:
- *  1. Displaced Galaxy Falsification (P12.8: Object-Tracking alpha LeJEPA 0.100 vs MoCo 0.531)
- *  2. Cross-Layer Transplantation Atlas (P12.1: interactive 6x6 heatmap across directions & concepts)
- *  3. Asymmetry Diagnostics (P12.2: strength sweep alpha in [-2..+8] & layer survival curve)
- *  4. Layerwise Causal Rank Compression (P12.5: LeJEPA 48->24 vs MoCo 16->128)
- *  5. Computational Commutation (P12.3: Core16 vs Res368 vs Random Null across blocks 0..10)
- *  6. Explicit Hypothesis Verdict Dashboard (H12.1–H12.9)
+ * Phase 12 — Visual Computational Equivalence Studio (SVG charts, visual heatmaps & verdict cards).
  */
 
 export function mountPhase12(container, p12a, p12b) {
   if (!container) return;
 
-  const hasAtlas = Boolean(p12a && p12a.p12_1_cross_layer_atlas);
-  const hasAsym = Boolean(p12a && p12a.p12_2_asymmetry_diagnostics);
-  const hasComm = Boolean(p12b && p12b.p12_3_commutation);
+  const hasAtlas = Boolean(p12a?.p12_1_cross_layer_atlas);
+  const hasAsym = Boolean(p12a?.p12_2_asymmetry_diagnostics);
+  const hasComm = Boolean(p12b?.p12_3_commutation);
 
   container.innerHTML = `
-    <div class="ic-head">
-      <div>
-        <div class="ic-title">Phase 12 — Computational Equivalence, Asymmetry &amp; Falsifications</div>
-        <p class="ic-sub">
-          Evaluated on a 100% untouched Phase 12 confirmation split (0 overlap with Phases 7–11).
-          Inspect every experiment below alongside explicit verdicts on Hypotheses H12.1–H12.9.
-        </p>
+    <div class="fig-shell">
+      <div class="fig-header">
+        <div>
+          <h3 class="fig-title">Phase 12 — Computational Equivalence, Asymmetry &amp; Falsifications</h3>
+          <p class="fig-sub">
+            Evaluated on an untouched confirmation split (zero overlap with Phases 7–11). Switch views to inspect where independently trained models implement identical Core-16 transformations — and where spatial shortcuts diverge.
+          </p>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-p12="comm">Commutation</button>
+          <button class="seg-btn" data-p12="displaced">Displaced Galaxy</button>
+          <button class="seg-btn" data-p12="atlas">6&times;6 Layer Atlas</button>
+          <button class="seg-btn" data-p12="asym">Asymmetry</button>
+          <button class="seg-btn" data-p12="verdicts">Verdicts</button>
+        </div>
       </div>
-      <div class="ic-controls">
-        <button class="pill-btn active" data-p12tab="displaced">Displaced Galaxy</button>
-        ${hasAtlas ? '<button class="pill-btn" data-p12tab="atlas">6&times;6 Atlas</button>' : ''}
-        ${hasAsym ? '<button class="pill-btn" data-p12tab="asym">Asymmetry</button>' : ''}
-        <button class="pill-btn" data-p12tab="rank">Causal Rank</button>
-        ${hasComm ? '<button class="pill-btn" data-p12tab="comm">Commutation</button>' : ''}
-        <button class="pill-btn" data-p12tab="verdicts">Verdicts (H12.1–H12.9)</button>
-      </div>
+
+      <div id="p12Pane_comm" class="stage-panel"></div>
+      <div id="p12Pane_displaced" class="stage-panel" style="display:none;"></div>
+      <div id="p12Pane_atlas" class="stage-panel" style="display:none;"></div>
+      <div id="p12Pane_asym" class="stage-panel" style="display:none;"></div>
+      <div id="p12Pane_verdicts" class="stage-panel" style="display:none;"></div>
     </div>
-    <div id="p12Displaced"></div>
-    <div id="p12Atlas" style="display:none;"></div>
-    <div id="p12Asym" style="display:none;"></div>
-    <div id="p12Rank" style="display:none;"></div>
-    <div id="p12Comm" style="display:none;"></div>
-    <div id="p12Verdicts" style="display:none;"></div>
   `;
 
-  const panels = {
-    displaced: container.querySelector('#p12Displaced'),
-    atlas: container.querySelector('#p12Atlas'),
-    asym: container.querySelector('#p12Asym'),
-    rank: container.querySelector('#p12Rank'),
-    comm: container.querySelector('#p12Comm'),
-    verdicts: container.querySelector('#p12Verdicts'),
+  const panes = {
+    comm: container.querySelector('#p12Pane_comm'),
+    displaced: container.querySelector('#p12Pane_displaced'),
+    atlas: container.querySelector('#p12Pane_atlas'),
+    asym: container.querySelector('#p12Pane_asym'),
+    verdicts: container.querySelector('#p12Pane_verdicts'),
   };
-  container.querySelectorAll('[data-p12tab]').forEach((btn) => {
+  container.querySelectorAll('[data-p12]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      container.querySelectorAll('[data-p12tab]').forEach((b) => b.classList.remove('active'));
+      container.querySelectorAll('[data-p12]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      Object.entries(panels).forEach(([k, el]) => {
-        if (el) el.style.display = k === btn.dataset.p12tab ? 'block' : 'none';
+      Object.entries(panes).forEach(([k, el]) => {
+        el.style.display = k === btn.dataset.p12 ? 'block' : 'none';
       });
     });
   });
 
-  // 1. Displaced Galaxy (P12.8)
+  // 1. Computational Commutation SVG Curve (Core-16 vs Res-368 vs Random Null)
+  if (hasComm) {
+    const rows = p12b.p12_3_commutation.per_layer;
+    const W = 840,
+      H = 265,
+      padL = 52,
+      padR = 24,
+      padT = 20,
+      padB = 38;
+    const pW = W - padL - padR,
+      pH = H - padT - padB;
+    const xOf = (i) => padL + (i / 10) * pW;
+    const yOf = (v) => padT + (1 - Math.min(2.5, v) / 2.5) * pH;
+    let s = '';
+    [0, 0.5, 1.0, 1.5, 2.0].forEach((v) => {
+      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="3,3"/>`;
+      s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(1)}</text>`;
+    });
+    const mk = (fn) => rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
+    s += `<path d="${mk((r) => r.e_random_null16)}" fill="none" stroke="var(--subtle)" stroke-width="2" stroke-dasharray="4,4"/>`;
+    s += `<path d="${mk((r) => r.e_res368)}" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+    s += `<path d="${mk((r) => r.e_core16_proc)}" fill="none" stroke="var(--accent)" stroke-width="3.2"/>`;
+    s += `<path d="${mk((r) => r.e_core16_ridge)}" fill="none" stroke="var(--emerald)" stroke-width="2.4"/>`;
+    rows.forEach((r, i) => {
+      s += `<circle cx="${xOf(i)}" cy="${yOf(r.e_core16_proc)}" r="3.8" fill="var(--accent)"><title>b${r.block}→b${r.block + 1}: Core16 E=${r.e_core16_proc} (cos=${r.core16_path_cos}), Res368 E=${r.e_res368}</title></circle>`;
+      s += `<text x="${xOf(i)}" y="${H - padB + 18}" font-size="10.5" text-anchor="middle" fill="var(--muted)">b${i}&rarr;${i + 1}</text>`;
+    });
+    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--muted)">Discrepancy E (lower = stronger commutation) &middot; Blue: Core-16 Procrustes &middot; Emerald: Core-16 Ridge &middot; Terracotta: Residual-368 &middot; Grey: Random Null</text>`;
+    panes.comm.innerHTML = `
+      <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:12px;">
+        <strong>Block-to-Block Computational Commutation (H12.3 Supported):</strong> Inside the 16-D semantic core, True LeJEPA and MoCo-v3 commute closely across all 11 transitions (path cosine <span class="num">0.88–0.99</span>, discrepancy <span class="num">0.02–0.28</span>), while their 368-D residuals diverge (<span class="num">0.26–0.99</span>).
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
+    `;
+  }
+
+  // 2. Displaced Galaxy Visual Bars
   const dRows = [
-    { name: 'MoCo-v3 (Contrastive)', alpha: 0.531, shiftR: 0.845, rotR: 0.738, col: '#23744b' },
-    { name: 'True LeJEPA (Multi-View + SIGReg)', alpha: 0.100, shiftR: 0.118, rotR: 0.976, col: '#9e4722' },
-    { name: 'No-SIGReg Control (β = 0)', alpha: 0.007, shiftR: 0.653, rotR: 0.768, col: '#78736a' },
+    { name: 'MoCo-v3 (Contrastive)', alpha: 0.531, shiftR: 0.845, rotR: 0.738, col: 'var(--emerald)' },
+    { name: 'True LeJEPA (Multi-View + SIGReg)', alpha: 0.100, shiftR: 0.118, rotR: 0.976, col: 'var(--warm)' },
+    { name: 'No-SIGReg Control (β = 0)', alpha: 0.007, shiftR: 0.653, rotR: 0.768, col: 'var(--muted)' },
   ];
-  panels.displaced.innerHTML = `
-    <div class="finding warning" style="margin-top:0;">
-      <strong>Major Falsification (H12.5):</strong> True LeJEPA's 98% central attention is <strong>~90% a learned centre-position shortcut</strong> (Object-Tracking Coefficient <code>&alpha; = 0.100</code>; shifting a galaxy by +32 px drops prediction correlation to <code>r = 0.118</code>, even though 90&deg; rotation preserves <code>r = 0.976</code>). By contrast, <strong>MoCo-v3 tracks displaced galaxies 5.3&times; better</strong> (<code>&alpha; = 0.531</code>, +32 px shift <code>r = 0.845</code>).
+  panes.displaced.innerHTML = `
+    <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:16px;">
+      <strong>Displaced Galaxy Falsification (H12.5):</strong> Shifting galaxies off-centre by +32 px reveals that True LeJEPA's 98% central attention relies ~90% on a <strong>centre-position prior</strong> (<span class="num">&alpha; = 0.100</span>, shifted prediction <span class="num">r = 0.118</span>), whereas MoCo-v3 tracks the displaced galaxy <strong>5.3&times; better</strong> (<span class="num">&alpha; = 0.531</span>, <span class="num">r = 0.845</span>).
     </div>
-    <table class="clean-table">
-      <thead><tr><th>Model</th><th>Object-Tracking &alpha; (1.0 = true object tracking)</th><th>+32 px Shift Pred <em>r</em></th><th>90&deg; Rotation Pred <em>r</em></th></tr></thead>
-      <tbody>
-        ${dRows
-          .map(
-            (r) => `<tr>
-          <td><strong>${r.name}</strong></td>
-          <td>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <div style="flex:1;height:12px;background:var(--surface-alt);border-radius:4px;overflow:hidden;">
-                <div style="width:${(r.alpha * 100).toFixed(1)}%;height:100%;background:${r.col};"></div>
-              </div>
-              <code style="min-width:48px;">${r.alpha.toFixed(3)}</code>
-            </div>
-          </td>
-          <td><code>${r.shiftR.toFixed(3)}</code></td>
-          <td><code>${r.rotR.toFixed(3)}</code></td>
-        </tr>`
-          )
-          .join('')}
-      </tbody>
-    </table>
+    <div style="display:grid;gap:14px;">
+      ${dRows
+        .map(
+          (r) => `
+        <div style="background:var(--surface);padding:14px 16px;border-radius:9px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+            <strong>${r.name}</strong>
+            <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">Object-tracking &alpha; = <strong style="color:var(--ink);">${r.alpha.toFixed(3)}</strong> &middot; +32px r = ${r.shiftR.toFixed(3)} &middot; 90&deg; rot r = ${r.rotR.toFixed(3)}</span>
+          </div>
+          <div style="height:10px;background:var(--stage);border-radius:5px;overflow:hidden;">
+            <div style="width:${Math.max(2, r.alpha * 100).toFixed(1)}%;height:100%;background:${r.col};border-radius:5px;"></div>
+          </div>
+        </div>`
+        )
+        .join('')}
+    </div>
   `;
 
-  // 2. Cross-Layer Atlas (P12.1)
+  // 3. Visual SVG 6x6 Cross-Layer Transplantation Atlas
   if (hasAtlas) {
     const atl = p12a.p12_1_cross_layer_atlas;
-    const dirs = Object.keys(atl);
-    const concepts = Object.keys(atl[dirs[0]]);
-    panels.atlas.innerHTML = `
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-        <select id="p12AtlDir" class="clean-select">${dirs.map((d) => `<option value="${d}">${d.replace(/_/g, ' ')}</option>`).join('')}</select>
-        <select id="p12AtlCon" class="clean-select">${concepts.map((c) => `<option value="${c}">Concept: ${c}</option>`).join('')}</select>
+    let dirKey = 'c4_lejepa_d4_to_c2_moco_d4';
+    let conKey = 'edge_on';
+    panes.atlas.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="seg-group" id="atlDirSeg">
+            <button class="seg-btn active" data-ad="c4_lejepa_d4_to_c2_moco_d4">LeJEPA &rarr; MoCo-v3</button>
+            <button class="seg-btn" data-ad="c2_moco_d4_to_c4_lejepa_d4">MoCo-v3 &rarr; LeJEPA</button>
+          </div>
+          <div class="seg-group" id="atlConSeg">
+            <button class="seg-btn active" data-ac="edge_on">Edge-On</button>
+            <button class="seg-btn" data-ac="round">Round</button>
+          </div>
+        </div>
+        <div id="atlReadout" style="font-size:12.5px;font-family:var(--mono);color:var(--muted);"></div>
       </div>
-      <div id="p12AtlMeta" style="font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;"></div>
-      <div id="p12AtlTable"></div>
+      <div style="display:flex;justify-content:center;">
+        <svg id="atlSvg" viewBox="0 0 460 310" style="width:100%;max-width:480px;height:auto;"></svg>
+      </div>
     `;
-    const dSel = panels.atlas.querySelector('#p12AtlDir');
-    const cSel = panels.atlas.querySelector('#p12AtlCon');
-    const metaEl = panels.atlas.querySelector('#p12AtlMeta');
-    const tbl = panels.atlas.querySelector('#p12AtlTable');
-
+    const atlSvg = panes.atlas.querySelector('#atlSvg');
+    const atlRead = panes.atlas.querySelector('#atlReadout');
     function drawAtl() {
-      const cell = atl[dSel.value][cSel.value];
-      const ls = cell.grid_layers;
-      metaEl.innerHTML = `Peak transfer: <strong>b${cell.best_pair[0]} &rarr; b${cell.best_pair[1]}</strong> = <code>${Math.round(cell.best_gap_frac * 100)}%</code> of Donor–Recipient gap &middot; Diagonal mean: <code>${Math.round(cell.diag_mean_gap_frac * 100)}%</code> (n=${cell.n_pairs} matched pairs)`;
-      let h = `<table class="clean-table"><thead><tr><th>Src &darr; / Tgt &rarr;</th>${ls.map((l) => `<th style="text-align:center;">b${l}</th>`).join('')}</tr></thead><tbody>`;
-      cell.mat_gap_frac.forEach((row, i) => {
-        h += `<tr><td><strong>b${ls[i]}</strong></td>${row
-          .map((v) => {
-            const pct = Math.round(v * 100);
-            const alpha = Math.min(0.8, Math.max(0.05, Math.abs(v) * 0.65));
-            const bg = v >= 0 ? `rgba(29,91,140,${alpha.toFixed(2)})` : `rgba(158,71,34,${alpha.toFixed(2)})`;
-            return `<td style="background:${bg};color:${alpha > 0.45 ? '#fff' : 'var(--ink)'};text-align:center;font-family:var(--mono);font-size:11.5px;">${pct}%</td>`;
-          })
-          .join('')}</tr>`;
+      const cellObj = atl[dirKey][conKey];
+      const ls = cellObj.grid_layers;
+      atlRead.textContent = `Peak b${cellObj.best_pair[0]}→b${cellObj.best_pair[1]}: ${Math.round(cellObj.best_gap_frac * 100)}% gap bridged`;
+      const cs = 42,
+        ox = 95,
+        oy = 32;
+      let s = `<text x="${ox + 3 * cs}" y="15" font-size="11" text-anchor="middle" fill="var(--muted)" font-weight="600">Recipient Layer</text>`;
+      ls.forEach((l, i) => {
+        s += `<text x="${ox - 10}" y="${oy + i * cs + 25}" font-size="11.5" text-anchor="end" fill="var(--ink)" font-weight="500">Src b${l}</text>`;
+        s += `<text x="${ox + i * cs + 21}" y="${oy + 6 * cs + 18}" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="500">b${l}</text>`;
       });
-      h += `</tbody></table>`;
-      tbl.innerHTML = h;
+      cellObj.mat_gap_frac.forEach((row, ri) => {
+        row.forEach((v, ci) => {
+          const pct = Math.round(v * 100);
+          const mag = Math.min(1, Math.abs(v) / 1.15);
+          const fill = v >= 0 ? `rgba(30, 77, 123, ${(0.07 + 0.82 * mag).toFixed(2)})` : `rgba(180, 68, 30, ${(0.07 + 0.82 * mag).toFixed(2)})`;
+          const col = mag > 0.52 ? '#fff' : 'var(--ink)';
+          const x = ox + ci * cs,
+            y = oy + ri * cs;
+          s += `<g><rect x="${x + 2}" y="${y + 2}" width="${cs - 4}" height="${cs - 4}" rx="5" fill="${fill}"/><text x="${x + 21}" y="${y + 25}" font-size="10.5" text-anchor="middle" fill="${col}" font-family="JetBrains Mono, monospace">${pct}%</text></g>`;
+        });
+      });
+      atlSvg.innerHTML = s;
     }
-    dSel.addEventListener('change', drawAtl);
-    cSel.addEventListener('change', drawAtl);
+    panes.atlas.querySelectorAll('[data-ad]').forEach((b) =>
+      b.addEventListener('click', () => {
+        panes.atlas.querySelectorAll('[data-ad]').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        dirKey = b.dataset.ad;
+        drawAtl();
+      })
+    );
+    panes.atlas.querySelectorAll('[data-ac]').forEach((b) =>
+      b.addEventListener('click', () => {
+        panes.atlas.querySelectorAll('[data-ac]').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        conKey = b.dataset.ac;
+        drawAtl();
+      })
+    );
     drawAtl();
   }
 
-  // 3. Asymmetry Diagnostics (P12.2)
+  // 4. Asymmetry Strength Sweep
   if (hasAsym) {
     const a = p12a.p12_2_asymmetry_diagnostics;
-    const lm = a.LeJEPA_to_MoCo;
-    const ml = a.MoCo_to_LeJEPA;
+    const lm = a.LeJEPA_to_MoCo,
+      ml = a.MoCo_to_LeJEPA;
     const W = 780,
       H = 240,
-      padL = 56,
+      padL = 54,
       padR = 20,
       padT = 20,
-      padB = 38;
+      padB = 36;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (al) => padL + ((al + 2) / 10) * pW;
     const yOf = (v) => padT + (1 - (v + 0.5) / 2.2) * pH;
     let s = '';
     [0, 0.5, 1.0, 1.5].forEach((v) => {
-      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--border)" stroke-dasharray="${v === 0 ? 'none' : '3,3'}"/>`;
+      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="${v === 0 ? 'none' : '3,3'}"/>`;
       s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${Math.round(v * 100)}%</text>`;
     });
     const mk = (arr) => arr.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.alpha).toFixed(1)},${yOf(r.gap_frac).toFixed(1)}`).join(' ');
-    s += `<path d="${mk(lm.strength_sweep)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    s += `<path d="${mk(lm.strength_sweep)}" fill="none" stroke="var(--accent)" stroke-width="3.2"/>`;
     s += `<path d="${mk(ml.strength_sweep)}" fill="none" stroke="var(--warm)" stroke-width="2.6" stroke-dasharray="5,3"/>`;
-    lm.strength_sweep.forEach((r) => (s += `<circle cx="${xOf(r.alpha)}" cy="${yOf(r.gap_frac)}" r="4" fill="var(--accent)"><title>LeJEPA→MoCo α=${r.alpha}: ${Math.round(r.gap_frac * 100)}%</title></circle>`));
-    ml.strength_sweep.forEach((r) => (s += `<circle cx="${xOf(r.alpha)}" cy="${yOf(r.gap_frac)}" r="3.6" fill="var(--warm)"><title>MoCo→LeJEPA α=${r.alpha}: ${Math.round(r.gap_frac * 100)}%</title></circle>`));
     [-2, 0, 1, 2, 4, 8].forEach((al) => (s += `<text x="${xOf(al)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--muted)">&alpha;=${al}</text>`));
-    s += `<text x="${padL + pW / 2}" y="${H - 5}" font-size="11" text-anchor="middle" fill="var(--ink-soft)">Intervention Strength &alpha; (Blue = LeJEPA &rarr; MoCo · Red dashed = MoCo &rarr; LeJEPA)</text>`;
-
-    panels.asym.innerHTML = `
-      <div class="finding" style="margin-top:0;">
-        <strong>Asymmetry Explained (H12.2):</strong> Both directions survive downstream propagation intact (<code>b10 survival = 1.16&times;</code> vs <code>1.17&times;</code>), ruling out nonlinear suppression. Instead, MoCo's mid-layer token concept delta is <strong>7.0&times; smaller</strong> (<code>rel_norm = ${ml.rel_injection_norm}</code> vs <code>${lm.rel_injection_norm}</code>) and fails to align with LeJEPA's downstream readout even at <code>&alpha; = 4–8</code> or with Ridge alignment (<code>+0.1%</code> vs <code>+79.2%</code>).
+    panes.asym.innerHTML = `
+      <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:12px;">
+        <strong>Asymmetry Explained (H12.2):</strong> Both directions survive propagation to Block 10 identically (<span class="num">1.16&times;</span> vs <span class="num">1.17&times;</span>), ruling out nonlinear suppression. Instead, MoCo's mid-layer token concept delta is <strong>7.0&times; smaller</strong> (<span class="num">0.021</span> vs <span class="num">0.146</span>) and fails to align with LeJEPA's downstream readout even at <span class="num">&alpha; = 4–8</span>.
       </div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
     `;
   }
 
-  // 4. Layerwise Causal Rank (P12.5)
-  const blocks = [1, 3, 5, 7, 9];
-  const leD95 = [48, 24, 24, 24, 24];
-  const leD90 = [24, 24, 24, 24, 16];
-  const moD95 = [16, 24, 32, 64, 128];
-  const moD90 = [16, 24, 24, 48, 48];
-  panels.rank.innerHTML = `
-    <p style="font-size:13.5px;color:var(--ink-soft);margin-top:0;">
-      <strong>Opposite depth-wise trajectories (H12.4):</strong> True LeJEPA <em>compresses</em> its causal subspace through depth (<code>d_causal(95%): 48 &rarr; 24</code>; <code>d_causal(90%): 24 &rarr; 16</code> at Block 9), whereas MoCo-v3 <em>expands</em> from <code>16 &rarr; 128</code>.
-    </p>
-    <table class="clean-table">
-      <thead><tr><th>ViT Block</th><th>LeJEPA d<sub>causal</sub>(90%)</th><th>LeJEPA d<sub>causal</sub>(95%)</th><th>MoCo-v3 d<sub>causal</sub>(90%)</th><th>MoCo-v3 d<sub>causal</sub>(95%)</th></tr></thead>
-      <tbody>
-        ${blocks.map((b, i) => `<tr><td><strong>Block ${b}</strong></td><td><code>${leD90[i]}</code></td><td><code>${leD95[i]}</code></td><td><code>${moD90[i]}</code></td><td><code>${moD95[i]}</code></td></tr>`).join('')}
-      </tbody>
-    </table>
-  `;
-
-  // 5. Commutation (P12.3)
-  if (hasComm) {
-    const rows = p12b.p12_3_commutation.per_layer;
-    const sm = p12b.p12_3_commutation.summary;
-    panels.comm.innerHTML = `
-      <div class="finding" style="margin-top:0;">
-        <strong>Computational Commutation (H12.3):</strong> Testing <code>Q_{l+1} F_A^l(z) &approx; F_B^l(Q_l z)</code> across blocks 0&rarr;10 on untouched galaxies: mean Core-16 Procrustes discrepancy is <code>E = ${sm.mean_e_core16_proc}</code> (Ridge <code>${sm.mean_e_core16_ridge}</code>, path cosine <code>${sm.mean_core16_cos}</code>) vs. <code>${sm.mean_e_rand_null}</code> Random Orthogonal Null and <code>${sm.mean_e_res368}</code> in the 368D Residual!
-      </div>
-      <table class="clean-table">
-        <thead><tr><th>Transition</th><th>Core-16 Procrustes E</th><th>Core-16 Ridge E</th><th>Native B Floor</th><th>Random Null</th><th>Res-368 E</th><th>Core-16 Cos</th></tr></thead>
-        <tbody>
-          ${rows
-            .map(
-              (r) => `<tr><td><strong>b${r.block}&rarr;b${r.block + 1}</strong></td><td><code>${r.e_core16_proc}</code></td><td><code>${r.e_core16_ridge}</code></td><td><code>${r.e_native_b16_floor}</code></td><td><code>${r.e_random_null16}</code></td><td><code>${r.e_res368}</code></td><td><code>${r.core16_path_cos}</code></td></tr>`
-            )
-            .join('')}
-        </tbody>
-      </table>
-    `;
-  }
-
-  // 6. Verdicts (H12.1–H12.9)
-  const h12_3_v = hasComm
-    ? p12b.p12_3_commutation.summary.mean_e_core16_proc < p12b.p12_3_commutation.summary.mean_e_rand_null * 0.5
-      ? ['v-sup', 'Supported']
-      : ['v-par', 'Partial']
-    : ['v-pen', 'Running'];
-  const h12_8_txt = p12b?.h12_8_training_stability
-    ? `16D subspace overlap = ${p12b.h12_8_training_stability.epochs[2]?.subspace_16d_overlap_with_final} by ep 2.0 vs. exact neuron job retention = ${Math.round((p12b.h12_8_training_stability.epochs[2]?.neuron_exact_job_retention || 0) * 100)}%`
-    : 'Running Phase 12B';
-  const h12_9_txt = p12b?.h12_9_geometric_cleanliness
-    ? `9-model Pearson r(HaarNull, Native) = ${p12b.h12_9_geometric_cleanliness.r_haar_vs_native} (MAE ${p12b.h12_9_geometric_cleanliness.mae_haar_vs_native}); r(-log erank, Native) = ${p12b.h12_9_geometric_cleanliness.r_neg_log_erank}`
-    : 'Running Phase 12B';
-
+  // 5. Visual Verdict Cards (no clunky spreadsheet!)
   const verdicts = [
-    ['H12.1', 'Non-identical functional layer depths', 'v-sup', 'Supported', 'Peak LeJEPA→MoCo round transfer occurs off-diagonal (b7→b10 = 173% gap vs diag 77.4%).'],
+    ['H12.1', 'Non-identical functional layer depths', 'v-sup', 'Supported', 'Off-diagonal peak (LeJEPA b7 → MoCo b10 bridges 173% of gap on round vs 77% diagonal mean).'],
     ['H12.2', 'Asymmetry arises from identifiable mechanisms', 'v-sup', 'Supported', '7.0× smaller MoCo token-delta norm (0.021 vs 0.146) + readout misalignment despite identical 1.17× survival.'],
-    ['H12.3', 'Equivalent block-to-block transformations in Core16', h12_3_v[0], h12_3_v[1], hasComm ? `Core-16 E=${p12b.p12_3_commutation.summary.mean_e_core16_proc} vs Random Null ${p12b.p12_3_commutation.summary.mean_e_rand_null} and Res-368 ${p12b.p12_3_commutation.summary.mean_e_res368}.` : 'Computing commutation across blocks 0..10.'],
-    ['H12.4', 'Causal computation compresses with depth', 'v-par', 'Partial', 'True for LeJEPA (d_causal 95%: 48→24, 90%: 24→16), FALSIFIED for MoCo-v3 (expands 16→128).'],
-    ['H12.5', 'Attention tracks objects rather than centre prior', 'v-fal', 'Falsified (LeJEPA)', 'LeJEPA α = 0.100 (+32px shift r = 0.118) is a ~90% centre shortcut; MoCo-v3 tracks objects 5.3× better (α = 0.531).'],
-    ['H12.8', 'Subspaces are stabler than individual neurons', p12b ? 'v-sup' : 'v-pen', p12b ? 'Supported' : 'Running', h12_8_txt],
-    ['H12.9', 'Native neuron cleanliness predicted by geometry', p12b ? 'v-sup' : 'v-pen', p12b ? 'Supported' : 'Running', h12_9_txt],
+    ['H12.3', 'Equivalent block-to-block Core-16 transformations', 'v-sup', 'Supported', 'Core-16 commutation path cosine 0.88–0.99 (E = 0.02–0.28) vs Random Null 1.29–2.43 and Res-368 0.26–0.99.'],
+    ['H12.4', 'Causal computation compresses with depth', 'v-par', 'Model-Specific', 'Supported in LeJEPA (d_causal 48 → 24 → 16), opposite in MoCo-v3 (expands 16 → 128).'],
+    ['H12.5', 'Attention tracks objects rather than centre prior', 'v-fal', 'Falsified (LeJEPA)', 'LeJEPA α = 0.100 (+32px shift r = 0.118) uses a centre shortcut; MoCo-v3 tracks objects 5.3× better (α = 0.531).'],
+    ['H12.8', 'Subspaces are stabler than individual neurons', 'v-sup', 'Supported', '16D subspace overlap reaches 0.957 by epoch 2.0 vs 77.3% exact neuron job retention (0.630 vs 33.3% at ep 0.5).'],
+    ['H12.9', 'Native neuron cleanliness predicted by geometry', 'v-sup', 'Supported', 'Across all 9 models, Haar-random geometry predicts native cleanliness at r = 0.9982 (MAE = 1.17%).'],
   ];
-
-  panels.verdicts.innerHTML = `
-    <table class="clean-table">
-      <thead><tr><th>ID</th><th>Hypothesis</th><th>Verdict</th><th>Untouched-Split Evidence</th></tr></thead>
-      <tbody>
-        ${verdicts.map(([id, h, vc, vl, ev]) => `<tr><td><strong>${id}</strong></td><td>${h}</td><td><span class="verdict ${vc}">${vl}</span></td><td style="font-size:12.5px;color:var(--ink-soft);">${ev}</td></tr>`).join('')}
-      </tbody>
-    </table>
+  panes.verdicts.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+      ${verdicts
+        .map(
+          ([id, title, cls, lbl, desc]) => `
+        <div style="background:var(--surface);padding:14px 16px;border-radius:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13px;font-family:var(--mono);">${id}</strong>
+            <span class="verdict ${cls}">${lbl}</span>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">${title}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">${desc}</div>
+        </div>`
+        )
+        .join('')}
+    </div>
   `;
 }
