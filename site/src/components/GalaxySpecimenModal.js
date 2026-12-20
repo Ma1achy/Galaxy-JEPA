@@ -25,6 +25,12 @@ const TARGET_SELECTOR = {
   xtel: '#widgetCrossTelescope',
   cf: '#widgetCounterfactuals',
   rep: '#widgetTranslationRepair',
+  p14b_amb: '#widgetAmbiguityCompositional',
+  p14a: '#widgetConsensus16Basis',
+  dreams: '#widgetFourierDreams',
+  saecirc: '#widgetSaeVsNativeCircuit',
+  p14c_xl: '#widgetCrossLayer12x12',
+  spec14: '#widgetSpectroscopy',
 };
 
 export function driveWidget(target, action, arg = '', scroll = true) {

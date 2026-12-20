@@ -231,6 +231,22 @@
 
       <!-- INTERACTIVE FIGURE 3B: ALL 9 MODELS NATIVE 3D MANIFOLDS -->
       <div class="figure-stage" id="widgetAll9Manifolds"></div>
+
+      <div class="prose">
+        <h3>Why citizen scientists hesitate — and how coordinates compose</h3>
+        <p>
+          Earlier on <em>The Plate</em>, galaxies where Galaxy Zoo volunteers split 50/50 clustered right along the zero boundary of LeJEPA's label-free axis. That raises two competing possibilities: do humans disagree because 2.5-metre SDSS seeing blurred out real spiral arms, or because those galaxies genuinely sit halfway between morphological classes?
+        </p>
+        <p>
+          Re-observing 631 hesitant SDSS galaxies (30%–68% human votes) through the deeper 4-metre Blanco DECaLS mirror settles both halves at once. Nearly half — <strong>49.0%</strong> — <button class="prose-action" data-drive="p14b_amb:tab:ambig">remain intermediate even at 4-metre depth</button>: true physical transitionals such as smooth-disc lenticular (S0) galaxies. Another <strong>33.6%</strong> resolve into faint spiral discs whose arms had been washed out by SDSS seeing, while <strong>17.4%</strong> settle into clean smooth ellipticals.
+        </p>
+        <p>
+          Those continuous coordinates also compose like genuine factorised variables. Even when we <button class="prose-action" data-drive="p14b_amb:tab:comp">withhold an entire quadrant of physical combinations</button> during probe fitting — for instance, withholding every tightly wound barred spiral, or fitting a red-versus-blue colour axis purely on smooth ellipticals and testing it on red passive spirals — linear readouts inside the 16-D core retain <strong>91.6% to 99.9%</strong> of their in-distribution accuracy. And measuring the finite-difference Lie bracket <var>[v<sub>a</sub>, v<sub>b</sub>](z)</var> between local vector fields exposes the exact geometry of 2-D sky projection: intrinsic pairs like bulge and optical colour commute across viewing angles, whereas bar and winding fields twist sharply (<strong>1.73&times;</strong> higher Lie bracket) approaching the 90&deg; edge-on limit where face-on azimuthal structure disappears along our line of sight:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3C: HUMAN AMBIGUITY FORENSICS & COMPOSITIONAL LIE GEOMETRY -->
+      <div class="figure-stage" id="widgetAmbiguityCompositional"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -273,9 +289,25 @@
 
       <div class="prose">
         <p>
-          Why do dimensions 17 through 384 actively hurt orthogonal rotation while the dashed terracotta Ridge curve stays flat? Because <strong>96.5% of LeJEPA's variance sits inside its top 16 dimensions</strong>, whereas the remaining 368 dimensions hold tiny (3.5% total) model-specific fluctuations. A rigid Procrustes rotation gives equal rotational weight to every retained axis: keeping 368 quiet tail axes forces <var>Q</var><sup>&ast;</sup> to twist away from the morphological core just to match idiosyncratic residual noise. Solving a joint 16-D Generalised Procrustes consensus across all nine encoders confirms a single shared space that survives leave-one-model-out testing (0.897 AUC even with both LeJEPA and Zoobot excluded) and locks in using only <strong>256 to 512 unlabelled anchor galaxies</strong>.
+          Why do dimensions 17 through 384 actively hurt orthogonal rotation while the dashed terracotta Ridge curve stays flat? Because <strong>96.5% of LeJEPA's variance sits inside its top 16 dimensions</strong>, whereas the remaining 368 dimensions hold tiny (3.5% total) model-specific fluctuations. A rigid Procrustes rotation gives equal rotational weight to every retained axis: keeping 368 quiet tail axes forces <var>Q</var><sup>&ast;</sup> to twist away from the morphological core just to match idiosyncratic residual noise. Solving a joint 16-D Generalised Procrustes consensus across all nine encoders confirms a single shared space that survives leave-one-model-out testing and locks in using only <strong>256 to 512 unlabelled anchor galaxies</strong>.
         </p>
 
+        <h3>What actually are the sixteen dimensions?</h3>
+        <p>
+          Knowing that nine architectures share a 16-dimensional room invites an obvious question: what are the sixteen walls? If you inspect raw <button class="prose-action" data-drive="p14a:basis:pca">variance-ordered PCA axes</button> (<code>PC1–PC16</code>), the top three components tangle size, optical colour, concentration, and bulge prominence together because massive red ellipticals happen to co-vary in the universe.
+        </p>
+        <p>
+          Applying an orthogonal <button class="prose-action" data-drive="p14a:basis:varimax">Kaiser Varimax rotation</button> inside the 9-model consensus space untangles those mixtures without changing the subspace at all — lifting physical factor sparsity from <strong>0.311 to 0.470</strong>. Half of the rotated factors lock onto intrinsic scalar astrophysics: axis elongation <var>b/a</var> (&rho; = 0.887) and viewing tilt <var>cos(i)</var> (&rho; = 0.871), optical stellar colour <var>g &minus; i</var> (&rho; = 0.833), star-forming clumpiness (&rho; = 0.745), Gini light concentration and scale (&rho; = 0.724), companion dipole strength (&rho; = 0.495), bar and spiral presence (&rho; = 0.400), radiative bulge fraction <var>(B/T)</var><sub><var>r</var></sub>, and radial colour gradients <var>&Delta;(g &minus; i)</var>. What are the remaining paired factors? Two-dimensional <strong>sky-plane orientation harmonics</strong> — <var>cos(2&phi;)</var> and <var>sin(2&phi;)</var> for bar and disc position angles, plus <var>(&Delta;x, &Delta;y)</var> companion offsets — because representing a planar angle smoothly without a 180&deg; wrap discontinuity requires two orthogonal coordinates per mode.
+        </p>
+        <p>
+          Equally revealing is <button class="prose-action" data-drive="p14a:tab:strat">measuring intrinsic dimensionality locally</button> along the Hubble tuning fork (holding sample size and signal-to-noise constant). Galaxy morphology is not a uniform 16-dimensional cloud — it is a <strong>stratified manifold</strong>. Smooth round ellipticals live on a compact <strong>4.7-D</strong> sub-manifold (mass, colour, concentration, scale); edge-on discs collapse back to <strong>4.8-D</strong> because 90&deg; projection hides internal bars and spiral arms; and face-on barred grand-design spirals open additional degrees of freedom (<strong>5.4-D MLE / 7.5-D TwoNN</strong>):
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 4A-2: 16-D CONSENSUS PHYSICAL FIELD GUIDE & STRATIFIED DIMENSIONALITY -->
+      <div class="figure-stage" id="widgetConsensus16Basis"></div>
+
+      <div class="prose">
         <h3>What lives outside the sixteen dimensions?</h3>
         <p>
           Are those remaining 368 dimensions empty noise, or do they keep track of rare astronomical events and camera quirks? Slicing the eigenspectrum into seven disjoint variance bands shows that common Hubble-sequence morphology concentrates overwhelmingly inside <code>PCs 1–16</code>. Yet in LeJEPA, rare tidal mergers retain substantial independent signal in intermediate <code>PCs 17–64</code> (0.784 AUC), while <button class="prose-action" data-drive="tomo:model:zoobot_convnext_small">pipeline flags in supervised Zoobot</button> persist in mid-to-low variance bands — and <button class="prose-action" data-drive="tomo:view:nuisance">stripping five telescope nuisance variables</button> (PSF blur, signal-to-noise, brightness, angular size, and redshift) leaves the 16-D cross-model alignment intact:
@@ -328,6 +360,40 @@
 
       <!-- INTERACTIVE FIGURE 5A: 5-NEURON SMALL-MULTIPLES STRIP + LIVE RADIAL WHEEL + 3D ARCHITECTURE -->
       <div class="figure-stage" id="widgetUnifiedNeurons"></div>
+
+      <div class="prose">
+        <h3>Three field notes from inside the neuron atlas</h3>
+        <p>
+          Stepping slowly through individual units turns abstract summary statistics into concrete visual mechanics. Three recurring patterns stand out across the 4,480 audited neurons:
+        </p>
+      </div>
+
+      <div class="field-notes">
+        <div class="field-note">
+          <div class="field-note-kicker">Field Note 01 &middot; Neuron #19</div>
+          <h4>The two-galaxy geometric pun</h4>
+          <p>
+            <button class="prose-action" data-drive="uno:neuron:c4_lejepa_d4:19">LeJEPA Neuron #19</button> is a 0.918-AUC detector for razor-thin edge-on spindles (<var>b/a</var> &lt; 0.26). Yet out on its 10%–15% ring sit pairs of <em>completely round</em> elliptical galaxies touching side by side. Why? Two round cores separated by 30 pixels share the exact second-moment pixel elongation of a single inclined disc — a pure geometric pun that catalogue labels call an error, even though the neuron measured the raw light tensor faithfully.
+          </p>
+        </div>
+        <div class="field-note">
+          <div class="field-note-kicker">Field Note 02 &middot; Neuron #242</div>
+          <h4>The 40% foreground-star cliff</h4>
+          <p>
+            Most neurons broaden smoothly from their bullseye all the way down to 5% of max without a cliff. <button class="prose-action" data-drive="uno:neuron:c4_lejepa_d4:242">Neuron #242</button> is one of the 17 exceptions: from 5% to 40% of max it grades genuine compact galaxy nuclei and luminous bulges, then hits a sharp regime boundary above 40% where saturated Milky Way foreground stars hijack the extreme tail with point-spread spikes.
+          </p>
+        </div>
+        <div class="field-note">
+          <div class="field-note-kicker">Field Note 03 &middot; Cross-Species</div>
+          <h4>Same axis, different visual priors</h4>
+          <p>
+            When we optimise pure 2-D Fourier Gaussian noise to maximally excite matched concept directions — <button class="prose-action" data-drive="dreams:concept:edge_on_needle">edge-on spindles</button>, <button class="prose-action" data-drive="dreams:concept:grand_spiral">spiral arms</button>, or <button class="prose-action" data-drive="dreams:concept:stellar_bar">stellar bars</button> — astronomical encoders (LeJEPA, MoCo-v3, Zoobot) dream of smooth radially symmetric discs and quadrupoles, whereas ImageNet-pretrained DINOv2 dreams of high-frequency terrestrial textures aligned to that same low-rank axis:
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 5A-2: OLAH-STYLE FOURIER FEATURE VISUALISATIONS ("WHAT NEURONS DREAM OF") -->
+      <div class="figure-stage" id="widgetFourierDreams"></div>
 
       <div class="prose">
         <h3>What happens below 5% of maximum?</h3>
@@ -415,9 +481,25 @@
       <div class="figure-stage" id="widgetCircuit"></div>
 
       <div class="prose">
-        <h3>Five visual circuits from image patches to morphology</h3>
+        <h3>Tracing one galaxy through four layers — in dictionary features and native neurons</h3>
         <p>
-          Combining spatial patch occlusion, mid-layer attention routing, synthetic shape primitives, and readout weights isolates five concrete circuits operating inside LeJEPA — separating central 4&times;4 bulge and spindle detectors from <button class="prose-action" data-drive="fcirc:idx:2">outer-ring spiral and bar circuits</button>. Hover or click any node below to trace its upstream patches and jump directly to its output neurons:
+          How does a 12-block Vision Transformer assemble a 16-dimensional physical coordinate out of 256 disconnected image squares? Follow a single <button class="prose-action" data-drive="saecirc:case:barred_spiral">barred grand-design spiral</button> from bottom to top:
+        </p>
+        <p>
+          At <strong>Block 1</strong>, computation is strictly local: central patch <code>(8, 8)</code> encodes a bright linear ridge and warm optical colour, while outer patch <code>(8, 11)</code> detects a curved blue arc segment against dark sky. By <strong>Block 5</strong>, mid-layer self-attention compares inner and outer patches across azimuth, allowing MLP units to assemble an <var>m</var> = 2 bar quadrupole distinct from logarithmic spiral winding. At <strong>Block 8</strong>, contextual heads bind the bar to the surrounding face-on disc frame while inhibitory units veto smooth-elliptical readouts. Finally, <strong>Block 10</strong> (the penultimate readout block) damps high-frequency patch position residuals down to 1.9% of variance, pooling the spatial grid into the 16-D channel core.
+        </p>
+        <p>
+          In <em>Neural Networks Are Already Clean</em>, Goodfire showed that raw MLP neurons in Qwen3-32B trace the exact same clinical reasoning circuit as an overcomplete sparse transcoder in Claude 3.5 Haiku. Below, we run the direct visual equivalent on held-out galaxies — placing a <strong>1,024-latent TopK Sparse Autoencoder</strong> side by side against <strong>LeJEPA's raw native MLP neurons</strong> across all four depth tiers, whether on a barred spiral, an <button class="prose-action" data-drive="saecirc:case:edge_on_dust">edge-on dust-lane spindle</button>, or a <button class="prose-action" data-drive="saecirc:case:tidal_merger">colliding tidal merger</button>:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 6B-0: GOODFIRE SIDE-BY-SIDE SAE FEATURES vs NATIVE MLP NEURONS -->
+      <div class="figure-stage" id="widgetSaeVsNativeCircuit"></div>
+
+      <div class="prose">
+        <h3>Five visual circuits across the network</h3>
+        <p>
+          Zooming out from single specimens to population-wide pathways isolates five recurring circuits inside LeJEPA — separating central 4&times;4 bulge and spindle detectors from <button class="prose-action" data-drive="fcirc:idx:2">outer-ring spiral and bar circuits</button>. Hover or click any node below to trace its upstream patches and jump directly to its output neurons:
         </p>
       </div>
 
@@ -460,7 +542,7 @@
 
       <div class="prose">
         <p>
-          Evaluated on fresh held-out confirmation galaxies, LeJEPA and MoCo-v3 <button class="prose-action" data-drive="p12:tab:comm">step in lockstep from block to block</button> inside the 16-D core (path cosine 0.88–0.99, discrepancy 0.02–0.28 versus 1.29–2.43 for a random rotation) while diverging across their 368-D residuals. Transplanting a single rank-1 concept mid-layer from LeJEPA into MoCo-v3 bridges 75%–173% of the donor–recipient gap, whereas the reverse direction fails purely because of a <button class="prose-action" data-drive="p12:tab:asym">7&times; amplitude gap in mid-layer token updates</button> (0.021 in MoCo-v3 vs. 0.146 in LeJEPA).
+          Evaluated on fresh held-out confirmation galaxies, LeJEPA and MoCo-v3 <button class="prose-action" data-drive="p12:tab:comm">step in lockstep from block to block</button> inside the 16-D core (path cosine 0.88–0.99, discrepancy 0.02–0.28 versus 1.29–2.43 for a random rotation) while diverging across their 368-D residuals. Transplanting a single rank-1 concept mid-layer from LeJEPA into MoCo-v3 bridges 75%–173% of the donor–recipient gap, whereas the reverse direction fails for a clean mechanical reason: a <button class="prose-action" data-drive="p12:tab:asym">7&times; amplitude gap in mid-layer residual updates</button>. At Block 6, MoCo-v3 advances its residual stream in tiny post-LayerNorm increments (0.021 relative step norm) while LeJEPA takes bold semantic steps (0.146); injecting an unscaled MoCo-v3 perturbation into LeJEPA is simply swallowed by LeJEPA's next LayerNorm denominator unless variance-matched.
         </p>
 
         <h3>Where equivalence breaks: the centred-galaxy trap</h3>
@@ -474,6 +556,19 @@
 
       <!-- INTERACTIVE FIGURE 7A: STEP-BY-STEP EQUIVALENCE, ASYMMETRY & OFF-CENTRE FALSIFICATION -->
       <div class="figure-stage" id="widgetPhase12"></div>
+
+      <div class="prose">
+        <h3>Depth warping across 144 layer pairs — and the three clocks of emergence</h3>
+        <p>
+          Do two networks always build the 16-dimensional core at the exact same block depth (<code>b0–b11</code>)? Expanding mid-layer comparison (pooled over central galaxy patches) to all <strong>12 &times; 12 source-to-recipient layer pairs</strong> uncovers a clear split in best-matching recipient depth <var>&ell;<sub>t</sub><sup>&ast;</sup>(&ell;<sub>s</sub>)</var>. While first-layer patch filters share high low-level overlap across every ViT (0.84–0.95 cosine at <code>b0</code>), following the correspondence dots down through depth shows <button class="prose-action" data-drive="p14c_xl:pair:c4_lejepa_d4__to__c2_moco_d4">contrastive MoCo-v3 advancing monotonically</button> all the way to <code>b11</code> alongside LeJEPA. By contrast, the best-matching depth inside <button class="prose-action" data-drive="p14c_xl:pair:c4_lejepa_d4__to__c1_ijepa_d4">masked I-JEPA</button> stalls mid-network at <code>b4</code>, and inside <button class="prose-action" data-drive="p14c_xl:pair:c4_lejepa_d4__to__c3_mae_d4">pixel-reconstructing MAE</button> peaks at <code>b6</code> before bending backward toward <code>b3</code> in its final blocks (<code>b10–b11</code>) where weights specialise for local pixel reconstruction.
+        </p>
+        <p>
+          Tracking <button class="prose-action" data-drive="p14c_xl:tab:clocks">three separate clocks across training checkpoints</button> also resolves how that geometry forms over time. Subspace orientation (Clock 1) reaches <strong>93.0%</strong> principal-angle overlap with its final orientation by Epoch 1.5 (and <strong>99.9%</strong> by Epoch 3.5), while zero-label Procrustes alignment with supervised Zoobot (Clock 2) climbs from 0.793 at Epoch 0.5 to 0.846 by Epoch 1.5 — so even a linear readout frozen at Epoch 0.5 stays accurate at Epoch 4.0 once rotated via unlabelled Procrustes. Fine conditional structures inside that subspace (Clock 3, such as stellar bars) keep sharpening steadily right through the end of training:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 7B: 12x12 CROSS-LAYER DEPTH WARPING & THREE-CLOCK EMERGENCE -->
+      <div class="figure-stage" id="widgetCrossLayer12x12"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -496,6 +591,19 @@
 
       <!-- INTERACTIVE FIGURE 8A: CROSS-TELESCOPE PLATO'S KEY, RADIATIVE PHYSICS & ANOMALY ENGINE -->
       <div class="figure-stage" id="widgetCrossTelescope"></div>
+
+      <div class="prose">
+        <h3>From three-colour images to fibre spectroscopy: dynamics, stellar age &amp; black holes</h3>
+        <p>
+          Structural decompositions like <var>(B/T)</var><sub><var>r</var></sub> and inclination are still fitted to optical images. Can a network trained purely on uncalibrated three-colour cutouts — with zero labels and zero spectral lines — predict internal <strong>dynamical and atomic physics measured from SDSS fibre spectra</strong>?
+        </p>
+        <p>
+          Crossmatching 3,525 of our canonical galaxies against SDSS DR16 and MPA-JHU spectroscopic catalogues reveals that frozen <button class="prose-action" data-drive="spec14:model:c4_lejepa_d4">LeJEPA embeddings</button> outperform six-feature calibrated optical photometry (<em>g, r, i, g &minus; i, R</em><sub>petro</sub>, <var>b/a</var>) across every dynamical and stellar-population diagnostic: central stellar velocity dispersion <var>&sigma;<sub>v</sub></var> (the virial gravitational potential well of the bulge) climbs from <var>R</var><sup>2</sup> = 0.694 to <strong>0.745</strong> (0.653 from the 16-D core alone), the 4000 &Aring; stellar-age break <var>D<sub>n</sub></var>(4000) rises from 0.732 to <strong>0.782</strong>, specific star-formation rate reaches <strong>0.803</strong>, and BPT optical active galactic nuclei (Seyfert/LINER black-hole emission) separate from star-forming galaxies at <strong>0.885 AUC</strong> (0.875 inside Core-16):
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8A-2: SDSS DR16 / MPA-JHU FIBRE SPECTROSCOPY GROUNDING -->
+      <div class="figure-stage" id="widgetSpectroscopy"></div>
 
       <div class="prose">
         <h3>Decoding the 16-D core and Haufe walks back into pixels</h3>
@@ -557,7 +665,7 @@
           <div>
             <h4>Observations, Catalogues &amp; Encoders</h4>
             <p style="margin:0;">
-              Pretraining corpus: <strong>809,620</strong> sub-pixel Fourier-registered SDSS DR7 <em>gri</em> FITS stamps (256&times;256 px, &pm;2.5 <var>R</var><sub>petro</sub>). Evaluation &amp; physical crossmatches: <strong>34,828</strong> held-out Galaxy Zoo 2 galaxies (raw volunteer vote fractions), <strong>19,264</strong> deeper Blanco 4-m DECaLS DR9 crossmatches (including 220 paired FITS/<em>grz</em> cross-telescope cutouts), <strong>9,817</strong> Simard et al. (2011) GIM2D radiative bulge+disc decompositions, <strong>1,564</strong> SpArcFiRe spiral pitch-angle fits, and <strong>3,324</strong> professional EFIGI classifications across 9 frozen encoders and 4,480 audited output neurons.
+              Pretraining corpus: <strong>809,620</strong> sub-pixel Fourier-registered SDSS DR7 <em>gri</em> FITS stamps (256&times;256 px, &pm;2.5 <var>R</var><sub>petro</sub>). Evaluation &amp; physical crossmatches: <strong>34,828</strong> held-out Galaxy Zoo 2 galaxies (raw volunteer vote fractions), <strong>19,264</strong> deeper Blanco 4-m DECaLS DR9 crossmatches (including paired FITS/<em>grz</em> cross-telescope cutouts and 631 hesitant-vote forensics), <strong>9,817</strong> Simard et al. (2011) GIM2D radiative bulge+disc decompositions, <strong>3,525</strong> SDSS DR16 &amp; MPA-JHU fibre spectra (&sigma;<sub><var>v</var></sub>, <var>D<sub>n</sub></var>(4000), sSFR, H&alpha;, BPT AGN), <strong>1,564</strong> SpArcFiRe spiral pitch-angle fits, and <strong>3,324</strong> professional EFIGI classifications across 9 frozen encoders and 4,480 audited output neurons.
             </p>
           </div>
           <div>

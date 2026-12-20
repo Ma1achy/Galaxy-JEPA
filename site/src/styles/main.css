@@ -731,6 +731,57 @@ select.chip {
   margin-bottom: 4px;
 }
 
+/* Goodfire-style Inline Field Notes & Walkthrough Steps */
+.field-notes {
+  max-width: 920px;
+  margin: 28px 0 32px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.field-notes + .figure-stage > .fig-shell {
+  border-top: none;
+  padding-top: 4px;
+}
+.sae-gnode:hover rect {
+  stroke: var(--accent) !important;
+  stroke-width: 1.9px !important;
+}
+.sae-gwire:hover {
+  stroke: var(--accent) !important;
+  stroke-opacity: 0.95 !important;
+}
+@media (max-width: 860px) {
+  .field-notes { grid-template-columns: 1fr; gap: 18px; }
+}
+.field-note-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.field-note h4 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 7px;
+  line-height: 1.3;
+}
+.field-note p {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-body);
+  margin: 0;
+}
+
 @media (max-width: 960px) {
   .ap-grid {
     grid-template-columns: 1fr !important;

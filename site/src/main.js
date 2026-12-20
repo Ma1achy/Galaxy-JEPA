@@ -21,6 +21,14 @@ import {
   mountCounterfactualsAnd3DFibre,
   mountTranslationRepairAndMultiSeed,
 } from './components/Phase13Frontiers.js';
+import {
+  mountConsensus16BasisExplorer,
+  mountAmbiguityAndCompositional,
+  mountFourierDreamsExplorer,
+  mountSaeVsNativeCircuitComparison,
+  mountCrossLayer12x12AndClocks,
+  mountSpectroscopicAstrophysics,
+} from './components/Phase14DeepDives.js';
 import { bindGlobalProseDrivers } from './components/GalaxySpecimenModal.js';
 
 async function loadJson(path, optional = false) {
@@ -480,6 +488,9 @@ async function init() {
     p13aData,
     p13bData,
     p13cData,
+    p14aData,
+    p14bData,
+    p14cData,
   ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
@@ -497,6 +508,9 @@ async function init() {
     loadJson('./data/phase13a_cross_telescope_physics_anomalies.json', true),
     loadJson('./data/phase13b_depth_decoder_and_3dfibre.json', true),
     loadJson('./data/phase13c_translation_repair_and_multiseed.json', true),
+    loadJson('./data/phase14a_basis_and_stratified_id.json', true),
+    loadJson('./data/phase14b_spectroscopy_ambiguity_compositional.json', true),
+    loadJson('./data/phase14c_circuits_depth12x12_dreams.json', true),
   ]);
 
   // Chapter 1
@@ -513,9 +527,15 @@ async function init() {
   // Chapter 3
   safeMount('AlmagestPlate', () => mountAlmagestPlate(document.getElementById('widgetAlmagestPlate'), plateMeta, plateBin));
   safeMount('All9Manifolds', () => mountAll9ManifoldsStudio(document.getElementById('widgetAll9Manifolds'), m9Data));
+  safeMount('AmbiguityAndCompositional', () =>
+    mountAmbiguityAndCompositional(document.getElementById('widgetAmbiguityCompositional'), p14bData)
+  );
 
   // Chapter 4
   safeMount('Subspace', () => mountSubspaceExplorer(document.getElementById('widgetSubspace'), coreData));
+  safeMount('Consensus16Basis', () =>
+    mountConsensus16BasisExplorer(document.getElementById('widgetConsensus16Basis'), p14aData)
+  );
   safeMount('TomographyAndNuisance', () => mountTomographyAndNuisance(document.getElementById('widgetTomography'), coreData));
 
   // Chapter 5
@@ -529,21 +549,31 @@ async function init() {
       deep384
     )
   );
+  safeMount('FourierDreams', () => mountFourierDreamsExplorer(document.getElementById('widgetFourierDreams'), p14cData));
   safeMount('FloorForensics', () => mountFloorForensicsExplorer(document.getElementById('widgetFloorForensics'), floorData));
   safeMount('LowRankToy', () => mountLowRankToy(document.getElementById('widgetLowRankToy')));
   safeMount('ArtefactDirections', () => mountArtefactDirections(document.getElementById('widgetArtefacts'), coreData));
 
   // Chapter 6
   safeMount('InteractiveCircuit', () => mountInteractiveCircuit(document.getElementById('widgetCircuit'), coreData, p12eData));
+  safeMount('SaeVsNativeCircuit', () =>
+    mountSaeVsNativeCircuitComparison(document.getElementById('widgetSaeVsNativeCircuit'), p14cData)
+  );
   safeMount('VisualCircuitsGallery', () => mountVisualCircuitsGallery(document.getElementById('widgetFoundCircuits'), p12eData, deep384));
   safeMount('Attention72', () => mountAttention72(document.getElementById('widgetAttention72'), deep384, p12eData));
 
   // Chapter 7
   safeMount('Phase12', () => mountPhase12(document.getElementById('widgetPhase12'), p12a, p12b));
+  safeMount('CrossLayer12x12', () =>
+    mountCrossLayer12x12AndClocks(document.getElementById('widgetCrossLayer12x12'), p14cData)
+  );
 
   // Chapter 8
   safeMount('CrossTelescopeAndPhysics', () =>
     mountCrossTelescopeAndPhysics(document.getElementById('widgetCrossTelescope'), p13aData)
+  );
+  safeMount('SpectroscopicAstrophysics', () =>
+    mountSpectroscopicAstrophysics(document.getElementById('widgetSpectroscopy'), p14bData)
   );
   safeMount('CounterfactualsAnd3DFibre', () =>
     mountCounterfactualsAnd3DFibre(document.getElementById('widgetCounterfactuals'), p13bData)
