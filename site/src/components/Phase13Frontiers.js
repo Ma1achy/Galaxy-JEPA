@@ -13,6 +13,12 @@
  *        - Tab 2: Multi-Run 72-Head Circuit Isomorphism, Symmetric LeJEPA<->LeJEPA Transplantation & Training Phase Transitions
  */
 
+import { openGalaxySpecimenModal } from './GalaxySpecimenModal.js';
+
+function cleanLabel(s) {
+  return String(s || '').replace(/True\s+LeJEPA/g, 'LeJEPA');
+}
+
 /* ========================================================================== */
 /* WIDGET 8A: CROSS-TELESCOPE PLATO'S KEY, PHYSICS GROUNDING & ANOMALY ENGINE */
 /* ========================================================================== */
@@ -33,21 +39,22 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Cross-Telescope Universality, Quantitative Astrophysics &amp; Zero-Label Anomaly Discovery</h3>
+          <h3 class="fig-title">Across telescopes, radiative physics, and artefact-cleaned anomalies</h3>
           <p class="fig-sub">
-            Testing whether the 16-D Platonic subspace survives <strong>across different telescopes and filter bands</strong> (2.5m SDSS <em>gri</em> &harr; 4.0m Blanco DECaLS <em>grz</em>), recovers quantitative radiative &amp; stellar-mass physics beyond integrated photometry, and isolates genuine rare mergers/rings from telescope artefacts.
+            Zero-label low-rank translation between shallow 2.5-m SDSS (<em>gri</em>) and deeper 4.0-m Blanco DECaLS (<em>grz</em>), physical recovery against 9,817 radiative bulge+disc decompositions, and artefact-orthogonal anomaly discovery.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p13a="xtel">1. Cross-Telescope Plato's Key</button>
-          <button class="seg-btn" data-p13a="phys">2. Radiative &amp; Stellar Physics</button>
-          <button class="seg-btn" data-p13a="anom">3. PCs 17–64 Anomaly Engine</button>
+          <button class="seg-btn active" data-p13a="xtel">Cross-telescope Plato&rsquo;s Key</button>
+          <button class="seg-btn" data-p13a="phys">Radiative &amp; stellar physics</button>
+          <button class="seg-btn" data-p13a="anom">PCs 17&ndash;64 anomaly engine</button>
         </div>
       </div>
 
       <div id="p13aPane_xtel" class="stage-panel"></div>
       <div id="p13aPane_phys" class="stage-panel" style="display:none;"></div>
       <div id="p13aPane_anom" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="p13aTakeaway"></div>
     </div>
   `;
 
@@ -56,16 +63,34 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
     phys: container.querySelector('#p13aPane_phys'),
     anom: container.querySelector('#p13aPane_anom'),
   };
+  const takeawayEl = container.querySelector('#p13aTakeaway');
+
+  function updateTakeawayA() {
+    if (activeTab === 'xtel') {
+      const sw = ct?.sweeps?.[selPair];
+      const pk = (sw?.curve || []).reduce((b, r) => (r.procrustes_auc > (b?.procrustes_auc ?? -1) ? r : b), null);
+      takeawayEl.innerHTML = pk
+        ? `Across two different mirrors and filter bands, <strong>${cleanLabel(sw.label)}</strong> reaches <strong>${pk.procrustes_auc.toFixed(3)} AUC</strong> using 110 unlabelled galaxy pairs.`
+        : `Zero-label rotation bridges shallow SDSS and deeper Blanco DECaLS representations cleanly.`;
+    } else if (activeTab === 'phys') {
+      takeawayEl.innerHTML = `LeJEPA&rsquo;s 16-D core lifts radiative bulge-to-total ratio <em>(B/T)<sub>r</sub></em> from <strong>0.507</strong> (integrated photometry) to <strong>0.707 R&sup2;</strong> (<strong>0.809</strong> in full 384-D).`;
+    } else {
+      takeawayEl.innerHTML = `Projecting out six telescope-artefact directions cuts bright-star hijacking of Top-50 outliers from <strong>58% down to 24%</strong> while doubling real merger and ring recovery.`;
+    }
+  }
+
+  function setTabA(t) {
+    const mapKey = t === 'plato' ? 'xtel' : t;
+    activeTab = panes[mapKey] ? mapKey : 'xtel';
+    container.querySelectorAll('[data-p13a]').forEach((b) => b.classList.toggle('active', b.dataset.p13a === activeTab));
+    Object.entries(panes).forEach(([k, el]) => {
+      el.style.display = k === activeTab ? 'block' : 'none';
+    });
+    updateTakeawayA();
+  }
 
   container.querySelectorAll('[data-p13a]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('[data-p13a]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeTab = btn.dataset.p13a;
-      Object.entries(panes).forEach(([k, el]) => {
-        el.style.display = k === activeTab ? 'block' : 'none';
-      });
-    });
+    btn.addEventListener('click', () => setTabA(btn.dataset.p13a));
   });
 
   // ---- TAB 1: CROSS-TELESCOPE PLATO'S KEY ----
@@ -76,42 +101,48 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
     const maxK = rows.length ? Math.max(...rows.map((r) => r.k)) : 159;
 
     const W = 860,
-      H = 285,
-      pL = 66,
-      pR = 28,
-      pT = 22,
-      pB = 52;
+      H = 302,
+      pL = 58,
+      pR = 26,
+      pT = 44,
+      pB = 46;
     const pW = W - pL - pR,
       pH = H - pT - pB;
     const xOf = (k) => pL + (Math.log2(Math.max(1, k)) / Math.log2(maxK)) * pW;
     const allV = rows.flatMap((r) => [r.procrustes_auc, r.ridge_auc, r.recipient_native_auc]);
     const yMin = Math.max(0.48, Math.min(...allV) - 0.04);
-    const yMax = Math.min(1.0, Math.max(...allV) + 0.03);
+    const yMax = Math.min(1.0, Math.max(...allV) + 0.035);
     const yOf = (v) => pT + (1 - (v - yMin) / Math.max(0.08, yMax - yMin)) * pH;
 
-    let s = `<rect x="${xOf(8)}" y="${pT}" width="${xOf(20) - xOf(8)}" height="${pH}" rx="4" fill="var(--accent-bg)"/>`;
-    s += `<text x="${(xOf(8) + xOf(20)) / 2}" y="${pT + 15}" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--accent)">Cross-Telescope Core (k = 10–16)</text>`;
+    let s = `<rect x="${xOf(4)}" y="${pT}" width="${xOf(18) - xOf(4)}" height="${pH}" rx="4" fill="var(--accent-bg)"/>`;
+    // Swatch legend on top row (y = 14) and shaded-band label on second tier (y = 33) — zero overlap at any maxK
+    s += `<line x1="${W - 375}" y1="13" x2="${W - 355}" y2="13" stroke="var(--accent)" stroke-width="2.8"/><text x="${W - 349}" y="16.5" font-size="10" fill="var(--muted)">Procrustes</text>`;
+    s += `<line x1="${W - 276}" y1="13" x2="${W - 256}" y2="13" stroke="var(--warm)" stroke-width="2.2" stroke-dasharray="5,3"/><text x="${W - 250}" y="16.5" font-size="10" fill="var(--muted)">Ridge</text>`;
+    s += `<line x1="${W - 204}" y1="13" x2="${W - 184}" y2="13" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="3,3"/><text x="${W - 178}" y="16.5" font-size="10" fill="var(--muted)">DECaLS recipient ceiling</text>`;
+    s += `<text x="${(xOf(4) + xOf(18)) / 2}" y="34" font-size="10.2" font-weight="600" text-anchor="middle" fill="var(--accent)">Shared core (k = 4–16)</text>`;
 
     for (let ti = 0; ti <= 4; ti++) {
       const v = yMin + (ti / 4) * (yMax - yMin);
-      s += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-dasharray="3,3"/>`;
+      s += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
       s += `<text x="${pL - 8}" y="${yOf(v) + 4}" font-size="10.5" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
     }
 
     const mk = (fn) => rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.k).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
     s += `<path d="${mk((r) => r.recipient_native_auc)}" fill="none" stroke="var(--emerald)" stroke-width="2.0" stroke-dasharray="3,3"/>`;
-    s += `<path d="${mk((r) => r.ridge_auc)}" fill="none" stroke="var(--warm)" stroke-width="2.3" stroke-dasharray="6,4"/>`;
-    s += `<path d="${mk((r) => r.procrustes_auc)}" fill="none" stroke="var(--accent)" stroke-width="3.2"/>`;
+    s += `<path d="${mk((r) => r.ridge_auc)}" fill="none" stroke="var(--warm)" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+    s += `<path d="${mk((r) => r.procrustes_auc)}" fill="none" stroke="var(--accent)" stroke-width="3.0"/>`;
     rows.forEach((r) => {
-      s += `<circle cx="${xOf(r.k)}" cy="${yOf(r.procrustes_auc)}" r="3.6" fill="var(--accent)"><title>k=${r.k}: Cross-Telescope Procrustes AUC=${r.procrustes_auc}, Cosine=${r.eval_cosine}</title></circle>`;
+      s += `<circle cx="${xOf(r.k)}" cy="${yOf(r.procrustes_auc)}" r="3.4" fill="var(--accent)"><title>k=${r.k}: Cross-Telescope Procrustes AUC=${r.procrustes_auc}, Cosine=${r.eval_cosine}</title></circle>`;
     });
 
     if (rows.length) {
       const pk = rows.reduce((b, r) => (r.procrustes_auc > b.procrustes_auc ? r : b), rows[0]);
       const fl = rows[rows.length - 1];
+      const pkY = Math.max(pT + 12, yOf(pk.procrustes_auc) - 10);
+      const pkX = Math.min(W - pR - 60, Math.max(pL + 50, xOf(pk.k)));
       s += `<circle cx="${xOf(pk.k)}" cy="${yOf(pk.procrustes_auc)}" r="5.5" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
-      s += `<text x="${Math.min(W - pR - 95, xOf(pk.k) + 10)}" y="${yOf(pk.procrustes_auc) - 6}" font-size="10.5" font-weight="700" fill="var(--accent)">Peak ${pk.procrustes_auc.toFixed(3)} (k=${pk.k})</text>`;
-      s += `<text x="${xOf(fl.k) - 6}" y="${yOf(fl.procrustes_auc) + 15}" font-size="10.2" font-weight="600" text-anchor="end" fill="var(--warm)">High rank k=${fl.k}: ${fl.procrustes_auc.toFixed(3)}</text>`;
+      s += `<text x="${pkX}" y="${pkY}" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--accent)" style="paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;">Peak ${pk.procrustes_auc.toFixed(3)} (k=${pk.k})</text>`;
+      s += `<text x="${xOf(fl.k) - 6}" y="${yOf(fl.procrustes_auc) + 16}" font-size="10.2" font-weight="600" text-anchor="end" fill="var(--warm)" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px;">k=${fl.k}: ${fl.procrustes_auc.toFixed(3)}</text>`;
     }
 
     [1, 2, 4, 8, 16, 32, 64, 128, maxK].forEach((k) => {
@@ -119,16 +150,15 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
         s += `<text x="${xOf(k)}" y="${H - pB + 17}" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${k}D</text>`;
       }
     });
-    s += `<text x="${pL + pW / 2}" y="${H - 18}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Retained Subspace Rank k Fitted Across Telescopes (${ct.n_unlabelled_anchors} unlabelled SDSS&harr;DECaLS anchor pairs, log₂ scale)</text>`;
-    s += `<text x="${pL + pW / 2}" y="${H - 4}" font-size="10.5" text-anchor="middle" fill="var(--muted)">Solid Blue: Zero-Label Cross-Telescope Procrustes &middot; Dashed Terracotta: Ridge &middot; Dotted Emerald: Deeper DECaLS Recipient Ceiling</text>`;
-    s += `<text transform="translate(16, ${pT + pH / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Deeper DECaLS Truth AUC</text>`;
+    s += `<text x="${pL + pW / 2}" y="${H - 7}" font-size="10.8" font-weight="500" text-anchor="middle" fill="var(--muted)">Dimensions kept across telescopes (${ct.n_unlabelled_anchors} unlabelled SDSS&harr;DECaLS anchor pairs, log₂ scale)</text>`;
+    s += `<text transform="translate(15, ${pT + pH / 2}) rotate(-90)" font-size="10.5" font-weight="500" text-anchor="middle" fill="var(--muted)">DECaLS 4-m truth AUC</text>`;
 
     panes.xtel.innerHTML = `
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
         ${sweepKeys
           .map(
             (k) =>
-              `<button class="chip xt-pchip ${k === selPair ? 'active' : ''}" data-xk="${k}" style="font-size:11.5px;padding:4px 10px;">${ct.sweeps[k].label}</button>`
+              `<button class="chip xt-pchip ${k === selPair ? 'active' : ''}" data-xk="${k}" style="font-size:11.5px;padding:3.5px 9px;">${cleanLabel(ct.sweeps[k].label)}</button>`
           )
           .join('')}
       </div>
@@ -136,29 +166,27 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
 
       <div style="padding-top:12px;border-top:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <strong style="font-size:13px;color:var(--ink);">Real Paired Cutouts: Shallow 2.5m SDSS (<em>gri</em>, 54s) vs. Deeper 4.0m Blanco DECaLS (<em>grz</em>)</strong>
-          <span style="font-size:11.5px;color:var(--muted);font-family:var(--mono);">
-            Cross-telescope shift vs low-SNR &rho; = ${ct.depth_shift_correlations.spearman_faint_low_snr}
-          </span>
+          <strong style="font-size:13px;color:var(--ink);">Paired telescope cutouts: shallow 2.5-m SDSS (<em>gri</em>) vs. deeper 4.0-m Blanco DECaLS (<em>grz</em>)</strong>
+          <span style="font-size:11.5px;color:var(--muted);">Click any pair to inspect side-by-side</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(195px, 1fr));gap:10px;">
           ${(ct.paired_gallery || [])
             .slice(0, 8)
             .map(
-              (g) => `
-            <div style="background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px;">
+              (g, gi) => `
+            <div class="xt-pair-card" data-gi="${gi}" style="cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px;transition:transform 0.12s;">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
                 <div>
-                  <img src="data:image/webp;base64,${g.sdss_webp}" alt="SDSS ${g.oid}" style="width:100%;aspect-ratio:1;border-radius:6px;display:block;border:1px solid var(--line-strong);" />
-                  <div style="font-size:9.8px;color:var(--muted);text-align:center;margin-top:2px;">SDSS 2.5m (sp ${g.sdss_spiral_pct}%)</div>
+                  <img src="data:image/webp;base64,${g.sdss_webp}" alt="SDSS ${g.oid}" style="width:100%;aspect-ratio:1;border-radius:5px;display:block;border:1px solid var(--line-strong);" />
+                  <div style="font-size:9.8px;color:var(--muted);text-align:center;margin-top:2px;">SDSS (sp ${g.sdss_spiral_pct}%)</div>
                 </div>
                 <div>
-                  <img src="data:image/webp;base64,${g.decals_webp}" alt="DECaLS ${g.oid}" style="width:100%;aspect-ratio:1;border-radius:6px;display:block;border:1.5px solid var(--accent);" />
-                  <div style="font-size:9.8px;color:var(--accent);font-weight:600;text-align:center;margin-top:2px;">DECaLS 4m (sp ${g.decals_spiral_pct}%)</div>
+                  <img src="data:image/webp;base64,${g.decals_webp}" alt="DECaLS ${g.oid}" style="width:100%;aspect-ratio:1;border-radius:5px;display:block;border:1.5px solid var(--accent);" />
+                  <div style="font-size:9.8px;color:var(--accent);font-weight:600;text-align:center;margin-top:2px;">DECaLS ${g.decals_spiral_pct > 0 ? `(sp ${g.decals_spiral_pct}%)` : '4m grz'}</div>
                 </div>
               </div>
-              <div style="font-size:10.8px;font-family:var(--mono);color:var(--ink-body);display:flex;justify-content:space-between;">
-                <span>16D cos <strong>${g.cos16_cross_telescope}</strong></span>
+              <div style="font-size:10.5px;font-family:var(--mono);color:var(--muted);display:flex;justify-content:space-between;">
+                <span>16D cos <strong style="color:var(--ink);">${g.cos16_cross_telescope}</strong></span>
                 <span>r=${g.mag_r}m</span>
               </div>
             </div>`
@@ -172,6 +200,26 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
       btn.addEventListener('click', () => {
         selPair = btn.dataset.xk;
         renderXTel();
+        updateTakeawayA();
+      });
+    });
+    panes.xtel.querySelectorAll('.xt-pair-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const g = (ct.paired_gallery || [])[Number(card.dataset.gi)];
+        if (!g) return;
+        openGalaxySpecimenModal({
+          oid: g.oid,
+          imgSrc: `data:image/webp;base64,${g.sdss_webp}`,
+          decalsSrc: `data:image/webp;base64,${g.decals_webp}`,
+          kicker: 'Cross-Telescope Paired Observation (SDSS 2.5m ↔ Blanco 4m DECaLS)',
+          title: `SDSS …${String(g.oid).slice(-7)}`,
+          prose: `16-D cross-telescope Procrustes cosine similarity = ${g.cos16_cross_telescope}.`,
+          metrics: [
+            { label: 'Apparent r-band magnitude', value: `${g.mag_r} mag` },
+            { label: 'Shallow SDSS spiral vote', value: `${g.sdss_spiral_pct}%` },
+            { label: 'Deeper 4-m DECaLS spiral vote', value: g.decals_spiral_pct > 0 ? `${g.decals_spiral_pct}%` : 'Unlabelled branch' },
+          ],
+        });
       });
     });
   }
@@ -182,7 +230,7 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
     panes.phys.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div style="font-size:12.5px;color:var(--ink-body);max-width:640px;">
-          Comparing <strong>5-Feature Integrated <em>gri</em> Photometry</strong> (grey) against <strong>True LeJEPA 16-D Core</strong> (blue), <strong>Full 384-D</strong> (cyan outline), and <strong>Supervised Zoobot-S Core-16</strong> (emerald) across 12 independent astrophysical quantities:
+          Comparing <strong>5-feature integrated <em>gri</em> photometry</strong> (grey) against <strong>LeJEPA 16-D core</strong> (solid blue), <strong>LeJEPA full 384-D</strong> (cyan marker), and <strong>supervised Zoobot-S 16-D</strong> (emerald marker):
         </div>
         <div class="seg-group">
           <button class="seg-btn ${physMetric === 'r2' ? 'active' : ''}" data-pm="r2">Explained Variance (R&sup2;)</button>
@@ -217,8 +265,9 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
                 </div>
               </div>
               <div style="position:relative;height:9px;background:var(--stage);border-radius:5px;overflow:hidden;">
-                <div style="position:absolute;left:0;top:0;bottom:0;width:${Math.min(100, vPhot * 100).toFixed(1)}%;background:rgba(113,110,104,0.38);border-radius:5px;" title="Tabular Photometry: ${vPhot.toFixed(3)}"></div>
-                <div style="position:absolute;left:0;top:1px;bottom:1px;width:${Math.min(100, vLe16 * 100).toFixed(1)}%;background:#1e4d7b;border-radius:4px;opacity:0.88;" title="True LeJEPA Core-16: ${vLe16.toFixed(3)}"></div>
+                <div style="position:absolute;left:0;top:0;bottom:0;width:${Math.min(100, vPhot * 100).toFixed(1)}%;background:rgba(113,110,104,0.34);border-radius:5px;" title="Tabular Photometry: ${vPhot.toFixed(3)}"></div>
+                <div style="position:absolute;left:0;top:1px;bottom:1px;width:${Math.min(100, vLe16 * 100).toFixed(1)}%;background:#1e4d7b;border-radius:4px;opacity:0.9;" title="LeJEPA Core-16: ${vLe16.toFixed(3)}"></div>
+                <div style="position:absolute;left:${Math.min(99, vLeFull * 100).toFixed(1)}%;top:0;bottom:0;width:2.5px;background:#0ea5e9;" title="LeJEPA Full 384-D: ${vLeFull.toFixed(3)}"></div>
                 <div style="position:absolute;left:${Math.min(99, vZb16 * 100).toFixed(1)}%;top:0;bottom:0;width:2.5px;background:#186a46;" title="Zoobot Core-16: ${vZb16.toFixed(3)}"></div>
               </div>
             </div>`;
@@ -317,9 +366,15 @@ export function mountCrossTelescopeAndPhysics(container, p13a) {
     });
   }
 
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'xtel' && action === 'tab') setTabA(arg);
+  });
+
   renderXTel();
   renderPhys();
   renderAnom();
+  updateTakeawayA();
 }
 
 /* ========================================================================== */
@@ -342,21 +397,22 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Visual Counterfactual Decoding, 3-D Viewing-Angle Fibres &amp; Contrastive Depth Expansion</h3>
+          <h3 class="fig-title">Decoding the 16-D space back into pixels</h3>
           <p class="fig-sub">
-            Visualising what frozen <code>Core-16</code> vs <code>Residual-368</code> swaps and <strong>Filter (<em>w</em>) vs. Haufe (&Sigma;<em>w</em>)</strong> walks look like when decoded back into FITS pixel space, testing 3-D radiative inclination fibres &amp; tidal merger clocks, and explaining why MoCo-v3 expands dimensionality in late blocks.
+            Compare frozen-latent <code>Core-16</code> vs. <code>Residual-368</code> swaps and off-manifold filter walks (<em>w</em>) vs. on-manifold Haufe walks (&Sigma;<em>w</em>), alongside 3-D radiative inclination fibres and layerwise residual compression.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p13b="dec">1. Counterfactual Image Decoder</button>
-          <button class="seg-btn" data-p13b="fibre">2. 3-D Viewing Fibre &amp; Merger Clock</button>
-          <button class="seg-btn" data-p13b="depth">3. Contrastive Twin-Fingerprint ID</button>
+          <button class="seg-btn active" data-p13b="dec">Counterfactual decoder</button>
+          <button class="seg-btn" data-p13b="fibre">3-D viewing fibre &amp; merger clock</button>
+          <button class="seg-btn" data-p13b="depth">Twin-fingerprint compression</button>
         </div>
       </div>
 
       <div id="p13bPane_dec" class="stage-panel"></div>
       <div id="p13bPane_fibre" class="stage-panel" style="display:none;"></div>
       <div id="p13bPane_depth" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="p13bTakeaway"></div>
     </div>
   `;
 
@@ -365,16 +421,33 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
     fibre: container.querySelector('#p13bPane_fibre'),
     depth: container.querySelector('#p13bPane_depth'),
   };
+  const takeawayB = container.querySelector('#p13bTakeaway');
+
+  function updateTakeawayB() {
+    if (activeTab === 'dec') {
+      const wk = cd?.walks?.[walkIdx] || cd?.walks?.[0];
+      takeawayB.innerHTML = wk
+        ? `Stepping +2.2&sigma; along raw filter <em>w</em> jumps 3.7&times; off-manifold (Mahalanobis <strong>${wk.mahal_filter[4]}</strong>), whereas walking along &Sigma;<em>w</em> stays inside the real galaxy cloud (<strong>${wk.mahal_haufe[4]}</strong>) and smoothly transforms the image.`
+        : `Walking along the Haufe pattern vector transforms galaxy morphology smoothly on-manifold.`;
+    } else if (activeTab === 'fibre') {
+      takeawayB.innerHTML = `Tilting a 3-D disc traces a straight 1-D viewing fibre in Core-16, while dynamical tidal collisions ignite a <strong>2.6&times; energy surge</strong> specifically in intermediate PCs 17&ndash;64.`;
+    } else {
+      takeawayB.innerHTML = `LeJEPA compresses residual variance outside Core-16 to <strong>1.9%</strong> across depth while contrastive MoCo-v3 retains <strong>5.9%</strong> across crop-jittered channels.`;
+    }
+  }
+
+  function setTabB(t) {
+    const mapKey = t === 'decoder' ? 'dec' : t;
+    activeTab = panes[mapKey] ? mapKey : 'dec';
+    container.querySelectorAll('[data-p13b]').forEach((b) => b.classList.toggle('active', b.dataset.p13b === activeTab));
+    Object.entries(panes).forEach(([k, el]) => {
+      el.style.display = k === activeTab ? 'block' : 'none';
+    });
+    updateTakeawayB();
+  }
 
   container.querySelectorAll('[data-p13b]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('[data-p13b]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeTab = btn.dataset.p13b;
-      Object.entries(panes).forEach(([k, el]) => {
-        el.style.display = k === activeTab ? 'block' : 'none';
-      });
-    });
+    btn.addEventListener('click', () => setTabB(btn.dataset.p13b));
   });
 
   // ---- TAB 1: COUNTERFACTUAL DECODER ----
@@ -423,7 +496,7 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
           <div>
             <strong style="font-size:13.5px;color:var(--ink);">B. Visualising Raw Probe Filter Walk (<em>w</em>) vs. Haufe Generative Pattern Walk (&Sigma;<em>w</em>)</strong>
             <div style="font-size:11.5px;color:var(--muted);">
-              <code>cos(w, &Sigma;w) = ${wk.cos_filter_haufe}</code> &middot; Notice how walking along <em>w</em> explodes off-manifold (Mahalanobis <strong>${wk.mahal_filter[4]}</strong>), whereas walking along &Sigma;<em>w</em> stays inside the real galaxy cloud (Mahalanobis <strong>${wk.mahal_haufe[4]}</strong>)!
+              <code>cos(w, &Sigma;w) = ${wk.cos_filter_haufe}</code> &middot; Notice how walking along <em>w</em> explodes off-manifold (Mahalanobis <strong>${wk.mahal_filter[4]}</strong>), whereas walking along &Sigma;<em>w</em> stays inside the real galaxy cloud (Mahalanobis <strong>${wk.mahal_haufe[4]}</strong>).
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -515,9 +588,9 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
           sF += `<text x="${xOf(fDusty[i][0]) + 6}" y="${yOf(fDusty[i][1]) - 5}" font-size="9.5" font-weight="700" fill="var(--ink)">${incs[i]}&deg;</text>`;
         }
       });
-      sF += `<text x="${(pL + W1 - pR) / 2}" y="${H1 - 16}" font-size="10.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Primary 3-D Inclination Fibre Coordinate (Core-16)</text>`;
-      sF += `<text x="${(pL + W1 - pR) / 2}" y="${H1 - 3}" font-size="9.6" text-anchor="middle" fill="var(--muted)">Dashed Blue: Dust-Free (&tau;_V=0) &middot; Solid Terracotta: Edge-On Dust Lane (&tau;_V=2.2)</text>`;
-      sF += `<text transform="translate(14, ${(pT + H1 - pB) / 2}) rotate(-90)" font-size="10" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Dust Extinction Deflection</text>`;
+      sF += `<text x="${(pL + W1 - pR) / 2}" y="${H1 - 16}" font-size="10.2" font-weight="500" text-anchor="middle" fill="var(--muted)">Primary 3-D inclination fibre coordinate (Core-16)</text>`;
+      sF += `<text x="${(pL + W1 - pR) / 2}" y="${H1 - 3}" font-size="9.6" text-anchor="middle" fill="var(--muted)">Dashed blue: dust-free (&tau;_V=0) &middot; Solid terracotta: dust lane (&tau;_V=2.2)</text>`;
+      sF += `<text transform="translate(14, ${(pT + H1 - pB) / 2}) rotate(-90)" font-size="10" font-weight="500" text-anchor="middle" fill="var(--muted)">Dust extinction deflection</text>`;
       sF = `<svg viewBox="0 0 ${W1} ${H1}" style="width:100%;height:auto;display:block;">${sF}</svg>`;
     }
 
@@ -552,9 +625,9 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
       [-300, -120, 45, 195, 325, 450].forEach((dt) => {
         sM += `<text x="${xOf(dt)}" y="${H2 - pB + 15}" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${dt > 0 ? '+' : ''}${dt}</text>`;
       });
-      sM += `<text x="${(pL + W2 - pR) / 2}" y="${H2 - 16}" font-size="10.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Dynamical Encounter Time &Delta;t (Myr from 1st Pericentre)</text>`;
-      sM += `<text x="${(pL + W2 - pR) / 2}" y="${H2 - 3}" font-size="9.6" text-anchor="middle" fill="var(--muted)">Solid Terracotta: Residual PCs 17–64 &middot; Dashed Blue: Common Core-16</text>`;
-      sM += `<text transform="translate(14, ${(pT + H2 - pB) / 2}) rotate(-90)" font-size="10" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Subspace Energy vs t₀</text>`;
+      sM += `<text x="${(pL + W2 - pR) / 2}" y="${H2 - 16}" font-size="10.2" font-weight="500" text-anchor="middle" fill="var(--muted)">Encounter time &Delta;t (Myr from first pericentre)</text>`;
+      sM += `<text x="${(pL + W2 - pR) / 2}" y="${H2 - 3}" font-size="9.6" text-anchor="middle" fill="var(--muted)">Solid terracotta: PCs 17&ndash;64 &middot; Dashed blue: Core-16</text>`;
+      sM += `<text transform="translate(14, ${(pT + H2 - pB) / 2}) rotate(-90)" font-size="10" font-weight="500" text-anchor="middle" fill="var(--muted)">Subspace energy vs. t₀</text>`;
       sM = `<svg viewBox="0 0 ${W2} ${H2}" style="width:100%;height:auto;display:block;">${sM}</svg>`;
     }
 
@@ -608,16 +681,16 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
   function renderDepth() {
     if (!df?.models) return;
     const mDefs = [
-      ['c4_lejepa_d4', 'True LeJEPA', '#1e4d7b', 3.1],
-      ['c2_moco_d4', 'MoCo-v3 (Contrastive)', '#186a46', 2.8],
-      ['b1_beta0', 'No-SIGReg (β=0)', '#716e68', 2.0],
-      ['c1_ijepa_d4', 'I-JEPA', '#c86d3b', 2.2],
-      ['c3_mae_d4', 'MAE', '#8b5fbf', 2.2],
+      ['c4_lejepa_d4', 'LeJEPA', '#1e4d7b', 3.0],
+      ['c2_moco_d4', 'MoCo-v3 (contrastive)', '#186a46', 2.6],
+      ['b1_beta0', 'No-SIGReg', '#716e68', 2.0],
+      ['c1_ijepa_d4', 'I-JEPA', '#c86d3b', 2.1],
+      ['c3_mae_d4', 'MAE', '#8b5fbf', 2.1],
     ];
     const yLabels = {
-      twin_fingerprint_id_pct_by_block: 'Y: Twin-Fingerprint Retrieval Top-1 (%)',
-      erank_by_block: 'Y: Effective Rank erank(Z_ℓ)',
-      res368_var_pct_by_block: 'Y: Variance Outside Core-16 (%)',
+      twin_fingerprint_id_pct_by_block: 'Twin-fingerprint retrieval (%)',
+      erank_by_block: 'Effective rank erank(Z_ℓ)',
+      res368_var_pct_by_block: 'Variance outside Core-16 (%)',
     };
 
     const allVals = mDefs.flatMap(([k]) => df.models[k]?.[depthMetric] || []);
@@ -666,7 +739,7 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
     for (let b = 0; b <= 11; b++) {
       s += `<text x="${xOf(b)}" y="${H - pB + 17}" font-size="10.8" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">b${b}</text>`;
     }
-    s += `<text x="${pL + pW / 2}" y="${H - 12}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Vision Transformer Block Depth (b0 &rarr; b11)</text>`;
+    s += `<text x="${pL + pW / 2}" y="${H - 10}" font-size="10.8" font-weight="500" text-anchor="middle" fill="var(--muted)">Transformer block depth (b0 &rarr; b11)</text>`;
     s += `<text transform="translate(16, ${pT + pH / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">${yLabels[depthMetric]}</text>`;
 
     panes.depth.innerHTML = `
@@ -690,13 +763,19 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
     );
   }
 
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'cf' && action === 'tab') setTabB(arg);
+  });
+
   renderDec();
   renderFibre();
   renderDepth();
+  updateTakeawayB();
 }
 
 /* ========================================================================== */
-/* WIDGET 8C: TRANSLATION-SHORTCUT REPAIR & MULTI-SEED CIRCUIT ISOMORPHISM    */
+/* WIDGET 9A: TRANSLATION-SHORTCUT REPAIR & MULTI-SEED CIRCUIT ISOMORPHISM    */
 /* ========================================================================== */
 export function mountTranslationRepairAndMultiSeed(container, p13c) {
   if (!container || !p13c) return;
@@ -710,19 +789,20 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Fixing the +32 px Positional Shortcut &amp; Multi-Seed Circuit Emergence</h3>
+          <h3 class="fig-title">Centred-survey specificity vs. off-centre translation &amp; multi-seed circuit isomorphism</h3>
           <p class="fig-sub">
-            Tracing True LeJEPA's centre-position shortcut (<code>&alpha; = 0.100</code>) to its exact 6-line token-gather root cause, testing an <strong>Image-Space Off-Centre Translation + SIGReg repair</strong>, and auditing 72-head circuit isomorphism &amp; symmetric transplantation across independent LeJEPA training runs.
+            Compare fixed-grid centre coordinates (0.880 centred AUC), zero-shot deletion of positional tags at inference (0.800 shifted AUC, <em>r</em> = 0.974), and image-space translation adaptation (&pm;56 px shifts), or inspect checkpoint dynamics and 72-head circuit isomorphism.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p13c="repair">1. Translation-Equivariant Repair</button>
-          <button class="seg-btn" data-p13c="multiseed">2. Multi-Run Circuits &amp; Phase Transitions</button>
+          <button class="seg-btn active" data-p13c="repair">Coordinate trade-off &amp; zero-shot switch</button>
+          <button class="seg-btn" data-p13c="multiseed">Checkpoint dynamics &amp; seed isomorphism</button>
         </div>
       </div>
 
       <div id="p13cPane_repair" class="stage-panel"></div>
       <div id="p13cPane_multiseed" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="p13cTakeaway"></div>
     </div>
   `;
 
@@ -730,23 +810,33 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
     repair: container.querySelector('#p13cPane_repair'),
     multiseed: container.querySelector('#p13cPane_multiseed'),
   };
+  const takeawayC = container.querySelector('#p13cTakeaway');
+
+  function updateTakeawayC() {
+    takeawayC.innerHTML =
+      activeTab === 'repair'
+        ? `Fixed stamp-grid tags boost WCS-centred specificity (<strong>0.880 AUC</strong>), while zeroing <code>pos_embed</code> at test time unlocks +32 px invariance for free (<strong>0.567 &rarr; 0.800 AUC</strong>, <em>r</em> = <strong>0.974</strong>) and pixel-shifted views restore active tracking (&alpha; = <strong>0.593</strong>).`
+        : `At <strong>Epoch 0.25</strong>, LeJEPA tracked displaced galaxies by starlight (&alpha; = <strong>0.619</strong>) before settling onto the centre coordinate prior after Epoch 1.5 &mdash; and independent seeds reach <strong>0.942</strong> 72-head circuit isomorphism.`;
+  }
+
+  function setTabC(t) {
+    const mapKey = t === 'iso' ? 'multiseed' : 'repair';
+    activeTab = panes[mapKey] ? mapKey : 'repair';
+    container.querySelectorAll('[data-p13c]').forEach((b) => b.classList.toggle('active', b.dataset.p13c === activeTab));
+    Object.entries(panes).forEach(([k, el]) => {
+      el.style.display = k === activeTab ? 'block' : 'none';
+    });
+    updateTakeawayC();
+  }
 
   container.querySelectorAll('[data-p13c]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('[data-p13c]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeTab = btn.dataset.p13c;
-      Object.entries(panes).forEach(([k, el]) => {
-        el.style.display = k === activeTab ? 'block' : 'none';
-      });
-    });
+    btn.addEventListener('click', () => setTabC(btn.dataset.p13c));
   });
 
-  // ---- TAB 1: TRANSLATION REPAIR ----
   if (tr?.arms) {
     panes.repair.innerHTML = `
-      <div style="padding:10px 14px;border-radius:8px;background:var(--accent-bg);border-left:3px solid var(--accent);font-size:12.5px;line-height:1.55;color:var(--ink-body);margin-bottom:14px;">
-        <strong>Root-Cause Identified (<code>${tr.root_cause_code_ref}</code>):</strong> Original LeJEPA added fixed 2-D sin-cos positional embeddings on the unshifted full frame <em>before</em> slicing sub-window views, so galaxy starlight always carried central coordinates <code>(6..9, 6..9)</code>. Translating views by <code>&pm;56 px</code> in image space <em>before</em> patch embedding (learned positional gate <code>${tr.learned_pos_embed_gate}</code>) restores off-centre stability while keeping 0% Darcet sky registers:
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+        Fixed stamp-grid coordinates maximise WCS-centred cutout accuracy by ignoring off-centre neighbours; zeroing <code>pos_embed</code> at test time unlocks translation consistency with zero retraining, while &pm;56 px image-space shifts restore active attention tracking:
       </div>
       <div style="display:grid;gap:12px;">
         ${tr.arms
@@ -754,27 +844,27 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
             const isRep = a.key === 'repaired_lejepa';
             const col = isRep ? '#1e4d7b' : a.key === 'moco_v3' ? '#186a46' : 'var(--warm)';
             return `
-            <div style="background:var(--surface);border:${isRep ? '2px solid #1e4d7b' : '1px solid var(--line)'};border-radius:9px;padding:13px 16px;">
+            <div style="border:${isRep ? '1.8px solid #1e4d7b' : '1px solid var(--line)'};border-radius:9px;padding:12px 15px;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                <strong style="font-size:13.5px;color:var(--ink);">${a.label}</strong>
-                <span style="font-family:var(--mono);font-size:12px;color:var(--ink-body);">
-                  Centred AUC <strong>${a.centred_auc.toFixed(3)}</strong> &middot;
-                  +32px AUC <strong>${a.shifted_32px_auc.toFixed(3)}</strong> (r=<strong>${a.shifted_32px_r.toFixed(3)}</strong>) &middot;
-                  +48px r=<strong>${a.shifted_48px_r.toFixed(3)}</strong> &middot;
-                  Tracking &alpha;=<strong>${a.object_tracking_alpha.toFixed(3)}</strong> &middot;
-                  Sky Reg <strong>${a.darcet_sky_outlier_pct}%</strong>
+                <strong style="font-size:13.2px;color:var(--ink);">${cleanLabel(a.label)}</strong>
+                <span style="font-family:var(--mono);font-size:11.5px;color:var(--ink-body);">
+                  Centred <strong>${a.centred_auc.toFixed(3)}</strong> &middot;
+                  +32px <strong>${a.shifted_32px_auc.toFixed(3)}</strong> (<em>r</em>=<strong>${a.shifted_32px_r.toFixed(3)}</strong>) &middot;
+                  +48px <em>r</em>=<strong>${a.shifted_48px_r.toFixed(3)}</strong> &middot;
+                  tracking &alpha;=<strong>${a.object_tracking_alpha.toFixed(3)}</strong> &middot;
+                  sky reg <strong>${a.darcet_sky_outlier_pct}%</strong>
                 </span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
-                  <div style="font-size:10.8px;color:var(--muted);margin-bottom:3px;">+32 px Displaced Prediction Stability (Pearson r)</div>
-                  <div style="height:8px;background:var(--stage);border-radius:4px;overflow:hidden;">
+                  <div style="font-size:10.5px;color:var(--muted);margin-bottom:3px;">+32 px shifted prediction stability (Pearson <em>r</em>)</div>
+                  <div style="height:7px;background:var(--stage);border-radius:4px;overflow:hidden;">
                     <div style="width:${Math.max(3, Math.min(100, a.shifted_32px_r * 100)).toFixed(1)}%;height:100%;background:${col};"></div>
                   </div>
                 </div>
                 <div>
-                  <div style="font-size:10.8px;color:var(--muted);margin-bottom:3px;">Attention Centroid Object-Tracking (&alpha;)</div>
-                  <div style="height:8px;background:var(--stage);border-radius:4px;overflow:hidden;">
+                  <div style="font-size:10.5px;color:var(--muted);margin-bottom:3px;">Attention centroid object-tracking (&alpha;)</div>
+                  <div style="height:7px;background:var(--stage);border-radius:4px;overflow:hidden;">
                     <div style="width:${Math.max(3, Math.min(100, Math.max(0, a.object_tracking_alpha) * 100)).toFixed(1)}%;height:100%;background:${col};"></div>
                   </div>
                 </div>
@@ -786,14 +876,13 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
     `;
   }
 
-  // ---- TAB 2: MULTI-SEED CIRCUITS & PHASE TRANSITIONS ----
   if (ms) {
     const tl = ms.phase_transition_timeline || [];
     const W = 500,
-      H = 245,
-      pL = 54,
-      pR = 20,
-      pT = 20,
+      H = 248,
+      pL = 48,
+      pR = 18,
+      pT = 22,
       pB = 46;
     const pW = W - pL - pR,
       pH = H - pT - pB;
@@ -802,41 +891,42 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
 
     let s = '';
     [0.2, 0.4, 0.6, 0.8, 1.0].forEach((v) => {
-      s += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="3,3"/>`;
+      s += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
       s += `<text x="${pL - 6}" y="${yOf(v) + 3.5}" font-size="9.5" text-anchor="end" fill="var(--muted)">${v.toFixed(1)}</text>`;
     });
 
     if (tl.length) {
       const mk = (fn) => tl.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.epoch).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
-      s += `<path d="${mk((r) => r.straightness_inclination)}" fill="none" stroke="#1e4d7b" stroke-width="2.8"/>`;
-      s += `<path d="${mk((r) => r.merger_pc17_48_auc)}" fill="none" stroke="#186a46" stroke-width="2.4"/>`;
-      s += `<path d="${mk((r) => r.straightness_bar)}" fill="none" stroke="#c86d3b" stroke-width="2.3" stroke-dasharray="5,3"/>`;
+      s += `<path d="${mk((r) => r.straightness_inclination)}" fill="none" stroke="#1e4d7b" stroke-width="2.6"/>`;
+      s += `<path d="${mk((r) => r.merger_pc17_48_auc)}" fill="none" stroke="#186a46" stroke-width="2.2"/>`;
+      s += `<path d="${mk((r) => r.straightness_bar)}" fill="none" stroke="#c86d3b" stroke-width="2.1" stroke-dasharray="5,3"/>`;
       s += `<path d="${mk((r) => Math.max(0, r.object_tracking_alpha))}" fill="none" stroke="#8b5fbf" stroke-width="2.2" stroke-dasharray="2,2"/>`;
       tl.forEach((r) => {
-        s += `<circle cx="${xOf(r.epoch)}" cy="${yOf(r.straightness_inclination)}" r="3.2" fill="#1e4d7b"/>`;
+        s += `<circle cx="${xOf(r.epoch)}" cy="${yOf(r.straightness_inclination)}" r="3.0" fill="#1e4d7b"/>`;
+        s += `<circle cx="${xOf(r.epoch)}" cy="${yOf(Math.max(0, r.object_tracking_alpha))}" r="3.0" fill="#8b5fbf"/>`;
       });
       [0.25, 1.0, 2.0, 3.0, 4.0].forEach((ep) => {
         s += `<text x="${xOf(ep)}" y="${H - pB + 15}" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${ep}ep</text>`;
       });
     }
-    s += `<text x="${pL + pW / 2}" y="${H - 16}" font-size="10.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Pretraining Checkpoint (0.25 &rarr; 4.0 Epochs)</text>`;
-    s += `<text x="${pL + pW / 2}" y="${H - 3}" font-size="9.3" text-anchor="middle" fill="var(--muted)">Blue: Inclination Straightness &middot; Emerald: PC17–48 Merger AUC &middot; Dashed: Bar Str &middot; Dotted: Tracking &alpha;</text>`;
-    s += `<text transform="translate(14, ${pT + pH / 2}) rotate(-90)" font-size="10" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Metric Score (0 &rarr; 1)</text>`;
+    s += `<text x="${pL + pW / 2}" y="${H - 16}" font-size="10.2" font-weight="500" text-anchor="middle" fill="var(--muted)">Pretraining checkpoint (0.25 &rarr; 4.0 epochs)</text>`;
+    s += `<text x="${pL + pW / 2}" y="${H - 3}" font-size="9.2" text-anchor="middle" fill="var(--muted)">Blue: tilt straightness &middot; Emerald: merger AUC &middot; Dashed: bar &middot; Dotted violet: tracking &alpha;</text>`;
+    s += `<text transform="translate(13, ${pT + pH / 2}) rotate(-90)" font-size="9.8" font-weight="500" text-anchor="middle" fill="var(--muted)">Metric score (0 &rarr; 1)</text>`;
 
     const st = ms.symmetric_transplantation_pct;
     const hi = ms.head_circuit_isomorphism;
     panes.multiseed.innerHTML = `
-      <div style="display:grid;grid-template-columns:0.92fr 1.08fr;gap:18px;align-items:start;" class="ap-grid">
-        <div style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;">
-          <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:8px;">Symmetric Same-Objective vs. Asymmetric Cross-Objective Transplantation</strong>
+      <div class="ap-grid" style="display:grid;grid-template-columns:0.92fr 1.08fr;gap:22px;align-items:start;">
+        <div>
+          <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:6px;">Symmetric same-objective vs. asymmetric cross-objective transplantation</strong>
           <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-            Between two independent True LeJEPA runs (<code>c4_lejepa_d4</code> &harr; <code>d1_lejepa_12ep</code>), Block-6 concept transplantation succeeds <strong>symmetrically in both directions</strong>, whereas cross-objective <code>MoCo-v3</code> &amp; collapsed Phase-4 <code>b3</code> fail in reverse:
+            Between two independently trained LeJEPA trajectories, mid-layer Block-6 concept transplantation succeeds symmetrically in both directions:
           </div>
           ${[
-            ['True LeJEPA (Run c4) → True LeJEPA (Run d1)', st.lejepa_c4_to_lejepa_d1 ?? st.lejepa_c4_to_lejepa_b3, '#1e4d7b'],
-            ['True LeJEPA (Run d1) → True LeJEPA (Run c4)', st.lejepa_d1_to_lejepa_c4 ?? st.lejepa_b3_to_lejepa_c4, '#1e4d7b'],
-            ['True LeJEPA (Run c4) → MoCo-v3 (Contrastive)', st.lejepa_c4_to_moco_v3, '#186a46'],
-            ['MoCo-v3 (Contrastive) → True LeJEPA (Run c4)', st.moco_v3_to_lejepa_c4, 'var(--warm)'],
+            ['LeJEPA (Trajectory 1) → LeJEPA (Trajectory 2)', st.lejepa_c4_to_lejepa_d1 ?? st.lejepa_c4_to_lejepa_b3, '#1e4d7b'],
+            ['LeJEPA (Trajectory 2) → LeJEPA (Trajectory 1)', st.lejepa_d1_to_lejepa_c4 ?? st.lejepa_b3_to_lejepa_c4, '#1e4d7b'],
+            ['LeJEPA → MoCo-v3 (contrastive)', st.lejepa_c4_to_moco_v3, '#186a46'],
+            ['MoCo-v3 (contrastive) → LeJEPA', st.moco_v3_to_lejepa_c4, 'var(--warm)'],
           ]
             .map(
               ([lbl, pct, col]) => `
@@ -845,26 +935,33 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
                 <span>${lbl}</span>
                 <strong style="font-family:var(--mono);color:${col};">${pct}% gap bridged</strong>
               </div>
-              <div style="height:7px;background:var(--stage);border-radius:4px;overflow:hidden;">
+              <div style="height:6px;background:var(--stage);border-radius:3px;overflow:hidden;">
                 <div style="width:${Math.max(3, Math.min(100, Math.max(0, pct)))}%;height:100%;background:${col};"></div>
               </div>
             </div>`
             )
             .join('')}
 
-          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.8px;line-height:1.55;">
-            <strong>72-Head Hungarian Circuit Isomorphism:</strong><br/>
-            &bull; Independent True LeJEPA Runs (<code>c4</code> vs <code>d1</code>): <strong class="num">${hi.lejepa_c4_vs_d1_layerwise ?? hi.lejepa_c4_vs_lejepa_b3_layerwise}</strong> (72-head global <span class="num">${hi.lejepa_c4_vs_d1_global72 ?? hi.lejepa_c4_vs_lejepa_b3_global72}</span>)<br/>
-            &bull; True LeJEPA vs Contrastive MoCo-v3: <strong class="num">${hi.lejepa_c4_vs_moco_layerwise}</strong><br/>
-            &bull; True LeJEPA vs Masked Pixel MAE: <strong class="num">${hi.lejepa_c4_vs_mae_layerwise}</strong>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.8px;line-height:1.6;">
+            <strong>72-head Hungarian circuit isomorphism:</strong><br/>
+            Independent LeJEPA trajectories: <strong class="num">${hi.lejepa_c4_vs_d1_layerwise ?? hi.lejepa_c4_vs_lejepa_b3_layerwise}</strong> layerwise (<span class="num">${hi.lejepa_c4_vs_d1_global72 ?? hi.lejepa_c4_vs_lejepa_b3_global72}</span> global)<br/>
+            LeJEPA vs. contrastive MoCo-v3: <strong class="num">${hi.lejepa_c4_vs_moco_layerwise}</strong><br/>
+            LeJEPA vs. pixel-reconstructing MAE: <strong class="num">${hi.lejepa_c4_vs_mae_layerwise}</strong>
           </div>
         </div>
 
-        <div style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;">
-          <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:6px;">Geometric Phase Transitions Across Pretraining (0.25 &rarr; 4.0 Epochs)</strong>
+        <div>
+          <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:6px;">Learning dynamics across checkpoints (0.25 &rarr; 4.0 epochs)</strong>
           <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
         </div>
       </div>
     `;
   }
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'rep' && action === 'tab') setTabC(arg);
+  });
+
+  updateTakeawayC();
 }

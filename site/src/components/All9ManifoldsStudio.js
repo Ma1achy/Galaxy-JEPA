@@ -51,13 +51,37 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
     ['m', 'Brightness'],
   ];
 
+  let tourIdx = 0;
+  function cleanName(nm) {
+    return String(nm || '').replace(/^True\s+/i, '');
+  }
+
+  const TOURS = [
+    {
+      key: 'default',
+      note: 'Each dot is one of 520 held-out galaxies projected onto the encoder’s top three principal axes (PC1–PC3). Curves connect seven quantile centroids along each physical trait.',
+    },
+    {
+      key: 'mae',
+      note: 'In LeJEPA (left), disc inclination forms a straight 1-D spine (straightness 0.86). In pixel-reconstructing MAE (right), sky-noise variance folds inclination into a loop.',
+    },
+    {
+      key: 'zoobot',
+      note: 'Self-supervised LeJEPA straightens global tilt and bulges while leaving bars curved inside the face-on disc branch. Human supervision in Zoobot pulls bars out into a straight axis (0.71).',
+    },
+    {
+      key: 'dino',
+      note: 'Even without seeing a telescope during pretraining, DINOv2 organises galaxies smoothly — though spiral winding stays tighter and more compressed than in domain-native LeJEPA.',
+    },
+  ];
+
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Native Manifolds &amp; Direction Shapes Across All Nine Models</h3>
+          <h3 class="fig-title">Native 3-D manifolds across nine architectures</h3>
           <p class="fig-sub">
-            Click any model below to morph the same 520 held-out SDSS galaxies into that model's <strong>own native embedding space</strong>. Drag the canvas to orbit in 3D, hover any physical direction on the right to spotlight its trajectory, or enable <strong>Split Compare</strong> to inspect two models side-by-side.
+            Click any model to morph the same 520 held-out galaxies into its native principal space. Drag to orbit, hover a galaxy dot or trait row, or switch to <strong>Split Compare</strong>.
           </p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -66,76 +90,72 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
             <button class="seg-btn" data-vmode="2d">2D Plane</button>
           </div>
           <div class="seg-group">
-            <button class="seg-btn active" data-smode="single">Single View</button>
+            <button class="seg-btn active" data-smode="single">Single</button>
             <button class="seg-btn" data-smode="split">Split Compare</button>
           </div>
         </div>
       </div>
 
-      <!-- Guided Scientific Discovery Presets -->
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--muted);">
-        <strong style="color:var(--ink);">Guided tours:</strong>
-        <button class="chip m9-preset" data-p="default">0. Overview: Reading Native Manifolds</button>
-        <button class="chip m9-preset" data-p="mae">1. Why MAE folds morphology (LeJEPA vs MAE)</button>
-        <button class="chip m9-preset" data-p="zoobot">2. What supervision straightens: Bars &amp; Winding (LeJEPA vs Zoobot)</button>
-        <button class="chip m9-preset" data-p="dino">3. Astronomy vs Natural Images (LeJEPA vs DINOv2)</button>
-      </div>
-      <div id="m9TourNote" style="margin-bottom:12px;padding:10px 14px;border-radius:8px;background:var(--accent-bg);border-left:3px solid var(--accent);font-size:12.5px;line-height:1.55;color:var(--ink-body);">
-        <strong>How to read this 3D manifold:</strong> Each dot is one of 520 real held-out SDSS galaxies projected onto the selected encoder's top 3 native principal axes (<code>PC1, PC2, PC3</code>). Thick coloured curves connect 7 quantile centroids along each physical property — when <strong>Straightness</strong> (<code>||c₇&minus;c₁|| / &Sigma;||&Delta;c||</code>, right panel) approaches <code>1.0</code>, the network encodes that property as a clean 1-D ruler; when it drops below <code>0.5</code>, the property curves or folds inside a sub-population.
+      <!-- Compact 9-Model Switcher -->
+      <div id="m9ModelBar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px;"></div>
+
+      <div id="m9CompareBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--muted);">
+        <span>Comparison model:</span>
+        <div id="m9CompareChips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
       </div>
 
-      <!-- 9-Model Family Switcher -->
-      <div id="m9ModelBar" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px;background:var(--stage);border-radius:10px;margin-bottom:14px;"></div>
-
-      <!-- Optional Split-Compare secondary model selector -->
-      <div id="m9CompareBar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:var(--muted);">
-        <span>Right-hand comparison model:</span>
-        <div id="m9CompareChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-      </div>
-
-      <!-- Colour-by bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
-          <span>Colour galaxies by:</span>
-          ${colorOpts.map(([k, lbl]) => `<button class="chip m9-colchip ${k === colorAttr ? 'active' : ''}" data-ck="${k}" style="padding:3px 10px;font-size:11.5px;">${lbl}</button>`).join('')}
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
+          <span>Colour by:</span>
+          ${colorOpts.map(([k, lbl]) => `<button class="chip m9-colchip ${k === colorAttr ? 'active' : ''}" data-ck="${k}" style="padding:3px 9px;font-size:11.5px;">${lbl}</button>`).join('')}
         </div>
-        <div id="m9GeomBadges" style="font-size:12px;color:var(--muted);font-family:var(--mono);"></div>
+        <div id="m9GeomBadges" style="font-size:11.5px;color:var(--muted);font-family:var(--mono);"></div>
       </div>
 
-      <!-- Main Stage: Canvas(es) + Direction Straightness & Cosine Heatmap -->
-      <div id="m9MainGrid" style="display:grid;grid-template-columns:1.32fr 0.68fr;gap:20px;align-items:start;">
+      <div id="m9MainGrid" class="ap-grid" style="display:grid;grid-template-columns:1.34fr 0.66fr;gap:22px;align-items:start;">
         <div>
           <div id="m9CanvasWrap" style="display:grid;grid-template-columns:1fr;gap:12px;">
             <div style="position:relative;">
-              <div id="m9LeftLabel" style="position:absolute;top:12px;left:14px;font-size:12.5px;font-weight:600;color:var(--ink);pointer-events:none;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:3px 9px;border-radius:6px;"></div>
-              <canvas id="m9CanvasA" width="680" height="460" style="width:100%;height:auto;border-radius:12px;background:var(--stage);cursor:grab;display:block;"></canvas>
+              <div id="m9LeftLabel" style="position:absolute;top:10px;left:12px;font-size:12px;font-weight:600;color:var(--ink);pointer-events:none;background:color-mix(in srgb,var(--bg) 86%,transparent);padding:3px 9px;border-radius:6px;"></div>
+              <div id="m9DotHud" style="display:none;position:absolute;bottom:10px;left:12px;font-size:11px;font-family:var(--mono);color:var(--ink);pointer-events:none;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);padding:4px 8px;border-radius:6px;"></div>
+              <canvas id="m9CanvasA" width="680" height="450" style="width:100%;height:auto;border-radius:10px;background:var(--stage);cursor:grab;display:block;"></canvas>
             </div>
             <div id="m9RightPane" style="display:none;position:relative;">
-              <div id="m9RightLabel" style="position:absolute;top:12px;left:14px;font-size:12.5px;font-weight:600;color:var(--ink);pointer-events:none;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:3px 9px;border-radius:6px;"></div>
-              <canvas id="m9CanvasB" width="680" height="460" style="width:100%;height:auto;border-radius:12px;background:var(--stage);cursor:grab;display:block;"></canvas>
+              <div id="m9RightLabel" style="position:absolute;top:10px;left:12px;font-size:12px;font-weight:600;color:var(--ink);pointer-events:none;background:color-mix(in srgb,var(--bg) 86%,transparent);padding:3px 9px;border-radius:6px;"></div>
+              <canvas id="m9CanvasB" width="680" height="450" style="width:100%;height:auto;border-radius:10px;background:var(--stage);cursor:grab;display:block;"></canvas>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:var(--muted);">
-            <span>Drag anywhere on canvas to rotate &middot; Click a direction row on the right to lock spotlight</span>
-            <button id="m9ResetCam" class="chip" style="padding:3px 10px;font-size:11px;">Reset Camera</button>
+            <span>Drag to orbit &middot; hover any dot or click a trait on the right to spotlight</span>
+            <button id="m9ResetCam" class="chip" style="padding:3px 10px;font-size:11px;">Reset view</button>
           </div>
         </div>
 
-        <!-- Right column: 8 Physical Axis Straightness Bars + 8x8 Native Cosine Heatmap -->
-        <div class="stage-panel" style="padding:16px 18px;">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
-            <strong style="font-size:13px;color:var(--ink);">Direction Straightness &amp; Fit</strong>
-            <span style="font-size:11px;color:var(--muted);">1.0 = straight 1D line</span>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <strong style="font-size:13px;color:var(--ink);">Trajectory straightness</strong>
+            <span style="font-size:11px;color:var(--muted);">1.0 = straight ruler</span>
           </div>
           <div id="m9AxisBars"></div>
 
           <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-              <strong style="font-size:12.5px;color:var(--ink);">8&times;8 Direction Cosine Matrix</strong>
+              <strong style="font-size:12.5px;color:var(--ink);">8&times;8 axis cosine overlap</strong>
               <span id="m9CosTip" style="font-size:11px;color:var(--muted);font-family:var(--mono);">Hover cell</span>
             </div>
-            <svg id="m9CosSvg" viewBox="0 0 260 225" style="width:100%;height:auto;display:block;"></svg>
+            <svg id="m9CosSvg" viewBox="0 0 280 256" style="width:100%;height:auto;display:block;"></svg>
           </div>
+        </div>
+      </div>
+
+      <div class="fig-takeaway" id="m9Takeaway"></div>
+      <div class="fig-footer-bar">
+        <span id="m9TourNote" style="max-width:680px;line-height:1.45;"></span>
+        <div class="stepper-wrap">
+          <span>Comparisons</span>
+          <button class="step-circle-btn" id="m9TourPrev" aria-label="Previous comparison">&lsaquo;</button>
+          <span id="m9TourCounter" style="font-family:var(--mono);font-size:11.5px;color:var(--ink);">1 / ${TOURS.length}</span>
+          <button class="step-circle-btn" id="m9TourNext" aria-label="Next comparison">&rsaquo;</button>
         </div>
       </div>
     </div>
@@ -159,12 +179,12 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
     modelBar.innerHTML = families
       .map(
         ([fam, keys]) => `
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--subtle);margin-right:2px;">${fam}</span>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--subtle);margin-right:1px;">${fam}</span>
           ${keys
             .map((k) => {
               const m = m9Data.models[k];
-              return `<button class="chip m9-mchip ${k === activeModel ? 'active' : ''}" data-mk="${k}">${m.name}</button>`;
+              return `<button class="chip m9-mchip ${k === activeModel ? 'active' : ''}" data-mk="${k}" style="font-size:11.5px;padding:3.5px 9px;">${cleanName(m.name)}</button>`;
             })
             .join('')}
         </div>`
@@ -175,7 +195,7 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
     });
 
     compareChips.innerHTML = modelKeys
-      .map((k) => `<button class="chip m9-cchip ${k === compareModel ? 'active' : ''}" data-cmk="${k}" style="padding:3px 9px;font-size:11.5px;">${m9Data.models[k].name}</button>`)
+      .map((k) => `<button class="chip m9-cchip ${k === compareModel ? 'active' : ''}" data-cmk="${k}" style="padding:3px 9px;font-size:11.5px;">${cleanName(m9Data.models[k].name)}</button>`)
       .join('');
     compareChips.querySelectorAll('.m9-cchip').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -271,27 +291,29 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
       ctx.fillText(lbl, ex + 5, ey + 4);
     });
 
-    // Depth-sorted 520 galaxies
+    // Depth-sorted 520 galaxies (record hit coords for canvasA hover preview)
     const attrs = m9Data.cloud_attrs;
     const pts = cloud3d.map(([x, y, z], idx) => {
       const [px, py, pz] = projectPoint(x, y, z, W, H);
-      return { px, py, pz, v: attrs[idx][colorAttr] ?? 0.5 };
+      return { idx, px, py, pz, v: attrs[idx][colorAttr] ?? 0.5 };
     });
+    if (canvas === canvasA) canvasA._pts = pts;
     pts.sort((a, b) => b.pz - a.pz);
 
     const cloudAlpha = spotlightAxis ? 0.17 : 0.42;
     for (const p of pts) {
-      // Perceptual cool-slate -> warm-amber ramp
+      const isHov = canvas === canvasA && hoveredDotIdx === p.idx;
       const r = Math.round(36 + p.v * 188);
       const g = Math.round(102 - p.v * 34);
       const b = Math.round(176 - p.v * 142);
-      ctx.fillStyle = `rgba(${r},${g},${b},${cloudAlpha})`;
+      ctx.fillStyle = isHov ? '#161615' : `rgba(${r},${g},${b},${cloudAlpha})`;
       ctx.beginPath();
-      ctx.arc(p.px, p.py, 3.1, 0, Math.PI * 2);
+      ctx.arc(p.px, p.py, isHov ? 5.2 : 3.1, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Draw all 8 physical trajectories
+    // Draw all 8 physical trajectories and collect endpoint labels for 2D vertical de-collision
+    const pendingLabels = [];
     Object.entries(axesObj).forEach(([ak, info]) => {
       const isSpot = spotlightAxis === ak;
       const dimmed = spotlightAxis && !isSpot;
@@ -299,7 +321,7 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
       ctx.save();
       ctx.globalAlpha = dimmed ? 0.14 : 1.0;
       ctx.strokeStyle = info.color;
-      ctx.lineWidth = isSpot ? 4.6 : 2.8;
+      ctx.lineWidth = isSpot ? 4.4 : 2.6;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -310,34 +332,89 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
         const isEnd = i === pp.length - 1;
         ctx.fillStyle = info.color;
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.3;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(px, py, isEnd ? (isSpot ? 7 : 5.5) : 3.2, 0, Math.PI * 2);
+        ctx.arc(px, py, isEnd ? (isSpot ? 6.8 : 5.2) : 3.0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       });
 
       if (!dimmed) {
         const end = pp[pp.length - 1];
-        ctx.fillStyle = info.color;
-        ctx.font = `${isSpot ? '700 12.5px' : '600 11px'} Inter, -apple-system, sans-serif`;
         const shortName = info.label.split('→')[1]?.trim() || info.label;
-        ctx.fillText(shortName, end[0] + 8, end[1] + 4);
+        pendingLabels.push({
+          ax: end[0],
+          ay: end[1],
+          side: end[0] >= W * 0.48 ? 1 : -1,
+          y: end[1],
+          text: shortName,
+          color: info.color,
+          isSpot,
+        });
       }
       ctx.restore();
     });
+
+    // De-collide labels separately on left and right halves (15px vertical spacing + leader ticks)
+    for (const side of [-1, 1]) {
+      const grp = pendingLabels.filter((l) => l.side === side).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < grp.length; i++) {
+        if (grp[i].y - grp[i - 1].y < 15) grp[i].y = grp[i - 1].y + 15;
+      }
+      for (let i = grp.length - 2; i >= 0; i--) {
+        if (grp[i + 1].y > H - 14) grp[i + 1].y = H - 14;
+        if (grp[i + 1].y - grp[i].y < 15) grp[i].y = Math.max(18, grp[i + 1].y - 15);
+      }
+      for (const lbl of grp) {
+        ctx.save();
+        const tx = clampVal(lbl.ax + side * 12, 10, W - 10);
+        if (Math.abs(lbl.y - lbl.ay) > 4) {
+          ctx.strokeStyle = lbl.color;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(lbl.ax + side * 4, lbl.ay);
+          ctx.lineTo(tx - side * 2, lbl.y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.font = `${lbl.isSpot ? '700 12px' : '600 10.8px'} Inter, -apple-system, sans-serif`;
+        ctx.textAlign = side > 0 ? 'left' : 'right';
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = 'rgba(247, 246, 242, 0.92)';
+        ctx.strokeText(lbl.text, tx, lbl.y + 3.5);
+        ctx.fillStyle = lbl.color;
+        ctx.fillText(lbl.text, tx, lbl.y + 3.5);
+        ctx.restore();
+      }
+    }
   }
+
+  function clampVal(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+  let hoveredDotIdx = -1;
 
   function drawAll() {
     const mA = m9Data.models[activeModel];
-    leftLbl.textContent = `${mA.name} · ${mA.desc}`;
-    geomBadges.textContent = `D=${mA.dim} · erank=${mA.erank} · TwoNN=${mA.twonn_id} · Top3 PCA=${mA.top3_var_pct}% · straightness=${mA.mean_straightness}`;
+    const mAClean = cleanName(mA.name);
+    leftLbl.textContent = `${mAClean} · ${mA.desc}`;
+    geomBadges.textContent = `D=${mA.dim} · erank=${mA.erank} · TwoNN=${mA.twonn_id} · straightness=${mA.mean_straightness}`;
     drawSceneOnCanvas(canvasA, curCloud, curAxes);
 
     if (splitMode) {
       const mB = m9Data.models[compareModel];
-      rightLbl.textContent = `${mB.name} · ${mB.desc}`;
+      rightLbl.textContent = `${cleanName(mB.name)} · ${mB.desc}`;
       drawSceneOnCanvas(canvasB, mB.cloud_3d, mB.axes);
+    }
+
+    const takeawayEl = container.querySelector('#m9Takeaway');
+    if (takeawayEl) {
+      const incS = mA.axes.inclination?.straightness_full?.toFixed(2) || '—';
+      const barS = mA.axes.bar?.straightness_full?.toFixed(2) || '—';
+      takeawayEl.innerHTML = splitMode
+        ? `Comparing <strong>${mAClean}</strong> against <strong>${cleanName(m9Data.models[compareModel].name)}</strong> on the same 520 galaxies (mean straightness <strong>${mA.mean_straightness}</strong> vs. <strong>${m9Data.models[compareModel].mean_straightness}</strong>).`
+        : `In <strong>${mAClean}</strong>&rsquo;s native space, disc tilt spans a straightness of <strong>${incS}</strong> while stellar bars trace <strong>${barS}</strong>.`;
     }
   }
 
@@ -392,15 +469,17 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
       });
     });
 
-    // 2. Crisp SVG 8x8 Cosine Entanglement Heatmap
+    // 2. Crisp SVG 8x8 Cosine Entanglement Heatmap (wider cells + rotated X labels so nothing collides)
     const shortLbls = ['Feat', 'Incl', 'Bar', 'Bulge', 'Wind', 'Arms', 'Size', 'Flux'];
-    const cell = 22;
-    const ox = 42,
-      oy = 18;
+    const cell = 25;
+    const ox = 46,
+      oy = 14;
     let s = '';
     shortLbls.forEach((l, i) => {
-      s += `<text x="${ox - 5}" y="${oy + i * cell + 15}" font-size="9.5" text-anchor="end" fill="var(--muted)">${l}</text>`;
-      s += `<text x="${ox + i * cell + 11}" y="${oy + 8 * cell + 13}" font-size="9" text-anchor="middle" fill="var(--muted)">${l}</text>`;
+      s += `<text x="${ox - 6}" y="${oy + i * cell + 16}" font-size="9.5" text-anchor="end" fill="var(--muted)">${l}</text>`;
+      const bx = ox + i * cell + 13;
+      const by = oy + 8 * cell + 13;
+      s += `<text x="${bx}" y="${by}" font-size="9.2" text-anchor="end" fill="var(--muted)" transform="rotate(-35 ${bx} ${by})">${l}</text>`;
     });
     m.cos_matrix.forEach((row, r) => {
       row.forEach((val, c) => {
@@ -484,60 +563,93 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
     drawAll();
   });
 
-  // Guided scientific comparison presets
-  const tourNoteEl = container.querySelector('#m9TourNote');
-  const PRESET_NOTES = {
-    default:
-      '<strong>How to read this 3D manifold:</strong> Each dot is one of 520 real held-out SDSS galaxies projected onto the selected encoder\'s top 3 native principal axes (<code>PC1, PC2, PC3</code>). Thick coloured curves connect 7 quantile centroids along each physical property — when <strong>Straightness</strong> (<code>||c₇&minus;c₁|| / &Sigma;||&Delta;c||</code>, right panel) approaches <code>1.0</code>, the network encodes that property as a clean 1-D ruler; when it drops below <code>0.5</code>, the property curves or folds inside a sub-population.',
-    mae:
-      '<strong>Guided Tour 1 — Why MAE Folds Morphology (Left: True LeJEPA vs. Right: MAE):</strong> In True LeJEPA, <em>Inclination</em> spans a long, straight 1-D spine across the galaxy cloud (straightness <code>0.86</code>). In pixel-reconstructing MAE (right), PC1–PC3 are dominated by background sky brightness and noise variance, crumpling the inclination trajectory into a folded loop!',
-    zoobot:
-      '<strong>Guided Tour 2 — What Supervision Straightens (Left: True LeJEPA vs. Right: Zoobot ConvNeXt-S):</strong> Self-supervised LeJEPA discovers global disc inclination and bulge prominence as straight lines, but leaves conditional sub-features like <em>Central Bar</em> and <em>Spiral Winding</em> curved inside the face-on disc branch. Supervised Zoobot (trained directly on Galaxy Zoo bar votes) pulls the bar trajectory out into an explicit linear axis!',
-    dino:
-      '<strong>Guided Tour 3 — Astronomical SSL vs. Terrestrial Natural Images (Left: True LeJEPA vs. Right: DINOv2):</strong> Even though DINOv2 never saw a telescope image during pretraining, its generic shape and curvature detectors still organise galaxies into a continuous manifold — though spiral winding and subtle bulge structure remain compressed compared to domain-native LeJEPA.',
-  };
+  const dotHud = container.querySelector('#m9DotHud');
+  canvasA.addEventListener('mousemove', (e) => {
+    if (dragging || !canvasA._pts) return;
+    const rect = canvasA.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * canvasA.width;
+    const my = ((e.clientY - rect.top) / rect.height) * canvasA.height;
+    let best = -1,
+      bestD = 100;
+    for (const p of canvasA._pts) {
+      const d2 = (p.px - mx) ** 2 + (p.py - my) ** 2;
+      if (d2 < bestD) {
+        bestD = d2;
+        best = p.idx;
+      }
+    }
+    if (best !== hoveredDotIdx) {
+      hoveredDotIdx = best;
+      if (best >= 0 && dotHud) {
+        const at = m9Data.cloud_attrs[best];
+        dotHud.style.display = 'block';
+        dotHud.textContent = `Galaxy #${best} · feat ${Math.round((at.f ?? 0) * 100)}% · tilt ${Math.round((at.i ?? 0) * 100)}% · bar ${Math.round((at.b ?? 0) * 100)}%`;
+      } else if (dotHud) {
+        dotHud.style.display = 'none';
+      }
+      drawAll();
+    }
+  });
+  canvasA.addEventListener('mouseleave', () => {
+    hoveredDotIdx = -1;
+    if (dotHud) dotHud.style.display = 'none';
+    drawAll();
+  });
 
-  container.querySelectorAll('.m9-preset').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const p = btn.dataset.p;
-      container.querySelectorAll('.m9-preset').forEach((b) => b.classList.toggle('active', b === btn));
-      if (tourNoteEl && PRESET_NOTES[p]) tourNoteEl.innerHTML = PRESET_NOTES[p];
-      if (p === 'default') {
-        splitMode = false;
-        spotlightAxis = null;
-        container.querySelectorAll('[data-smode]').forEach((b) => b.classList.toggle('active', b.dataset.smode === 'single'));
-        compareBar.style.display = 'none';
-        rightPane.style.display = 'none';
-        canvasWrap.style.gridTemplateColumns = '1fr';
-        renderModelBar();
-        renderRightSide();
-        drawAll();
-        return;
-      }
-      splitMode = true;
-      container.querySelectorAll('[data-smode]').forEach((b) => b.classList.toggle('active', b.dataset.smode === 'split'));
-      compareBar.style.display = 'flex';
-      rightPane.style.display = 'block';
-      canvasWrap.style.gridTemplateColumns = '1fr 1fr';
-      if (p === 'mae') {
-        compareModel = 'c3_mae_d4';
-        spotlightAxis = 'inclination';
-        colorAttr = 'i';
-      } else if (p === 'zoobot') {
-        compareModel = 'zoobot_convnext_small';
-        spotlightAxis = 'bar';
-        colorAttr = 'b';
-      } else if (p === 'dino') {
-        compareModel = 'dinov2_vits14';
-        spotlightAxis = 'winding';
-        colorAttr = 'w';
-      }
-      container.querySelectorAll('.m9-colchip').forEach((b) => b.classList.toggle('active', b.dataset.ck === colorAttr));
+  const tourNoteEl = container.querySelector('#m9TourNote');
+  const tourCounterEl = container.querySelector('#m9TourCounter');
+  function applyPresetIdx(idx) {
+    tourIdx = (idx + TOURS.length) % TOURS.length;
+    const t = TOURS[tourIdx];
+    const p = t.key;
+    if (tourNoteEl) tourNoteEl.textContent = t.note;
+    if (tourCounterEl) tourCounterEl.textContent = `${tourIdx + 1} / ${TOURS.length}`;
+    if (p === 'default') {
+      splitMode = false;
+      spotlightAxis = null;
+      container.querySelectorAll('[data-smode]').forEach((b) => b.classList.toggle('active', b.dataset.smode === 'single'));
+      compareBar.style.display = 'none';
+      rightPane.style.display = 'none';
+      canvasWrap.style.gridTemplateColumns = '1fr';
       if (activeModel !== 'c4_lejepa_d4') switchToModel('c4_lejepa_d4');
       renderModelBar();
       renderRightSide();
       drawAll();
-    });
+      return;
+    }
+    splitMode = true;
+    container.querySelectorAll('[data-smode]').forEach((b) => b.classList.toggle('active', b.dataset.smode === 'split'));
+    compareBar.style.display = 'flex';
+    rightPane.style.display = 'block';
+    canvasWrap.style.gridTemplateColumns = '1fr 1fr';
+    if (p === 'mae') {
+      compareModel = 'c3_mae_d4';
+      spotlightAxis = 'inclination';
+      colorAttr = 'i';
+    } else if (p === 'zoobot') {
+      compareModel = 'zoobot_convnext_small';
+      spotlightAxis = 'bar';
+      colorAttr = 'b';
+    } else if (p === 'dino') {
+      compareModel = 'dinov2_vits14';
+      spotlightAxis = 'winding';
+      colorAttr = 'w';
+    }
+    container.querySelectorAll('.m9-colchip').forEach((b) => b.classList.toggle('active', b.dataset.ck === colorAttr));
+    if (activeModel !== 'c4_lejepa_d4') switchToModel('c4_lejepa_d4');
+    renderModelBar();
+    renderRightSide();
+    drawAll();
+  }
+
+  if (tourNoteEl) tourNoteEl.textContent = TOURS[0].note;
+  container.querySelector('#m9TourPrev')?.addEventListener('click', () => applyPresetIdx(tourIdx - 1));
+  container.querySelector('#m9TourNext')?.addEventListener('click', () => applyPresetIdx(tourIdx + 1));
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target !== 'm9') return;
+    if (action === 'tour') applyPresetIdx(Number(arg) || 0);
   });
 
   renderModelBar();

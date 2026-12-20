@@ -9,6 +9,8 @@
  *     maximally activating neuron galaxy cutouts, and positive-vs-contrast specimen comparisons.
  */
 
+import { driveWidget } from './GalaxySpecimenModal.js';
+
 export function mountInteractiveCircuit(container, coreData, p12eData) {
   if (!container || !coreData) return;
 
@@ -35,50 +37,43 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Interactive Mid-Layer Causal Flow (Block 6 &rarr; Frozen Blocks 7–10)</h3>
+          <h3 class="fig-title">Surgical mid-layer interventions at Block 6</h3>
           <p class="fig-sub">
-            Pick <strong>any real galaxy archetype</strong> below to see what its <strong>Central 4&times;4</strong>, <strong>48 Outer-Disc Ring</strong>, and <strong>192 Outer Sky</strong> tokens actually look like — then <strong>click any token zone or Block-6 subspace node</strong> to surgically ablate it (or transplant from a Donor galaxy) and watch frozen Blocks 7–10 recompute morphology live.
+            Select any held-out galaxy below, then click an image zone or Block-6 subspace node to ablate it (or transplant from a donor galaxy) before running frozen Blocks 7&ndash;10 forward.
           </p>
         </div>
         <div class="seg-group" id="circTabs">
-          <button class="seg-btn active" data-ct="flow">1. Per-Galaxy Live Causal Flow</button>
-          <button class="seg-btn" data-ct="rank">2. Population Rank &amp; Energy Controls</button>
-          <button class="seg-btn" data-ct="cij">3. Correlation vs. Causal C_ij</button>
+          <button class="seg-btn active" data-ct="flow">Live causal flow</button>
+          <button class="seg-btn" data-ct="rank">Rank &amp; energy controls</button>
+          <button class="seg-btn" data-ct="cij">Correlation vs. causal C_ij</button>
         </div>
       </div>
 
-      <!-- TAB 1: Per-Galaxy Real-Image Interactive Causal Flow -->
       <div id="circPane_flow" class="stage-panel">
-        <!-- 7-Archetype Real Photo Picker -->
         <div style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <span style="font-size:12px;font-weight:600;color:var(--ink);">1. Choose Input Galaxy Specimen (7 Held-Out SDSS Morphology Archetypes):</span>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button id="circReset" class="chip">Restore Clean Forward Pass</button>
-            </div>
+            <span style="font-size:12px;font-weight:600;color:var(--ink);">Input galaxy specimen:</span>
+            <button id="circReset" class="chip" style="font-size:11.5px;padding:3.5px 10px;">Restore clean pass</button>
           </div>
           <div id="circSpecStrip" style="display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:8px;"></div>
         </div>
 
-        <!-- Main Visual Causal Flow Stage: Left = Annotated 16x16 Token Footprint + Swap Controls; Right = Clickable Visual Circuit with Real Crops -->
-        <div style="display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start;" class="ap-grid">
-          <!-- Left: Annotated Full Stamp showing the 3 Spatial Token Zones -->
-          <div style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;">
-            <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;" id="circGalTitle"></div>
-            <div style="position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1.5px solid var(--ink);background:#0c0f16;">
-              <img id="circFullImg" src="" alt="Selected SDSS Galaxy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div class="ap-grid" style="display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start;">
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;" id="circGalTitle"></div>
+            <div style="position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line-strong);background:#0c0f16;">
+              <img id="circFullImg" src="" alt="Selected SDSS galaxy" style="width:100%;height:100%;object-fit:cover;display:block;" />
               <svg id="circZoneOverlay" viewBox="0 0 256 256" style="position:absolute;inset:0;width:100%;height:100%;"></svg>
             </div>
-            <div style="font-size:11px;line-height:1.5;color:var(--muted);margin-top:8px;">
-              <div><span style="display:inline-block;width:9px;height:9px;border:2px solid #38bdf8;margin-right:5px;vertical-align:middle;"></span><strong>Central 4&times;4</strong> (16 core tokens, 6.25%)</div>
-              <div><span style="display:inline-block;width:9px;height:9px;border:2px solid #f59e0b;margin-right:5px;vertical-align:middle;"></span><strong>Outer Ring 8&times;8 &minus; 4&times;4</strong> (48 arm/disc tokens)</div>
-              <div><span style="display:inline-block;width:9px;height:9px;border:2px solid #94a3b8;margin-right:5px;vertical-align:middle;"></span><strong>Outer Sky Border</strong> (192 sky tokens, 75%)</div>
+            <div style="font-size:11px;line-height:1.55;color:var(--muted);margin-top:8px;">
+              <div><span style="display:inline-block;width:8px;height:8px;border:2px solid #38bdf8;margin-right:5px;vertical-align:middle;"></span>Central 4&times;4 (16 core patches)</div>
+              <div><span style="display:inline-block;width:8px;height:8px;border:2px solid #f59e0b;margin-right:5px;vertical-align:middle;"></span>Outer disc ring (48 patches)</div>
+              <div><span style="display:inline-block;width:8px;height:8px;border:2px solid #94a3b8;margin-right:5px;vertical-align:middle;"></span>Outer sky border (192 patches)</div>
             </div>
 
-            <!-- Optional Live Donor -> Recipient Transplant Controls -->
             <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);">
-              <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:5px;">Optional: Donor &rarr; Recipient Swap</div>
-              <select id="circDonorSel" style="width:100%;font-family:var(--sans);font-size:11.5px;padding:5px 7px;border-radius:6px;border:1px solid var(--line-strong);background:var(--stage);color:var(--ink);margin-bottom:6px;"></select>
+              <div style="font-size:11px;font-weight:600;color:var(--ink);margin-bottom:5px;">Donor &rarr; recipient transplant</div>
+              <select id="circDonorSel" class="chip" style="width:100%;font-size:11.5px;margin-bottom:6px;"></select>
               <div class="seg-group" id="circSwapMode" style="width:100%;justify-content:space-between;display:none;">
                 <button class="seg-btn active" data-sm="core16" style="font-size:10.5px;padding:4px 7px;">Core-16</button>
                 <button class="seg-btn" data-sm="center4x4" style="font-size:10.5px;padding:4px 7px;">4&times;4 Core</button>
@@ -87,43 +82,33 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
             </div>
           </div>
 
-          <!-- Right: Interactive Visual Graph with Real Cutout Thumbnails Inside the Nodes! -->
+          <!-- Goodfire Left-Rail Attribution Layout (unbroken vertical S-curve connectors!) -->
           <div>
-            <!-- Top Row: 6 Frozen Block-10 Downstream Readouts -->
-            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--subtle);margin-bottom:6px;">
-              Downstream Frozen Readout Predictions (After Running Frozen Blocks 7–10)
+            <div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;">
+              <div style="font-size:11px;color:var(--muted);font-weight:500;">Block-10<br/>readout</div>
+              <div id="circOutputsRow" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:7px;"></div>
+
+              <div></div>
+              <svg id="circConnTop" viewBox="0 0 700 38" style="width:100%;height:34px;display:block;"></svg>
+
+              <div style="font-size:11px;color:var(--muted);font-weight:500;">Block-6<br/>subspaces</div>
+              <div id="circSubspaceRow" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+
+              <div></div>
+              <svg id="circConnMid" viewBox="0 0 700 38" style="width:100%;height:34px;display:block;"></svg>
+
+              <div style="font-size:11px;color:var(--muted);font-weight:500;">Image<br/>zones</div>
+              <div id="circZonesRow" style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:10px;"></div>
             </div>
-            <div id="circOutputsRow" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:7px;"></div>
 
-            <!-- Flow Connector SVG (Subspaces -> Outputs) -->
-            <svg id="circConnTop" viewBox="0 0 700 38" style="width:100%;height:34px;display:block;"></svg>
-
-            <!-- Middle Row: Clickable Block-6 Subspace Nodes (Core-16 vs Residual-368) -->
-            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--subtle);margin-bottom:5px;">
-              Block-6 Representational Subspaces (Click Either Subspace to Surgically Remove It)
-            </div>
-            <div id="circSubspaceRow" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
-
-            <!-- Flow Connector SVG (Token Zones -> Subspaces) -->
-            <svg id="circConnMid" viewBox="0 0 700 38" style="width:100%;height:34px;display:block;"></svg>
-
-            <!-- Bottom Row: Clickable Spatial Token Zone Cards WITH ACTUAL GALAXY CROP PHOTOS! -->
-            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--subtle);margin-bottom:6px;">
-              Block-6 Spatial Token Zones — Real Crops From This Galaxy (Click Any Zone to Mean-Ablate Those Tokens)
-            </div>
-            <div id="circZonesRow" style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:10px;"></div>
-
-            <!-- Live Mechanistic Explanation Banner -->
-            <div id="circNote" style="margin-top:12px;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:12.5px;line-height:1.55;color:var(--ink-body);"></div>
+            <div id="circNote" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted);"></div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: Causal Rank Sweep & Energy/Norm Controls -->
       <div id="circPane_rank" class="stage-panel" style="display:none;"></div>
-
-      <!-- TAB 3: Label Correlation vs Probe Cosine vs Causal Interaction C_ij -->
       <div id="circPane_cij" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="circTakeaway"></div>
     </div>
   `;
 
@@ -159,7 +144,7 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
 
   if (hasReal) {
     donorSel.innerHTML =
-      `<option value="-1">Mode: Ablate pathways (no Donor)</option>` +
+      `<option value="-1">Ablate pathways (no donor)</option>` +
       specs.map((s, i) => `<option value="${i}">Donor: ${s.name}</option>`).join('');
     donorSel.addEventListener('change', () => {
       donorIdx = Number(donorSel.value);
@@ -312,8 +297,8 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
         bit: 8,
         dead: rgDead,
         swapActive: donorIdx >= 0 && swapMode === 'ring48',
-        title: 'Outer-Disc Ring (8×8\\4×4)',
-        sub: '48 tokens (18.75% area) · Arms & Tips',
+        title: 'Outer-Disc Ring (48 patches)',
+        sub: '18.8% area · Spiral arms & bar tips',
         img: sp.imgs.ring48,
         accent: '#f59e0b',
       },
@@ -342,16 +327,17 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
       )
       .join('');
 
-    // 7. Connector SVGs
+    // 7. Connector SVGs with distributed anchor points (Goodfire attribution style)
     const outXs = [58, 175, 292, 408, 525, 642];
     let sTop = '';
     outXs.forEach((ox, oi) => {
-      // Core-16 drives first 5 morphological readouts; Res-368 feeds Merger/Odd + Spiral nuance
       if (oi < 5) {
-        sTop += `<path d="M175,36 C175,18 ${ox},20 ${ox},2" fill="none" stroke="${coreDead ? 'var(--warm)' : 'var(--accent)'}" stroke-width="${coreDead ? 1.1 : 2.1}" stroke-dasharray="${coreDead ? '4,3' : 'none'}" stroke-opacity="${coreDead ? 0.35 : 0.55}"/>`;
+        const ax = 175 + (oi - 2) * 16;
+        sTop += `<path d="M${ax},36 C${ax},18 ${ox},20 ${ox},2" fill="none" stroke="${coreDead ? 'var(--warm)' : '#94a3b8'}" stroke-width="${coreDead ? 1.1 : 2.1}" stroke-dasharray="${coreDead ? '4,3' : 'none'}" stroke-opacity="${coreDead ? 0.35 : 0.72}"/>`;
       }
       if (oi === 5 || oi === 2) {
-        sTop += `<path d="M525,36 C525,18 ${ox},20 ${ox},2" fill="none" stroke="${resDead ? 'var(--warm)' : 'var(--muted)'}" stroke-width="${resDead ? 1.0 : 1.7}" stroke-dasharray="${resDead ? '4,3' : 'none'}" stroke-opacity="0.48"/>`;
+        const bx = 525 + (oi === 2 ? -18 : 18);
+        sTop += `<path d="M${bx},36 C${bx},18 ${ox},20 ${ox},2" fill="none" stroke="${resDead ? 'var(--warm)' : '#94a3b8'}" stroke-width="${resDead ? 1.0 : 1.6}" stroke-dasharray="${resDead ? '4,3' : 'none'}" stroke-opacity="0.55"/>`;
       }
     });
     connTop.innerHTML = sTop;
@@ -384,26 +370,29 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
       });
     });
 
-    // 9. Explain exactly what happened on this specific galaxy!
+    const takeawayEl = container.querySelector('#circTakeaway');
     if (donorIdx >= 0) {
       const don = specs[donorIdx];
       const modeLbl =
         swapMode === 'core16'
-          ? '16-D Core Subspace'
+          ? '16-D core subspace'
           : swapMode === 'center4x4'
-            ? 'Central 4×4 Core Tokens'
-            : '48 Outer-Disc Ring Tokens';
-      noteEl.innerHTML = `<strong>Live Block-6 Transplant (${don.name} &rarr; ${sp.name}):</strong> Replacing <em>${sp.name}</em>'s <strong>${modeLbl}</strong> with <em>${don.name}</em>'s activations at Block 6 shifts downstream frozen Block-10 predictions directly toward the Donor's morphology while leaving the remaining representation untouched.`;
+            ? 'central 4×4 patches'
+            : '48 outer-disc ring patches';
+      noteEl.innerHTML = `Transplanting <em>${don.name}</em>&rsquo;s <strong>${modeLbl}</strong> into <em>${sp.name}</em> at Block 6 pulls frozen Block-10 predictions toward the donor while preserving remaining residual structure.`;
+      if (takeawayEl) takeawayEl.innerHTML = `Swapping <strong>${don.name}</strong>&rsquo;s ${modeLbl} into <strong>${sp.name}</strong> at Block 6 flips downstream spiral readout to <strong>${Math.round((curProbs.spiral ?? 0) * 100)}%</strong>.`;
     } else if (maskBits === 0) {
-      noteEl.innerHTML = `<strong>Clean Forward Pass on ${sp.name}:</strong> ${sp.desc}. Volunteer votes: Edge-On <span class="num">${Math.round(sp.votes.edge_on * 100)}%</span>, Spiral <span class="num">${Math.round(sp.votes.spiral * 100)}%</span>, Bar <span class="num">${Math.round(sp.votes.bar * 100)}%</span>, Round <span class="num">${Math.round(sp.votes.round * 100)}%</span>, Merger/Odd <span class="num">${Math.round(sp.votes.merger * 100)}%</span>. Click any token crop or subspace above to test what breaks!`;
+      noteEl.innerHTML = `Clean pass on <strong>${sp.name}</strong>: ${sp.desc}. Click any image crop or subspace node above to remove it mid-computation.`;
+      if (takeawayEl) takeawayEl.innerHTML = `On <strong>${sp.name}</strong>, frozen Blocks 7&ndash;10 read <strong>${Math.round((curProbs.spiral ?? 0) * 100)}% spiral arms</strong> and <strong>${Math.round((curProbs.edge_on ?? 0) * 100)}% edge-on disc</strong>.`;
     } else {
       const parts = [];
-      if (coreDead) parts.push('Core-16 Subspace');
+      if (coreDead) parts.push('Core-16');
       if (resDead) parts.push('Residual 368-D');
-      if (c4Dead) parts.push('Central 4×4 Tokens');
-      if (rgDead) parts.push('48 Outer-Disc Ring Tokens');
-      if (skDead) parts.push('192 Outer Sky Tokens');
-      noteEl.innerHTML = `<strong>Surgical Block-6 Ablation on ${sp.name} (Removed: ${parts.join(' + ')}):</strong> Notice how ablating <em>Core-16</em> or the <em>Central 4&times;4</em> tokens collapses primary disc/bulge/inclination readouts (e.g. Edge-On Spindle drops <span class="num">99.9% &rarr; 0.0%</span> when its central 4&times;4 tokens are removed), whereas on the <em>Tidal Merger Pair</em> ablating the outer ring and sky border drops Merger probability (<span class="num">89% &rarr; 48%</span>) because the companion lives in the outer zones!`;
+      if (c4Dead) parts.push('Central 4×4');
+      if (rgDead) parts.push('48 Outer Ring');
+      if (skDead) parts.push('192 Sky Border');
+      noteEl.innerHTML = `Removed at Block 6: <strong>${parts.join(' + ')}</strong>. Compare how erasing Core-16 collapses primary morphology while erasing Residual 368-D leaves common morphology intact.`;
+      if (takeawayEl) takeawayEl.innerHTML = `Removing <strong>${parts.join(' + ')}</strong> at Block 6 shifts <strong>${sp.name}</strong>&rsquo;s spiral readout from ${Math.round((cleanProbs.spiral ?? 0) * 100)}% to <strong>${Math.round((curProbs.spiral ?? 0) * 100)}%</strong>.`;
     }
   }
 
@@ -531,13 +520,57 @@ export function mountInteractiveCircuit(container, coreData, p12eData) {
     `;
   }
 
+  function setCircTab(k) {
+    container.querySelectorAll('[data-ct]').forEach((b) => b.classList.toggle('active', b.dataset.ct === k));
+    Object.entries(panes).forEach(([pk, el]) => {
+      el.style.display = pk === k ? 'block' : 'none';
+    });
+    const takeawayEl = container.querySelector('#circTakeaway');
+    if (takeawayEl && k === 'rank') {
+      takeawayEl.innerHTML = `Retaining just <strong>16 dimensions</strong> at Block 6 preserves 95% of downstream morphology computation &mdash; removing them hurts <strong>20&times; more</strong> than energy- and norm-matched controls.`;
+    } else if (takeawayEl && k === 'cij') {
+      takeawayEl.innerHTML = `Bars and spiral arms co-occur in nature (<em>r</em> = +0.40), yet perturbing the bar direction at Block 6 leaves spiral readout untouched (&Delta;<em>y</em> = &minus;0.002).`;
+    }
+  }
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target !== 'circ') return;
+    if (action === 'tab') {
+      setCircTab(arg);
+    } else if (action === 'act' && hasReal) {
+      setCircTab('flow');
+      if (arg === 'ablate_core16') {
+        donorIdx = -1;
+        donorSel.value = '-1';
+        swapModeGrp.style.display = 'none';
+        specIdx = 0;
+        maskBits = 1;
+      } else if (arg === 'ablate_res368') {
+        donorIdx = -1;
+        donorSel.value = '-1';
+        swapModeGrp.style.display = 'none';
+        specIdx = 0;
+        maskBits = 2;
+      } else if (arg === 'swap_demo') {
+        specIdx = Math.min(specs.length - 1, 3);
+        donorIdx = 0;
+        donorSel.value = '0';
+        swapMode = 'core16';
+        swapModeGrp.style.display = 'inline-flex';
+        maskBits = 0;
+      }
+      renderLiveFlow();
+    }
+  });
+
   renderLiveFlow();
   renderRankAndControls();
   renderCij();
 }
 
 /* ========================================================================== */
-/* VISUAL MECHANISTIC CIRCUITS GALLERY (5 Discovered Circuits Inside LeJEPA)  */
+/* VISUAL MECHANISTIC CIRCUITS GALLERY (Goodfire Attribution Circuit Style)   */
 /* ========================================================================== */
 export function mountVisualCircuitsGallery(container, p12eData, deep384Data) {
   if (!container || !p12eData || !p12eData.circuits) return;
@@ -545,25 +578,39 @@ export function mountVisualCircuitsGallery(container, p12eData, deep384Data) {
   const circuits = p12eData.circuits;
   const specs = p12eData.specimens;
   let selIdx = 0;
+  let hovStage = -1;
 
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Atlas of Five Mechanistic Circuits Discovered Inside True LeJEPA</h3>
+          <h3 class="fig-title">Five mechanistic circuits traced through LeJEPA</h3>
           <p class="fig-sub">
-            Select each circuit below to trace how spatial image patches, mid-layer self-attention heads, primitive-selective MLP neurons, and readout subspaces cooperate — complete with real SDSS patch crops and maximally activating neuron exemplars.
+            Hover any stage node to trace its curved causal pathways across depth, or click a neuron node to inspect its full radial firing map in Chapter 5.
           </p>
         </div>
+        <div id="vcTabs" class="seg-group"></div>
       </div>
 
-      <div id="vcTabs" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;"></div>
-      <div id="vcBody" class="stage-panel"></div>
+      <div id="vcBody" class="stage-panel" style="position:relative;"></div>
+      <div class="fig-takeaway" id="vcTakeaway"></div>
+      <div class="fig-footer-bar">
+        <span id="vcFootSummary" style="max-width:680px;line-height:1.45;"></span>
+        <div class="stepper-wrap">
+          <span>We traced five circuits</span>
+          <button class="step-circle-btn" id="vcPrev" aria-label="Previous circuit">&lsaquo;</button>
+          <span id="vcCounter" style="font-family:var(--mono);font-size:11.5px;color:var(--ink);">1 / ${circuits.length}</span>
+          <button class="step-circle-btn" id="vcNext" aria-label="Next circuit">&rsaquo;</button>
+        </div>
+      </div>
     </div>
   `;
 
   const tabsEl = container.querySelector('#vcTabs');
   const bodyEl = container.querySelector('#vcBody');
+  const takeawayEl = container.querySelector('#vcTakeaway');
+  const footSum = container.querySelector('#vcFootSummary');
+  const counterEl = container.querySelector('#vcCounter');
 
   function getNeuronThumb(nid) {
     if (!deep384Data?.neurons || !deep384Data?.thumbs) return null;
@@ -573,16 +620,53 @@ export function mountVisualCircuitsGallery(container, p12eData, deep384Data) {
     return deep384Data.thumbs[gid] ? `data:image/webp;base64,${deep384Data.thumbs[gid]}` : null;
   }
 
+  function drawOverlayWires() {
+    const svg = bodyEl.querySelector('#vcWireSvg');
+    const grid = bodyEl.querySelector('#vcColsGrid');
+    if (!svg || !grid) return;
+    const gRect = grid.getBoundingClientRect();
+    if (gRect.width < 520) {
+      svg.innerHTML = '';
+      return;
+    }
+    svg.setAttribute('viewBox', `0 0 ${Math.round(gRect.width)} ${Math.round(gRect.height)}`);
+    const cols = [0, 1, 2, 3].map((si) => Array.from(grid.querySelectorAll(`.vc-node[data-si="${si}"]`)));
+    let paths = '';
+    for (let si = 0; si < 3; si++) {
+      const leftNodes = cols[si];
+      const rightNodes = cols[si + 1];
+      leftNodes.forEach((ln, li) => {
+        const lr = ln.getBoundingClientRect();
+        const x1 = lr.right - gRect.left;
+        const y1 = lr.top + lr.height * 0.5 - gRect.top;
+        rightNodes.forEach((rn, ri) => {
+          const rr = rn.getBoundingClientRect();
+          const x2 = rr.left - gRect.left;
+          const y2 = rr.top + rr.height * 0.5 - gRect.top;
+          const mx = (x1 + x2) * 0.5;
+          const active = hovStage < 0 || hovStage === si || hovStage === si + 1;
+          const w = li === ri ? 2.4 : 1.5;
+          const col = hovStage === si || hovStage === si + 1 ? '#b4441e' : '#9c9890';
+          const op = active ? (li === ri ? 0.62 : 0.36) : 0.12;
+          paths += `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}"/>`;
+        });
+      });
+    }
+    svg.innerHTML = paths;
+  }
+
   function render() {
+    const shortNames = ['Edge-on spindle', 'Bulge vs. disc', 'Spiral & bar ring', 'Tidal dipole', 'Star tail'];
     tabsEl.innerHTML = circuits
       .map(
         (c, i) =>
-          `<button class="chip ${i === selIdx ? 'active' : ''}" data-ci="${i}">${c.title.replace(/^\d+\.\s*The\s*/, `${i + 1}. `)}</button>`
+          `<button class="seg-btn ${i === selIdx ? 'active' : ''}" data-ci="${i}">${shortNames[i] || `Circuit ${i + 1}`}</button>`
       )
       .join('');
     tabsEl.querySelectorAll('[data-ci]').forEach((b) => {
       b.addEventListener('click', () => {
         selIdx = Number(b.dataset.ci);
+        hovStage = -1;
         render();
       });
     });
@@ -590,39 +674,37 @@ export function mountVisualCircuitsGallery(container, p12eData, deep384Data) {
     const c = circuits[selIdx];
     const posSpec = specs[c.archetype_idx] || specs[0];
     const negSpec = specs[c.contrast_idx] || specs[3];
+    const cleanTitle = c.title.replace(/^\d+\.\s*/, '');
 
     bodyEl.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line);">
-        <div style="max-width:650px;">
-          <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;">${c.title}</div>
-          <div style="font-size:13.5px;color:var(--ink-body);line-height:1.55;">${c.summary}</div>
-        </div>
-        <div style="display:flex;gap:12px;align-items:center;">
-          <div style="display:flex;gap:8px;align-items:center;background:var(--surface);padding:6px 10px;border-radius:8px;border:1.5px solid var(--emerald);">
-            <img src="data:image/webp;base64,${posSpec.imgs.full}" alt="${posSpec.name}" style="width:44px;height:44px;border-radius:6px;object-fit:cover;" />
-            <div style="font-size:11px;line-height:1.3;">
-              <div style="color:var(--emerald);font-weight:700;">Drives (+)</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="font-size:15px;font-weight:600;color:var(--ink);">${cleanTitle}</div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div style="display:flex;gap:7px;align-items:center;padding:4px 9px;border-radius:7px;border:1px solid var(--emerald);">
+            <img src="data:image/webp;base64,${posSpec.imgs.full}" alt="${posSpec.name}" style="width:36px;height:36px;border-radius:5px;object-fit:cover;" />
+            <div style="font-size:11px;line-height:1.25;">
+              <div style="color:var(--emerald);font-weight:600;">Drives (+)</div>
               <strong style="color:var(--ink);">${posSpec.name}</strong>
             </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;background:var(--surface);padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);">
-            <img src="data:image/webp;base64,${negSpec.imgs.full}" alt="${negSpec.name}" style="width:44px;height:44px;border-radius:6px;object-fit:cover;opacity:0.82;" />
-            <div style="font-size:11px;line-height:1.3;">
-              <div style="color:var(--muted);font-weight:700;">Contrast (&minus;)</div>
+          <div style="display:flex;gap:7px;align-items:center;padding:4px 9px;border-radius:7px;border:1px solid var(--line);">
+            <img src="data:image/webp;base64,${negSpec.imgs.full}" alt="${negSpec.name}" style="width:36px;height:36px;border-radius:5px;object-fit:cover;opacity:0.82;" />
+            <div style="font-size:11px;line-height:1.25;">
+              <div style="color:var(--muted);font-weight:600;">Contrast (&minus;)</div>
               <strong style="color:var(--ink);">${negSpec.name}</strong>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4-Column Goodfire-Style Visual Computational Graph -->
-      <div style="display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:14px;align-items:stretch;" class="ap-grid">
+      <div id="vcColsGrid" class="ap-grid" style="position:relative;display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:30px;align-items:stretch;">
+        <svg id="vcWireSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></svg>
         ${c.stages
           .map(
             (st, si) => `
-          <div style="display:flex;flex-direction:column;gap:10px;position:relative;">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);border-bottom:1.5px solid var(--line-strong);padding-bottom:5px;">
-              Stage ${si + 1} &middot; ${st.stage}
+          <div style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;">
+            <div style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--line);">
+              ${st.stage}
             </div>
             ${st.nodes
               .map((nd) => {
@@ -632,17 +714,18 @@ export function mountVisualCircuitsGallery(container, p12eData, deep384Data) {
                 } else if (typeof nd.nid === 'number') {
                   thumbUrl = getNeuronThumb(nd.nid);
                 }
+                const hasNid = typeof nd.nid === 'number';
                 return `
-                <div style="background:var(--surface);border:1px solid var(--line-strong);border-radius:9px;padding:10px 11px;flex:1;display:flex;gap:10px;align-items:center;">
+                <div class="vc-node" data-si="${si}" ${hasNid ? `data-nid="${nd.nid}"` : ''} style="cursor:${hasNid ? 'pointer' : 'default'};background:var(--stage);border:1.2px solid ${hovStage === si ? '#c28568' : 'var(--line-strong)'};border-radius:8px;padding:9px 10px;flex:1;display:flex;gap:9px;align-items:center;transition:border-color 0.14s;">
                   ${
                     thumbUrl
-                      ? `<img src="${thumbUrl}" alt="${nd.title}" style="width:52px;height:52px;border-radius:6px;object-fit:cover;flex-shrink:0;border:1.5px solid var(--ink);" />`
+                      ? `<img src="${thumbUrl}" alt="${nd.title}" style="width:46px;height:46px;border-radius:5px;object-fit:cover;flex-shrink:0;border:1px solid var(--line-strong);" />`
                       : ''
                   }
                   <div style="min-width:0;">
-                    <div style="font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.3;">${nd.title}</div>
-                    <div style="font-size:11px;font-family:var(--mono);color:var(--accent);margin-top:3px;">${nd.metric}</div>
-                    ${nd.detail ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35;">${nd.detail}</div>` : ''}
+                    <div style="font-size:12px;font-weight:600;color:var(--ink);line-height:1.28;">${nd.title}${hasNid ? ' <span style="color:var(--accent);font-size:10.5px;">&nearr;</span>' : ''}</div>
+                    <div style="font-size:10.5px;font-family:var(--mono);color:var(--accent);margin-top:2px;">${nd.metric}</div>
+                    ${nd.detail ? `<div style="font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.35;">${nd.detail}</div>` : ''}
                   </div>
                 </div>`;
               })
@@ -652,7 +735,47 @@ export function mountVisualCircuitsGallery(container, p12eData, deep384Data) {
           .join('')}
       </div>
     `;
+
+    takeawayEl.innerHTML = `LeJEPA wires <strong>${posSpec.name.toLowerCase()}</strong> patches through <strong>${cleanTitle.toLowerCase()}</strong> while suppressing ${negSpec.name.toLowerCase()}.`;
+    footSum.textContent = c.summary.replace(/True\s+LeJEPA/g, 'LeJEPA');
+    counterEl.textContent = `${selIdx + 1} / ${circuits.length}`;
+
+    bodyEl.querySelectorAll('.vc-node').forEach((node) => {
+      node.addEventListener('mouseenter', () => {
+        hovStage = Number(node.dataset.si);
+        drawOverlayWires();
+      });
+      node.addEventListener('mouseleave', () => {
+        hovStage = -1;
+        drawOverlayWires();
+      });
+      if (node.dataset.nid) {
+        node.addEventListener('click', () => {
+          driveWidget('uno', 'neuron', `c4_lejepa_d4:${node.dataset.nid}`, true);
+        });
+      }
+    });
+
+    requestAnimationFrame(drawOverlayWires);
   }
+
+  container.querySelector('#vcPrev').addEventListener('click', () => {
+    selIdx = (selIdx - 1 + circuits.length) % circuits.length;
+    render();
+  });
+  container.querySelector('#vcNext').addEventListener('click', () => {
+    selIdx = (selIdx + 1) % circuits.length;
+    render();
+  });
+  window.addEventListener('resize', drawOverlayWires, { passive: true });
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'fcirc' && action === 'idx') {
+      selIdx = Math.max(0, Math.min(circuits.length - 1, Number(arg) || 0));
+      render();
+    }
+  });
 
   render();
 }

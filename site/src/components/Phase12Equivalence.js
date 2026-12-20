@@ -1,5 +1,5 @@
 /**
- * Phase 12 — Visual Computational Equivalence Studio (SVG charts, visual heatmaps & verdict cards).
+ * Chapter 7 — Step-by-Step Computational Equivalence, Asymmetry & Off-Centre Stress Test.
  */
 
 export function mountPhase12(container, p12a, p12b) {
@@ -8,22 +8,23 @@ export function mountPhase12(container, p12a, p12b) {
   const hasAtlas = Boolean(p12a?.p12_1_cross_layer_atlas);
   const hasAsym = Boolean(p12a?.p12_2_asymmetry_diagnostics);
   const hasComm = Boolean(p12b?.p12_3_commutation);
+  let activeTab = 'comm';
 
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Phase 12 — Computational Equivalence, Asymmetry &amp; Falsifications</h3>
+          <h3 class="fig-title">Step-by-step equivalence &mdash; and where it breaks</h3>
           <p class="fig-sub">
-            Evaluated on an untouched confirmation split (zero overlap with Phases 7–11). Switch views to inspect where independently trained models implement identical Core-16 transformations — and where spatial shortcuts diverge.
+            Evaluated on a locked confirmation split of fresh held-out galaxies. Compare layer-by-layer commutation inside the 16-D core against mid-layer transplant asymmetry and the +32 px off-centre translation stress test.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p12="comm">Commutation</button>
-          <button class="seg-btn" data-p12="displaced">Displaced Galaxy</button>
-          <button class="seg-btn" data-p12="atlas">6&times;6 Layer Atlas</button>
-          <button class="seg-btn" data-p12="asym">Asymmetry</button>
-          <button class="seg-btn" data-p12="verdicts">Verdicts</button>
+          <button class="seg-btn active" data-p12="comm">Block commutation</button>
+          <button class="seg-btn" data-p12="displaced">+32 px shifted galaxy</button>
+          <button class="seg-btn" data-p12="atlas">6&times;6 layer atlas</button>
+          <button class="seg-btn" data-p12="asym">Amplitude asymmetry</button>
+          <button class="seg-btn" data-p12="verdicts">Summary</button>
         </div>
       </div>
 
@@ -32,6 +33,7 @@ export function mountPhase12(container, p12a, p12b) {
       <div id="p12Pane_atlas" class="stage-panel" style="display:none;"></div>
       <div id="p12Pane_asym" class="stage-panel" style="display:none;"></div>
       <div id="p12Pane_verdicts" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="p12Takeaway"></div>
     </div>
   `;
 
@@ -42,83 +44,115 @@ export function mountPhase12(container, p12a, p12b) {
     asym: container.querySelector('#p12Pane_asym'),
     verdicts: container.querySelector('#p12Pane_verdicts'),
   };
-  container.querySelectorAll('[data-p12]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('[data-p12]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      Object.entries(panes).forEach(([k, el]) => {
-        el.style.display = k === btn.dataset.p12 ? 'block' : 'none';
-      });
+  const takeawayEl = container.querySelector('#p12Takeaway');
+
+  function updateTakeaway() {
+    if (activeTab === 'comm') {
+      takeawayEl.innerHTML = `Inside the 16-D core, LeJEPA and MoCo-v3 step in lockstep across all eleven block transitions (path cosine <strong>0.88&ndash;0.99</strong>), while their 368-D residuals diverge.`;
+    } else if (activeTab === 'displaced') {
+      takeawayEl.innerHTML = `Sliding a galaxy 32 pixels aside reveals a hidden positional shortcut: MoCo-v3 tracks the starlight (<em>r</em> = <strong>0.845</strong>), whereas LeJEPA stares at the empty centre (<em>r</em> = <strong>0.118</strong>).`;
+    } else if (activeTab === 'atlas') {
+      takeawayEl.innerHTML = `Functional correspondence peaks slightly off-diagonal: LeJEPA&rsquo;s Block 7 maps most cleanly into MoCo-v3&rsquo;s Block 10.`;
+    } else if (activeTab === 'asym') {
+      takeawayEl.innerHTML = `Both models preserve injected signals across depth (1.17&times;), yet MoCo-v3 writes mid-layer token updates at <strong>7&times; smaller amplitude</strong> than LeJEPA.`;
+    } else {
+      takeawayEl.innerHTML = `Independent objectives share step-by-step Core-16 dynamics while differing sharply in residual scaling and spatial crop priors.`;
+    }
+  }
+
+  function setTab(k) {
+    const mapKey = k === 'disp' ? 'displaced' : k;
+    activeTab = panes[mapKey] ? mapKey : 'comm';
+    container.querySelectorAll('[data-p12]').forEach((b) => b.classList.toggle('active', b.dataset.p12 === activeTab));
+    Object.entries(panes).forEach(([pk, el]) => {
+      el.style.display = pk === activeTab ? 'block' : 'none';
     });
+    updateTakeaway();
+  }
+
+  container.querySelectorAll('[data-p12]').forEach((btn) => {
+    btn.addEventListener('click', () => setTab(btn.dataset.p12));
   });
 
-  // 1. Computational Commutation SVG Curve (Core-16 vs Res-368 vs Random Null)
+  // 1. Computational Commutation SVG Curve
   if (hasComm) {
     const rows = p12b.p12_3_commutation.per_layer;
     const W = 840,
-      H = 285,
-      padL = 66,
+      H = 282,
+      padL = 56,
       padR = 24,
-      padT = 20,
-      padB = 52;
+      padT = 30,
+      padB = 46;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (i) => padL + (i / 10) * pW;
     const yOf = (v) => padT + (1 - Math.min(2.5, v) / 2.5) * pH;
     let s = '';
+    // Swatch legend above plot
+    s += `<line x1="${padL}" y1="13" x2="${padL + 18}" y2="13" stroke="var(--accent)" stroke-width="2.8"/><text x="${padL + 23}" y="16.5" font-size="10" fill="var(--muted)">Core-16 Procrustes</text>`;
+    s += `<line x1="${padL + 145}" y1="13" x2="${padL + 163}" y2="13" stroke="var(--emerald)" stroke-width="2.2"/><text x="${padL + 168}" y="16.5" font-size="10" fill="var(--muted)">Core-16 Ridge</text>`;
+    s += `<line x1="${padL + 270}" y1="13" x2="${padL + 288}" y2="13" stroke="var(--warm)" stroke-width="2.2" stroke-dasharray="5,3"/><text x="${padL + 293}" y="16.5" font-size="10" fill="var(--muted)">Residual-368</text>`;
+    s += `<line x1="${padL + 390}" y1="13" x2="${padL + 408}" y2="13" stroke="var(--subtle)" stroke-width="1.8" stroke-dasharray="3,3"/><text x="${padL + 413}" y="16.5" font-size="10" fill="var(--muted)">Random 16-D null</text>`;
+
     [0, 0.5, 1.0, 1.5, 2.0].forEach((v) => {
-      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="3,3"/>`;
-      s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(1)}</text>`;
+      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
+      s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="10.5" text-anchor="end" fill="var(--muted)">${v.toFixed(1)}</text>`;
     });
     const mk = (fn) => rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
-    s += `<path d="${mk((r) => r.e_random_null16)}" fill="none" stroke="var(--subtle)" stroke-width="2" stroke-dasharray="4,4"/>`;
-    s += `<path d="${mk((r) => r.e_res368)}" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-dasharray="6,4"/>`;
-    s += `<path d="${mk((r) => r.e_core16_proc)}" fill="none" stroke="var(--accent)" stroke-width="3.2"/>`;
-    s += `<path d="${mk((r) => r.e_core16_ridge)}" fill="none" stroke="var(--emerald)" stroke-width="2.4"/>`;
+    s += `<path d="${mk((r) => r.e_random_null16)}" fill="none" stroke="var(--subtle)" stroke-width="1.8" stroke-dasharray="4,4"/>`;
+    s += `<path d="${mk((r) => r.e_res368)}" fill="none" stroke="var(--warm)" stroke-width="2.3" stroke-dasharray="6,4"/>`;
+    s += `<path d="${mk((r) => r.e_core16_proc)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    s += `<path d="${mk((r) => r.e_core16_ridge)}" fill="none" stroke="var(--emerald)" stroke-width="2.2"/>`;
     rows.forEach((r, i) => {
-      s += `<circle cx="${xOf(i)}" cy="${yOf(r.e_core16_proc)}" r="3.8" fill="var(--accent)"><title>b${r.block}→b${r.block + 1}: Core16 E=${r.e_core16_proc} (cos=${r.core16_path_cos}), Res368 E=${r.e_res368}</title></circle>`;
+      s += `<circle cx="${xOf(i)}" cy="${yOf(r.e_core16_proc)}" r="3.6" fill="var(--accent)"><title>b${r.block}→b${r.block + 1}: Core16 E=${r.e_core16_proc} (cos=${r.core16_path_cos}), Res368 E=${r.e_res368}</title></circle>`;
       s += `<text x="${xOf(i)}" y="${H - padB + 17}" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">b${i}&rarr;${i + 1}</text>`;
     });
-    s += `<text x="${padL + pW / 2}" y="${H - 18}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Transformer Layer Transition (&ell; &rarr; &ell;+1 across all 12 blocks)</text>`;
-    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.6" text-anchor="middle" fill="var(--muted)">Blue: Core-16 Procrustes &middot; Emerald: Core-16 Ridge &middot; Dashed Terracotta: Residual-368 &middot; Dotted Grey: Random Null</text>`;
-    s += `<text transform="translate(16, ${padT + pH / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Commutation Error E_&ell; (0=exact)</text>`;
-    panes.comm.innerHTML = `
-      <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:12px;">
-        <strong>Block-to-Block Computational Commutation (H12.3 Supported):</strong> Inside the 16-D semantic core, True LeJEPA and MoCo-v3 commute closely across all 11 transitions (path cosine <span class="num">0.88–0.99</span>, discrepancy <span class="num">0.02–0.28</span>), while their 368-D residuals diverge (<span class="num">0.26–0.99</span>).
-      </div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
-    `;
+    s += `<text x="${padL + pW / 2}" y="${H - 7}" font-size="10.8" font-weight="500" text-anchor="middle" fill="var(--muted)">Transformer block transition (&ell; &rarr; &ell;+1)</text>`;
+    s += `<text transform="translate(15, ${padT + pH / 2}) rotate(-90)" font-size="10.5" font-weight="500" text-anchor="middle" fill="var(--muted)">Commutation discrepancy (0 = exact)</text>`;
+    panes.comm.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>`;
   }
 
-  // 2. Displaced Galaxy Visual Bars
+  // 2. Displaced Galaxy Visual Attention Footprint + Bars
   const dRows = [
-    { name: 'MoCo-v3 (Contrastive)', alpha: 0.531, shiftR: 0.845, rotR: 0.738, col: 'var(--emerald)' },
-    { name: 'True LeJEPA (Multi-View + SIGReg)', alpha: 0.100, shiftR: 0.118, rotR: 0.976, col: 'var(--warm)' },
-    { name: 'No-SIGReg Control (β = 0)', alpha: 0.007, shiftR: 0.653, rotR: 0.768, col: 'var(--muted)' },
+    { name: 'MoCo-v3 (random spatial crops)', alpha: 0.531, shiftR: 0.845, rotR: 0.738, col: 'var(--emerald)' },
+    { name: 'LeJEPA (fixed-grid token crops)', alpha: 0.100, shiftR: 0.118, rotR: 0.976, col: 'var(--warm)' },
+    { name: 'No-SIGReg control', alpha: 0.007, shiftR: 0.653, rotR: 0.768, col: 'var(--muted)' },
   ];
   panes.displaced.innerHTML = `
-    <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:16px;">
-      <strong>Displaced Galaxy Falsification (H12.5):</strong> Shifting galaxies off-centre by +32 px reveals that True LeJEPA's 98% central attention relies ~90% on a <strong>centre-position prior</strong> (<span class="num">&alpha; = 0.100</span>, shifted prediction <span class="num">r = 0.118</span>), whereas MoCo-v3 tracks the displaced galaxy <strong>5.3&times; better</strong> (<span class="num">&alpha; = 0.531</span>, <span class="num">r = 0.845</span>).
-    </div>
-    <div style="display:grid;gap:14px;">
-      ${dRows
-        .map(
-          (r) => `
-        <div style="background:var(--surface);padding:14px 16px;border-radius:9px;">
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
-            <strong>${r.name}</strong>
-            <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">Object-tracking &alpha; = <strong style="color:var(--ink);">${r.alpha.toFixed(3)}</strong> &middot; +32px r = ${r.shiftR.toFixed(3)} &middot; 90&deg; rot r = ${r.rotR.toFixed(3)}</span>
-          </div>
-          <div style="height:10px;background:var(--stage);border-radius:5px;overflow:hidden;">
-            <div style="width:${Math.max(2, r.alpha * 100).toFixed(1)}%;height:100%;background:${r.col};border-radius:5px;"></div>
-          </div>
-        </div>`
-        )
-        .join('')}
+    <div class="ap-grid" style="display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center;">
+      <svg viewBox="0 0 240 140" style="width:100%;height:auto;display:block;">
+        <rect x="6" y="10" width="102" height="102" rx="8" fill="#11141c"/>
+        <ellipse cx="57" cy="61" rx="26" ry="9" transform="rotate(-28 57 61)" fill="#efe4c8"/>
+        <rect x="33" y="37" width="48" height="48" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="57" y="128" font-size="10" text-anchor="middle" fill="var(--muted)">Centred (128, 128)</text>
+
+        <rect x="130" y="10" width="102" height="102" rx="8" fill="#11141c"/>
+        <ellipse cx="201" cy="82" rx="26" ry="9" transform="rotate(-28 201 82)" fill="#efe4c8"/>
+        <rect x="157" y="37" width="48" height="48" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <circle cx="201" cy="82" r="18" fill="none" stroke="#34d399" stroke-width="1.8"/>
+        <text x="181" y="128" font-size="10" text-anchor="middle" fill="var(--muted)">Shifted +32 px</text>
+      </svg>
+
+      <div style="display:grid;gap:12px;">
+        ${dRows
+          .map(
+            (r) => `
+          <div style="padding:8px 0;border-bottom:1px solid var(--line);">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;margin-bottom:6px;">
+              <strong>${r.name}</strong>
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">tracking &alpha; = <strong style="color:var(--ink);">${r.alpha.toFixed(3)}</strong> &middot; +32px <em>r</em> = <strong style="color:var(--ink);">${r.shiftR.toFixed(3)}</strong> &middot; 90&deg; rot <em>r</em> = ${r.rotR.toFixed(3)}</span>
+            </div>
+            <div style="height:8px;background:var(--stage);border-radius:4px;overflow:hidden;">
+              <div style="width:${Math.max(2, r.shiftR * 100).toFixed(1)}%;height:100%;background:${r.col};border-radius:4px;"></div>
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
     </div>
   `;
 
-  // 3. Visual SVG 6x6 Cross-Layer Transplantation Atlas
+  // 3. 6x6 Cross-Layer Transplantation Atlas
   if (hasAtlas) {
     const atl = p12a.p12_1_cross_layer_atlas;
     let dirKey = 'c4_lejepa_d4_to_c2_moco_d4';
@@ -131,14 +165,14 @@ export function mountPhase12(container, p12a, p12b) {
             <button class="seg-btn" data-ad="c2_moco_d4_to_c4_lejepa_d4">MoCo-v3 &rarr; LeJEPA</button>
           </div>
           <div class="seg-group" id="atlConSeg">
-            <button class="seg-btn active" data-ac="edge_on">Edge-On</button>
-            <button class="seg-btn" data-ac="round">Round</button>
+            <button class="seg-btn active" data-ac="edge_on">Disc tilt</button>
+            <button class="seg-btn" data-ac="round">Roundness</button>
           </div>
         </div>
-        <div id="atlReadout" style="font-size:12.5px;font-family:var(--mono);color:var(--muted);"></div>
+        <div id="atlReadout" style="font-size:12px;font-family:var(--mono);color:var(--muted);"></div>
       </div>
       <div style="display:flex;justify-content:center;">
-        <svg id="atlSvg" viewBox="0 0 460 310" style="width:100%;max-width:480px;height:auto;"></svg>
+        <svg id="atlSvg" viewBox="0 0 460 308" style="width:100%;max-width:480px;height:auto;"></svg>
       </div>
     `;
     const atlSvg = panes.atlas.querySelector('#atlSvg');
@@ -146,14 +180,14 @@ export function mountPhase12(container, p12a, p12b) {
     function drawAtl() {
       const cellObj = atl[dirKey][conKey];
       const ls = cellObj.grid_layers;
-      atlRead.textContent = `Peak b${cellObj.best_pair[0]}→b${cellObj.best_pair[1]}: ${Math.round(cellObj.best_gap_frac * 100)}% gap bridged`;
+      atlRead.textContent = `Peak b${cellObj.best_pair[0]} → b${cellObj.best_pair[1]}: ${Math.round(cellObj.best_gap_frac * 100)}% gap bridged`;
       const cs = 42,
         ox = 95,
-        oy = 32;
-      let s = `<text x="${ox + 3 * cs}" y="15" font-size="11" text-anchor="middle" fill="var(--muted)" font-weight="600">Recipient Layer</text>`;
+        oy = 30;
+      let s = `<text x="${ox + 3 * cs}" y="15" font-size="11" text-anchor="middle" fill="var(--muted)" font-weight="600">Recipient block</text>`;
       ls.forEach((l, i) => {
-        s += `<text x="${ox - 10}" y="${oy + i * cs + 25}" font-size="11.5" text-anchor="end" fill="var(--ink)" font-weight="500">Src b${l}</text>`;
-        s += `<text x="${ox + i * cs + 21}" y="${oy + 6 * cs + 18}" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="500">b${l}</text>`;
+        s += `<text x="${ox - 10}" y="${oy + i * cs + 25}" font-size="11" text-anchor="end" fill="var(--ink)" font-weight="500">Donor b${l}</text>`;
+        s += `<text x="${ox + i * cs + 21}" y="${oy + 6 * cs + 18}" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="500">b${l}</text>`;
       });
       cellObj.mat_gap_frac.forEach((row, ri) => {
         row.forEach((v, ci) => {
@@ -194,59 +228,60 @@ export function mountPhase12(container, p12a, p12b) {
       ml = a.MoCo_to_LeJEPA;
     const W = 780,
       H = 264,
-      padL = 66,
+      padL = 58,
       padR = 24,
-      padT = 20,
-      padB = 50;
+      padT = 30,
+      padB = 46;
     const pW = W - padL - padR,
       pH = H - padT - padB;
     const xOf = (al) => padL + ((al + 2) / 10) * pW;
     const yOf = (v) => padT + (1 - (v + 0.5) / 2.2) * pH;
     let s = '';
+    s += `<line x1="${padL}" y1="13" x2="${padL + 20}" y2="13" stroke="var(--accent)" stroke-width="2.8"/><text x="${padL + 26}" y="16.5" font-size="10" fill="var(--muted)">LeJEPA &rarr; MoCo-v3</text>`;
+    s += `<line x1="${padL + 165}" y1="13" x2="${padL + 185}" y2="13" stroke="var(--warm)" stroke-width="2.3" stroke-dasharray="5,3"/><text x="${padL + 191}" y="16.5" font-size="10" fill="var(--muted)">MoCo-v3 &rarr; LeJEPA (7&times; smaller token amplitude)</text>`;
     [0, 0.5, 1.0, 1.5].forEach((v) => {
-      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="${v === 0 ? 'none' : '3,3'}"/>`;
-      s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${Math.round(v * 100)}%</text>`;
+      s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line)" stroke-dasharray="${v === 0 ? 'none' : '3,3'}"/>`;
+      s += `<text x="${padL - 8}" y="${yOf(v) + 4}" font-size="10.5" text-anchor="end" fill="var(--muted)">${Math.round(v * 100)}%</text>`;
     });
     const mk = (arr) => arr.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.alpha).toFixed(1)},${yOf(r.gap_frac).toFixed(1)}`).join(' ');
-    s += `<path d="${mk(lm.strength_sweep)}" fill="none" stroke="var(--accent)" stroke-width="3.2"/>`;
-    s += `<path d="${mk(ml.strength_sweep)}" fill="none" stroke="var(--warm)" stroke-width="2.6" stroke-dasharray="5,3"/>`;
-    [-2, 0, 1, 2, 4, 8].forEach((al) => (s += `<text x="${xOf(al)}" y="${H - padB + 17}" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">&alpha;=${al}</text>`));
-    s += `<text x="${padL + pW / 2}" y="${H - 18}" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--ink)">X-Axis: Transplanted Concept Multiplier &alpha; (injected at Block 6)</text>`;
-    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.6" text-anchor="middle" fill="var(--muted)">Solid Blue: LeJEPA &rarr; MoCo-v3 &middot; Dashed Terracotta: MoCo-v3 &rarr; LeJEPA</text>`;
-    s += `<text transform="translate(16, ${padT + pH / 2}) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Y: Donor–Recipient Gap Bridged (%)</text>`;
-    panes.asym.innerHTML = `
-      <div style="font-size:13.5px;color:var(--ink-body);margin-bottom:12px;">
-        <strong>Asymmetry Explained (H12.2):</strong> Both directions survive propagation to Block 10 identically (<span class="num">1.16&times;</span> vs <span class="num">1.17&times;</span>), ruling out nonlinear suppression. Instead, MoCo's mid-layer token concept delta is <strong>7.0&times; smaller</strong> (<span class="num">0.021</span> vs <span class="num">0.146</span>) and fails to align with LeJEPA's downstream readout even at <span class="num">&alpha; = 4–8</span>.
-      </div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
-    `;
+    s += `<path d="${mk(lm.strength_sweep)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    s += `<path d="${mk(ml.strength_sweep)}" fill="none" stroke="var(--warm)" stroke-width="2.4" stroke-dasharray="5,3"/>`;
+    [-2, 0, 1, 2, 4, 8].forEach((al) => (s += `<text x="${xOf(al)}" y="${H - padB + 17}" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">&alpha;=${al}</text>`));
+    s += `<text x="${padL + pW / 2}" y="${H - 7}" font-size="10.8" font-weight="500" text-anchor="middle" fill="var(--muted)">Injected concept multiplier &alpha; at Block 6</text>`;
+    s += `<text transform="translate(15, ${padT + pH / 2}) rotate(-90)" font-size="10.5" font-weight="500" text-anchor="middle" fill="var(--muted)">Donor&ndash;recipient gap bridged</text>`;
+    panes.asym.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>`;
   }
 
-  // 5. Visual Verdict Cards (no clunky spreadsheet!)
+  // 5. Clean Human Hypothesis Summary Cards (zero H12.x notebook codes!)
   const verdicts = [
-    ['H12.1', 'Non-identical functional layer depths', 'v-sup', 'Supported', 'Off-diagonal peak (LeJEPA b7 → MoCo b10 bridges 173% of gap on round vs 77% diagonal mean).'],
-    ['H12.2', 'Asymmetry arises from identifiable mechanisms', 'v-sup', 'Supported', '7.0× smaller MoCo token-delta norm (0.021 vs 0.146) + readout misalignment despite identical 1.17× survival.'],
-    ['H12.3', 'Equivalent block-to-block Core-16 transformations', 'v-sup', 'Supported', 'Core-16 commutation path cosine 0.88–0.99 (E = 0.02–0.28) vs Random Null 1.29–2.43 and Res-368 0.26–0.99.'],
-    ['H12.4', 'Causal computation compresses with depth', 'v-par', 'Model-Specific', 'Supported in LeJEPA (d_causal 48 → 24 → 16), opposite in MoCo-v3 (expands 16 → 128).'],
-    ['H12.5', 'Attention tracks objects rather than centre prior', 'v-fal', 'Falsified (LeJEPA)', 'LeJEPA α = 0.100 (+32px shift r = 0.118) uses a centre shortcut; MoCo-v3 tracks objects 5.3× better (α = 0.531).'],
-    ['H12.8', 'Subspaces are stabler than individual neurons', 'v-sup', 'Supported', '16D subspace overlap reaches 0.957 by epoch 2.0 vs 77.3% exact neuron job retention (0.630 vs 33.3% at ep 0.5).'],
-    ['H12.9', 'Native neuron cleanliness predicted by geometry', 'v-sup', 'Supported', 'Across all 9 models, Haar-random geometry predicts native cleanliness at r = 0.9982 (MAE = 1.17%).'],
+    ['Core-16 commutation', 'v-sup', 'Supported', 'Block-to-block Core-16 path cosine reaches 0.88–0.99 (discrepancy 0.02–0.28 vs. 1.29–2.43 random null).'],
+    ['Layer depth alignment', 'v-sup', 'Supported', 'Functional correspondence peaks slightly off-diagonal (LeJEPA Block 7 → MoCo-v3 Block 10 bridges 173% of gap on roundness).'],
+    ['Transplant amplitude gap', 'v-sup', 'Supported', 'MoCo-v3 writes mid-layer token concept updates at 7× lower amplitude (0.021 vs. 0.146), explaining one-way asymmetry.'],
+    ['Depth compression', 'v-par', 'Objective-specific', 'LeJEPA compresses causal dimensionality with depth (48 → 24 → 16), whereas contrastive MoCo-v3 expands residual instance fingerprints.'],
+    ['Off-centre object tracking', 'v-fal', 'Falsified on raw LeJEPA', 'Shifting stamps +32 px drops LeJEPA correlation to r = 0.12 due to fixed-grid coordinate tags — pinpointed and repaired in Chapter 9.'],
+    ['Subspace vs. neuron stability', 'v-sup', 'Supported', 'The 16-D subspace locks in by Epoch 2.0 (0.957 overlap) while individual neuron coordinate assignments continue rotating.'],
   ];
   panes.verdicts.innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
       ${verdicts
         .map(
-          ([id, title, cls, lbl, desc]) => `
-        <div style="background:var(--surface);padding:14px 16px;border-radius:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:13px;font-family:var(--mono);">${id}</strong>
+          ([title, cls, lbl, desc]) => `
+        <div style="padding:12px 14px;border:1px solid var(--line);border-radius:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+            <strong style="font-size:13px;color:var(--ink);">${title}</strong>
             <span class="verdict ${cls}">${lbl}</span>
           </div>
-          <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">${title}</div>
-          <div style="font-size:12px;color:var(--muted);line-height:1.5;">${desc}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.52;">${desc}</div>
         </div>`
         )
         .join('')}
     </div>
   `;
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'p12' && action === 'tab') setTab(arg);
+  });
+
+  updateTakeaway();
 }

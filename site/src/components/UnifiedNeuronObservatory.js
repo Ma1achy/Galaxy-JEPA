@@ -16,6 +16,7 @@
  */
 
 import { decodeAlmagestBinary } from './AlmagestPlateStudio.js';
+import { openGalaxySpecimenModal } from './GalaxySpecimenModal.js';
 
 const WEDGE_PALETTE = [
   '#8c2d19', // 0: Bullseye primary physical prototype (deep brick)
@@ -225,7 +226,8 @@ function polarArcPath(r, a1, a2) {
   const x2 = r * Math.cos(a2),
     y2 = -r * Math.sin(a2);
   const large = Math.abs(a2 - a1) > Math.PI ? 1 : 0;
-  return `M ${x1.toFixed(3)} ${y1.toFixed(3)} A ${r} ${r} 0 ${large} 0 ${x2.toFixed(3)} ${y2.toFixed(3)}`;
+  // Clockwise on screen (a2 < a1 with y = -r*sin(a)) requires sweep-flag = 1
+  return `M ${x1.toFixed(3)} ${y1.toFixed(3)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(3)} ${y2.toFixed(3)}`;
 }
 
 export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBuf, plateMeta, plateBinBuf, deep384Data) {
@@ -352,7 +354,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
 
   const TOURS = [
     {
-      label: '1. True LeJEPA Edge-On Spindle Unit (#19 · ViT-S/16)',
+      label: 'Edge-on needle (#19 · LeJEPA)',
       apply: () => {
         selMi = 0;
         selNid = 19;
@@ -361,10 +363,10 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         wheelMode = 'geom';
       },
       explain:
-        '<strong>Guided Tour 1 — Self-Supervised Geometric Continuity:</strong> Neuron #19 in True LeJEPA (384-D ViT-S/16) concentrates its receptive field on central galaxy patches, peaks on razor-thin edge-on needles (<code>b/a &lt; 0.26</code>, Geom AUC 0.910), and generalises smoothly outward across the radial wheel to inclined spindles and mild continuum ovals — leaving <strong>&lt;1.5% unresolved noise</strong> without needing any Sparse Autoencoder.',
+        'Neuron #19 in LeJEPA concentrates its receptive field on central starlight patches, peaks on razor-thin edge-on needles, and broadens smoothly outward across tilted ovals with under 1% unresolved noise.',
     },
     {
-      label: '2. Supervised Zoobot ConvNeXt-S Stellar Bar Unit (4-Stage 3D Pyramid)',
+      label: 'Stellar bar pyramid (Zoobot ConvNeXt)',
       apply: () => {
         selMi = 5;
         selNid = findBestNeuron(5, 7);
@@ -373,10 +375,10 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         wheelMode = 'geom';
       },
       explain:
-        '<strong>Guided Tour 2 — Hierarchical ConvNeXt Pyramid (768-D):</strong> Notice how the 3D architecture on the left morphs from a uniform 12-block ViT stack into a <strong>4-stage spatial-channel pyramid</strong> (shrinking from 64&times;64 to 8&times;8 spatially while expanding to 768 channels). Because Zoobot was trained on citizen-science bar labels, single native neurons isolate face-on stellar bars directly.',
+        'Zoobot ConvNeXt-Small transforms the 3-D view into a four-stage spatial-channel pyramid (64×64 down to 8×8, expanding to 768 channels), isolating face-on stellar bars directly.',
     },
     {
-      label: '3. Zoobot MaxViT-S Hybrid Conv+Attention Unit (768-D)',
+      label: 'Hybrid spiral arm unit (Zoobot MaxViT)',
       apply: () => {
         selMi = 7;
         selNid = findBestNeuron(7, 8);
@@ -385,10 +387,10 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         wheelMode = 'geom';
       },
       explain:
-        '<strong>Guided Tour 3 — Multi-Axis Hybrid Vision Transformer (768-D):</strong> MaxViT-S interleaves MBConv blocks with local window attention and global grid attention across four pyramid stages. Clicking any neuron on its 24&times;32 output slab reveals both its spatial receptive heatmap and its top-6 positive and negative SDSS galaxies.',
+        'MaxViT-Small interleaves depthwise convolutions with window and grid attention across four stages, pairing spiral-arm patches with clean bipolar selectivity.',
     },
     {
-      label: '4. Terrestrial DINOv2 ViT-S/14 vs. Pixel-Reconstructing MAE',
+      label: 'Terrestrial DINOv2 transfer',
       apply: () => {
         selMi = 8;
         selNid = findBestNeuron(8, 0);
@@ -397,10 +399,10 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         wheelMode = 'geom';
       },
       explain:
-        '<strong>Guided Tour 4 — Terrestrial Transfer vs. Sky Noise:</strong> DINOv2 (trained exclusively on 142M everyday photographs, zero telescopes!) still transfers clean elongation and colour detectors onto SDSS galaxies. Now click <strong>MAE</strong> in the model bar below to see how raw pixel reconstruction dilutes individual neurons with background sky variance.',
+        'Trained solely on 142 million everyday photographs, Meta’s DINOv2 still transfers clean elongation and optical colour detectors onto telescope images.',
     },
     {
-      label: '5. Why Human Labels Created an Artificial "Floor" (Toggle Wheel View!)',
+      label: 'Human votes vs. FITS pixel geometry (#207)',
       apply: () => {
         selMi = 0;
         selNid = 207;
@@ -409,136 +411,150 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         wheelMode = 'gz2';
       },
       explain:
-        '<strong>Guided Tour 5 — Reclassifying the Former "Floor":</strong> Below, the radial wheel is set to <em>Naive Human Galaxy Zoo Labels</em>, which leaves a large grey "Ambiguous / Mixed" wedge. Now click <strong>Resolved Physical + Pixel Geometry</strong> on the wheel header: those exact same galaxies reclassify into <em>Isotropic round cores</em>, <em>Mild continuum ovals</em>, <em>Inner pixel bars</em>, and <em>Two-source companion dipoles</em>!',
+        'Under coarse human Galaxy Zoo labels, hollow grey dots appear to form an ambiguous floor. Toggle the wheel to Resolved Physical + Pixel Geometry to watch 99.1% of them fill in as round cores, inner pixel bars, and two-source dipoles.',
     },
   ];
 
   const FAMILIES = [
-    ['SSL ViT (384-D)', [0, 1, 2, 3, 4]],
-    ['Supervised Astro (640–768-D)', [5, 6, 7]],
-    ['Natural Image (384-D)', [8]],
+    ['SSL ViT', [0, 1, 2, 3, 4]],
+    ['Supervised', [5, 6, 7]],
+    ['Terrestrial', [8]],
   ];
 
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Unified All-9-Model 3D Architecture, Receptive-Field, Exemplar &amp; Radial Firing Observatory</h3>
+          <h3 class="fig-title" id="unoMainTitle">Five neurons in LeJEPA</h3>
           <p class="fig-sub">
-            Explore every single output neuron across all nine encoders (<strong>4,480 neurons &times; 1,024 held-out SDSS FITS galaxies</strong>). Click any model, click any neuron dot directly on the <strong>3D network's output slab</strong> (or filter/step below), and inspect its 3D pathway, spatial receptive field, maximally activating real galaxies, and resolved radial firing wheel in unison.
+            Every strong firing across 1,024 held-out galaxies (4,480 output neurons across nine encoders). The centre is each neuron&rsquo;s maximum, concentric rings mark fractions of it, and colour shows physical geometry. Click any of the five showcase wheels &mdash; or any neuron dot on the 3-D output layer &mdash; to inspect it.
           </p>
         </div>
+        <div id="unoModelBar" style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;"></div>
       </div>
 
-      <!-- Guided Discovery Tours with Full Plain-English Explanation Box -->
-      <div style="margin-bottom:12px;">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Guided tours:</span>
-          ${TOURS.map((t, ti) => `<button class="chip uno-tour ${ti === 0 ? 'active' : ''}" data-ti="${ti}" style="font-size:11.5px;padding:4px 10px;">${t.label}</button>`).join('')}
-        </div>
-        <div id="unoTourNote" style="padding:10px 14px;border-radius:8px;background:var(--accent-bg);border-left:3px solid var(--accent);font-size:12.5px;line-height:1.55;color:var(--ink-body);"></div>
-      </div>
+      <!-- GOODFIRE SIGNATURE: Unboxed 5-Neuron Radial Small-Multiples Strip -->
+      <div class="gf-5strip" id="unoFiveStrip"></div>
 
-      <!-- All-9-Model Switcher Bar -->
-      <div id="unoModelBar" style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:11px 14px;background:var(--stage);border-radius:10px;margin-bottom:12px;"></div>
-
-      <!-- Neuron Navigation Bar: Curated Landmarks + Primitive Filter + Direct ID Stepper -->
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:9px;">
-        <div id="unoShowcaseChips" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <select id="unoPrimFilter" style="font-family:var(--sans);font-size:12px;padding:5px 8px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);max-width:235px;">
-            <option value="all">Filter by detected shape (All)</option>
-            ${PRIMS.map((p, pi) => `<option value="${pi}">${p}</option>`).join('')}
-            <option value="star">★ Star-Hijacked Units Only</option>
-          </select>
-          <button id="unoPrevN" class="chip" style="padding:4px 9px;" title="Previous matching neuron">&larr;</button>
-          <label style="font-size:12px;font-family:var(--mono);color:var(--ink);">
-            Neuron #<input id="unoNidInput" type="number" min="0" max="383" value="19" style="width:62px;font-family:var(--mono);font-size:12px;padding:4px 6px;margin-left:3px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);" />
-            <span id="unoDimMax" style="color:var(--muted);">/ 383</span>
-          </label>
-          <button id="unoNextN" class="chip" style="padding:4px 9px;" title="Next matching neuron">&rarr;</button>
-          <button id="unoFlipPole" class="chip" style="padding:4px 10px;font-size:11.5px;">Flip Pole (+ &harr; &minus;)</button>
-        </div>
-      </div>
-
-      <!-- STAGE 1: 3D Architecture & Pathway Canvas (Left) + Receptive Field & Functional Identity Card (Right) -->
-      <div style="display:grid;grid-template-columns:1.28fr 0.72fr;gap:18px;align-items:stretch;margin-bottom:18px;" class="ap-grid">
-        <div style="position:relative;display:flex;flex-direction:column;">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#171b24;color:#e2e8f0;border-radius:11px 11px 0 0;font-size:11.5px;">
-            <span id="unoArchBadge" style="font-weight:600;color:#9ec5fe;"></span>
-            <button id="unoResetCam" style="background:rgba(255,255,255,0.1);color:#e2e8f0;border:1px solid rgba(255,255,255,0.18);border-radius:5px;padding:2px 8px;font-size:11px;cursor:pointer;">Reset 3D View</button>
-          </div>
-          <canvas id="uno3dCanvas" width="760" height="440" style="width:100%;height:auto;background:#11141c;cursor:grab;display:block;border-radius:0 0 11px 11px;"></canvas>
-          <div style="position:absolute;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:11px;color:rgba(226,232,240,0.72);pointer-events:none;">
-            <span>Drag to orbit 3D architecture &middot; Click any stage slab or any output neuron dot on the right</span>
-            <span><span style="color:#57c993;">&bull;</span> Clean unit &nbsp;<span style="color:#f06e5f;">&bull;</span> Star-hijacked &nbsp;<span style="color:#ff9b54;">&bull;</span> Selected</span>
-          </div>
-        </div>
-
-        <div id="unoIdentityCard" class="stage-panel" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;"></div>
-      </div>
-
-      <!-- STAGE 2: Maximally Activating (+ Pole) & Opposing (- Pole) Real SDSS Galaxies -->
-      <div class="stage-panel" style="padding:16px 18px;margin-bottom:18px;">
+      <!-- LIVE RADIAL FIRING WHEEL STAGE (Directly visible above the fold of the observatory!) -->
+      <div style="margin-bottom:28px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
-            <strong style="font-size:14px;color:var(--ink);" id="unoExTitle">Maximally Activating &amp; Opposing Real SDSS Galaxies</strong>
-            <div style="font-size:12px;color:var(--muted);">Real held-out SDSS DR7 gri cutouts ranked directly by this neuron's activation. Click any galaxy card to inspect its FITS pixel forensics on the radial wheel below.</div>
+            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+              <h4 style="margin:0;font-family:var(--serif);font-size:21px;font-weight:500;color:var(--ink);" id="unoWheelTitle">Edge-on needle neuron</h4>
+              <span id="unoWheelMeta" style="font-size:12.5px;color:var(--muted);">LeJEPA &middot; neuron 19</span>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button id="unoToggleRf" class="chip active" style="font-size:11.5px;padding:4px 10px;">Receptive Heatmap: ON</button>
-            <button id="unoToggleStarFilter" class="chip active" style="font-size:11.5px;padding:4px 10px;">Clean Galaxies (Star-Filtered)</button>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;" class="ap-grid">
-          <div>
-            <div id="unoPosHeader" style="font-size:12px;font-weight:700;color:#8c2d19;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;"></div>
-            <div id="unoPosGrid" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:8px;"></div>
-          </div>
-          <div>
-            <div id="unoNegHeader" style="font-size:12px;font-weight:700;color:#1e4d7b;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;"></div>
-            <div id="unoNegGrid" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:8px;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STAGE 3: Live Dynamic Goodfire Radial Firing-Spectrum Wheel (Resolved Physical+Pixel Geometry vs Human GZ2) -->
-      <div class="stage-panel" style="padding:18px 20px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-          <div style="max-width:650px;">
-            <h4 style="margin:0 0 4px 0;font-family:var(--serif);font-size:18px;color:var(--ink);" id="unoWheelTitle">Live Radial Firing-Spectrum Map (100% Bullseye &rarr; 5% Ring)</h4>
-            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;">
-              Every dot is a real held-out galaxy firing this neuron above 5% of its maximum (centre = 100% max; concentric rings = 50%, 20%, 10%, 5%). Former grey "floor" firings are classified directly into their discovered <strong>FITS-pixel &amp; continuum geometric categories</strong> (inner pixel bars, two-source companion dipoles, mild continuum ovals). Toggle right to compare against coarse human Galaxy Zoo labels.
-            </p>
-          </div>
-          <div class="seg-group">
-            <button class="seg-btn active" data-wmode="geom">Resolved Physical + Pixel Geometry</button>
-            <button class="seg-btn" data-wmode="gz2">Compare: Human Galaxy Zoo Labels</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="seg-group">
+              <button class="seg-btn active" data-wmode="geom">color by pixel geometry</button>
+              <button class="seg-btn" data-wmode="gz2">color by human votes</button>
+            </div>
+            <button class="chip" id="unoOpenFullMap" style="font-size:11.5px;">Open full map &nearr;</button>
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1.22fr 0.78fr;gap:20px;align-items:start;" class="ap-grid">
+        <div style="display:grid;grid-template-columns:1.18fr 0.82fr;gap:24px;align-items:start;" class="ap-grid">
           <div>
-            <svg id="unoWheelSvg" viewBox="-1.68 -1.30 3.36 2.60" style="width:100%;height:auto;display:block;margin:0 auto;"></svg>
-            <div id="unoWheelPills" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;"></div>
+            <svg id="unoWheelSvg" viewBox="-1.68 -1.28 3.36 2.56" style="width:100%;height:auto;display:block;margin:0 auto;"></svg>
+            <div style="text-align:right;font-size:11.5px;color:var(--muted);margin-top:4px;">
+              Hover a dot to inspect its galaxy &amp; FITS pixels &middot; hollow dots are unresolved by GZ2 &middot; click a label to isolate
+            </div>
+            <div id="unoWheelPills" style="display:none;"></div>
           </div>
 
           <div>
             <div class="hover-galaxy-box" id="unoHoverGalaxy" style="margin-bottom:14px;"></div>
 
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-              <strong style="font-size:12.5px;color:var(--ink);">Recursive Generalisation Across Rings (100% &rarr; &lt;5%)</strong>
-              <span style="font-size:11px;color:var(--muted);">Shannon entropy</span>
+              <strong style="font-size:12.5px;color:var(--ink);">Broadening from centre to rim</strong>
+              <span style="font-size:11px;color:var(--muted);">spread (bits)</span>
             </div>
             <div id="unoSpectrumBars"></div>
-            <div id="unoWheelSummaryBox" style="margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--ink-body);"></div>
+            <div id="unoWheelSummaryBox" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.56;color:var(--muted);"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- COMPACT NEURON NAVIGATION & 3D ARCHITECTURE PATHWAY -->
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+        <div id="unoShowcaseChips" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <select id="unoPrimFilter" class="chip" style="font-size:11.5px;padding:4.5px 26px 4.5px 10px;">
+            <option value="all">All detected shapes</option>
+            ${PRIMS.map((p, pi) => `<option value="${pi}">${p.split('(')[0].trim()}</option>`).join('')}
+            <option value="star">Star-hijacked units</option>
+          </select>
+          <button id="unoPrevN" class="step-circle-btn" title="Previous matching neuron">&lsaquo;</button>
+          <label style="font-size:12px;font-family:var(--mono);color:var(--ink);">
+            #<input id="unoNidInput" type="number" min="0" max="383" value="19" style="width:54px;font-family:var(--mono);font-size:12px;padding:3px 5px;margin-left:2px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);" />
+            <span id="unoDimMax" style="color:var(--muted);">/ 383</span>
+          </label>
+          <button id="unoNextN" class="step-circle-btn" title="Next matching neuron">&rsaquo;</button>
+          <button id="unoFlipPole" class="chip" style="padding:4px 10px;font-size:11.5px;">Flip pole (+/&minus;)</button>
+        </div>
+      </div>
+
+      <!-- STAGE 1: 3D Architecture & Pathway Canvas (Self-Contained Dark Card — Zero White Void!) + Receptive Field Card -->
+      <div class="ap-grid" style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:20px;align-items:start;margin-bottom:22px;">
+        <div style="background:#11141c;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 13px;background:#171b24;color:#e2e8f0;font-size:11.5px;">
+            <span id="unoArchBadge" style="font-weight:600;color:#9ec5fe;"></span>
+            <button id="unoResetCam" style="background:rgba(255,255,255,0.09);color:#e2e8f0;border:1px solid rgba(255,255,255,0.18);border-radius:5px;padding:2px 9px;font-size:11px;cursor:pointer;">Reset 3D view</button>
+          </div>
+          <canvas id="uno3dCanvas" width="760" height="445" style="width:100%;height:auto;background:#11141c;cursor:grab;display:block;"></canvas>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 13px;background:#151922;border-top:1px solid rgba(255,255,255,0.06);font-size:11px;color:rgba(226,232,240,0.78);">
+            <span>Drag to orbit &middot; click any layer slab or output neuron dot</span>
+            <span><span style="color:#57c993;">&bull;</span> Clean &nbsp;<span style="color:#f06e5f;">&bull;</span> Star tail &nbsp;<span style="color:#ff9b54;">&bull;</span> Active</span>
+          </div>
+        </div>
+
+        <div id="unoIdentityCard" style="display:flex;flex-direction:column;justify-content:space-between;"></div>
+      </div>
+
+      <!-- STAGE 2: Maximally Activating (+ Pole) & Opposing (- Pole) Real SDSS Galaxies -->
+      <div style="padding-top:14px;border-top:1px solid var(--line);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:14px;color:var(--ink);" id="unoExTitle">Strongest positive &amp; opposing held-out galaxies</strong>
+            <div style="font-size:12px;color:var(--muted);">Click any cutout to inspect its FITS pixel measurements or open it in <em>The Plate</em>.</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="unoToggleRf" class="chip active" style="font-size:11.5px;padding:4px 10px;">Receptive field: ON</button>
+            <button id="unoToggleStarFilter" class="chip active" style="font-size:11.5px;padding:4px 10px;">Star-filtered</button>
+          </div>
+        </div>
+        <div class="ap-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <div id="unoPosHeader" style="font-size:11.5px;font-weight:600;color:#8c2d19;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;"></div>
+            <div id="unoPosGrid" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:8px;"></div>
+          </div>
+          <div>
+            <div id="unoNegHeader" style="font-size:11.5px;font-weight:600;color:#1e4d7b;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;"></div>
+            <div id="unoNegGrid" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GOODFIRE SIGNATURE: Dynamic Serif Takeaway + Quiet Story Stepper -->
+      <div class="fig-takeaway" id="unoTakeaway"></div>
+      <div class="fig-footer-bar">
+        <span id="unoTourNote" style="max-width:680px;line-height:1.45;"></span>
+        <div class="stepper-wrap">
+          <span style="color:var(--muted);">Guided neurons</span>
+          <button class="step-circle-btn" id="unoTourPrev" aria-label="Previous tour">&lsaquo;</button>
+          <span id="unoTourCounter" style="font-family:var(--mono);font-size:11.5px;color:var(--ink);">1 / ${TOURS.length}</span>
+          <button class="step-circle-btn" id="unoTourNext" aria-label="Next tour">&rsaquo;</button>
         </div>
       </div>
     </div>
   `;
 
+  const mainTitle = container.querySelector('#unoMainTitle');
+  const fiveStrip = container.querySelector('#unoFiveStrip');
   const tourNote = container.querySelector('#unoTourNote');
+  const tourCounter = container.querySelector('#unoTourCounter');
+  const takeawayEl = container.querySelector('#unoTakeaway');
   const modelBar = container.querySelector('#unoModelBar');
   const showChips = container.querySelector('#unoShowcaseChips');
   const primSel = container.querySelector('#unoPrimFilter');
@@ -553,13 +569,17 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
   const posGrid = container.querySelector('#unoPosGrid');
   const negGrid = container.querySelector('#unoNegGrid');
   const wheelTitle = container.querySelector('#unoWheelTitle');
+  const wheelMeta = container.querySelector('#unoWheelMeta');
   const wheelSvg = container.querySelector('#unoWheelSvg');
-  const wheelPills = container.querySelector('#unoWheelPills');
   const hoverBox = container.querySelector('#unoHoverGalaxy');
   const specBars = container.querySelector('#unoSpectrumBars');
   const wheelSumBox = container.querySelector('#unoWheelSummaryBox');
   const btnRf = container.querySelector('#unoToggleRf');
   const btnStar = container.querySelector('#unoToggleStarFilter');
+
+  function cleanModelName(nm) {
+    return String(nm || '').replace(/^True\s+/i, '');
+  }
 
   // Hit testing arrays on 3D canvas
   let neuronHitPts = [];
@@ -586,12 +606,12 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     return list.length ? list : [0];
   }
 
-  function computeLiveNeuronAnalysis() {
-    const m = MODELS[selMi];
-    const nTuple = m.neurons[selNid]; // [primIdx, sign, geomAuc, core16Pct, starHijack, scale, rfHex64]
+  function computeLiveNeuronAnalysis(miArg = selMi, nidArg = selNid, flipArg = poleFlip, modeArg = wheelMode) {
+    const m = MODELS[miArg];
+    const nTuple = m.neurons[nidArg]; // [primIdx, sign, geomAuc, core16Pct, starHijack, scale, rfHex64]
     const [primIdx, baseSign, geomAuc, core16Pct, starHijack, scale, rfHex64] = nTuple;
-    const effSign = baseSign * poleFlip;
-    const rowOff = (m.offset + selNid) * N;
+    const effSign = baseSign * flipArg;
+    const rowOff = (m.offset + nidArg) * N;
 
     // Signed activation vector in sigma units across all 1,024 galaxies
     const zSigned = new Float32Array(N);
@@ -612,7 +632,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     const top6Pos = order.slice(0, 6);
     const top6Neg = order.slice(-6).reverse();
 
-    // Exact live Mann-Whitney ROC AUC across all 20 physical+pixel primitives for this pole!
+    // Exact live Mann-Whitney ROC AUC across all 20 physical+pixel primitives for this pole
     const rankOrder = Array.from({ length: N }, (_, i) => i).sort((a, b) => zSigned[a] - zSigned[b]);
     const ranks = new Float32Array(N);
     for (let r = 0; r < N; r++) ranks[rankOrder[r]] = r;
@@ -633,10 +653,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     const topPosPrims = primScores.slice(0, 7);
     const topNegPrim = primScores[primScores.length - 1];
 
-    // Build neuron-specific 8-wedge Resolved Physical+Pixel Hierarchy:
-    // Top 7 enriched physical+pixel primitives for this pole + Wedge 7 = True Unresolved Low-SNR Noise
     const chosenPrims = topPosPrims.map((x) => x.p);
-    // Ensure high-coverage continuum/pixel wedges (ovals, inner pixel bars, companion dipoles, discs) are represented if needed
     const fallbackContinuum = [5, 6, 3, 2, 10, 17, 18];
     for (const fb of fallbackContinuum) {
       if (!chosenPrims.includes(fb) && chosenPrims.length < 7) chosenPrims.push(fb);
@@ -653,7 +670,6 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
       color: WEDGE_PALETTE[7],
     });
 
-    // Classify every galaxy into its highest-priority matching wedge among the 7 physical/pixel categories
     const galWedge = new Uint8Array(N);
     for (let gi = 0; gi < N; gi++) {
       const mask = B.geom_mask[gi];
@@ -664,16 +680,12 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
           break;
         }
       }
-      // If still unassigned among top-7, check if ANY of the remaining 20 physical/pixel primitives match
-      // and group into the closest morphological sibling wedge so genuinely resolved geometry is never mislabelled noise!
       if (assigned === 7 && mask !== 0) {
-        // Assign to Wedge 6 (secondary physical/colour/scale continuum) if high SNR, else residual
         if (GALS[gi][6] >= 0.22) assigned = 6;
       }
       galWedge[gi] = assigned;
     }
 
-    // Build radial wheel points for all galaxies firing >= 5% of maxPos
     const firing = [];
     const wedgeCounts = new Int32Array(8);
     const gz2Counts = new Int32Array(8);
@@ -688,53 +700,56 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
       }
     }
 
-    // Lay out angular sectors proportional to active mode's category counts (Goodfire polar wheel layout!)
-    const counts = wheelMode === 'geom' ? wedgeCounts : gz2Counts;
+    // Reserve a clean 12-o'clock dot-free angular corridor (0.34 rad ~ 19.5 deg) for ring labels
+    const counts = modeArg === 'geom' ? wedgeCounts : gz2Counts;
     const totalFiring = Math.max(1, firing.length);
     const activeCats = [];
     for (let ci = 0; ci < 8; ci++) {
       if (counts[ci] > 0) activeCats.push(ci);
     }
-    const gapRad = 0.055;
-    const availRad = Math.PI * 2 - gapRad * activeCats.length;
+    const corridorRad = 0.42;
+    const gapRad = 0.048;
+    const availRad = Math.max(0.5, Math.PI * 2 - corridorRad - gapRad * activeCats.length);
+    const rawSpans = activeCats.map((ci) => Math.max(0.10, (counts[ci] / totalFiring) * availRad));
+    const spanScale = availRad / Math.max(1e-6, rawSpans.reduce((a, b) => a + b, 0));
+
     const arcs = [];
     const catSpan = {};
-    let curAng = Math.PI * 0.48; // Start near 12 o'clock clockwise
-    for (const ci of activeCats) {
-      const span = Math.max(0.11, (counts[ci] / totalFiring) * availRad);
+    let curAng = Math.PI * 0.5 - corridorRad * 0.5; // Right edge of 12-o'clock corridor, stepping clockwise
+    activeCats.forEach((ci, idx) => {
+      const span = rawSpans[idx] * spanScale;
       const a1 = curAng;
       const a2 = curAng - span;
       arcs.push({ ci, a1, a2, amid: (a1 + a2) * 0.5, count: counts[ci] });
       catSpan[ci] = [a1, a2];
       curAng = a2 - gapRad;
-    }
+    });
 
-    // Deterministic golden-ratio angular jitter inside each wedge sector
     const catSeen = new Int32Array(8);
     const points = firing.map((f) => {
-      const ci = wheelMode === 'geom' ? f.wi : f.zi;
+      const ci = modeArg === 'geom' ? f.wi : f.zi;
       const [a1, a2] = catSpan[ci] || [0, -0.2];
       const idxInCat = catSeen[ci]++;
       const totInCat = Math.max(1, counts[ci]);
-      // Spread evenly with subtle golden-angle jitter so dots never stack on a single spoke
       const u = clamp01((idxInCat + 0.5) / totInCat + (((f.gi * 2654435761) % 97) / 97 - 0.5) * (0.65 / Math.sqrt(totInCat)));
       const ang = a1 + (a2 - a1) * (0.06 + 0.88 * u);
       const r = f.frac >= 0.999 ? 0.0 : clamp01(Math.log(f.frac) / Math.log(0.05));
+      const hollow = modeArg === 'gz2' ? f.zi === 7 : f.wi === 7;
       return {
         ...f,
         ci,
+        hollow,
         x: r * Math.cos(ang),
         y: r * Math.sin(ang),
       };
     });
 
-    // Compute 5-band Recursive Generalisation Spectrum (50-100%, 20-50%, 10-20%, 5-10%, <5% positive)
     const bandDefs = [
-      ['50–100% (Core)', 0.5, 1.01],
-      ['20–50% (Near)', 0.2, 0.5],
-      ['10–20% (Mid)', 0.1, 0.2],
-      ['5–10% (Broad)', 0.05, 0.1],
-      ['0–5% (Cancel)', 0.0, 0.05],
+      ['50–100%', 0.5, 1.01],
+      ['20–50%', 0.2, 0.5],
+      ['10–20%', 0.1, 0.2],
+      ['5–10%', 0.05, 0.1],
+      ['below 5%', 0.0, 0.05],
     ];
     const spectrum = bandDefs.map(([label, lo, hi]) => {
       const bCounts = new Int32Array(8);
@@ -742,7 +757,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
       for (let gi = 0; gi < N; gi++) {
         const frac = zSigned[gi] / maxPos;
         if (frac > lo && frac <= hi) {
-          const ci = wheelMode === 'geom' ? galWedge[gi] : B.gz2_cls[gi];
+          const ci = modeArg === 'geom' ? galWedge[gi] : B.gz2_cls[gi];
           bCounts[ci]++;
           bTot++;
         }
@@ -824,7 +839,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
 
     const m = ana.m;
     const archSpec = ARCH_STAGES[m.arch] || ARCH_STAGES.vit16;
-    archBadge.textContent = `${m.name} · ${archSpec.badge}`;
+    archBadge.textContent = `${cleanModelName(m.name)} · ${archSpec.badge}`;
 
     const stages = archSpec.stages;
     if (selStage >= stages.length) selStage = Math.max(0, stages.length - 2);
@@ -1049,49 +1064,49 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     const posName = ana.topPosPrims[0]?.name || PRIMS[ana.primIdx];
     const posAuc = (ana.topPosPrims[0]?.auc ?? ana.geomAuc).toFixed(3);
     const negName = ana.topNegPrim?.name || 'Opposing continuum geometry';
+    const mClean = cleanModelName(m.name);
 
-    // Optional controlled synthetic stimulus verification when True LeJEPA is selected
+    // Sign-consistent synthetic stimulus verification when LeJEPA is selected
     let synthLine = '';
     if (m.key === 'c4_lejepa_d4' && deep384Data?.neurons?.[selNid]) {
       const dn = deep384Data.neurons[selNid];
+      const dnSign = typeof dn.sgn === 'number' ? dn.sgn : 1;
       const p0 = dn.prims?.[0];
-      if (p0) {
-        synthLine = `<div style="margin-top:5px;font-size:11.5px;color:var(--accent);"><strong>Synthetic shape-primitive probe:</strong> #1 stimulus = <em>${p0.prim}</em> (<span class="num">&Delta;z = ${p0.dz >= 0 ? '+' : ''}${p0.dz}&sigma;</span>)</div>`;
+      if (p0 && Math.abs(p0.dz) >= 0.85 && ana.effSign === dnSign) {
+        synthLine = `<div style="margin-top:5px;font-size:11.5px;color:var(--accent);"><strong>Synthetic shape probe:</strong> strongest response to <em>${p0.prim}</em> (<span class="num">&Delta;z = ${p0.dz >= 0 ? '+' : ''}${p0.dz}&sigma;</span>)</div>`;
       }
     }
 
     idCard.innerHTML = `
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-          <strong style="font-size:15.5px;color:var(--ink);">${m.name} &middot; Neuron #${selNid} (${ana.effSign > 0 ? '+' : '&minus;'} pole)</strong>
-          <span class="verdict ${ana.starHijack ? 'v-fal' : 'v-sup'}">${ana.starHijack ? '★ Star-Hijack Tail' : 'Clean Galaxy Unit'}</span>
+          <strong style="font-size:15px;color:var(--ink);">${mClean} &middot; Neuron #${selNid} (${ana.effSign > 0 ? '+' : '&minus;'} pole)</strong>
+          <span class="verdict ${ana.starHijack ? 'v-fal' : 'v-sup'}">${ana.starHijack ? 'Star-hijack tail' : 'Clean galaxy unit'}</span>
         </div>
 
-        <div style="font-size:12.5px;line-height:1.52;color:var(--ink-body);margin-bottom:12px;">
-          <strong>What this neuron does:</strong> Fires strongly for <strong style="color:#8c2d19;">${posName.toLowerCase()}</strong> (ROC AUC <span class="num">${posAuc}</span>) and suppresses <strong style="color:#1e4d7b;">${negName.toLowerCase()}</strong>. <strong class="num">${ana.core16Pct}%</strong> of its activation variance lives inside ${m.name}'s 16-D semantic core.
+        <div style="font-size:12.5px;line-height:1.54;color:var(--ink-body);margin-bottom:12px;">
+          Responds to <strong style="color:#8c2d19;">${posName.toLowerCase()}</strong> (AUC <span class="num">${posAuc}</span>) and opposes <strong style="color:#1e4d7b;">${negName.toLowerCase()}</strong>. <strong class="num">${ana.core16Pct}%</strong> of its variance sits inside ${mClean}&rsquo;s 16-D core.
           ${synthLine}
         </div>
 
-        <!-- Spatial Receptive Field overlaid on #1 Maximally Activating Real SDSS Galaxy -->
-        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:10px;border-radius:9px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px;">
-          <div style="position:relative;width:116px;height:116px;border-radius:8px;overflow:hidden;border:2px solid #8c2d19;background:#0c0f16;flex-shrink:0;">
-            <div style="${spriteStyle(top1Gi, 116)}"></div>
+        <div id="unoPeakGalCard" style="cursor:pointer;display:grid;grid-template-columns:114px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:12px;">
+          <div style="position:relative;width:110px;height:110px;border-radius:7px;overflow:hidden;border:1.5px solid #8c2d19;background:#0c0f16;flex-shrink:0;">
+            <div style="${spriteStyle(top1Gi, 110)}"></div>
             <svg viewBox="0 0 160 160" style="position:absolute;inset:0;width:100%;height:100%;">${rfSvgCells}</svg>
           </div>
           <div style="font-size:11.8px;line-height:1.5;">
-            <div style="font-weight:700;color:var(--ink);">Spatial Receptive Field on #1 Peak Galaxy</div>
-            <div style="color:var(--muted);margin-top:2px;">Orange heatmap highlights the exact patch footprint driving Neuron #${selNid} on SDSS <span class="num">${gTop[0]}</span>.</div>
+            <div style="font-weight:600;color:var(--ink);">Receptive field on #1 peak galaxy</div>
+            <div style="color:var(--muted);margin-top:2px;">Orange patches drive Neuron #${selNid} on SDSS <span class="num">&hellip;${String(gTop[0]).slice(-7)}</span>.</div>
             <div style="font-family:var(--mono);font-size:11px;color:var(--ink-body);margin-top:5px;">
-              z = <strong>+${ana.zSigned[top1Gi].toFixed(2)}&sigma;</strong> &middot; b/a=${gTop[5]} &middot; inner b/a=${gTop[7]} &middot; m₂=${gTop[9]}
+              <strong>+${ana.zSigned[top1Gi].toFixed(2)}&sigma;</strong> &middot; b/a ${gTop[5]} &middot; inner ${gTop[7]} &middot; m₂ ${gTop[9]}
             </div>
           </div>
         </div>
 
-        <!-- Top 4 Detected Physical + Pixel Primitives Bar Profile -->
         <div style="margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:5px;">
-            <span>Top Detected Physical &amp; Pixel Primitives</span>
-            <span style="font-family:var(--mono);color:var(--muted);">ROC AUC</span>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:5px;">
+            <span>Top detected physical &amp; pixel shapes</span>
+            <span style="font-family:var(--mono);color:var(--muted);">AUC</span>
           </div>
           ${ana.topPosPrims
             .slice(0, 4)
@@ -1103,7 +1118,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
                   <span style="color:var(--ink-body);">${ps.name}</span>
                   <span class="num" style="font-weight:600;color:var(--ink);">${ps.auc.toFixed(3)}</span>
                 </div>
-                <div style="height:6px;background:var(--line);border-radius:3px;overflow:hidden;">
+                <div style="height:5px;background:var(--line);border-radius:3px;overflow:hidden;">
                   <div style="width:${Math.max(4, w).toFixed(1)}%;height:100%;background:${WEDGE_PALETTE[idx]};border-radius:3px;"></div>
                 </div>
               </div>`;
@@ -1112,33 +1127,60 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         </div>
       </div>
 
-      <!-- Inspected 3D Architecture Stage Box -->
-      <div style="padding:9px 11px;border-radius:8px;background:var(--stage);border:1px solid var(--line);font-size:11.5px;line-height:1.48;">
-        <div style="font-weight:700;color:var(--ink);">${stInfo.title}</div>
+      <div style="padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.48;">
+        <div style="font-weight:600;color:var(--ink);">${stInfo.title}</div>
         <div style="color:var(--muted);margin-top:2px;">${stInfo.desc}</div>
       </div>
     `;
+    const peakCard = idCard.querySelector('#unoPeakGalCard');
+    if (peakCard) {
+      peakCard.addEventListener('click', () => openSpecimenForGi(ana, top1Gi));
+    }
+  }
+
+  function openSpecimenForGi(ana, gi) {
+    const g = GALS[gi];
+    if (!g) return;
+    const zVal = ana.zSigned[gi];
+    const zCls = B.gz2_cls[gi];
+    openGalaxySpecimenModal({
+      gi,
+      oid: g[0],
+      kicker: `${cleanModelName(ana.m.name)} · Neuron #${selNid} (${zVal >= 0 ? '+' : ''}${zVal.toFixed(2)}σ)`,
+      title: `SDSS …${String(g[0]).slice(-7)} · ${GZ2_CLS[zCls]?.[0] || 'Galaxy'}`,
+      prose: `Fires at ${Math.max(0, (zVal / ana.maxPos) * 100).toFixed(1)}% of Neuron #${selNid}'s peak activation.`,
+      metrics: [
+        { label: 'Outer axis ratio (b/a)', value: String(g[5]) },
+        { label: 'Inner 44×44 FITS pixel b/a', value: String(g[7]) },
+        { label: 'Azimuthal m₂ bar Fourier power', value: String(g[9]) },
+        { label: 'Off-centre companion dipole', value: `${Math.round(g[8] * 100)}%` },
+        { label: 'Apparent r-band magnitude', value: `${g[3]} mag` },
+        { label: 'Optical colour (g − i)', value: String(g[10]) },
+      ],
+      neuronIdx: selNid,
+      modelKey: ana.m.key,
+    });
   }
 
   function renderExemplarStrips(ana) {
-    const posName = ana.topPosPrims[0]?.name || PRIMS[ana.primIdx];
-    const negName = ana.topNegPrim?.name || 'Opposing geometry';
-    posHeader.textContent = `Top-6 Maximally Activating (+ Pole · ${posName})`;
-    negHeader.textContent = `Top-6 Strongly Opposing (− Pole · ${negName})`;
+    const posName = (ana.topPosPrims[0]?.name || PRIMS[ana.primIdx]).split('(')[0].trim();
+    const negName = (ana.topNegPrim?.name || 'Opposing geometry').split('(')[0].trim();
+    posHeader.textContent = `Strongest positive (+ pole · ${posName})`;
+    negHeader.textContent = `Strongest opposing (− pole · ${negName})`;
 
     const renderCard = (gi, isPos) => {
       const g = GALS[gi];
       const zVal = ana.zSigned[gi];
       const borderCol = isPos ? '#8c2d19' : '#1e4d7b';
       return `
-        <div class="uno-gcard" data-gi="${gi}" style="cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;transition:transform 0.12s;">
-          <div style="width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;border:1.5px solid ${borderCol};margin-bottom:5px;background:#0c0f16;">
+        <div class="uno-gcard" data-gi="${gi}" style="cursor:pointer;padding:4px;border-radius:7px;transition:transform 0.12s;">
+          <div style="width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;border:1.5px solid ${borderCol};margin-bottom:4px;background:#0c0f16;">
             <div style="${spriteStyle(gi, 88)}width:100%;height:100%;background-size:${sp.cols * 100}% ${sp.rows * 100}%;background-position:${((gi % sp.cols) / (sp.cols - 1)) * 100}% ${(Math.floor(gi / sp.cols) / (sp.rows - 1)) * 100}%;"></div>
           </div>
-          <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${borderCol};">
+          <div style="font-family:var(--mono);font-size:11px;font-weight:600;color:${borderCol};">
             ${zVal >= 0 ? '+' : ''}${zVal.toFixed(2)}&sigma;
           </div>
-          <div style="font-size:10px;color:var(--muted);line-height:1.3;margin-top:1px;">
+          <div style="font-size:10px;color:var(--muted);line-height:1.3;">
             b/a ${g[5]} &middot; in ${g[7]}
           </div>
         </div>`;
@@ -1151,6 +1193,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
       card.addEventListener('click', () => {
         const gi = Number(card.dataset.gi);
         showGalaxyInWheelBox(ana, gi);
+        openSpecimenForGi(ana, gi);
       });
     });
   }
@@ -1160,7 +1203,6 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     if (!g) return;
     const zVal = ana.zSigned[gi];
     const fracPct = Math.max(0, (zVal / ana.maxPos) * 100);
-    // Determine active category name & color
     let wIdx = 7;
     for (let wi = 0; wi < 7; wi++) {
       if ((B.geom_mask[gi] >>> ana.wedges[wi].pId) & 1) {
@@ -1174,78 +1216,271 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     const activeCol = wheelMode === 'geom' ? wObj.color : gzObj[1];
 
     hoverBox.innerHTML = `
-      <div style="${spriteStyle(gi, 88)}border-radius:8px;border:2px solid ${activeCol};flex-shrink:0;"></div>
+      <div id="unoHoverThumb" style="cursor:pointer;${spriteStyle(gi, 84)}border-radius:7px;border:1.5px solid ${activeCol};flex-shrink:0;" title="Click to inspect or open in The Plate"></div>
       <div style="font-size:12px;line-height:1.48;min-width:0;">
-        <div style="font-weight:700;color:var(--ink);font-size:12.5px;">${wObj.name}</div>
-        <div style="color:var(--muted);margin-bottom:3px;">
-          Human GZ2: <strong style="color:${gzObj[1]};">${gzObj[0]}</strong> &middot; <span class="num">${zVal >= 0 ? '+' : ''}${zVal.toFixed(2)}&sigma;</span> (${fracPct.toFixed(1)}% of max)
+        <div style="font-weight:600;color:var(--ink);font-size:12.5px;">${wObj.name}</div>
+        <div style="color:var(--muted);margin-bottom:2px;">
+          GZ2: <strong style="color:${gzObj[1]};">${gzObj[0]}</strong> &middot; <span class="num">${zVal >= 0 ? '+' : ''}${zVal.toFixed(2)}&sigma;</span> (${fracPct.toFixed(1)}% of max)
         </div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--ink-body);">
-          Outer b/a=${g[5]} &middot; R=${g[4]}" &middot; r=${g[3]}m &middot; SDSS ${g[0]}
-        </div>
-        <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-top:2px;">
-          FITS pixels: inner b/a=${g[7]} &middot; m₂=${g[9]} &middot; companion=${Math.round(g[8] * 100)}% &middot; g&minus;i=${g[10]}
+        <div style="font-family:var(--mono);font-size:10.5px;color:var(--ink-body);">
+          b/a=${g[5]} &middot; in=${g[7]} &middot; m₂=${g[9]} &middot; comp=${Math.round(g[8] * 100)}% &middot; SDSS &hellip;${String(g[0]).slice(-7)}
         </div>
       </div>
     `;
+    const thumb = hoverBox.querySelector('#unoHoverThumb');
+    if (thumb) thumb.addEventListener('click', () => openSpecimenForGi(ana, gi));
+  }
+
+  function buildWheelSvgMarkup(ana, mode = wheelMode, mini = false, iso = isolatedWedge) {
+    const palette =
+      mode === 'geom'
+        ? ana.wedges.map((w) => ({ name: w.name, color: w.color }))
+        : GZ2_CLS.map(([name, color]) => ({ name, color }));
+
+    const rings = [
+      [0.23, 'half of max'],
+      [0.54, '20%'],
+      [0.77, '10%'],
+      [1.0, '5%'],
+    ];
+
+    let s = `<circle cx="0" cy="0" r="1.015" fill="transparent" stroke="var(--line)" stroke-width="${mini ? '0.012' : '0.007'}"/>`;
+    rings.forEach(([r, lbl]) => {
+      s += `<circle cx="0" cy="0" r="${r}" fill="none" stroke="var(--line)" stroke-width="${mini ? '0.009' : '0.0055'}"/>`;
+      if (!mini) {
+        s += `<text x="0" y="${(-r + 0.016).toFixed(3)}" font-size="0.043" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" style="paint-order:stroke;stroke:var(--bg);stroke-width:0.022px;">${lbl}</text>`;
+      }
+    });
+    if (!mini) {
+      s += `<text x="0" y="0.016" font-size="0.046" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:0.022px;">max</text>`;
+    }
+
+    ana.arcs.forEach((arc) => {
+      const cat = palette[arc.ci] || { name: 'Other', color: '#94a3b8' };
+      const dim = !mini && iso !== null && iso !== arc.ci;
+      s += `<path d="${polarArcPath(1.055, arc.a1, arc.a2)}" fill="none" stroke="${cat.color}" stroke-width="${mini ? '0.032' : '0.022'}" stroke-linecap="round" stroke-opacity="${dim ? 0.18 : 0.95}"/>`;
+
+      if (!mini && Math.abs(arc.a1 - arc.a2) >= 0.17) {
+        const lx = 1.135 * Math.cos(arc.amid);
+        const ly = -1.135 * Math.sin(arc.amid);
+        const anchor = Math.cos(arc.amid) > 0.22 ? 'start' : Math.cos(arc.amid) < -0.22 ? 'end' : 'middle';
+        const cleanName = cat.name.split('(')[0].trim();
+        const words = cleanName.split(/\s+/);
+        const line1 = words.slice(0, 2).join(' ');
+        const line2 = words.slice(2, 5).join(' ');
+        s += `<text class="uno-wlbl" data-ci="${arc.ci}" x="${lx.toFixed(3)}" y="${(ly - (line2 ? 0.014 : -0.015)).toFixed(3)}" font-size="0.045" text-anchor="${anchor}" fill="${dim ? 'var(--subtle)' : 'var(--ink)'}" font-family="Inter, sans-serif" font-weight="600" style="cursor:pointer;">
+          <tspan x="${lx.toFixed(3)}">${line1}</tspan>${line2 ? `<tspan x="${lx.toFixed(3)}" dy="0.054">${line2}</tspan>` : ''}
+        </text>`;
+      }
+    });
+
+    ana.points.forEach((pt) => {
+      const cat = palette[pt.ci] || { color: '#94a3b8' };
+      const dim = !mini && iso !== null && iso !== pt.ci;
+      const rad = mini ? 0.017 + 0.014 * pt.frac : dim ? 0.009 : 0.012 + 0.013 * pt.frac;
+      const op = dim ? 0.10 : 0.56 + 0.42 * pt.frac;
+      if (pt.hollow && !mini) {
+        s += `<circle class="uno-wdot" data-gi="${pt.gi}" cx="${pt.x.toFixed(3)}" cy="${(-pt.y).toFixed(3)}" r="${rad.toFixed(3)}" fill="var(--bg)" stroke="${cat.color}" stroke-width="0.0045" stroke-opacity="${op.toFixed(2)}" style="cursor:pointer;"/>`;
+      } else {
+        s += `<circle class="uno-wdot" data-gi="${pt.gi}" cx="${pt.x.toFixed(3)}" cy="${(-pt.y).toFixed(3)}" r="${rad.toFixed(3)}" fill="${cat.color}" fill-opacity="${op.toFixed(2)}" style="cursor:pointer;"/>`;
+      }
+    });
+
+    if (ana.starHijack) {
+      s += `<circle cx="0" cy="0" r="0.38" fill="none" stroke="var(--ink)" stroke-width="0.007" stroke-opacity="0.55"/>`;
+    }
+    return s;
+  }
+
+  function renderFiveStrip() {
+    const m = MODELS[selMi];
+    const mClean = cleanModelName(m.name);
+    mainTitle.textContent = `Five neurons in ${mClean}`;
+    const picks5 = modelShowcases[selMi].slice(0, 5);
+
+    fiveStrip.innerHTML = picks5
+      .map(([nid, rawLbl]) => {
+        const subAna = computeLiveNeuronAnalysis(selMi, nid, 1, wheelMode);
+        const palette =
+          wheelMode === 'geom'
+            ? subAna.wedges.map((w) => ({ name: w.name, color: w.color }))
+            : GZ2_CLS.map(([name, color]) => ({ name, color }));
+        const topArcs = [...subAna.arcs].sort((a, b) => b.count - a.count).slice(0, 3);
+        const shortName = rawLbl.split('(')[0].replace(/^★\s*/, '').trim();
+        const isActive = nid === selNid;
+        return `
+          <div class="gf-5item ${isActive ? 'active' : ''}" data-nid="${nid}">
+            <svg viewBox="-1.12 -1.12 2.24 2.24" style="width:100%;height:auto;display:block;">${buildWheelSvgMarkup(subAna, wheelMode, true, null)}</svg>
+            <div class="gf-5head">
+              <span class="gf-5name">${shortName}</span>
+              <span class="gf-5open" data-openmap="${nid}">Open map &rarr;</span>
+            </div>
+            <div class="gf-5bullets">
+              ${topArcs
+                .map((a) => {
+                  const c = palette[a.ci] || { name: 'Other', color: '#94a3b8' };
+                  return `<div class="gf-5bullet"><span style="width:6.5px;height:6.5px;border-radius:50%;background:${c.color};flex-shrink:0;"></span><span style="overflow:hidden;text-overflow:ellipsis;min-width:0;">${c.name.split('(')[0].trim()}</span></div>`;
+                })
+                .join('')}
+            </div>
+            <div class="gf-5cliff">
+              <span>${subAna.starHijack ? '&#9676;' : '&#9675;'}</span>
+              <span>${subAna.starHijack ? 'Star-spike cliff near 40% max' : 'No cliff down to 5% of max'}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    fiveStrip.querySelectorAll('.gf-5item').forEach((item) => {
+      item.addEventListener('click', (e) => {
+        const nid = Number(item.dataset.nid);
+        const openTrigger = e.target.closest('[data-openmap]');
+        selNid = nid;
+        poleFlip = 1;
+        isolatedWedge = null;
+        updateAll();
+        if (openTrigger) openFullWheelModal();
+      });
+    });
+  }
+
+  // Full-screen Goodfire zoomable radial map modal (+ / - / reset, < / > neuron stepper, hover isolation)
+  let fullMapModal = null;
+  let mapZoom = 1.0;
+  function openFullWheelModal() {
+    if (!fullMapModal) {
+      fullMapModal = document.createElement('div');
+      fullMapModal.className = 'modal-backdrop';
+      fullMapModal.innerHTML = `
+        <div class="modal-card modal-wide" style="position:relative;padding:24px 28px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;">
+            <div>
+              <span id="fmTitle" style="font-family:var(--serif);font-size:21px;font-weight:500;color:var(--ink);"></span>
+              <span id="fmMeta" style="font-size:12.5px;color:var(--muted);margin-left:10px;"></span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="step-circle-btn" id="fmZoomIn" title="Zoom in">+</button>
+              <button class="step-circle-btn" id="fmZoomOut" title="Zoom out">&minus;</button>
+              <button class="step-circle-btn" id="fmZoomReset" title="Reset zoom">&#8634;</button>
+              <button class="step-circle-btn" id="fmClose" title="Close">&times;</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:8px;">
+            <button class="step-circle-btn" id="fmPrevN" title="Previous neuron">&lsaquo;</button>
+            <div style="overflow:hidden;max-height:66vh;display:flex;justify-content:center;align-items:center;">
+              <svg id="fmSvg" viewBox="-1.68 -1.28 3.36 2.56" style="width:100%;max-width:760px;height:auto;transition:transform 0.14s ease;"></svg>
+            </div>
+            <button class="step-circle-btn" id="fmNextN" title="Next neuron">&rsaquo;</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
+            <div class="seg-group">
+              <button class="seg-btn" data-fmmode="geom">color by pixel geometry</button>
+              <button class="seg-btn" data-fmmode="gz2">color by human votes</button>
+            </div>
+            <span id="fmHoverReadout" style="font-size:12px;color:var(--muted);">Hover a dot to read why it fired. Hollow dots are unresolved by GZ2. Click a label to isolate it.</span>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(fullMapModal);
+      fullMapModal.querySelector('#fmClose').addEventListener('click', () => fullMapModal.classList.remove('open'));
+      fullMapModal.addEventListener('click', (e) => {
+        if (e.target === fullMapModal) fullMapModal.classList.remove('open');
+      });
+      fullMapModal.querySelector('#fmZoomIn').addEventListener('click', () => {
+        mapZoom = Math.min(2.6, mapZoom * 1.25);
+        fullMapModal.querySelector('#fmSvg').style.transform = `scale(${mapZoom.toFixed(2)})`;
+      });
+      fullMapModal.querySelector('#fmZoomOut').addEventListener('click', () => {
+        mapZoom = Math.max(0.8, mapZoom / 1.25);
+        fullMapModal.querySelector('#fmSvg').style.transform = `scale(${mapZoom.toFixed(2)})`;
+      });
+      fullMapModal.querySelector('#fmZoomReset').addEventListener('click', () => {
+        mapZoom = 1.0;
+        fullMapModal.querySelector('#fmSvg').style.transform = 'scale(1)';
+      });
+      fullMapModal.querySelector('#fmPrevN').addEventListener('click', () => {
+        const matches = getMatchingNeurons();
+        const pos = matches.indexOf(selNid);
+        selNid = matches[(pos - 1 + matches.length) % matches.length];
+        isolatedWedge = null;
+        updateAll();
+        syncFullModal();
+      });
+      fullMapModal.querySelector('#fmNextN').addEventListener('click', () => {
+        const matches = getMatchingNeurons();
+        const pos = matches.indexOf(selNid);
+        selNid = matches[(pos + 1) % matches.length];
+        isolatedWedge = null;
+        updateAll();
+        syncFullModal();
+      });
+      fullMapModal.querySelectorAll('[data-fmmode]').forEach((b) => {
+        b.addEventListener('click', () => {
+          wheelMode = b.dataset.fmmode;
+          isolatedWedge = null;
+          container.querySelectorAll('[data-wmode]').forEach((wb) => wb.classList.toggle('active', wb.dataset.wmode === wheelMode));
+          updateAll();
+          syncFullModal();
+        });
+      });
+    }
+    mapZoom = 1.0;
+    syncFullModal();
+    fullMapModal.classList.add('open');
+  }
+
+  function syncFullModal() {
+    if (!fullMapModal || !latestAna) return;
+    const posClean = (latestAna.topPosPrims[0]?.name || PRIMS[latestAna.primIdx]).split('(')[0].trim();
+    fullMapModal.querySelector('#fmTitle').textContent = `${posClean} neuron`;
+    fullMapModal.querySelector('#fmMeta').textContent = `${cleanModelName(latestAna.m.name)} · neuron ${selNid} · ${latestAna.totalFiring} firings ≥ 5%`;
+    fullMapModal.querySelectorAll('[data-fmmode]').forEach((b) => b.classList.toggle('active', b.dataset.fmmode === wheelMode));
+    const fmSvg = fullMapModal.querySelector('#fmSvg');
+    fmSvg.style.transform = `scale(${mapZoom.toFixed(2)})`;
+    fmSvg.innerHTML = buildWheelSvgMarkup(latestAna, wheelMode, false, isolatedWedge);
+    fmSvg.querySelectorAll('.uno-wlbl').forEach((lbl) => {
+      lbl.addEventListener('click', () => {
+        const ci = Number(lbl.dataset.ci);
+        isolatedWedge = isolatedWedge === ci ? null : ci;
+        renderLiveRadialWheel(latestAna);
+        syncFullModal();
+      });
+    });
+    fmSvg.querySelectorAll('.uno-wdot').forEach((dot) => {
+      dot.addEventListener('mouseenter', () => {
+        const gi = Number(dot.dataset.gi);
+        const g = GALS[gi];
+        if (!g) return;
+        const zVal = latestAna.zSigned[gi];
+        const fracPct = Math.max(0, (zVal / latestAna.maxPos) * 100).toFixed(1);
+        fullMapModal.querySelector('#fmHoverReadout').textContent = `SDSS …${String(g[0]).slice(-7)} · ${fracPct}% of max (+${zVal.toFixed(2)}σ) · outer b/a=${g[5]}, inner FITS b/a=${g[7]}, m₂=${g[9]}`;
+      });
+      dot.addEventListener('click', () => {
+        openSpecimenForGi(latestAna, Number(dot.dataset.gi));
+      });
+    });
   }
 
   function renderLiveRadialWheel(ana) {
-    wheelTitle.textContent = `${ana.m.name} · Neuron #${selNid} (${ana.effSign > 0 ? '+' : '−'}) — Live Radial Firing Map (${ana.totalFiring} galaxies ≥ 5% max)`;
+    const posClean = (ana.topPosPrims[0]?.name || PRIMS[ana.primIdx]).split('(')[0].trim();
+    const mClean = cleanModelName(ana.m.name);
+    wheelTitle.textContent = `${posClean} neuron`;
+    wheelMeta.textContent = `${mClean} · neuron ${selNid} (${ana.effSign > 0 ? '+' : '−'} pole · ${ana.totalFiring} galaxies ≥ 5% max)`;
 
     const palette =
       wheelMode === 'geom'
         ? ana.wedges.map((w) => ({ name: w.name, color: w.color }))
         : GZ2_CLS.map(([name, color]) => ({ name, color }));
 
-    const rings = [
-      [0.23, '50% max'],
-      [0.54, '20%'],
-      [0.77, '10%'],
-      [1.0, '5%'],
-    ];
-
-    let s = `<circle cx="0" cy="0" r="1.015" fill="var(--stage)" stroke="var(--line)" stroke-width="0.007"/>`;
-    rings.forEach(([r, lbl]) => {
-      s += `<circle cx="0" cy="0" r="${r}" fill="none" stroke="var(--line-strong)" stroke-width="0.006" stroke-dasharray="${r === 1 ? 'none' : '0.018,0.018'}"/>`;
-      s += `<text x="0.055" y="${-r + 0.038}" font-size="0.046" fill="var(--muted)" font-family="Inter, sans-serif">${lbl}</text>`;
-    });
-    s += `<text x="0" y="0.018" font-size="0.052" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">max</text>`;
-
-    // Perimeter sector arcs + clickable wedge labels
-    ana.arcs.forEach((arc) => {
-      const cat = palette[arc.ci] || { name: 'Other', color: '#94a3b8' };
-      const dim = isolatedWedge !== null && isolatedWedge !== arc.ci;
-      s += `<path d="${polarArcPath(1.055, arc.a1, arc.a2)}" fill="none" stroke="${cat.color}" stroke-width="0.024" stroke-linecap="round" stroke-opacity="${dim ? 0.18 : 0.95}"/>`;
-
-      if (Math.abs(arc.a1 - arc.a2) >= 0.18) {
-        const lx = 1.125 * Math.cos(arc.amid);
-        const ly = -1.125 * Math.sin(arc.amid);
-        const anchor = Math.cos(arc.amid) > 0.22 ? 'start' : Math.cos(arc.amid) < -0.22 ? 'end' : 'middle';
-        const cleanName = cat.name.split('(')[0].trim();
-        const words = cleanName.split(/\s+/);
-        const line1 = words.slice(0, 2).join(' ');
-        const line2 = words.slice(2, 5).join(' ');
-        s += `<text class="uno-wlbl" data-ci="${arc.ci}" x="${lx.toFixed(3)}" y="${(ly - (line2 ? 0.014 : -0.015)).toFixed(3)}" font-size="0.046" text-anchor="${anchor}" fill="${dim ? 'var(--subtle)' : 'var(--ink)'}" font-family="Inter, sans-serif" font-weight="600" style="cursor:pointer;">
-          <tspan x="${lx.toFixed(3)}">${line1}</tspan>${line2 ? `<tspan x="${lx.toFixed(3)}" dy="0.055">${line2}</tspan>` : ''}
-        </text>`;
-      }
-    });
-
-    // Plot every firing galaxy dot
-    ana.points.forEach((pt, pi) => {
-      const cat = palette[pt.ci] || { color: '#94a3b8' };
-      const dim = isolatedWedge !== null && isolatedWedge !== pt.ci;
-      const rad = dim ? 0.009 : 0.013 + 0.014 * pt.frac;
-      const op = dim ? 0.10 : 0.54 + 0.44 * pt.frac;
-      s += `<circle class="uno-wdot" data-gi="${pt.gi}" cx="${pt.x.toFixed(3)}" cy="${(-pt.y).toFixed(3)}" r="${rad.toFixed(3)}" fill="${cat.color}" fill-opacity="${op.toFixed(2)}" style="cursor:pointer;"/>`;
-    });
-
-    wheelSvg.innerHTML = s;
+    wheelSvg.innerHTML = buildWheelSvgMarkup(ana, wheelMode, false, isolatedWedge);
 
     wheelSvg.querySelectorAll('.uno-wdot').forEach((dot) => {
       dot.addEventListener('mouseenter', () => {
         showGalaxyInWheelBox(ana, Number(dot.dataset.gi));
+      });
+      dot.addEventListener('click', () => {
+        openSpecimenForGi(ana, Number(dot.dataset.gi));
       });
     });
     wheelSvg.querySelectorAll('.uno-wlbl').forEach((lbl) => {
@@ -1256,26 +1491,6 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
       });
     });
 
-    // Interactive category filter pills beneath wheel
-    wheelPills.innerHTML = palette
-      .map((cat, ci) => {
-        const hasAny = ana.arcs.some((a) => a.ci === ci);
-        if (!hasAny) return '';
-        const active = isolatedWedge === ci;
-        return `<button class="chip uno-wpill" data-ci="${ci}" style="border-color:${active ? cat.color : 'var(--line-strong)'};background:${active ? cat.color : 'var(--surface)'};color:${active ? '#fff' : 'var(--ink-body)'};font-size:11px;padding:3px 9px;">
-          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${active ? '#fff' : cat.color};margin-right:5px;"></span>${cat.name.split('(')[0].trim()}
-        </button>`;
-      })
-      .join('');
-    wheelPills.querySelectorAll('.uno-wpill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const ci = Number(btn.dataset.ci);
-        isolatedWedge = isolatedWedge === ci ? null : ci;
-        renderLiveRadialWheel(ana);
-      });
-    });
-
-    // 5-Ring Recursive Generalisation Stacked Bars
     specBars.innerHTML = ana.spectrum
       .map((b) => {
         const segs = b.pcts
@@ -1289,15 +1504,20 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         <div class="spec-row">
           <span style="color:var(--ink-body);font-weight:500;">${b.label}</span>
           <div class="spec-bar">${segs}</div>
-          <span style="color:var(--muted);text-align:right;font-family:var(--mono);font-size:11px;">${b.entropy}b</span>
+          <span style="color:var(--muted);text-align:right;font-family:var(--mono);font-size:11px;">${b.entropy}</span>
         </div>`;
       })
       .join('');
 
     wheelSumBox.innerHTML =
       wheelMode === 'geom'
-        ? `<strong>Physical + FITS-Pixel Resolution:</strong> <strong>${ana.resolvedPct}%</strong> of all galaxies firing Neuron #${selNid} above 5% of max belong to concrete physical or FITS-pixel geometric categories (including inner pixel bars/spindles, companion dipoles, and continuum ovals), leaving only <strong>${(100 - Number(ana.resolvedPct)).toFixed(1)}%</strong> unresolved low-SNR residual.`
-        : `<strong>Why Human Taxonomies Created an Artificial "Floor":</strong> Under coarse Galaxy Zoo vote thresholds, <strong>${ana.gz2AmbigPct}%</strong> of this neuron's firings look grey ("Ambiguous / Mixed") because volunteers split 50/50 on intermediate ovals, faint inner pixel bars, and uncatalogued companion stars. Switch back to <em>Resolved Physical + Pixel Geometry</em> to classify them directly.`;
+        ? `<strong>${ana.resolvedPct}%</strong> of firings above 5% of max belong to concrete physical or FITS-pixel geometry (including inner pixel bars, companion dipoles, and continuum ovals), leaving <strong>${(100 - Number(ana.resolvedPct)).toFixed(1)}%</strong> low-SNR residual.`
+        : `Under coarse human Galaxy Zoo vote thresholds, <strong>${ana.gz2AmbigPct}%</strong> of firings appear as hollow grey dots because volunteers split 50/50 on intermediate ovals, inner bars, and uncatalogued neighbours.`;
+
+    takeawayEl.innerHTML =
+      wheelMode === 'geom'
+        ? `${mClean} neuron #${selNid} locks onto <strong>${posClean.toLowerCase()}</strong>, broadening smoothly outward with <strong>${ana.resolvedPct}%</strong> of firings resolved to physical geometry.`
+        : `Coloured by human volunteer votes, <strong>${ana.gz2AmbigPct}%</strong> of neuron #${selNid}&rsquo;s firings look ambiguous (hollow grey) &mdash; flip to pixel geometry to resolve them.`;
 
     if (ana.top6Pos.length) {
       showGalaxyInWheelBox(ana, ana.top6Pos[0]);
@@ -1311,18 +1531,16 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     dimMaxEl.textContent = `/ ${m.dim - 1}`;
 
     tourNote.innerHTML = TOURS[activeTourIdx]?.explain || TOURS[0].explain;
-    container.querySelectorAll('.uno-tour').forEach((b, idx) => {
-      b.classList.toggle('active', idx === activeTourIdx);
-    });
+    tourCounter.textContent = `${activeTourIdx + 1} / ${TOURS.length}`;
 
     modelBar.innerHTML = FAMILIES.map(
       ([fam, idxs]) => `
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--subtle);margin-right:2px;">${fam}</span>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--subtle);margin-right:1px;">${fam}</span>
           ${idxs
             .map(
               (mi) =>
-                `<button class="chip uno-mchip ${mi === selMi ? 'active' : ''}" data-mi="${mi}" style="font-size:11.5px;padding:4px 10px;">${MODELS[mi].name} <span style="opacity:0.7;font-family:var(--mono);font-size:10.5px;">${MODELS[mi].dim}D</span></button>`
+                `<button class="chip uno-mchip ${mi === selMi ? 'active' : ''}" data-mi="${mi}" style="font-size:11.5px;padding:3.5px 9px;">${cleanModelName(MODELS[mi].name)}</button>`
             )
             .join('')}
         </div>`
@@ -1365,6 +1583,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     const m = MODELS[selMi];
     if (selNid < 0 || selNid >= m.dim) selNid = 0;
     renderControls();
+    renderFiveStrip();
     latestAna = computeLiveNeuronAnalysis();
     draw3DArchitecture(latestAna);
     renderIdentityAndReceptiveField(latestAna);
@@ -1372,17 +1591,45 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     renderLiveRadialWheel(latestAna);
   }
 
-  // Event bindings
-  container.querySelectorAll('.uno-tour').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeTourIdx = Number(btn.dataset.ti);
+  container.querySelector('#unoOpenFullMap').addEventListener('click', openFullWheelModal);
+  container.querySelector('#unoTourPrev').addEventListener('click', () => {
+    activeTourIdx = (activeTourIdx - 1 + TOURS.length) % TOURS.length;
+    TOURS[activeTourIdx].apply();
+    isolatedWedge = null;
+    container.querySelectorAll('[data-wmode]').forEach((b) => b.classList.toggle('active', b.dataset.wmode === wheelMode));
+    updateAll();
+  });
+  container.querySelector('#unoTourNext').addEventListener('click', () => {
+    activeTourIdx = (activeTourIdx + 1) % TOURS.length;
+    TOURS[activeTourIdx].apply();
+    isolatedWedge = null;
+    container.querySelectorAll('[data-wmode]').forEach((b) => b.classList.toggle('active', b.dataset.wmode === wheelMode));
+    updateAll();
+  });
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target !== 'uno') return;
+    if (action === 'tour') {
+      activeTourIdx = Math.max(0, Math.min(TOURS.length - 1, Number(arg) || 0));
       TOURS[activeTourIdx].apply();
-      isolatedWedge = null;
-      container.querySelectorAll('[data-wmode]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.wmode === wheelMode);
-      });
-      updateAll();
-    });
+    } else if (action === 'preset') {
+      const [mKey, nidStr, modeStr] = String(arg).split(':');
+      const foundMi = MODELS.findIndex((x) => x.key === mKey);
+      if (foundMi >= 0) selMi = foundMi;
+      selNid = Number(nidStr) || 0;
+      if (modeStr === 'gz2' || modeStr === 'geom') wheelMode = modeStr;
+      poleFlip = 1;
+    } else if (action === 'neuron') {
+      const [mKey, nidStr] = String(arg).split(':');
+      const foundMi = MODELS.findIndex((x) => x.key === mKey);
+      if (foundMi >= 0) selMi = foundMi;
+      selNid = Number(nidStr) || 0;
+      poleFlip = 1;
+    }
+    isolatedWedge = null;
+    container.querySelectorAll('[data-wmode]').forEach((b) => b.classList.toggle('active', b.dataset.wmode === wheelMode));
+    updateAll();
   });
 
   primSel.addEventListener('change', () => {

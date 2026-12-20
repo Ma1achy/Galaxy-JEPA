@@ -700,1056 +700,1266 @@
         {
           "k": 1,
           "native_auc": 0.6658,
-          "procrustes_xfer_auc": 0.6875
+          "procrustes_xfer_auc": 0.6875,
+          "ridge_xfer_auc": 0.6875
         },
         {
           "k": 2,
           "native_auc": 0.805,
-          "procrustes_xfer_auc": 0.8418
+          "procrustes_xfer_auc": 0.8418,
+          "ridge_xfer_auc": 0.8417
         },
         {
           "k": 3,
           "native_auc": 0.8262,
-          "procrustes_xfer_auc": 0.8333
+          "procrustes_xfer_auc": 0.8333,
+          "ridge_xfer_auc": 0.8418
         },
         {
           "k": 4,
           "native_auc": 0.8334,
-          "procrustes_xfer_auc": 0.8216
+          "procrustes_xfer_auc": 0.8216,
+          "ridge_xfer_auc": 0.8455
         },
         {
           "k": 5,
           "native_auc": 0.8394,
-          "procrustes_xfer_auc": 0.8457
+          "procrustes_xfer_auc": 0.8457,
+          "ridge_xfer_auc": 0.8308
         },
         {
           "k": 6,
           "native_auc": 0.8504,
-          "procrustes_xfer_auc": 0.8544
+          "procrustes_xfer_auc": 0.8544,
+          "ridge_xfer_auc": 0.8374
         },
         {
           "k": 7,
           "native_auc": 0.8582,
-          "procrustes_xfer_auc": 0.8693
+          "procrustes_xfer_auc": 0.8693,
+          "ridge_xfer_auc": 0.8498
         },
         {
           "k": 8,
           "native_auc": 0.8674,
-          "procrustes_xfer_auc": 0.8738
+          "procrustes_xfer_auc": 0.8738,
+          "ridge_xfer_auc": 0.859
         },
         {
           "k": 9,
           "native_auc": 0.8708,
-          "procrustes_xfer_auc": 0.8825
+          "procrustes_xfer_auc": 0.8825,
+          "ridge_xfer_auc": 0.8685
         },
         {
           "k": 10,
           "native_auc": 0.8718,
-          "procrustes_xfer_auc": 0.8951
+          "procrustes_xfer_auc": 0.8951,
+          "ridge_xfer_auc": 0.8702
         },
         {
           "k": 11,
           "native_auc": 0.8768,
-          "procrustes_xfer_auc": 0.9067
+          "procrustes_xfer_auc": 0.9067,
+          "ridge_xfer_auc": 0.8862
         },
         {
           "k": 12,
           "native_auc": 0.8771,
-          "procrustes_xfer_auc": 0.9094
+          "procrustes_xfer_auc": 0.9094,
+          "ridge_xfer_auc": 0.8851
         },
         {
           "k": 13,
           "native_auc": 0.8774,
-          "procrustes_xfer_auc": 0.906
+          "procrustes_xfer_auc": 0.906,
+          "ridge_xfer_auc": 0.8899
         },
         {
           "k": 14,
           "native_auc": 0.881,
-          "procrustes_xfer_auc": 0.919
+          "procrustes_xfer_auc": 0.919,
+          "ridge_xfer_auc": 0.8962
         },
         {
           "k": 15,
           "native_auc": 0.8817,
-          "procrustes_xfer_auc": 0.9162
+          "procrustes_xfer_auc": 0.9162,
+          "ridge_xfer_auc": 0.8949
         },
         {
           "k": 16,
           "native_auc": 0.8828,
-          "procrustes_xfer_auc": 0.9148
+          "procrustes_xfer_auc": 0.9148,
+          "ridge_xfer_auc": 0.8951
         },
         {
           "k": 17,
           "native_auc": 0.8825,
-          "procrustes_xfer_auc": 0.9125
+          "procrustes_xfer_auc": 0.9125,
+          "ridge_xfer_auc": 0.898
         },
         {
           "k": 18,
           "native_auc": 0.8852,
-          "procrustes_xfer_auc": 0.9059
+          "procrustes_xfer_auc": 0.9059,
+          "ridge_xfer_auc": 0.9058
         },
         {
           "k": 19,
           "native_auc": 0.8854,
-          "procrustes_xfer_auc": 0.907
+          "procrustes_xfer_auc": 0.907,
+          "ridge_xfer_auc": 0.9061
         },
         {
           "k": 20,
           "native_auc": 0.8859,
-          "procrustes_xfer_auc": 0.9072
+          "procrustes_xfer_auc": 0.9072,
+          "ridge_xfer_auc": 0.9067
         },
         {
           "k": 21,
           "native_auc": 0.8861,
-          "procrustes_xfer_auc": 0.9082
+          "procrustes_xfer_auc": 0.9082,
+          "ridge_xfer_auc": 0.908
         },
         {
           "k": 22,
           "native_auc": 0.8864,
-          "procrustes_xfer_auc": 0.9071
+          "procrustes_xfer_auc": 0.9071,
+          "ridge_xfer_auc": 0.9077
         },
         {
           "k": 23,
           "native_auc": 0.8875,
-          "procrustes_xfer_auc": 0.9102
+          "procrustes_xfer_auc": 0.9102,
+          "ridge_xfer_auc": 0.9108
         },
         {
           "k": 24,
           "native_auc": 0.8871,
-          "procrustes_xfer_auc": 0.9121
+          "procrustes_xfer_auc": 0.9121,
+          "ridge_xfer_auc": 0.9118
         },
         {
           "k": 25,
           "native_auc": 0.8886,
-          "procrustes_xfer_auc": 0.9129
+          "procrustes_xfer_auc": 0.9129,
+          "ridge_xfer_auc": 0.9131
         },
         {
           "k": 26,
           "native_auc": 0.8899,
-          "procrustes_xfer_auc": 0.9081
+          "procrustes_xfer_auc": 0.9081,
+          "ridge_xfer_auc": 0.9139
         },
         {
           "k": 27,
           "native_auc": 0.8897,
-          "procrustes_xfer_auc": 0.9078
+          "procrustes_xfer_auc": 0.9078,
+          "ridge_xfer_auc": 0.9141
         },
         {
           "k": 28,
           "native_auc": 0.891,
-          "procrustes_xfer_auc": 0.9069
+          "procrustes_xfer_auc": 0.9069,
+          "ridge_xfer_auc": 0.9149
         },
         {
           "k": 29,
           "native_auc": 0.8919,
-          "procrustes_xfer_auc": 0.903
+          "procrustes_xfer_auc": 0.903,
+          "ridge_xfer_auc": 0.9163
         },
         {
           "k": 30,
           "native_auc": 0.8925,
-          "procrustes_xfer_auc": 0.895
+          "procrustes_xfer_auc": 0.895,
+          "ridge_xfer_auc": 0.9172
         },
         {
           "k": 31,
           "native_auc": 0.8926,
-          "procrustes_xfer_auc": 0.8993
+          "procrustes_xfer_auc": 0.8993,
+          "ridge_xfer_auc": 0.9172
         },
         {
           "k": 32,
           "native_auc": 0.8926,
-          "procrustes_xfer_auc": 0.8988
+          "procrustes_xfer_auc": 0.8988,
+          "ridge_xfer_auc": 0.9178
         },
         {
           "k": 33,
           "native_auc": 0.8935,
-          "procrustes_xfer_auc": 0.8977
+          "procrustes_xfer_auc": 0.8977,
+          "ridge_xfer_auc": 0.9184
         },
         {
           "k": 34,
           "native_auc": 0.8937,
-          "procrustes_xfer_auc": 0.8969
+          "procrustes_xfer_auc": 0.8969,
+          "ridge_xfer_auc": 0.9191
         },
         {
           "k": 35,
           "native_auc": 0.8938,
-          "procrustes_xfer_auc": 0.8991
+          "procrustes_xfer_auc": 0.8991,
+          "ridge_xfer_auc": 0.92
         },
         {
           "k": 36,
           "native_auc": 0.8946,
-          "procrustes_xfer_auc": 0.8972
+          "procrustes_xfer_auc": 0.8972,
+          "ridge_xfer_auc": 0.9206
         },
         {
           "k": 37,
           "native_auc": 0.8948,
-          "procrustes_xfer_auc": 0.897
+          "procrustes_xfer_auc": 0.897,
+          "ridge_xfer_auc": 0.9211
         },
         {
           "k": 38,
           "native_auc": 0.8972,
-          "procrustes_xfer_auc": 0.8902
+          "procrustes_xfer_auc": 0.8902,
+          "ridge_xfer_auc": 0.9219
         },
         {
           "k": 39,
           "native_auc": 0.8986,
-          "procrustes_xfer_auc": 0.8921
+          "procrustes_xfer_auc": 0.8921,
+          "ridge_xfer_auc": 0.9229
         },
         {
           "k": 40,
           "native_auc": 0.8988,
-          "procrustes_xfer_auc": 0.9024
+          "procrustes_xfer_auc": 0.9024,
+          "ridge_xfer_auc": 0.923
         },
         {
           "k": 41,
           "native_auc": 0.899,
-          "procrustes_xfer_auc": 0.9039
+          "procrustes_xfer_auc": 0.9039,
+          "ridge_xfer_auc": 0.9231
         },
         {
           "k": 42,
           "native_auc": 0.8988,
-          "procrustes_xfer_auc": 0.8969
+          "procrustes_xfer_auc": 0.8969,
+          "ridge_xfer_auc": 0.9236
         },
         {
           "k": 43,
           "native_auc": 0.8994,
-          "procrustes_xfer_auc": 0.8999
+          "procrustes_xfer_auc": 0.8999,
+          "ridge_xfer_auc": 0.9242
         },
         {
           "k": 44,
           "native_auc": 0.8997,
-          "procrustes_xfer_auc": 0.9011
+          "procrustes_xfer_auc": 0.9011,
+          "ridge_xfer_auc": 0.9247
         },
         {
           "k": 45,
           "native_auc": 0.8997,
-          "procrustes_xfer_auc": 0.9018
+          "procrustes_xfer_auc": 0.9018,
+          "ridge_xfer_auc": 0.9247
         },
         {
           "k": 46,
           "native_auc": 0.9016,
-          "procrustes_xfer_auc": 0.8999
+          "procrustes_xfer_auc": 0.8999,
+          "ridge_xfer_auc": 0.9259
         },
         {
           "k": 47,
           "native_auc": 0.9035,
-          "procrustes_xfer_auc": 0.8963
+          "procrustes_xfer_auc": 0.8963,
+          "ridge_xfer_auc": 0.927
         },
         {
           "k": 48,
           "native_auc": 0.904,
-          "procrustes_xfer_auc": 0.8914
+          "procrustes_xfer_auc": 0.8914,
+          "ridge_xfer_auc": 0.9276
         },
         {
           "k": 49,
           "native_auc": 0.904,
-          "procrustes_xfer_auc": 0.8869
+          "procrustes_xfer_auc": 0.8869,
+          "ridge_xfer_auc": 0.9281
         },
         {
           "k": 50,
           "native_auc": 0.9053,
-          "procrustes_xfer_auc": 0.8887
+          "procrustes_xfer_auc": 0.8887,
+          "ridge_xfer_auc": 0.9297
         },
         {
           "k": 51,
           "native_auc": 0.9053,
-          "procrustes_xfer_auc": 0.8898
+          "procrustes_xfer_auc": 0.8898,
+          "ridge_xfer_auc": 0.931
         },
         {
           "k": 52,
           "native_auc": 0.9055,
-          "procrustes_xfer_auc": 0.8917
+          "procrustes_xfer_auc": 0.8917,
+          "ridge_xfer_auc": 0.9315
         },
         {
           "k": 53,
           "native_auc": 0.9057,
-          "procrustes_xfer_auc": 0.8945
+          "procrustes_xfer_auc": 0.8945,
+          "ridge_xfer_auc": 0.9326
         },
         {
           "k": 54,
           "native_auc": 0.906,
-          "procrustes_xfer_auc": 0.8914
+          "procrustes_xfer_auc": 0.8914,
+          "ridge_xfer_auc": 0.9329
         },
         {
           "k": 55,
           "native_auc": 0.9059,
-          "procrustes_xfer_auc": 0.8924
+          "procrustes_xfer_auc": 0.8924,
+          "ridge_xfer_auc": 0.9325
         },
         {
           "k": 56,
           "native_auc": 0.9061,
-          "procrustes_xfer_auc": 0.8903
+          "procrustes_xfer_auc": 0.8903,
+          "ridge_xfer_auc": 0.9322
         },
         {
           "k": 57,
           "native_auc": 0.9061,
-          "procrustes_xfer_auc": 0.8888
+          "procrustes_xfer_auc": 0.8888,
+          "ridge_xfer_auc": 0.9319
         },
         {
           "k": 58,
           "native_auc": 0.9067,
-          "procrustes_xfer_auc": 0.8914
+          "procrustes_xfer_auc": 0.8914,
+          "ridge_xfer_auc": 0.9321
         },
         {
           "k": 59,
           "native_auc": 0.907,
-          "procrustes_xfer_auc": 0.8935
+          "procrustes_xfer_auc": 0.8935,
+          "ridge_xfer_auc": 0.9323
         },
         {
           "k": 60,
           "native_auc": 0.9079,
-          "procrustes_xfer_auc": 0.8865
+          "procrustes_xfer_auc": 0.8865,
+          "ridge_xfer_auc": 0.9338
         },
         {
           "k": 61,
           "native_auc": 0.9082,
-          "procrustes_xfer_auc": 0.8848
+          "procrustes_xfer_auc": 0.8848,
+          "ridge_xfer_auc": 0.9339
         },
         {
           "k": 62,
           "native_auc": 0.9084,
-          "procrustes_xfer_auc": 0.887
+          "procrustes_xfer_auc": 0.887,
+          "ridge_xfer_auc": 0.9343
         },
         {
           "k": 63,
           "native_auc": 0.9093,
-          "procrustes_xfer_auc": 0.8861
+          "procrustes_xfer_auc": 0.8861,
+          "ridge_xfer_auc": 0.9343
         },
         {
           "k": 64,
           "native_auc": 0.91,
-          "procrustes_xfer_auc": 0.8846
+          "procrustes_xfer_auc": 0.8846,
+          "ridge_xfer_auc": 0.9346
         },
         {
           "k": 80,
           "native_auc": 0.9128,
-          "procrustes_xfer_auc": 0.8745
+          "procrustes_xfer_auc": 0.8745,
+          "ridge_xfer_auc": 0.9372
         },
         {
           "k": 96,
           "native_auc": 0.9161,
-          "procrustes_xfer_auc": 0.8671
+          "procrustes_xfer_auc": 0.8671,
+          "ridge_xfer_auc": 0.9388
         },
         {
           "k": 128,
           "native_auc": 0.9179,
-          "procrustes_xfer_auc": 0.8555
+          "procrustes_xfer_auc": 0.8555,
+          "ridge_xfer_auc": 0.9402
         },
         {
           "k": 192,
           "native_auc": 0.9215,
-          "procrustes_xfer_auc": 0.8466
+          "procrustes_xfer_auc": 0.8466,
+          "ridge_xfer_auc": 0.943
         },
         {
           "k": 256,
           "native_auc": 0.9226,
-          "procrustes_xfer_auc": 0.8462
+          "procrustes_xfer_auc": 0.8462,
+          "ridge_xfer_auc": 0.9433
         },
         {
           "k": 384,
           "native_auc": 0.9229,
-          "procrustes_xfer_auc": 0.8475
+          "procrustes_xfer_auc": 0.8475,
+          "ridge_xfer_auc": 0.9439
         }
       ],
       "c4_lejepa_d4_to_dinov2_vits14": [
         {
           "k": 1,
           "native_auc": 0.6658,
-          "procrustes_xfer_auc": 0.4584
+          "procrustes_xfer_auc": 0.4584,
+          "ridge_xfer_auc": 0.4584
         },
         {
           "k": 2,
           "native_auc": 0.805,
-          "procrustes_xfer_auc": 0.6522
+          "procrustes_xfer_auc": 0.6522,
+          "ridge_xfer_auc": 0.6687
         },
         {
           "k": 3,
           "native_auc": 0.8262,
-          "procrustes_xfer_auc": 0.6698
+          "procrustes_xfer_auc": 0.6698,
+          "ridge_xfer_auc": 0.6779
         },
         {
           "k": 4,
           "native_auc": 0.8334,
-          "procrustes_xfer_auc": 0.712
+          "procrustes_xfer_auc": 0.712,
+          "ridge_xfer_auc": 0.7246
         },
         {
           "k": 5,
           "native_auc": 0.8394,
-          "procrustes_xfer_auc": 0.7358
+          "procrustes_xfer_auc": 0.7358,
+          "ridge_xfer_auc": 0.7506
         },
         {
           "k": 6,
           "native_auc": 0.8504,
-          "procrustes_xfer_auc": 0.7409
+          "procrustes_xfer_auc": 0.7409,
+          "ridge_xfer_auc": 0.7677
         },
         {
           "k": 7,
           "native_auc": 0.8582,
-          "procrustes_xfer_auc": 0.7499
+          "procrustes_xfer_auc": 0.7499,
+          "ridge_xfer_auc": 0.7752
         },
         {
           "k": 8,
           "native_auc": 0.8674,
-          "procrustes_xfer_auc": 0.7445
+          "procrustes_xfer_auc": 0.7445,
+          "ridge_xfer_auc": 0.7783
         },
         {
           "k": 9,
           "native_auc": 0.8708,
-          "procrustes_xfer_auc": 0.7447
+          "procrustes_xfer_auc": 0.7447,
+          "ridge_xfer_auc": 0.7838
         },
         {
           "k": 10,
           "native_auc": 0.8718,
-          "procrustes_xfer_auc": 0.748
+          "procrustes_xfer_auc": 0.748,
+          "ridge_xfer_auc": 0.7852
         },
         {
           "k": 11,
           "native_auc": 0.8768,
-          "procrustes_xfer_auc": 0.7533
+          "procrustes_xfer_auc": 0.7533,
+          "ridge_xfer_auc": 0.7938
         },
         {
           "k": 12,
           "native_auc": 0.8771,
-          "procrustes_xfer_auc": 0.7529
+          "procrustes_xfer_auc": 0.7529,
+          "ridge_xfer_auc": 0.7942
         },
         {
           "k": 13,
           "native_auc": 0.8774,
-          "procrustes_xfer_auc": 0.7574
+          "procrustes_xfer_auc": 0.7574,
+          "ridge_xfer_auc": 0.7958
         },
         {
           "k": 14,
           "native_auc": 0.881,
-          "procrustes_xfer_auc": 0.7498
+          "procrustes_xfer_auc": 0.7498,
+          "ridge_xfer_auc": 0.7965
         },
         {
           "k": 15,
           "native_auc": 0.8817,
-          "procrustes_xfer_auc": 0.7468
+          "procrustes_xfer_auc": 0.7468,
+          "ridge_xfer_auc": 0.7995
         },
         {
           "k": 16,
           "native_auc": 0.8828,
-          "procrustes_xfer_auc": 0.7495
+          "procrustes_xfer_auc": 0.7495,
+          "ridge_xfer_auc": 0.8008
         },
         {
           "k": 17,
           "native_auc": 0.8825,
-          "procrustes_xfer_auc": 0.7491
+          "procrustes_xfer_auc": 0.7491,
+          "ridge_xfer_auc": 0.8022
         },
         {
           "k": 18,
           "native_auc": 0.8852,
-          "procrustes_xfer_auc": 0.7434
+          "procrustes_xfer_auc": 0.7434,
+          "ridge_xfer_auc": 0.8091
         },
         {
           "k": 19,
           "native_auc": 0.8854,
-          "procrustes_xfer_auc": 0.7364
+          "procrustes_xfer_auc": 0.7364,
+          "ridge_xfer_auc": 0.8102
         },
         {
           "k": 20,
           "native_auc": 0.8859,
-          "procrustes_xfer_auc": 0.7373
+          "procrustes_xfer_auc": 0.7373,
+          "ridge_xfer_auc": 0.8138
         },
         {
           "k": 21,
           "native_auc": 0.8861,
-          "procrustes_xfer_auc": 0.7393
+          "procrustes_xfer_auc": 0.7393,
+          "ridge_xfer_auc": 0.8151
         },
         {
           "k": 22,
           "native_auc": 0.8864,
-          "procrustes_xfer_auc": 0.7327
+          "procrustes_xfer_auc": 0.7327,
+          "ridge_xfer_auc": 0.8152
         },
         {
           "k": 23,
           "native_auc": 0.8875,
-          "procrustes_xfer_auc": 0.7297
+          "procrustes_xfer_auc": 0.7297,
+          "ridge_xfer_auc": 0.8159
         },
         {
           "k": 24,
           "native_auc": 0.8871,
-          "procrustes_xfer_auc": 0.7168
+          "procrustes_xfer_auc": 0.7168,
+          "ridge_xfer_auc": 0.8186
         },
         {
           "k": 25,
           "native_auc": 0.8886,
-          "procrustes_xfer_auc": 0.7234
+          "procrustes_xfer_auc": 0.7234,
+          "ridge_xfer_auc": 0.8187
         },
         {
           "k": 26,
           "native_auc": 0.8899,
-          "procrustes_xfer_auc": 0.725
+          "procrustes_xfer_auc": 0.725,
+          "ridge_xfer_auc": 0.8216
         },
         {
           "k": 27,
           "native_auc": 0.8897,
-          "procrustes_xfer_auc": 0.7239
+          "procrustes_xfer_auc": 0.7239,
+          "ridge_xfer_auc": 0.8242
         },
         {
           "k": 28,
           "native_auc": 0.891,
-          "procrustes_xfer_auc": 0.7196
+          "procrustes_xfer_auc": 0.7196,
+          "ridge_xfer_auc": 0.8253
         },
         {
           "k": 29,
           "native_auc": 0.8919,
-          "procrustes_xfer_auc": 0.7117
+          "procrustes_xfer_auc": 0.7117,
+          "ridge_xfer_auc": 0.8259
         },
         {
           "k": 30,
           "native_auc": 0.8925,
-          "procrustes_xfer_auc": 0.7144
+          "procrustes_xfer_auc": 0.7144,
+          "ridge_xfer_auc": 0.8298
         },
         {
           "k": 31,
           "native_auc": 0.8926,
-          "procrustes_xfer_auc": 0.7108
+          "procrustes_xfer_auc": 0.7108,
+          "ridge_xfer_auc": 0.8325
         },
         {
           "k": 32,
           "native_auc": 0.8926,
-          "procrustes_xfer_auc": 0.7096
+          "procrustes_xfer_auc": 0.7096,
+          "ridge_xfer_auc": 0.8326
         },
         {
           "k": 33,
           "native_auc": 0.8935,
-          "procrustes_xfer_auc": 0.7078
+          "procrustes_xfer_auc": 0.7078,
+          "ridge_xfer_auc": 0.8336
         },
         {
           "k": 34,
           "native_auc": 0.8937,
-          "procrustes_xfer_auc": 0.7067
+          "procrustes_xfer_auc": 0.7067,
+          "ridge_xfer_auc": 0.837
         },
         {
           "k": 35,
           "native_auc": 0.8938,
-          "procrustes_xfer_auc": 0.709
+          "procrustes_xfer_auc": 0.709,
+          "ridge_xfer_auc": 0.8387
         },
         {
           "k": 36,
           "native_auc": 0.8946,
-          "procrustes_xfer_auc": 0.7072
+          "procrustes_xfer_auc": 0.7072,
+          "ridge_xfer_auc": 0.8379
         },
         {
           "k": 37,
           "native_auc": 0.8948,
-          "procrustes_xfer_auc": 0.7053
+          "procrustes_xfer_auc": 0.7053,
+          "ridge_xfer_auc": 0.8377
         },
         {
           "k": 38,
           "native_auc": 0.8972,
-          "procrustes_xfer_auc": 0.6965
+          "procrustes_xfer_auc": 0.6965,
+          "ridge_xfer_auc": 0.8395
         },
         {
           "k": 39,
           "native_auc": 0.8986,
-          "procrustes_xfer_auc": 0.6933
+          "procrustes_xfer_auc": 0.6933,
+          "ridge_xfer_auc": 0.8402
         },
         {
           "k": 40,
           "native_auc": 0.8988,
-          "procrustes_xfer_auc": 0.6943
+          "procrustes_xfer_auc": 0.6943,
+          "ridge_xfer_auc": 0.8423
         },
         {
           "k": 41,
           "native_auc": 0.899,
-          "procrustes_xfer_auc": 0.6954
+          "procrustes_xfer_auc": 0.6954,
+          "ridge_xfer_auc": 0.8429
         },
         {
           "k": 42,
           "native_auc": 0.8988,
-          "procrustes_xfer_auc": 0.6872
+          "procrustes_xfer_auc": 0.6872,
+          "ridge_xfer_auc": 0.8433
         },
         {
           "k": 43,
           "native_auc": 0.8994,
-          "procrustes_xfer_auc": 0.6911
+          "procrustes_xfer_auc": 0.6911,
+          "ridge_xfer_auc": 0.8452
         },
         {
           "k": 44,
           "native_auc": 0.8997,
-          "procrustes_xfer_auc": 0.6892
+          "procrustes_xfer_auc": 0.6892,
+          "ridge_xfer_auc": 0.8459
         },
         {
           "k": 45,
           "native_auc": 0.8997,
-          "procrustes_xfer_auc": 0.6915
+          "procrustes_xfer_auc": 0.6915,
+          "ridge_xfer_auc": 0.8459
         },
         {
           "k": 46,
           "native_auc": 0.9016,
-          "procrustes_xfer_auc": 0.693
+          "procrustes_xfer_auc": 0.693,
+          "ridge_xfer_auc": 0.8469
         },
         {
           "k": 47,
           "native_auc": 0.9035,
-          "procrustes_xfer_auc": 0.6838
+          "procrustes_xfer_auc": 0.6838,
+          "ridge_xfer_auc": 0.8472
         },
         {
           "k": 48,
           "native_auc": 0.904,
-          "procrustes_xfer_auc": 0.6854
+          "procrustes_xfer_auc": 0.6854,
+          "ridge_xfer_auc": 0.8494
         },
         {
           "k": 49,
           "native_auc": 0.904,
-          "procrustes_xfer_auc": 0.6879
+          "procrustes_xfer_auc": 0.6879,
+          "ridge_xfer_auc": 0.8498
         },
         {
           "k": 50,
           "native_auc": 0.9053,
-          "procrustes_xfer_auc": 0.6879
+          "procrustes_xfer_auc": 0.6879,
+          "ridge_xfer_auc": 0.8515
         },
         {
           "k": 51,
           "native_auc": 0.9053,
-          "procrustes_xfer_auc": 0.6893
+          "procrustes_xfer_auc": 0.6893,
+          "ridge_xfer_auc": 0.8535
         },
         {
           "k": 52,
           "native_auc": 0.9055,
-          "procrustes_xfer_auc": 0.6944
+          "procrustes_xfer_auc": 0.6944,
+          "ridge_xfer_auc": 0.854
         },
         {
           "k": 53,
           "native_auc": 0.9057,
-          "procrustes_xfer_auc": 0.689
+          "procrustes_xfer_auc": 0.689,
+          "ridge_xfer_auc": 0.8548
         },
         {
           "k": 54,
           "native_auc": 0.906,
-          "procrustes_xfer_auc": 0.691
+          "procrustes_xfer_auc": 0.691,
+          "ridge_xfer_auc": 0.8546
         },
         {
           "k": 55,
           "native_auc": 0.9059,
-          "procrustes_xfer_auc": 0.6884
+          "procrustes_xfer_auc": 0.6884,
+          "ridge_xfer_auc": 0.8551
         },
         {
           "k": 56,
           "native_auc": 0.9061,
-          "procrustes_xfer_auc": 0.6922
+          "procrustes_xfer_auc": 0.6922,
+          "ridge_xfer_auc": 0.8556
         },
         {
           "k": 57,
           "native_auc": 0.9061,
-          "procrustes_xfer_auc": 0.6914
+          "procrustes_xfer_auc": 0.6914,
+          "ridge_xfer_auc": 0.8559
         },
         {
           "k": 58,
           "native_auc": 0.9067,
-          "procrustes_xfer_auc": 0.6955
+          "procrustes_xfer_auc": 0.6955,
+          "ridge_xfer_auc": 0.8561
         },
         {
           "k": 59,
           "native_auc": 0.907,
-          "procrustes_xfer_auc": 0.6924
+          "procrustes_xfer_auc": 0.6924,
+          "ridge_xfer_auc": 0.8565
         },
         {
           "k": 60,
           "native_auc": 0.9079,
-          "procrustes_xfer_auc": 0.6868
+          "procrustes_xfer_auc": 0.6868,
+          "ridge_xfer_auc": 0.8573
         },
         {
           "k": 61,
           "native_auc": 0.9082,
-          "procrustes_xfer_auc": 0.6842
+          "procrustes_xfer_auc": 0.6842,
+          "ridge_xfer_auc": 0.8577
         },
         {
           "k": 62,
           "native_auc": 0.9084,
-          "procrustes_xfer_auc": 0.684
+          "procrustes_xfer_auc": 0.684,
+          "ridge_xfer_auc": 0.8584
         },
         {
           "k": 63,
           "native_auc": 0.9093,
-          "procrustes_xfer_auc": 0.684
+          "procrustes_xfer_auc": 0.684,
+          "ridge_xfer_auc": 0.8591
         },
         {
           "k": 64,
           "native_auc": 0.91,
-          "procrustes_xfer_auc": 0.6782
+          "procrustes_xfer_auc": 0.6782,
+          "ridge_xfer_auc": 0.8593
         },
         {
           "k": 80,
           "native_auc": 0.9128,
-          "procrustes_xfer_auc": 0.6618
+          "procrustes_xfer_auc": 0.6618,
+          "ridge_xfer_auc": 0.8628
         },
         {
           "k": 96,
           "native_auc": 0.9161,
-          "procrustes_xfer_auc": 0.661
+          "procrustes_xfer_auc": 0.661,
+          "ridge_xfer_auc": 0.8653
         },
         {
           "k": 128,
           "native_auc": 0.9179,
-          "procrustes_xfer_auc": 0.6528
+          "procrustes_xfer_auc": 0.6528,
+          "ridge_xfer_auc": 0.8682
         },
         {
           "k": 192,
           "native_auc": 0.9215,
-          "procrustes_xfer_auc": 0.6592
+          "procrustes_xfer_auc": 0.6592,
+          "ridge_xfer_auc": 0.8726
         },
         {
           "k": 256,
           "native_auc": 0.9226,
-          "procrustes_xfer_auc": 0.6648
+          "procrustes_xfer_auc": 0.6648,
+          "ridge_xfer_auc": 0.8759
         },
         {
           "k": 384,
           "native_auc": 0.9229,
-          "procrustes_xfer_auc": 0.6736
+          "procrustes_xfer_auc": 0.6736,
+          "ridge_xfer_auc": 0.8787
         }
       ],
       "c4_lejepa_d4_to_c2_moco_d4": [
         {
           "k": 1,
           "native_auc": 0.6658,
-          "procrustes_xfer_auc": 0.5454
+          "procrustes_xfer_auc": 0.5454,
+          "ridge_xfer_auc": 0.5454
         },
         {
           "k": 2,
           "native_auc": 0.805,
-          "procrustes_xfer_auc": 0.6475
+          "procrustes_xfer_auc": 0.6475,
+          "ridge_xfer_auc": 0.6352
         },
         {
           "k": 3,
           "native_auc": 0.8262,
-          "procrustes_xfer_auc": 0.6731
+          "procrustes_xfer_auc": 0.6731,
+          "ridge_xfer_auc": 0.6754
         },
         {
           "k": 4,
           "native_auc": 0.8334,
-          "procrustes_xfer_auc": 0.707
+          "procrustes_xfer_auc": 0.707,
+          "ridge_xfer_auc": 0.7257
         },
         {
           "k": 5,
           "native_auc": 0.8394,
-          "procrustes_xfer_auc": 0.7125
+          "procrustes_xfer_auc": 0.7125,
+          "ridge_xfer_auc": 0.7336
         },
         {
           "k": 6,
           "native_auc": 0.8504,
-          "procrustes_xfer_auc": 0.7159
+          "procrustes_xfer_auc": 0.7159,
+          "ridge_xfer_auc": 0.7455
         },
         {
           "k": 7,
           "native_auc": 0.8582,
-          "procrustes_xfer_auc": 0.7077
+          "procrustes_xfer_auc": 0.7077,
+          "ridge_xfer_auc": 0.7454
         },
         {
           "k": 8,
           "native_auc": 0.8674,
-          "procrustes_xfer_auc": 0.7216
+          "procrustes_xfer_auc": 0.7216,
+          "ridge_xfer_auc": 0.7684
         },
         {
           "k": 9,
           "native_auc": 0.8708,
-          "procrustes_xfer_auc": 0.7233
+          "procrustes_xfer_auc": 0.7233,
+          "ridge_xfer_auc": 0.7703
         },
         {
           "k": 10,
           "native_auc": 0.8718,
-          "procrustes_xfer_auc": 0.7266
+          "procrustes_xfer_auc": 0.7266,
+          "ridge_xfer_auc": 0.7718
         },
         {
           "k": 11,
           "native_auc": 0.8768,
-          "procrustes_xfer_auc": 0.7241
+          "procrustes_xfer_auc": 0.7241,
+          "ridge_xfer_auc": 0.7765
         },
         {
           "k": 12,
           "native_auc": 0.8771,
-          "procrustes_xfer_auc": 0.7354
+          "procrustes_xfer_auc": 0.7354,
+          "ridge_xfer_auc": 0.7846
         },
         {
           "k": 13,
           "native_auc": 0.8774,
-          "procrustes_xfer_auc": 0.7339
+          "procrustes_xfer_auc": 0.7339,
+          "ridge_xfer_auc": 0.7894
         },
         {
           "k": 14,
           "native_auc": 0.881,
-          "procrustes_xfer_auc": 0.7334
+          "procrustes_xfer_auc": 0.7334,
+          "ridge_xfer_auc": 0.7921
         },
         {
           "k": 15,
           "native_auc": 0.8817,
-          "procrustes_xfer_auc": 0.731
+          "procrustes_xfer_auc": 0.731,
+          "ridge_xfer_auc": 0.7925
         },
         {
           "k": 16,
           "native_auc": 0.8828,
-          "procrustes_xfer_auc": 0.7241
+          "procrustes_xfer_auc": 0.7241,
+          "ridge_xfer_auc": 0.797
         },
         {
           "k": 17,
           "native_auc": 0.8825,
-          "procrustes_xfer_auc": 0.7284
+          "procrustes_xfer_auc": 0.7284,
+          "ridge_xfer_auc": 0.8084
         },
         {
           "k": 18,
           "native_auc": 0.8852,
-          "procrustes_xfer_auc": 0.6963
+          "procrustes_xfer_auc": 0.6963,
+          "ridge_xfer_auc": 0.8087
         },
         {
           "k": 19,
           "native_auc": 0.8854,
-          "procrustes_xfer_auc": 0.6904
+          "procrustes_xfer_auc": 0.6904,
+          "ridge_xfer_auc": 0.8114
         },
         {
           "k": 20,
           "native_auc": 0.8859,
-          "procrustes_xfer_auc": 0.6879
+          "procrustes_xfer_auc": 0.6879,
+          "ridge_xfer_auc": 0.8114
         },
         {
           "k": 21,
           "native_auc": 0.8861,
-          "procrustes_xfer_auc": 0.6914
+          "procrustes_xfer_auc": 0.6914,
+          "ridge_xfer_auc": 0.813
         },
         {
           "k": 22,
           "native_auc": 0.8864,
-          "procrustes_xfer_auc": 0.6826
+          "procrustes_xfer_auc": 0.6826,
+          "ridge_xfer_auc": 0.8124
         },
         {
           "k": 23,
           "native_auc": 0.8875,
-          "procrustes_xfer_auc": 0.681
+          "procrustes_xfer_auc": 0.681,
+          "ridge_xfer_auc": 0.8136
         },
         {
           "k": 24,
           "native_auc": 0.8871,
-          "procrustes_xfer_auc": 0.6799
+          "procrustes_xfer_auc": 0.6799,
+          "ridge_xfer_auc": 0.8134
         },
         {
           "k": 25,
           "native_auc": 0.8886,
-          "procrustes_xfer_auc": 0.6769
+          "procrustes_xfer_auc": 0.6769,
+          "ridge_xfer_auc": 0.8158
         },
         {
           "k": 26,
           "native_auc": 0.8899,
-          "procrustes_xfer_auc": 0.6713
+          "procrustes_xfer_auc": 0.6713,
+          "ridge_xfer_auc": 0.8179
         },
         {
           "k": 27,
           "native_auc": 0.8897,
-          "procrustes_xfer_auc": 0.6682
+          "procrustes_xfer_auc": 0.6682,
+          "ridge_xfer_auc": 0.819
         },
         {
           "k": 28,
           "native_auc": 0.891,
-          "procrustes_xfer_auc": 0.6656
+          "procrustes_xfer_auc": 0.6656,
+          "ridge_xfer_auc": 0.8199
         },
         {
           "k": 29,
           "native_auc": 0.8919,
-          "procrustes_xfer_auc": 0.6566
+          "procrustes_xfer_auc": 0.6566,
+          "ridge_xfer_auc": 0.8213
         },
         {
           "k": 30,
           "native_auc": 0.8925,
-          "procrustes_xfer_auc": 0.6574
+          "procrustes_xfer_auc": 0.6574,
+          "ridge_xfer_auc": 0.8221
         },
         {
           "k": 31,
           "native_auc": 0.8926,
-          "procrustes_xfer_auc": 0.6648
+          "procrustes_xfer_auc": 0.6648,
+          "ridge_xfer_auc": 0.8224
         },
         {
           "k": 32,
           "native_auc": 0.8926,
-          "procrustes_xfer_auc": 0.6601
+          "procrustes_xfer_auc": 0.6601,
+          "ridge_xfer_auc": 0.8245
         },
         {
           "k": 33,
           "native_auc": 0.8935,
-          "procrustes_xfer_auc": 0.6659
+          "procrustes_xfer_auc": 0.6659,
+          "ridge_xfer_auc": 0.825
         },
         {
           "k": 34,
           "native_auc": 0.8937,
-          "procrustes_xfer_auc": 0.6624
+          "procrustes_xfer_auc": 0.6624,
+          "ridge_xfer_auc": 0.8256
         },
         {
           "k": 35,
           "native_auc": 0.8938,
-          "procrustes_xfer_auc": 0.6656
+          "procrustes_xfer_auc": 0.6656,
+          "ridge_xfer_auc": 0.8266
         },
         {
           "k": 36,
           "native_auc": 0.8946,
-          "procrustes_xfer_auc": 0.6709
+          "procrustes_xfer_auc": 0.6709,
+          "ridge_xfer_auc": 0.8274
         },
         {
           "k": 37,
           "native_auc": 0.8948,
-          "procrustes_xfer_auc": 0.6713
+          "procrustes_xfer_auc": 0.6713,
+          "ridge_xfer_auc": 0.8275
         },
         {
           "k": 38,
           "native_auc": 0.8972,
-          "procrustes_xfer_auc": 0.6674
+          "procrustes_xfer_auc": 0.6674,
+          "ridge_xfer_auc": 0.8294
         },
         {
           "k": 39,
           "native_auc": 0.8986,
-          "procrustes_xfer_auc": 0.6699
+          "procrustes_xfer_auc": 0.6699,
+          "ridge_xfer_auc": 0.8305
         },
         {
           "k": 40,
           "native_auc": 0.8988,
-          "procrustes_xfer_auc": 0.6683
+          "procrustes_xfer_auc": 0.6683,
+          "ridge_xfer_auc": 0.8303
         },
         {
           "k": 41,
           "native_auc": 0.899,
-          "procrustes_xfer_auc": 0.6719
+          "procrustes_xfer_auc": 0.6719,
+          "ridge_xfer_auc": 0.8304
         },
         {
           "k": 42,
           "native_auc": 0.8988,
-          "procrustes_xfer_auc": 0.6707
+          "procrustes_xfer_auc": 0.6707,
+          "ridge_xfer_auc": 0.8309
         },
         {
           "k": 43,
           "native_auc": 0.8994,
-          "procrustes_xfer_auc": 0.6707
+          "procrustes_xfer_auc": 0.6707,
+          "ridge_xfer_auc": 0.8315
         },
         {
           "k": 44,
           "native_auc": 0.8997,
-          "procrustes_xfer_auc": 0.668
+          "procrustes_xfer_auc": 0.668,
+          "ridge_xfer_auc": 0.8317
         },
         {
           "k": 45,
           "native_auc": 0.8997,
-          "procrustes_xfer_auc": 0.6602
+          "procrustes_xfer_auc": 0.6602,
+          "ridge_xfer_auc": 0.8322
         },
         {
           "k": 46,
           "native_auc": 0.9016,
-          "procrustes_xfer_auc": 0.6647
+          "procrustes_xfer_auc": 0.6647,
+          "ridge_xfer_auc": 0.8331
         },
         {
           "k": 47,
           "native_auc": 0.9035,
-          "procrustes_xfer_auc": 0.6548
+          "procrustes_xfer_auc": 0.6548,
+          "ridge_xfer_auc": 0.8325
         },
         {
           "k": 48,
           "native_auc": 0.904,
-          "procrustes_xfer_auc": 0.6517
+          "procrustes_xfer_auc": 0.6517,
+          "ridge_xfer_auc": 0.8334
         },
         {
           "k": 49,
           "native_auc": 0.904,
-          "procrustes_xfer_auc": 0.6495
+          "procrustes_xfer_auc": 0.6495,
+          "ridge_xfer_auc": 0.8352
         },
         {
           "k": 50,
           "native_auc": 0.9053,
-          "procrustes_xfer_auc": 0.6499
+          "procrustes_xfer_auc": 0.6499,
+          "ridge_xfer_auc": 0.8352
         },
         {
           "k": 51,
           "native_auc": 0.9053,
-          "procrustes_xfer_auc": 0.649
+          "procrustes_xfer_auc": 0.649,
+          "ridge_xfer_auc": 0.8357
         },
         {
           "k": 52,
           "native_auc": 0.9055,
-          "procrustes_xfer_auc": 0.6489
+          "procrustes_xfer_auc": 0.6489,
+          "ridge_xfer_auc": 0.8357
         },
         {
           "k": 53,
           "native_auc": 0.9057,
-          "procrustes_xfer_auc": 0.6433
+          "procrustes_xfer_auc": 0.6433,
+          "ridge_xfer_auc": 0.8359
         },
         {
           "k": 54,
           "native_auc": 0.906,
-          "procrustes_xfer_auc": 0.6432
+          "procrustes_xfer_auc": 0.6432,
+          "ridge_xfer_auc": 0.8369
         },
         {
           "k": 55,
           "native_auc": 0.9059,
-          "procrustes_xfer_auc": 0.6405
+          "procrustes_xfer_auc": 0.6405,
+          "ridge_xfer_auc": 0.839
         },
         {
           "k": 56,
           "native_auc": 0.9061,
-          "procrustes_xfer_auc": 0.6396
+          "procrustes_xfer_auc": 0.6396,
+          "ridge_xfer_auc": 0.8391
         },
         {
           "k": 57,
           "native_auc": 0.9061,
-          "procrustes_xfer_auc": 0.6349
+          "procrustes_xfer_auc": 0.6349,
+          "ridge_xfer_auc": 0.8392
         },
         {
           "k": 58,
           "native_auc": 0.9067,
-          "procrustes_xfer_auc": 0.636
+          "procrustes_xfer_auc": 0.636,
+          "ridge_xfer_auc": 0.8391
         },
         {
           "k": 59,
           "native_auc": 0.907,
-          "procrustes_xfer_auc": 0.6349
+          "procrustes_xfer_auc": 0.6349,
+          "ridge_xfer_auc": 0.8395
         },
         {
           "k": 60,
           "native_auc": 0.9079,
-          "procrustes_xfer_auc": 0.6455
+          "procrustes_xfer_auc": 0.6455,
+          "ridge_xfer_auc": 0.8399
         },
         {
           "k": 61,
           "native_auc": 0.9082,
-          "procrustes_xfer_auc": 0.6455
+          "procrustes_xfer_auc": 0.6455,
+          "ridge_xfer_auc": 0.8403
         },
         {
           "k": 62,
           "native_auc": 0.9084,
-          "procrustes_xfer_auc": 0.6323
+          "procrustes_xfer_auc": 0.6323,
+          "ridge_xfer_auc": 0.8406
         },
         {
           "k": 63,
           "native_auc": 0.9093,
-          "procrustes_xfer_auc": 0.6313
+          "procrustes_xfer_auc": 0.6313,
+          "ridge_xfer_auc": 0.8405
         },
         {
           "k": 64,
           "native_auc": 0.91,
-          "procrustes_xfer_auc": 0.6389
+          "procrustes_xfer_auc": 0.6389,
+          "ridge_xfer_auc": 0.8411
         },
         {
           "k": 80,
           "native_auc": 0.9128,
-          "procrustes_xfer_auc": 0.6193
+          "procrustes_xfer_auc": 0.6193,
+          "ridge_xfer_auc": 0.8458
         },
         {
           "k": 96,
           "native_auc": 0.9161,
-          "procrustes_xfer_auc": 0.6313
+          "procrustes_xfer_auc": 0.6313,
+          "ridge_xfer_auc": 0.8492
         },
         {
           "k": 128,
           "native_auc": 0.9179,
-          "procrustes_xfer_auc": 0.6263
+          "procrustes_xfer_auc": 0.6263,
+          "ridge_xfer_auc": 0.8521
         },
         {
           "k": 192,
           "native_auc": 0.9215,
-          "procrustes_xfer_auc": 0.6402
+          "procrustes_xfer_auc": 0.6402,
+          "ridge_xfer_auc": 0.855
         },
         {
           "k": 256,
           "native_auc": 0.9226,
-          "procrustes_xfer_auc": 0.6417
+          "procrustes_xfer_auc": 0.6417,
+          "ridge_xfer_auc": 0.8555
         },
         {
           "k": 384,
           "native_auc": 0.9229,
-          "procrustes_xfer_auc": 0.643
+          "procrustes_xfer_auc": 0.643,
+          "ridge_xfer_auc": 0.8557
         }
       ]
     },

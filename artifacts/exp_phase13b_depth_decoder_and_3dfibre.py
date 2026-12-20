@@ -68,29 +68,46 @@ OUT_SITE = ROOT / "site/public/data/phase13b_depth_decoder_and_3dfibre.json"
 SEED = 20261218
 
 
-def _rgb_array_to_webp_b64(rgb_01: np.ndarray, size: int = 88) -> str:
+def _stretch_card01(rgb_01: np.ndarray) -> np.ndarray:
+    """Gentle astronomical midtone stretch keyed to the central galaxy core so decoded cards are crisp on light paper."""
+    h, w, _ = rgb_01.shape
+    c0, c1 = h // 4, (3 * h) // 4
+    core = rgb_01[c0:c1, c0:c1, :]
+    bg = np.percentile(rgb_01, 10, axis=(0, 1), keepdims=True)
+    sub = np.maximum(rgb_01 - 0.75 * bg, 0.0)
+    hi = max(float(np.percentile(core, 99.2)), float(np.percentile(sub, 98.5)), 0.06)
+    normed = np.clip(sub / hi, 0.0, 1.0)
+    # Perceptual gamma 0.62 lifts faint outer arms & disc tilt without blowing out the bulge
+    return np.power(normed, 0.62).astype(np.float32)
+
+
+def _rgb_array_to_webp_b64(rgb_01: np.ndarray, size: int = 88, stretch: bool = True) -> str:
     """rgb_01: (H, W, 3) float in [0, 1]."""
-    u8 = np.clip(rgb_01 * 255.0, 0, 255).astype(np.uint8)
+    vis = _stretch_card01(rgb_01) if stretch else rgb_01
+    u8 = np.clip(vis * 255.0, 0, 255).astype(np.uint8)
     im = Image.fromarray(u8).resize((size, size), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, format="WEBP", quality=82, method=4)
+    im.save(buf, format="WEBP", quality=85, method=4)
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 def _raw_gri_to_display01(raw_gri: np.ndarray) -> np.ndarray:
-    """Convert (3, H, W) raw g,r,i flux to clean [0, 1] (H, W, 3) Lupton RGB."""
+    """Convert (3, H, W) raw g,r,i flux to clean [0, 1] (H, W, 3) Lupton RGB keyed to central galaxy starlight."""
     g = raw_gri[0] - np.median(raw_gri[0])
     r = raw_gri[1] - np.median(raw_gri[1])
     ib = raw_gri[2] - np.median(raw_gri[2])
     inten = np.maximum((ib + r + g) / 3.0, 0.0)
-    sc = float(np.percentile(inten, 99.3)) + 1e-5
-    q = 8.0
+    h, w = inten.shape
+    core_inten = inten[h // 4 : (3 * h) // 4, w // 4 : (3 * w) // 4]
+    sc = max(float(np.percentile(core_inten, 99.0)), float(np.percentile(inten, 97.5)), 1e-4)
+    q = 8.5
     fi = np.arcsinh(q * inten / sc) / (q * np.maximum(inten, 1e-8) / sc)
     rgb = np.stack(
         [np.maximum(ib, 0.0) * fi, np.maximum(r, 0.0) * fi, np.maximum(g, 0.0) * fi * 1.15],
         axis=-1,
     )
-    hi = float(np.percentile(rgb, 99.8)) + 1e-5
+    core_rgb = rgb[h // 4 : (3 * h) // 4, w // 4 : (3 * w) // 4]
+    hi = max(float(np.percentile(core_rgb, 99.6)), 1e-4)
     return np.clip(rgb[::-1] / hi, 0.0, 1.0).astype(np.float32)
 
 
@@ -397,8 +414,14 @@ def run_p13_5_counterfactual_decoder(
         ("bar", "Stellar Bar (Unbarred → Barred Disc)", "t03_bar_a06_bar_fraction"),
     ]
     alphas = [-2.2, -1.1, 0.0, 1.1, 2.2]
-    # Start walk from median-like moderately face-on disc galaxy
-    i_base = int(np.argmin(np.sum(Ste48[:, :6] ** 2, axis=1)))
+    # Start walk from a well-resolved, moderately bright intermediate disc galaxy (not a faint empty smudge!)
+    core_bright = Y_te_img[:, :, 20:44, 20:44].mean(axis=(1, 2, 3))
+    mid_score = (
+        core_bright * 2.5
+        - 0.08 * np.sum(Ste48[:, :6] ** 2, axis=1)
+        - 1.2 * comp_strength
+    )
+    i_base = int(np.argmax(mid_score))
     z0_384 = Zte_s[i_base]
 
     walks_out = []

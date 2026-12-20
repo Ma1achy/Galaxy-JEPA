@@ -43,7 +43,7 @@ export function mountAttention72(container, deepData, p12eData) {
   const hasPerMorph = Boolean(p12eData && p12eData.attention && p12eData.specimens);
   let activeTab = hasPerMorph ? 'morph' : 'matrix';
   let specIdx = 0;          // 0..6 morphology archetypes
-  let layerChoice = 'le_10'; // le_0, le_3, le_6, le_8, le_10, le_11, mo_10, ma_10
+  let layerChoice = 'le_6'; // default to mid-layer b6 where core vs outer-disc division of labour is clearest
   let overlayAlpha = 0.68;
   let matrixModel = 'lejepa';
 
@@ -53,75 +53,69 @@ export function mountAttention72(container, deepData, p12eData) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">What Self-Attention Heads Look At Across Galaxy Morphologies (72-Head &amp; Causal Map Studio)</h3>
+          <h3 class="fig-title">What self-attention heads attend to — and why empty sky never becomes a register sink</h3>
           <p class="fig-sub">
-            Inspect what each of the <strong>6 individual attention heads</strong> attends to on real spirals, edge-on spindles, bars, smooth ellipticals, tidal mergers, and star-contaminated stamps — and compare raw attention against <strong>attention rollout</strong>, <strong>causal patch importance</strong>, and the <strong>Darcet register-sink audit</strong>.
+            Compare all six heads per layer against multi-block attention rollout and 2&times;2 causal patch occlusion, or switch to the 72-head sky-register norm audit.
           </p>
         </div>
         <div class="seg-group" id="a72Tabs">
-          ${hasPerMorph ? `<button class="seg-btn active" data-at="morph">1. Per-Morphology Head Maps</button>` : ''}
-          <button class="seg-btn ${hasPerMorph ? '' : 'active'}" data-at="matrix">2. All 72 Heads &amp; Darcet Registers</button>
+          ${hasPerMorph ? `<button class="seg-btn active" data-at="morph">Per-morphology head maps</button>` : ''}
+          <button class="seg-btn ${hasPerMorph ? '' : 'active'}" data-at="matrix">All 72 heads &amp; register audit</button>
         </div>
       </div>
 
-      <!-- TAB 1: Per-Morphology Real-Image 6-Head + Rollout + Causal Patch Studio -->
       <div id="a72Pane_morph" class="stage-panel" style="display:${hasPerMorph ? 'block' : 'none'};">
-        <!-- 7 Morphology Specimen Strip -->
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
-          <span style="font-size:12px;font-weight:600;color:var(--ink);">Choose Morphology Archetype:</span>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <label style="font-size:11.5px;color:var(--muted);">Heatmap opacity:
-              <input id="a72Alpha" type="range" min="0.2" max="0.92" step="0.04" value="0.68" style="width:90px;vertical-align:middle;margin-left:4px;" />
-            </label>
-          </div>
+          <span style="font-size:12px;font-weight:600;color:var(--ink);">Galaxy specimen:</span>
+          <label style="font-size:11.5px;color:var(--muted);">Overlay opacity:
+            <input id="a72Alpha" type="range" min="0.2" max="0.92" step="0.04" value="0.68" style="width:90px;vertical-align:middle;margin-left:4px;" />
+          </label>
         </div>
         <div id="a72MorphStrip" style="display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:8px;margin-bottom:14px;"></div>
 
-        <!-- Model & Depth Selector -->
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-          <span style="font-size:12px;font-weight:600;color:var(--ink);">Encoder &amp; Transformer Block Depth:</span>
+          <span style="font-size:12px;font-weight:600;color:var(--ink);">Encoder &amp; depth:</span>
           <div class="seg-group" id="a72LayerSeg">
             <button class="seg-btn" data-lc="le_0">LeJEPA b0</button>
             <button class="seg-btn" data-lc="le_3">b3</button>
-            <button class="seg-btn" data-lc="le_6">b6</button>
+            <button class="seg-btn active" data-lc="le_6">b6 (Mid-layer)</button>
             <button class="seg-btn" data-lc="le_8">b8</button>
-            <button class="seg-btn active" data-lc="le_10">LeJEPA b10 (Readout)</button>
+            <button class="seg-btn" data-lc="le_10">b10 (Readout)</button>
             <button class="seg-btn" data-lc="le_11">b11</button>
             <button class="seg-btn" data-lc="mo_10">MoCo-v3 b10</button>
             <button class="seg-btn" data-lc="ma_10">MAE b10</button>
           </div>
         </div>
 
-        <!-- 6 Individual Attention Heads Overlaid Directly on the Real Galaxy Cutout -->
         <div id="a72HeadsGrid" style="display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:10px;margin-bottom:16px;"></div>
 
-        <!-- Bottom Comparison Row: Clean Photo vs Multi-Block Attention Rollout vs Measured Causal 2x2 Occlusion Map -->
-        <div id="a72CompareRow" style="display:grid;grid-template-columns:160px 160px 160px minmax(0,1fr);gap:14px;align-items:center;padding-top:14px;border-top:1px solid var(--line);" class="ap-grid"></div>
+        <div id="a72CompareRow" class="ap-grid" style="display:grid;grid-template-columns:156px 156px 156px minmax(0,1fr);gap:14px;align-items:center;padding-top:14px;border-top:1px solid var(--line);"></div>
       </div>
 
-      <!-- TAB 2: Complete 12x6 = 72-Head Matrix & Darcet Register Norm Ratio -->
       <div id="a72Pane_matrix" class="stage-panel" style="display:${hasPerMorph ? 'none' : 'block'};">
         <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
           <div class="seg-group">
-            <button class="seg-btn active" data-amod="lejepa">True LeJEPA</button>
+            <button class="seg-btn active" data-amod="lejepa">LeJEPA</button>
             <button class="seg-btn" data-amod="moco">MoCo-v3</button>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center;" class="ap-grid">
+        <div class="ap-grid" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-              <strong style="font-size:12.5px;color:var(--ink);">12 Blocks &times; 6 Heads Central 8&times;8 Attention Mass</strong>
-              <span id="a72Hover" style="font-size:11.5px;font-family:var(--mono);color:var(--muted);">Hover any head</span>
+              <strong style="font-size:12.5px;color:var(--ink);">12 blocks &times; 6 heads galaxy attention share</strong>
+              <span id="a72Hover" style="font-size:11.5px;font-family:var(--mono);color:var(--muted);">Click any cell to inspect maps</span>
             </div>
             <svg id="a72HeatSvg" viewBox="0 0 380 340" style="width:100%;height:auto;display:block;"></svg>
           </div>
           <div>
-            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:8px;">Darcet Max / Median Token Norm Ratio</strong>
+            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:8px;">Darcet max / median token norm ratio</strong>
             <svg id="a72NormSvg" viewBox="0 0 380 265" style="width:100%;height:auto;display:block;"></svg>
             <div id="a72Summary" style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55;"></div>
           </div>
         </div>
       </div>
+
+      <div class="fig-takeaway" id="a72Takeaway"></div>
     </div>
   `;
 
@@ -164,12 +158,12 @@ export function mountAttention72(container, deepData, p12eData) {
 
     let heads6 = [];
     let rollMap = att.rollout_lejepa[specIdx];
-    let modelLabel = 'True LeJEPA · Block 10';
+    let modelLabel = 'LeJEPA · Block 6';
     if (layerChoice.startsWith('le_')) {
       const bNum = layerChoice.split('_')[1];
       heads6 = att.lejepa_blocks[bNum][specIdx];
       rollMap = att.rollout_lejepa[specIdx];
-      modelLabel = `True LeJEPA · Block ${bNum}`;
+      modelLabel = `LeJEPA · Block ${bNum}`;
     } else if (layerChoice === 'mo_10') {
       heads6 = att.moco_b10[specIdx];
       rollMap = att.rollout_moco[specIdx];
@@ -236,13 +230,17 @@ export function mountAttention72(container, deepData, p12eData) {
           ${renderHeatmapOverlaySvg(causalMap, overlayAlpha, 'causal')}
         </div>
       </div>
-      <div style="background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:12.5px;line-height:1.58;color:var(--ink-body);">
-        <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">${modelLabel} on ${sp.name}</div>
+      <div style="font-size:12.5px;line-height:1.58;color:var(--muted);">
+        <div style="font-weight:600;color:var(--ink);margin-bottom:4px;">${modelLabel} on ${sp.name}</div>
         <div>
-          Across the 6 heads shown above, mean outer-sky attention is <strong class="num">${avgSky}%</strong> (even though sky covers 75% of the image), while <strong>Head ${maxRingHead.idx}</strong> allocates <strong class="num">${maxRingHead.val}%</strong> of its weight to the 48 outer-disc/arm ring tokens. Compare <em>Attention Rollout</em> (gold) with the <em>Measured Causal 2&times;2 Occlusion Map</em> (emerald): on elongated spindles and barred spirals, causal sensitivity elongates directly along the galaxy's stellar ridge, whereas in <strong>MAE b10</strong> attention scatters broadly across all 192 sky patches!
+          Mean outer-sky attention across these six heads is <strong class="num" style="color:var(--ink);">${avgSky}%</strong> (even though empty sky covers 75% of the frame), while <strong>Head ${maxRingHead.idx}</strong> places <strong class="num" style="color:var(--ink);">${maxRingHead.val}%</strong> on the 48 outer-disc ring patches.
         </div>
       </div>
     `;
+    const tk = container.querySelector('#a72Takeaway');
+    if (tk && activeTab === 'morph') {
+      tk.innerHTML = `At <strong>${modelLabel}</strong> on <strong>${sp.name.toLowerCase()}</strong>, outer-sky attention averages <strong>${avgSky}%</strong> while Head ${maxRingHead.idx} routes <strong>${maxRingHead.val}%</strong> onto the outer spiral-disc ring.`;
+    }
   }
 
   if (hasPerMorph) {
@@ -296,7 +294,21 @@ export function mountAttention72(container, deepData, p12eData) {
     heatSvg.innerHTML = hs;
     heatSvg.querySelectorAll('.a72-cell').forEach((g) => {
       g.addEventListener('mouseenter', () => {
-        hoverEl.textContent = `Block ${g.dataset.b} · Head ${g.dataset.h}: ${g.dataset.pct}% galaxy mass · H=${g.dataset.ent}`;
+        hoverEl.textContent = `Block ${g.dataset.b} · Head ${g.dataset.h}: ${g.dataset.pct}% galaxy mass (click to view maps →)`;
+      });
+      g.addEventListener('click', () => {
+        if (!hasPerMorph) return;
+        const b = Number(g.dataset.b);
+        if (matrixModel === 'moco') {
+          layerChoice = 'mo_10';
+        } else {
+          const avail = [0, 3, 6, 8, 10, 11];
+          const nearest = avail.reduce((best, x) => (Math.abs(x - b) < Math.abs(best - b) ? x : best), 6);
+          layerChoice = `le_${nearest}`;
+        }
+        container.querySelectorAll('[data-lc]').forEach((btn) => btn.classList.toggle('active', btn.dataset.lc === layerChoice));
+        setTab('morph');
+        renderPerMorph();
       });
     });
 
@@ -325,11 +337,31 @@ export function mountAttention72(container, deepData, p12eData) {
     leR.forEach((v, i) => (s += `<circle cx="${xOf(i)}" cy="${yOf(v)}" r="3.4" fill="var(--accent)"/>`));
     moR.forEach((v, i) => (s += `<circle cx="${xOf(i)}" cy="${yOf(v)}" r="3.2" fill="var(--emerald)"/>`));
     [0, 3, 6, 9, 11].forEach((b) => (s += `<text x="${xOf(b)}" y="${H - padB + 16}" font-size="10.5" text-anchor="middle" fill="var(--muted)">b${b}</text>`));
-    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.5" text-anchor="middle" fill="var(--muted)">Blue: True LeJEPA &middot; Emerald dashed: MoCo-v3</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.5" text-anchor="middle" fill="var(--muted)">Blue: LeJEPA &middot; Emerald dashed: MoCo-v3</text>`;
     normSvg.innerHTML = s;
 
-    sumEl.innerHTML = `Unlike DINOv2 (which develops 10–50&times; outlier register sinks on background patches), <strong>True LeJEPA stays flat at ${leR[10]}&times;</strong> with <strong>0.0% sky outliers</strong> at Block 10 (vs. ${moR[10]}&times; in MoCo-v3).`;
+    sumEl.innerHTML = `Unlike DINOv2 (which develops 10&ndash;50&times; outlier register spikes on background patches), <strong>LeJEPA stays flat at ${leR[10]}&times;</strong> with <strong>0.0% sky register outliers</strong> at Block 10 (vs. ${moR[10]}&times; in MoCo-v3).`;
+    const tk = container.querySelector('#a72Takeaway');
+    if (tk && activeTab === 'matrix') {
+      tk.innerHTML = `Across all 72 attention heads, LeJEPA maintains a flat <strong>${leR[10]}&times;</strong> max-to-median token norm ratio with <strong>0.0% sky scratchpad registers</strong>.`;
+    }
   }
+
+  function setTab(tab) {
+    activeTab = tab === 'matrix' ? 'matrix' : 'morph';
+    container.querySelectorAll('[data-at]').forEach((b) => b.classList.toggle('active', b.dataset.at === activeTab));
+    paneMorph.style.display = activeTab === 'morph' ? 'block' : 'none';
+    paneMatrix.style.display = activeTab === 'matrix' ? 'block' : 'none';
+    if (activeTab === 'matrix') renderMatrix();
+    else renderPerMorph();
+  }
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'attn' && action === 'tab') {
+      setTab(arg === 'audit' ? 'matrix' : 'morph');
+    }
+  });
 
   container.querySelectorAll('[data-amod]').forEach((btn) => {
     btn.addEventListener('click', () => {

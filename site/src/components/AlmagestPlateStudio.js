@@ -134,7 +134,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     rulerOnY: false,
     colour: 'votes',
     contours: true,
-    sliceWin: true,
+    sliceWin: false,
     filmMarks: false,
     hand: 'pan',
     customSlice: null,
@@ -145,7 +145,12 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     handleS: null,
     xf: null,
     fitS: 1,
+    tourIdx: 0,
   };
+
+  function cleanMName(nm) {
+    return String(nm || '').replace(/^True\s+/i, '');
+  }
 
   let bestScore = -1;
   for (let i = 0; i < N; i++) {
@@ -158,7 +163,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
 
   const TOURS = [
     {
-      label: '1. Bar vs. No Spiral (Tilted Haufe Walk)',
+      label: 'Bar vs. No Spiral (Tilted Haufe Walk)',
       apply: () => {
         St.mi = 0;
         St.view = 'axes';
@@ -167,10 +172,10 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         St.colour = 'votes';
         St.customSlice = null;
       },
-      note: 'How to read this: X is True LeJEPA’s calibrated bar score and Y is its “no spiral arms” score. Because barred galaxies in nature are usually face-on spirals, their Haufe pattern directions (Σw) overlap — so walking along “more barred” tilts the dashed red-pencil trajectory downward!',
+      note: 'X is LeJEPA’s calibrated bar score and Y is “no spiral arms”. Because barred galaxies in nature are usually face-on spirals, walking along the real galaxy cloud (Σw, dashed red line) tilts downward.',
     },
     {
-      label: '2. Where Volunteers Split (50/50 Boundary)',
+      label: 'Where Volunteers Split (50/50 Boundary)',
       apply: () => {
         St.mi = 0;
         St.view = 'axes';
@@ -179,10 +184,10 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         St.colour = 'doubt';
         St.customSlice = null;
       },
-      note: 'Colouring by “Where they split” (Purples) lights up ambiguous transition galaxies right above the orange histogram peak on the bottom ruler (“volunteers split here”) — showing that distance along LeJEPA’s label-free axis calibrates human perceptual uncertainty.',
+      note: 'Colouring by “Where they split” highlights ambiguous transition galaxies directly above the orange histogram peak on the bottom ruler (“volunteers split here”).',
     },
     {
-      label: '3. Compare MAE vs. LeJEPA / Zoobot on Bars',
+      label: 'Compare MAE vs. LeJEPA on Bars',
       apply: () => {
         St.mi = 4;
         St.view = 'axes';
@@ -191,10 +196,10 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         St.colour = 'votes';
         St.customSlice = null;
       },
-      note: 'In pixel-reconstructing MAE, barred diamonds (◆) and unbarred triangles (▲) collapse into an entangled cloud. Now click “True LeJEPA” or “Zoobot ConvNeXt-S” in the encoder bar right below and watch all 1,024 galaxies glide smoothly into clean morphological order!',
+      note: 'In pixel-reconstructing MAE, barred diamonds (◆) and unbarred triangles (▲) tangle together. Switch to LeJEPA or Zoobot above and watch all 1,024 galaxies glide into order.',
     },
     {
-      label: '4. The Flattened UMAP Map + Loneliness',
+      label: '2-D Cosine Neighbourhood Map + Loneliness',
       apply: () => {
         St.mi = 0;
         St.view = 'map';
@@ -202,7 +207,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         St.colour = 'lonely';
         St.customSlice = null;
       },
-      note: 'Switching to “The Map” flattens the full 384-D embedding via cosine UMAP while colouring by 8-NN “Loneliness” (cividis): common ellipticals and spirals pack the navy core while rare tidal mergers and bright-star artefacts glow khaki around the lonely rim.',
+      note: 'Flattening the native space via 2-D cosine UMAP and colouring by 8-NN loneliness packs common ellipticals and spirals in the core while pushing tidal mergers and bright-star artefacts to the lonely rim.',
     },
   ];
 
@@ -210,39 +215,32 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Almagest &middot; The Plate — Galaxies as Nine Encoders See Them (All 37 Galaxy Zoo Answers)</h3>
+          <h3 class="fig-title">Almagest &middot; The Plate</h3>
           <p class="fig-sub">
-            Every marker on the plate is one of <strong>${N.toLocaleString()} real held-out SDSS galaxies</strong>. Switch across <strong>all nine models</strong>, click the <strong>X or Y axis labels directly on the chart</strong> (or open the <strong>Question tree</strong> tab on the right) to choose any of the <strong>37 Galaxy Zoo answers</strong>, drag or <strong>Sweep the ruler</strong>, or click any galaxy to inspect volunteer votes, model readouts, and native nearest neighbours.
+            ${N.toLocaleString()} held-out SDSS galaxies across nine encoders and all 37 Galaxy Zoo answers. Click the X or Y axis titles directly on the chart (or open <strong>Question tree</strong> on the right) to change axes.
           </p>
         </div>
+        <div id="apModelBar" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
       </div>
 
-      <div style="margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
-          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);">Guided Tours:</span>
-          ${TOURS.map((t, ti) => `<button class="chip ap-tour-btn ${ti === 0 ? 'active' : ''}" data-ti="${ti}" style="font-size:11.5px;padding:4px 10px;">${t.label}</button>`).join('')}
-        </div>
-        <div id="apTourNote" style="font-size:12.5px;line-height:1.52;color:var(--ink-body);background:var(--stage);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 7px 7px 0;"></div>
-      </div>
-
-      <div id="apModelBar" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;"></div>
-
-      <div class="alm-root" style="background:#efe9dc;color:#1d1b19;border:1px solid rgba(29,27,25,0.28);border-radius:10px;padding:16px 18px;font-family:var(--sans);position:relative;box-shadow:0 6px 24px rgba(0,0,0,0.05);">
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:20px;align-items:start;" class="ap-grid">
+      <div class="alm-root" style="background:#efe9dc;color:#1d1b19;border:1px solid rgba(29,27,25,0.24);border-radius:10px;padding:16px 18px;font-family:var(--sans);position:relative;">
+        <div class="ap-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start;">
 
           <div style="min-width:0;">
-            <div id="apPlateBox" style="position:relative;background:#e2d9c6;box-shadow:inset 0 0 0 1px rgba(29,27,25,0.24);height:540px;user-select:none;overflow:hidden;">
+            <div id="apPlateBox" style="position:relative;background:#e2d9c6;box-shadow:inset 0 0 0 1px rgba(29,27,25,0.22);height:530px;user-select:none;overflow:hidden;">
               <canvas id="apCanvas" tabindex="0" style="position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;"></canvas>
-              <div id="apPlotTitle" style="position:absolute;top:7px;left:54px;right:215px;text-align:center;pointer-events:none;z-index:2;"></div>
+              <div id="apPlotTitle" style="position:absolute;top:7px;left:54px;right:24px;text-align:center;pointer-events:none;z-index:2;"></div>
               <div id="apTools" style="position:absolute;left:8px;top:46px;z-index:3;display:flex;flex-direction:column;gap:4px;"></div>
-              <div id="apLegend" style="position:absolute;right:10px;top:10px;z-index:3;width:202px;background:rgba(239,233,220,0.92);box-shadow:inset 0 0 0 1px rgba(29,27,25,0.22);padding:7px 9px;font-family:'Caveat',cursive;"></div>
               <div id="apPicker" style="display:none;position:absolute;left:54px;top:42px;right:20px;bottom:118px;z-index:12;background:#efe9dc;box-shadow:0 12px 32px rgba(0,0,0,0.28),inset 0 0 0 1.5px #1d1b19;padding:12px 14px;overflow-y:auto;"></div>
             </div>
 
-            <div style="background:#e2d9c6;box-shadow:inset 1px 0 0 rgba(29,27,25,0.24),inset -1px -1px 0 rgba(29,27,25,0.24);padding:6px 12px 10px;">
+            <!-- Horizontal Legend Dock Below Plot (gives full 100% width back to the scatter canvas!) -->
+            <div id="apLegend" style="background:#e9e1cf;box-shadow:inset 1px 0 0 rgba(29,27,25,0.22),inset -1px 0 0 rgba(29,27,25,0.22),inset 0 -1px 0 rgba(29,27,25,0.14);padding:7px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;"></div>
+
+            <div style="background:#e2d9c6;box-shadow:inset 1px 0 0 rgba(29,27,25,0.22),inset -1px -1px 0 rgba(29,27,25,0.22);padding:8px 12px 10px;">
               <div id="apFilm" style="display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:9px;align-items:start;"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:#3d3a34;flex-wrap:wrap;gap:8px;">
-                <span style="font-family:'Caveat',cursive;font-size:16px;">Click any Polaroid to pin it &middot; Drag the upright pen marker on the ruler above (or use &larr; &rarr; keys)</span>
+                <span style="font-family:'Caveat',cursive;font-size:15.5px;">Click any Polaroid to pin it &middot; drag the pen marker on the ruler above</span>
                 <div style="display:flex;gap:14px;align-items:center;">
                   <button id="apHomeBtn" style="background:none;border:0;border-bottom:1px solid rgba(29,27,25,0.4);font:600 11.5px inherit;color:#1d1b19;cursor:pointer;padding:2px 0;">&#8962; Home (refit)</button>
                   <button id="apSweepBtn" style="background:none;border:0;border-bottom:1px solid #1d1b19;font:700 11.5px inherit;color:#9e1b12;cursor:pointer;padding:2px 0;">Sweep the ruler &#9656;</button>
@@ -251,7 +249,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
             </div>
           </div>
 
-          <aside style="min-width:0;max-height:725px;overflow-y:auto;padding-right:2px;">
+          <aside style="min-width:0;max-height:745px;overflow-y:auto;padding-right:2px;">
             <div style="display:flex;gap:18px;border-bottom:1px solid rgba(29,27,25,0.16);margin-bottom:10px;">
               <button id="apTabGal" style="background:none;border:0;border-bottom:2px solid #1d1b19;padding:6px 0;font:700 10.5px var(--sans);letter-spacing:0.12em;text-transform:uppercase;color:#1d1b19;cursor:pointer;">Galaxy</button>
               <button id="apTabTree" style="background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font:600 10.5px var(--sans);letter-spacing:0.12em;text-transform:uppercase;color:#4a463f;cursor:pointer;">Question tree (37)</button>
@@ -260,6 +258,17 @@ export function mountAlmagestPlate(container, meta, binBuf) {
             <div id="apTreePane" style="display:none;"></div>
           </aside>
 
+        </div>
+      </div>
+
+      <div class="fig-takeaway" id="apTakeaway"></div>
+      <div class="fig-footer-bar">
+        <span id="apTourNote" style="max-width:680px;line-height:1.45;"></span>
+        <div class="stepper-wrap">
+          <span>Plate views</span>
+          <button class="step-circle-btn" id="apTourPrev" aria-label="Previous plate view">&lsaquo;</button>
+          <span id="apTourCounter" style="font-family:var(--mono);font-size:11.5px;color:var(--ink);">1 / ${TOURS.length}</span>
+          <button class="step-circle-btn" id="apTourNext" aria-label="Next plate view">&rsaquo;</button>
         </div>
       </div>
     </div>
@@ -471,8 +480,8 @@ export function mountAlmagestPlate(container, meta, binBuf) {
   }
 
   let W = 740,
-    H = 540;
-  const PM = { l: 76, r: 214, t: 44, b: 60 };
+    H = 530;
+  const PM = { l: 74, r: 28, t: 44, b: 58 };
   const RH = 104;
   let POS = getPositions();
   let anim = { key: '', lastSCR: null, fromSCR: null, t0: 0 };
@@ -797,8 +806,13 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         ctx.closePath();
         ctx.fill();
         ctx.font = '11px "IBM Plex Mono", monospace';
-        ctx.textAlign = vx >= 0 ? 'left' : 'right';
-        ctx.fillText(`more “${walkD.ans.short}”`, ax + vx * 12 + (vx >= 0 ? 4 : -4), ay + vy * 12 - 5);
+        const wTxt = `more “${walkD.ans.short}”`;
+        const tw = ctx.measureText(wTxt).width;
+        const rawLx = ax + vx * 12 + (vx >= 0 ? 4 : -tw - 4);
+        const clampedLx = clamp(rawLx, PM.l + 8, plotRight - tw - 8);
+        const clampedLy = clamp(ay + vy * 12 - 5, PM.t + 14, plotBottom - 8);
+        ctx.textAlign = 'left';
+        ctx.fillText(wTxt, clampedLx, clampedLy);
         ctx.restore();
       }
     }
@@ -946,7 +960,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
       ctx.font = '600 19px "Caveat", cursive';
       ctx.fillStyle = '#9e1b12';
       ctx.textAlign = 'center';
-      ctx.fillText(`can’t walk “${d.ans.short}”: weakly recovered in ${MODELS[St.mi].name} (AUC ${d.auc.toFixed(2)})`, W / 2, ry + 5);
+      ctx.fillText(`can’t walk “${d.ans.short}”: weakly recovered in ${cleanMName(MODELS[St.mi].name)} (AUC ${d.auc.toFixed(2)})`, W / 2, ry + 5);
       ctx.textAlign = 'left';
       renderFilmstrip(d, R, hs);
       return;
@@ -1079,7 +1093,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
   let lastFilmSig = '';
   function renderFilmstrip(d, R, hs) {
     if (!d.walk) {
-      filmEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-family:'Caveat',cursive;font-size:18px;color:#9e1b12;padding:18px 0;">This concept is not linearly recovered by ${MODELS[St.mi].name} — switch encoder above to compare!</div>`;
+      filmEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-family:'Caveat',cursive;font-size:18px;color:#9e1b12;padding:18px 0;">This concept is not linearly recovered by ${cleanMName(MODELS[St.mi].name)} — switch encoder above to compare.</div>`;
       filmSlotGals = [];
       return;
     }
@@ -1109,16 +1123,16 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         return `
           <div class="ap-film-fr" data-gi="${sl.gi}" data-si="${idx}" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;">
             <div style="height:14px;font-size:12px;line-height:14px;color:#1d1b19;">${sl.isMid ? '&#9662;' : St.filmMarks ? `<span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:10px;">#${idx + 1}</span>` : ''}</div>
-            <div style="position:relative;background:#faf7f0;padding:5px 5px 22px;box-shadow:0 2px 7px rgba(0,0,0,0.18),inset 0 0 0 ${sl.isMid || !sl.inside ? '1.8px' : '1px'} ${borderCol};transform:rotate(${isSel ? '0' : rot.toFixed(2)}deg);transition:transform 0.14s;width:100%;max-width:94px;">
+            <div style="position:relative;background:#faf7f0;padding:5px 5px 6px;box-shadow:0 2px 7px rgba(0,0,0,0.16),inset 0 0 0 ${sl.isMid || !sl.inside ? '1.8px' : '1px'} ${borderCol};transform:rotate(${isSel ? '0' : rot.toFixed(2)}deg);transition:transform 0.14s;width:100%;max-width:94px;">
               ${isSel ? `<span style="position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f07a4a,#cc4514 60%,#8f2c08);box-shadow:0 1px 3px rgba(0,0,0,0.35);"></span>` : ''}
               <div style="width:100%;aspect-ratio:1;background:#0b0d12;overflow:hidden;display:flex;align-items:center;justify-content:center;">
                 <div style="${spriteStyle(sl.gi, 78)}"></div>
               </div>
-              <div style="position:absolute;left:4px;right:4px;bottom:3px;text-align:center;font-family:'Caveat',cursive;line-height:1.0;">
-                <div style="font-size:13px;color:${sl.inside ? '#2a2926' : '#9e1b12'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              <div style="margin-top:4px;text-align:center;font-family:'Caveat',cursive;line-height:1.05;">
+                <div style="font-size:12.5px;color:${sl.inside ? '#2a2926' : '#9e1b12'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                   ${sl.inside ? `galaxy ${sl.gi}` : 'edge extrap.'}
                 </div>
-                <div style="font-size:11.5px;color:${sl.inside ? '#6f6a5f' : '#9e1b12'};white-space:nowrap;">P${pctRank}${vStr}</div>
+                <div style="font-size:11px;color:${sl.inside ? '#6f6a5f' : '#9e1b12'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">P${pctRank}${vStr}</div>
               </div>
             </div>
           </div>`;
@@ -1218,7 +1232,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         if (hasSp) {
           const w10 = { t10_tight: 'tightly wound', t10_medium: 'moderately wound', t10_loose: 'loosely wound' }[ANS[topOf(9).ai].id] || 'spiral';
           const c11 = { t11_1: 'one arm', t11_2: 'two arms', t11_3: 'three arms', t11_4: 'four arms', t11_more: 'more than four arms' }[ANS[topOf(10).ai].id];
-          out.push(cap(`${hz}a ${barred ? 'barred ' : ''}spiral with ${c11 ? `${w10} (${c11})` : `${w10} arms`} and ${blWord}.`));
+          out.push(cap(`${hz}a ${barred ? 'barred ' : ''}spiral with ${w10} arms${c11 ? ` (${c11})` : ''} and ${blWord}.`));
         } else {
           out.push(cap(`${hz}a ${barred ? 'barred ' : ''}disc galaxy with no spiral arms and ${blWord}.`));
         }
@@ -1244,14 +1258,14 @@ export function mountAlmagestPlate(container, meta, binBuf) {
       }
     }
     if (worst) {
-      out.push(`${MODELS[St.mi].name} reads “${worst.ans.short}” at ${Math.round(worst.mp * 100)}% vs. ${Math.round(worst.vf * 100)}% of volunteers.`);
+      out.push(`${cleanMName(MODELS[St.mi].name)} reads “${worst.ans.short}” at ${Math.round(worst.mp * 100)}% vs. ${Math.round(worst.vf * 100)}% of volunteers.`);
     }
     return out.join(' ');
   }
 
   function renderCard() {
     if (St.sel == null) {
-      cardPane.innerHTML = `<div style="font-size:13px;font-style:italic;color:#4a463f;padding:14px 0;">Click any galaxy speck on the plate (or any Polaroid below) to inspect its volunteer votes, ${MODELS[St.mi].name} read-outs, and 6 nearest neighbours.</div>`;
+      cardPane.innerHTML = `<div style="font-size:13px;font-style:italic;color:#4a463f;padding:14px 0;">Click any galaxy speck on the plate (or any Polaroid below) to inspect its volunteer votes, ${cleanMName(MODELS[St.mi].name)} read-outs, and 6 nearest neighbours.</div>`;
       return;
     }
     const gi = St.sel;
@@ -1265,59 +1279,65 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         <span style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:0.18em;color:#4a463f;">SPECIMEN #1 &middot; SDSS ${oid.slice(-6)}</span>
         <button id="apDesel" style="background:none;border:0;font-size:14px;cursor:pointer;color:#4a463f;" title="Deselect">&times;</button>
       </div>
-      <h4 style="margin:2px 0 6px;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#1d1b19;">Galaxy ${gi}</h4>
-      <p style="font-size:12.5px;line-height:1.52;color:#1d1b19;margin:0 0 10px;">${describeGalaxy(gi)}</p>
+      <h4 style="margin:1px 0 4px;font-size:21px;font-weight:700;letter-spacing:-0.02em;color:#1d1b19;">Galaxy ${gi}</h4>
+      <p style="font-size:12.2px;line-height:1.46;color:#1d1b19;margin:0 0 7px;">${describeGalaxy(gi)}</p>
 
-      <div style="background:#faf7f0;padding:8px 8px 26px;box-shadow:0 3px 10px rgba(0,0,0,0.18),inset 0 0 0 1px rgba(29,27,25,0.2);max-width:210px;margin:0 auto 8px;position:relative;">
+      <div style="background:#faf7f0;padding:6px 6px 7px;box-shadow:0 3px 10px rgba(0,0,0,0.16),inset 0 0 0 1px rgba(29,27,25,0.2);max-width:186px;margin:0 auto 6px;">
         <div style="width:100%;aspect-ratio:1;background:#0b0d12;overflow:hidden;display:flex;align-items:center;justify-content:center;">
           ${
             St.deepSurvey
               ? `<img src="${deeperUrl}" alt="DECaLS DR9 Galaxy ${gi}" style="width:100%;height:100%;object-fit:cover;display:block;" />`
-              : `<div style="${spriteStyle(gi, 194)}"></div>`
+              : `<div style="${spriteStyle(gi, 174)}"></div>`
           }
         </div>
-        <div style="position:absolute;left:8px;right:8px;bottom:5px;text-align:center;font-family:'Caveat',cursive;font-size:14.5px;color:#2a2926;">
-          ${St.deepSurvey ? 'DECaLS DR9 deeper survey' : `SDSS gri · r=${mag}m · b/a=${ba} (in ${ba_in})`}
+        <div style="margin-top:4px;text-align:center;font-family:'Caveat',cursive;font-size:13.5px;line-height:1.15;color:#2a2926;">
+          ${St.deepSurvey ? 'DECaLS DR9 deeper 4-m survey' : `SDSS gri · r=${mag}m · b/a=${ba} (in ${ba_in})`}
         </div>
       </div>
 
-      <div style="display:flex;justify-content:center;gap:14px;margin-bottom:12px;">
-        <button id="apToggleDeep" style="background:none;border:0;border-bottom:1px solid #1d1b19;font:600 11.5px inherit;color:#1d1b19;cursor:pointer;padding:1px 0;">
-          ${St.deepSurvey ? 'Back to SDSS stamp' : 'Fetch deeper DECaLS image ↗'}
+      <div style="display:flex;justify-content:center;gap:14px;margin-bottom:8px;">
+        <button id="apToggleDeep" style="background:none;border:0;border-bottom:1px solid #1d1b19;font:600 11.2px inherit;color:#1d1b19;cursor:pointer;padding:1px 0;">
+          ${St.deepSurvey ? 'Back to SDSS stamp' : 'Compare Blanco 4-m DECaLS ↗'}
         </button>
       </div>
 
-      <div style="font-size:13.5px;font-weight:700;color:#1d1b19;margin:12px 0 6px;">What its volunteers said</div>
-      <div style="display:flex;flex-direction:column;gap:3px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px;">
+        <span style="font-size:12.5px;font-weight:700;color:#1d1b19;">Volunteer split vs. model</span>
+        <span style="font-size:10px;color:#9e1b12;font-family:'IBM Plex Mono',monospace;">&#9662; model</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2.5px;">
         ${path
           .map((ai) => {
             const a = ANS[ai];
             const vf = voteFrac(ai, gi);
             const mp = modelProb(St.mi, ai, gi);
             const isCur = St.xAns === ai;
-            const diff = Math.abs(mp - vf) > 0.25;
             return `
-              <button class="ap-step-btn" data-ai="${ai}" style="display:flex;justify-content:space-between;align-items:baseline;background:${isCur ? 'rgba(29,27,25,0.08)' : 'none'};border:0;border-bottom:1px dotted rgba(29,27,25,0.22);padding:4px 4px;font:inherit;font-size:12px;color:#1d1b19;cursor:pointer;text-align:left;">
-                <span style="${isCur ? 'font-weight:700;text-decoration:underline;' : ''}">${a.name}</span>
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;">
-                  ${Math.round(vf * 100)}%${diff ? ` <span style="color:#9e1b12;">(model ${Math.round(mp * 100)}%)</span>` : ''}
-                </span>
+              <button class="ap-step-btn" data-ai="${ai}" style="display:block;width:100%;background:${isCur ? 'rgba(29,27,25,0.08)' : 'none'};border:0;padding:2px 4px 3.5px;font:inherit;font-size:11.3px;color:#1d1b19;cursor:pointer;text-align:left;border-radius:3px;">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
+                  <span style="${isCur ? 'font-weight:700;text-decoration:underline;' : ''}">${a.name}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;">${Math.round(vf * 100)}%</span>
+                </div>
+                <div style="position:relative;height:5px;background:rgba(29,27,25,0.12);border-radius:2px;">
+                  <div style="height:100%;width:${Math.round(vf * 100)}%;background:#1d1b19;border-radius:2px;"></div>
+                  <span title="${cleanMName(MODELS[St.mi].name)}: ${Math.round(mp * 100)}%" style="position:absolute;left:calc(${Math.round(mp * 100)}% - 4px);top:-5px;font-size:9px;color:#9e1b12;line-height:1;">&#9662;</span>
+                </div>
               </button>`;
           })
           .join('')}
       </div>
 
-      <div style="font-size:13.5px;font-weight:700;color:#1d1b19;margin:16px 0 8px;">Nearest in ${MODELS[St.mi].name}</div>
+      <div style="font-size:13px;font-weight:700;color:#1d1b19;margin:15px 0 8px;">Nearest in ${cleanMName(MODELS[St.mi].name)}</div>
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;">
         ${nbs
           .map(
             (ni, k) => `
-          <button class="ap-nb-btn" data-gi="${ni}" style="background:#faf7f0;border:0;padding:4px 4px 18px;box-shadow:0 2px 6px rgba(0,0,0,0.16),inset 0 0 0 1px rgba(29,27,25,0.2);cursor:pointer;position:relative;transform:rotate(${(((k % 3) - 1) * 1.3).toFixed(1)}deg);">
+          <button class="ap-nb-btn" data-gi="${ni}" style="background:#faf7f0;border:0;padding:4px 4px 5px;box-shadow:0 2px 6px rgba(0,0,0,0.14),inset 0 0 0 1px rgba(29,27,25,0.2);cursor:pointer;transform:rotate(${(((k % 3) - 1) * 1.2).toFixed(1)}deg);">
             <div style="width:100%;aspect-ratio:1;background:#0b0d12;overflow:hidden;display:flex;align-items:center;justify-content:center;">
               <div style="${spriteStyle(ni, 82)}"></div>
             </div>
-            <div style="position:absolute;left:2px;right:2px;bottom:2px;text-align:center;font-family:'Caveat',cursive;font-size:13px;color:#23803f;font-weight:700;">
-              #${k + 2} · gal ${ni}
+            <div style="margin-top:3px;text-align:center;font-family:'Caveat',cursive;font-size:12.5px;line-height:1.05;color:#23803f;font-weight:700;">
+              #${k + 2} &middot; gal ${ni}
             </div>
           </button>`
           )
@@ -1418,7 +1438,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
           <button class="ap-tt-btn" data-tt="y" style="background:none;border:0;border-bottom:${St.treeTarget === 'y' ? '1.5px solid #9e1b12' : '0'};font-weight:${St.treeTarget === 'y' ? '700' : '400'};cursor:pointer;color:#1d1b19;padding:1px 0;">Y axis</button>
         </div>
         <div style="font-size:11px;font-style:italic;color:#4a463f;line-height:1.4;">
-          Galaxy ${gi}’s volunteer bars in <strong>${m.name}</strong>. ● clean &middot; ◐ entangled &middot; ○ weak.
+          Galaxy ${gi}’s volunteer bars in <strong>${cleanMName(m.name)}</strong>. ● clean &middot; ◐ entangled &middot; ○ weak.
         </div>
       </div>
       ${TREE_LAYOUT.map(renderNode).join('')}
@@ -1454,7 +1474,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     pickerEl.style.display = 'block';
     pickerEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong style="font-size:13px;text-transform:uppercase;letter-spacing:0.08em;">Choose ${target === 'y' ? 'Vertical Y Axis' : 'Horizontal X Axis & Ruler'} (37 Answers in ${m.name})</strong>
+        <strong style="font-size:13px;text-transform:uppercase;letter-spacing:0.08em;">Choose ${target === 'y' ? 'Vertical Y Axis' : 'Horizontal X Axis & Ruler'} (37 Answers in ${cleanMName(m.name)})</strong>
         <button id="apPickClose" style="background:none;border:0;font-size:16px;cursor:pointer;color:#1d1b19;">&times;</button>
       </div>
       <input id="apPickSearch" type="text" placeholder="Search 37 answers: bar, tight, spiral, ring, cigar, merger, dust…" style="width:100%;padding:6px 9px;border:1px solid rgba(29,27,25,0.35);background:#faf7f0;color:#1d1b19;font:12.5px inherit;margin-bottom:10px;border-radius:4px;" />
@@ -1514,8 +1534,8 @@ export function mountAlmagestPlate(container, meta, binBuf) {
   function refreshUI() {
     modelBarEl.innerHTML = MODELS.map(
       (m, i) => `
-      <button class="chip ap-mod-btn ${i === St.mi ? 'active' : ''}" data-mi="${i}" style="font-size:11.5px;padding:4px 10px;">
-        ${m.name}
+      <button class="chip ap-mod-btn ${i === St.mi ? 'active' : ''}" data-mi="${i}" style="font-size:11.5px;padding:3.5px 9px;">
+        ${cleanMName(m.name)}
       </button>`
     ).join('');
     modelBarEl.querySelectorAll('.ap-mod-btn').forEach((b) => {
@@ -1530,16 +1550,17 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     });
 
     const m = MODELS[St.mi];
+    const mClean = cleanMName(m.name);
     const xA = ANS[St.xAns],
       yA = ANS[St.yAns];
     const mainTitle = St.customSlice
-      ? `Along your drawn slice (${m.name})`
+      ? `Along your drawn slice (${mClean})`
       : St.view === 'map'
-        ? `The Map: ${m.name} (${m.dim}-D flattened via UMAP)`
+        ? `The Map: ${mClean} (${m.dim}-D flattened via UMAP)`
         : `“${xA.name}” against “${yA.name}”`;
     titleEl.innerHTML = `
-      <div style="font-family:'Caveat',cursive;font-size:23px;letter-spacing:0.03em;text-transform:uppercase;color:#1d1b19;line-height:1.08;">${mainTitle}</div>
-      <div style="font:10px 'IBM Plex Mono',monospace;color:#4a463f;">encoder: ${m.name} (${m.family}) &middot; click axis labels to change</div>
+      <div style="font-family:'Caveat',cursive;font-size:22px;letter-spacing:0.03em;text-transform:uppercase;color:#1d1b19;line-height:1.08;">${mainTitle}</div>
+      <div style="font:10px 'IBM Plex Mono',monospace;color:#4a463f;">encoder: ${mClean} &middot; click axis labels to change</div>
     `;
 
     const toolBtn = (id, glyph, title, on) =>
@@ -1594,31 +1615,38 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     const stopsCss = cmObj.stops.join(',');
 
     legendEl.innerHTML = `
-      <div style="position:relative;display:inline-flex;align-items:baseline;gap:4px;font-size:17px;font-weight:600;color:#1d1b19;cursor:pointer;">
-        <span>${cmInfo[1]}</span><span style="font-size:12px;">▾</span>
-        <select id="apColSel" aria-label="Colour by" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;">
-          ${COLOUR_MODES.map(([k, lbl]) => `<option value="${k}" ${k === St.colour ? 'selected' : ''}>${lbl}</option>`).join('')}
-        </select>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="position:relative;display:inline-flex;align-items:baseline;gap:4px;font-family:'Caveat',cursive;font-size:16.5px;font-weight:700;color:#1d1b19;cursor:pointer;">
+          <span>Colour: ${cmInfo[1]}</span><span style="font-size:12px;">▾</span>
+          <select id="apColSel" aria-label="Colour by" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;">
+            ${COLOUR_MODES.map(([k, lbl]) => `<option value="${k}" ${k === St.colour ? 'selected' : ''}>${lbl}</option>`).join('')}
+          </select>
+        </div>
+        <span style="font-size:11px;color:#4a463f;">${cmObj.ends[0]}</span>
+        <div style="width:94px;height:8px;background:linear-gradient(90deg, ${stopsCss});border:1px solid rgba(29,27,25,0.22);"></div>
+        <span style="font-size:11px;color:#4a463f;">${cmObj.ends[1]}</span>
       </div>
-      <div style="font-size:13px;color:#4a463f;line-height:1.15;margin-bottom:4px;">${descTxt}</div>
-      <div style="height:10px;background:linear-gradient(90deg, ${stopsCss});border:1px solid rgba(29,27,25,0.22);"></div>
-      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#4a463f;margin-bottom:5px;">
-        <span>${cmObj.ends[0]}</span><span>${CMAP_FOR[St.colour]}</span><span>${cmObj.ends[1]}</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:#3d3a34;margin-bottom:4px;">
-        <span><span style="display:inline-block;width:8px;height:8px;background:#cc4514;margin-right:3px;"></span>selected</span>
-        <span><span style="display:inline-block;width:8px;height:8px;background:#23803f;margin-right:3px;"></span>6 kNNs</span>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px 6px;font-size:12px;color:#2a2926;border-top:1px solid rgba(29,27,25,0.14);padding-top:4px;">
-        <span>● smooth</span><span>■ disc</span>
-        <span>▲ spiral</span><span>◆ barred</span>
-        <span>▬ edge-on</span><span>✕ star</span>
+      <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:11px;color:#2a2926;">
+        <span><span style="display:inline-block;width:7px;height:7px;background:#cc4514;margin-right:3px;"></span>#1 selected</span>
+        <span><span style="display:inline-block;width:7px;height:7px;background:#23803f;margin-right:3px;"></span>6 neighbours</span>
+        <span>&middot; ● smooth</span><span>■ disc</span><span>▲ spiral</span><span>◆ barred</span><span>▬ edge-on</span>
       </div>
     `;
     legendEl.querySelector('#apColSel').addEventListener('change', (e) => {
       St.colour = e.target.value;
       refreshUI();
     });
+
+    const takeawayEl = container.querySelector('#apTakeaway');
+    if (takeawayEl) {
+      takeawayEl.innerHTML =
+        St.view === 'map'
+          ? `In <strong>${mClean}</strong>&rsquo;s 2-D neighbourhood map, common discs and ellipticals pack the core while rare tidal mergers sit along the outer rim.`
+          : `In <strong>${mClean}</strong>, <em>&ldquo;${xA.short}&rdquo;</em> reads at <strong>${m.auc[St.xAns].toFixed(3)} AUC</strong> while the dashed red Haufe walk follows how galaxies actually co-vary across <em>&ldquo;${yA.short}&rdquo;</em>.`;
+    }
+    const cntEl = container.querySelector('#apTourCounter');
+    if (cntEl) cntEl.textContent = `${St.tourIdx + 1} / ${TOURS.length}`;
+    tourNoteEl.textContent = TOURS[St.tourIdx]?.note || TOURS[0].note;
 
     renderCard();
     if (St.sideTab === 'tree') renderQuestionTree();
@@ -1864,17 +1892,39 @@ export function mountAlmagestPlate(container, meta, binBuf) {
     requestAnimationFrame(step);
   });
 
-  container.querySelectorAll('.ap-tour-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('.ap-tour-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const ti = Number(btn.dataset.ti);
-      TOURS[ti].apply();
-      tourNoteEl.textContent = TOURS[ti].note;
-      St.handleS = null;
+  function applyTour(ti) {
+    St.tourIdx = (ti + TOURS.length) % TOURS.length;
+    TOURS[St.tourIdx].apply();
+    St.handleS = null;
+    St.xf = null;
+    refreshUI();
+  }
+  container.querySelector('#apTourPrev')?.addEventListener('click', () => applyTour(St.tourIdx - 1));
+  container.querySelector('#apTourNext')?.addEventListener('click', () => applyTour(St.tourIdx + 1));
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target !== 'plate') return;
+    if (action === 'tour') {
+      applyTour(Number(arg) || 0);
+    } else if (action === 'mode') {
+      St.view = arg === 'umap' ? 'map' : 'axes';
+      St.customSlice = null;
       St.xf = null;
       refreshUI();
-    });
+    } else if (action === 'sweep') {
+      if (!sweepId) sweepBtn.click();
+    } else if (action === 'select') {
+      const gi = Number(arg);
+      if (Number.isFinite(gi) && gi >= 0 && gi < N) {
+        St.sel = gi;
+        St.deepSurvey = false;
+        St.sideTab = 'galaxy';
+        tabGalBtn.click();
+        St.handleS = !activeRulerDir().isSlice ? activeRulerDir().sc[gi] : St.handleS;
+        refreshUI();
+      }
+    }
   });
 
   window.addEventListener('resize', () => reqDraw(), { passive: true });

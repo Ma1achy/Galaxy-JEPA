@@ -1,5 +1,5 @@
 /**
- * Interactive Low-Rank Anisotropy Toy Model (Hypothesis H4) — Goodfire editorial styling.
+ * Interactive Low-Rank Anisotropy Simulator — Goodfire paper-first styling.
  */
 
 export function mountLowRankToy(container) {
@@ -9,27 +9,29 @@ export function mountLowRankToy(container) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Why Arbitrary Neurons Look "Already Clean": Low-Rank Anisotropy Simulator</h3>
+          <h3 class="fig-title">Why random directions look clean: the low-rank pancake simulator</h3>
           <p class="fig-sub">
-            Slide Ambient Dimension <em>D</em>, Semantic Rank <em>r</em>, and Core Variance — then toggle <strong>PCA Whitening</strong> to watch single-axis cleanliness collapse from ~90% to ~1%.
+            Slide ambient dimension <em>D</em>, morphological core rank <em>r</em>, and core variance share &mdash; then toggle <strong>PCA whitened</strong> to watch single-unit cleanliness drop when tail axes are inflated to unit variance.
           </p>
         </div>
         <div class="seg-group">
-          <button id="lrAnisoBtn" class="seg-btn active">Natural Anisotropy</button>
-          <button id="lrWhitenBtn" class="seg-btn">PCA Whitened</button>
+          <button id="lrAnisoBtn" class="seg-btn active">Natural 16-D pancake</button>
+          <button id="lrWhitenBtn" class="seg-btn">PCA whitened (&Sigma; = I)</button>
         </div>
       </div>
 
       <div style="display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:var(--muted);">
-        <label>Ambient Dim D = <strong id="lrDVal" style="color:var(--ink);">384</strong> <input type="range" id="lrD" min="32" max="768" step="32" value="384" style="width:100px;vertical-align:middle;margin-left:6px;"></label>
-        <label>Semantic Rank r = <strong id="lrRVal" style="color:var(--ink);">16</strong> <input type="range" id="lrR" min="2" max="64" step="2" value="16" style="width:100px;vertical-align:middle;margin-left:6px;"></label>
-        <label>Core Variance = <strong id="lrVVal" style="color:var(--ink);">96%</strong> <input type="range" id="lrV" min="10" max="99" step="1" value="96" style="width:100px;vertical-align:middle;margin-left:6px;"></label>
+        <label>Ambient dim <em>D</em> = <strong id="lrDVal" style="color:var(--ink);font-family:var(--mono);">384</strong> <input type="range" id="lrD" min="32" max="768" step="32" value="384" style="width:104px;vertical-align:middle;margin-left:6px;"></label>
+        <label>Core rank <em>r</em> = <strong id="lrRVal" style="color:var(--ink);font-family:var(--mono);">16</strong> <input type="range" id="lrR" min="2" max="64" step="2" value="16" style="width:104px;vertical-align:middle;margin-left:6px;"></label>
+        <label>Core variance = <strong id="lrVVal" style="color:var(--ink);font-family:var(--mono);">96%</strong> <input type="range" id="lrV" min="10" max="99" step="1" value="96" style="width:104px;vertical-align:middle;margin-left:6px;"></label>
       </div>
 
-      <div class="stage-panel" style="display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:center;">
+      <div class="ap-grid" style="display:grid;grid-template-columns:1.7fr 1fr;gap:26px;align-items:center;">
         <svg id="lrSvg" viewBox="0 0 580 215" style="width:100%;height:auto;display:block;"></svg>
-        <div id="lrStats" style="background:var(--surface);border-radius:10px;padding:16px 18px;font-size:13px;line-height:1.6;"></div>
+        <div id="lrStats" style="padding:10px 0 10px 18px;border-left:1px solid var(--line);font-size:13px;line-height:1.6;"></div>
       </div>
+
+      <div class="fig-takeaway" id="lrTakeaway"></div>
     </div>
   `;
 
@@ -40,6 +42,7 @@ export function mountLowRankToy(container) {
   const wBtn = container.querySelector('#lrWhitenBtn');
   const svg = container.querySelector('#lrSvg');
   const stats = container.querySelector('#lrStats');
+  const takeawayEl = container.querySelector('#lrTakeaway');
   let whiten = false;
 
   function gauss(st) {
@@ -103,8 +106,8 @@ export function mountLowRankToy(container) {
     const xOf = (v) => padL + ((v - 0.5) / 0.5) * pW;
     const x65 = xOf(0.65);
 
-    let s = `<line x1="${x65}" y1="${padT}" x2="${x65}" y2="${H - padB}" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="4,3"/>`;
-    s += `<text x="${x65 + 6}" y="${padT + 12}" font-size="10.5" fill="var(--warm)" font-weight="600">Clean threshold (0.65)</text>`;
+    let s = `<line x1="${x65}" y1="${padT}" x2="${x65}" y2="${H - padB}" stroke="var(--warm)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+    s += `<text x="${x65 + 6}" y="${padT + 12}" font-size="10.2" fill="var(--warm)" font-weight="600">Clean pole threshold (0.65)</text>`;
 
     const bw = pW / nBins;
     bins.forEach((cnt, i) => {
@@ -117,33 +120,41 @@ export function mountLowRankToy(container) {
     [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach((t) => {
       s += `<text x="${xOf(t)}" y="${H - padB + 16}" font-size="10.5" text-anchor="middle" fill="var(--muted)">${t.toFixed(1)}</text>`;
     });
-    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="var(--muted)">Best Semantic Pole AUC of a Haar-Random Direction</text>`;
+    s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.8" text-anchor="middle" fill="var(--muted)">Best physical-pole ROC AUC of an arbitrary random unit vector</text>`;
     svg.innerHTML = s;
 
     stats.innerHTML = `
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Simulated Clean Rate</div>
+      <div style="font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;font-weight:600;">Random-axis clean rate</div>
       <div style="font-size:30px;font-weight:600;color:${pct > 50 ? 'var(--ink)' : 'var(--warm)'};letter-spacing:-0.02em;margin:2px 0;">${pct.toFixed(1)}%</div>
       <div style="font-size:12.5px;color:var(--muted);">Mean random-axis AUC: <span class="num">${mean.toFixed(3)}</span></div>
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);">
-        <strong style="color:var(--ink);">Locked Empirical Benchmark:</strong><br/>
-        True LeJEPA: <span class="num">87.4%</span> &rarr; <span class="num">0.8%</span> whitened<br/>
+        <strong style="color:var(--ink);">Measured on real galaxies:</strong><br/>
+        LeJEPA: <span class="num">87.4%</span> &rarr; <span class="num">0.8%</span> whitened<br/>
         Zoobot-S: <span class="num">98.2%</span> &rarr; <span class="num">1.5%</span> whitened
       </div>
     `;
+
+    takeawayEl.innerHTML = whiten
+      ? `After whitening all <strong>${D} axes</strong> to equal variance, only <strong>${pct.toFixed(1)}%</strong> of random directions look clean &mdash; linear probes still work, while individual axes drown in tail dimensions.`
+      : `With <strong>${Math.round(cv * 100)}%</strong> of variance concentrated in <strong>${r} of ${D} dimensions</strong>, <strong>${pct.toFixed(1)}%</strong> of completely random directions automatically act as clean physical detectors.`;
+  }
+
+  function setWhiten(val) {
+    whiten = Boolean(val);
+    anisoBtn.classList.toggle('active', !whiten);
+    wBtn.classList.toggle('active', whiten);
+    update();
   }
 
   [dEl, rEl, vEl].forEach((el) => el.addEventListener('input', update));
-  anisoBtn.addEventListener('click', () => {
-    whiten = false;
-    anisoBtn.classList.add('active');
-    wBtn.classList.remove('active');
-    update();
+  anisoBtn.addEventListener('click', () => setWhiten(false));
+  wBtn.addEventListener('click', () => setWhiten(true));
+
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target !== 'toy') return;
+    if (action === 'mode') setWhiten(arg === 'whiten');
   });
-  wBtn.addEventListener('click', () => {
-    whiten = true;
-    wBtn.classList.add('active');
-    anisoBtn.classList.remove('active');
-    update();
-  });
+
   update();
 }
