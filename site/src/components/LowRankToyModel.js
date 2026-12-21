@@ -128,9 +128,10 @@ export function mountLowRankToy(container) {
       <div style="font-size:30px;font-weight:600;color:${pct > 50 ? 'var(--ink)' : 'var(--warm)'};letter-spacing:-0.02em;margin:2px 0;">${pct.toFixed(1)}%</div>
       <div style="font-size:12.5px;color:var(--muted);">Mean random-axis AUC: <span class="num">${mean.toFixed(3)}</span></div>
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);">
-        <strong style="color:var(--ink);">Measured on real galaxies:</strong><br/>
-        LeJEPA: <span class="num">87.4%</span> &rarr; <span class="num">0.8%</span> whitened<br/>
-        Zoobot-S: <span class="num">98.2%</span> &rarr; <span class="num">1.5%</span> whitened
+        <strong style="color:var(--ink);">Split-half confirmation (&tau;=0.70):</strong><br/>
+        LeJEPA: <span class="num">78.9%</span> native (<span class="num">84.8%</span> Haar) &rarr; <span class="num">0.0%</span> whitened<br/>
+        Zoobot-S: <span class="num">98.4%</span> native &rarr; <span class="num">0.0%</span> whitened<br/>
+        <span style="font-size:11px;">Core/tail variance SNR &Gamma; = <span class="num">38.9</span> &middot; Intra-core PR<sub>16</sub> = <span class="num">6.69</span></span>
       </div>
     `;
 

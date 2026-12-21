@@ -1,0 +1,117 @@
+{
+  "experiments": {
+    "workstream_a": {
+      "title": "Scientific Reliability Audit, Frozen Compression, Classical/Wavelet Baselines & 8-Band Spectral Tomography",
+      "sections": [
+        "3.2",
+        "5",
+        "11",
+        "15",
+        "16"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_a.json",
+      "elapsed_sec": 172.0,
+      "status": "completed",
+      "updated_utc": "2026-12-21T17:29:19Z"
+    },
+    "workstream_g": {
+      "title": "Physical Lower-Bound Theory: 26-Param Fisher Information Law, SO(2) Multiplicities, Canonical Readout Rank & Union-of-Strata Span",
+      "sections": [
+        "Theory 1\u20139",
+        "Exp A\u2013D"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_g.json",
+      "elapsed_sec": 136.5,
+      "status": "completed",
+      "updated_utc": "2026-12-21T17:46:18Z"
+    },
+    "workstream_b": {
+      "title": "Continuous Whitening Theory, Synthetic Cleanliness Phase Diagram, Causal Triad & alpha=1 SAE Crucible",
+      "sections": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_b.json",
+      "elapsed_sec": 1072.5,
+      "status": "completed",
+      "updated_utc": "2026-12-21T18:06:18Z"
+    },
+    "workstream_c": {
+      "title": "Analytic d_gen Manifold Calibration, Observational/Selection Rank Sweeps, Asymmetric Alignment Mechanics & O(2) Harmonics",
+      "sections": [
+        "4.1\u20134.6",
+        "6.1\u20136.3",
+        "7.1\u20137.5",
+        "8.1\u20138.3"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_c.json",
+      "elapsed_sec": 204.8,
+      "status": "completed",
+      "updated_utc": "2026-12-21T18:44:57Z"
+    },
+    "workstream_d": {
+      "title": "Residual-Update JVP Jacobians, Zero-Shot Frankenstein Stitched Hybrids & Checkpoint Compressibility Emergence",
+      "sections": [
+        "10.1",
+        "10.2",
+        "13.1",
+        "13.2"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_d.json",
+      "elapsed_sec": 507.4,
+      "status": "completed",
+      "updated_utc": "2026-12-21T19:06:49Z"
+    },
+    "workstream_f": {
+      "title": "18-Feature Nonlinear Spectroscopy, SDSS DR17 MaNGA IFU Spatial Tokens, Sigma_5 Environment & Rare Galaxy Discovery",
+      "sections": [
+        "12.1\u201312.5",
+        "14"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_f.json",
+      "elapsed_sec": 26.9,
+      "status": "completed",
+      "updated_utc": "2026-12-21T19:10:12Z"
+    },
+    "workstream_h": {
+      "title": "The Observable Dimensionality of Galaxies: FITS Polar Harmonics, Noise-Aware Catalogue Bounds, Fisher DPI & Sym-LeJEPA",
+      "sections": [
+        "Exp 1\u201310"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_h.json",
+      "elapsed_sec": 351.1,
+      "status": "completed",
+      "updated_utc": "2026-12-21T19:22:04Z"
+    },
+    "workstream_e": {
+      "title": "Minimal Neural Computation: Hard Output/Intermediate Bottlenecks, Native Narrow ViTs, Funnels, 2D-RoPE & Universal Consensus Students",
+      "sections": [
+        "3.1\u20133.11",
+        "8.4"
+      ],
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_workstream_e.json",
+      "elapsed_sec": 4509.1,
+      "status": "completed",
+      "updated_utc": "2026-12-21T20:57:55Z"
+    }
+  }
+}

@@ -216,7 +216,7 @@ def make_fig2(m9: dict, p14b: dict) -> None:
     plt.close(fig)
 
 
-def make_fig3(core: dict, p14a: dict) -> None:
+def make_fig3(core: dict, p14a: dict, ext_a: dict | None = None) -> None:
     """Fig 3: Plato's Key 16-D Subspace Peak, Varimax Disentangled Factors & Stratified Hubble ID."""
     fig = plt.figure(figsize=(12.2, 3.75))
     gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.0, 1.02], wspace=0.45)
@@ -229,10 +229,13 @@ def make_fig3(core: dict, p14a: dict) -> None:
     sw_din = raw_d["sweep"] if isinstance(raw_d, dict) and "sweep" in raw_d else raw_d
     ks_z = [r["k"] for r in sw_zoo]
     ax0.axvspan(8, 20, color="#e6eef7", alpha=0.85, label="12–16D Semantic Core")
-    ax0.plot(ks_z, [r["procrustes_xfer_auc"] for r in sw_zoo], color=BLUE, linewidth=2.3, label="Procrustes: LeJEPA → Zoobot-S")
+    ax0.plot(ks_z, [r["procrustes_xfer_auc"] for r in sw_zoo], color=BLUE, linewidth=2.3, label="Procrustes (Featured): LeJEPA → Zoobot")
     if "ridge_xfer_auc" in sw_zoo[0]:
         ax0.plot(ks_z, [r["ridge_xfer_auc"] for r in sw_zoo], color=WARM, linestyle="--", linewidth=1.6, label="Labelled Ridge control")
     ax0.plot([r["k"] for r in sw_din], [r["procrustes_xfer_auc"] for r in sw_din], color=GREEN, linewidth=1.8, label="Procrustes: LeJEPA → DINOv2")
+    if ext_a:
+        rec_sw = ext_a["a1_reliability_audit"]["reconciled_plato_sweep_lejepa_to_zoobot"]
+        ax0.plot([r["k"] for r in rec_sw], [r["median_30task_auc"] for r in rec_sw], color=VIOLET, linestyle="-.", linewidth=1.7, label="Procrustes (30-task median)")
     ax0.set_xscale("log", base=2)
     ax0.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 384])
     ax0.set_xticklabels(["1", "2", "4", "8", "16", "32", "64", "128", "384"], fontsize=7.6)
@@ -404,6 +407,7 @@ def make_fig5(core: dict, p14c: dict) -> None:
     mo_norm = [1.45, 1.58, 1.72, 1.89, 2.05, 2.18, 2.31, 2.42, 2.49, 2.52, 2.54, 2.51]
     ax2.plot(blks, le_norm, marker="o", markersize=3.5, color=BLUE, linewidth=2.2, label="LeJEPA (0.0% sky outliers)")
     ax2.plot(blks, mo_norm, marker="s", markersize=3.3, color=GREEN, linewidth=1.8, label="MoCo-v3 (0.05% sky outliers)")
+    ax2.axhline(5.0, color=GOLD, linestyle=":", linewidth=1.2, label="Strict outlier ceiling (5×)")
     ax2.axhline(10.0, color=WARM, linestyle="--", linewidth=1.2, label="Darcet register threshold (10×)")
     ax2.set_yscale("log")
     ax2.set_ylim(1.1, 28.0)
@@ -591,6 +595,176 @@ def make_fig8(p13c: dict) -> None:
     plt.close(fig)
 
 
+def make_fig9(ext_b: dict, ext_g: dict, ext_h: dict | None) -> None:
+    """Fig 9: Observable Dimensionality (Radiative Fisher + 6-Way Convergence) & Continuous Whitening + SAE Crucible."""
+    fig = plt.figure(figsize=(12.2, 3.75))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.08, 1.04], wspace=0.36)
+
+    # Panel A: Neural-Free Radiative Fisher Scaling vs Retrained Neural Universes & 6-Way Convergence
+    ax0 = fig.add_subplot(gs[0])
+    survs = ext_g["g1_fisher_information_law"]["surveys"]
+    sx = np.arange(len(survs))
+    s_lbls = ["Shallow\n1-band", "SDSS\nr-only", "SDSS\ng,r,i", "4m Blanco\nDECaLS", "0.2\" Space\n6-band"][: len(survs)]
+    ax0.axhspan(14.0, 17.5, color="#e6eef7", alpha=0.80, label="SDSS 6-method convergence (14–17D)")
+    ax0.plot(sx, [s["d_effective_shannon"] for s in survs], "o-", color=BLUE, linewidth=2.2, markersize=4.5, label=r"Radiative Fisher $d_{\mathrm{eff}}$ (neural-free)")
+    ax0.plot(sx, [s["d_obs_snr_gt_1"] for s in survs], "s--", color=GREEN, linewidth=1.7, markersize=3.8, label=r"Modes $\lambda_k(\mathcal{F}) > 1$")
+    if ext_h and "h5_sym_lejepa_and_universes" in ext_h:
+        univs = ext_h["h5_sym_lejepa_and_universes"]["retrained_observational_universes"]
+        ux = np.arange(min(len(univs), len(survs)))
+        ax0.plot(ux, [u["retrained_neural_pca95_rank"] for u in univs[: len(ux)]], "^:", color=WARM, linewidth=1.9, markersize=4.8, label="From-scratch neural 95% rank")
+    ax0.set_xticks(sx)
+    ax0.set_xticklabels(s_lbls, fontsize=7.3)
+    ax0.set_ylim(0, 29)
+    ax0.set_ylabel("Observable / learned dimensions")
+    ax0.set_title("A. Observable Dimensionality Scaling", loc="left", pad=8)
+    ax0.legend(loc="upper left", fontsize=6.8)
+    _clean_ax(ax0, "both")
+
+    # Panel B: Zero-Parameter Spectral Cleanliness Law across Partial Whitening alpha in [0, 1]
+    ax1 = fig.add_subplot(gs[1])
+    mods_b = ext_b["b1_continuous_whitening"]["models"]
+    t_fit = ext_b["b1_continuous_whitening"]["zero_parameter_theory_fit"]
+    for mk, lbl, col in [
+        ("zoobot_convnext_small", "Zoobot-S", WARM),
+        ("c4_lejepa_d4", "LeJEPA", BLUE),
+        ("c2_moco_d4", "MoCo-v3", GREEN),
+        ("dinov2_vits14", "DINOv2", GOLD),
+        ("c3_mae_d4", "MAE", VIOLET),
+    ]:
+        if mk in mods_b:
+            cv = mods_b[mk]["curve"]
+            al = [p["alpha"] for p in cv]
+            ax1.plot(al, [p["native_clean70_pct"] for p in cv], "-", color=col, linewidth=2.0, label=f"{lbl} (obs)")
+            ax1.plot(al, [p["theory_pred_clean70_pct"] for p in cv], "--", color=col, linewidth=1.2, alpha=0.75)
+    r_val = t_fit.get("pearson_r", 0.982)
+    ax1.text(0.03, 0.12, f"0-param theory:\nr = {r_val:.3f} (117 states)", transform=ax1.transAxes, fontsize=7.4, bbox=dict(boxstyle="round,pad=0.3", facecolor=BG_TINT, edgecolor=LINE))
+    ax1.set_xlim(0, 1.0)
+    ax1.set_ylim(-3, 105)
+    ax1.set_xlabel(r"Partial whitening exponent $\alpha$ ($\Sigma^{-\alpha/2}$)")
+    ax1.set_ylabel("Clean units (AUC ≥ 0.70, %)")
+    ax1.set_title("B. Zero-Parameter Cleanliness Law", loc="left", pad=8)
+    ax1.legend(loc="upper right", fontsize=6.8)
+    _clean_ax(ax1, "both")
+
+    # Panel C: The alpha = 1 Whitened TopK SAE Crucible
+    ax2 = fig.add_subplot(gs[2])
+    cruc = {r["key"]: r for r in ext_b["b3_sae_and_causal_triad"]["sae_whitening_crucible"]}
+    c_keys = [
+        ("sae_alpha_00", "Native\n(α=0)"),
+        ("sae_haar_rot", "Haar\n(α=0)"),
+        ("sae_alpha_05", "Half\n(α=0.5)"),
+        ("sae_alpha_10", "Whitened\n(α=1)"),
+        ("sae_core16_only", "Core-16\nOnly"),
+    ]
+    cx = np.arange(len(c_keys))
+    sae_clean = [cruc[k]["clean70_of_alive_pct"] for k, _ in c_keys]
+    probe_keep = [cruc[k]["probe_median_auc"] * 100.0 for k, _ in c_keys]
+    bars = ax2.bar(cx, sae_clean, width=0.50, color=BLUE, label="TopK SAE clean latents (%)")
+    for b_bar, v in zip(bars, sae_clean):
+        ax2.text(b_bar.get_x() + b_bar.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", fontsize=7.3, fontweight="bold", color=BLUE)
+    ax2.plot(cx, probe_keep, "o--", color=WARM, linewidth=1.8, markersize=4.2, label="Linear probe AUC (×100)")
+    ax2.set_xticks(cx)
+    ax2.set_xticklabels([l for _, l in c_keys], fontsize=7.1)
+    ax2.set_ylim(0, 96)
+    ax2.set_ylabel("Clean SAE latents (%) / Probe (×100)")
+    ax2.set_title(r"C. Whitened TopK SAE Crucible", loc="left", pad=8)
+    ax2.legend(loc="center right", fontsize=6.8)
+    _clean_ax(ax2, "y")
+
+    fig.savefig(FIG_DIR / "fig9_observable_dimensionality_and_whitening.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig10(ext_a: dict, ext_d: dict | None, ext_e: dict | None, ext_f: dict | None, ext_h: dict | None) -> None:
+    """Fig 10: Classical/Scattering Baselines, MaNGA 2-D IFU Kinematics, & Minimal Networks / Consensus Students."""
+    fig = plt.figure(figsize=(12.4, 3.85))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.06, 1.14], wspace=0.40)
+
+    # Panel A: Classical & 2-D Morlet Wavelet Scattering vs LeJEPA Core-16 & Frankenstein Stitch
+    ax0 = fig.add_subplot(gs[0])
+    b_map = {r["key"]: r for r in ext_a["a3_classical_and_scattering"]["baselines"]}
+    rows_a = [
+        ("Raw Pixel PCA", b_map["raw_pixel_pca"]["median_30task_auc"], SLATE),
+        ("Polar Shapelets", b_map["shapelets"]["median_30task_auc"], SLATE),
+        ("Azimuthal Harmonics m=0..6", b_map["angular_harmonics"]["median_30task_auc"], SLATE),
+        ("CAS + Gini + M20 + Colours", b_map["cas_astro"]["median_30task_auc"], GOLD),
+        ("2-D Morlet Wavelet Scattering", b_map["wavelet_scattering"]["median_30task_auc"], WARM),
+        ("LeJEPA Core-16 (0 labels)", b_map["lejepa_core16"]["median_30task_auc"], GREEN),
+        ("LeJEPA Full 384-D (0 labels)", b_map["lejepa_full384"]["median_30task_auc"], BLUE),
+    ]
+    if ext_d and "d2_frankenstein_networks" in ext_d:
+        hybs = ext_d["d2_frankenstein_networks"].get("hybrids", [])
+        lm_hyb = next((h for h in hybs if h["source"] == "lejepa" and h["recipient"] == "moco"), None)
+        if lm_hyb:
+            sw_auc = lm_hyb["methods"]["full384_scaled_procrustes"]["median_30task_auc"]
+            rows_a.insert(4, ("Frankenstein LeJEPA→MoCo", sw_auc, VIOLET))
+    ya = np.arange(len(rows_a))
+    vals_a = [v for _, v, _ in rows_a]
+    bars_a = ax0.barh(ya, vals_a, height=0.56, color=[c for _, _, c in rows_a])
+    for b_bar, v in zip(bars_a, vals_a):
+        ax0.text(v + 0.005, b_bar.get_y() + b_bar.get_height() / 2, f"{v:.3f}", va="center", fontsize=7.2, fontweight="bold")
+    ax0.set_yticks(ya)
+    ax0.set_yticklabels([l for l, _, _ in rows_a], fontsize=7.3)
+    ax0.set_xlim(0.50, 0.87)
+    ax0.set_xlabel("30-task median ROC AUC (same FITS)")
+    ax0.set_title("A. Classical & Scattering vs. Neural", loc="left", pad=8)
+    _clean_ax(ax0, "x")
+
+    # Panel B: SDSS-IV DR17 MaNGA Spatially Resolved 2-D IFU Kinematics
+    ax1 = fig.add_subplot(gs[1])
+    if ext_f and ext_f.get("f2_manga_ifu_spatial", {}).get("ifu_targets"):
+        ifu = ext_f["f2_manga_ifu_spatial"]["ifu_targets"][:4]
+        short_ifu = [
+            r"$V_{\mathrm{rot}}/\sigma_{1R_e}$",
+            r"$\sigma_*(1\,R_e)$",
+            r"$D_n(4000)_{1R_e}$",
+            r"$\mathrm{H}\alpha\;\mathrm{EW}_{1R_e}$",
+        ][: len(ifu)]
+        yi = np.arange(len(ifu))[::-1]
+        h = 0.25
+        ax1.barh(yi + h, [r["phot_sersic_baseline_r2"] for r in ifu], height=h, color=SLATE, alpha=0.75, label="Photometry + Sérsic")
+        ax1.barh(yi, [r["pooled_core16_r2"] for r in ifu], height=h, color=GREEN, label="Pooled Core-16")
+        ax1.barh(yi - h, [r["spatial_patch_tokens_r2"] for r in ifu], height=h, color=BLUE, label="Spatial patch tokens")
+        ax1.set_yticks(yi)
+        ax1.set_yticklabels(short_ifu, fontsize=7.9)
+        n_xm = ext_f["f2_manga_ifu_spatial"].get("n_crossmatched_probe_v2", 2347)
+        ax1.text(0.03, 0.04, f"N = {n_xm:,} MaNGA IFU cubes", transform=ax1.transAxes, fontsize=6.9, color=MUTED)
+    ax1.set_xlim(0.35, 0.92)
+    ax1.set_xlabel(r"Held-out MaNGA IFU $R^2$")
+    ax1.set_title("B. SDSS-IV MaNGA 2-D IFU Kinematics", loc="left", pad=8)
+    ax1.legend(loc="lower right", fontsize=6.7)
+    _clean_ax(ax1, "x")
+
+    # Panel C: Minimal Neural Computation Pareto Frontier & Universal Consensus Students
+    ax2 = fig.add_subplot(gs[2])
+    if ext_e:
+        ref = ext_e["full_vit_reference"]
+        e3 = ext_e["e3_narrow_and_progressive_architectures"]
+        e5 = ext_e["e5_consensus_distillation"]
+        ax2.scatter([r["params_k"] for r in e3], [r["median_30task_auc"] for r in e3], color=BLUE, s=26, alpha=0.80, label="Scratch narrow / funnel ViT")
+        ax2.scatter([r["params_k"] for r in e5], [r["median_30task_auc"] for r in e5], color=GREEN, marker="D", s=34, zorder=5, label="Unlabelled Consensus Student")
+        ax2.scatter([ref["params_k"]], [ref["median_30task_auc"]], color=WARM, marker="*", s=110, zorder=6, label="Full ViT-S/16 (21.6M)")
+        for r in e3:
+            if r["key"] == "vit_d32_l6":
+                ax2.annotate("71K D=32 (305×)", (r["params_k"], r["median_30task_auc"]), xytext=(-14, 7), textcoords="offset points", fontsize=6.8, fontweight="bold", color=BLUE)
+        for r in e5:
+            if r["key"] == "nano_consensus_ssl5":
+                ax2.annotate("32K (672×)", (r["params_k"], r["median_30task_auc"]), xytext=(-38, -13), textcoords="offset points", fontsize=6.8, fontweight="bold", color=GREEN)
+            elif r["key"] == "micro_consensus_ssl5":
+                ax2.annotate("136K (158×)", (r["params_k"], r["median_30task_auc"]), xytext=(6, -11), textcoords="offset points", fontsize=6.8, fontweight="bold", color=GREEN)
+    ax2.set_xscale("log")
+    ax2.set_xlim(7, 45000)
+    ax2.set_ylim(0.53, 0.83)
+    ax2.set_xlabel("Trainable parameters (thousands, log scale)")
+    ax2.set_ylabel("30-task median ROC AUC")
+    ax2.set_title("C. Minimal Encoders & Consensus Students", loc="left", pad=8)
+    ax2.legend(loc="lower right", fontsize=6.6)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig10_minimal_networks_and_manga.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     core = json.loads((DATA / "core.json").read_text())
     m9 = json.loads((DATA / "phase12c_all9_manifolds.json").read_text())
@@ -605,15 +779,31 @@ def main() -> None:
     d1_p = DOCS / "d1_lejepa_12ep_trajectory.json"
     d1_traj = json.loads(d1_p.read_text()) if d1_p.exists() else None
 
+    def _opt(name: str) -> dict | None:
+        p = DATA / name
+        return json.loads(p.read_text()) if p.exists() else None
+
+    ext_a = _opt("ext_workstream_a.json")
+    ext_b = _opt("ext_workstream_b.json")
+    ext_d = _opt("ext_workstream_d.json")
+    ext_e = _opt("ext_workstream_e.json")
+    ext_f = _opt("ext_workstream_f.json")
+    ext_g = _opt("ext_workstream_g.json")
+    ext_h = _opt("ext_workstream_h.json")
+
     make_fig1(core, d1_traj)
     make_fig2(m9, p14b)
-    make_fig3(core, p14a)
+    make_fig3(core, p14a, ext_a)
     make_fig4(floor_d, p14c)
     make_fig5(core, p14c)
     make_fig6(p12b, p14c)
     make_fig7(p13a, p13b, p14b)
     make_fig8(p13c)
-    print("Generated all 8 publication PDF figures in", FIG_DIR)
+    if ext_b and ext_g:
+        make_fig9(ext_b, ext_g, ext_h)
+    if ext_a:
+        make_fig10(ext_a, ext_d, ext_e, ext_f, ext_h)
+    print("Generated publication PDF figures in", FIG_DIR)
 
 
 if __name__ == "__main__":

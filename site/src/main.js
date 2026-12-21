@@ -29,6 +29,14 @@ import {
   mountCrossLayer12x12AndClocks,
   mountSpectroscopicAstrophysics,
 } from './components/Phase14DeepDives.js';
+import {
+  mountClassicalAndCompressionExplorer,
+  mountObservableDimensionalityExplorer,
+  mountWhiteningTheoryAndSaeCrucible,
+  mountJacobianAndFrankensteinExplorer,
+  mountMangaAndInferenceExplorer,
+  mountMinimalNetworksAndSymExplorer,
+} from './components/ExtendedProgrammeFigures.js';
 import { bindGlobalProseDrivers } from './components/GalaxySpecimenModal.js';
 
 async function loadJson(path, optional = false) {
@@ -149,7 +157,7 @@ function mountTrajectoriesChart(container, coreData) {
 
     const sup = coreData.baselines.supervised_vit;
     s += `<line x1="${padL}" y1="${yOf(sup)}" x2="${W - padR}" y2="${yOf(sup)}" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="6,4"/>`;
-    s += `<text x="${padL + 8}" y="${yOf(sup) - 6}" font-size="10.5" text-anchor="start" fill="var(--warm)" font-weight="600">Supervised ViT-S/16 ceiling (${sup.toFixed(3)} AUC)</text>`;
+    s += `<text x="${padL + 8}" y="${yOf(sup) - 6}" font-size="10.5" text-anchor="start" fill="var(--warm)" font-weight="600">Matched supervised ViT-S/16 reference (${sup.toFixed(3)} AUC)</text>`;
 
     const endLabels = [];
     arms.forEach(([key, label, col, width]) => {
@@ -187,7 +195,7 @@ function mountTrajectoriesChart(container, coreData) {
     takeawayEl.innerHTML =
       readout === 'gmask15_b11'
         ? `Masking out outer sky tokens at test time rescues MAE to <strong>${maeLast.toFixed(3)} AUC</strong>, confirming its central patches learned real structure that empty sky had drowned out.`
-        : `Averaging all 256 patches with zero masking, LeJEPA reaches <strong>${leLast.toFixed(3)} AUC</strong> &mdash; within 0.004 of the human-supervised ViT ceiling.`;
+        : `Averaging all 256 patches with zero masking, LeJEPA reaches <strong>${leLast.toFixed(3)} AUC</strong> &mdash; within 0.004 of the matched-architecture supervised ViT-S/16 reference.`;
   }
 
   function setPool(ro) {
@@ -491,6 +499,14 @@ async function init() {
     p14aData,
     p14bData,
     p14cData,
+    extAData,
+    extBData,
+    extCData,
+    extDData,
+    extEData,
+    extFData,
+    extGData,
+    extHData,
   ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
@@ -511,6 +527,14 @@ async function init() {
     loadJson('./data/phase14a_basis_and_stratified_id.json', true),
     loadJson('./data/phase14b_spectroscopy_ambiguity_compositional.json', true),
     loadJson('./data/phase14c_circuits_depth12x12_dreams.json', true),
+    loadJson('./data/ext_workstream_a.json', true),
+    loadJson('./data/ext_workstream_b.json', true),
+    loadJson('./data/ext_workstream_c.json', true),
+    loadJson('./data/ext_workstream_d.json', true),
+    loadJson('./data/ext_workstream_e.json', true),
+    loadJson('./data/ext_workstream_f.json', true),
+    loadJson('./data/ext_workstream_g.json', true),
+    loadJson('./data/ext_workstream_h.json', true),
   ]);
 
   // Chapter 1
@@ -521,6 +545,9 @@ async function init() {
 
   // Chapter 2
   safeMount('CapacityAndLadder', () => mountCapacityAndLadder(document.getElementById('widgetCapacityLadder'), coreData));
+  safeMount('ClassicalScattering', () =>
+    mountClassicalAndCompressionExplorer(document.getElementById('widgetClassicalScattering'), extAData)
+  );
   safeMount('DepthEmergence', () => mountDepthEmergence(document.getElementById('widgetEmergence'), coreData));
   safeMount('DecalsReferee', () => mountDecalsReferee(document.getElementById('widgetDecals'), coreData));
 
@@ -535,6 +562,14 @@ async function init() {
   safeMount('Subspace', () => mountSubspaceExplorer(document.getElementById('widgetSubspace'), coreData));
   safeMount('Consensus16Basis', () =>
     mountConsensus16BasisExplorer(document.getElementById('widgetConsensus16Basis'), p14aData)
+  );
+  safeMount('ObservableDimensionality', () =>
+    mountObservableDimensionalityExplorer(
+      document.getElementById('widgetObservableDimensionality'),
+      extGData,
+      extHData,
+      extCData
+    )
   );
   safeMount('TomographyAndNuisance', () => mountTomographyAndNuisance(document.getElementById('widgetTomography'), coreData));
 
@@ -552,6 +587,9 @@ async function init() {
   safeMount('FourierDreams', () => mountFourierDreamsExplorer(document.getElementById('widgetFourierDreams'), p14cData));
   safeMount('FloorForensics', () => mountFloorForensicsExplorer(document.getElementById('widgetFloorForensics'), floorData));
   safeMount('LowRankToy', () => mountLowRankToy(document.getElementById('widgetLowRankToy')));
+  safeMount('WhiteningCrucible', () =>
+    mountWhiteningTheoryAndSaeCrucible(document.getElementById('widgetWhiteningCrucible'), extBData)
+  );
   safeMount('ArtefactDirections', () => mountArtefactDirections(document.getElementById('widgetArtefacts'), coreData));
 
   // Chapter 6
@@ -567,6 +605,9 @@ async function init() {
   safeMount('CrossLayer12x12', () =>
     mountCrossLayer12x12AndClocks(document.getElementById('widgetCrossLayer12x12'), p14cData)
   );
+  safeMount('JacobianAndFrankenstein', () =>
+    mountJacobianAndFrankensteinExplorer(document.getElementById('widgetFrankenstein'), extDData)
+  );
 
   // Chapter 8
   safeMount('CrossTelescopeAndPhysics', () =>
@@ -575,6 +616,9 @@ async function init() {
   safeMount('SpectroscopicAstrophysics', () =>
     mountSpectroscopicAstrophysics(document.getElementById('widgetSpectroscopy'), p14bData)
   );
+  safeMount('MangaAndInference', () =>
+    mountMangaAndInferenceExplorer(document.getElementById('widgetMangaInference'), extFData)
+  );
   safeMount('CounterfactualsAnd3DFibre', () =>
     mountCounterfactualsAnd3DFibre(document.getElementById('widgetCounterfactuals'), p13bData)
   );
@@ -582,6 +626,11 @@ async function init() {
   // Chapter 9
   safeMount('TranslationRepairAndMultiSeed', () =>
     mountTranslationRepairAndMultiSeed(document.getElementById('widgetTranslationRepair'), p13cData)
+  );
+
+  // Chapter 10
+  safeMount('MinimalNetworksAndSym', () =>
+    mountMinimalNetworksAndSymExplorer(document.getElementById('widgetMinimalNetworks'), extEData, extHData)
   );
 }
 

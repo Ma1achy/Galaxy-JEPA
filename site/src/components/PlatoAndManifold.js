@@ -136,9 +136,9 @@ export function mountSubspaceExplorer(container, coreData) {
 
     const core8Note =
       activePair === 'c4_lejepa_d4_to_zoobot_convnext_small'
-        ? ' (0.955 AUC on the 8 primary logistic classifiers)'
-        : '';
-    takeawayEl.innerHTML = `For <strong>${nicePair(activePair)}</strong>, keeping only <strong>${peakRow.k} dimensions</strong> reaches <strong>${peakRow.procrustes_xfer_auc.toFixed(3)} AUC</strong>${core8Note} &mdash; whereas keeping all ${fullRow.k} dimensions drops Procrustes to <strong>${fullRow.procrustes_xfer_auc.toFixed(3)}</strong>.`;
+        ? ' on the 30-task median (and <strong>0.822 &rarr; 0.955 AUC</strong> on featured-vs-smooth classification)'
+        : ' across all 30 tasks';
+    takeawayEl.innerHTML = `For <strong>${nicePair(activePair)}</strong>, keeping only <strong>${peakRow.k} dimensions</strong> reaches <strong>${peakRow.procrustes_xfer_auc.toFixed(3)} AUC</strong>${core8Note} &mdash; whereas keeping all ${fullRow.k} dimensions drops Procrustes to <strong>${fullRow.procrustes_xfer_auc.toFixed(3)}</strong> as recipient tail weights amplify low-variance singular-vector mixing.`;
   }
 
   function selectPair(pk) {

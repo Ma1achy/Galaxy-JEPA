@@ -494,9 +494,9 @@ export function mountCounterfactualsAnd3DFibre(container, p13b) {
       <div style="padding-top:14px;border-top:1px solid var(--line);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <strong style="font-size:13.5px;color:var(--ink);">B. Visualising Raw Probe Filter Walk (<em>w</em>) vs. Haufe Generative Pattern Walk (&Sigma;<em>w</em>)</strong>
+            <strong style="font-size:13.5px;color:var(--ink);">B. Visualising Raw Probe Filter Walk (<em>w</em>) vs. Linear Forward Haufe Walk (&Sigma;<em>w</em>)</strong>
             <div style="font-size:11.5px;color:var(--muted);">
-              <code>cos(w, &Sigma;w) = ${wk.cos_filter_haufe}</code> &middot; Notice how walking along <em>w</em> explodes off-manifold (Mahalanobis <strong>${wk.mahal_filter[4]}</strong>), whereas walking along &Sigma;<em>w</em> stays inside the real galaxy cloud (Mahalanobis <strong>${wk.mahal_haufe[4]}</strong>).
+              <code>cos(w, &Sigma;w) = ${wk.cos_filter_haufe}</code> &middot; Walking along <em>w</em> explodes off-manifold (Mahalanobis <strong>${wk.mahal_filter[4]}</strong> on this walk; 72.8&ndash;78.7 across walks), whereas the linear forward Haufe pattern &Sigma;<em>w</em> stays inside the real galaxy cloud (<strong>${wk.mahal_haufe[4]}</strong>).
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -815,7 +815,7 @@ export function mountTranslationRepairAndMultiSeed(container, p13c) {
   function updateTakeawayC() {
     takeawayC.innerHTML =
       activeTab === 'repair'
-        ? `Fixed stamp-grid tags boost WCS-centred specificity (<strong>0.880 AUC</strong>), while zeroing <code>pos_embed</code> at test time unlocks +32 px invariance for free (<strong>0.567 &rarr; 0.800 AUC</strong>, <em>r</em> = <strong>0.974</strong>) and pixel-shifted views restore active tracking (&alpha; = <strong>0.593</strong>).`
+        ? `Fixed stamp-grid tags boost WCS-centred specificity (<strong>0.880 AUC</strong>); zeroing <code>pos_embed</code> unlocks +32 px invariance with zero retraining (<strong>0.567 &rarr; 0.800 AUC</strong>, <em>r</em> = <strong>0.974</strong>, trading 0.081 centred AUC as outer sky re-enters uniform pooling), while pixel-shifted views restore active tracking (&alpha; = <strong>0.593</strong>).`
         : `At <strong>Epoch 0.25</strong>, LeJEPA tracked displaced galaxies by starlight (&alpha; = <strong>0.619</strong>) before settling onto the centre coordinate prior after Epoch 1.5 &mdash; and independent seeds reach <strong>0.942</strong> 72-head circuit isomorphism.`;
   }
 

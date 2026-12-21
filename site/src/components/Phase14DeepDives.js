@@ -1189,10 +1189,14 @@ export function mountSpectroscopicAstrophysics(container, p14b) {
             const cVal = ms.core16_r2;
             const fVal = ms.full_r2;
             const metricHtml = t.metric === 'R²' ? '<em>R</em><sup>2</sup>' : t.metric;
+            const isSps = t.key === 'ssfr' || t.key === 'sfr';
+            const typeBadge = isSps
+              ? `<span style="font-size:9.8px;padding:1px 6px;border-radius:999px;background:var(--stage);color:var(--muted);margin-left:6px;font-weight:500;">SPS model fit</span>`
+              : `<span style="font-size:9.8px;padding:1px 6px;border-radius:999px;background:var(--emerald-bg);color:var(--emerald);margin-left:6px;font-weight:600;">Direct spectrum</span>`;
             return `
-            <div style="display:grid;grid-template-columns:255px 1fr 270px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);" class="ap-grid">
+            <div style="display:grid;grid-template-columns:275px 1fr 270px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);" class="ap-grid">
               <div>
-                <div style="font-size:13px;font-weight:600;color:var(--ink);">${formatSpecTitleHtml(t.label)}</div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink);">${formatSpecTitleHtml(t.label)}${typeBadge}</div>
                 <div style="font-size:11px;color:var(--muted);">${t.desc} (<em>n</em>&nbsp;=&nbsp;${t.n_test})</div>
               </div>
               <div style="position:relative;height:22px;display:flex;align-items:center;">

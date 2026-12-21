@@ -314,7 +314,7 @@ export function mountAttention72(container, deepData, p12eData) {
 
     const leR = aData.lejepa.darcet_max_over_median_norm;
     const moR = aData.moco.darcet_max_over_median_norm;
-    const maxY = Math.max(3.5, ...leR, ...moR) * 1.15;
+    const maxY = Math.max(5.8, ...leR, ...moR) * 1.12;
     const W = 380,
       H = 265,
       padL = 42,
@@ -331,6 +331,8 @@ export function mountAttention72(container, deepData, p12eData) {
       s += `<line x1="${padL}" y1="${yOf(v)}" x2="${W - padR}" y2="${yOf(v)}" stroke="var(--line-strong)" stroke-dasharray="3,3"/>`;
       s += `<text x="${padL - 6}" y="${yOf(v) + 4}" font-size="10.5" text-anchor="end" fill="var(--muted)">${v}&times;</text>`;
     }
+    s += `<line x1="${padL}" y1="${yOf(5.0)}" x2="${W - padR}" y2="${yOf(5.0)}" stroke="var(--warm)" stroke-width="1.35" stroke-dasharray="5,3"/>`;
+    s += `<text x="${W - padR - 4}" y="${yOf(5.0) - 5}" font-size="9.6" font-weight="600" text-anchor="end" fill="var(--warm)">Strict 5&times; outlier ceiling (Darcet: 10&times;)</text>`;
     const mkP = (arr) => arr.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
     s += `<path d="${mkP(leR)}" fill="none" stroke="var(--accent)" stroke-width="2.8"/>`;
     s += `<path d="${mkP(moR)}" fill="none" stroke="var(--emerald)" stroke-width="2.4" stroke-dasharray="5,3"/>`;
@@ -340,7 +342,7 @@ export function mountAttention72(container, deepData, p12eData) {
     s += `<text x="${padL + pW / 2}" y="${H - 4}" font-size="10.5" text-anchor="middle" fill="var(--muted)">Blue: LeJEPA &middot; Emerald dashed: MoCo-v3</text>`;
     normSvg.innerHTML = s;
 
-    sumEl.innerHTML = `Unlike DINOv2 (which develops 10&ndash;50&times; outlier register spikes on background patches), <strong>LeJEPA stays flat at ${leR[10]}&times;</strong> with <strong>0.0% sky register outliers</strong> at Block 10 (vs. ${moR[10]}&times; in MoCo-v3).`;
+    sumEl.innerHTML = `Unlike DINOv2 (which develops 10&ndash;50&times; outlier register spikes on background patches), <strong>LeJEPA stays flat at ${leR[10]}&times;</strong> (peak 1.64&times;) with <strong>0.0% sky register outliers</strong> under both strict 5&times; and Darcet 10&times; thresholds (vs. ${moR[10]}&times; in MoCo-v3).`;
     const tk = container.querySelector('#a72Takeaway');
     if (tk && activeTab === 'matrix') {
       tk.innerHTML = `Across all 72 attention heads, LeJEPA maintains a flat <strong>${leR[10]}&times;</strong> max-to-median token norm ratio with <strong>0.0% sky scratchpad registers</strong>.`;
