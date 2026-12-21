@@ -883,3 +883,18 @@ select.chip {
   overflow-x: auto;
   white-space: pre;
 }
+
+@media print {
+  .topbar,
+  .toc-rail {
+    display: none !important;
+  }
+  .page-grid {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .figure-stage {
+    break-inside: avoid;
+  }
+}

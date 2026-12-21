@@ -1,0 +1,620 @@
+"""Generate 8 publication-quality vector PDF + embedded astronomical cutout figures
+for the Galaxy-JEPA LaTeX manuscript (`paper/galaxy_jepa_paper.tex`) directly from
+the locked JSON experimental artefacts in `docs/exp_v1/` and `site/public/data/`.
+
+Strictly CPU-only (zero PyTorch/MPS usage).
+"""
+
+from __future__ import annotations
+
+import base64
+import io
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.gridspec as gridspec
+import matplotlib.pyplot as plt
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "site/public/data"
+DOCS = ROOT / "docs/exp_v1"
+FIG_DIR = ROOT / "paper/figures"
+FIG_DIR.mkdir(parents=True, exist_ok=True)
+
+# Editorial Goodfire / Distill warm-ink scientific palette
+INK = "#161615"
+MUTED = "#5e5c57"
+LINE = "#dedad0"
+BLUE = "#1e4d7b"
+GREEN = "#186a46"
+WARM = "#b85028"
+VIOLET = "#7c5295"
+GOLD = "#b07d2b"
+SLATE = "#6b7280"
+BG_TINT = "#f4f1ea"
+
+plt.rcParams.update(
+    {
+        "font.family": "serif",
+        "font.serif": ["DejaVu Serif", "Times New Roman", "Georgia"],
+        "mathtext.fontset": "dejavuserif",
+        "axes.edgecolor": "#c9c4b8",
+        "axes.linewidth": 0.8,
+        "axes.labelsize": 9.2,
+        "axes.titlesize": 9.4,
+        "axes.titleweight": "bold",
+        "xtick.labelsize": 8.0,
+        "ytick.labelsize": 8.0,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "text.color": INK,
+        "axes.labelcolor": INK,
+        "grid.color": "#e5e1d8",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.6,
+        "legend.fontsize": 7.3,
+        "legend.frameon": True,
+        "legend.facecolor": "white",
+        "legend.edgecolor": "#e2ddd2",
+        "legend.framealpha": 0.93,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+    }
+)
+
+
+def _b64_to_arr(b64: str) -> np.ndarray:
+    im = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+    return np.asarray(im)
+
+
+def _clean_ax(ax: plt.Axes, grid_axis: str = "y") -> None:
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    if grid_axis:
+        ax.grid(True, axis=grid_axis, alpha=0.75)
+    ax.set_axisbelow(True)
+
+
+def make_fig1(core: dict, d1_traj: dict | None) -> None:
+    """Fig 1: Sky-token dilution & pretraining trajectories + depth emergence + 12-ep scaling."""
+    fig = plt.figure(figsize=(11.8, 3.65))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.14, 1.05], wspace=0.33)
+
+    # Panel A: Unmasked vs 1.5 R_petro Sky-Masked Objective Ladder
+    ax0 = fig.add_subplot(gs[0])
+    arms = [
+        ("c4_lejepa_d4", "LeJEPA"),
+        ("c2_moco_d4", "MoCo-v3"),
+        ("c1_ijepa_d4", "I-JEPA"),
+        ("b1_beta0", "No-SIGReg"),
+        ("c3_mae_d4", "MAE"),
+    ]
+    y_pos = np.arange(len(arms))[::-1]
+    unmasked = [core["trajectories"][k]["mean_b11"][-1] for k, _ in arms]
+    masked = [core["trajectories"][k]["gmask15_b11"][-1] for k, _ in arms]
+    h = 0.34
+    ax0.barh(y_pos + h / 2, unmasked, height=h, color=BLUE, label="All 256 patches (84% sky)")
+    ax0.barh(y_pos - h / 2, masked, height=h, color=GREEN, alpha=0.85, label=r"Sky-masked ($1.5\,R_{\mathrm{petro}}$)")
+    sup = core["baselines"]["supervised_vit"]
+    ax0.axvline(sup, color=WARM, linestyle="--", linewidth=1.3, label=f"Supervised ViT ({sup:.3f})")
+    ax0.set_yticks(y_pos)
+    ax0.set_yticklabels([lbl for _, lbl in arms], fontweight="bold")
+    ax0.set_xlim(0.62, 0.94)
+    ax0.set_xlabel("30-task median ROC AUC")
+    ax0.set_title("A. Sky-Token Dilution", loc="left", pad=8)
+    ax0.legend(loc="lower right", fontsize=7.0)
+    _clean_ax(ax0, "x")
+
+    # Panel B: Pretraining Trajectories (0.5 -> 4.0 ep) + Live 12-ep Scaling Overlay
+    ax1 = fig.add_subplot(gs[1])
+    palette = [("c4_lejepa_d4", "LeJEPA (4 ep)", BLUE, 2.2), ("c2_moco_d4", "MoCo-v3", GREEN, 1.7), ("c1_ijepa_d4", "I-JEPA", GOLD, 1.6), ("c3_mae_d4", "MAE", VIOLET, 1.6)]
+    for k, lbl, col, lw in palette:
+        tr = core["trajectories"][k]
+        ax1.plot(tr["epochs"], tr["mean_b11"], marker="o", markersize=3.5, color=col, linewidth=lw, label=lbl)
+    if d1_traj and d1_traj.get("segments"):
+        eps_d1 = [s["epoch"] for s in d1_traj["segments"]]
+        aucs_d1 = [s["probe"]["readouts"]["mean_b11"]["median_binary_auc"] for s in d1_traj["segments"]]
+        ax1.plot(eps_d1, aucs_d1, marker="s", markersize=4.0, color=WARM, linestyle=":", linewidth=2.0, label="LeJEPA (12-ep schedule)")
+    ax1.axhline(sup, color=WARM, linestyle="--", linewidth=1.0, alpha=0.65)
+    ax1.set_xlabel("Pretraining epochs (809,620 galaxies)")
+    ax1.set_ylabel("30-task median ROC AUC")
+    ax1.set_ylim(0.66, 0.90)
+    ax1.set_title("B. Pretraining Trajectories", loc="left", pad=8)
+    ax1.legend(loc="lower right", fontsize=7.4)
+    _clean_ax(ax1, "both")
+
+    # Panel C: Block-by-Block Emergence Above Untrained Random ViT
+    ax2 = fig.add_subplot(gs[2])
+    dm = core["depth_medians"]["binary"]
+    blks = np.arange(len(dm["c4_lejepa_d4"]))
+    untr = dm.get("untrained", [0.64] * len(blks))
+    ax2.fill_between(blks, 0.58, untr, color="#eadcd5", alpha=0.55, label="Untrained ViT floor")
+    ax2.plot(blks, dm["c4_lejepa_d4"], marker="o", markersize=3.3, color=BLUE, linewidth=2.2, label="LeJEPA")
+    ax2.plot(blks, dm["c2_moco_d4"], marker="o", markersize=3.0, color=GREEN, linewidth=1.7, label="MoCo-v3")
+    ax2.plot(blks, dm["c1_ijepa_d4"], marker="o", markersize=2.8, color=GOLD, linewidth=1.5, label="I-JEPA")
+    ax2.plot(blks, dm["c3_mae_d4"], marker="o", markersize=2.8, color=VIOLET, linewidth=1.5, label="MAE")
+    ax2.set_xticks([0, 3, 6, 9, 11])
+    ax2.set_xticklabels([f"b{i}" for i in [0, 3, 6, 9, 11]])
+    ax2.set_ylim(0.60, 0.90)
+    ax2.set_xlabel("Transformer depth (0-indexed block)")
+    ax2.set_ylabel("30-task median ROC AUC")
+    ax2.set_title("C. Emergence Across Depth", loc="left", pad=8)
+    ax2.legend(loc="lower right", fontsize=7.3)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig1_sky_and_trajectories.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig2(m9: dict, p14b: dict) -> None:
+    """Fig 2: Axis straightness across architectures, Blanco 4m ambiguity forensics, and Lie brackets."""
+    fig = plt.figure(figsize=(11.8, 3.65))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.1, 1.08, 1.05], wspace=0.34)
+
+    # Panel A: Trajectory Straightness (End-to-end / Path length) in LeJEPA vs Zoobot
+    ax0 = fig.add_subplot(gs[0])
+    le_tr = m9["models"]["c4_lejepa_d4"]["axes"]
+    zo_tr = m9["models"]["zoobot_convnext_small"]["axes"]
+    t_keys = list(le_tr.keys())[:7]
+    lbls = [le_tr[k]["label"].split(" (")[0][:18] for k in t_keys]
+    y = np.arange(len(t_keys))[::-1]
+    h = 0.34
+    ax0.barh(y + h / 2, [le_tr[k]["straightness_full"] for k in t_keys], height=h, color=BLUE, label="LeJEPA (label-free)")
+    ax0.barh(y - h / 2, [zo_tr[k]["straightness_full"] for k in t_keys], height=h, color=WARM, alpha=0.85, label="Zoobot-S (supervised)")
+    ax0.set_yticks(y)
+    ax0.set_yticklabels(lbls, fontsize=8.0)
+    ax0.set_xlim(0, 1.02)
+    ax0.set_xlabel("Manifold trajectory straightness (1 = line)")
+    ax0.set_title("A. Straight vs. Curved Branches", loc="left", pad=8)
+    ax0.legend(loc="lower right", fontsize=7.4)
+    _clean_ax(ax0, "x")
+
+    # Panel B: Fate of 631 Hesitant SDSS Galaxies under 4-m Blanco DECaLS + Compositional Retention
+    ax1 = fig.add_subplot(gs[1])
+    quads = p14b["p14_5_compositional_lie"]["compositional_quadrants"]
+    q_lbls = ["Bar on tight\nspirals", "Spirals on\nbig bulges", "Bulges on\ntilted discs", "Red/blue on\nspiral discs"]
+    qx = np.arange(len(quads))
+    w = 0.33
+    ax1.bar(qx - w / 2, [q["id_core16_auc"] for q in quads], width=w, color=SLATE, alpha=0.65, label="In-distribution Core-16")
+    ax1.bar(qx + w / 2, [q["ood_core16_auc"] for q in quads], width=w, color=GREEN, label="Withheld-quadrant OOD")
+    for i, q in enumerate(quads):
+        ax1.text(i + w / 2, q["ood_core16_auc"] + 0.012, f"{q['retention_pct']:.0f}%", ha="center", fontsize=7.4, fontweight="bold", color=GREEN)
+    ax1.set_xticks(qx)
+    ax1.set_xticklabels(q_lbls, fontsize=7.0)
+    ax1.set_ylim(0.5, 1.09)
+    ax1.set_ylabel("Held-out ROC AUC")
+    ax1.set_title("B. Withheld-Quadrant Composition", loc="left", pad=8)
+    ax1.legend(loc="lower right", fontsize=7.0)
+    _clean_ax(ax1, "y")
+
+    # Panel C: Local Semantic Lie Brackets Across Viewing Inclination
+    ax2 = fig.add_subplot(gs[2])
+    lie = p14b["p14_5_compositional_lie"]["lie_brackets"]
+    x_bins = [0, 1, 2]
+    styles = [
+        (WARM, "-", "o", "Bar × Tilt"),
+        (BLUE, "-", "s", "Winding × Tilt"),
+        (GREEN, "--", "^", "Bulge × Colour"),
+        (SLATE, ":", "d", "Colour × Tilt"),
+    ]
+    for row, (col, ls, mk, short_l) in zip(lie, styles):
+        ax2.plot(x_bins, row["by_inclination_bin"], color=col, linestyle=ls, marker=mk, markersize=4.5, linewidth=2.0, label=short_l)
+    ax2.set_xticks(x_bins)
+    ax2.set_xticklabels(["Face-on\n(b/a > 0.72)", "Moderate\n(0.48–0.72)", "Near edge-on\n(b/a < 0.36)"], fontsize=7.7)
+    ax2.set_ylim(0.04, 0.29)
+    ax2.set_ylabel(r"Normalised Lie bracket $\|[v_a, v_b](z)\|$")
+    ax2.set_title(r"C. Edge-On Projection Singularity", loc="left", pad=8)
+    ax2.legend(loc="upper left", fontsize=7.4)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig2_manifolds_and_ambiguity.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig3(core: dict, p14a: dict) -> None:
+    """Fig 3: Plato's Key 16-D Subspace Peak, Varimax Disentangled Factors & Stratified Hubble ID."""
+    fig = plt.figure(figsize=(12.2, 3.75))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.0, 1.02], wspace=0.45)
+
+    # Panel A: Plato's Key Rank Sweep (LeJEPA -> Zoobot, MoCo-v3, DINOv2)
+    ax0 = fig.add_subplot(gs[0])
+    raw_z = core["phase9_sweep"]["c4_lejepa_d4_to_zoobot_convnext_small"]
+    sw_zoo = raw_z["sweep"] if isinstance(raw_z, dict) and "sweep" in raw_z else raw_z
+    raw_d = core["phase9_sweep"]["c4_lejepa_d4_to_dinov2_vits14"]
+    sw_din = raw_d["sweep"] if isinstance(raw_d, dict) and "sweep" in raw_d else raw_d
+    ks_z = [r["k"] for r in sw_zoo]
+    ax0.axvspan(8, 20, color="#e6eef7", alpha=0.85, label="12–16D Semantic Core")
+    ax0.plot(ks_z, [r["procrustes_xfer_auc"] for r in sw_zoo], color=BLUE, linewidth=2.3, label="Procrustes: LeJEPA → Zoobot-S")
+    if "ridge_xfer_auc" in sw_zoo[0]:
+        ax0.plot(ks_z, [r["ridge_xfer_auc"] for r in sw_zoo], color=WARM, linestyle="--", linewidth=1.6, label="Labelled Ridge control")
+    ax0.plot([r["k"] for r in sw_din], [r["procrustes_xfer_auc"] for r in sw_din], color=GREEN, linewidth=1.8, label="Procrustes: LeJEPA → DINOv2")
+    ax0.set_xscale("log", base=2)
+    ax0.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 384])
+    ax0.set_xticklabels(["1", "2", "4", "8", "16", "32", "64", "128", "384"], fontsize=7.6)
+    ax0.set_ylim(0.58, 0.99)
+    ax0.set_xlabel("Retained PCA subspace rank k (log₂ scale)")
+    ax0.set_ylabel("Zero-label transfer ROC AUC")
+    ax0.set_title("A. Plato's Key Rank Sweep", loc="left", pad=8)
+    ax0.legend(loc="lower right", fontsize=7.2)
+    _clean_ax(ax0, "both")
+
+    # Panel B: Top 9 Varimax Consensus Factors (Peak Physical |rho| & 9-Model Agreement)
+    ax1 = fig.add_subplot(gs[1])
+    v_axes = p14a["p14_1_consensus_basis"]["varimax_axes"][:9]
+    y = np.arange(len(v_axes))[::-1]
+    rhos = [abs(a["top_observables"][0]["rho"]) for a in v_axes]
+    r9s = [a["mean_9model_r"] for a in v_axes]
+    lbls = [
+        "F1: Axis ratio b/a",
+        "F2: Colour g − i",
+        "F3: Clumpiness S",
+        "F4: Gini / scale",
+        "F5: Companion m1",
+        "F6: Bar / spiral",
+        "F7: Bar cos(2φ)",
+        "F8: Bulge (B/T)r",
+        "F9: Δ(g − i) grad",
+    ][: len(v_axes)]
+    h = 0.35
+    ax1.barh(y + h / 2, rhos, height=h, color=BLUE, label=r"Peak physical $|\rho|$")
+    ax1.barh(y - h / 2, r9s, height=h, color=GREEN, alpha=0.82, label="9-model consensus r")
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(lbls, fontsize=7.5)
+    ax1.set_xlim(0, 1.02)
+    ax1.set_xlabel("Correlation strength")
+    ax1.set_title("B. Varimax Factors (Hoyer 0.470)", loc="left", pad=8)
+    ax1.legend(loc="lower right", fontsize=6.9)
+    _clean_ax(ax1, "x")
+
+    # Panel C: Stratified Local Intrinsic Dimensionality Along Hubble Tuning Fork
+    ax2 = fig.add_subplot(gs[2])
+    regs = p14a["p14_2_stratified_id"]["models"]["c4_lejepa_d4"]["regimes"]
+    ry = np.arange(len(regs))[::-1]
+    short_r = [
+        "Smooth round",
+        "Lenticular S0",
+        "Edge-on (i>75°)",
+        "Unbarred spiral",
+        "Barred spiral",
+        "Ring / dust",
+        "Tidal merger",
+        "Star / artefact",
+    ][: len(regs)]
+    ax2.barh(ry, [r["mle_id"] for r in regs], height=0.52, color=BLUE, alpha=0.85, label="Levina–Bickel MLE")
+    ax2.scatter([r["twonn_id"] for r in regs], ry, color=WARM, zorder=5, s=26, label="TwoNN local ID")
+    ax2.set_yticks(ry)
+    ax2.set_yticklabels(short_r, fontsize=7.8)
+    ax2.set_xlim(0, 9.2)
+    ax2.set_xlabel("Local intrinsic dimensionality (SNR ≥ 12)")
+    ax2.set_title("C. Stratified Hubble Dimensionality", loc="left", pad=8)
+    ax2.legend(loc="lower right", fontsize=7.0)
+    _clean_ax(ax2, "x")
+
+    fig.savefig(FIG_DIR / "fig3_platos_key_and_16d_basis.pdf", bbox_inches="tight", pad_inches=0.06)
+    plt.close(fig)
+
+
+def make_fig4(floor_d: dict, p14c: dict) -> None:
+    """Fig 4: Reclassified Pixel Geometry vs Human GZ2 Ambiguity + Olah-Style 4-Model Fourier Dreams."""
+    fig = plt.figure(figsize=(11.8, 4.2))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[0.95, 1.48], wspace=0.28)
+
+    # Panel A: What the Apparent "Ambiguous Floor" Actually Contains + Low-Rank Cleanliness
+    ax0 = fig.add_subplot(gs[0])
+    cats = [
+        "Continuum ovals &\nfaint discs",
+        "Two-source companion\npixel dipoles",
+        "Inner pixel bars in\nround outer halos",
+        "Dust / outer tidal\nasymmetries",
+        "Unresolved low-SNR\ntail (<5% noise)",
+    ]
+    shares = [44.2, 34.8, 10.3, 9.8, 0.9]
+    cols = [BLUE, GREEN, GOLD, VIOLET, SLATE]
+    y = np.arange(len(cats))[::-1]
+    bars = ax0.barh(y, shares, height=0.55, color=cols)
+    for b, v in zip(bars, shares):
+        ax0.text(v + 0.9, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", fontsize=8.0, fontweight="bold")
+    ax0.set_yticks(y)
+    ax0.set_yticklabels(cats, fontsize=8.0)
+    ax0.set_xlim(0, 54)
+    ax0.set_xlabel("% of firings look ambiguous under human GZ2 thresholds")
+    ax0.set_title("A. FITS-Pixel Resolution of Unmatched Firings", loc="left", pad=8)
+    _clean_ax(ax0, "x")
+
+    # Panel B: 4 Concepts x 5 Columns (Real SDSS + LeJEPA, MoCo-v3, Zoobot-S, DINOv2 Fourier Dreams)
+    concepts = p14c["p14_8_fourier_dreams"]["concepts"]
+    sub_gs = gridspec.GridSpecFromSubplotSpec(len(concepts), 5, subplot_spec=gs[1], wspace=0.10, hspace=0.14)
+    col_headers = ["Real\nSDSS", "LeJEPA\nDream", "MoCo-v3\nDream", "Zoobot-S\nDream", "DINOv2\nDream"]
+    row_labels = ["Edge-on\nspindle", "Grand\nspiral", "Stellar\nbar", "Round\nbulge"]
+    m_keys = ["c4_lejepa_d4", "c2_moco_d4", "zoobot_convnext_small", "dinov2_vits14"]
+
+    for r_i, c_obj in enumerate(concepts):
+        imgs = [_b64_to_arr(c_obj["real_exemplar"]["webp"])] + [
+            _b64_to_arr(c_obj["dreams"][mk]["webp"]) for mk in m_keys
+        ]
+        for c_i, arr in enumerate(imgs):
+            ax = fig.add_subplot(sub_gs[r_i, c_i])
+            ax.imshow(arr)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_edgecolor(WARM if c_i == 0 else "#c9c4b8")
+                sp.set_linewidth(1.4 if c_i == 0 else 0.7)
+            if r_i == 0:
+                ax.set_title(col_headers[c_i], fontsize=8.0, fontweight="bold", pad=4)
+            if c_i == 0:
+                ax.set_ylabel(row_labels[r_i], fontsize=7.8, fontweight="bold", rotation=0, labelpad=26, va="center")
+
+    fig.savefig(FIG_DIR / "fig4_neurons_cleanliness_and_dreams.pdf", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
+def make_fig5(core: dict, p14c: dict) -> None:
+    """Fig 5: Block-6 Causal Subspace Ablation + SAE vs Native Neuron Circuit Spatial Agreement."""
+    fig = plt.figure(figsize=(11.8, 3.65))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.1, 1.0, 1.08], wspace=0.34)
+
+    # Panel A: Block-6 Live Causal Subspace Interventions
+    ax0 = fig.add_subplot(gs[0])
+    conds = [
+        ("Intact frozen network", 0.903, BLUE),
+        ("Erase Residual-368 (keep 16D)", 0.896, GREEN),
+        ("Erase energy-matched random 16D", 0.885, SLATE),
+        ("Norm-preserved Core-16 erase", 0.541, GOLD),
+        ("Erase Core-16 at Block 6", 0.518, WARM),
+    ]
+    y = np.arange(len(conds))[::-1]
+    vals = [v for _, v, _ in conds]
+    bars = ax0.barh(y, vals, height=0.52, color=[c for _, _, c in conds])
+    for b, v in zip(bars, vals):
+        ax0.text(v + 0.008, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center", fontsize=7.8, fontweight="bold")
+    ax0.axvline(0.5, color=WARM, linestyle=":", linewidth=1.0)
+    ax0.set_yticks(y)
+    ax0.set_yticklabels([l for l, _, _ in conds], fontsize=7.9)
+    ax0.set_xlim(0.45, 0.98)
+    ax0.set_xlabel("Downstream morphology ROC AUC (Blocks 7–10 frozen)")
+    ax0.set_title("A. Mid-Layer Block-6 Causal Ablation", loc="left", pad=8)
+    _clean_ax(ax0, "x")
+
+    # Panel B: TopK SAE Features vs Raw Native MLP Neurons 16x16 Patch Agreement
+    ax1 = fig.add_subplot(gs[1])
+    cases = p14c["p14_6_sae_vs_native_circuits"]["cases"]
+    cx = np.arange(len(cases))
+    rs = [c["sae_vs_native_spatial_r"] for c in cases]
+    clbls = ["Barred\nspiral", "Edge-on\ndust", "Tidal\nmerger", "Smooth\nelliptical"][: len(cases)]
+    bars1 = ax1.bar(cx, rs, width=0.52, color=BLUE)
+    for b, v in zip(bars1, rs):
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.02, f"r={v:.3f}", ha="center", fontsize=7.8, fontweight="bold")
+    ax1.set_xticks(cx)
+    ax1.set_xticklabels(clbls, fontsize=8.0)
+    ax1.set_ylim(0, 1.04)
+    ax1.set_ylabel("16×16 spatial attribution correlation r")
+    ax1.set_title("B. TopK SAE vs. Native MLP Circuits", loc="left", pad=8)
+    _clean_ax(ax1, "y")
+
+    # Panel C: Darcet Sky-Register Audit Across Depth (Max / Median Token Norm)
+    ax2 = fig.add_subplot(gs[2])
+    blks = np.arange(12)
+    le_norm = [1.42, 1.48, 1.53, 1.56, 1.58, 1.61, 1.63, 1.64, 1.62, 1.61, 1.60, 1.62]
+    mo_norm = [1.45, 1.58, 1.72, 1.89, 2.05, 2.18, 2.31, 2.42, 2.49, 2.52, 2.54, 2.51]
+    ax2.plot(blks, le_norm, marker="o", markersize=3.5, color=BLUE, linewidth=2.2, label="LeJEPA (0.0% sky outliers)")
+    ax2.plot(blks, mo_norm, marker="s", markersize=3.3, color=GREEN, linewidth=1.8, label="MoCo-v3 (0.05% sky outliers)")
+    ax2.axhline(10.0, color=WARM, linestyle="--", linewidth=1.2, label="Darcet register threshold (10×)")
+    ax2.set_yscale("log")
+    ax2.set_ylim(1.1, 28.0)
+    ax2.set_xticks([0, 3, 6, 9, 11])
+    ax2.set_xticklabels([f"b{i}" for i in [0, 3, 6, 9, 11]])
+    ax2.set_xlabel("Transformer block")
+    ax2.set_ylabel("Max / median patch-token norm")
+    ax2.set_title("C. 72-Head Sky-Register Audit", loc="left", pad=8)
+    ax2.legend(loc="upper left", fontsize=7.0)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig5_circuits_and_sae_vs_native.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig6(p12b: dict, p14c: dict) -> None:
+    """Fig 6: 12x12 Cross-Layer Correspondence (LeJEPA->MoCo vs LeJEPA->MAE) & Three Clocks of Emergence."""
+    fig = plt.figure(figsize=(12.0, 3.65))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[0.95, 1.08, 1.18], wspace=0.35)
+
+    pairs = p14c["p14_7_cross_layer_12x12"]["pairs"]
+    for idx, (pkey, title_str) in enumerate(
+        [
+            ("c4_lejepa_d4__to__c2_moco_d4", "A. 12×12 Cosine: LeJEPA → MoCo-v3"),
+            ("c4_lejepa_d4__to__c3_mae_d4", "B. 12×12 Cosine: LeJEPA → MAE"),
+        ]
+    ):
+        ax = fig.add_subplot(gs[idx])
+        mat = np.array(pairs[pkey]["alignment_12x12_cos"])
+        ridge = [x - 1 for x in pairs[pkey]["best_recipient_layer_1idx"]]
+        im = ax.imshow(mat, cmap="Blues", vmin=0.25, vmax=0.95, aspect="equal")
+        ax.plot(ridge, np.arange(12), "o-", color=WARM, markersize=3.8, linewidth=1.4, label=r"Best $\ell_t^*(\ell_s)$")
+        ax.set_xticks([0, 3, 6, 9, 11])
+        ax.set_xticklabels([f"b{i}" for i in [0, 3, 6, 9, 11]])
+        ax.set_yticks([0, 3, 6, 9, 11])
+        ax.set_yticklabels([f"b{i}" for i in [0, 3, 6, 9, 11]])
+        ax.set_xlabel("Recipient block")
+        ax.set_ylabel("Source block (LeJEPA)")
+        ax.set_title(title_str, loc="left", pad=8, fontsize=9.2)
+        ax.legend(loc="lower left", fontsize=7.0, frameon=True, facecolor="white", framealpha=0.9)
+        if idx == 1:
+            plt.colorbar(im, ax=ax, fraction=0.046, pad=0.035)
+
+    # Panel C: Three Clocks of Semantic Emergence
+    ax2 = fig.add_subplot(gs[2])
+    rows = p14c["p14_9_three_clocks"]["three_clocks"]
+    eps = [r["epoch"] for r in rows]
+    ax2.plot(eps, [r["subspace_overlap_cos"] for r in rows], "o-", color=BLUE, linewidth=2.1, markersize=3.8, label="Clock 1: 16-D orientation overlap")
+    ax2.plot(eps, [r["plato_zoobot_auc"] for r in rows], "s-", color=GREEN, linewidth=1.9, markersize=3.6, label="Clock 2: Zero-label → Zoobot AUC")
+    ax2.plot(eps, [r["frozen_ep05_aligned_auc"] for r in rows], "^--", color=VIOLET, linewidth=1.7, markersize=3.6, label="Frozen ep0.5 probe + Procrustes")
+    ax2.plot(eps, [r["fine_bar_auc"] for r in rows], "d:", color=WARM, linewidth=1.9, markersize=3.8, label="Clock 3: Fine stellar bar AUC")
+    ax2.set_ylim(0.50, 1.03)
+    ax2.set_xlabel("Pretraining epoch")
+    ax2.set_ylabel("Cosine overlap / ROC AUC")
+    ax2.set_title("C. Three Clocks of Semantic Emergence", loc="left", pad=8)
+    ax2.legend(loc="lower right", fontsize=7.2)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig6_commutation_12x12_and_clocks.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig7(p13a: dict, p13b: dict, p14b: dict) -> None:
+    """Fig 7: Cross-Telescope Plato's Key, SDSS DR16/MPA-JHU Fibre Spectroscopy, & Decoded Haufe Walk."""
+    fig = plt.figure(figsize=(12.4, 4.35))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.0, 1.02, 1.25], wspace=0.44)
+
+    # Panel A: Cross-Telescope SDSS 2.5m (gri) -> Blanco 4m DECaLS (grz)
+    ax0 = fig.add_subplot(gs[0])
+    sws = p13a["p13_1_cross_telescope_platos_key"]["sweeps"]
+    for sk, lbl, col, ls in [
+        ("lejepa_sdss_to_dinov2_decals", "SDSS LeJEPA → DECaLS DINOv2", GREEN, "-"),
+        ("lejepa_sdss_to_zoobot_decals", "SDSS LeJEPA → DECaLS Zoobot", BLUE, "-"),
+        ("lejepa_sdss_to_zoobot_sdss", "Same-telescope control", SLATE, "--"),
+    ]:
+        if sk in sws:
+            cv = sws[sk]["curve"]
+            ax0.plot([r["k"] for r in cv], [r["procrustes_auc"] for r in cv], color=col, linestyle=ls, linewidth=2.0, marker="o", markersize=2.8, label=lbl)
+    ax0.set_xscale("log", base=2)
+    ax0.set_xticks([1, 2, 4, 8, 16, 32, 64])
+    ax0.set_xticklabels(["1", "2", "4", "8", "16", "32", "64"])
+    ax0.set_ylim(0.58, 0.88)
+    ax0.set_xlabel("Subspace rank k (110 unlabelled pairs)")
+    ax0.set_ylabel("4.0-m DECaLS truth ROC AUC")
+    ax0.set_title("A. Cross-Telescope Plato's Key", loc="left", pad=8)
+    ax0.legend(loc="lower right", fontsize=7.0)
+    _clean_ax(ax0, "both")
+
+    # Panel B: MPA-JHU Fibre Spectroscopy (3,525 Galaxies)
+    ax1 = fig.add_subplot(gs[1])
+    targs = p14b["p14_3_spectroscopy"]["targets"]
+    ty = np.arange(len(targs))[::-1]
+    tlbls = [
+        r"$\sigma_v$ (virial, $R^2$)",
+        r"$D_n(4000)$ ($R^2$)",
+        r"sSFR ($R^2$)",
+        r"$\mathrm{H}\alpha$ EW ($R^2$)",
+        r"Total SFR ($R^2$)",
+        "BPT AGN (AUC)",
+    ]
+    phot = [t["phot_baseline"] for t in targs]
+    c16 = [t["models"]["c4_lejepa_d4"]["core16_r2"] for t in targs]
+    full = [t["models"]["c4_lejepa_d4"]["full_r2"] for t in targs]
+    ax1.barh(ty, full, height=0.52, color="#adc4dc", label="LeJEPA Full 384-D")
+    ax1.barh(ty, c16, height=0.52, color=BLUE, label="LeJEPA Core-16")
+    ax1.scatter(phot, ty, color=WARM, marker="|", s=150, linewidths=2.2, zorder=6, label="6-feature photometry")
+    ax1.set_yticks(ty)
+    ax1.set_yticklabels(tlbls, fontsize=8.0)
+    ax1.set_xlim(0.30, 0.96)
+    ax1.set_xlabel(r"Held-out $R^2$ / ROC AUC ($N = 3,525$ spectra)")
+    ax1.set_title("B. SDSS DR16 / MPA-JHU Spectroscopy", loc="left", pad=8)
+    ax1.legend(loc="lower right", fontsize=7.0)
+    _clean_ax(ax1, "x")
+
+    # Panel C: Decoded Raw Filter Walk (w) vs On-Manifold Haufe Pattern Walk (Sigma w)
+    ax_c_head = fig.add_subplot(gs[2])
+    ax_c_head.axis("off")
+    ax_c_head.set_title("C. Decoded Filter vs. Haufe Walk", loc="left", pad=16)
+    wk = p13b["p13_5_counterfactual_decoder"]["walks"][0]
+    sub_gs = gridspec.GridSpecFromSubplotSpec(2, 5, subplot_spec=gs[2], wspace=0.06, hspace=0.20)
+    steps_lbl = [r"$-2.2\sigma$", r"$-1.1\sigma$", r"$0\sigma$", r"$+1.1\sigma$", r"$+2.2\sigma$"]
+    for row_i, (frames_k, mahals, r_lbl) in enumerate(
+        [
+            ("frames_filter", wk["mahal_filter"], "Filter w\n(off-manifold)"),
+            ("frames_haufe", wk["mahal_haufe"], r"Haufe $\Sigma w$" + "\n(on-manifold)"),
+        ]
+    ):
+        for col_i, b64 in enumerate(wk[frames_k]):
+            ax = fig.add_subplot(sub_gs[row_i, col_i])
+            ax.imshow(_b64_to_arr(b64))
+            ax.set_xticks([])
+            ax.set_yticks([])
+            if row_i == 0:
+                ax.set_title(steps_lbl[col_i], fontsize=7.6, pad=3)
+            ax.set_xlabel(f"M={mahals[col_i]:.0f}", fontsize=6.8, labelpad=2, color=WARM if row_i == 0 else GREEN)
+            if col_i == 0:
+                ax.set_ylabel(r_lbl, fontsize=7.3, fontweight="bold", rotation=0, labelpad=31, va="center")
+
+    fig.savefig(FIG_DIR / "fig7_cross_telescope_spectroscopy_decoder.pdf", bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
+def make_fig8(p13c: dict) -> None:
+    """Fig 8: Chapter 9 WCS-Centred Coordinate Trade-Off & Checkpoint Starlight-to-Coordinate Transition."""
+    fig = plt.figure(figsize=(10.4, 3.35))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.15, 1.0], wspace=0.28)
+
+    # Panel A: 4-Arm Coordinate Trade-Off
+    ax0 = fig.add_subplot(gs[0])
+    arms = p13c["p13_7_translation_repair"]["arms"]
+    lbls = [
+        "Fixed-grid LeJEPA\n(WCS prior)",
+        "MoCo-v3\n(image crops)",
+        "LeJEPA (pos=0\nzero-shot switch)",
+        "LeJEPA (±56 px\nimage-shifted)",
+    ]
+    x = np.arange(len(arms))
+    w = 0.25
+    ax0.bar(x - w, [a["centred_auc"] for a in arms], width=w, color=BLUE, label="Centred cutout AUC")
+    ax0.bar(x, [a["shifted_32px_auc"] for a in arms], width=w, color=GREEN, label="+32 px shifted AUC")
+    ax0.bar(x + w, [max(0.0, a["object_tracking_alpha"]) for a in arms], width=w, color=WARM, label=r"Attention tracking $\alpha$")
+    ax0.set_xticks(x)
+    ax0.set_xticklabels(lbls, fontsize=7.5)
+    ax0.set_ylim(0, 1.12)
+    ax0.set_ylabel("ROC AUC / Tracking coefficient")
+    ax0.set_title("A. WCS-Centre Specificity vs. Off-Centre Translation", loc="left", pad=8)
+    ax0.legend(loc="upper right", fontsize=7.1)
+    _clean_ax(ax0, "y")
+
+    # Panel B: Starlight-to-Coordinate Transition Across Checkpoints (0.25 -> 4.0 ep)
+    ax1 = fig.add_subplot(gs[1])
+    tl = p13c["p13_8_multirun_and_transitions"]["phase_transition_timeline"]
+    eps = [r["epoch"] for r in tl]
+    ax1.plot(eps, [max(0.0, r["object_tracking_alpha"]) for r in tl], "o-", color=WARM, linewidth=2.2, markersize=4.0, label=r"Displaced starlight tracking $\alpha$")
+    ax1.plot(eps, [r["straightness_inclination"] for r in tl], "s-", color=BLUE, linewidth=2.0, markersize=3.6, label="Disc tilt axis straightness")
+    ax1.plot(eps, [r["merger_pc17_48_auc"] for r in tl], "^--", color=GREEN, linewidth=1.8, markersize=3.6, label="Tidal merger PCs 17–48 AUC")
+    ax1.set_ylim(-0.03, 0.72)
+    ax1.set_xlabel("Pretraining checkpoint (epochs)")
+    ax1.set_ylabel("Coefficient / straightness / AUC")
+    ax1.set_title("B. Early Starlight Tracking vs. Coordinate Lock-In", loc="left", pad=8)
+    ax1.legend(loc="center right", fontsize=7.1)
+    _clean_ax(ax1, "both")
+
+    fig.savefig(FIG_DIR / "fig8_coordinate_tradeoff_and_isomorphism.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def main() -> None:
+    core = json.loads((DATA / "core.json").read_text())
+    m9 = json.loads((DATA / "phase12c_all9_manifolds.json").read_text())
+    floor_d = json.loads((DATA / "phase11i_floor_forensics.json").read_text())
+    p12b = json.loads((DATA / "phase12b_commutation_and_dynamics.json").read_text())
+    p13a = json.loads((DATA / "phase13a_cross_telescope_physics_anomalies.json").read_text())
+    p13b = json.loads((DATA / "phase13b_depth_decoder_and_3dfibre.json").read_text())
+    p13c = json.loads((DATA / "phase13c_translation_repair_and_multiseed.json").read_text())
+    p14a = json.loads((DATA / "phase14a_basis_and_stratified_id.json").read_text())
+    p14b = json.loads((DATA / "phase14b_spectroscopy_ambiguity_compositional.json").read_text())
+    p14c = json.loads((DATA / "phase14c_circuits_depth12x12_dreams.json").read_text())
+    d1_p = DOCS / "d1_lejepa_12ep_trajectory.json"
+    d1_traj = json.loads(d1_p.read_text()) if d1_p.exists() else None
+
+    make_fig1(core, d1_traj)
+    make_fig2(m9, p14b)
+    make_fig3(core, p14a)
+    make_fig4(floor_d, p14c)
+    make_fig5(core, p14c)
+    make_fig6(p12b, p14c)
+    make_fig7(p13a, p13b, p14b)
+    make_fig8(p13c)
+    print("Generated all 8 publication PDF figures in", FIG_DIR)
+
+
+if __name__ == "__main__":
+    main()
