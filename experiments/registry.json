@@ -112,6 +112,77 @@
       "elapsed_sec": 4509.1,
       "status": "completed",
       "updated_utc": "2026-12-21T20:57:55Z"
+    },
+    "workstream_p15a": {
+      "title": "Mathematical Rigour: Procrustes Haufe-Tail Proof, Correlated-Noise Readout Bounds, Sigma-SAE Control & Frankenstein Gauge",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p15a_math_rigour.json",
+      "elapsed_sec": 37.4,
+      "status": "completed",
+      "updated_utc": "2026-12-21T21:29:35Z"
+    },
+    "workstream_p15b": {
+      "title": "Closed-Form Spectral-Semantic Cleanliness Law, Identical-Covariance Counterexample & CIFAR-100 / GPT-2 Validation",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p15b_cleanliness_external.json",
+      "elapsed_sec": 194.4,
+      "status": "completed",
+      "updated_utc": "2026-12-21T21:39:54Z"
+    },
+    "workstream_p15c": {
+      "title": "Controlled 6-Group Augmentation Symmetry Ladder ({e}, C4, D4, SO(2), O(2), O(2)-Equivariant Parity Sym-LeJEPA)",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p15c_symmetry_ladder.json",
+      "elapsed_sec": 954.9,
+      "status": "completed",
+      "updated_utc": "2026-12-21T21:55:53Z"
+    },
+    "workstream_p15d": {
+      "title": "Dense 20-Regime Radiative Fisher vs Neural Dimensionality Parity Grid & Fig. 4A Diagnosis",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p15d_fisher_neural_grid.json",
+      "elapsed_sec": 2430.6,
+      "status": "completed",
+      "updated_utc": "2026-12-21T22:51:28Z"
+    },
+    "workstream_p15e": {
+      "title": "Equal-Exposure Capacity vs Data Scaling, Strict-16 LR Diagnosis & Spatial-Semantic 64x16 Funnel",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p15e_spatial_funnel.json",
+      "elapsed_sec": 1510.7,
+      "status": "completed_cpu_and_mps_queued",
+      "updated_utc": "2026-12-21T23:53:23Z"
+    },
+    "workstream_p16a": {
+      "title": "Universal State Space Part A: Schur-Marginalised Fisher, Kiloparsec Coarse-Graining d*(ell, eps), Rate-Distortion & Physical-Neural Principal Angles",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p16a_universal_state_coarse_graining.json",
+      "elapsed_sec": 139.7,
+      "status": "completed",
+      "updated_utc": "2026-12-21T23:59:35Z"
+    },
+    "workstream_p16b": {
+      "title": "Universal State Space Part B: Paired SDSS-DECaLS Shared Latent Posteriors, Nonlinear Residual Conditioning & IllustrisTNG SubLink Dynamics",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p16b_multisurvey_and_tng_dynamics.json",
+      "elapsed_sec": 25.2,
+      "status": "completed",
+      "updated_utc": "2026-12-22T00:00:05Z"
+    },
+    "workstream_p17": {
+      "title": "2024 Dissertation Replication (CCT, CvT, Diss-ViT, ResNet50, MobileNetV3) & 18-Architecture Plato/Neuron/Circuit Atlas",
+      "split_sha256": "bf8415fe8608ba4c",
+      "seed": 20261218,
+      "output": "site/public/data/ext_p17_dissertation_18models.json",
+      "elapsed_sec": 1372.1,
+      "status": "completed",
+      "updated_utc": "2026-12-22T00:54:06Z"
     }
   }
 }

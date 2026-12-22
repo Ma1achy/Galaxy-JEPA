@@ -37,6 +37,18 @@ import {
   mountMangaAndInferenceExplorer,
   mountMinimalNetworksAndSymExplorer,
 } from './components/ExtendedProgrammeFigures.js';
+import {
+  mountPrologueDissertationExplorer,
+  mountIntroThreeConvergenceRoadmap,
+  mountCh1SingleExposureNoiseToy,
+  mountCh3HaufeVectorGeometryToy,
+  mountPhase15ParityAndSymmetryExplorer,
+  mountUniversalStateSpaceExplorer,
+  mountExternalCleanlinessAndCounterexample,
+  mountCh7FrankensteinParadoxCard,
+  mountCh8FundamentalPlaneCard,
+  mountSpatialFunnelAndCapacityExplorer,
+} from './components/Phase15And16SynthesisFigures.js';
 import { bindGlobalProseDrivers } from './components/GalaxySpecimenModal.js';
 
 async function loadJson(path, optional = false) {
@@ -507,6 +519,14 @@ async function init() {
     extFData,
     extGData,
     extHData,
+    p15aData,
+    p15bData,
+    p15cData,
+    p15dData,
+    p15eData,
+    p16aData,
+    p16bData,
+    p17Data,
   ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
@@ -535,11 +555,32 @@ async function init() {
     loadJson('./data/ext_workstream_f.json', true),
     loadJson('./data/ext_workstream_g.json', true),
     loadJson('./data/ext_workstream_h.json', true),
+    loadJson('./data/ext_p15a_math_rigour.json', true),
+    loadJson('./data/ext_p15b_cleanliness_external.json', true),
+    loadJson('./data/ext_p15c_symmetry_ladder.json', true),
+    loadJson('./data/ext_p15d_fisher_neural_grid.json', true),
+    loadJson('./data/ext_p15e_spatial_funnel.json', true),
+    loadJson('./data/ext_p16a_universal_state_coarse_graining.json', true),
+    loadJson('./data/ext_p16b_multisurvey_and_tng_dynamics.json', true),
+    loadJson('./data/ext_p17_dissertation_18models.json', true),
   ]);
+
+  // Prologue & Intro Roadmap
+  safeMount('PrologueDissertation', () =>
+    mountPrologueDissertationExplorer(document.getElementById('widgetPrologueDissertation'), p17Data)
+  );
+
+  // Intro Roadmap
+  safeMount('IntroThreeConvergence', () =>
+    mountIntroThreeConvergenceRoadmap(document.getElementById('widgetIntroRoadmap'), plateMeta)
+  );
 
   // Chapter 1
   safeMount('PatchSkyInspector', () =>
     mountPatchSkyInspector(document.getElementById('widgetPatchSky'), coreData, microData, apertureData)
+  );
+  safeMount('Ch1SingleExposureNoise', () =>
+    mountCh1SingleExposureNoiseToy(document.getElementById('widgetCh1NoiseToy'), p15aData)
   );
   safeMount('Trajectories', () => mountTrajectoriesChart(document.getElementById('widgetTrajectories'), coreData));
 
@@ -552,6 +593,7 @@ async function init() {
   safeMount('DecalsReferee', () => mountDecalsReferee(document.getElementById('widgetDecals'), coreData));
 
   // Chapter 3
+  safeMount('Ch3HaufeVectorToy', () => mountCh3HaufeVectorGeometryToy(document.getElementById('widgetHaufeToy')));
   safeMount('AlmagestPlate', () => mountAlmagestPlate(document.getElementById('widgetAlmagestPlate'), plateMeta, plateBin));
   safeMount('All9Manifolds', () => mountAll9ManifoldsStudio(document.getElementById('widgetAll9Manifolds'), m9Data));
   safeMount('AmbiguityAndCompositional', () =>
@@ -570,6 +612,17 @@ async function init() {
       extHData,
       extCData
     )
+  );
+  safeMount('Phase15ParityAndSymmetry', () =>
+    mountPhase15ParityAndSymmetryExplorer(
+      document.getElementById('widgetPhase15ParitySymmetry'),
+      p15aData,
+      p15cData,
+      p15dData
+    )
+  );
+  safeMount('UniversalStateSpace', () =>
+    mountUniversalStateSpaceExplorer(document.getElementById('widgetUniversalStateSpace'), p16aData, p16bData)
   );
   safeMount('TomographyAndNuisance', () => mountTomographyAndNuisance(document.getElementById('widgetTomography'), coreData));
 
@@ -590,6 +643,13 @@ async function init() {
   safeMount('WhiteningCrucible', () =>
     mountWhiteningTheoryAndSaeCrucible(document.getElementById('widgetWhiteningCrucible'), extBData)
   );
+  safeMount('ExternalCleanliness', () =>
+    mountExternalCleanlinessAndCounterexample(
+      document.getElementById('widgetExternalCleanliness'),
+      p15aData,
+      p15bData
+    )
+  );
   safeMount('ArtefactDirections', () => mountArtefactDirections(document.getElementById('widgetArtefacts'), coreData));
 
   // Chapter 6
@@ -608,10 +668,16 @@ async function init() {
   safeMount('JacobianAndFrankenstein', () =>
     mountJacobianAndFrankensteinExplorer(document.getElementById('widgetFrankenstein'), extDData)
   );
+  safeMount('Ch7FrankensteinParadox', () =>
+    mountCh7FrankensteinParadoxCard(document.getElementById('widgetFrankensteinParadox'), p15aData)
+  );
 
   // Chapter 8
   safeMount('CrossTelescopeAndPhysics', () =>
     mountCrossTelescopeAndPhysics(document.getElementById('widgetCrossTelescope'), p13aData)
+  );
+  safeMount('Ch8FundamentalPlane', () =>
+    mountCh8FundamentalPlaneCard(document.getElementById('widgetFundamentalPlane'), p15aData)
   );
   safeMount('SpectroscopicAstrophysics', () =>
     mountSpectroscopicAstrophysics(document.getElementById('widgetSpectroscopy'), p14bData)
@@ -631,6 +697,9 @@ async function init() {
   // Chapter 10
   safeMount('MinimalNetworksAndSym', () =>
     mountMinimalNetworksAndSymExplorer(document.getElementById('widgetMinimalNetworks'), extEData, extHData)
+  );
+  safeMount('SpatialFunnelAndCapacity', () =>
+    mountSpatialFunnelAndCapacityExplorer(document.getElementById('widgetSpatialFunnel'), p15eData)
   );
 }
 

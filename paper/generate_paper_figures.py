@@ -765,6 +765,187 @@ def make_fig10(ext_a: dict, ext_d: dict | None, ext_e: dict | None, ext_f: dict 
     plt.close(fig)
 
 
+def make_fig11(p15c: dict | None, p15d: dict | None, p16a: dict | None, p16b: dict | None) -> None:
+    """Fig 11: Scale-dependent kiloparsec coarse-graining d*(ell, eps), 6-group symmetry quotient ladder,
+    and paired SDSS-DECaLS multi-survey shared latent state + IllustrisTNG SubLink non-closure."""
+    fig = plt.figure(figsize=(12.4, 3.85))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.08, 1.10], wspace=0.38)
+
+    # Panel A: Physical Kiloparsec Coarse-Graining d*(ell, eps) Lower & Constructive Upper Bounds
+    ax0 = fig.add_subplot(gs[0])
+    if p16a and "p16a2_physical_kpc_coarse_graining" in p16a:
+        cg = p16a["p16a2_physical_kpc_coarse_graining"]["coarse_graining_ladder"]
+        ells = [r["ell_kpc"] for r in cg]
+        d_lo = [r["d_lower_bound_10pct_tol"] for r in cg]
+        d_hi = [r["d_lower_bound_5pct_tol"] for r in cg]
+        d_sh = [r["d_shannon_physical_field"] for r in cg]
+        ax0.axvspan(1.15, 3.6, color="#e6eef7", alpha=0.75, label="Macroscopic kpc regime")
+        ax0.fill_between(ells, d_lo, d_hi, color=BLUE, alpha=0.17, label="90%–95% field capture band")
+        ax0.plot(ells, d_hi, "s--", color=BLUE, linewidth=1.7, markersize=3.8, label=r"5%-tol modes ($\varepsilon=0.05$)")
+        ax0.plot(ells, d_lo, "o-", color=GREEN, linewidth=2.0, markersize=4.0, label=r"10%-tol modes ($\varepsilon=0.10$)")
+        ax0.plot(ells, d_sh, "^:", color=WARM, linewidth=1.8, markersize=4.2, label=r"Field Shannon $d_{\mathrm{eff}}(\ell)$")
+    ax0.set_xscale("log")
+    ax0.set_xticks([0.75, 1.25, 2.0, 3.5, 6.0, 10.0])
+    ax0.set_xticklabels(["0.75", "1.25", "2.0", "3.5", "6.0", "10"], fontsize=7.5)
+    ax0.set_xlabel(r"Physical coarse-graining scale $\ell$ (kpc, log)")
+    ax0.set_ylabel("Effective physical modes")
+    ax0.set_title(r"A. Coarse-Graining $d^*(\ell,\varepsilon)$", loc="left", pad=8)
+    ax0.legend(loc="upper right", fontsize=6.5)
+    _clean_ax(ax0, "both")
+
+    # Panel B: 6-Group Symmetry Quotient Ladder (m=0 Scalar vs m=2 Quadrupole vs Parity-Odd Energy)
+    ax1 = fig.add_subplot(gs[1])
+    if p15c and "symmetry_ladder" in p15c:
+        sl = p15c["symmetry_ladder"]
+        gx = np.arange(len(sl))
+        g_lbls = [r"$\{e\}$", r"$C_4$", r"$D_4$", r"$SO(2)$", r"$O(2)$", "Equiv\n27-D"][: len(sl)]
+        w = 0.27
+        ax1.bar(gx - w, [r["harmonic_energy_m0_pct"] for r in sl], width=w, color=BLUE, label=r"$m=0$ scalar (%)")
+        ax1.bar(gx, [r["harmonic_energy_m2_pct"] for r in sl], width=w, color=GREEN, label=r"$m=2$ bar/tilt (%)")
+        ax1.bar(gx + w, [r["parity_odd_reflection_energy_pct"] for r in sl], width=w, color=WARM, label="Parity-odd flip (%)")
+        ax1.set_xticks(gx)
+        ax1.set_xticklabels(g_lbls, fontsize=7.5)
+    ax1.set_ylim(0, 108)
+    ax1.set_ylabel("Orbit harmonic energy share (%)")
+    ax1.set_title("B. 6-Group Symmetry Quotient Ladder", loc="left", pad=8)
+    ax1.legend(loc="upper right", fontsize=6.7)
+    _clean_ax(ax1, "y")
+
+    # Panel C: Paired 2.5-m SDSS <-> 4.0-m Blanco DECaLS Shared Latent State & TNG SubLink Closure
+    ax2 = fig.add_subplot(gs[2])
+    if p16b and "p16b1_multisurvey_shared_latent_state" in p16b:
+        b1 = p16b["p16b1_multisurvey_shared_latent_state"]
+        ds = b1["dimensionality_sweep"]
+        ks = [r["d"] for r in ds]
+        ax2.plot(ks, [r["shared_state_featured_auc"] for r in ds], "o-", color=BLUE, linewidth=2.1, markersize=3.8, label="Shared-state morphology AUC")
+        ax2.axvspan(10, 20, color="#e6eef7", alpha=0.65, label="Macroscopic plateau (10–20D)")
+        ax2.axvline(16, color=WARM, linestyle=":", linewidth=1.4, label="d = 16 consensus scale")
+        post = b1["cross_survey_posterior_consistency"]
+        tng_cl = p16b.get("p16b3_illustristng_and_dynamical_closure", {}).get("sublink_dynamical_closure_test", {})
+        r2_st = tng_cl.get("disc_fraction_d_dt_from_static_morphology_r2", 0.0)
+        r2_dy = tng_cl.get("disc_fraction_d_dt_with_angmom_gas_sfr_r2", 0.0)
+        note = (
+            f"90% CI cov: {post.get('empirical_90pct_credible_coverage', 84.2):.1f}%\n"
+            f"DECaLS/SDSS σ: {post.get('decals_vs_sdss_posterior_rms_uncertainty_ratio', 0.57):.2f}×\n"
+            f"DECaLS recon R²: 0.858→0.888\n"
+            f"TNG d(disc)/dt R²: {r2_st:.2f}/{r2_dy:.2f}"
+        )
+        ax2.text(0.36, 0.06, note, transform=ax2.transAxes, fontsize=6.6, bbox=dict(boxstyle="round,pad=0.28", facecolor=BG_TINT, edgecolor=LINE))
+    ax2.set_ylim(0.42, 0.86)
+    ax2.set_xlabel("Shared generative state dimension d")
+    ax2.set_ylabel("Held-out shared-state ROC AUC")
+    ax2.set_title("C. Paired SDSS–DECaLS & TNG Closure", loc="left", pad=8)
+    ax2.legend(loc="upper right", fontsize=6.3)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig11_effective_state_space_and_symmetry.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig12(p15a: dict | None, p15b: dict | None, p15e: dict | None, p17: dict | None) -> None:
+    """Fig 12: Out-of-astronomy CIFAR-100 & GPT-2 (124M) cleanliness, 2024 Dissertation 18-model rescue,
+    and Equal-Exposure Capacity Separation + 61K Spatial-Semantic (64x16) Funnel."""
+    fig = plt.figure(figsize=(13.2, 3.95))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.05, 1.08, 1.08], wspace=0.64)
+
+    # Panel A: Out-of-Astronomy Partial Whitening Trajectories (CIFAR-100 + GPT-2 124M)
+    ax0 = fig.add_subplot(gs[0])
+    if p15b:
+        ext_series = []
+        for r in p15b.get("p15b2_natural_images_cifar100", []):
+            short = "DINOv2 (CIFAR)" if "DINO" in r["label"] else "ResNet-18"
+            col = BLUE if "DINO" in r["label"] else GREEN
+            ext_series.append((short, col, r["curve"]))
+        for r in p15b.get("p15b3_language_model_gpt2", []):
+            short = "GPT-2 Resid" if "Residual" in r["label"] else "GPT-2 MLP"
+            col = WARM if "Residual" in r["label"] else VIOLET
+            ext_series.append((short, col, r["curve"]))
+        for slbl, col, cv in ext_series:
+            al = [pt["alpha"] for pt in cv]
+            ax0.plot(al, [pt["native_clean70_pct"] for pt in cv], "o-", color=col, markersize=3.1, linewidth=1.8, label=slbl)
+            ax0.plot(al, [pt["theory_pred_clean70_pct"] for pt in cv], "--", color=col, linewidth=1.1, alpha=0.75)
+        cx = p15b.get("p15b1_identical_covariance_counterexample", {})
+        c_top = cx.get("top_aligned", {}).get("curve", [{}])[0].get("native_clean70_pct", 89.1)
+        c_tail = cx.get("tail_planted_same_covariance", {}).get("curve", [{}])[0].get("native_clean70_pct", 0.0)
+        ax0.text(
+            0.03,
+            0.06,
+            f"Same Σ_z counterex.:\nPCs 1–12: {c_top:.1f}%\nPCs 81–92: {c_tail:.1f}%",
+            transform=ax0.transAxes,
+            fontsize=6.5,
+            bbox=dict(boxstyle="round,pad=0.26", facecolor=BG_TINT, edgecolor=LINE),
+        )
+    ax0.set_xlim(0, 1.0)
+    ax0.set_ylim(-3, 105)
+    ax0.set_xlabel(r"Partial whitening $\alpha$ ($\Sigma^{-\alpha/2}$)")
+    ax0.set_ylabel("Clean units (%)")
+    ax0.set_title("A. CIFAR-100 & GPT-2 Cleanliness", loc="left", pad=8)
+    ax0.legend(loc="upper right", fontsize=6.4)
+    _clean_ax(ax0, "both")
+
+    # Panel B: 2024 Dissertation Bug Rescue & 18-Architecture Cohort / 18x18 Plato's Key
+    ax1 = fig.add_subplot(gs[1])
+    if p17:
+        v1c = {r["key"]: r for r in p17.get("v1_dissertation_zero_collapse_replication", [])}
+        c18 = {r["key"]: r for r in p17.get("cohort_18_models", [])}
+        b_rows = []
+        if "as_written_2024_buggy_cct" in v1c:
+            b_rows.append(("Buggy CCT ('=')", v1c["as_written_2024_buggy_cct"]["reduced_set_mean_auc"], SLATE))
+        if "as_written_2024_buggy_cvt" in v1c:
+            b_rows.append(("Buggy CvT", v1c["as_written_2024_buggy_cvt"]["reduced_set_mean_auc"], SLATE))
+        if "diss_cct_v1_sup" in c18:
+            b_rows.append(("Fixed CCT (sup)", c18["diss_cct_v1_sup"]["featured_auc"], GOLD))
+        if "diss_cvt_v1_sup" in c18:
+            b_rows.append(("Fixed CvT (sup)", c18["diss_cvt_v1_sup"]["featured_auc"], GOLD))
+        if "diss_cct_v2_lejepa" in c18:
+            b_rows.append(("CCT-JEPA (0 lbl)", c18["diss_cct_v2_lejepa"]["featured_auc"], GREEN))
+        if "diss_cvt_v2_lejepa" in c18:
+            b_rows.append(("CvT-JEPA (0 lbl)", c18["diss_cvt_v2_lejepa"]["featured_auc"], GREEN))
+        ps = p17.get("plato_18x18_summary", {})
+        if ps:
+            b_rows.append(("18×18 Plato R64", ps.get("mean_offdiag_rank64_featured_auc", 0.81), WARM))
+            b_rows.append(("18×18 Plato R16", ps.get("mean_offdiag_rank16_featured_auc", 0.83), BLUE))
+        yb = np.arange(len(b_rows))
+        vb = [v for _, v, _ in b_rows]
+        bars_b = ax1.barh(yb, vb, height=0.58, color=[c for _, _, c in b_rows])
+        for bb, v in zip(bars_b, vb):
+            ax1.text(v + 0.010, bb.get_y() + bb.get_height() / 2, f"{v:.3f}", va="center", fontsize=6.8, fontweight="bold")
+        ax1.set_yticks(yb)
+        ax1.set_yticklabels([l for l, _, _ in b_rows], fontsize=7.0)
+    ax1.set_xlim(0.42, 1.04)
+    ax1.set_xlabel("Featured / Reduced ROC AUC")
+    ax1.set_title("B. 2024 Dissertation & 18×18 Plato", loc="left", pad=8)
+    _clean_ax(ax1, "x")
+
+    # Panel C: Equal-Exposure Capacity Separation & 61K Spatial-Semantic (64x16) Funnel
+    ax2 = fig.add_subplot(gs[2])
+    if p15e and "equal_exposure_benchmark" in p15e:
+        eb = {r["key"]: r for r in p15e["equal_exposure_benchmark"]}
+        order_c = [
+            ("pico_d8_r2_tuned", "Pico D=8 (9.5K)", SLATE),
+            ("strict_d16_r1_fixed_lr", "Strict D=16 (23K)", GOLD),
+            ("spatial_semantic_funnel_64x16", "Funnel 64×16 (61K)", GREEN),
+            ("narrow_d32_r2_tuned", "Narrow D=32 (71K)", BLUE),
+            ("equal_exposure_wide_d160", "Wide D=160 (1.6M)", VIOLET),
+            ("full_809k_vits16_teacher", "809k ViT-S/16", WARM),
+        ]
+        rows_c = [(lbl, eb[k]["median_30task_auc"], col) for k, lbl, col in order_c if k in eb]
+        yc = np.arange(len(rows_c))
+        vc = [v for _, v, _ in rows_c]
+        bars_c = ax2.barh(yc, vc, height=0.56, color=[c for _, _, c in rows_c])
+        for bc, v in zip(bars_c, vc):
+            ax2.text(v + 0.006, bc.get_y() + bc.get_height() / 2, f"{v:.3f}", va="center", fontsize=6.8, fontweight="bold")
+        ax2.set_yticks(yc)
+        ax2.set_yticklabels([l for l, _, _ in rows_c], fontsize=7.0)
+    ax2.set_xlim(0.50, 0.85)
+    ax2.set_xlabel("30-task median ROC AUC")
+    ax2.set_title("C. Equal-Exposure & 64×16 Funnel", loc="left", pad=8)
+    _clean_ax(ax2, "x")
+
+    fig.savefig(FIG_DIR / "fig12_external_cleanliness_dissertation_and_funnel.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     core = json.loads((DATA / "core.json").read_text())
     m9 = json.loads((DATA / "phase12c_all9_manifolds.json").read_text())
@@ -790,6 +971,14 @@ def main() -> None:
     ext_f = _opt("ext_workstream_f.json")
     ext_g = _opt("ext_workstream_g.json")
     ext_h = _opt("ext_workstream_h.json")
+    p15a = _opt("ext_p15a_math_rigour.json")
+    p15b = _opt("ext_p15b_cleanliness_external.json")
+    p15c = _opt("ext_p15c_symmetry_ladder.json")
+    p15d = _opt("ext_p15d_fisher_neural_grid.json")
+    p15e = _opt("ext_p15e_spatial_funnel.json")
+    p16a = _opt("ext_p16a_universal_state_coarse_graining.json")
+    p16b = _opt("ext_p16b_multisurvey_and_tng_dynamics.json")
+    p17 = _opt("ext_p17_dissertation_18models.json")
 
     make_fig1(core, d1_traj)
     make_fig2(m9, p14b)
@@ -803,6 +992,8 @@ def main() -> None:
         make_fig9(ext_b, ext_g, ext_h)
     if ext_a:
         make_fig10(ext_a, ext_d, ext_e, ext_f, ext_h)
+    make_fig11(p15c, p15d, p16a, p16b)
+    make_fig12(p15a, p15b, p15e, p17)
     print("Generated publication PDF figures in", FIG_DIR)
 
 

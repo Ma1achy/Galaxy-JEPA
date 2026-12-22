@@ -31,6 +31,14 @@ const TARGET_SELECTOR = {
   saecirc: '#widgetSaeVsNativeCircuit',
   p14c_xl: '#widgetCrossLayer12x12',
   spec14: '#widgetSpectroscopy',
+  exta: '#widgetClassicalScattering',
+  obsd: '#widgetObservableDimensionality',
+  extb: '#widgetWhiteningCrucible',
+  extd: '#widgetFrankenstein',
+  extf: '#widgetMangaInference',
+  exte: '#widgetMinimalNetworks',
+  p15sym: '#widgetPhase15ParitySymmetry',
+  p16state: '#widgetUniversalStateSpace',
 };
 
 export function driveWidget(target, action, arg = '', scroll = true) {

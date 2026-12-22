@@ -36,14 +36,17 @@ def _install_memory_safety_fuse(limit_mb: float = 2200.0) -> None:
     def _watch() -> None:
         while True:
             try:
-                out = subprocess.check_output(["ps", "-o", "rss=", "-p", pid_s]).decode().strip()
+                out = subprocess.check_output(
+                    ["ps", "-o", "rss=", "-p", pid_s],
+                    stderr=subprocess.DEVNULL,
+                ).decode().strip()
                 rss_mb = int(out) / 1024.0
                 if rss_mb > limit_mb:
                     print(f"[SAFETY FUSE] Process RSS {rss_mb:.1f} MB exceeded {limit_mb} MB limit — aborting cleanly.", flush=True)
                     os._exit(99)
             except Exception:
                 pass
-            time.sleep(0.25)
+            time.sleep(2.0)
 
     threading.Thread(target=_watch, daemon=True).start()
 

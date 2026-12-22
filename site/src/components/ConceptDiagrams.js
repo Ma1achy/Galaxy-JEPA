@@ -4,13 +4,22 @@
 
 export function mountConceptDiagrams() {
   const mounts = [
+    ['diagCh0Prologue', renderDiagCh0Prologue],
     ['diagCh1', renderDiagCh1],
     ['diagCh2', renderDiagCh2],
+    ['diagCh2Wavelet', renderDiagCh2Wavelet],
     ['diagCh3', renderDiagCh3],
+    ['diagCh3Projection', renderDiagCh3Projection],
     ['diagCh4', renderDiagCh4],
+    ['diagCh4Strata', renderDiagCh4Strata],
+    ['diagCh4Quotient', renderDiagCh4Quotient],
     ['diagCh5', renderDiagCh5],
     ['diagCh6', renderDiagCh6],
+    ['diagCh6Assembly', renderDiagCh6Assembly],
     ['diagCh7', renderDiagCh7],
+    ['diagCh8', renderDiagCh8],
+    ['diagCh9', renderDiagCh9],
+    ['diagCh10', renderDiagCh10],
   ];
   for (const [id, fn] of mounts) {
     const el = document.getElementById(id);
@@ -22,6 +31,75 @@ export function mountConceptDiagrams() {
       }
     }
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* PROLOGUE: Vote Decisiveness vs Supervised Coupling vs Frozen Read-Out Key  */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh0Prologue(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">From v1 Supervised Vote-Fitting (2024) to v2 Frozen Measurement</div>
+          <h4 class="concept-title">Why supervised classifiers inherit volunteer hesitation &mdash; and how relocating labels to a frozen read-out key separates sky physics from human ambiguity</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 198" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <!-- Left: Volunteer Vote Decisiveness Funnel -->
+        <rect x="14" y="14" width="286" height="172" rx="8" fill="var(--stage)" stroke="var(--line-strong)"/>
+        <text x="28" y="36" font-size="11.2" font-weight="700" fill="var(--ink)">1. Volunteer Vote Decisiveness (GZ2)</text>
+        <text x="28" y="54" font-size="9.8" fill="var(--muted)">Median leading-answer share per question:</text>
+
+        <text x="28" y="75" font-size="10.1" fill="var(--ink-body)">Edge-on disc</text>
+        <rect x="116" y="65" width="136" height="11" rx="3" fill="#186a46"/>
+        <text x="258" y="75" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="#186a46">0.97</text>
+
+        <text x="28" y="95" font-size="10.1" fill="var(--ink-body)">Stellar bar</text>
+        <rect x="116" y="85" width="123" height="11" rx="3" fill="#186a46" opacity="0.88"/>
+        <text x="258" y="95" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="#186a46">0.88</text>
+
+        <text x="28" y="115" font-size="10.1" fill="var(--ink-body)">Spiral arms</text>
+        <rect x="116" y="105" width="116" height="11" rx="3" fill="#1e4d7b" opacity="0.88"/>
+        <text x="258" y="115" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="#1e4d7b">0.83</text>
+
+        <text x="28" y="137" font-size="10.1" fill="var(--ink-body)">Bulge shape</text>
+        <rect x="116" y="127" width="102" height="11" rx="3" fill="#b07d2b"/>
+        <text x="258" y="137" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="#b07d2b">0.73</text>
+
+        <text x="28" y="157" font-size="10.1" fill="var(--ink-body)">Arm count</text>
+        <rect x="116" y="147" width="89" height="11" rx="3" fill="var(--warm)" opacity="0.86"/>
+        <text x="258" y="157" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="var(--warm)">0.64</text>
+
+        <text x="28" y="175" font-size="10.1" fill="var(--ink-body)">Arm winding</text>
+        <rect x="116" y="165" width="82" height="11" rx="3" fill="var(--warm)"/>
+        <text x="258" y="175" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="var(--warm)">0.59</text>
+
+        <!-- Middle: v1 Coupled Supervised Training -->
+        <rect x="318" y="14" width="282" height="172" rx="8" fill="var(--warm-bg)" stroke="var(--warm)" stroke-width="1.4"/>
+        <text x="332" y="36" font-size="11.2" font-weight="700" fill="var(--warm)">2. v1 Supervised Coupling (2024)</text>
+        <text x="332" y="57" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--ink)">Images &rarr; Encoder &rarr; BCE(0.5 votes)</text>
+        <line x1="518" y1="64" x2="395" y2="64" stroke="var(--warm)" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="332" y="80" font-size="9.8" fill="var(--warm)" font-weight="600">&larr; Noisy gradients reshape encoder weights</text>
+        <text x="332" y="103" font-size="10.2" fill="var(--ink-body)">&bull; Couples seeing galaxies with fitting votes.</text>
+        <text x="332" y="122" font-size="10.2" fill="var(--ink-body)">&bull; Binarised 0.5 threshold punishes 50/50</text>
+        <text x="332" y="137" font-size="10.2" fill="var(--ink-body)">  branches &rarr; predicts all-zeros on Q4/Q8/Q9.</text>
+        <text x="332" y="158" font-size="10.1" fill="var(--muted)">&bull; Cannot tell missing sky signal apart</text>
+        <text x="332" y="173" font-size="10.1" fill="var(--muted)">  from discrete human label confusion.</text>
+
+        <!-- Right: v2 Decoupled Label-Free Geometry -->
+        <rect x="618" y="14" width="288" height="172" rx="8" fill="var(--emerald-bg)" stroke="#186a46" stroke-width="1.5"/>
+        <text x="632" y="36" font-size="11.2" font-weight="700" fill="#186a46">3. v2 Galaxy-JEPA: Frozen Read-Out Key</text>
+        <text x="632" y="57" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--ink)">Stage 1: 809k FITS &rarr; Encoder [FROZEN]</text>
+        <text x="632" y="75" font-size="10.2" font-family="JetBrains Mono, monospace" fill="#186a46">Stage 2: Frozen z &rarr; Linear Read-Out Key</text>
+        <text x="632" y="101" font-size="10.2" fill="var(--ink-body)">&bull; Zero human votes ever touch the encoder.</text>
+        <text x="632" y="120" font-size="10.2" fill="var(--ink-body)">&bull; Continuous winding, ovals &amp; bars survive</text>
+        <text x="632" y="135" font-size="10.2" fill="var(--ink-body)">  as clean directions &amp; curved manifolds.</text>
+        <text x="632" y="156" font-size="10.1" font-weight="600" fill="#186a46">&bull; Relocates label noise into an inspectable</text>
+        <text x="632" y="171" font-size="10.1" font-weight="600" fill="#186a46">  measurement stage across 18 architectures.</text>
+      </svg>
+    </div>
+  `;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -578,6 +656,343 @@ function renderDiagCh7(el) {
         <circle cx="778" cy="126" r="19" fill="none" stroke="#34d399" stroke-width="1.6"/>
         <text x="756" y="175" font-size="10.2" font-weight="600" text-anchor="middle" fill="var(--warm)">LeJEPA stares at centre (r = 0.12)</text>
         <text x="756" y="190" font-size="10.2" font-weight="600" text-anchor="middle" fill="#186a46">MoCo follows starlight (r = 0.85)</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 2B: Wavelet Scattering vs Phase-Coherent Stellar Bars & Dust Lanes */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh2Wavelet(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Visual Intuition &middot; Fixed Harmonic / Wavelet Filters vs. Learned Relational Phase</div>
+          <h4 class="concept-title">Why 2-D Morlet wavelet scattering (0.748 AUC) captures texture scale, yet misses phase-coherent bars and dust lanes (0.795&ndash;0.801 in LeJEPA)</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 196" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <line x1="458" y1="16" x2="458" y2="184" stroke="var(--line)"/>
+        <!-- Left: Morlet Scattering Modulus Pooling -->
+        <text x="226" y="28" font-size="12.2" font-weight="600" text-anchor="middle" fill="var(--ink)">A. 2-D Morlet Scattering: |x &#8727; &psi;<tspan dy="3" font-size="8.5">j,&theta;</tspan><tspan dy="-3">| Modulus Pooling</tspan></text>
+        <rect x="28" y="48" width="96" height="96" rx="8" fill="#10131a"/>
+        <circle cx="76" cy="96" r="32" fill="none" stroke="rgba(239,228,200,0.35)" stroke-width="1.2"/>
+        <line x1="52" y1="112" x2="100" y2="80" stroke="#f2d59b" stroke-width="5" stroke-linecap="round"/>
+        <text x="76" y="160" font-size="10.2" text-anchor="middle" fill="var(--ink)">Coherent stellar bar</text>
+
+        <text x="142" y="99" font-size="12" font-weight="700" text-anchor="middle" fill="var(--muted)">vs.</text>
+
+        <rect x="160" y="48" width="96" height="96" rx="8" fill="#10131a"/>
+        <line x1="176" y1="74" x2="196" y2="61" stroke="#f2d59b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="214" y1="125" x2="236" y2="110" stroke="#f2d59b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="184" y1="120" x2="202" y2="108" stroke="#f2d59b" stroke-width="4" stroke-linecap="round"/>
+        <text x="208" y="160" font-size="10.2" text-anchor="middle" fill="var(--muted)">Scattered clumps (same |&psi;|)</text>
+
+        <rect x="274" y="54" width="166" height="86" rx="8" fill="var(--warm-bg)" stroke="var(--warm)" stroke-width="1.3"/>
+        <text x="357" y="80" font-size="11.2" font-weight="600" text-anchor="middle" fill="var(--warm)">Spatial Phase Discarded</text>
+        <text x="357" y="99" font-size="10.2" text-anchor="middle" fill="var(--ink-body)">Complex modulus |&middot;| pools</text>
+        <text x="357" y="114" font-size="10.2" text-anchor="middle" fill="var(--ink-body)">oriented energy over image</text>
+        <text x="357" y="130" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--warm)">Bar AUC: 0.666 &middot; Dust: 0.576</text>
+
+        <!-- Right: Multi-Block Self-Attention -->
+        <text x="690" y="28" font-size="12.2" font-weight="600" text-anchor="middle" fill="var(--ink)">B. Self-Attention Across Azimuth: Collinear Phase Binding</text>
+        <rect x="484" y="48" width="96" height="96" rx="8" fill="#10131a"/>
+        <circle cx="532" cy="96" r="33" fill="none" stroke="rgba(115,183,247,0.35)" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="507" y1="113" x2="557" y2="79" stroke="#f2d59b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="511" cy="110" r="6" fill="none" stroke="#34d399" stroke-width="1.6"/>
+        <circle cx="532" cy="96" r="6" fill="none" stroke="#73b7f7" stroke-width="1.6"/>
+        <circle cx="553" cy="82" r="6" fill="none" stroke="#34d399" stroke-width="1.6"/>
+        <text x="532" y="160" font-size="10.2" text-anchor="middle" fill="var(--ink)">3 collinear patches through nucleus</text>
+
+        <rect x="602" y="54" width="296" height="86" rx="8" fill="var(--accent-bg)" stroke="#1e4d7b" stroke-width="1.5"/>
+        <text x="750" y="79" font-size="11.4" font-weight="600" text-anchor="middle" fill="#1e4d7b">Cross-Patch Relative Phase Preserved</text>
+        <text x="750" y="98" font-size="10.3" text-anchor="middle" fill="var(--ink-body)">Block 5 attention verifies opposite bar ends align</text>
+        <text x="750" y="113" font-size="10.3" text-anchor="middle" fill="var(--ink-body)">collinearly (&Delta;&phi; = 180&deg;) across the bulge centroid</text>
+        <text x="750" y="130" font-size="10.2" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#186a46">LeJEPA Bar AUC: 0.771 &middot; Dust: 0.688</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 3B: Lie-Bracket 90-Degree Edge-On Projection Singularity           */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh3Projection(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Differential Geometry of 2-D Sky Projection &middot; Fibre-Bundle Singularity</div>
+          <h4 class="concept-title">Why intrinsic traits commute ([v<tspan dy="2" font-size="9">bulge</tspan><tspan dy="-2">, v</tspan><tspan dy="2" font-size="9">colour</tspan><tspan dy="-2">] &approx; 0.10), while [v</tspan><tspan dy="2" font-size="9">bar</tspan><tspan dy="-2">, v</tspan><tspan dy="2" font-size="9">tilt</tspan><tspan dy="-2">] twists 1.73&times; approaching edge-on (i &rarr; 90&deg;)</tspan></h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 188" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <!-- Face-on -->
+        <rect x="28" y="32" width="256" height="128" rx="9" fill="var(--stage)" stroke="var(--line-strong)"/>
+        <circle cx="92" cy="96" r="40" fill="rgba(30,77,123,0.14)" stroke="#1e4d7b" stroke-width="1.5"/>
+        <line x1="66" y1="112" x2="118" y2="80" stroke="#b4441e" stroke-width="4.5" stroke-linecap="round"/>
+        <text x="196" y="72" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Face-On (i &approx; 15&deg;)</text>
+        <text x="196" y="92" font-size="10.3" text-anchor="middle" fill="var(--ink-body)">b/a &gt; 0.72</text>
+        <text x="196" y="110" font-size="10.3" text-anchor="middle" fill="#186a46">Bar &amp; spiral pitch open</text>
+        <text x="196" y="128" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--muted)">‖[v_bar, v_tilt]‖ = 0.149</text>
+
+        <text x="307" y="99" font-size="16" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
+
+        <!-- Moderate tilt -->
+        <rect x="330" y="32" width="256" height="128" rx="9" fill="var(--stage)" stroke="var(--line-strong)"/>
+        <ellipse cx="394" cy="96" rx="42" ry="22" fill="rgba(30,77,123,0.16)" stroke="#1e4d7b" stroke-width="1.5"/>
+        <line x1="370" y1="104" x2="418" y2="88" stroke="#b4441e" stroke-width="4" stroke-linecap="round"/>
+        <text x="502" y="72" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Inclined (i &approx; 55&deg;)</text>
+        <text x="502" y="92" font-size="10.3" text-anchor="middle" fill="var(--ink-body)">0.48 &le; b/a &le; 0.72</text>
+        <text x="502" y="110" font-size="10.3" text-anchor="middle" fill="var(--accent)">Foreshortened cos(i)</text>
+        <text x="502" y="128" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--muted)">‖[v_bar, v_tilt]‖ = 0.194</text>
+
+        <text x="609" y="99" font-size="16" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
+
+        <!-- Edge-on singularity -->
+        <rect x="632" y="32" width="262" height="128" rx="9" fill="var(--warm-bg)" stroke="var(--warm)"/>
+        <ellipse cx="696" cy="96" rx="45" ry="7" fill="rgba(180,68,30,0.28)" stroke="#b4441e" stroke-width="1.7"/>
+        <line x1="653" y1="96" x2="739" y2="96" stroke="#161615" stroke-width="2.2"/>
+        <text x="808" y="70" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--warm)">Edge-On (i &rarr; 90&deg;)</text>
+        <text x="808" y="90" font-size="10.3" text-anchor="middle" fill="var(--ink-body)">Azimuthal plane collapses!</text>
+        <text x="808" y="108" font-size="10.3" text-anchor="middle" fill="var(--ink-body)">d_int: 7.5D &rarr; 4.8D spindle</text>
+        <text x="808" y="128" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle" fill="var(--warm)">‖[v_bar, v_tilt]‖ = 0.258</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 4B: Stratified Union of Subspaces (4.7-7.5D Local -> 16D Span)     */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh4Strata(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Stratified Manifold Geometry &middot; Local Intrinsic Dimension vs. Global Linear Hull</div>
+          <h4 class="concept-title">How 4.7-D to 7.5-D morphological families combine into a ~16-dimensional global linear subspace</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 202" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <!-- 4 Strata Cards -->
+        <rect x="20" y="26" width="144" height="68" rx="7" fill="var(--surface)" stroke="#1e4d7b" stroke-width="1.5"/>
+        <text x="92" y="48" font-size="11.2" font-weight="600" text-anchor="middle" fill="#1e4d7b">Smooth Ellipticals</text>
+        <text x="92" y="65" font-size="10.2" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">d_int = 4.7D</text>
+        <text x="92" y="81" font-size="9.6" text-anchor="middle" fill="var(--muted)">Mass, R_e, n_b, colour, b/a</text>
+
+        <rect x="20" y="108" width="144" height="68" rx="7" fill="var(--surface)" stroke="#b07d2b" stroke-width="1.5"/>
+        <text x="92" y="130" font-size="11.2" font-weight="600" text-anchor="middle" fill="#b07d2b">Edge-On Spindles</text>
+        <text x="92" y="147" font-size="10.2" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">d_int = 4.8D</text>
+        <text x="92" y="163" font-size="9.6" text-anchor="middle" fill="var(--muted)">+ Dust lane z_d &amp; 2-D PA</text>
+
+        <rect x="180" y="26" width="156" height="68" rx="7" fill="var(--surface)" stroke="#186a46" stroke-width="1.5"/>
+        <text x="258" y="48" font-size="11.2" font-weight="600" text-anchor="middle" fill="#186a46">Barred Grand Spirals</text>
+        <text x="258" y="65" font-size="10.2" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">d_int = 5.4&ndash;7.5D</text>
+        <text x="258" y="81" font-size="9.6" text-anchor="middle" fill="var(--muted)">+ Bar V₂, spiral V₂, pitch, clumps</text>
+
+        <rect x="180" y="108" width="156" height="68" rx="7" fill="var(--surface)" stroke="#7c5295" stroke-width="1.5"/>
+        <text x="258" y="130" font-size="11.2" font-weight="600" text-anchor="middle" fill="#7c5295">Interacting / Lopsided</text>
+        <text x="258" y="147" font-size="10.2" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="var(--ink)">d_int = 6.2&ndash;7.8D</text>
+        <text x="258" y="163" font-size="9.6" text-anchor="middle" fill="var(--muted)">+ Dipole V₁ (&Delta;x, &Delta;y), tidal arc</text>
+
+        <text x="364" y="105" font-size="18" font-weight="700" text-anchor="middle" fill="var(--muted)">&rArr;</text>
+
+        <!-- Union Linear Span Accounting -->
+        <rect x="394" y="24" width="504" height="154" rx="10" fill="var(--accent-bg)" stroke="#1e4d7b" stroke-width="1.7"/>
+        <text x="646" y="49" font-size="12.4" font-weight="700" text-anchor="middle" fill="#1e4d7b">Global Linear Hull: span(&cup; Strata) &cong; 8&ndash;10 Scalars &oplus; Planar Harmonics &approx; 14&ndash;18D</text>
+        <text x="414" y="74" font-size="11" fill="var(--ink-body)">&bull; <tspan font-weight="600">Shared axisymmetric base (5 scalars):</tspan> Scale R_e, concentration n_b, bulge B/T, colour (g&minus;i), &nabla;(g&minus;i).</text>
+        <text x="414" y="96" font-size="11" fill="var(--ink-body)">&bull; <tspan font-weight="600">Stratum-activated scalars (3&ndash;5 scalars):</tspan> Clumpiness S, dust &tau;_V / lane, spiral pitch cot(&psi;), bar strength.</text>
+        <text x="414" y="118" font-size="11" fill="var(--ink-body)">&bull; <tspan font-weight="600">2-D planar harmonics (6&ndash;8 coords):</tspan> Companion V₁ (2D), disc tilt V₂ (2D), bar V₂ (2D), spiral/m=4 phase (2D).</text>
+        <text x="414" y="142" font-size="10.6" font-family="JetBrains Mono, monospace" fill="#186a46">Singularities: When A_bar = 0 (ellipticals), bar angle &phi;_bar vanishes &rarr; local dim drops without shrinking global hull!</text>
+        <text x="414" y="162" font-size="10.4" fill="var(--muted)">Explains why d_int = 4.7&ndash;7.5 locally and d_lin = 14&ndash;18 globally are mathematically complementary, never contradictory.</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 4C: Effective Theory Conceptual Chain (Microscopic -> Neural)      */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh4Quotient(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">The Hybrid Effective-Quotient Law (Hypothesis H₅)</div>
+          <h4 class="concept-title">From 10¹¹ microscopic particles to shared neural geometry: &#119976;<sub>learned</sub> &approx; &Pi;<sub>SNR&gt;1</sub>(&#119976;<sub>macro</sub>(&ell;)) / <em>G</em><sub>objective</sub></h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 132" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <defs>
+          <marker id="arrQ" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--accent)"/></marker>
+        </defs>
+        ${[
+          [14, '1. Microscopic Phase Space', '~10¹¹ stars + gas + DM', 'CBE + Poisson + feedback', 'var(--surface)', 'var(--line-strong)'],
+          [198, '2. Coarse Collective State', 'M_macro(ℓ ≈ 1–3 kpc)', 'Virial + Kalnajs m=0..4 (~13D)', 'var(--accent-bg)', '#1e4d7b'],
+          [382, '3. 2-D Sky & Radiative Map', '+ Viewing S² + SED/Dust', 'Global linear span ~16–18D', 'var(--surface)', '#1e4d7b'],
+          [566, '4. Telescope PSF & Noise', 'Π_{SNR_s ≳ 1} Filter', 'SDSS: 16–17 · 1-band: 10–12', 'var(--warm-bg)', 'var(--warm)'],
+          [748, '5. Objective Quotient', '/ G_augmentation', 'MoCo: O(2) harmonics · LeJEPA: /D₄', 'var(--emerald-bg)', '#186a46'],
+        ]
+          .map(
+            ([x, t1, t2, t3, bg, st], i) => `
+          <rect x="${x}" y="18" width="160" height="94" rx="8" fill="${bg}" stroke="${st}" stroke-width="1.5"/>
+          <text x="${x + 80}" y="43" font-size="10.8" font-weight="700" text-anchor="middle" fill="var(--ink)">${t1}</text>
+          <text x="${x + 80}" y="66" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600" text-anchor="middle" fill="var(--accent)">${t2}</text>
+          <text x="${x + 80}" y="87" font-size="9.6" text-anchor="middle" fill="var(--muted)">${t3}</text>
+          ${i < 4 ? `<line x1="${x + 162}" y1="65" x2="${x + 180}" y2="65" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arrQ)"/>` : ''}
+        `
+          )
+          .join('')}
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 6B: Four-Tier Spatial Patch-to-Core Assembly Schematic             */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh6Assembly(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Spatial-to-Semantic Hierarchy Across Transformer Depth</div>
+          <h4 class="concept-title">How 256 disconnected 16&times;16 pixel squares assemble into a global 16-D coordinate vector</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 144" style="width:100%;height:auto;display:block;margin-top:4px;">
+        ${[
+          [16, 'Tier 1 · Blocks 0–2', 'Local Patch Primitives', 'Oriented inner ridge (8,8), blue spiral arc (8,11), sky background std', '#6b7280'],
+          [244, 'Tier 2 · Blocks 3–5', 'Azimuthal Multipole Binding', 'Attention compares core vs. ring → m=2 bar quadrupole vs. spiral pitch', '#1e4d7b'],
+          [472, 'Tier 3 · Blocks 6–8', 'Contextual Veto & Frame', 'Binds bar to face-on disc frame; inhibits smooth-elliptical readouts', '#186a46'],
+          [700, 'Tier 4 · Blocks 9–10', 'Spatial Residual Damping', 'Damps patch-grid variance to 1.9%; concentrates 97.5% var into Core-16', '#b4441e'],
+        ]
+          .map(
+            ([x, k, t, d, col], idx) => `
+          <rect x="${x}" y="16" width="204" height="112" rx="8" fill="var(--stage)" stroke="${col}" stroke-width="1.6"/>
+          <text x="${x + 14}" y="38" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="700" fill="${col}">${k}</text>
+          <text x="${x + 14}" y="58" font-size="11.8" font-weight="600" fill="var(--ink)">${t}</text>
+          <foreignObject x="${x + 14}" y="66" width="176" height="56">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:var(--sans);font-size:10.3px;line-height:1.4;color:var(--muted);">${d}</div>
+          </foreignObject>
+          ${idx < 3 ? `<text x="${x + 216}" y="76" font-size="15" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>` : ''}
+        `
+          )
+          .join('')}
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 8: 3" Central SDSS Fibre vs MaNGA 2-D IFU Hexagonal Bundle         */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh8(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Observational Astrophysics &middot; 1-D Nuclear Fibre vs. 2-D Integral-Field Spectroscopy</div>
+          <h4 class="concept-title">How frozen image tokens bridge 3&Prime; nuclear SDSS DR16 fibres (<em>N</em> = 3,525) and 2-D MaNGA IFU velocity fields (<em>N</em> = 2,347)</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 176" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <line x1="458" y1="14" x2="458" y2="164" stroke="var(--line)"/>
+        <!-- Left: 3-arcsec central fibre -->
+        <rect x="30" y="28" width="116" height="116" rx="8" fill="#10131a"/>
+        <ellipse cx="88" cy="86" rx="42" ry="24" transform="rotate(-22 88 86)" fill="rgba(239,228,200,0.22)" stroke="rgba(239,228,200,0.5)"/>
+        <circle cx="88" cy="86" r="11" fill="rgba(240,138,101,0.35)" stroke="#b4441e" stroke-width="2"/>
+        <text x="166" y="54" font-size="12" font-weight="600" fill="var(--ink)">SDSS DR16 / MPA-JHU 3&Prime; Fibre</text>
+        <text x="166" y="74" font-size="10.8" fill="var(--ink-body)">&bull; Samples only central nuclear bulge</text>
+        <text x="166" y="93" font-size="10.8" fill="var(--ink-body)">&bull; Direct virial &sigma;_v: <tspan font-family="JetBrains Mono, monospace" font-weight="600">R&sup2; = 0.745</tspan> (0.830 + GBDT)</text>
+        <text x="166" y="112" font-size="10.8" fill="var(--ink-body)">&bull; 4000 &Aring; age break D_n(4000): <tspan font-family="JetBrains Mono, monospace" font-weight="600">R&sup2; = 0.782</tspan></text>
+        <text x="166" y="131" font-size="10.8" fill="var(--ink-body)">&bull; BPT optical AGN / LINER: <tspan font-family="JetBrains Mono, monospace" font-weight="600">0.885 AUC</tspan></text>
+
+        <!-- Right: MaNGA 2-D IFU Hexagonal Bundle -->
+        <rect x="484" y="28" width="116" height="116" rx="8" fill="#10131a"/>
+        <ellipse cx="542" cy="86" rx="42" ry="24" transform="rotate(-22 542 86)" fill="rgba(115,183,247,0.18)"/>
+        <polygon points="542,50 574,68 574,104 542,122 510,104 510,68" fill="rgba(52,211,153,0.16)" stroke="#186a46" stroke-width="1.8"/>
+        <line x1="514" y1="98" x2="570" y2="74" stroke="#73b7f7" stroke-width="2" stroke-dasharray="3,2"/>
+        <text x="618" y="54" font-size="12" font-weight="600" fill="var(--ink)">SDSS-IV MaNGA 2-D IFU (19&ndash;127 fibres)</text>
+        <text x="618" y="74" font-size="10.8" fill="var(--ink-body)">&bull; Spatially maps rotation V_rot(x,y) out to 1.5 R_e</text>
+        <text x="618" y="93" font-size="10.8" fill="var(--ink-body)">&bull; Ordered rotation log(V_rot/&sigma;): <tspan font-family="JetBrains Mono, monospace" font-weight="600" fill="#186a46">R&sup2; = 0.743</tspan></text>
+        <text x="618" y="112" font-size="10.8" fill="var(--ink-body)">&bull; 16&times;16 patch tokens D_n(4000)_1Re: <tspan font-family="JetBrains Mono, monospace" font-weight="600" fill="#1e4d7b">R&sup2; = 0.751</tspan></text>
+        <text x="618" y="131" font-size="10.5" fill="var(--warm)">&bull; Sky-North cos(2 PA_kin): R&sup2; = &minus;0.196 (D₄ quotient check)</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 9: The Six-Line WCS Fixed-Grid Gather vs Image-Space Crop          */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh9(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Code-Level Mechanistic Diagnosis &middot; Six Lines in the View Generator</div>
+          <h4 class="concept-title">Stamping <code>pos_embed</code> before sub-crop <code>torch.gather</code> vs. cropping pixels before patch embedding</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 178" style="width:100%;height:auto;display:block;margin-top:4px;">
+        <line x1="458" y1="14" x2="458" y2="164" stroke="var(--line)"/>
+        <!-- Left: Stamp-first pos_embed -->
+        <text x="228" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e4d7b">A. Stamp-Grid Gather (WCS Survey Prior &rarr; 0.880 Centred AUC)</text>
+        <rect x="26" y="44" width="404" height="114" rx="8" fill="var(--accent-bg)" stroke="#1e4d7b" stroke-width="1.4"/>
+        <text x="42" y="68" font-size="10.8" font-family="JetBrains Mono, monospace" fill="var(--ink)">1. tokens = patch_embed(stamp_256) + pos_embed_16x16</text>
+        <text x="42" y="89" font-size="10.8" font-family="JetBrains Mono, monospace" fill="var(--warm)">2. view_crop = torch.gather(tokens, window_idx)</text>
+        <text x="42" y="114" font-size="10.8" fill="var(--ink-body)">&bull; Galaxy core always arrives wearing tags (rows 6..9, cols 6..9).</text>
+        <text x="42" y="133" font-size="10.8" fill="var(--ink-body)">&bull; Rejects off-centre foreground stars &amp; neighbours automatically.</text>
+        <text x="42" y="150" font-size="10.5" font-weight="600" fill="#186a46">&bull; Setting pos_embed = 0 at test time unlocks +32 px (0.800 AUC, r = 0.974).</text>
+
+        <!-- Right: Image-crop first / 2D-RoPE -->
+        <text x="690" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#186a46">B. Image-Space Crop / 2D-RoPE + Flux Pool (Wide-Field Tracking)</text>
+        <rect x="486" y="44" width="408" height="114" rx="8" fill="var(--emerald-bg)" stroke="#186a46" stroke-width="1.4"/>
+        <text x="502" y="68" font-size="10.8" font-family="JetBrains Mono, monospace" fill="var(--ink)">1. img_crop = crop_and_shift_pixels(stamp_256, &plusmn;56 px)</text>
+        <text x="502" y="89" font-size="10.8" font-family="JetBrains Mono, monospace" fill="#186a46">2. tokens = patch_embed(img_crop) + 2D_RoPE_relative</text>
+        <text x="502" y="114" font-size="10.8" fill="var(--ink-body)">&bull; Galaxy starlight arrives at varying grid indices across views.</text>
+        <text x="502" y="133" font-size="10.8" fill="var(--ink-body)">&bull; Attention actively tracks displaced galaxies (&alpha; = 0.593, 0% sky outliers).</text>
+        <text x="502" y="150" font-size="10.5" font-weight="600" fill="var(--accent)">&bull; Ideal for uncentred wide-field mosaics (Euclid / Rubin LSST).</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------------------------- */
+/* CHAPTER 10: Output Dimension vs Spatial Scratchpad vs Parameter Budget     */
+/* -------------------------------------------------------------------------- */
+function renderDiagCh10(el) {
+  el.innerHTML = `
+    <div class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-kicker">Architectural Separation &middot; Four Notions of Dimensionality</div>
+          <h4 class="concept-title">Why computing a 16-D galaxy state benefits from wide local spatial extraction followed by narrow 16-channel relational attention</h4>
+        </div>
+      </div>
+      <svg viewBox="0 0 920 156" style="width:100%;height:auto;display:block;margin-top:4px;">
+        ${[
+          [18, 'Early Global 16-D Collapse', '256 patches → 1×16 vector at b0', '0.547 AUC (Fails)', 'Destroys spatial bar/arm geometry before comparison', 'var(--warm-bg)', 'var(--warm)'],
+          [244, 'Strict Narrow Stream D=16', '256 patches × 16 ch (4,096 scalars)', '0.630 → Tuned+Stem higher', 'Linear 16×16×3→16 patch projection bottlenecks sub-patch edges', 'var(--stage)', 'var(--line-strong)'],
+          [470, 'Spatial-Semantic Funnel', 'Wide 3×3 Stem → 64 tok × 16 ch', '~52K params (415× smaller)', 'Rich local stem + prunes 192 sky tokens + 16-ch 2D-RoPE attention', 'var(--emerald-bg)', '#186a46'],
+          [696, 'Rank-32 SVD Operators', 'Frozen ViT-S/16 W ≈ A₃₂ B₃₂', '0.793 AUC (98.5% of full)', 'Proves heavy 384×1536 MLP matrices act as low-rank operators', 'var(--accent-bg)', '#1e4d7b'],
+        ]
+          .map(
+            ([x, t, s1, s2, d, bg, st]) => `
+          <rect x="${x}" y="14" width="208" height="128" rx="8" fill="${bg}" stroke="${st}" stroke-width="1.5"/>
+          <text x="${x + 12}" y="36" font-size="11.3" font-weight="700" fill="var(--ink)">${t}</text>
+          <text x="${x + 12}" y="55" font-size="9.8" font-family="JetBrains Mono, monospace" fill="var(--muted)">${s1}</text>
+          <text x="${x + 12}" y="74" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="700" fill="${st === 'var(--line-strong)' ? 'var(--accent)' : st}">${s2}</text>
+          <foreignObject x="${x + 12}" y="82" width="184" height="54">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:var(--sans);font-size:10.1px;line-height:1.38;color:var(--ink-body);">${d}</div>
+          </foreignObject>
+        `
+          )
+          .join('')}
       </svg>
     </div>
   `;
