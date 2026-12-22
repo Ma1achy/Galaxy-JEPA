@@ -707,13 +707,16 @@ export function mountWhiteningTheoryAndSaeCrucible(container, extB) {
   let activeTab = 'whitening';
   let selModel = 'c4_lejepa_d4';
 
+  const nWhitModels = Object.keys(b1?.models || {}).length || 9;
+  const nWhitStates = b1?.zero_parameter_theory_fit?.n_states_evaluated || 117;
+
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
           <h3 class="fig-title">Zero-parameter predictive theory of neuron cleanliness &amp; the &alpha; = 1 whitened SAE crucible</h3>
           <p class="fig-sub">
-            Sweeping continuous partial whitening <em>z</em><sub>&alpha;</sub> = <em>U</em>(&Lambda;&nbsp;+&nbsp;&epsilon;<em>I</em>)<sup>&minus;&alpha;/2</sup><em>U</em><sup>&#7488;</sup>(<em>z</em>&nbsp;&minus;&nbsp;&mu;) from &alpha;&nbsp;=&nbsp;0 to 1 across all nine encoders (117 states, zero free parameters: <em>r</em> = ${b1?.zero_parameter_theory_fit?.pearson_r}) and training TopK SAEs directly on whitened activations.
+            Sweeping continuous partial whitening <em>z</em><sub>&alpha;</sub> = <em>U</em>(&Lambda;&nbsp;+&nbsp;&epsilon;<em>I</em>)<sup>&minus;&alpha;/2</sup><em>U</em><sup>&#7488;</sup>(<em>z</em>&nbsp;&minus;&nbsp;&mu;) from &alpha;&nbsp;=&nbsp;0 to 1 across all ${nWhitModels} encoders (${nWhitStates} states, zero free parameters: <em>r</em> = ${b1?.zero_parameter_theory_fit?.pearson_r}) and training TopK SAEs directly on whitened activations.
           </p>
         </div>
         <div class="seg-group">
@@ -744,7 +747,7 @@ export function mountWhiteningTheoryAndSaeCrucible(container, extB) {
       const c1 = m?.curve?.[m.curve.length - 1];
       takeawayEl.innerHTML = `With <strong>zero fitted parameters</strong>, the closed-form covariance spectrum predicts <strong>${esc(m?.label)}</strong> cleanliness at <strong>${c0?.theory_pred_clean70_pct.toFixed(1)}%</strong> vs. <strong>${c0?.native_clean70_pct.toFixed(1)}%</strong> observed (Haar-random: <strong>${c0?.haar_clean70_pct.toFixed(1)}%</strong>), collapsing across the analytical cliff &alpha;<sup>&ast;</sup> = <strong>${m?.analytic_alpha_star}</strong> to <strong>0.0%</strong> at &alpha; = 1 while multi-dimensional linear probes retain <strong>${c1?.multidim_probe_median_auc} AUC</strong>.`;
     } else if (activeTab === 'phase') {
-      takeawayEl.innerHTML = `Plotting all nine galaxy architectures onto the synthetic <em>z</em> = <em>As</em> + &epsilon; phase plane confirms that single-unit interpretability is governed jointly by core-to-tail variance SNR (&Gamma;<sub>SNR</sub>) and intra-core participation ratio (PR<sub>16</sub>).`;
+      takeawayEl.innerHTML = `Plotting all ${nWhitModels} galaxy architectures onto the synthetic <em>z</em> = <em>As</em> + &epsilon; phase plane confirms that single-unit interpretability is governed jointly by core-to-tail variance SNR (&Gamma;<sub>SNR</sub>) and intra-core participation ratio (PR<sub>16</sub>).`;
     } else {
       takeawayEl.innerHTML = `Training an identical TopK Sparse Autoencoder after full whitening (&alpha; = 1, &Sigma; = <em>I</em>) collapses clean dictionary features from <strong>19.4% to 0.0%</strong> (while linear probe information stays at <strong>0.773 AUC</strong>) &mdash; showing that SAE monosemanticity in these vision encoders likewise relies on the low-rank covariance pancake.`;
     }
@@ -808,7 +811,7 @@ export function mountWhiteningTheoryAndSaeCrucible(container, extB) {
             .join('')}
         </div>
         <span style="font-size:11.3px;font-family:var(--mono);color:var(--muted);">
-          117-state zero-param theory: <strong>r = ${b1.zero_parameter_theory_fit.pearson_r}</strong> (R&sup2; = ${b1.zero_parameter_theory_fit.r2_zero_free_params})
+          ${nWhitStates}-state zero-param theory: <strong>r = ${b1.zero_parameter_theory_fit.pearson_r}</strong> (R&sup2; = ${b1.zero_parameter_theory_fit.r2_zero_free_params})
         </span>
       </div>
       <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:11.3px;color:var(--muted);margin-bottom:6px;">

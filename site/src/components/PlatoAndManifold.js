@@ -11,26 +11,46 @@ export function mountSubspaceExplorer(container, coreData) {
   let activePair = pairs.find((k) => k === 'c4_lejepa_d4_to_zoobot_convnext_small') || pairs[0];
   let mxMetric = 'xfer8';
 
-  const nicePair = (k) =>
-    k
-      .replace('c4_lejepa_d4', 'LeJEPA')
-      .replace('zoobot_convnext_small', 'Zoobot-S')
-      .replace('c2_moco_d4', 'MoCo-v3')
-      .replace('dinov2_vits14', 'DINOv2-S')
-      .replace('_to_', ' → ');
+  const niceName = {
+    c4_lejepa_d4: 'LeJEPA',
+    c2_moco_d4: 'MoCo-v3',
+    b1_beta0: 'No-SIGReg',
+    c1_ijepa_d4: 'I-JEPA',
+    c3_mae_d4: 'MAE',
+    diss_cct_v2_lejepa: 'CCT-JEPA',
+    diss_cvt_v2_lejepa: 'CvT-JEPA',
+    zoobot_convnext_small: 'Zoobot-S',
+    zoobot_convnext_nano: 'Zoobot-N',
+    zoobot_maxvit_small: 'MaxViT-S',
+    diss_resnet50_v1_sup: 'ResNet50 (v1)',
+    diss_mobilenetv3_v1_sup: 'MobileNetV3',
+    diss_cct_v1_sup: 'CCT (v1)',
+    diss_cvt_v1_sup: 'CvT (v1)',
+    diss_vit_v1_sup: 'Diss-ViT',
+    dinov2_vits14: 'DINOv2-S',
+    diss_resnet50_imgnet: 'ResNet50 (IN)',
+    diss_resnet18_imgnet: 'ResNet18 (IN)',
+  };
+
+  const nicePair = (k) => {
+    const [a, b] = String(k).split('_to_');
+    return `${niceName[a] || a} → ${niceName[b] || b}`;
+  };
+
+  const nMat = (coreData.phase7?.models || []).length || 9;
 
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Plato&rsquo;s Key: throwing away 368 dimensions boosts zero-label translation</h3>
+          <h3 class="fig-title">Plato&rsquo;s Key across ${nMat} architectures: throwing away tail dimensions boosts zero-label translation</h3>
           <p class="fig-sub">
-            Sweeping retained PCA dimensions from <em>k</em> = 1 to 384 before fitting an unlabelled orthogonal rotation. Notice how unregularised Procrustes peaks sharply at <strong><em>k</em> = 12&ndash;16</strong> and degrades as 368 quiet tail axes enter.
+            Sweeping retained PCA dimensions from <em>k</em> = 1 up to full embedding width before fitting an unlabelled orthogonal rotation. Unregularised Procrustes peaks around <strong><em>k</em> = 12&ndash;16</strong> and degrades as high-gain recipient tail weights mix in.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-stab="rank">Rank sweep (k = 1 &rarr; 384)</button>
-          <button class="seg-btn" data-stab="matrix">9&times;9 cross-model matrix</button>
+          <button class="seg-btn active" data-stab="rank">Rank sweep (k = 1 &rarr; full)</button>
+          <button class="seg-btn" data-stab="matrix">${nMat}&times;${nMat} cross-model matrix</button>
         </div>
       </div>
 
@@ -52,7 +72,7 @@ export function mountSubspaceExplorer(container, coreData) {
           <div id="mxHoverReadout" style="font-size:12.5px;font-family:var(--mono);color:var(--ink);">Hover or click any cell</div>
         </div>
         <div class="stage-panel" style="display:flex;justify-content:center;">
-          <svg id="mxSvg" viewBox="0 0 680 486" style="width:100%;max-width:680px;height:auto;display:block;"></svg>
+          <svg id="mxSvg" viewBox="0 0 760 570" style="width:100%;max-width:760px;height:auto;display:block;"></svg>
         </div>
       </div>
 
@@ -156,41 +176,38 @@ export function mountSubspaceExplorer(container, coreData) {
   function drawMatrix() {
     const p7 = coreData.phase7;
     if (!p7) return;
-    const nice = {
-      c4_lejepa_d4: 'LeJEPA',
-      c2_moco_d4: 'MoCo-v3',
-      b1_beta0: 'No-SIGReg',
-      c1_ijepa_d4: 'I-JEPA',
-      c3_mae_d4: 'MAE',
-      zoobot_convnext_nano: 'Zoobot-Nano',
-      zoobot_convnext_small: 'Zoobot-Small',
-      zoobot_maxvit_small: 'Zoobot-MaxViT',
-      dinov2_vits14: 'DINOv2-S/14',
-    };
     const mods = p7.models;
     const mat = p7[mxMetric];
-    const cell = 44;
-    const ox = 132,
-      oy = 32;
+    const nM = mods.length;
+    const is18 = nM > 10;
+    const cell = is18 ? 25 : 44;
+    const ox = is18 ? 132 : 132,
+      oy = 22;
+    const svgW = ox + nM * cell + 58;
+    const svgH = oy + nM * cell + (is18 ? 96 : 86);
+    mxSvg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+
     let s = '';
     mods.forEach((m, i) => {
-      s += `<text x="${ox - 10}" y="${oy + i * cell + 26}" font-size="11.2" text-anchor="end" fill="var(--ink)" font-weight="500">${nice[m] || m}</text>`;
-      s += `<text transform="translate(${ox + i * cell + 22},${oy + 9 * cell + 14}) rotate(35)" font-size="10.8" text-anchor="start" fill="var(--muted)">${nice[m] || m}</text>`;
+      const lbl = niceName[m] || m;
+      s += `<text x="${ox - 8}" y="${oy + i * cell + (is18 ? 16 : 26)}" font-size="${is18 ? '9.2' : '11.2'}" text-anchor="end" fill="var(--ink)" font-weight="500">${lbl}</text>`;
+      s += `<text transform="translate(${ox + i * cell + cell * 0.5},${oy + nM * cell + 10}) rotate(40)" font-size="${is18 ? '8.8' : '10.8'}" text-anchor="start" fill="var(--muted)">${lbl}</text>`;
     });
     mods.forEach((r, ri) => {
       mods.forEach((c, ci) => {
         const v = mat?.[r]?.[c];
         const num = typeof v === 'number' ? v : 0;
-        const norm = mxMetric === 'cka' ? Math.min(1, num / 0.72) : Math.max(0, Math.min(1, (num - 0.72) / 0.23));
-        const fill = r === c ? 'var(--line)' : `rgba(30, 77, 123, ${(0.08 + 0.82 * norm).toFixed(2)})`;
+        const norm = mxMetric === 'cka' ? Math.min(1, num / 0.72) : Math.max(0, Math.min(1, (num - 0.64) / 0.30));
+        const fill = r === c ? 'var(--line)' : `rgba(30, 77, 123, ${(0.08 + 0.84 * norm).toFixed(2)})`;
         const txtCol = norm > 0.54 && r !== c ? '#ffffff' : 'var(--ink)';
         const x = ox + ci * cell,
           y = oy + ri * cell;
         const pairKey = `${r}_to_${c}`;
         const hasSweep = Boolean(coreData.phase9_sweep?.[pairKey]);
-        s += `<g class="mx-cell" data-pk="${hasSweep ? pairKey : ''}" data-r="${nice[r] || r}" data-c="${nice[c] || c}" data-v="${typeof v === 'number' ? v.toFixed(3) : '—'}" style="cursor:pointer;">
-          <rect x="${x + 2}" y="${y + 2}" width="${cell - 4}" height="${cell - 4}" rx="5" fill="${fill}"/>
-          <text x="${x + cell / 2}" y="${y + 26}" font-size="10.5" text-anchor="middle" fill="${txtCol}" font-family="JetBrains Mono, monospace">${typeof v === 'number' ? v.toFixed(2) : '—'}</text>
+        const dispTxt = typeof v === 'number' ? (is18 ? v.toFixed(2).replace(/^0/, '') : v.toFixed(2)) : '—';
+        s += `<g class="mx-cell" data-pk="${hasSweep ? pairKey : ''}" data-r="${niceName[r] || r}" data-c="${niceName[c] || c}" data-v="${typeof v === 'number' ? v.toFixed(3) : '—'}" style="cursor:pointer;">
+          <rect x="${x + 1.2}" y="${y + 1.2}" width="${cell - 2.4}" height="${cell - 2.4}" rx="${is18 ? 3 : 5}" fill="${fill}"/>
+          <text x="${x + cell / 2}" y="${y + (is18 ? 16 : 26)}" font-size="${is18 ? '7.6' : '10.5'}" text-anchor="middle" fill="${txtCol}" font-family="JetBrains Mono, monospace">${dispTxt}</text>
         </g>`;
       });
     });

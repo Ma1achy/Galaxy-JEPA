@@ -48,6 +48,7 @@ import {
   mountCh7FrankensteinParadoxCard,
   mountCh8FundamentalPlaneCard,
   mountSpatialFunnelAndCapacityExplorer,
+  mountGrandSynthesisMatrix,
 } from './components/Phase15And16SynthesisFigures.js';
 import { bindGlobalProseDrivers } from './components/GalaxySpecimenModal.js';
 
@@ -700,6 +701,9 @@ async function init() {
   );
   safeMount('SpatialFunnelAndCapacity', () =>
     mountSpatialFunnelAndCapacityExplorer(document.getElementById('widgetSpatialFunnel'), p15eData)
+  );
+  safeMount('GrandSynthesisMatrix', () =>
+    mountGrandSynthesisMatrix(document.getElementById('widgetGrandSynthesis'), p17Data, p16bData, extBData)
   );
 }
 

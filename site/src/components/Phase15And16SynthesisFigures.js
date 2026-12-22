@@ -27,50 +27,48 @@ function spriteStyle(gi, sz = 76) {
 export function mountPrologueDissertationExplorer(container, p17) {
   if (!container) return;
   let tab = 'forensics';
-  let platoRank = 'rank16';
 
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Untangling the 2024 dissertation puzzles: custom transformer forensics, rescued <code>CCT</code> &amp; <code>CvT</code> hybrids, and the 18-architecture atlas</h3>
+          <h3 class="fig-title">The 2024 dissertation post-mortem: Keras tutorial wiring traps, the 0.5-binarised vote ceiling &amp; the 18-architecture pool</h3>
           <p class="fig-sub">
-            Re-implementing my 2024 dissertation architectures (<code>Diss-ViT</code>, <code>CCT</code>, <code>CvT</code>, <code>ResNet-50</code>, <code>MobileNetV3</code>) in PyTorch on canonical SDSS FITS stamps &mdash; separating my first-attempt wiring bugs from the genuine crowdsourced-label ceiling, then running our full neuron-cleanliness, circuit, and 18&times;18 Plato&rsquo;s Key battery across all 18 models.
+            Replicating my May 2024 undergraduate dissertation code (<code>Diss-ViT</code>, <code>CCT</code>, <code>CvT</code>, <code>ResNet-50</code>, <code>MobileNetV3</code>) in PyTorch on canonical SDSS FITS stamps &mdash; separating my first-attempt Keras wiring bugs from the real volunteer-label zero-collapse ceiling, and assembling the unified 18-architecture cohort tested across Chapters 1&ndash;11.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p17t="forensics">Puzzle 1 &amp; 2: bugs vs. vote ceiling</button>
-          <button class="seg-btn" data-p17t="cohort18">18-model ladder &amp; neuron cleanliness</button>
-          <button class="seg-btn" data-p17t="plato18">Puzzle 3: 18&times;18 Plato&rsquo;s Key &amp; circuits</button>
+          <button class="seg-btn active" data-p17t="forensics">1. The 2024 Keras wiring post-mortem</button>
+          <button class="seg-btn" data-p17t="collapse">2. Why repaired v1 models still zero-collapse</button>
+          <button class="seg-btn" data-p17t="roster18">3. The unified 18-architecture roster</button>
         </div>
       </div>
 
       <div id="p17Pane_forensics" class="stage-panel"></div>
-      <div id="p17Pane_cohort18" class="stage-panel" style="display:none;"></div>
-      <div id="p17Pane_plato18" class="stage-panel" style="display:none;"></div>
+      <div id="p17Pane_collapse" class="stage-panel" style="display:none;"></div>
+      <div id="p17Pane_roster18" class="stage-panel" style="display:none;"></div>
       <div class="fig-takeaway" id="p17Takeaway"></div>
     </div>
   `;
 
   const panes = {
     forensics: container.querySelector('#p17Pane_forensics'),
-    cohort18: container.querySelector('#p17Pane_cohort18'),
-    plato18: container.querySelector('#p17Pane_plato18'),
+    collapse: container.querySelector('#p17Pane_collapse'),
+    roster18: container.querySelector('#p17Pane_roster18'),
   };
   const takeaway = container.querySelector('#p17Takeaway');
 
   function updateTakeaway() {
     if (!p17) {
-      takeaway.innerHTML = `Pure-PyTorch ports of the 2024 dissertation architectures (<code>CCT</code>, <code>CvT</code>, <code>Diss-ViT</code>, <code>ResNet-50</code>, <code>MobileNetV3</code>) benchmarked alongside our nine canonical encoders.`;
+      takeaway.innerHTML = `Pure-PyTorch ports of the 2024 dissertation architectures (<code>CCT</code>, <code>CvT</code>, <code>Diss-ViT</code>, <code>ResNet-50</code>, <code>MobileNetV3</code>) benchmarked alongside our canonical encoders across all 10,000 canonical galaxies.`;
       return;
     }
     if (tab === 'forensics') {
-      takeaway.innerHTML = `<strong>Both 2024 puzzles answered cleanly:</strong> (1) Why custom <code>CCT</code> and <code>CvT</code> tied at an identical 0.721 binary accuracy / 0.107 F1 in 2024 &mdash; <code>PositionEmbedding</code> overwrote <code>ConvolutionalTokeniser(inputs)</code> via <code>=</code> instead of <code>+=</code>, while <code>CvT</code> omitted residual skip connections. (2) Yet once repaired in PyTorch, supervised <code>CCT</code> and <code>CvT</code> match <code>ResNet-50</code> on high-agreement Hubble tasks <em>and still collapse to predicting zero on ambiguous Q4/Q6/Q8/Q9 under 0.5-binarised votes</em> &mdash; confirming that binarised volunteer votes remain the real ceiling until label-free <code>CCT-JEPA</code> and <code>CvT-JEPA</code> take humans out of training.`;
-    } else if (tab === 'cohort18') {
-      takeaway.innerHTML = `Across all <strong>${p17.n_models_in_pool} architectures</strong> (ViTs, ConvNeXts, MaxViT, ResNets, MobileNetV3, and rescued <code>CCT-JEPA</code> &amp; <code>CvT-JEPA</code>), single-neuron cleanliness obeys the exact same zero-parameter spectral-semantic covariance law &mdash; surviving Haar-random orthogonal rotations and collapsing near 0% under full whitening (&alpha; = 1).`;
+      takeaway.innerHTML = `<strong>Puzzle 2 solved down to exact line numbers:</strong> In 2024, official Keras tutorials used an inconsistent API &mdash; <code>ViT</code>&rsquo;s <code>PatchEncoder</code> added positions internally (<code>transformer.py:131</code>), whereas <code>CCT</code>&rsquo;s <code>PositionEmbedding</code> (<code>CTT.py:63</code>) returned <em>only</em> broadcast coordinate weights while touching <code>ops.shape(inputs)</code>, so <code>encoded_patches = PositionEmbedding(...)(encoded_patches)</code> (<code>network.py:202</code>) silently severed the image tokens without raising a Keras disconnected-graph error, while <code>CvT</code> omitted residual skip connections (<code>network.py:147&ndash;174</code>).`;
+    } else if (tab === 'collapse') {
+      takeaway.innerHTML = `<strong>The unexpected twist (Puzzle 1):</strong> Repairing <code>+=</code> and skip connections in PyTorch makes <code>CCT</code> and <code>CvT</code> surge immediately alongside <code>ResNet-50</code> on high-consensus questions (<code>Q0&ndash;Q3</code>) &mdash; <em>yet under 0.5-binarised cross-entropy every supervised model still collapses to predicting literal zeros on low-agreement branches (<code>Q4, Q6, Q8, Q9</code>)</em>. Taking human votes out of training entirely via label-free <code>LeJEPA + SIGReg</code> rescues <code>CCT-JEPA</code> and <code>CvT-JEPA</code> across all 30 tasks.`;
     } else {
-      const ps = p17.plato_18x18_summary || {};
-      takeaway.innerHTML = `<strong>Puzzle 3 resolved across ${p17.n_ordered_plato_pairs} ordered pairs (18&times;18 matrix):</strong> Rank-16 zero-label Procrustes achieves <strong>${ps.mean_offdiag_rank16_featured_auc} mean featured AUC</strong> (beating higher-rank 64-D Procrustes by <strong>+${ps.truncation_gain_auc}</strong>), while <code>CCT</code>&rsquo;s learned <code>SequencePooling</code> gate concentrates attention onto the central 4&times;4 galaxy core and mid-layer Core-16 erasure collapses both <code>CCT-JEPA</code> and <code>CvT-JEPA</code>.`;
+      takeaway.innerHTML = `All <strong>${p17.n_models_in_pool || 18} architectures</strong> &mdash; five self-supervised ViTs, two rescued label-free hybrids (<code>CCT-JEPA</code>, <code>CvT-JEPA</code>), five 2024 supervised dissertation models, three multi-survey <code>Zoobot</code> backbones, and three natural-image encoders (<code>DINOv2</code>, <code>ResNet-50/18</code>) &mdash; are evaluated on the exact same 5,000/5,000 canonical galaxy split throughout every interactive studio from Chapter 1 to Chapter 11.`;
     }
   }
 
@@ -79,32 +77,32 @@ export function mountPrologueDissertationExplorer(container, p17) {
     panes.forensics.innerHTML = `
       <svg viewBox="0 0 900 148" style="width:100%;height:auto;display:block;margin-bottom:14px;">
         <rect x="14" y="14" width="276" height="120" rx="8" fill="var(--warm-bg)" stroke="var(--warm)" stroke-width="1.4"/>
-        <text x="28" y="36" font-size="10.8" font-weight="700" fill="var(--warm)">1. 2024 First-Rodeo Wiring Bugs</text>
-        <text x="28" y="57" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--ink)">&bull; CCT: patches = PosEmbed(patches)</text>
-        <text x="28" y="73" font-size="9.8" fill="var(--ink-body)">  (&lsquo;=&rsquo; severed ConvTokeniser from graph)</text>
-        <text x="28" y="92" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--ink)">&bull; CvT: Sequential([LN, Attn, LN, MLP])</text>
-        <text x="28" y="108" font-size="9.8" fill="var(--ink-body)">  (0 skip connections + 1D raster conv)</text>
-        <text x="28" y="124" font-size="9.8" fill="var(--ink-body)">&bull; ViT: Flatten() across 84% sky patches</text>
+        <text x="28" y="36" font-size="10.8" font-weight="700" fill="var(--warm)">1. 2024 Tutorial API Trap (As-Written)</text>
+        <text x="28" y="57" font-size="10.1" font-family="JetBrains Mono, monospace" fill="var(--ink)">&bull; network.py:202 &amp; CTT.py:63</text>
+        <text x="28" y="73" font-size="9.7" fill="var(--ink-body)">  patches = PosEmbed(patches) (&lsquo;=&rsquo; severed input)</text>
+        <text x="28" y="92" font-size="10.1" font-family="JetBrains Mono, monospace" fill="var(--ink)">&bull; network.py:147&ndash;174 (CvT blocks)</text>
+        <text x="28" y="108" font-size="9.7" fill="var(--ink-body)">  Sequential() with 0 skip connections + 1D conv</text>
+        <text x="28" y="124" font-size="9.7" fill="var(--ink-body)">&bull; network.py:127: ViT Flatten() over 84% sky</text>
 
         <text x="306" y="78" font-size="16" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
 
         <rect x="322" y="14" width="274" height="120" rx="8" fill="var(--stage)" stroke="var(--accent)" stroke-width="1.4"/>
-        <text x="336" y="36" font-size="10.8" font-weight="700" fill="var(--accent)">2. Repaired v1 Supervised Ceiling</text>
-        <text x="336" y="57" font-size="10.2" fill="var(--ink-body)">&bull; Bug-fixed PyTorch CCT &amp; CvT surge on</text>
-        <text x="336" y="73" font-size="10.2" fill="var(--ink-body)">  clean consensus Hubble tasks (Q0&ndash;Q3).</text>
-        <text x="336" y="94" font-size="10.2" fill="var(--ink-body)">&bull; Yet 0.5-binarised BCE still forces</text>
-        <text x="336" y="110" font-size="10.2" font-weight="600" fill="var(--warm)">  all-zero predictions on confused Q4/Q8/Q9</text>
-        <text x="336" y="125" font-size="9.8" fill="var(--muted)">  where volunteer lead drops to 0.59&ndash;0.73.</text>
+        <text x="336" y="36" font-size="10.8" font-weight="700" fill="var(--accent)">2. Repaired PyTorch v1 Supervised</text>
+        <text x="336" y="57" font-size="10.2" fill="var(--ink-body)">&bull; Restoring += PosEmbed &amp; 2D SepConv skips</text>
+        <text x="336" y="73" font-size="10.2" fill="var(--ink-body)">  lifts CCT &amp; CvT to ~0.93 featured AUC.</text>
+        <text x="336" y="94" font-size="10.2" fill="var(--ink-body)">&bull; Yet 0.5-binarised BCE still punishes</text>
+        <text x="336" y="110" font-size="10.2" font-weight="600" fill="var(--warm)">  split-vote branches into literal all-zeros</text>
+        <text x="336" y="125" font-size="9.8" fill="var(--muted)">  on Q4 (bulge), Q8 (winding), and Q9 (arms).</text>
 
         <text x="612" y="78" font-size="16" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
 
         <rect x="628" y="14" width="258" height="120" rx="8" fill="var(--emerald-bg)" stroke="#186a46" stroke-width="1.5"/>
-        <text x="642" y="36" font-size="10.8" font-weight="700" fill="#186a46">3. v2 Label-Free CCT-JEPA &amp; CvT-JEPA</text>
-        <text x="642" y="57" font-size="10.2" fill="var(--ink-body)">&bull; Train CCT &amp; CvT on raw FITS with</text>
-        <text x="642" y="73" font-size="10.2" fill="var(--ink-body)">  LeJEPA + SIGReg (zero human votes).</text>
-        <text x="642" y="94" font-size="10.2" fill="var(--ink-body)">&bull; Continuous winding &amp; oval axes survive</text>
-        <text x="642" y="110" font-size="10.2" font-weight="600" fill="#186a46">&bull; Lock directly into 18-model Core-16</text>
-        <text x="642" y="125" font-size="9.8" fill="var(--muted)">  via zero-label Plato&rsquo;s Key rotation.</text>
+        <text x="642" y="36" font-size="10.8" font-weight="700" fill="#186a46">3. v2 Label-Free Read-Out Paradigm</text>
+        <text x="642" y="57" font-size="10.2" fill="var(--ink-body)">&bull; Train CCT-JEPA, CvT-JEPA &amp; ViT-S/16</text>
+        <text x="642" y="73" font-size="10.2" fill="var(--ink-body)">  purely on raw FITS (zero human votes).</text>
+        <text x="642" y="94" font-size="10.2" fill="var(--ink-body)">&bull; Freeze weights; bring human votes in</text>
+        <text x="642" y="110" font-size="10.2" font-weight="600" fill="#186a46">  afterwards strictly as a read-out key</text>
+        <text x="642" y="125" font-size="9.8" fill="var(--muted)">  across all 18 architectures (Ch. 1&ndash;11).</text>
       </svg>
 
       <div style="display:grid;gap:6px;">
@@ -126,65 +124,16 @@ export function mountPrologueDissertationExplorer(container, p17) {
     `;
   }
 
-  function renderCohort18() {
-    const rows = p17?.cohort_18_models || [];
-    panes.cohort18.innerHTML = `
-      <div style="display:grid;gap:5px;max-height:390px;overflow-y:auto;">
-        <div style="display:grid;grid-template-columns:220px 125px 1fr 225px;gap:10px;padding:4px 8px;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong);" class="ap-grid">
-          <span>Model Architecture (18 Pool)</span>
-          <span>30-Task / Feat</span>
-          <span>Neuron Cleanliness (Nat / Haar / Whit / 0-Param Law)</span>
-          <span style="text-align:right;">Top16 Var &middot; 18-Cons cos</span>
-        </div>
-        ${rows
-          .map(
-            (r) => `
-          <div style="display:grid;grid-template-columns:220px 125px 1fr 225px;gap:10px;padding:5.5px 8px;border-bottom:1px solid var(--line);font-size:11.2px;align-items:center;" class="ap-grid">
-            <div>
-              <strong style="color:${r.origin.includes('Dissertation') || r.origin.includes('2024') ? 'var(--accent)' : 'var(--ink)'};">${esc(r.label)}</strong>
-            </div>
-            <div class="num">
-              <strong>${r.median_30task_auc.toFixed(3)}</strong> / ${r.featured_auc.toFixed(2)}
-            </div>
-            <div class="num" style="font-size:10.6px;">
-              Nat <strong>${r.native_clean70_pct.toFixed(1)}%</strong> &middot;
-              Haar <strong style="color:var(--emerald);">${r.haar_clean70_pct.toFixed(1)}%</strong> &middot;
-              Whit <span style="color:var(--warm);">${r.whitened_clean70_pct.toFixed(1)}%</span> &middot;
-              Law <strong>${r.theory_clean70_pct.toFixed(1)}%</strong>
-            </div>
-            <div class="num" style="text-align:right;font-size:10.6px;">
-              Var16 <strong>${r.top16_variance_pct}%</strong> &middot;
-              Cons <strong>${r.consensus_18model_cos?.toFixed(3) ?? '—'}</strong> &middot;
-              Floor ${r.fits_pixel_floor_resolved_pct}%
-            </div>
-          </div>`
-          )
-          .join('')}
-      </div>
-    `;
-  }
-
-  function renderPlato18() {
-    const mat = platoRank === 'rank16' ? p17?.plato_18x18_rank16_matrix : p17?.plato_18x18_rank64_matrix;
-    const lbls = p17?.model_labels_18 || [];
+  function renderCollapse() {
+    const zc = p17?.v1_zero_collapse_5k || {};
     const mc = p17?.mechanistic_pooling_and_causal_surgery || {};
-    if (!mat || !mat.length) return;
-
-    const N = mat.length;
-    const cSz = 17,
-      ox = 128,
-      oy = 22;
-    let hs = '';
-    for (let i = 0; i < N; i++) {
-      const shortL = lbls[i]?.slice(0, 18) || `M${i}`;
-      hs += `<text x="${ox - 5}" y="${oy + i * cSz + 12}" font-size="8.2" text-anchor="end" fill="var(--ink)" font-family="JetBrains Mono, monospace">${esc(shortL)}</text>`;
-      for (let j = 0; j < N; j++) {
-        const v = mat[i][j];
-        const norm = Math.max(0, Math.min(1, (v - 0.52) / 0.43));
-        const fill = `rgba(30, 77, 123, ${(0.08 + 0.86 * norm).toFixed(2)})`;
-        hs += `<rect x="${ox + j * cSz}" y="${oy + i * cSz}" width="${cSz - 1.2}" height="${cSz - 1.2}" rx="1.8" fill="${fill}"><title>${lbls[i]} → ${lbls[j]} (${platoRank}): ${v.toFixed(3)} Featured AUC</title></rect>`;
-      }
-    }
+    const v1Rows = [
+      ['diss_vit_v1_sup', 'Diss-ViT (Flatten + 0.5-Binarised BCE)'],
+      ['diss_cct_v1_sup', 'Bug-Fixed PyTorch CCT (0.5-Binarised BCE)'],
+      ['diss_cvt_v1_sup', 'Bug-Fixed PyTorch CvT (0.5-Binarised BCE)'],
+      ['diss_resnet50_v1_sup', '2024 Winner ResNet-50 (0.5-Binarised BCE)'],
+      ['diss_mobilenetv3_v1_sup', 'MobileNetV3-Large (0.5-Binarised BCE)'],
+    ].filter(([k]) => Boolean(zc[k]));
 
     const renderHeat8 = (title, obj) => {
       if (!obj?.pooling_heatmap_8x8) return '';
@@ -199,49 +148,90 @@ export function mountPrologueDissertationExplorer(container, p17) {
         <div style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;">
           <div style="font-size:11.2px;font-weight:600;color:var(--ink);margin-bottom:4px;">${esc(title)}</div>
           <div style="display:flex;gap:10px;align-items:center;">
-            <svg viewBox="0 0 112 112" style="width:78px;height:78px;flex-shrink:0;">${g}</svg>
+            <svg viewBox="0 0 112 112" style="width:74px;height:74px;flex-shrink:0;">${g}</svg>
             <div style="font-family:var(--mono);font-size:10.3px;line-height:1.55;color:var(--ink-body);">
-              Centre 4&times;4 starlight mass: <strong>${obj.central_4x4_attention_mass_pct}%</strong><br/>
-              ${
-                typeof obj.midlayer_intact_featured_auc === 'number'
-                  ? `Intact: <strong>${obj.midlayer_intact_featured_auc}</strong><br/>Keep Core-16: <strong style="color:var(--emerald);">${obj.midlayer_keep_core16_auc}</strong><br/>Erase Core-16: <strong style="color:var(--warm);">${obj.midlayer_erase_core16_auc}</strong>`
-                  : `(Uniform random 4&times;4 share = 25.0%)`
-              }
+              Centre 4&times;4 starlight weight: <strong>${obj.central_4x4_attention_mass_pct}%</strong><br/>
+              <span style="color:var(--muted);">(Uniform grid share = 25.0%)</span>
             </div>
           </div>
         </div>`;
     };
 
-    panes.plato18.innerHTML = `
-      <div class="ap-grid" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:20px;align-items:start;">
+    panes.collapse.innerHTML = `
+      <div class="ap-grid" style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px;align-items:start;">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:12px;color:var(--ink);">18&times;18 Zero-Label Plato's Key Matrix (hover any cell)</strong>
-            <div style="display:flex;gap:5px;">
-              <button class="chip p17-rk ${platoRank === 'rank16' ? 'active' : ''}" data-rk="rank16" style="font-size:10.6px;padding:2px 8px;">Rank-16 Core</button>
-              <button class="chip p17-rk ${platoRank === 'rank64' ? 'active' : ''}" data-rk="rank64" style="font-size:10.6px;padding:2px 8px;">Higher Rank-64</button>
-            </div>
+          <div style="font-size:12.3px;font-weight:600;color:var(--ink);margin-bottom:6px;">
+            Positive-prediction rate on 5,000 test galaxies: high-agreement Hubble (<code>Q0&ndash;Q3</code>) vs. split-vote branches (<code>Q4, Q6, Q8, Q9</code>)
           </div>
-          <svg viewBox="0 0 ${ox + N * cSz + 10} ${oy + N * cSz + 12}" style="width:100%;height:auto;display:block;">${hs}</svg>
+          <p style="font-size:11.6px;color:var(--muted);margin:0 0 10px;line-height:1.5;">
+            When volunteer lead drops to 0.59&ndash;0.73, winner-takes-all <code>&ge; 0.5</code> binarisation labels most true intermediate galaxies as <code>0</code>, so cross-entropy minimises loss by predicting literal zero everywhere:
+          </p>
+          <div style="display:grid;gap:7px;">
+            ${
+              v1Rows.length
+                ? v1Rows
+                    .map(([k, lbl]) => {
+                      const d = zc[k];
+                      return `
+                    <div style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:11.3px;">
+                      <div style="font-weight:600;color:var(--ink);margin-bottom:3px;">${esc(lbl)}</div>
+                      <div style="font-family:var(--mono);font-size:10.6px;display:flex;justify-content:space-between;color:var(--ink-body);">
+                        <span>Clean Q0&ndash;Q3 pos rate: <strong style="color:var(--emerald);">${d.clean_pos_rate_pct}%</strong></span>
+                        <span>Confused Q4/6/8/9: <strong style="color:var(--warm);">${d.confused_pos_rate_pct}%</strong> (${d.zero_collapsed_confused_count}/${d.n_confused_questions} all-zero)</span>
+                      </div>
+                    </div>`;
+                    })
+                    .join('')
+                : `<div style="font-size:11.5px;color:var(--muted);">See Tab 1 for zero-collapsed branch counts across all supervised v1 models.</div>`
+            }
+          </div>
         </div>
 
         <div style="border-left:1px solid var(--line);padding-left:16px;display:grid;gap:8px;">
-          <div style="font-size:12px;font-weight:600;color:var(--ink);">
-            Spatial Pooling &amp; Mid-Layer Core-16 Causal Surgery in Rescued Hybrids
+          <div style="font-size:12.2px;font-weight:600;color:var(--ink);">
+            Why <code>Flatten()</code> hurt Diss-ViT while <code>SequencePooling</code> rescued <code>CCT-JEPA</code>
           </div>
-          ${renderHeat8('Diss-ViT Flatten() Input Weights (sky noise leak)', mc.diss_vit_v1_sup)}
-          ${renderHeat8('CCT-JEPA SequencePooling + Block-2 Causal Surgery', mc.diss_cct_v2_lejepa)}
-          ${renderHeat8('CvT-JEPA Stage-3 SeparableConv Gate + Stage-2 Surgery', mc.diss_cvt_v2_lejepa)}
+          ${renderHeat8('Diss-ViT Flatten() Weights (sky patches leak in)', mc.diss_vit_v1_sup)}
+          ${renderHeat8('CCT-JEPA Learned SequencePooling (locks onto starlight)', mc.diss_cct_v2_lejepa)}
+          ${renderHeat8('CvT-JEPA Stage-3 SeparableConv Gate', mc.diss_cvt_v2_lejepa)}
         </div>
       </div>
     `;
+  }
 
-    panes.plato18.querySelectorAll('.p17-rk').forEach((b) =>
-      b.addEventListener('click', () => {
-        platoRank = b.dataset.rk;
-        renderPlato18();
-      })
-    );
+  function renderRoster18() {
+    const rows = p17?.cohort_18_models || [];
+    panes.roster18.innerHTML = `
+      <div style="font-size:11.8px;color:var(--muted);margin-bottom:8px;">
+        All 18 architectures below are frozen on the locked 5,000 discovery / 5,000 test split and carried through <em>The Plate</em>, 3-D manifolds, Plato&rsquo;s Key, Varimax consensus factors, neuron radial wheels, Fourier dreams, whitening curves, and fibre spectroscopy:
+      </div>
+      <div style="display:grid;gap:5px;max-height:375px;overflow-y:auto;">
+        <div style="display:grid;grid-template-columns:215px 155px 75px 1fr;gap:10px;padding:4px 8px;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong);" class="ap-grid">
+          <span>Encoder Architecture</span>
+          <span>Training Paradigm</span>
+          <span>Width D</span>
+          <span style="text-align:right;">30-Task Median &middot; Featured &middot; Bar &middot; Spiral AUC</span>
+        </div>
+        ${rows
+          .map(
+            (r) => `
+          <div style="display:grid;grid-template-columns:215px 155px 75px 1fr;gap:10px;padding:5.5px 8px;border-bottom:1px solid var(--line);font-size:11.2px;align-items:center;" class="ap-grid">
+            <div>
+              <strong style="color:${r.key.includes('v2_lejepa') ? '#186a46' : r.key.startsWith('diss_') ? 'var(--accent)' : 'var(--ink)'};">${esc(r.label)}</strong>
+            </div>
+            <div style="font-size:10.7px;color:var(--muted);">${esc(r.family)}</div>
+            <div class="num" style="font-size:10.7px;">${r.dim ?? '—'}D</div>
+            <div class="num" style="text-align:right;font-size:10.7px;">
+              Med <strong>${r.median_30task_auc.toFixed(3)}</strong> &middot;
+              Feat ${r.featured_auc.toFixed(3)} &middot;
+              Bar ${(r.bar_auc ?? 0).toFixed(2)} &middot;
+              Spiral ${(r.spiral_auc ?? 0).toFixed(2)}
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
+    `;
   }
 
   function setTab(t) {
@@ -258,8 +248,8 @@ export function mountPrologueDissertationExplorer(container, p17) {
   });
 
   renderForensics();
-  renderCohort18();
-  renderPlato18();
+  renderCollapse();
+  renderRoster18();
   updateTakeaway();
 }
 
@@ -1506,4 +1496,261 @@ export function mountSpatialFunnelAndCapacityExplorer(container, p15e) {
     })
   );
   renderNote();
+}
+
+/* ========================================================================== */
+/* 9. CH 12 STUDIO: GRAND SYNTHESIS MATRIX, HYPOTHESIS LEDGER & RUBIN OUTLOOK */
+/* ========================================================================== */
+export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
+  if (!container) return;
+  let tab = 'convergence';
+  let famFilter = 'all';
+
+  const rows18 = p17?.cohort_18_models || [];
+  const ps18 = p17?.plato_18x18_summary || {};
+  const whitFit = extB?.b1_continuous_whitening?.zero_parameter_theory_fit || {};
+
+  const HYPOTHESIS_LEDGER = [
+    {
+      domain: 'Prologue · 2024 Puzzles',
+      claim: 'Binarised volunteer votes — not transformer induction bias — cause zero-collapse on uncertain branches.',
+      verdict: 'Supported',
+      cls: 'v-sup',
+      evidence:
+        'Fixing the 2024 Keras `=` PosEmbed (`network.py:202`) and missing CvT skip bugs lifts CCT & CvT to 0.932–0.943 featured AUC, yet 0.5-binarised BCE still induces all-zero collapse on Q4/Q6/Q8/Q9 until label-free CCT-JEPA & CvT-JEPA remove human votes.',
+      jump: '#ch-0',
+    },
+    {
+      domain: 'Part I · Representation vs. Baselines',
+      claim: 'Fixed multi-scale mathematical operators (e.g. 2-D Morlet wavelet scattering) already match self-supervised ViTs.',
+      verdict: 'Refuted',
+      cls: 'v-ref',
+      evidence:
+        'Across 10 non-neural feature families, 2-layer Morlet wavelet scattering peaks at 0.748 median AUC (0.666 bars) because complex modulus pooling discards cross-bulge collinear phase; LeJEPA Core-16 reaches 0.795 (0.771 bars, 0.877 on full split).',
+      jump: '#ch-2',
+    },
+    {
+      domain: 'Part II · Strict Universal 16-D Point (H₁)',
+      claim: 'Galaxies inhabit a rigid, scale-free, dynamically closed 16-dimensional universal state space independent of physical scale.',
+      verdict: 'Refuted',
+      cls: 'v-ref',
+      evidence:
+        'Kiloparsec coarse-graining d*(ℓ, ε) varies continuously from 35.7 modes (0.75 kpc) through 18.5–13.2 (2.0–3.5 kpc) to 6.6 (10 kpc), PCs 17–64 add genuine nonlinear precision on σ_v & bars, and IllustrisTNG SubLink trees prove static morphology is not dynamically closed (R² = 0.081 vs. 0.127 with j_*, f_gas on dR_d/dt).',
+      jump: '#ch-5',
+    },
+    {
+      domain: 'Part II · Scale-Dependent Effective Quotient (H₃ + H₅)',
+      claim: 'Learned geometry approximates M_learned ≈ Π_{SNR>1}(M_macro(ℓ)) / G_objective across surveys and symmetry groups.',
+      verdict: 'Strongly Supported',
+      cls: 'v-sup',
+      evidence:
+        'Confirmed across 18 architectures (306 pairs, Rank-16 Plato’s Key beating Rank-64 via our 2×2 Haufe tail-amplification proof), 20 radiative Fisher regimes (r = 0.649), the 6-group circular-aperture symmetry ladder, and paired SDSS–DECaLS Bayesian posteriors (84.2% 90%-CI coverage, 0.571× uncertainty ratio).',
+      jump: '#ch-5',
+    },
+    {
+      domain: 'Part II · Universal Spectral-Semantic Cleanliness',
+      claim: 'Single-neuron and TopK-SAE monosemanticity is governed by spectral concentration + variance-semantic alignment (zero free parameters).',
+      verdict: 'Strongly Supported',
+      cls: 'v-sup',
+      evidence:
+        'Closed-form equation predicts cleanliness across all 18 galaxy encoders (234 partially whitened states), CIFAR-100 vision models, and GPT-2 (124M) Layer-9 residual & MLP units; proven sharp by the identical-Σ_z tail-planted counterexample (89.1% vs. 0.0%) and Σ-metric whitened TopK SAE collapse (0.0%).',
+      jump: '#ch-6',
+    },
+    {
+      domain: 'Part III · Cross-Objective Operator Equivalence',
+      claim: 'Independently trained objectives (e.g. LeJEPA vs. MoCo-v3) implement identical single-block computational operators.',
+      verdict: 'Refuted Locally · Supported Globally',
+      cls: 'v-par',
+      evidence:
+        'Same-objective seeds achieve 1-to-1 72-head isomorphism (0.956) and J_Δ cos = 0.74–0.86, whereas cross-objective single-block J_Δ drops near 0.02 (74.4% tail gauge churn) yet composes over multi-block trajectories (Δ_{5→11} Core-16 cos = 0.551) to allow 98.8% zero-shot Frankenstein stitching.',
+      jump: '#ch-8',
+    },
+    {
+      domain: 'Part III · Minimal Foreground Computation',
+      claim: 'Computing the 16-D morphological state requires wide 22M-parameter backbones rather than compact foreground relational capacity.',
+      verdict: 'Refuted',
+      cls: 'v-ref',
+      evidence:
+        'Under matched data exposure, 70.9K-parameter ViT-Narrow (D=32) matches a 1.58M-parameter wide ViT (0.700 vs. 0.693 AUC), Block-3 pruning to 64×16 tokens retains 0.791 AUC (96× smaller state), and 32K–61K foreground students/funnels compress parameter count by 356×–672×.',
+      jump: '#ch-11',
+    },
+  ];
+
+  container.innerHTML = `
+    <div class="fig-shell">
+      <div class="fig-header">
+        <div>
+          <h3 class="fig-title">Synthesis ledger: three tiers of convergence, falsified hypotheses &amp; 18-architecture cross-check</h3>
+          <p class="fig-sub">
+            Compare what converges &mdash; and precisely where equivalence breaks &mdash; across physical galaxy structure, representation geometry, and internal block computation, or audit every hypothesis verdict and all 18 architectures side by side.
+          </p>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-syn="convergence">Three levels of convergence</button>
+          <button class="seg-btn" data-syn="ledger">Hypothesis &amp; falsification ledger</button>
+          <button class="seg-btn" data-syn="atlas18">18-architecture synthesis table</button>
+        </div>
+      </div>
+
+      <div id="synPane_convergence" class="stage-panel"></div>
+      <div id="synPane_ledger" class="stage-panel" style="display:none;"></div>
+      <div id="synPane_atlas18" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="synTakeaway"></div>
+    </div>
+  `;
+
+  const panes = {
+    convergence: container.querySelector('#synPane_convergence'),
+    ledger: container.querySelector('#synPane_ledger'),
+    atlas18: container.querySelector('#synPane_atlas18'),
+  };
+  const takeaway = container.querySelector('#synTakeaway');
+
+  function updateTakeaway() {
+    if (tab === 'convergence') {
+      takeaway.innerHTML = `<strong>The hierarchy of convergence:</strong> Independently trained networks agree most strongly on the <em>macroscopic physical state space</em> (0.946 principal-angle cosine to non-neural galaxy physics), diverge predictably by <em>symmetry group and SNR</em> outside the shared quotient, and differ completely in <em>single-block differential micro-steps</em> (<em>J</em><sub>&Delta;</sub> &approx; 0.02 across objectives) while integrating onto the same multi-block morphological endpoint (&Delta;<sub>5&rarr;11</sub> cos = 0.551).`;
+    } else if (tab === 'ledger') {
+      takeaway.innerHTML = `Every headline claim in this monograph was paired with an explicit attempt to break it: <strong>refuting</strong> scale-free 16-D universality (<em>H</em><sub>1</sub>), pure covariance cleanliness without semantic alignment, single-block cross-objective operator identity, and centered object-tracking illusions &mdash; leaving a sharper, falsifiable effective-quotient theory (<em>H</em><sub>3</sub> + <em>H</em><sub>5</sub>).`;
+    } else {
+      takeaway.innerHTML = `Across all <strong>${rows18.length || 18} architectures</strong> (${p17?.n_ordered_plato_pairs || 306} ordered Plato&rsquo;s Key pairs, mean Rank-16 featured transfer <strong>${ps18.mean_offdiag_rank16_featured_auc ?? '0.833'}</strong> vs. Rank-64 <strong>${ps18.mean_offdiag_rank64_featured_auc ?? '0.811'}</strong>; ${whitFit.n_states_evaluated ?? 234}-state zero-parameter cleanliness fit <strong><em>r</em> = ${whitFit.pearson_r ?? '0.95+'}</strong>), rescued label-free hybrids (<code>CCT-JEPA</code>, <code>CvT-JEPA</code>), SSL ViTs, supervised CNNs, and terrestrial foundation models lock into one shared physical dictionary.`;
+    }
+  }
+
+  function renderConvergence() {
+    panes.convergence.innerHTML = `
+      <svg viewBox="0 0 920 218" style="width:100%;height:auto;display:block;margin-bottom:12px;">
+        <!-- Tier 1: Physical -->
+        <rect x="12" y="14" width="286" height="190" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="26" y="36" font-size="10.2" font-weight="700" fill="var(--accent)" letter-spacing="0.06em">LEVEL I · PHYSICAL STATE SPACE</text>
+        <text x="26" y="56" font-size="13" font-weight="700" fill="var(--ink)">What the Universe Supplies</text>
+        <text x="26" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--accent)">M_macro(ℓ) : d_int ≈ 4.7–7.5 → ~14–18D</text>
+        <text x="26" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Converges: Jeans/virial equilibrium +</text>
+        <text x="26" y="114" font-size="10.3" fill="var(--ink-body)">  Kalnajs m=0..4 collective disc modes</text>
+        <text x="26" y="130" font-size="10.3" fill="var(--ink-body)">  at ℓ ≈ 1–3 kpc (0.946 non-neural cos).</text>
+        <text x="26" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Breaks: Not scale-free (d*(ℓ) climbs at</text>
+        <text x="26" y="168" font-size="10.3" fill="var(--ink-body)">  sub-kpc scales) &amp; not dynamically closed</text>
+        <text x="26" y="184" font-size="10.3" fill="var(--ink-body)">  without hidden (j_*, f_gas, halo torque).</text>
+
+        <text x="311" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
+
+        <!-- Tier 2: Geometric -->
+        <rect x="324" y="14" width="286" height="190" rx="9" fill="var(--surface)" stroke="#186a46" stroke-width="1.6"/>
+        <text x="338" y="36" font-size="10.2" font-weight="700" fill="#186a46" letter-spacing="0.06em">LEVEL II · QUOTIENT GEOMETRY</text>
+        <text x="338" y="56" font-size="13" font-weight="700" fill="var(--ink)">What Encoders Represent</text>
+        <text x="338" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="#186a46">Π_{SNR&gt;1}(M_macro) / G_objective</text>
+        <text x="338" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Converges: All 18 models align in Core-16</text>
+        <text x="338" y="114" font-size="10.3" fill="var(--ink-body)">  with zero labels; single units obey the</text>
+        <text x="338" y="130" font-size="10.3" fill="var(--ink-body)">  0-param spectral-semantic cleanliness law.</text>
+        <text x="338" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Breaks: Symmetries quotient spin modes</text>
+        <text x="338" y="168" font-size="10.3" fill="var(--ink-body)">  differently (16-D MoCo vs 27-D Sym-LeJEPA)</text>
+        <text x="338" y="184" font-size="10.3" fill="var(--ink-body)">  &amp; whitening (α=1) erases unit cleanliness.</text>
+
+        <text x="623" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
+
+        <!-- Tier 3: Computational -->
+        <rect x="636" y="14" width="272" height="190" rx="9" fill="var(--surface)" stroke="var(--warm)" stroke-width="1.6"/>
+        <text x="650" y="36" font-size="10.2" font-weight="700" fill="var(--warm)" letter-spacing="0.06em">LEVEL III · CIRCUIT OPERATORS</text>
+        <text x="650" y="56" font-size="13" font-weight="700" fill="var(--ink)">How Layers Compute It</text>
+        <text x="650" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--warm)">J_Δ ≈ 0.02 (1-blk) → Δ_{5→11} = 0.551</text>
+        <text x="650" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Converges: Same-objective seeds build</text>
+        <text x="650" y="114" font-size="10.3" fill="var(--ink-body)">  1-to-1 72-head circuits; multi-block flows</text>
+        <text x="650" y="130" font-size="10.3" fill="var(--ink-body)">  stitch zero-shot &amp; distil into 32K–71K.</text>
+        <text x="650" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Breaks: Cross-objective single-block J_Δ</text>
+        <text x="650" y="168" font-size="10.3" fill="var(--ink-body)">  diverges (74% tail churn + depth warp) &amp;</text>
+        <text x="650" y="184" font-size="10.3" fill="var(--ink-body)">  stamp-grid tags induce WCS centre lock.</text>
+      </svg>
+    `;
+  }
+
+  function renderLedger() {
+    panes.ledger.innerHTML = `
+      <div style="display:grid;gap:8px;">
+        ${HYPOTHESIS_LEDGER.map(
+          (h) => `
+          <div style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+              <div>
+                <span style="font-family:var(--mono);font-size:10.3px;font-weight:700;color:var(--accent);text-transform:uppercase;">${esc(h.domain)}</span>
+                <strong style="font-size:12.5px;color:var(--ink);display:block;margin-top:1px;">${esc(h.claim)}</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="verdict ${h.cls}">${esc(h.verdict)}</span>
+                <a href="${h.jump}" style="font-size:11px;font-family:var(--mono);color:var(--accent);text-decoration:none;">Section &rarr;</a>
+              </div>
+            </div>
+            <div style="font-size:11.6px;line-height:1.52;color:var(--muted);">${esc(h.evidence)}</div>
+          </div>`
+        ).join('')}
+      </div>
+    `;
+  }
+
+  function renderAtlas18() {
+    const fams = ['all', ...Array.from(new Set(rows18.map((r) => r.family)))];
+    const filtered = famFilter === 'all' ? rows18 : rows18.filter((r) => r.family === famFilter);
+
+    panes.atlas18.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${fams
+            .map(
+              (f) =>
+                `<button class="chip syn-fchip ${f === famFilter ? 'active' : ''}" data-sf="${esc(f)}" style="font-size:11px;padding:3px 9px;">${f === 'all' ? `All (${rows18.length})` : esc(f)}</button>`
+            )
+            .join('')}
+        </div>
+        <span style="font-size:11px;font-family:var(--mono);color:var(--muted);">
+          Locked 5,000 discovery / 5,000 confirmation split &middot; 0 sky overlap &lt;3&Prime;
+        </span>
+      </div>
+      <div style="display:grid;gap:4.5px;max-height:410px;overflow-y:auto;">
+        <div style="display:grid;grid-template-columns:185px 128px 115px 1fr 150px;gap:10px;padding:5px 8px;font-size:10.2px;font-weight:700;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong);" class="ap-grid">
+          <span>Architecture</span>
+          <span>Family &middot; Width</span>
+          <span>30-Task / Feat</span>
+          <span>Cleanliness (Nat / Haar / Whit / 0-Param Law)</span>
+          <span style="text-align:right;">Top-16 Var &middot; Cons18</span>
+        </div>
+        ${filtered
+          .map(
+            (r) => `
+          <div style="display:grid;grid-template-columns:185px 128px 115px 1fr 150px;gap:10px;padding:5.5px 8px;border-bottom:1px solid var(--line);font-size:11.1px;align-items:center;" class="ap-grid">
+            <strong style="color:${r.key.includes('v2_lejepa') ? '#186a46' : r.key.startsWith('diss_') ? 'var(--accent)' : 'var(--ink)'};">${esc(r.label)}</strong>
+            <span style="font-size:10.4px;color:var(--muted);">${esc(r.family)} &middot; ${r.dim}D</span>
+            <span class="num"><strong>${r.median_30task_auc.toFixed(3)}</strong> / ${r.featured_auc.toFixed(2)}</span>
+            <span class="num" style="font-size:10.4px;">
+              Nat <strong>${r.native_clean70_pct.toFixed(1)}%</strong> &middot;
+              Haar <strong style="color:var(--emerald);">${r.haar_clean70_pct.toFixed(1)}%</strong> &middot;
+              Whit <span style="color:var(--warm);">${r.whitened_clean70_pct.toFixed(1)}%</span> &middot;
+              Law <strong>${r.theory_clean70_pct.toFixed(1)}%</strong>
+            </span>
+            <span class="num" style="text-align:right;font-size:10.5px;">
+              ${r.top16_variance_pct}% &middot; <strong>${r.consensus_18model_cos?.toFixed(3) ?? '—'}</strong>
+            </span>
+          </div>`
+          )
+          .join('')}
+      </div>
+    `;
+
+    panes.atlas18.querySelectorAll('.syn-fchip').forEach((b) =>
+      b.addEventListener('click', () => {
+        famFilter = b.dataset.sf;
+        renderAtlas18();
+      })
+    );
+  }
+
+  function setTab(t) {
+    tab = panes[t] ? t : 'convergence';
+    container.querySelectorAll('[data-syn]').forEach((b) => b.classList.toggle('active', b.dataset.syn === tab));
+    Object.entries(panes).forEach(([k, el]) => (el.style.display = k === tab ? 'block' : 'none'));
+    updateTakeaway();
+  }
+
+  container.querySelectorAll('[data-syn]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.syn)));
+  renderConvergence();
+  renderLedger();
+  renderAtlas18();
+  updateTakeaway();
 }

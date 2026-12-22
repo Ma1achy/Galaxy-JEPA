@@ -57,13 +57,15 @@ export function mountConsensus16BasisExplorer(container, p14a) {
   let selAxis = 0;
   let stratModel = 'c4_lejepa_d4';
 
+  const nConsensusModels = cb.n_models || Object.keys(st.models || {}).length || 18;
+
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Inside the 16-D consensus space: physical factors &amp; stratified Hubble dimensionality</h3>
+          <h3 class="fig-title">Inside the 16-D consensus space: physical factors &amp; stratified Hubble dimensionality across ${nConsensusModels} architectures</h3>
           <p class="fig-sub">
-            Rotate the 9-architecture consensus space from variance-ordered PCA into disentangled Varimax physical factors, or measure how local intrinsic dimensionality expands along the Hubble tuning fork.
+            Rotate the ${nConsensusModels}-architecture consensus space from variance-ordered PCA into disentangled Varimax physical factors, or measure how local intrinsic dimensionality expands along the Hubble tuning fork across every model family.
           </p>
         </div>
         <div class="seg-group">
@@ -99,9 +101,10 @@ export function mountConsensus16BasisExplorer(container, p14a) {
       const top0 = ax?.top_observables?.[0];
       const spVm = Number(cb.basis_comparison?.varimax?.hoyer_sparsity ?? 0.47).toFixed(3);
       const spPca = Number(cb.basis_comparison?.pca?.hoyer_sparsity ?? 0.311).toFixed(3);
+      const meanR = Number(ax.mean_18model_r ?? ax.mean_9model_r ?? 0).toFixed(3);
       takeawayEl.innerHTML =
         basisKind === 'varimax'
-          ? `Orthogonal Varimax raises physical factor sparsity from <strong>${spPca}</strong> to <strong>${spVm}</strong>: axis <strong>${ax.code}</strong> (${sh.toFixed(1)}% of Core-16 variance) isolates <strong>${formatSpecTitleHtml(ax.title).toLowerCase()}</strong> (&rho; = <strong>${Number(top0?.rho ?? 0).toFixed(3)}</strong>, 9-model <em>r</em> = <strong>${Number(ax.mean_9model_r).toFixed(3)}</strong>).`
+          ? `Orthogonal Varimax raises physical factor sparsity from <strong>${spPca}</strong> to <strong>${spVm}</strong>: axis <strong>${ax.code}</strong> (${sh.toFixed(1)}% of Core-16 variance) isolates <strong>${formatSpecTitleHtml(ax.title).toLowerCase()}</strong> (&rho; = <strong>${Number(top0?.rho ?? 0).toFixed(3)}</strong>, ${nConsensusModels}-model <em>r</em> = <strong>${meanR}</strong>).`
           : `Raw variance-ordered <strong>${ax.code}</strong> (${sh.toFixed(1)}% of Core-16 variance) mixes <strong>${formatSpecTitleHtml(ax.top_observables[0]?.name).toLowerCase()}</strong> (&rho; = ${Number(ax.top_observables[0]?.rho ?? 0).toFixed(3)}) with <strong>${formatSpecTitleHtml(ax.top_observables[1]?.name).toLowerCase()}</strong> (&rho; = ${Number(ax.top_observables[1]?.rho ?? 0).toFixed(3)}) &mdash; switch to Varimax to untangle them.`;
     } else {
       const mObj = st.models[stratModel] || st.models.c4_lejepa_d4;
@@ -121,12 +124,18 @@ export function mountConsensus16BasisExplorer(container, p14a) {
     const modelLabels = [
       ['c4_lejepa_d4', 'LeJEPA'],
       ['c2_moco_d4', 'MoCo-v3'],
+      ['diss_cct_v2_lejepa', 'CCT-JEPA'],
+      ['diss_cvt_v2_lejepa', 'CvT-JEPA'],
       ['zoobot_convnext_small', 'Zoobot-S'],
       ['zoobot_maxvit_small', 'MaxViT-S'],
+      ['diss_resnet50_v1_sup', 'ResNet50 (v1)'],
+      ['diss_mobilenetv3_v1_sup', 'MobileNetV3'],
+      ['diss_cct_v1_sup', 'CCT (v1)'],
       ['dinov2_vits14', 'DINOv2'],
+      ['diss_resnet50_imgnet', 'ResNet50 (IN)'],
       ['c1_ijepa_d4', 'I-JEPA'],
       ['c3_mae_d4', 'MAE'],
-    ];
+    ].filter(([mk]) => ax.model_r?.[mk] !== undefined);
 
     panes.basis.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -213,7 +222,7 @@ export function mountConsensus16BasisExplorer(container, p14a) {
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;font-size:11.2px;color:var(--muted);margin-bottom:5px;">
               <span>Cross-architecture agreement along ${ax.code}</span>
-              <span>9-model mean <em>r</em> = <strong class="num" style="color:var(--ink);">${Number(ax.mean_9model_r).toFixed(3)}</strong></span>
+              <span>${nConsensusModels}-model mean <em>r</em> = <strong class="num" style="color:var(--ink);">${Number(ax.mean_18model_r ?? ax.mean_9model_r).toFixed(3)}</strong></span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${modelLabels
@@ -544,7 +553,7 @@ export function mountFourierDreamsExplorer(container, p14c) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">What four architectures dream of: Fourier activation maximisation</h3>
+          <h3 class="fig-title">What diverse architectures dream of: Fourier activation maximisation</h3>
           <p class="fig-sub">
             Starting from pure 2-D Gaussian Fourier noise with no galaxy pixels, gradient ascent maximises each model&rsquo;s matched physical concept axis alongside its top real SDSS galaxy.
           </p>
@@ -578,29 +587,31 @@ export function mountFourierDreamsExplorer(container, p14c) {
     const modelOrder = [
       ['c4_lejepa_d4', 'LeJEPA', 'Label-free SSL ViT-S/16'],
       ['c2_moco_d4', 'MoCo-v3', 'Contrastive SSL ViT-S/16'],
-      ['zoobot_convnext_small', 'Zoobot ConvNeXt-S', 'Supervised on GZ votes'],
+      ['diss_cct_v2_lejepa', 'CCT-JEPA', 'Rescued label-free SSL hybrid'],
+      ['diss_cvt_v2_lejepa', 'CvT-JEPA', 'Rescued 3-stage SepConv hybrid'],
+      ['zoobot_convnext_small', 'Zoobot ConvNeXt-S', 'Supervised on multi-survey GZ'],
+      ['diss_resnet50_v1_sup', 'ResNet-50 (v1)', '2024 dissertation GZ2 winner'],
       ['dinov2_vits14', 'DINOv2 ViT-S/14', 'Pretrained on ImageNet photos'],
-    ];
+    ].filter(([mk]) => Boolean(c.dreams?.[mk]));
 
     stageEl.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:14px;align-items:start;" class="ap-grid">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(128px, 1fr));gap:13px;align-items:start;">
         <div style="padding-right:10px;border-right:1px solid var(--line);">
-          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--warm);margin-bottom:6px;">Real sky observation</div>
+          <div style="font-size:10.2px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--warm);margin-bottom:6px;">Real SDSS galaxy</div>
           <img src="data:image/webp;base64,${c.real_exemplar.webp}" alt="Real SDSS ${c.real_exemplar.oid}" style="width:100%;aspect-ratio:1;border-radius:8px;border:1.5px solid var(--warm);display:block;background:#0c0f16;margin-bottom:6px;" />
-          <div style="font-size:12px;font-weight:600;color:var(--ink);">SDSS &hellip;${c.real_exemplar.oid.slice(-7)}</div>
-          <div style="font-size:11px;color:var(--muted);">${c.unit_tag} &middot; ${c.real_exemplar.vote_pct}% votes</div>
+          <div style="font-size:11.6px;font-weight:600;color:var(--ink);">SDSS &hellip;${c.real_exemplar.oid.slice(-7)}</div>
+          <div style="font-size:10.6px;color:var(--muted);">${c.unit_tag} &middot; ${c.real_exemplar.vote_pct}% votes</div>
         </div>
 
         ${modelOrder
           .map(([mk, mTitle, mSub]) => {
             const dr = c.dreams[mk];
-            if (!dr) return '';
             return `
             <div>
-              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:6px;">Synthesised dream</div>
+              <div style="font-size:10.2px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:6px;">Fourier dream</div>
               <img src="data:image/webp;base64,${dr.webp}" alt="${mTitle} Fourier dream" style="width:100%;aspect-ratio:1;border-radius:8px;border:1px solid var(--line-strong);display:block;background:#0c0f16;margin-bottom:6px;" />
-              <div style="font-size:12px;font-weight:600;color:var(--ink);">${mTitle}</div>
-              <div style="font-size:11px;color:var(--muted);">${mSub}</div>
+              <div style="font-size:11.6px;font-weight:600;color:var(--ink);">${mTitle}</div>
+              <div style="font-size:10.6px;color:var(--muted);line-height:1.35;">${mSub}</div>
             </div>`;
           })
           .join('')}
@@ -608,7 +619,7 @@ export function mountFourierDreamsExplorer(container, p14c) {
     `;
 
     const cleanAxis = c.title.replace(' detector', '').toLowerCase();
-    takeawayEl.innerHTML = `Optimising pure Fourier noise along the <strong>${cleanAxis}</strong> axis reconstructs radially coherent astronomical geometry in <strong>LeJEPA</strong> and <strong>Zoobot</strong>, whereas terrestrial <strong>DINOv2</strong> synthesises high-frequency ImageNet textures aligned to that same low-rank direction.`;
+    takeawayEl.innerHTML = `Optimising pure Fourier noise along the <strong>${cleanAxis}</strong> axis reconstructs radially coherent astronomical geometry across <strong>LeJEPA</strong>, our rescued <strong>CCT-JEPA</strong> &amp; <strong>CvT-JEPA</strong> hybrids, and supervised <strong>Zoobot / ResNet-50</strong>, whereas terrestrial <strong>DINOv2</strong> synthesises high-frequency ImageNet textures aligned to that same low-rank direction.`;
   }
 
   window.addEventListener('gjepa:drive', (ev) => {
@@ -1135,13 +1146,23 @@ export function mountSpectroscopicAstrophysics(container, p14b) {
   if (!container || !sp?.targets?.length) return;
 
   let selModel = 'c4_lejepa_d4';
+  const availSpecModels = sp.targets?.[0]?.models || {};
   const modelList = [
     ['c4_lejepa_d4', 'LeJEPA'],
     ['c2_moco_d4', 'MoCo-v3'],
+    ['diss_cct_v2_lejepa', 'CCT-JEPA'],
+    ['diss_cvt_v2_lejepa', 'CvT-JEPA'],
     ['zoobot_convnext_small', 'Zoobot ConvNeXt-S'],
+    ['zoobot_maxvit_small', 'Zoobot MaxViT-S'],
+    ['diss_resnet50_v1_sup', 'ResNet-50 (v1 Sup)'],
+    ['diss_mobilenetv3_v1_sup', 'MobileNetV3-L (v1)'],
+    ['diss_cct_v1_sup', 'CCT (v1 Sup)'],
+    ['diss_cvt_v1_sup', 'CvT (v1 Sup)'],
     ['dinov2_vits14', 'DINOv2 ViT-S/14'],
+    ['diss_resnet50_imgnet', 'ResNet-50 (ImageNet)'],
+    ['c1_ijepa_d4', 'I-JEPA'],
     ['c3_mae_d4', 'MAE'],
-  ];
+  ].filter(([mk]) => Boolean(availSpecModels[mk]));
 
   container.innerHTML = `
     <div class="fig-shell">

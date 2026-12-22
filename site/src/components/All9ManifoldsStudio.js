@@ -36,11 +36,14 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
   let animStart = 0;
   const ANIM_MS = 520;
 
-  const families = [
-    ['SSL ViT', ['c4_lejepa_d4', 'c2_moco_d4', 'b1_beta0', 'c1_ijepa_d4', 'c3_mae_d4']],
-    ['Supervised Astro', ['zoobot_convnext_small', 'zoobot_convnext_nano', 'zoobot_maxvit_small']],
-    ['Natural Image', ['dinov2_vits14']],
-  ];
+  // Dynamically group all available models (9 or 18) by family!
+  const famMap = new Map();
+  modelKeys.forEach((k) => {
+    const f = m9Data.models[k]?.family || 'Models';
+    if (!famMap.has(f)) famMap.set(f, []);
+    famMap.get(f).push(k);
+  });
+  const families = Array.from(famMap.entries());
 
   const colorOpts = [
     ['f', 'Featured Disc'],
@@ -71,7 +74,11 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
     },
     {
       key: 'dino',
-      note: 'Even without seeing a telescope during pretraining, DINOv2 organises galaxies smoothly — though spiral winding stays tighter and more compressed than in domain-native LeJEPA.',
+      note: 'Even without seeing a telescope during pretraining, DINOv2 (and ImageNet ResNet-50) organises galaxies smoothly — though spiral winding stays tighter and more compressed than in domain-native LeJEPA.',
+    },
+    {
+      key: 'cct_jepa',
+      note: 'Compare our rescued label-free hybrid CCT-JEPA against 2024 supervised CCT: removing 0.5-binarised human votes lets spiral winding and continuum ovals open smoothly instead of collapsing.',
     },
   ];
 
@@ -79,7 +86,7 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Native 3-D manifolds across nine architectures</h3>
+          <h3 class="fig-title">Native 3-D manifolds across all ${modelKeys.length} architectures</h3>
           <p class="fig-sub">
             Click any model to morph the same 520 held-out galaxies into its native principal space. Drag to orbit, hover a galaxy dot or trait row, or switch to <strong>Split Compare</strong>.
           </p>
@@ -634,6 +641,16 @@ export function mountAll9ManifoldsStudio(container, m9Data) {
       compareModel = 'dinov2_vits14';
       spotlightAxis = 'winding';
       colorAttr = 'w';
+    } else if (p === 'cct_jepa' && m9Data.models.diss_cct_v2_lejepa) {
+      if (activeModel !== 'diss_cct_v2_lejepa') switchToModel('diss_cct_v2_lejepa');
+      compareModel = m9Data.models.diss_cct_v1_sup ? 'diss_cct_v1_sup' : 'diss_resnet50_v1_sup';
+      spotlightAxis = 'winding';
+      colorAttr = 'w';
+      container.querySelectorAll('.m9-colchip').forEach((b) => b.classList.toggle('active', b.dataset.ck === colorAttr));
+      renderModelBar();
+      renderRightSide();
+      drawAll();
+      return;
     }
     container.querySelectorAll('.m9-colchip').forEach((b) => b.classList.toggle('active', b.dataset.ck === colorAttr));
     if (activeModel !== 'c4_lejepa_d4') switchToModel('c4_lejepa_d4');

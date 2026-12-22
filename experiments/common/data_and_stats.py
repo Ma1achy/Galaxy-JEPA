@@ -88,6 +88,20 @@ MODEL_SPECS: list[tuple[str, str, str]] = [
     ("dinov2_vits14", "DINOv2 ViT-S/14", "ssl_terrestrial"),
 ]
 
+DISSERTATION_MODEL_SPECS: list[tuple[str, str, str]] = [
+    ("diss_cct_v2_lejepa", "CCT-JEPA (Label-Free)", "ssl_hybrid"),
+    ("diss_cvt_v2_lejepa", "CvT-JEPA (Label-Free)", "ssl_hybrid"),
+    ("diss_cct_v1_sup", "CCT (v1 Supervised)", "diss_v1_sup"),
+    ("diss_cvt_v1_sup", "CvT (v1 Supervised)", "diss_v1_sup"),
+    ("diss_vit_v1_sup", "Diss-ViT (Flatten Sup)", "diss_v1_sup"),
+    ("diss_resnet50_v1_sup", "ResNet-50 (v1 GZ2 Sup)", "diss_v1_sup"),
+    ("diss_mobilenetv3_v1_sup", "MobileNetV3-L (v1 GZ2 Sup)", "diss_v1_sup"),
+    ("diss_resnet50_imgnet", "ResNet-50 (ImageNet)", "sup_terrestrial"),
+    ("diss_resnet18_imgnet", "ResNet-18 (ImageNet)", "sup_terrestrial"),
+]
+
+MODEL_SPECS_18: list[tuple[str, str, str]] = MODEL_SPECS + DISSERTATION_MODEL_SPECS
+
 # 30 standard Galaxy Zoo 2 weighted-fraction tasks with parent-branch gating so conditional
 # questions (e.g. bars, spiral winding, arm count, odd features) are evaluated cleanly on
 # galaxies reaching that branch as well as population-wide.
@@ -125,8 +139,8 @@ GZ2_30_TASKS: list[tuple[str, str, str | None, float]] = [
 ]
 
 
-def load_canonical_split() -> dict[str, Any]:
-    """Load the locked 5,000 train / 5,000 test split, 9-model embeddings, metadata,
+def load_canonical_split(all_18: bool = False) -> dict[str, Any]:
+    """Load the locked 5,000 train / 5,000 test split, 9-model (or full 18-model) embeddings, metadata,
     Simard+11 decompositions, MPA-JHU spectroscopy, and GZ1/Shamir chirality crossmatches."""
     z0 = np.load(CACHE_P6 / "c4_lejepa_d4/o1_embeddings.npz")
     ids = z0["ids"]
@@ -160,7 +174,10 @@ def load_canonical_split() -> dict[str, Any]:
         zp = np.load(CACHE_P6 / f"{mk}/o1_embeddings.npz")
         Z_tr[mk] = zp["real"][tr_idx].astype(np.float32)
         Z_te[mk] = zp["real"][te_idx].astype(np.float32)
-    for mk in ["zoobot_convnext_small", "zoobot_convnext_nano", "zoobot_maxvit_small", "dinov2_vits14"]:
+    ext_keys = ["zoobot_convnext_small", "zoobot_convnext_nano", "zoobot_maxvit_small", "dinov2_vits14"]
+    if all_18:
+        ext_keys = ext_keys + [mk for mk, _, _ in DISSERTATION_MODEL_SPECS if (CACHE_P7 / f"emb_{mk}.npy").exists()]
+    for mk in ext_keys:
         arr = np.load(CACHE_P7 / f"emb_{mk}.npy")
         Z_tr[mk] = arr[:N_TRAIN].astype(np.float32)
         Z_te[mk] = arr[N_TRAIN : N_TRAIN + N_TEST].astype(np.float32)

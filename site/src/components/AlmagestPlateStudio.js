@@ -217,7 +217,7 @@ export function mountAlmagestPlate(container, meta, binBuf) {
         <div>
           <h3 class="fig-title">Almagest &middot; The Plate</h3>
           <p class="fig-sub">
-            ${N.toLocaleString()} held-out SDSS galaxies across nine encoders and all 37 Galaxy Zoo answers. Click the X or Y axis titles directly on the chart (or open <strong>Question tree</strong> on the right) to change axes.
+            ${N.toLocaleString()} held-out SDSS galaxies across all <strong>${MODELS.length} architectures</strong> and all 37 Galaxy Zoo answers. Click the X or Y axis titles directly on the chart (or open <strong>Question tree</strong> on the right) to change axes.
           </p>
         </div>
         <div id="apModelBar" style="display:flex;gap:5px;flex-wrap:wrap;"></div>

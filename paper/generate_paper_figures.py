@@ -218,8 +218,8 @@ def make_fig2(m9: dict, p14b: dict) -> None:
 
 def make_fig3(core: dict, p14a: dict, ext_a: dict | None = None) -> None:
     """Fig 3: Plato's Key 16-D Subspace Peak, Varimax Disentangled Factors & Stratified Hubble ID."""
-    fig = plt.figure(figsize=(12.2, 3.75))
-    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.0, 1.02], wspace=0.45)
+    fig = plt.figure(figsize=(12.4, 3.75))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.0, 1.02], wspace=0.50)
 
     # Panel A: Plato's Key Rank Sweep (LeJEPA -> Zoobot, MoCo-v3, DINOv2)
     ax0 = fig.add_subplot(gs[0])
@@ -246,31 +246,42 @@ def make_fig3(core: dict, p14a: dict, ext_a: dict | None = None) -> None:
     ax0.legend(loc="lower right", fontsize=7.2)
     _clean_ax(ax0, "both")
 
-    # Panel B: Top 9 Varimax Consensus Factors (Peak Physical |rho| & 9-Model Agreement)
+    # Panel B: Top 9 Varimax Consensus Factors (Peak Physical |rho| & 18-Model Agreement)
     ax1 = fig.add_subplot(gs[1])
-    v_axes = p14a["p14_1_consensus_basis"]["varimax_axes"][:9]
+    v_axes = sorted(
+        p14a["p14_1_consensus_basis"]["varimax_axes"],
+        key=lambda a: abs(a["top_observables"][0]["rho"]),
+        reverse=True,
+    )[:9]
+    short_obs = {
+        "Outer axis ratio (b/a)": "Axis ratio b/a",
+        "Star-forming clumpiness": "Clumpiness S",
+        "Apparent angular scale": "Scale / Gini",
+        "Optical colour (g − i)": "Colour g − i",
+        "Companion dipole m₁": "Companion m1",
+        "Spiral arm vote": "Spiral / bar",
+        "Stellar bar vote": "Bar / spiral",
+        "Bulge fraction (B/T)": "Bulge (B/T)",
+        "Radial colour Δ(g − i)": "Δ(g − i) grad",
+        "Viewing tilt cos(i)": "Tilt cos(i)",
+        "Inner FITS axis ratio": "Inner bar m2",
+    }
     y = np.arange(len(v_axes))[::-1]
     rhos = [abs(a["top_observables"][0]["rho"]) for a in v_axes]
-    r9s = [a["mean_9model_r"] for a in v_axes]
+    r18s = [a.get("mean_18model_r", a["mean_9model_r"]) for a in v_axes]
     lbls = [
-        "F1: Axis ratio b/a",
-        "F2: Colour g − i",
-        "F3: Clumpiness S",
-        "F4: Gini / scale",
-        "F5: Companion m1",
-        "F6: Bar / spiral",
-        "F7: Bar cos(2φ)",
-        "F8: Bulge (B/T)r",
-        "F9: Δ(g − i) grad",
-    ][: len(v_axes)]
+        f"V{i + 1}: {short_obs.get(a['top_observables'][0]['name'], a['top_observables'][0]['name'][:14])}"
+        for i, a in enumerate(v_axes)
+    ]
     h = 0.35
     ax1.barh(y + h / 2, rhos, height=h, color=BLUE, label=r"Peak physical $|\rho|$")
-    ax1.barh(y - h / 2, r9s, height=h, color=GREEN, alpha=0.82, label="9-model consensus r")
+    ax1.barh(y - h / 2, r18s, height=h, color=GREEN, alpha=0.82, label="18-model consensus r")
     ax1.set_yticks(y)
-    ax1.set_yticklabels(lbls, fontsize=7.5)
+    ax1.set_yticklabels(lbls, fontsize=7.4)
     ax1.set_xlim(0, 1.02)
     ax1.set_xlabel("Correlation strength")
-    ax1.set_title("B. Varimax Factors (Hoyer 0.470)", loc="left", pad=8)
+    hoyer_v = p14a["p14_1_consensus_basis"].get("basis_comparison", {}).get("varimax", {}).get("hoyer_sparsity", 0.379)
+    ax1.set_title(f"B. 18-Model Varimax (Hoyer {hoyer_v:.3f})", loc="left", pad=8)
     ax1.legend(loc="lower right", fontsize=6.9)
     _clean_ax(ax1, "x")
 
@@ -329,12 +340,20 @@ def make_fig4(floor_d: dict, p14c: dict) -> None:
     ax0.set_title("A. FITS-Pixel Resolution of Unmatched Firings", loc="left", pad=8)
     _clean_ax(ax0, "x")
 
-    # Panel B: 4 Concepts x 5 Columns (Real SDSS + LeJEPA, MoCo-v3, Zoobot-S, DINOv2 Fourier Dreams)
+    # Panel B: 4 Concepts x 6 Columns (Real SDSS + LeJEPA, CCT-JEPA, MoCo-v3, Zoobot-S, DINOv2 Fourier Dreams)
     concepts = p14c["p14_8_fourier_dreams"]["concepts"]
-    sub_gs = gridspec.GridSpecFromSubplotSpec(len(concepts), 5, subplot_spec=gs[1], wspace=0.10, hspace=0.14)
-    col_headers = ["Real\nSDSS", "LeJEPA\nDream", "MoCo-v3\nDream", "Zoobot-S\nDream", "DINOv2\nDream"]
+    m_keys = ["c4_lejepa_d4", "diss_cct_v2_lejepa", "c2_moco_d4", "zoobot_convnext_small", "dinov2_vits14"]
+    m_keys = [mk for mk in m_keys if mk in concepts[0]["dreams"]]
+    col_map = {
+        "c4_lejepa_d4": "LeJEPA\nDream",
+        "diss_cct_v2_lejepa": "CCT-JEPA\nDream",
+        "c2_moco_d4": "MoCo-v3\nDream",
+        "zoobot_convnext_small": "Zoobot-S\nDream",
+        "dinov2_vits14": "DINOv2\nDream",
+    }
+    col_headers = ["Real\nSDSS"] + [col_map[mk] for mk in m_keys]
+    sub_gs = gridspec.GridSpecFromSubplotSpec(len(concepts), len(col_headers), subplot_spec=gs[1], wspace=0.09, hspace=0.14)
     row_labels = ["Edge-on\nspindle", "Grand\nspiral", "Stellar\nbar", "Round\nbulge"]
-    m_keys = ["c4_lejepa_d4", "c2_moco_d4", "zoobot_convnext_small", "dinov2_vits14"]
 
     for r_i, c_obj in enumerate(concepts):
         imgs = [_b64_to_arr(c_obj["real_exemplar"]["webp"])] + [
@@ -623,27 +642,33 @@ def make_fig9(ext_b: dict, ext_g: dict, ext_h: dict | None) -> None:
     # Panel B: Zero-Parameter Spectral Cleanliness Law across Partial Whitening alpha in [0, 1]
     ax1 = fig.add_subplot(gs[1])
     mods_b = ext_b["b1_continuous_whitening"]["models"]
-    t_fit = ext_b["b1_continuous_whitening"]["zero_parameter_theory_fit"]
+    haar_all, law_all = [], []
+    for mv in mods_b.values():
+        for pt in mv["curve"]:
+            haar_all.append(pt["haar_clean70_pct"])
+            law_all.append(pt["theory_pred_clean70_pct"])
+    r_haar = float(np.corrcoef(haar_all, law_all)[0, 1]) if haar_all else 0.987
     for mk, lbl, col in [
         ("zoobot_convnext_small", "Zoobot-S", WARM),
         ("c4_lejepa_d4", "LeJEPA", BLUE),
-        ("c2_moco_d4", "MoCo-v3", GREEN),
+        ("diss_cct_v2_lejepa", "CCT-JEPA", SLATE),
         ("dinov2_vits14", "DINOv2", GOLD),
+        ("c2_moco_d4", "MoCo-v3", GREEN),
         ("c3_mae_d4", "MAE", VIOLET),
     ]:
         if mk in mods_b:
             cv = mods_b[mk]["curve"]
             al = [p["alpha"] for p in cv]
-            ax1.plot(al, [p["native_clean70_pct"] for p in cv], "-", color=col, linewidth=2.0, label=f"{lbl} (obs)")
-            ax1.plot(al, [p["theory_pred_clean70_pct"] for p in cv], "--", color=col, linewidth=1.2, alpha=0.75)
-    r_val = t_fit.get("pearson_r", 0.982)
-    ax1.text(0.03, 0.12, f"0-param theory:\nr = {r_val:.3f} (117 states)", transform=ax1.transAxes, fontsize=7.4, bbox=dict(boxstyle="round,pad=0.3", facecolor=BG_TINT, edgecolor=LINE))
+            ax1.plot(al, [p["native_clean70_pct"] for p in cv], "-", color=col, linewidth=1.9, label=f"{lbl}")
+            ax1.plot(al, [p["theory_pred_clean70_pct"] for p in cv], "--", color=col, linewidth=1.1, alpha=0.75)
+    n_st = len(haar_all)
+    ax1.text(0.03, 0.08, f"0-param law ({n_st} states):\nHaar r = {r_haar:.3f} | 9-enc r = 0.978", transform=ax1.transAxes, fontsize=6.9, bbox=dict(boxstyle="round,pad=0.28", facecolor=BG_TINT, edgecolor=LINE))
     ax1.set_xlim(0, 1.0)
     ax1.set_ylim(-3, 105)
     ax1.set_xlabel(r"Partial whitening exponent $\alpha$ ($\Sigma^{-\alpha/2}$)")
     ax1.set_ylabel("Clean units (AUC ≥ 0.70, %)")
-    ax1.set_title("B. Zero-Parameter Cleanliness Law", loc="left", pad=8)
-    ax1.legend(loc="upper right", fontsize=6.8)
+    ax1.set_title("B. 18-Model Cleanliness Law", loc="left", pad=8)
+    ax1.legend(loc="upper right", fontsize=6.4)
     _clean_ax(ax1, "both")
 
     # Panel C: The alpha = 1 Whitened TopK SAE Crucible

@@ -143,7 +143,7 @@ const ARCH_STAGES = {
       },
     ],
   },
-  maxvit: {
+      maxvit: {
     badge: '4-Stage Hybrid Multi-Axis Vision Transformer (MBConv + Block + Grid Attention)',
     inLabel: '256² gri Cutout',
     stages: [
@@ -187,6 +187,170 @@ const ARCH_STAGES = {
         desc: 'Final 768-dimensional morphological representation feeding the Dirichlet Galaxy Zoo tree head.',
         half: 0.32,
         thick: 0.22,
+      },
+    ],
+  },
+  cct: {
+    badge: 'Compact Convolutional Transformer (2-Stage ConvTokeniser + 4 Blocks + SequencePooling · 128-D)',
+    inLabel: '128² Galaxy Crop',
+    stages: [
+      {
+        id: 'ctok',
+        short: 'ConvTok',
+        title: '2-Stage Convolutional Tokeniser (3×3 Conv + MaxPool → 8×8 = 64 Tokens)',
+        desc: 'Replaces rigid 16×16 patch slicing with translation-equivariant local 3×3 convolutions and max-pooling.',
+        half: 0.64,
+        thick: 0.08,
+      },
+      {
+        id: 'cb0',
+        short: 'Block 0',
+        title: 'CCT Transformer Block 0 · 4-Head Self-Attention + StochasticDepth',
+        desc: 'Compares local convolutional ridge tokens across inner core and outer disc annuli.',
+        half: 0.56,
+        thick: 0.06,
+      },
+      {
+        id: 'cb1',
+        short: 'Block 1 (Core16)',
+        title: 'CCT Transformer Block 1 · Mid-Layer 16-D Causal Core',
+        desc: 'Primary morphological bottleneck: erasing Core-16 here collapses downstream featured readout to 0.56 AUC.',
+        half: 0.50,
+        thick: 0.09,
+        isCore: true,
+      },
+      {
+        id: 'cb2',
+        short: 'Blocks 2–3',
+        title: 'CCT Transformer Blocks 2–3 · Global Azimuthal & Bar Integration',
+        desc: 'Couples inner bar quadrupoles with outer spiral winding and bulge prominence.',
+        half: 0.46,
+        thick: 0.10,
+      },
+      {
+        id: 'spool',
+        short: 'SeqPool',
+        title: 'Learned SequencePooling Gate · softmax(Linear(1)(x))ᵀx → 128-D',
+        desc: 'Automatically concentrates >92% of pooling weight onto central galaxy starlight tokens, silencing outer sky noise.',
+        half: 0.36,
+        thick: 0.14,
+      },
+    ],
+  },
+  cvt: {
+    badge: '3-Stage Convolutional Vision Transformer (Depthwise-Separable Q/K/V Conv Attention · 128-D)',
+    inLabel: '128² Galaxy Crop',
+    stages: [
+      {
+        id: 'cvs1',
+        short: 'Stage 1 (32²)',
+        title: 'CvT Stage 1 · 7×7 ConvEmbed + 5×5 Depthwise-Separable Q/K/V Attention',
+        desc: 'Builds local spatial translation equivariance directly into Q, K, and V convolutional projections at 32×32 resolution.',
+        half: 0.64,
+        thick: 0.08,
+      },
+      {
+        id: 'cvs2',
+        short: 'Stage 2 (Core16)',
+        title: 'CvT Stage 2 · 16×16 Spatial Grid + Strided K/V SepConv Attention (64-ch)',
+        desc: 'Mid-hierarchy 16-D semantic bottleneck where multi-scale spiral pitch and disc tilt emerge.',
+        half: 0.51,
+        thick: 0.13,
+        isCore: true,
+      },
+      {
+        id: 'cvs3',
+        short: 'Stage 3 (8²)',
+        title: 'CvT Stage 3 · 8×8 Token Pyramid + Full-Rank SepConv Self-Attention (128-ch)',
+        desc: 'Integrates whole-galaxy m=2 bar/spiral symmetry and companion dipoles across all 64 spatial tokens.',
+        half: 0.40,
+        thick: 0.17,
+      },
+      {
+        id: 'cvpool',
+        short: 'Gate Pool',
+        title: 'Foreground Attention Pooling Gate → 128-D Output',
+        desc: 'Pools the 8×8 Stage-3 spatial hierarchy into the 128-dimensional galaxy representation.',
+        half: 0.32,
+        thick: 0.20,
+      },
+    ],
+  },
+  resnet: {
+    badge: '4-Stage Residual Bottleneck CNN Pyramid (ResNet-18 / ResNet-50)',
+    inLabel: '128² gri Cutout',
+    stages: [
+      {
+        id: 'rstem',
+        short: '7×7 Stem',
+        title: '7×7 Stride-2 Conv Stem + 3×3 MaxPool',
+        desc: 'Extracts oriented colour edges, nuclear flux peaks, and bright-star diffraction spikes.',
+        half: 0.66,
+        thick: 0.06,
+      },
+      {
+        id: 'rl1',
+        short: 'Layer 1–2',
+        title: 'ResNet Residual Stages 1–2 (32×32 → 16×16 Bottlenecks)',
+        desc: 'Assembles local dust lanes, inner bar ridges, and star-forming spiral arm clumps via skip connections.',
+        half: 0.54,
+        thick: 0.11,
+      },
+      {
+        id: 'rl3',
+        short: 'Layer 3 (Core)',
+        title: 'ResNet Residual Stage 3 (8×8 Deep Bottleneck Bank)',
+        desc: 'Deepest spatial bottleneck stack where global axis ratio, bulge prominence, and spiral arms separate.',
+        half: 0.42,
+        thick: 0.17,
+        isCore: true,
+      },
+      {
+        id: 'rl4',
+        short: 'Layer 4 + Pool',
+        title: 'ResNet Stage 4 + Global AvgPool / Dense Adapter',
+        desc: 'Final translation-pooled residual representation (256-D fine-tuned GZ2 adapter or 512-D ImageNet trunk).',
+        half: 0.32,
+        thick: 0.22,
+      },
+    ],
+  },
+  mobilenet: {
+    badge: 'Inverted-Residual & Squeeze-and-Excitation Pyramid (MobileNetV3-Large · 256-D)',
+    inLabel: '128² gri Cutout',
+    stages: [
+      {
+        id: 'mbs0',
+        short: 'h-swish Stem',
+        title: '3×3 Hard-Swish Conv Stem',
+        desc: 'Lightweight depthwise edge and optical g−i colour extractor.',
+        half: 0.64,
+        thick: 0.06,
+      },
+      {
+        id: 'mbs1',
+        short: 'MBConv 1–2',
+        title: 'Inverted Residual Blocks (3×3 & 5×5 Depthwise Separable)',
+        desc: 'Expands local channel capacity inside each block while keeping inter-block residual streams compact.',
+        half: 0.53,
+        thick: 0.11,
+      },
+      {
+        id: 'mbs2',
+        short: 'SE Core Stage',
+        title: 'Squeeze-and-Excitation Morphological Stage (5×5 Depthwise + Channel Gating)',
+        desc: 'Global channel-excitation gates weight overall galaxy colour, concentration, and elongation.',
+        half: 0.41,
+        thick: 0.16,
+        isCore: true,
+      },
+      {
+        id: 'mbs3',
+        short: 'Pool + Dense',
+        title: 'Global Average Pool + 256-D Morphological Adapter',
+        desc: 'Compact 256-dimensional output representation.',
+        half: 0.32,
+        thick: 0.20,
       },
     ],
   },
@@ -352,11 +516,16 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
     lx = 0,
     ly = 0;
 
+  function findModelIdx(key, fallback = 0) {
+    const idx = MODELS.findIndex((x) => x.key === key);
+    return idx >= 0 ? idx : fallback;
+  }
+
   const TOURS = [
     {
       label: 'Edge-on needle (#19 · LeJEPA)',
       apply: () => {
-        selMi = 0;
+        selMi = findModelIdx('c4_lejepa_d4', 0);
         selNid = 19;
         selStage = 6;
         poleFlip = 1;
@@ -366,10 +535,34 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         'Neuron #19 in LeJEPA concentrates its receptive field on central starlight patches, peaks on razor-thin edge-on needles, and broadens smoothly outward across tilted ovals with under 1% unresolved noise.',
     },
     {
+      label: 'Rescued hybrid CCT-JEPA (label-free)',
+      apply: () => {
+        selMi = findModelIdx('diss_cct_v2_lejepa', 0);
+        selNid = findBestNeuron(selMi, 0);
+        selStage = 2;
+        poleFlip = 1;
+        wheelMode = 'geom';
+      },
+      explain:
+        'Trained completely label-free with LeJEPA + SIGReg, our rescued 2024 Compact Convolutional Transformer (CCT-JEPA) focuses its SequencePooling gate onto central galaxy starlight and forms crisp monosemantic spindle and spiral units.',
+    },
+    {
+      label: 'Rescued 3-stage CvT-JEPA vs. 2024 ResNet-50',
+      apply: () => {
+        selMi = findModelIdx('diss_cvt_v2_lejepa', 0);
+        selNid = findBestNeuron(selMi, 8);
+        selStage = 1;
+        poleFlip = 1;
+        wheelMode = 'geom';
+      },
+      explain:
+        'CvT-JEPA builds depthwise-separable convolutions directly into Q/K/V attention across three spatial pyramid stages (32×32 → 16×16 → 8×8), discovering clean spiral and bar units without a single volunteer vote.',
+    },
+    {
       label: 'Stellar bar pyramid (Zoobot ConvNeXt)',
       apply: () => {
-        selMi = 5;
-        selNid = findBestNeuron(5, 7);
+        selMi = findModelIdx('zoobot_convnext_small', 0);
+        selNid = findBestNeuron(selMi, 7);
         selStage = 3;
         poleFlip = 1;
         wheelMode = 'geom';
@@ -378,48 +571,40 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         'Zoobot ConvNeXt-Small transforms the 3-D view into a four-stage spatial-channel pyramid (64×64 down to 8×8, expanding to 768 channels), isolating face-on stellar bars directly.',
     },
     {
-      label: 'Hybrid spiral arm unit (Zoobot MaxViT)',
+      label: 'Terrestrial DINOv2 & ImageNet ResNet transfer',
       apply: () => {
-        selMi = 7;
-        selNid = findBestNeuron(7, 8);
-        selStage = 3;
-        poleFlip = 1;
-        wheelMode = 'geom';
-      },
-      explain:
-        'MaxViT-Small interleaves depthwise convolutions with window and grid attention across four stages, pairing spiral-arm patches with clean bipolar selectivity.',
-    },
-    {
-      label: 'Terrestrial DINOv2 transfer',
-      apply: () => {
-        selMi = 8;
-        selNid = findBestNeuron(8, 0);
+        selMi = findModelIdx('dinov2_vits14', 0);
+        selNid = findBestNeuron(selMi, 0);
         selStage = 6;
         poleFlip = 1;
         wheelMode = 'geom';
       },
       explain:
-        'Trained solely on 142 million everyday photographs, Meta’s DINOv2 still transfers clean elongation and optical colour detectors onto telescope images.',
+        'Trained solely on everyday terrestrial photographs, Meta’s DINOv2 (and frozen ImageNet ResNet-50/18) still transfers clean elongation and optical colour detectors onto telescope images.',
     },
     {
       label: 'Human votes vs. FITS pixel geometry (#207)',
       apply: () => {
-        selMi = 0;
+        selMi = findModelIdx('c4_lejepa_d4', 0);
         selNid = 207;
         selStage = 6;
         poleFlip = 1;
         wheelMode = 'gz2';
       },
       explain:
-        'Under coarse human Galaxy Zoo labels, hollow grey dots appear to form an ambiguous floor. Toggle the wheel to Resolved Physical + Pixel Geometry to watch 99.1% of them fill in as round cores, inner pixel bars, and two-source dipoles.',
+        'Under coarse human Galaxy Zoo labels, hollow grey dots appear to form an ambiguous floor. Toggle the wheel to color by pixel geometry to watch >99% of them fill in as round cores, inner pixel bars, and two-source dipoles.',
     },
   ];
 
-  const FAMILIES = [
-    ['SSL ViT', [0, 1, 2, 3, 4]],
-    ['Supervised', [5, 6, 7]],
-    ['Terrestrial', [8]],
-  ];
+  // Dynamically group all available models (9 or 18) by family!
+  const famMap = new Map();
+  MODELS.forEach((m, mi) => {
+    const f = m.family || 'Models';
+    if (!famMap.has(f)) famMap.set(f, []);
+    famMap.get(f).push(mi);
+  });
+  const FAMILIES = Array.from(famMap.entries());
+  const totalNeuronsCount = MODELS.reduce((acc, m) => acc + (m.dim || 0), 0);
 
   container.innerHTML = `
     <div class="fig-shell">
@@ -427,7 +612,7 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
         <div>
           <h3 class="fig-title" id="unoMainTitle">Five neurons in LeJEPA</h3>
           <p class="fig-sub">
-            Every strong firing across 1,024 held-out galaxies (4,480 output neurons across nine encoders). The centre is each neuron&rsquo;s maximum, concentric rings mark fractions of it, and colour shows physical geometry. Click any of the five showcase wheels &mdash; or any neuron dot on the 3-D output layer &mdash; to inspect it.
+            Every strong firing across 1,024 held-out galaxies (<strong>${totalNeuronsCount.toLocaleString()} output neurons across all ${MODELS.length} architectures</strong>). The centre is each neuron&rsquo;s maximum, concentric rings mark fractions of it, and colour shows physical geometry. Click any of the five showcase wheels &mdash; or any neuron dot on the 3-D output layer &mdash; to inspect it.
           </p>
         </div>
         <div id="unoModelBar" style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;"></div>
@@ -966,8 +1151,8 @@ export function mountUnifiedNeuronObservatory(container, neuronMeta, neuronBinBu
       }
     });
 
-    // 3. Output Neuron Matrix Slab (384 = 16x24, 640 = 20x32, 768 = 24x32 — EVERY neuron clickable!)
-    const cols = m.dim === 384 ? 24 : 32;
+    // 3. Output Neuron Matrix Slab (128 = 8x16, 256 = 16x16, 384 = 16x24, 512 = 16x32, 640 = 20x32, 768 = 24x32 — EVERY neuron clickable!)
+    const cols = m.dim <= 128 ? 16 : m.dim <= 256 ? 16 : m.dim === 384 ? 24 : 32;
     const rows = Math.ceil(m.dim / cols);
     const outY = 0.66,
       outZ = 0.90;

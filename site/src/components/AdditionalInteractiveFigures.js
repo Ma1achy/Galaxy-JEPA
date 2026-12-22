@@ -270,6 +270,19 @@ export function mountCapacityAndLadder(container, coreData) {
 
   let activeTab = 'law';
   let qFilter = '';
+  let cmpModel = coreData.ladder_rows?.[0]?.models?.diss_cct_v2_lejepa ? 'diss_cct_v2_lejepa' : 'c2_moco_d4';
+  const cmpOptions = [
+    ['diss_cct_v2_lejepa', 'CCT-JEPA (Rescued SSL)'],
+    ['diss_cvt_v2_lejepa', 'CvT-JEPA (Rescued SSL)'],
+    ['zoobot_convnext_small', 'Zoobot ConvNeXt-S (Sup)'],
+    ['diss_resnet50_v1_sup', 'ResNet-50 (2024 Diss Sup)'],
+    ['diss_cct_v1_sup', 'CCT (2024 Diss Sup)'],
+    ['diss_cvt_v1_sup', 'CvT (2024 Diss Sup)'],
+    ['diss_vit_v1_sup', 'Diss-ViT (Flatten Sup)'],
+    ['dinov2_vits14', 'DINOv2 ViT-S/14'],
+    ['c2_moco_d4', 'MoCo-v3'],
+    ['c1_ijepa_d4', 'I-JEPA'],
+  ].filter(([mk]) => Boolean(coreData.ladder_rows?.[0]?.models?.[mk]));
 
   container.innerHTML = `
     <div class="fig-shell">
@@ -377,27 +390,36 @@ export function mountCapacityAndLadder(container, coreData) {
     });
     panes.ladder.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <span style="font-size:12px;color:var(--muted);">Comparing frozen linear probe ROC AUC across all 37 answers</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
+          <span>Compare against LeJEPA &amp; MAE:</span>
+          <select id="clCmpSel" class="chip" style="font-size:11.6px;padding:4px 24px 4px 9px;">
+            ${cmpOptions.map(([mk, mlbl]) => `<option value="${mk}" ${mk === cmpModel ? 'selected' : ''}>${mlbl}</option>`).join('')}
+          </select>
+        </div>
         <input id="clSearch" type="text" value="${qFilter}" placeholder="Filter tasks (bar, spiral, ring, bulge…)" style="font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);width:230px;" />
       </div>
       <div style="max-height:340px;overflow-y:auto;border-top:1px solid var(--line);">
         ${rows
           .map((r) => {
             const le = r.models.c4_lejepa_d4;
-            const mo = r.models.c2_moco_d4;
+            const cm = r.models[cmpModel] || r.models.c2_moco_d4;
             const ma = r.models.c3_mae_d4;
+            const cmpShort = (cmpOptions.find((x) => x[0] === cmpModel)?.[1] || 'MoCo').split(' ')[0];
             const human = HUMAN_GZ_NAMES[r.feature] || r.feature.replace(/_/g, ' ');
             const leW = Math.max(4, ((le.auc - 0.5) / 0.5) * 100);
+            const cmW = Math.max(4, ((cm.auc - 0.5) / 0.5) * 100);
             const maW = Math.max(4, ((ma.auc - 0.5) / 0.5) * 100);
-            return `<div style="display:grid;grid-template-columns:1.5fr 1.2fr 0.9fr;gap:12px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:12px;align-items:center;">
+            return `<div style="display:grid;grid-template-columns:1.45fr 1.15fr 1.05fr;gap:12px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:12px;align-items:center;">
               <strong style="color:var(--ink);font-weight:500;">${human}</strong>
               <div style="display:flex;flex-direction:column;gap:3px;">
                 <div style="height:5px;background:var(--line);border-radius:3px;overflow:hidden;"><div style="width:${leW.toFixed(1)}%;height:100%;background:#1e4d7b;"></div></div>
+                <div style="height:4.5px;background:var(--line);border-radius:3px;overflow:hidden;"><div style="width:${cmW.toFixed(1)}%;height:100%;background:#186a46;"></div></div>
                 <div style="height:4px;background:var(--line);border-radius:3px;overflow:hidden;"><div style="width:${maW.toFixed(1)}%;height:100%;background:#8b5fbf;opacity:0.75;"></div></div>
               </div>
-              <div style="font-family:var(--mono);font-size:11px;text-align:right;">
-                <span style="color:#1e4d7b;font-weight:600;">${le.auc.toFixed(3)}</span>
-                <span style="color:var(--muted);"> &middot; MoCo ${mo.auc.toFixed(2)} &middot; MAE ${ma.auc.toFixed(2)}</span>
+              <div style="font-family:var(--mono);font-size:10.8px;text-align:right;white-space:nowrap;">
+                <span style="color:#1e4d7b;font-weight:600;">Le ${le.auc.toFixed(2)}</span>
+                <span style="color:#186a46;font-weight:600;"> &middot; ${cmpShort} ${cm.auc.toFixed(2)}</span>
+                <span style="color:var(--muted);"> &middot; MAE ${ma.auc.toFixed(2)}</span>
               </div>
             </div>`;
           })
@@ -406,6 +428,10 @@ export function mountCapacityAndLadder(container, coreData) {
     `;
     panes.ladder.querySelector('#clSearch').addEventListener('input', (e) => {
       qFilter = e.target.value.toLowerCase();
+      renderLadder();
+    });
+    panes.ladder.querySelector('#clCmpSel')?.addEventListener('change', (e) => {
+      cmpModel = e.target.value;
       renderLadder();
     });
   }
@@ -430,11 +456,15 @@ export function mountDecalsReferee(container, coreData) {
     ['spiral', 'Spiral arms'],
   ];
   const models = [
-    ['c4_lejepa_d4', 'LeJEPA', '#1e4d7b'],
+    ['c4_lejepa_d4', 'LeJEPA (ViT-S/16)', '#1e4d7b'],
+    ['diss_cct_v2_lejepa', 'CCT-JEPA (Rescued SSL)', '#0f766e'],
+    ['diss_cvt_v2_lejepa', 'CvT-JEPA (Rescued SSL)', '#0369a1'],
     ['c2_moco_d4', 'MoCo-v3', '#186a46'],
+    ['diss_resnet50_v1_sup', 'ResNet-50 (2024 Diss Sup)', '#b45309'],
+    ['diss_cct_v1_sup', 'CCT (2024 Diss Sup)', '#9333ea'],
     ['c1_ijepa_d4', 'I-JEPA', '#c86d3b'],
     ['c3_mae_d4', 'MAE', '#8b5fbf'],
-  ];
+  ].filter(([mk]) => Boolean(encs[mk]));
   let selTask = 'edge_on';
 
   container.innerHTML = `
