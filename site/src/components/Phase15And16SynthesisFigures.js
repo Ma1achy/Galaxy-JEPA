@@ -32,9 +32,9 @@ export function mountPrologueDissertationExplorer(container, p17) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">The 2024 dissertation post-mortem: Keras tutorial wiring traps, the 0.5-binarised vote ceiling &amp; the 18-architecture pool</h3>
+          <h3 class="fig-title">The 2024 dissertation post-mortem: the Keras tutorial bug, the 0.5-vote trap &amp; all 18 models</h3>
           <p class="fig-sub">
-            Replicating my May 2024 undergraduate dissertation code (<code>Diss-ViT</code>, <code>CCT</code>, <code>CvT</code>, <code>ResNet-50</code>, <code>MobileNetV3</code>) in PyTorch on canonical SDSS FITS stamps &mdash; separating my first-attempt Keras wiring bugs from the real volunteer-label zero-collapse ceiling, and assembling the unified 18-architecture cohort tested across Chapters 1&ndash;11.
+            Rebuilding my 2024 undergraduate dissertation models (<code>Diss-ViT</code>, <code>CCT</code>, <code>CvT</code>, <code>ResNet-50</code>, <code>MobileNetV3</code>) in PyTorch &mdash; separating my first-attempt Keras wiring bugs from the real 0.5-thresholded vote collapse, and assembling the 18-architecture pool tested throughout Chapters 1&ndash;11.
           </p>
         </div>
         <div class="seg-group">
@@ -583,15 +583,15 @@ export function mountPhase15ParityAndSymmetryExplorer(container, p15a, p15c, p15
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Confirmatory 20-regime Fisher-vs-neural parity, 6-group symmetry ladder &amp; exact Procrustes tail-gain proof</h3>
+          <h3 class="fig-title">Testing the physical prediction across 20 camera settings &amp; 6 training symmetry rules</h3>
           <p class="fig-sub">
-            Testing physical dimensionality predictions across 20 observational configurations (varying PSF, noise, bands, and pixel resolution), six controlled training symmetry groups (<em>G</em> &isin; {{<em>e</em>}, <em>C</em><sub>4</sub>, <em>D</em><sub>4</sub>, <em>SO</em>(2), <em>O</em>(2), <em>O</em>(2)-Equiv}), and the 2&times;2 Haufe tail-weight mechanism behind Plato's Key.
+            Varying telescope blur, noise, colour bands, and pixel resolution across 20 camera regimes, training six identical circular-aperture models under different rotation/flip rules, and proving why trimming quiet tail axes makes Plato&rsquo;s Key work.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn ${tab === 'parity20' ? 'active' : ''}" data-p15t="parity20">20-regime Fisher parity (<em>y = x</em>)</button>
-          <button class="seg-btn ${tab === 'sym6' ? 'active' : ''}" data-p15t="sym6">6-group symmetry quotient ladder</button>
-          <button class="seg-btn ${tab === 'haufe_proof' ? 'active' : ''}" data-p15t="haufe_proof">Procrustes 2&times;2 proof &amp; matched dims</button>
+          <button class="seg-btn ${tab === 'parity20' ? 'active' : ''}" data-p15t="parity20">20 camera settings (physics vs. NN)</button>
+          <button class="seg-btn ${tab === 'sym6' ? 'active' : ''}" data-p15t="sym6">6 training symmetry rules</button>
+          <button class="seg-btn ${tab === 'haufe_proof' ? 'active' : ''}" data-p15t="haufe_proof">2&times;2 Plato&rsquo;s Key proof</button>
         </div>
       </div>
 
@@ -852,15 +852,15 @@ export function mountUniversalStateSpaceExplorer(container, p16a, p16b) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">The effective theory of galactic morphology: kiloparsec coarse-graining, paired SDSS&ndash;DECaLS posteriors &amp; IllustrisTNG dynamics</h3>
+          <h3 class="fig-title">Present-day balance vs. future evolution: kiloparsec smoothing, paired telescopes &amp; IllustrisTNG</h3>
           <p class="fig-sub">
-            Testing strict scale-free universality (<em>H</em><sub>1</sub>) against scale-dependent effective morphology <em>d</em><sup>&ast;</sup>(&ell;, &epsilon;) (<em>H</em><sub>3</sub>) and the hybrid effective-quotient law (<em>H</em><sub>5</sub>) via Schur-marginalised Fisher matrices, physical kpc smoothing, Bayesian cross-survey posteriors, nonlinear residual conditioning, and IllustrisTNG SubLink merger trees.
+            Comparing nearby galaxies smoothed to fixed kiloparsec scales, paired 2.5-m SDSS and 4.0-m Blanco uncertainties on the same galaxies, finer details in <code>PCs 17&ndash;64</code>, and billion-year galaxy evolution in IllustrisTNG merger trees.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p16t="coarse_kpc">kpc coarse-graining &amp; Schur Fisher</button>
-          <button class="seg-btn" data-p16t="multisurvey">Paired SDSS&ndash;DECaLS posteriors</button>
-          <button class="seg-btn" data-p16t="tng_res">IllustrisTNG dynamics &amp; <em>H</em><sub>1</sub>&ndash;<em>H</em><sub>5</sub></button>
+          <button class="seg-btn active" data-p16t="coarse_kpc">Kiloparsec smoothing</button>
+          <button class="seg-btn" data-p16t="multisurvey">Paired SDSS&ndash;DECaLS error bars</button>
+          <button class="seg-btn" data-p16t="tng_res">IllustrisTNG evolution &amp; residuals</button>
         </div>
       </div>
 
@@ -1143,14 +1143,14 @@ export function mountExternalCleanlinessAndCounterexample(container, p15a, p15b)
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Out-of-astronomy validation (CIFAR-100 &amp; GPT-2 124M), the identical-covariance counterexample &amp; &Sigma;-metric SAE control</h3>
+          <h3 class="fig-title">Testing the cleanliness law outside astronomy: CIFAR-100 photos &amp; GPT-2 (124M) language neurons</h3>
           <p class="fig-sub">
-            Testing the explicit closed-form spectral-semantic cleanliness equation outside astronomy on natural photographs and pretrained language-model neurons &mdash; proving covariance alone is insufficient without variance-semantic alignment and testing &Sigma;-weighted loss on whitened TopK SAEs.
+            Verifying our zero-parameter neuron cleanliness formula on everyday photo models and <code>GPT-2</code> Layer-9 neurons &mdash; alongside two controls proving you need both concentrated variance and concepts aligned with that variance.
           </p>
         </div>
         <div class="seg-group">
           <button class="seg-btn active" data-p15bt="external">CIFAR-100 &amp; GPT-2 (124M) whitening</button>
-          <button class="seg-btn" data-p15bt="counter">Identical-&Sigma; counterexample &amp; &Sigma;-SAE</button>
+          <button class="seg-btn" data-p15bt="counter">Same-spectrum &amp; &Sigma;-SAE controls</button>
         </div>
       </div>
 
@@ -1228,7 +1228,7 @@ export function mountExternalCleanlinessAndCounterexample(container, p15a, p15b)
         <span><strong style="color:var(--emerald);">&mdash;</strong> Haar-random orthogonal basis</span>
         <span><strong style="color:var(--warm);">--</strong> Zero-parameter spectral-semantic law</span>
       </div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"></svg>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
     `;
 
     panes.external.querySelectorAll('.p15b-mchip').forEach((b) =>
@@ -1312,8 +1312,8 @@ export function mountCh7FrankensteinParadoxCard(container, p15a) {
     <div class="concept-card">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">Resolving the Frankenstein Paradox &middot; Single-Block <em>J</em><sub>&Delta;</sub> vs. Multi-Block Integrated Flow &Delta;<sub>5&rarr;11</sub></div>
-          <h4 class="concept-title">How can LeJEPA and MoCo-v3 stitch zero-shot at 98.8% accuracy when their single-block residual Jacobians <em>J</em><sub>&Delta;</sub> have ~0.05 cosine?</h4>
+          <div class="concept-kicker">Why Frankenstein Stitching Works &middot; Single-Layer Steps vs. 6-Layer Journey</div>
+          <h4 class="concept-title">Why two networks with completely different single-layer updates (~0.05 cosine) still stitch together cleanly at 98.8% accuracy</h4>
         </div>
       </div>
       <div class="ap-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;">
@@ -1351,8 +1351,8 @@ export function mountCh8FundamentalPlaneCard(container, p15a) {
     <div class="concept-card">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">Classical Astrophysical Scaling Law &middot; Djorgovski &amp; Davis (1987) / Dressler et al. (1987)</div>
-          <h4 class="concept-title">Recovering the Elliptical Fundamental Plane log <em>R<sub>e</sub></em> [kpc] from uncalibrated Core-16 image geometry + redshift (zero spectrum)</h4>
+          <div class="concept-kicker">Landmark Astrophysical Scaling Law &middot; Djorgovski &amp; Davis (1987) / Dressler et al. (1987)</div>
+          <h4 class="concept-title">Beating the two-variable spectroscopic Fundamental Plane on physical galaxy radius (<em>R</em>&sup2; = 0.960 vs. 0.917) using zero spectra</h4>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;" class="ap-grid">
@@ -1399,7 +1399,7 @@ export function mountSpatialFunnelAndCapacityExplorer(container, p15e) {
     },
     {
       name: '5. Narrow 2D-RoPE → 16-D',
-      detail: '4 narrow 16-channel 2D-RoPE relational attention blocks + flux-weighted pooling → 16-D shared morphological representation (~52K params, 415× smaller).',
+      detail: '4 narrow 16-channel 2D-RoPE relational attention blocks + flux-weighted pooling → 16-D shared morphological representation (60.6K params, 356× smaller).',
     },
   ];
 
@@ -1407,16 +1407,16 @@ export function mountSpatialFunnelAndCapacityExplorer(container, p15e) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Separating architectural capacity from data exposure &amp; the 52K-parameter <code>64&times;16</code> Spatial-Semantic Funnel</h3>
+          <h3 class="fig-title">Fair-fight equal-data benchmark: 70.9K narrow ViT matches 1.58M wide ViT &mdash; plus the 60.6K <code>64&times;16</code> Funnel</h3>
           <p class="fig-sub">
-            Controlling for training exposure via a matched-data wide ViT (<em>D</em> = 160, 1,600 stamps), resolving the <em>D</em> = 8 vs. Strict <em>D</em> = 16 hyperparameter anomaly, and testing wide local feature extraction followed by narrow 16-channel relational attention.
+            Training narrow transformers and our 60.6K-parameter <code>Spatial-Semantic Funnel</code> alongside a 1.58M-parameter wide control on the exact same 1,600-galaxy subset &mdash; separating network width from training corpus size.
           </p>
         </div>
       </div>
 
       <div class="stage-panel">
         <div style="font-size:11.6px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:8px;">
-          Interactive Architecture Schematic &middot; Click any stage of the 52K-parameter Spatial-Semantic Funnel
+          Interactive Architecture Schematic &middot; Click any stage of the 60.6K-parameter Spatial-Semantic Funnel
         </div>
         <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:8px;margin-bottom:10px;" class="ap-grid">
           ${stages
@@ -1773,16 +1773,16 @@ export function mountGlobalAndSurveyUniversalityStudio(container, p18) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Global Macroscopic &amp; Survey Universality: RG fibre-bundle flow, 8.2-m Subaru HSC &amp; HST, UV&ndash;IR windows, Cosmic Noon &amp; <code>RG-JEPA</code></h3>
+          <h3 class="fig-title">Universal 16-D body plans across 8.2-m Subaru, Hubble, Space UV, and 10.5 billion years of cosmic time</h3>
           <p class="fig-sub">
-            Testing whether higher spatial resolution, different electromagnetic windows, and earlier cosmic epochs scramble the global galaxy state space &mdash; or factor cleanly into one universal global base manifold &#x1D49D;<sub>global</sub> bundled with a scale- and wavelength-specific local fibre &#x1D4A1;<sub>local</sub>(&ell;).
+            Testing our two-layer picture directly: upgrading to sharper telescopes adds extra dimensions on top for sub-kiloparsec star-forming clumps while leaving the 16-D big-picture map unchanged &mdash; across ultraviolet, infrared, and early-universe simulations.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-p18t="rg_fibre">1. RG Flow (&#x1D49D;<sub>global</sub> &oplus; &#x1D4A1;<sub>local</sub>)</button>
-          <button class="seg-btn" data-p18t="hsc_hst">2. 2.5m &rarr; 8.2m Subaru HSC &amp; HST</button>
-          <button class="seg-btn" data-p18t="uv_ir_epoch">3. UV&ndash;IR &amp; Cosmic Noon (z=0&rarr;2)</button>
-          <button class="seg-btn" data-p18t="rg_jepa">4. Physical-Scale RG-JEPA</button>
+          <button class="seg-btn active" data-p18t="rg_fibre">1. Smoothing Out Clumps</button>
+          <button class="seg-btn" data-p18t="hsc_hst">2. 8.2-m Subaru &amp; Hubble</button>
+          <button class="seg-btn" data-p18t="uv_ir_epoch">3. Space UV &amp; Cosmic Noon</button>
+          <button class="seg-btn" data-p18t="rg_jepa">4. Cross-Blur RG-JEPA</button>
         </div>
       </div>
 

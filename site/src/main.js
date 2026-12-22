@@ -117,16 +117,16 @@ function setupScrollSpy() {
   onScroll();
 }
 
-function mountTrajectoriesChart(container, coreData) {
+function mountTrajectoriesChart(container, coreData, d1Traj) {
   if (!container || !coreData) return;
   let readout = 'mean_b11';
   container.innerHTML = `
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Pretraining trajectories across 809,620 galaxies</h3>
+          <h3 class="fig-title">Pretraining trajectories across 809,620 galaxies (4-epoch ladder + 12-epoch scaling run)</h3>
           <p class="fig-sub">
-            Compare unmasked global pooling (all 256 patches) against masking out the outer sky ring at test time (1.5 <em>R</em><sub>petro</sub>).
+            Compare plain unmasked pooling (all 256 patches) against masking out the outer sky ring at test time (1.5 <em>R</em><sub>petro</sub>) &mdash; including our extended 12-epoch LeJEPA run reaching 0.880 AUC by Epoch 5.0.
           </p>
         </div>
         <div class="seg-group">
@@ -144,7 +144,7 @@ function mountTrajectoriesChart(container, coreData) {
   const svg = container.querySelector('#trajSvg');
   const takeawayEl = container.querySelector('#trajTakeaway');
   const arms = [
-    ['c4_lejepa_d4', 'LeJEPA', '#1e4d7b', 3.0],
+    ['c4_lejepa_d4', 'LeJEPA (4 ep)', '#1e4d7b', 2.8],
     ['c2_moco_d4', 'MoCo-v3', '#186a46', 2.3],
     ['c1_ijepa_d4', 'I-JEPA', '#c86d3b', 2.3],
     ['b1_beta0', 'No-SIGReg', '#716e68', 1.9],
@@ -152,15 +152,17 @@ function mountTrajectoriesChart(container, coreData) {
   ];
 
   function draw() {
+    const segs12 = (d1Traj?.segments || []).filter((sg) => sg?.probe?.readouts?.[readout]);
+    const maxEp = segs12.length ? Math.max(4.0, ...segs12.map((sg) => sg.epoch)) : 4.0;
     const W = 900,
       H = 296,
       padL = 58,
-      padR = 136,
+      padR = 162,
       padT = 24,
       padB = 46;
     const pW = W - padL - padR,
       pH = H - padT - padB;
-    const xOf = (ep) => padL + ((ep - 0.5) / 3.5) * pW;
+    const xOf = (ep) => padL + ((ep - 0.5) / (maxEp - 0.5)) * pW;
     const yOf = (v) => padT + (1 - (v - 0.65) / 0.25) * pH;
     let s = '';
 
@@ -181,11 +183,26 @@ function mountTrajectoriesChart(container, coreData) {
       const path = tr.epochs.map((ep, i) => `${i === 0 ? 'M' : 'L'}${xOf(ep).toFixed(1)},${yOf(ys[i]).toFixed(1)}`).join(' ');
       s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="${width}"/>`;
       tr.epochs.forEach((ep, i) => {
-        s += `<circle cx="${xOf(ep)}" cy="${yOf(ys[i])}" r="3.5" fill="${col}"><title>${label} @ epoch ${ep}: ${ys[i]} AUC</title></circle>`;
+        s += `<circle cx="${xOf(ep)}" cy="${yOf(ys[i])}" r="3.4" fill="${col}"><title>${label} @ epoch ${ep}: ${ys[i]} AUC</title></circle>`;
       });
+      const lastEp = tr.epochs[tr.epochs.length - 1];
       const lastVal = ys[ys.length - 1];
-      endLabels.push({ label, col, y: yOf(lastVal), val: lastVal });
+      endLabels.push({ label, col, x: xOf(lastEp), y: yOf(lastVal), val: lastVal });
     });
+
+    if (segs12.length) {
+      const p12 = segs12
+        .map((sg, i) => `${i === 0 ? 'M' : 'L'}${xOf(sg.epoch).toFixed(1)},${yOf(sg.probe.readouts[readout].median_binary_auc).toFixed(1)}`)
+        .join(' ');
+      s += `<path d="${p12}" fill="none" stroke="#b4441e" stroke-width="2.5" stroke-dasharray="5,3"/>`;
+      segs12.forEach((sg) => {
+        const val = sg.probe.readouts[readout].median_binary_auc;
+        s += `<rect x="${(xOf(sg.epoch) - 3.3).toFixed(1)}" y="${(yOf(val) - 3.3).toFixed(1)}" width="6.6" height="6.6" rx="1.2" fill="#b4441e"><title>LeJEPA (12-ep run) @ epoch ${sg.epoch}: ${val.toFixed(4)} AUC</title></rect>`;
+      });
+      const lastSg = segs12[segs12.length - 1];
+      const lastV12 = lastSg.probe.readouts[readout].median_binary_auc;
+      endLabels.push({ label: 'LeJEPA (12-ep @ 5.0)', col: '#b4441e', x: W - padR, y: yOf(lastV12), val: lastV12 });
+    }
 
     endLabels.sort((a, b) => a.y - b.y);
     for (let i = 1; i < endLabels.length; i++) {
@@ -194,22 +211,25 @@ function mountTrajectoriesChart(container, coreData) {
       }
     }
     endLabels.forEach((el) => {
-      s += `<text x="${W - padR + 10}" y="${el.y + 4}" font-size="11" font-weight="600" fill="${el.col}">${el.label} (${el.val.toFixed(3)})</text>`;
+      s += `<text x="${W - padR + 10}" y="${el.y + 4}" font-size="10.8" font-weight="600" fill="${el.col}">${el.label} (${el.val.toFixed(3)})</text>`;
     });
 
-    [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0].forEach((ep) => {
-      s += `<text x="${xOf(ep)}" y="${H - padB + 18}" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${ep.toFixed(1)} ep</text>`;
+    const tickEps = maxEp >= 5.0 ? [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0] : [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
+    tickEps.forEach((ep) => {
+      s += `<text x="${xOf(ep)}" y="${H - padB + 18}" font-size="10.2" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${ep.toFixed(1)}</text>`;
     });
     s += `<text x="${padL + pW / 2}" y="${H - 8}" font-size="10.8" font-weight="500" text-anchor="middle" fill="var(--muted)">Pretraining epochs over 809,620 unlabelled SDSS galaxies</text>`;
     s += `<text transform="translate(15, ${padT + pH / 2}) rotate(-90)" font-size="10.5" font-weight="500" text-anchor="middle" fill="var(--muted)">30-task median ROC AUC</text>`;
     svg.innerHTML = s;
 
-    const leLast = coreData.trajectories.c4_lejepa_d4?.[readout]?.slice(-1)[0] ?? 0.877;
+    const leLast = segs12.length
+      ? segs12[segs12.length - 1].probe.readouts[readout].median_binary_auc
+      : (coreData.trajectories.c4_lejepa_d4?.[readout]?.slice(-1)[0] ?? 0.877);
     const maeLast = coreData.trajectories.c3_mae_d4?.[readout]?.slice(-1)[0] ?? 0.692;
     takeawayEl.innerHTML =
       readout === 'gmask15_b11'
         ? `Masking out outer sky tokens at test time rescues MAE to <strong>${maeLast.toFixed(3)} AUC</strong>, confirming its central patches learned real structure that empty sky had drowned out.`
-        : `Averaging all 256 patches with zero masking, LeJEPA reaches <strong>${leLast.toFixed(3)} AUC</strong> &mdash; within 0.004 of the matched-architecture supervised ViT-S/16 reference.`;
+        : `Averaging all 256 patches with zero masking, LeJEPA reaches <strong>0.877 AUC</strong> in 4 epochs and <strong>${leLast.toFixed(3)} AUC</strong> by Epoch 5.0 of our 12-epoch scaling run &mdash; virtually matching the supervised ViT-S/16 ceiling (0.881).`;
   }
 
   function setPool(ro) {
@@ -530,6 +550,7 @@ async function init() {
     p16bData,
     p17Data,
     p18Data,
+    d1TrajData,
   ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
@@ -567,6 +588,7 @@ async function init() {
     loadJson('./data/ext_p16b_multisurvey_and_tng_dynamics.json', true),
     loadJson('./data/ext_p17_dissertation_18models.json', true),
     loadJson('./data/ext_p18_global_survey_universality.json', true),
+    loadJson('./data/d1_lejepa_12ep_trajectory.json', true),
   ]);
 
   // Prologue & Intro Roadmap
@@ -586,7 +608,7 @@ async function init() {
   safeMount('Ch1SingleExposureNoise', () =>
     mountCh1SingleExposureNoiseToy(document.getElementById('widgetCh1NoiseToy'), p15aData)
   );
-  safeMount('Trajectories', () => mountTrajectoriesChart(document.getElementById('widgetTrajectories'), coreData));
+  safeMount('Trajectories', () => mountTrajectoriesChart(document.getElementById('widgetTrajectories'), coreData, d1TrajData));
 
   // Chapter 2
   safeMount('CapacityAndLadder', () => mountCapacityAndLadder(document.getElementById('widgetCapacityLadder'), coreData));

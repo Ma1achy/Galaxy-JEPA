@@ -256,8 +256,8 @@ function renderDiagCh1(el) {
         <text x="632" y="151" font-size="10" text-anchor="middle" fill="var(--muted)">without negatives</text>
         <line x1="706" y1="114" x2="734" y2="114" stroke="#1e4d7b" stroke-width="2" marker-end="url(#arr1b)"/>
         <rect x="740" y="68" width="154" height="92" rx="9" fill="var(--accent-bg)" stroke="#1e4d7b" stroke-width="1.8"/>
-        <text x="817" y="103" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1e4d7b">60.6% Morph Span</text>
-        <text x="817" y="122" font-size="11" text-anchor="middle" fill="var(--ink)">0.877 AUC (0 labels)</text>
+        <text x="817" y="103" font-size="12.5" font-weight="600" text-anchor="middle" fill="#1e4d7b">61.4% Morph Span</text>
+        <text x="817" y="122" font-size="11" text-anchor="middle" fill="var(--ink)">0.880 AUC (0 labels)</text>
         <text x="817" y="140" font-size="10.5" text-anchor="middle" fill="var(--muted)">Sky noise self-cancels</text>
       `;
     }
@@ -398,16 +398,16 @@ function renderDiagCh3(el) {
         <text x="575" y="172" font-size="11" text-anchor="middle" fill="var(--ink-body)">"In-between oval" / "Medium winding"</text>
         <text x="575" y="188" font-size="10" text-anchor="middle" fill="var(--muted)">A slice along one continuous axis</text>
 
-        <!-- 4. Haufe Walk Tilt -->
-        <rect x="704" y="12" width="204" height="188" rx="8" fill="#f1ece1" stroke="rgba(29,27,25,0.16)"/>
-        <text x="806" y="32" font-size="12" font-weight="600" text-anchor="middle" fill="#1d1b19">4. Haufe Walk (&Sigma;w) Tilt</text>
-        <text x="806" y="48" font-size="10.5" text-anchor="middle" fill="#524d44">Slope reflects physical co-variation</text>
-        <line x1="730" y1="142" x2="880" y2="142" stroke="#8c8577" stroke-width="1.1"/>
-        <line x1="744" y1="70" x2="744" y2="154" stroke="#8c8577" stroke-width="1.1"/>
-        <line x1="734" y1="134" x2="872" y2="82" stroke="#9e1b12" stroke-width="2.4" stroke-dasharray="5,3"/>
-        <circle cx="804" cy="108" r="4.6" fill="none" stroke="#9e1b12" stroke-width="1.8"/>
-        <text x="806" y="172" font-size="11" text-anchor="middle" fill="#1d1b19">Natural path along &Sigma;w tilts Y</text>
-        <text x="806" y="188" font-size="10" text-anchor="middle" fill="#524d44">Stays inside the real galaxy cloud</text>
+        <!-- 4. Haufe Walk Tilt (dark-mode compatible!) -->
+        <rect x="704" y="12" width="204" height="188" rx="8" fill="var(--stage)" stroke="var(--line-strong)"/>
+        <text x="806" y="32" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">4. Haufe Walk (&Sigma;w) Tilt</text>
+        <text x="806" y="48" font-size="10.5" text-anchor="middle" fill="var(--muted)">Slope reflects physical co-variation</text>
+        <line x1="730" y1="142" x2="880" y2="142" stroke="var(--subtle)" stroke-width="1.1"/>
+        <line x1="744" y1="70" x2="744" y2="154" stroke="var(--subtle)" stroke-width="1.1"/>
+        <line x1="734" y1="134" x2="872" y2="82" stroke="var(--warm)" stroke-width="2.4" stroke-dasharray="5,3"/>
+        <circle cx="804" cy="108" r="4.6" fill="none" stroke="var(--warm)" stroke-width="1.8"/>
+        <text x="806" y="172" font-size="11" text-anchor="middle" fill="var(--ink-body)">Natural path along &Sigma;w tilts Y</text>
+        <text x="806" y="188" font-size="10" text-anchor="middle" fill="var(--muted)">Stays inside the real galaxy cloud</text>
       </svg>
     </div>
   `;
@@ -523,8 +523,8 @@ function renderDiagCh5(el) {
         <ellipse cx="586" cy="122" rx="82" ry="17" transform="rotate(-14 586 122)" fill="rgba(30,77,123,0.20)" stroke="#1e4d7b" stroke-width="2"/>
         <line x1="532" y1="168" x2="640" y2="76" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5,3"/>
         <text x="606" y="70" font-size="10.5" font-weight="600" fill="var(--warm)">Any random vector w</text>
-        <text x="586" y="184" font-size="11" font-weight="600" text-anchor="middle" fill="#1e4d7b">Raw 16-D Pancake (96.5% var)</text>
-        <text x="586" y="200" font-size="10" text-anchor="middle" fill="var(--muted)">Signal power ~660&times; per core axis</text>
+        <text x="586" y="184" font-size="11" font-weight="600" text-anchor="middle" fill="#1e4d7b">Raw 16-D Pancake (97.5% var)</text>
+        <text x="586" y="200" font-size="10" text-anchor="middle" fill="var(--muted)">38.9:1 core-to-tail variance SNR</text>
         <text x="586" y="216" font-size="10.5" font-weight="600" text-anchor="middle" fill="#186a46">87.4% native &middot; 88.3% random</text>
 
         <line x1="684" y1="122" x2="730" y2="122" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr5)"/>
@@ -533,8 +533,8 @@ function renderDiagCh5(el) {
         <circle cx="812" cy="122" r="48" fill="rgba(180,68,30,0.12)" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="4,3"/>
         <line x1="772" y1="158" x2="852" y2="86" stroke="var(--warm)" stroke-width="2"/>
         <text x="812" y="184" font-size="11" font-weight="600" text-anchor="middle" fill="var(--warm)">Whitened (&Sigma; = I<tspan dy="3" font-size="8">384</tspan><tspan dy="-3">)</tspan></text>
-        <text x="812" y="200" font-size="10" text-anchor="middle" fill="var(--muted)">368 tail axes inflated to unit var</text>
-        <text x="812" y="216" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--warm)">0.8% clean single units</text>
+        <text x="812" y="200" font-size="10" text-anchor="middle" fill="var(--muted)">368 tail axes inflated to equal volume</text>
+        <text x="812" y="216" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--warm)">0.0% clean single units (split-half)</text>
       </svg>
     </div>
   `;
@@ -569,11 +569,11 @@ function renderDiagCh6(el) {
 
         <rect x="262" y="54" width="176" height="50" rx="7" fill="var(--surface)" stroke="#1e4d7b" stroke-width="1.5"/>
         <text x="350" y="76" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1e4d7b">Core-16: P<tspan dy="3" font-size="8.5">16</tspan><tspan dy="-3">z</tspan></text>
-        <text x="350" y="93" font-size="10" text-anchor="middle" fill="var(--ink-body)">Erase &rarr; AUC drops to 0.708</text>
+        <text x="350" y="93" font-size="10" text-anchor="middle" fill="var(--warm)">Erase &rarr; collapses to 0.518 AUC</text>
 
         <rect x="454" y="54" width="176" height="50" rx="7" fill="var(--surface)" stroke="var(--line-strong)" stroke-dasharray="4,3"/>
         <text x="542" y="76" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Residual-368: (I &minus; P<tspan dy="3" font-size="8.5">16</tspan><tspan dy="-3">)z</tspan></text>
-        <text x="542" y="93" font-size="10" text-anchor="middle" fill="var(--muted)">Erase &rarr; AUC holds at 0.856</text>
+        <text x="542" y="93" font-size="10" text-anchor="middle" fill="#186a46">Erase &rarr; holds steady at 0.896 AUC</text>
 
         <rect x="262" y="116" width="368" height="48" rx="7" fill="var(--surface)" stroke="#186a46" stroke-width="1.4"/>
         <text x="446" y="137" font-size="11.5" font-weight="600" text-anchor="middle" fill="#186a46">Donor Swap: z&prime;<tspan dy="3" font-size="8.5">A</tspan><tspan dy="-3"> = (I &minus; P</tspan><tspan dy="3" font-size="8.5">c</tspan><tspan dy="-3">)z</tspan><tspan dy="3" font-size="8.5">A</tspan><tspan dy="-3"> + P</tspan><tspan dy="3" font-size="8.5">c</tspan><tspan dy="-3">z</tspan><tspan dy="3" font-size="8.5">B</tspan></text>
@@ -724,8 +724,8 @@ function renderDiagCh3Projection(el) {
     <div class="concept-card">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">Differential Geometry of 2-D Sky Projection &middot; Fibre-Bundle Singularity</div>
-          <h4 class="concept-title">Why intrinsic traits commute ([v<tspan dy="2" font-size="9">bulge</tspan><tspan dy="-2">, v</tspan><tspan dy="2" font-size="9">colour</tspan><tspan dy="-2">] &approx; 0.10), while [v</tspan><tspan dy="2" font-size="9">bar</tspan><tspan dy="-2">, v</tspan><tspan dy="2" font-size="9">tilt</tspan><tspan dy="-2">] twists 1.73&times; approaching edge-on (i &rarr; 90&deg;)</tspan></h4>
+          <div class="concept-kicker">3-D to 2-D Sky Projection &middot; The 90&deg; Edge-On Pinch</div>
+          <h4 class="concept-title">Intrinsic traits (Bulge &times; Colour) combine freely at every angle, whereas face-on bar angles collapse out of sight at 90&deg; edge-on</h4>
         </div>
       </div>
       <svg viewBox="0 0 920 188" style="width:100%;height:auto;display:block;margin-top:4px;">
@@ -821,8 +821,8 @@ function renderDiagCh4Quotient(el) {
     <div class="concept-card">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">The Hybrid Effective-Quotient Law (Hypothesis H₅)</div>
-          <h4 class="concept-title">From 10¹¹ microscopic particles to shared neural geometry: &#119976;<sub>learned</sub> &approx; &Pi;<sub>SNR&gt;1</sub>(&#119976;<sub>macro</sub>(&ell;)) / <em>G</em><sub>objective</sub></h4>
+          <div class="concept-kicker">Two Layers of Galaxy Structure &middot; Physics, Telescope Blur &amp; Training Rules</div>
+          <h4 class="concept-title">How a hundred billion stars settle into ~16 big-picture coordinates &mdash; filtered by telescope sharpness and training symmetries</h4>
         </div>
       </div>
       <svg viewBox="0 0 920 132" style="width:100%;height:auto;display:block;margin-top:4px;">
@@ -830,11 +830,11 @@ function renderDiagCh4Quotient(el) {
           <marker id="arrQ" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--accent)"/></marker>
         </defs>
         ${[
-          [14, '1. Microscopic Phase Space', '~10¹¹ stars + gas + DM', 'CBE + Poisson + feedback', 'var(--surface)', 'var(--line-strong)'],
-          [198, '2. Coarse Collective State', 'M_macro(ℓ ≈ 1–3 kpc)', 'Virial + Kalnajs m=0..4 (~13D)', 'var(--accent-bg)', '#1e4d7b'],
-          [382, '3. 2-D Sky & Radiative Map', '+ Viewing S² + SED/Dust', 'Global linear span ~16–18D', 'var(--surface)', '#1e4d7b'],
-          [566, '4. Telescope PSF & Noise', 'Π_{SNR_s ≳ 1} Filter', 'SDSS: 16–17 · 1-band: 10–12', 'var(--warm-bg)', 'var(--warm)'],
-          [748, '5. Objective Quotient', '/ G_augmentation', 'MoCo: O(2) harmonics · LeJEPA: /D₄', 'var(--emerald-bg)', '#186a46'],
+          [14, '1. 100 Billion Stars', 'Stars + gas + dark matter', 'Gravity & orbital balance', 'var(--surface)', 'var(--line-strong)'],
+          [198, '2. Big-Picture Body Plan', 'Above ~1–2 kiloparsecs', 'Ellipticals, discs, bars, spirals', 'var(--accent-bg)', '#1e4d7b'],
+          [382, '3. 2-D Sky View & Colour', '+ Viewing tilt + dust/age', 'Spans ~16–18 global axes', 'var(--surface)', '#1e4d7b'],
+          [566, '4. Telescope Sharpness', 'Above camera sky noise', 'SDSS: 16–17 · Subaru: +clumps', 'var(--warm-bg)', 'var(--warm)'],
+          [748, '5. Training Symmetries', 'Rotation / flip rules', 'MoCo keeps PA · LeJEPA drops PA', 'var(--emerald-bg)', '#186a46'],
         ]
           .map(
             ([x, t1, t2, t3, bg, st], i) => `
@@ -976,10 +976,10 @@ function renderDiagCh10(el) {
       </div>
       <svg viewBox="0 0 920 156" style="width:100%;height:auto;display:block;margin-top:4px;">
         ${[
-          [18, 'Early Global 16-D Collapse', '256 patches → 1×16 vector at b0', '0.547 AUC (Fails)', 'Destroys spatial bar/arm geometry before comparison', 'var(--warm-bg)', 'var(--warm)'],
-          [244, 'Strict Narrow Stream D=16', '256 patches × 16 ch (4,096 scalars)', '0.630 → Tuned+Stem higher', 'Linear 16×16×3→16 patch projection bottlenecks sub-patch edges', 'var(--stage)', 'var(--line-strong)'],
-          [470, 'Spatial-Semantic Funnel', 'Wide 3×3 Stem → 64 tok × 16 ch', '~52K params (415× smaller)', 'Rich local stem + prunes 192 sky tokens + 16-ch 2D-RoPE attention', 'var(--emerald-bg)', '#186a46'],
-          [696, 'Rank-32 SVD Operators', 'Frozen ViT-S/16 W ≈ A₃₂ B₃₂', '0.793 AUC (98.5% of full)', 'Proves heavy 384×1536 MLP matrices act as low-rank operators', 'var(--accent-bg)', '#1e4d7b'],
+          [18, 'Early Global 16-D Crush', '256 patches → 1×16 vector at b0', '0.547 AUC (Fails)', 'Wipes out spatial bar/arm layout before patches can compare', 'var(--warm-bg)', 'var(--warm)'],
+          [244, 'Narrow Transformer (D=32)', '70.9K params (305× smaller)', 'Matches 1.58M Wide ViT', 'On equal training data, 32 channels match 160 channels (0.700 vs 0.693)', 'var(--stage)', 'var(--line-strong)'],
+          [470, 'Spatial-Semantic Funnel', '3×3 Stem → 64 patches × 16 ch', '60.6K Funnel · 32.1K Student', 'Drops 192 sky patches at Layer 3 + narrow 2-D RoPE (356×–672× smaller)', 'var(--emerald-bg)', '#186a46'],
+          [696, 'Rank-32 Weight SVD', 'Frozen ViT-S/16 W ≈ A₃₂ B₃₂', '0.793 AUC (98.5% of full)', 'Proves heavy 384×1536 weight matrices act as low-rank operators', 'var(--accent-bg)', '#1e4d7b'],
         ]
           .map(
             ([x, t, s1, s2, d, bg, st]) => `

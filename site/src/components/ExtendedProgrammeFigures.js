@@ -69,9 +69,9 @@ export function mountClassicalAndCompressionExplorer(container, extA) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Classical astronomy &amp; wavelet scattering baselines vs. task-specific sufficient rank</h3>
+          <h3 class="fig-title">Fixed mathematical wavelets vs. learned representations &mdash; and how many axes each task needs</h3>
           <p class="fig-sub">
-            Benchmarking ten non-learned astronomical, harmonic, shapelet, and 2-D Morlet wavelet scattering descriptors against frozen neural geometry on identical FITS cutouts &mdash; alongside minimum sufficient rank <em>k</em><sub>95%</sub>(<em>t</em>) and dual-penalty 8-band tomography.
+            Comparing ten non-learned astronomical, harmonic, shapelet, and 2-D Morlet wavelet scattering baselines against frozen LeJEPA on identical FITS cutouts, alongside each task&rsquo;s 95%-sufficient rank <em>k</em><sub>95%</sub>.
           </p>
         </div>
         <div class="seg-group">
@@ -356,15 +356,15 @@ export function mountObservableDimensionalityExplorer(container, extG, extH, ext
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">The observable dimensionality of galaxies: radiative Fisher bounds, FITS harmonics &amp; <em>O</em>(2) symmetries</h3>
+          <h3 class="fig-title">Predicting the 16-D scale from galaxy physics without neural networks</h3>
           <p class="fig-sub">
-            Deriving the effective dimensionality of optical galaxy observations directly from forward radiative transfer, telescope PSF/noise Fisher matrices, and scale-normalised FITS polar harmonics &mdash; without looking at neural embeddings.
+            Counting distinguishable galaxy modes directly from a 26-parameter physical image model under telescope blur and sky noise, direct FITS circular light waves, and split-exposure catalogue noise &mdash; before touching any neural network.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-obsd="fisher">26-param radiative Fisher law</button>
-          <button class="seg-btn" data-obsd="harmonics">FITS harmonics &amp; <em>O</em>(2) spins</button>
-          <button class="seg-btn" data-obsd="mechanics">6-way convergence &amp; Stiefel mechanics</button>
+          <button class="seg-btn active" data-obsd="fisher">26-param physical Fisher modes</button>
+          <button class="seg-btn" data-obsd="harmonics">FITS light waves &amp; 2-D angles</button>
+          <button class="seg-btn" data-obsd="mechanics">6 independent estimates</button>
         </div>
       </div>
 
@@ -453,7 +453,7 @@ export function mountObservableDimensionalityExplorer(container, extG, extH, ext
 
       <div class="ap-grid" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:22px;align-items:start;">
         <div>
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"></svg>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
           ${
             incRows.length
               ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;">
@@ -714,15 +714,15 @@ export function mountWhiteningTheoryAndSaeCrucible(container, extB) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Zero-parameter predictive theory of neuron cleanliness &amp; the &alpha; = 1 whitened SAE crucible</h3>
+          <h3 class="fig-title">The zero-parameter neuron cleanliness curve across all ${nWhitModels} architectures (${nWhitStates} states)</h3>
           <p class="fig-sub">
-            Sweeping continuous partial whitening <em>z</em><sub>&alpha;</sub> = <em>U</em>(&Lambda;&nbsp;+&nbsp;&epsilon;<em>I</em>)<sup>&minus;&alpha;/2</sup><em>U</em><sup>&#7488;</sup>(<em>z</em>&nbsp;&minus;&nbsp;&mu;) from &alpha;&nbsp;=&nbsp;0 to 1 across all ${nWhitModels} encoders (${nWhitStates} states, zero free parameters: <em>r</em> = ${b1?.zero_parameter_theory_fit?.pearson_r}) and training TopK SAEs directly on whitened activations.
+            Gradually equalising axis variances from &alpha;&nbsp;=&nbsp;0 (native pancake) to &alpha;&nbsp;=&nbsp;1 (whitened sphere) across all ${nWhitModels} encoders &mdash; comparing native neurons and random rotations against our zero-parameter formula (<em>r</em> = ${b1?.zero_parameter_theory_fit?.pearson_r}) and whitened TopK Sparse Autoencoders.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-extb="whitening">Continuous whitening (&alpha; &isin; [0, 1])</button>
-          <button class="seg-btn" data-extb="phase">2-D (<em>r</em>, SNR) phase diagram</button>
-          <button class="seg-btn" data-extb="crucible">&alpha; = 1 SAE crucible &amp; causal triad</button>
+          <button class="seg-btn active" data-extb="whitening">Whitening curve (&alpha; = 0 &rarr; 1)</button>
+          <button class="seg-btn" data-extb="phase">2-D (rank, SNR) phase map</button>
+          <button class="seg-btn" data-extb="crucible">Whitened TopK SAE test</button>
         </div>
       </div>
 
@@ -820,7 +820,7 @@ export function mountWhiteningTheoryAndSaeCrucible(container, extB) {
         <span><strong style="color:var(--warm);">--</strong> Zero-parameter eigenvalue theory</span>
         <span><strong style="color:var(--subtle);">&middot;&middot;&middot;</strong> Multi-dim linear probe (2&times;(AUC&minus;0.5))</span>
       </div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;"></svg>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
     `;
 
     panes.whitening.querySelectorAll('.extb-mchip').forEach((b) =>
@@ -981,9 +981,9 @@ export function mountJacobianAndFrankensteinExplorer(container, extD) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Zero-shot Frankenstein stitched networks &amp; identity-subtracted residual Jacobians</h3>
+          <h3 class="fig-title">Stitching half-networks together zero-shot &mdash; and subtracting skip connections</h3>
           <p class="fig-sub">
-            Splicing early transformer blocks of one frozen architecture directly onto late blocks of another via unlabelled scalar-scaled Procrustes &mdash; and separating pure residual updates <em>J</em><sub>&Delta;</sub> from identity skip connections via <code>torch.func.jvp</code>.
+            Sawing one frozen network in half at Layer&nbsp;5 and bolting it onto Layers 6&ndash;10 of another with zero labels, compared against single-layer updates <em>J</em><sub>&Delta;</sub> once the residual skip connection is subtracted out.
           </p>
         </div>
         <div class="seg-group">
@@ -1182,9 +1182,9 @@ export function mountMangaAndInferenceExplorer(container, extF) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">18-feature nonlinear baselines, SDSS-IV MaNGA IFU kinematics &amp; 3-D environment</h3>
+          <h3 class="fig-title">MaNGA 2-D galaxy spin maps, 18-feature GBDT baselines &amp; rare-galaxy discovery</h3>
           <p class="fig-sub">
-            Testing whether uncalibrated image embeddings add genuine predictive signal beyond 18-feature gradient-boosted trees (<em>ugriz</em> + spec-<em>z</em> + GIM2D fits), probing spatially resolved 16&times;16 patch tokens against MaNGA IFU cubes, and auditing Dressler &Sigma;<sub>5</sub> conditional independence.
+            Testing frozen three-colour image embeddings against 2,347 MaNGA 2-D velocity cubes, 18-feature gradient-boosted catalogue trees, and real-galaxy <em>k</em>-NN walks.
           </p>
         </div>
         <div class="seg-group">
@@ -1389,9 +1389,9 @@ export function mountMinimalNetworksAndSymExplorer(container, extE, extH) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Minimal neural computation: narrow streams, 2D-RoPE, <code>Sym-LeJEPA</code> &amp; 158&ndash;672&times; smaller consensus students</h3>
+          <h3 class="fig-title">Shrinking the encoder 158&times; to 672&times;: narrow streams, Layer-3 pruning &amp; zero-label students</h3>
           <p class="fig-sub">
-            Testing whether computing galaxy morphology requires a 21.7M-parameter 384-channel Vision Transformer &mdash; comparing native narrow streams, progressive funnels, <code>2D-RoPE + Starlight-Flux Pooling</code>, zero-label <code>Consensus-SSL-5</code> distillation, and theory-derived equivariant <code>Sym-LeJEPA</code>.
+            Comparing narrow scratch transformers, Layer-3 sky-pruned bottlenecks, <code>2-D RoPE + Bright-Patch Pooling</code>, zero-label 32.1K&ndash;136.3K consensus students, and orientation-preserving <code>Sym-LeJEPA</code> against the 21.6M-parameter reference.
           </p>
         </div>
         <div class="seg-group">

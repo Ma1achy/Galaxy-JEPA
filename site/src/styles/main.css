@@ -238,6 +238,7 @@ strong { color: var(--ink); font-weight: 600; }
   font-family: var(--mono);
   font-size: 0.83em;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 code {
   font-family: var(--mono);
@@ -245,6 +246,7 @@ code {
   background: var(--stage);
   padding: 1px 5px;
   border-radius: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Clickable Inline Prose State-Drivers (Goodfire / Distill interactive text triggers) */
@@ -705,10 +707,10 @@ select.chip {
 .def-grid {
   max-width: 920px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 22px 26px;
   margin: 26px 0 32px;
-  padding: 16px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-family: var(--sans);
@@ -841,10 +843,11 @@ select.chip {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .v-sup { background: var(--emerald-bg); color: var(--emerald); }
 .v-par { background: var(--accent-bg); color: var(--accent); }
-.v-fal { background: var(--warm-bg); color: var(--warm); }
+.v-fal, .v-ref { background: var(--warm-bg); color: var(--warm); }
 
 /* Distill / Goodfire Colophon Footer */
 .colophon {

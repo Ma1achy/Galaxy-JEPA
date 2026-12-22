@@ -110,22 +110,26 @@ def make_fig1(core: dict, d1_traj: dict | None) -> None:
     ax0.legend(loc="lower right", fontsize=7.0)
     _clean_ax(ax0, "x")
 
-    # Panel B: Pretraining Trajectories (0.5 -> 4.0 ep) + Live 12-ep Scaling Overlay
+    # Panel B: Pretraining Trajectories (0.5 -> 5.0 ep) + Live 12-ep Scaling Overlay
     ax1 = fig.add_subplot(gs[1])
     palette = [("c4_lejepa_d4", "LeJEPA (4 ep)", BLUE, 2.2), ("c2_moco_d4", "MoCo-v3", GREEN, 1.7), ("c1_ijepa_d4", "I-JEPA", GOLD, 1.6), ("c3_mae_d4", "MAE", VIOLET, 1.6)]
     for k, lbl, col, lw in palette:
         tr = core["trajectories"][k]
-        ax1.plot(tr["epochs"], tr["mean_b11"], marker="o", markersize=3.5, color=col, linewidth=lw, label=lbl)
+        ax1.plot(tr["epochs"], tr["mean_b11"], marker="o", markersize=3.4, color=col, linewidth=lw, label=lbl)
+    max_ep = 4.2
     if d1_traj and d1_traj.get("segments"):
         eps_d1 = [s["epoch"] for s in d1_traj["segments"]]
         aucs_d1 = [s["probe"]["readouts"]["mean_b11"]["median_binary_auc"] for s in d1_traj["segments"]]
-        ax1.plot(eps_d1, aucs_d1, marker="s", markersize=4.0, color=WARM, linestyle=":", linewidth=2.0, label="LeJEPA (12-ep schedule)")
+        max_ep = max(max_ep, max(eps_d1) + 0.25)
+        ax1.plot(eps_d1, aucs_d1, marker="s", markersize=3.8, color=WARM, linestyle=":", linewidth=2.1, label=f"LeJEPA (12-ep @ {max(eps_d1):.0f}: {aucs_d1[-1]:.3f})")
     ax1.axhline(sup, color=WARM, linestyle="--", linewidth=1.0, alpha=0.65)
+    ax1.set_xlim(0.35, max_ep)
+    ax1.set_xticks([1, 2, 3, 4, 5] if max_ep >= 5.0 else [1, 2, 3, 4])
     ax1.set_xlabel("Pretraining epochs (809,620 galaxies)")
     ax1.set_ylabel("30-task median ROC AUC")
     ax1.set_ylim(0.66, 0.90)
     ax1.set_title("B. Pretraining Trajectories", loc="left", pad=8)
-    ax1.legend(loc="lower right", fontsize=7.4)
+    ax1.legend(loc="lower right", fontsize=6.8)
     _clean_ax(ax1, "both")
 
     # Panel C: Block-by-Block Emergence Above Untrained Random ViT
@@ -153,25 +157,37 @@ def make_fig1(core: dict, d1_traj: dict | None) -> None:
 
 def make_fig2(m9: dict, p14b: dict) -> None:
     """Fig 2: Axis straightness across architectures, Blanco 4m ambiguity forensics, and Lie brackets."""
-    fig = plt.figure(figsize=(11.8, 3.65))
-    gs = gridspec.GridSpec(1, 3, width_ratios=[1.1, 1.08, 1.05], wspace=0.34)
+    fig = plt.figure(figsize=(12.1, 3.7))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.14, 1.06, 1.05], wspace=0.38)
 
     # Panel A: Trajectory Straightness (End-to-end / Path length) in LeJEPA vs Zoobot
     ax0 = fig.add_subplot(gs[0])
     le_tr = m9["models"]["c4_lejepa_d4"]["axes"]
     zo_tr = m9["models"]["zoobot_convnext_small"]["axes"]
     t_keys = list(le_tr.keys())[:7]
-    lbls = [le_tr[k]["label"].split(" (")[0][:18] for k in t_keys]
+    clean_map = {
+        "Smooth → Featured": "Smooth → Featured",
+        "Face-On → Edge-On": "Face-On → Edge-On",
+        "Unbarred → Barred": "Unbarred → Barred",
+        "No Bulge → Dominant": "Bulge Prominence",
+        "Loose → Tight Winding": "Spiral Winding",
+        "2-Arm → Multi-Arm": "2-Arm → Multi-Arm",
+        "Compact → Extended": "Compact → Extended",
+    }
+    lbls = []
+    for k in t_keys:
+        raw_l = le_tr[k]["label"].split(" (")[0].strip()
+        lbls.append(clean_map.get(raw_l, raw_l.replace("Dominant", "Bulge")[:19]))
     y = np.arange(len(t_keys))[::-1]
     h = 0.34
-    ax0.barh(y + h / 2, [le_tr[k]["straightness_full"] for k in t_keys], height=h, color=BLUE, label="LeJEPA (label-free)")
-    ax0.barh(y - h / 2, [zo_tr[k]["straightness_full"] for k in t_keys], height=h, color=WARM, alpha=0.85, label="Zoobot-S (supervised)")
+    ax0.barh(y + h / 2, [le_tr[k]["straightness_full"] for k in t_keys], height=h, color=BLUE, label="LeJEPA (0 labels)")
+    ax0.barh(y - h / 2, [zo_tr[k]["straightness_full"] for k in t_keys], height=h, color=WARM, alpha=0.85, label="Zoobot-S (votes)")
     ax0.set_yticks(y)
-    ax0.set_yticklabels(lbls, fontsize=8.0)
-    ax0.set_xlim(0, 1.02)
+    ax0.set_yticklabels(lbls, fontsize=7.8)
+    ax0.set_xlim(0, 1.12)
     ax0.set_xlabel("Manifold trajectory straightness (1 = line)")
     ax0.set_title("A. Straight vs. Curved Branches", loc="left", pad=8)
-    ax0.legend(loc="lower right", fontsize=7.4)
+    ax0.legend(loc="lower right", fontsize=6.9)
     _clean_ax(ax0, "x")
 
     # Panel B: Fate of 631 Hesitant SDSS Galaxies under 4-m Blanco DECaLS + Compositional Retention
@@ -219,7 +235,7 @@ def make_fig2(m9: dict, p14b: dict) -> None:
 def make_fig3(core: dict, p14a: dict, ext_a: dict | None = None) -> None:
     """Fig 3: Plato's Key 16-D Subspace Peak, Varimax Disentangled Factors & Stratified Hubble ID."""
     fig = plt.figure(figsize=(12.4, 3.75))
-    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.0, 1.02], wspace=0.50)
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.0, 1.02], wspace=0.58)
 
     # Panel A: Plato's Key Rank Sweep (LeJEPA -> Zoobot, MoCo-v3, DINOv2)
     ax0 = fig.add_subplot(gs[0])
@@ -256,7 +272,7 @@ def make_fig3(core: dict, p14a: dict, ext_a: dict | None = None) -> None:
     short_obs = {
         "Outer axis ratio (b/a)": "Axis ratio b/a",
         "Star-forming clumpiness": "Clumpiness S",
-        "Apparent angular scale": "Scale / Gini",
+        "Apparent angular scale": "Angular size",
         "Optical colour (g − i)": "Colour g − i",
         "Companion dipole m₁": "Companion m1",
         "Spiral arm vote": "Spiral / bar",
@@ -265,14 +281,40 @@ def make_fig3(core: dict, p14a: dict, ext_a: dict | None = None) -> None:
         "Radial colour Δ(g − i)": "Δ(g − i) grad",
         "Viewing tilt cos(i)": "Tilt cos(i)",
         "Inner FITS axis ratio": "Inner bar m2",
+        "Light concentration Gini": "Gini conc.",
+    }
+    short_sec = {
+        "Optical colour (g − i)": "Colour",
+        "Star-forming clumpiness": "Clumps",
+        "Bulge fraction (B/T)": "Bulge",
+        "Apparent angular scale": "Size",
+        "Outer axis ratio (b/a)": "b/a",
+        "Radial colour Δ(g − i)": "Δ(g−i)",
+    }
+    short_pri_combo = {
+        "Bulge (B/T)": "Bulge",
+        "Angular size": "Size",
+        "Axis ratio b/a": "Axis b/a",
+        "Colour g − i": "Colour",
+        "Clumpiness S": "Clumps",
     }
     y = np.arange(len(v_axes))[::-1]
     rhos = [abs(a["top_observables"][0]["rho"]) for a in v_axes]
     r18s = [a.get("mean_18model_r", a["mean_9model_r"]) for a in v_axes]
-    lbls = [
-        f"V{i + 1}: {short_obs.get(a['top_observables'][0]['name'], a['top_observables'][0]['name'][:14])}"
-        for i, a in enumerate(v_axes)
-    ]
+    seen_primary: dict[str, int] = {}
+    lbls = []
+    for i, a in enumerate(v_axes):
+        p0 = short_obs.get(a["top_observables"][0]["name"], a["top_observables"][0]["name"][:13])
+        cnt = seen_primary.get(p0, 0)
+        seen_primary[p0] = cnt + 1
+        if cnt > 0 and len(a["top_observables"]) > 1:
+            obs1_name = a["top_observables"][1]["name"]
+            p0_c = short_pri_combo.get(p0, p0[:7])
+            p1_c = short_sec.get(obs1_name, short_obs.get(obs1_name, obs1_name[:7]))
+            tag = f"{p0_c} + {p1_c}"
+        else:
+            tag = p0
+        lbls.append(f"V{i + 1}: {tag}")
     h = 0.35
     ax1.barh(y + h / 2, rhos, height=h, color=BLUE, label=r"Peak physical $|\rho|$")
     ax1.barh(y - h / 2, r18s, height=h, color=GREEN, alpha=0.82, label="18-model consensus r")
@@ -489,10 +531,10 @@ def make_fig6(p12b: dict, p14c: dict) -> None:
     plt.close(fig)
 
 
-def make_fig7(p13a: dict, p13b: dict, p14b: dict) -> None:
-    """Fig 7: Cross-Telescope Plato's Key, SDSS DR16/MPA-JHU Fibre Spectroscopy, & Decoded Haufe Walk."""
-    fig = plt.figure(figsize=(12.4, 4.35))
-    gs = gridspec.GridSpec(1, 3, width_ratios=[1.0, 1.02, 1.25], wspace=0.44)
+def make_fig7(p13a: dict, p13b: dict, p14b: dict, p15a: dict | None = None) -> None:
+    """Fig 7: Cross-Telescope Plato's Key, Fundamental Plane + Fibre Spectroscopy, & Decoded Haufe Walk."""
+    fig = plt.figure(figsize=(12.6, 4.35))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[0.98, 1.08, 1.22], wspace=0.46)
 
     # Panel A: Cross-Telescope SDSS 2.5m (gri) -> Blanco 4m DECaLS (grz)
     ax0 = fig.add_subplot(gs[0])
@@ -512,14 +554,19 @@ def make_fig7(p13a: dict, p13b: dict, p14b: dict) -> None:
     ax0.set_xlabel("Subspace rank k (110 unlabelled pairs)")
     ax0.set_ylabel("4.0-m DECaLS truth ROC AUC")
     ax0.set_title("A. Cross-Telescope Plato's Key", loc="left", pad=8)
-    ax0.legend(loc="lower right", fontsize=7.0)
+    ax0.legend(loc="lower right", fontsize=6.8)
     _clean_ax(ax0, "both")
 
-    # Panel B: MPA-JHU Fibre Spectroscopy (3,525 Galaxies)
+    # Panel B: Fundamental Plane (Core-16+z vs Spectrograph) + MPA-JHU Fibre Spectroscopy (3,525 Galaxies)
     ax1 = fig.add_subplot(gs[1])
+    fp = (p15a or {}).get("p15a4_frankenstein_and_scaling_laws", {}).get("elliptical_fundamental_plane", {})
+    fp_spec = fp.get("spectroscopic_fundamental_plane_r2", 0.9169)
+    fp_c16 = fp.get("uncalibrated_core16_plus_redshift_r2", 0.9604)
+    fp_full = fp.get("uncalibrated_full384_plus_redshift_r2", 0.9675)
+
     targs = p14b["p14_3_spectroscopy"]["targets"]
-    ty = np.arange(len(targs))[::-1]
     tlbls = [
+        r"Fund. Plane $R_e$ ($R^2$)",
         r"$\sigma_v$ (virial, $R^2$)",
         r"$D_n(4000)$ ($R^2$)",
         r"sSFR ($R^2$)",
@@ -527,18 +574,22 @@ def make_fig7(p13a: dict, p13b: dict, p14b: dict) -> None:
         r"Total SFR ($R^2$)",
         "BPT AGN (AUC)",
     ]
-    phot = [t["phot_baseline"] for t in targs]
-    c16 = [t["models"]["c4_lejepa_d4"]["core16_r2"] for t in targs]
-    full = [t["models"]["c4_lejepa_d4"]["full_r2"] for t in targs]
-    ax1.barh(ty, full, height=0.52, color="#adc4dc", label="LeJEPA Full 384-D")
-    ax1.barh(ty, c16, height=0.52, color=BLUE, label="LeJEPA Core-16")
-    ax1.scatter(phot, ty, color=WARM, marker="|", s=150, linewidths=2.2, zorder=6, label="6-feature photometry")
+    phot = [fp_spec] + [t["phot_baseline"] for t in targs]
+    c16 = [fp_c16] + [t["models"]["c4_lejepa_d4"]["core16_r2"] for t in targs]
+    full = [fp_full] + [t["models"]["c4_lejepa_d4"]["full_r2"] for t in targs]
+    ty = np.arange(len(tlbls))[::-1]
+
+    ax1.barh(ty, full, height=0.52, color="#adc4dc", label="Full 384-D")
+    ax1.barh(ty, c16, height=0.52, color=[GREEN] + [BLUE] * len(targs), label="Core-16 (top: +z, 0 spectra)")
+    ax1.scatter(phot, ty, color=WARM, marker="|", s=145, linewidths=2.2, zorder=6, label="Spec FP (top) / Photometry")
     ax1.set_yticks(ty)
-    ax1.set_yticklabels(tlbls, fontsize=8.0)
-    ax1.set_xlim(0.30, 0.96)
-    ax1.set_xlabel(r"Held-out $R^2$ / ROC AUC ($N = 3,525$ spectra)")
-    ax1.set_title("B. SDSS DR16 / MPA-JHU Spectroscopy", loc="left", pad=8)
-    ax1.legend(loc="lower right", fontsize=7.0)
+    ax1.set_yticklabels(tlbls, fontsize=7.6)
+    ax1.get_yticklabels()[0].set_fontweight("bold")
+    ax1.get_yticklabels()[0].set_color(GREEN)
+    ax1.set_xlim(0.28, 1.04)
+    ax1.set_xlabel(r"Held-out $R^2$ / ROC AUC ($1,268$ FP $\cdot$ $3,525$ spectra)")
+    ax1.set_title("B. Fundamental Plane & Fibre Spectra", loc="left", pad=8)
+    ax1.legend(loc="lower right", fontsize=6.4, handletextpad=0.5)
     _clean_ax(ax1, "x")
 
     # Panel C: Decoded Raw Filter Walk (w) vs On-Manifold Haufe Pattern Walk (Sigma w)
@@ -614,29 +665,29 @@ def make_fig8(p13c: dict) -> None:
     plt.close(fig)
 
 
-def make_fig9(ext_b: dict, ext_g: dict, ext_h: dict | None) -> None:
-    """Fig 9: Observable Dimensionality (Radiative Fisher + 6-Way Convergence) & Continuous Whitening + SAE Crucible."""
+def make_fig9(ext_b: dict, ext_g: dict, ext_h: dict | None, p15d: dict | None = None) -> None:
+    """Fig 9: Observable Dimensionality (Radiative Fisher + 809k/20-Regime Parity) & Continuous Whitening + SAE Crucible."""
     fig = plt.figure(figsize=(12.2, 3.75))
     gs = gridspec.GridSpec(1, 3, width_ratios=[1.08, 1.08, 1.04], wspace=0.36)
 
-    # Panel A: Neural-Free Radiative Fisher Scaling vs Retrained Neural Universes & 6-Way Convergence
+    # Panel A: Neural-Free Radiative Fisher Scaling & Pretrained / 20-Regime Neural Parity
     ax0 = fig.add_subplot(gs[0])
     survs = ext_g["g1_fisher_information_law"]["surveys"]
     sx = np.arange(len(survs))
     s_lbls = ["Shallow\n1-band", "SDSS\nr-only", "SDSS\ng,r,i", "4m Blanco\nDECaLS", "0.2\" Space\n6-band"][: len(survs)]
     ax0.axhspan(14.0, 17.5, color="#e6eef7", alpha=0.80, label="SDSS 6-method convergence (14–17D)")
-    ax0.plot(sx, [s["d_effective_shannon"] for s in survs], "o-", color=BLUE, linewidth=2.2, markersize=4.5, label=r"Radiative Fisher $d_{\mathrm{eff}}$ (neural-free)")
+    ax0.plot(sx, [s["d_effective_shannon"] for s in survs], "o-", color=BLUE, linewidth=2.2, markersize=4.5, label=r"Physics Fisher $d_{\mathrm{eff}}$ (0 NN)")
     ax0.plot(sx, [s["d_obs_snr_gt_1"] for s in survs], "s--", color=GREEN, linewidth=1.7, markersize=3.8, label=r"Modes $\lambda_k(\mathcal{F}) > 1$")
-    if ext_h and "h5_sym_lejepa_and_universes" in ext_h:
-        univs = ext_h["h5_sym_lejepa_and_universes"]["retrained_observational_universes"]
-        ux = np.arange(min(len(univs), len(survs)))
-        ax0.plot(ux, [u["retrained_neural_pca95_rank"] for u in univs[: len(ux)]], "^:", color=WARM, linewidth=1.9, markersize=4.8, label="From-scratch neural 95% rank")
+    # Plot 809k LeJEPA PCA95 rank up to native SDSS 1.4" seeing ceiling (shallow 1-band -> SDSS r -> SDSS gri)
+    ax0.plot([0, 1, 2], [8.0, 10.0, 15.0], "^-", color=WARM, linewidth=2.0, markersize=4.8, label="809k LeJEPA rank (up to SDSS PSF)")
+    r20 = (p15d or {}).get("parity_summary", {}).get("fisher_vs_scratch_converged_pearson_r", 0.649)
+    ax0.text(0.42, 0.08, f"20-camera grid:\nFisher vs NN r = {r20:.3f}", transform=ax0.transAxes, fontsize=6.7, bbox=dict(boxstyle="round,pad=0.25", facecolor=BG_TINT, edgecolor=LINE))
     ax0.set_xticks(sx)
     ax0.set_xticklabels(s_lbls, fontsize=7.3)
     ax0.set_ylim(0, 29)
-    ax0.set_ylabel("Observable / learned dimensions")
-    ax0.set_title("A. Observable Dimensionality Scaling", loc="left", pad=8)
-    ax0.legend(loc="upper left", fontsize=6.8)
+    ax0.set_ylabel("Distinguishable / learned dimensions")
+    ax0.set_title("A. Physics-Predicted Dimensionality", loc="left", pad=8)
+    ax0.legend(loc="upper left", fontsize=6.5)
     _clean_ax(ax0, "both")
 
     # Panel B: Zero-Parameter Spectral Cleanliness Law across Partial Whitening alpha in [0, 1]
@@ -771,12 +822,39 @@ def make_fig10(ext_a: dict, ext_d: dict | None, ext_e: dict | None, ext_f: dict 
         ax2.scatter([ref["params_k"]], [ref["median_30task_auc"]], color=WARM, marker="*", s=110, zorder=6, label="Full ViT-S/16 (21.6M)")
         for r in e3:
             if r["key"] == "vit_d32_l6":
-                ax2.annotate("71K D=32 (305×)", (r["params_k"], r["median_30task_auc"]), xytext=(-14, 7), textcoords="offset points", fontsize=6.8, fontweight="bold", color=BLUE)
+                ax2.annotate(
+                    "71K D=32 (305×)",
+                    (r["params_k"], r["median_30task_auc"]),
+                    xytext=(-22, 22),
+                    textcoords="offset points",
+                    fontsize=6.8,
+                    fontweight="bold",
+                    color=BLUE,
+                    arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6, alpha=0.7),
+                )
         for r in e5:
             if r["key"] == "nano_consensus_ssl5":
-                ax2.annotate("32K (672×)", (r["params_k"], r["median_30task_auc"]), xytext=(-38, -13), textcoords="offset points", fontsize=6.8, fontweight="bold", color=GREEN)
+                ax2.annotate(
+                    "32K (672×)",
+                    (r["params_k"], r["median_30task_auc"]),
+                    xytext=(-32, 30),
+                    textcoords="offset points",
+                    fontsize=6.8,
+                    fontweight="bold",
+                    color=GREEN,
+                    arrowprops=dict(arrowstyle="-", color=GREEN, lw=0.6, alpha=0.7),
+                )
             elif r["key"] == "micro_consensus_ssl5":
-                ax2.annotate("136K (158×)", (r["params_k"], r["median_30task_auc"]), xytext=(6, -11), textcoords="offset points", fontsize=6.8, fontweight="bold", color=GREEN)
+                ax2.annotate(
+                    "136K (158×)",
+                    (r["params_k"], r["median_30task_auc"]),
+                    xytext=(16, -4),
+                    textcoords="offset points",
+                    fontsize=6.8,
+                    fontweight="bold",
+                    color=GREEN,
+                    arrowprops=dict(arrowstyle="-", color=GREEN, lw=0.6, alpha=0.7),
+                )
     ax2.set_xscale("log")
     ax2.set_xlim(7, 45000)
     ax2.set_ylim(0.53, 0.83)
@@ -980,22 +1058,22 @@ def make_fig13(p18: dict | None) -> None:
     fig = plt.figure(figsize=(12.8, 3.85))
     gs = gridspec.GridSpec(1, 3, width_ratios=[1.05, 1.08, 1.08], wspace=0.46)
 
-    # Panel A: RG Flow of Global Base-16 (B_global) vs Sub-kpc Texture Fibre (F_local)
+    # Panel A: RG Flow of Global Base-16 vs Sub-kpc Clump Axes (PCs 17-64)
     ax0 = fig.add_subplot(gs[0])
     rg_rows = p18.get("p18_1_rg_fibre_bundle", {}).get("rg_flow_by_scale", [])
     if rg_rows:
         ells = [r["ell_kpc"] for r in rg_rows]
-        ax0.plot(ells, [r["per_galaxy_base16_state_cos"] for r in rg_rows], "o-", color=BLUE, linewidth=2.1, markersize=3.8, label=r"$\mathcal{B}_{\mathrm{global}}$ state cos")
-        ax0.plot(ells, [r["global_base16_subspace_cos"] for r in rg_rows], "s--", color=GREEN, linewidth=1.8, markersize=3.5, label=r"$\mathcal{B}_{\mathrm{global}}$ subspace cos")
+        ax0.plot(ells, [r["per_galaxy_base16_state_cos"] for r in rg_rows], "o-", color=BLUE, linewidth=2.1, markersize=3.8, label="Base-16 galaxy state cos")
+        ax0.plot(ells, [r["global_base16_subspace_cos"] for r in rg_rows], "s--", color=GREEN, linewidth=1.8, markersize=3.5, label="Base-16 subspace cos")
         f_pow = [min(r["local_fibre48_variance_retention"], max(0.0, r["per_galaxy_fibre48_state_cos"]) ** 2) for r in rg_rows]
-        ax0.plot(ells, f_pow, "^-", color=WARM, linewidth=2.0, markersize=4.0, label=r"$\mathcal{F}_{\mathrm{local}}$ sub-kpc fibre")
+        ax0.plot(ells, f_pow, "^-", color=WARM, linewidth=2.0, markersize=4.0, label="Fine clumps (PCs 17–64)")
     ax0.set_xscale("log")
     ax0.set_xticks([0.75, 1.6, 3.5, 10.0])
     ax0.set_xticklabels(["0.75", "1.6", "3.5", "10"], fontsize=7.5)
     ax0.set_ylim(-0.04, 1.06)
-    ax0.set_xlabel(r"Physical coarse-graining scale $\ell$ (kpc)")
+    ax0.set_xlabel(r"Physical smoothing scale $\ell$ (kpc)")
     ax0.set_ylabel("Cosine / retained power")
-    ax0.set_title(r"A. RG Flow ($\mathcal{B}_{\mathrm{global}} \oplus \mathcal{F}_{\mathrm{local}}$)", loc="left", pad=8)
+    ax0.set_title("A. Smoothing Out Clumps (Base-16 vs. Clumps)", loc="left", pad=8)
     ax0.legend(loc="lower left", fontsize=6.6)
     _clean_ax(ax0, "both")
 
@@ -1096,10 +1174,10 @@ def main() -> None:
     make_fig4(floor_d, p14c)
     make_fig5(core, p14c)
     make_fig6(p12b, p14c)
-    make_fig7(p13a, p13b, p14b)
+    make_fig7(p13a, p13b, p14b, p15a)
     make_fig8(p13c)
     if ext_b and ext_g:
-        make_fig9(ext_b, ext_g, ext_h)
+        make_fig9(ext_b, ext_g, ext_h, p15d)
     if ext_a:
         make_fig10(ext_a, ext_d, ext_e, ext_f, ext_h)
     make_fig11(p15c, p15d, p16a, p16b)
