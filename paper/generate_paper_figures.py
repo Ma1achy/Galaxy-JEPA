@@ -971,6 +971,90 @@ def make_fig12(p15a: dict | None, p15b: dict | None, p15e: dict | None, p17: dic
     plt.close(fig)
 
 
+def make_fig13(p18: dict | None) -> None:
+    """Fig 13: Global Macroscopic & Survey Universality — RG Fibre-Bundle Flow (B_global vs F_local),
+    2.5-m SDSS -> 8.2-m Subaru HSC & WISE 3.4um IR Survey/Wavelength Universality, and 10.5 Gyr
+    IllustrisTNG Cosmic Noon (z = 0 -> 2.0) + Physical-Scale RG-JEPA."""
+    if not p18:
+        return
+    fig = plt.figure(figsize=(12.8, 3.85))
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1.05, 1.08, 1.08], wspace=0.46)
+
+    # Panel A: RG Flow of Global Base-16 (B_global) vs Sub-kpc Texture Fibre (F_local)
+    ax0 = fig.add_subplot(gs[0])
+    rg_rows = p18.get("p18_1_rg_fibre_bundle", {}).get("rg_flow_by_scale", [])
+    if rg_rows:
+        ells = [r["ell_kpc"] for r in rg_rows]
+        ax0.plot(ells, [r["per_galaxy_base16_state_cos"] for r in rg_rows], "o-", color=BLUE, linewidth=2.1, markersize=3.8, label=r"$\mathcal{B}_{\mathrm{global}}$ state cos")
+        ax0.plot(ells, [r["global_base16_subspace_cos"] for r in rg_rows], "s--", color=GREEN, linewidth=1.8, markersize=3.5, label=r"$\mathcal{B}_{\mathrm{global}}$ subspace cos")
+        f_pow = [min(r["local_fibre48_variance_retention"], max(0.0, r["per_galaxy_fibre48_state_cos"]) ** 2) for r in rg_rows]
+        ax0.plot(ells, f_pow, "^-", color=WARM, linewidth=2.0, markersize=4.0, label=r"$\mathcal{F}_{\mathrm{local}}$ sub-kpc fibre")
+    ax0.set_xscale("log")
+    ax0.set_xticks([0.75, 1.6, 3.5, 10.0])
+    ax0.set_xticklabels(["0.75", "1.6", "3.5", "10"], fontsize=7.5)
+    ax0.set_ylim(-0.04, 1.06)
+    ax0.set_xlabel(r"Physical coarse-graining scale $\ell$ (kpc)")
+    ax0.set_ylabel("Cosine / retained power")
+    ax0.set_title(r"A. RG Flow ($\mathcal{B}_{\mathrm{global}} \oplus \mathcal{F}_{\mathrm{local}}$)", loc="left", pad=8)
+    ax0.legend(loc="lower left", fontsize=6.6)
+    _clean_ax(ax0, "both")
+
+    # Panel B: Multi-Telescope & Multi-Wavelength Zero-Label Survey Universality + Additive Fibre
+    ax1 = fig.add_subplot(gs[1])
+    af = p18.get("p18_2_survey_resolution_ladder", {}).get("additive_fibre_test", {})
+    em = p18.get("p18_3_electromagnetic_universality", {})
+    svs = p18.get("p18_2_survey_resolution_ladder", {}).get("surveys", [])
+    if svs and af:
+        b_items = [
+            ("GALEX UV → SDSS", em.get("galex_uv_to_sdss_zero_label_plato12_auc", 0.70), VIOLET),
+            ("WISE 3.4μm → SDSS", em.get("wise_3p4um_to_sdss_zero_label_plato16_auc", 0.78), GOLD),
+            ("Subaru HSC (R64)", af.get("subaru_hsc_zero_label_rank64_auc", 0.75), WARM),
+            ("Subaru 8.2m (R16)", af.get("subaru_hsc_zero_label_rank16_auc", 0.84), GREEN),
+            ("Blanco 4m (R16)", svs[1]["zero_label_sdss_core16_hubble_auc"], BLUE),
+            ("SDSS 2.5m Native", svs[0]["zero_label_sdss_core16_hubble_auc"], SLATE),
+        ]
+        yb = np.arange(len(b_items))
+        vb = [v for _, v, _ in b_items]
+        bars_b = ax1.barh(yb, vb, height=0.56, color=[c for _, _, c in b_items])
+        for bb, v in zip(bars_b, vb):
+            ax1.text(v + 0.008, bb.get_y() + bb.get_height() / 2, f"{v:.3f}", va="center", fontsize=6.9, fontweight="bold")
+        ax1.set_yticks(yb)
+        ax1.set_yticklabels([l for l, _, _ in b_items], fontsize=7.0)
+    ax1.set_xlim(0.45, 1.05)
+    ax1.set_xlabel("0-Label → SDSS Core-16 ROC AUC")
+    ax1.set_title("B. 8.2-m Subaru HSC & UV–IR Plato", loc="left", pad=8)
+    _clean_ax(ax1, "x")
+
+    # Panel C: IllustrisTNG Cosmic Noon (z = 0 -> 2.0) Subspace Universality & RG-JEPA
+    ax2 = fig.add_subplot(gs[2])
+    ep_rows = p18.get("p18_4_cosmic_epoch_universality", {}).get("illustristng_epochs", [])
+    rg_arms = p18.get("p18_5_rg_jepa", {}).get("arms", [])
+    if ep_rows:
+        zs = [r["redshift_z"] for r in ep_rows]
+        ax2.plot(zs, [r["subspace_cos_to_z0_base"] for r in ep_rows], "o-", color=BLUE, linewidth=2.1, markersize=4.0, label="TNG cos to z=0 base")
+        ax2.plot(zs, [r["median_gas_fraction_fgas"] for r in ep_rows], "s--", color=WARM, linewidth=1.8, markersize=3.6, label=r"Gas fraction $f_{\mathrm{gas}}$")
+        ax2.plot(zs, [r["settled_regular_disc_frac_pct"] / 100.0 for r in ep_rows], "^:", color=GREEN, linewidth=1.8, markersize=3.8, label="Settled disc frac")
+    if len(rg_arms) == 2:
+        a0, a1 = rg_arms[0], rg_arms[1]
+        ax2.text(
+            0.03,
+            0.06,
+            f"RG-JEPA vs Single-Scale:\nCross-res cos: {a0['cross_resolution_galaxy_cos']:.2f}→{a1['cross_resolution_galaxy_cos']:.2f}\nCross-PSF AUC: {a0['cross_psf_zero_shot_featured_auc']:.2f}→{a1['cross_psf_zero_shot_featured_auc']:.2f}",
+            transform=ax2.transAxes,
+            fontsize=6.4,
+            bbox=dict(boxstyle="round,pad=0.25", facecolor=BG_TINT, edgecolor=LINE),
+        )
+    ax2.set_ylim(0.0, 1.08)
+    ax2.set_xlabel("Cosmic epoch redshift z (0 → 10.5 Gyr)")
+    ax2.set_ylabel("Subspace cosine / fraction")
+    ax2.set_title("C. Cosmic Noon (z=0→2) & RG-JEPA", loc="left", pad=8)
+    ax2.legend(loc="center right", fontsize=6.4)
+    _clean_ax(ax2, "both")
+
+    fig.savefig(FIG_DIR / "fig13_global_and_survey_universality.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     core = json.loads((DATA / "core.json").read_text())
     m9 = json.loads((DATA / "phase12c_all9_manifolds.json").read_text())
@@ -1004,6 +1088,7 @@ def main() -> None:
     p16a = _opt("ext_p16a_universal_state_coarse_graining.json")
     p16b = _opt("ext_p16b_multisurvey_and_tng_dynamics.json")
     p17 = _opt("ext_p17_dissertation_18models.json")
+    p18 = _opt("ext_p18_global_survey_universality.json")
 
     make_fig1(core, d1_traj)
     make_fig2(m9, p14b)
@@ -1019,6 +1104,7 @@ def main() -> None:
         make_fig10(ext_a, ext_d, ext_e, ext_f, ext_h)
     make_fig11(p15c, p15d, p16a, p16b)
     make_fig12(p15a, p15b, p15e, p17)
+    make_fig13(p18)
     print("Generated publication PDF figures in", FIG_DIR)
 
 

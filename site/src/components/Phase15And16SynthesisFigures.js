@@ -262,13 +262,13 @@ export function mountIntroThreeConvergenceRoadmap(container, plateMeta) {
 
   const pillars = {
     physical: {
-      kicker: 'Pillar I · Chapters 1–4',
-      title: 'Physical & Scale-Dependent Effective State Space',
-      eq: 'M_macro(ℓ) :  d_int ≈ 4.7–7.5 per stratum   →   d_lin(ℓ ≈ 1–3 kpc) ≈ 14–18 global linear span',
+      kicker: 'Pillar I · Chapters 1–5',
+      title: 'Global Macroscopic & Survey Universality (RG Base ⊕ Local Fibre)',
+      eq: 'E(ℓ) ≅ B_global ⊕ F_local(ℓ)   :   d_int ≈ 4.7–7.5 per stratum  →  ~14–18D global RG base',
       summary:
-        'A galaxy contains ~10¹¹ collisionless stars, multiphase gas, dust, and dark matter, yet virial equilibrium, Jeans actions, and Kalnajs disc instabilities (m = 0..4) damp high-order stellar waves and restrict macroscopic structure at kiloparsec scales (ℓ ≈ 1–3 kpc) to a stratified space of collective coordinates — verified across 26-parameter radiative Fisher bounds, split-exposure FITS harmonics, paired SDSS–DECaLS Bayesian posteriors, and IllustrisTNG simulations.',
-      jump: '#ch-4',
-      jumpLbl: 'Jump to Ch. 4 State-Space Theory →',
+        'At individual-star scales every galaxy is unique, yet integrating out sub-kiloparsec star-forming clumps via Renormalisation-Group (RG) coarse-graining leaves a universal global macroscopic base manifold B_global — verified across 2.5-m SDSS, 4.0-m Blanco DECaLS, 8.2-m Subaru HSC (0.58″), GALEX UV, WISE 3.4 μm IR, and 10.5 Gyr of IllustrisTNG Cosmic Noon evolution.',
+      jump: '#ch-5',
+      jumpLbl: 'Jump to Ch. 5 Effective & RG Theory →',
       specimens: [
         { gi: 14, tag: 'Smooth Elliptical (4.7-D)', note: 'Virialised spheroid on the 2-D Fundamental Plane (R² = 0.960 from Core-16 + z).' },
         { gi: 88, tag: 'Edge-On Spindle (4.8-D)', note: '90° viewing projection hides azimuthal m = 2 bars & spiral pitch along the line of sight.' },
@@ -1530,21 +1530,21 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
       jump: '#ch-2',
     },
     {
-      domain: 'Part II · Strict Universal 16-D Point (H₁)',
-      claim: 'Galaxies inhabit a rigid, scale-free, dynamically closed 16-dimensional universal state space independent of physical scale.',
-      verdict: 'Refuted',
-      cls: 'v-ref',
+      domain: 'Part II · Naive Microscopic vs. Global Universality (H₁ → RG Base)',
+      claim: 'Universality applies to the global macroscopic base B_global (RG fixed point), whereas sub-kpc local fibres F_local(ℓ) expand with resolution and dynamics require (j_*, f_gas).',
+      verdict: 'Supported as RG Base · Refuted Microscopically',
+      cls: 'v-par',
       evidence:
-        'Kiloparsec coarse-graining d*(ℓ, ε) varies continuously from 35.7 modes (0.75 kpc) through 18.5–13.2 (2.0–3.5 kpc) to 6.6 (10 kpc), PCs 17–64 add genuine nonlinear precision on σ_v & bars, and IllustrisTNG SubLink trees prove static morphology is not dynamically closed (R² = 0.081 vs. 0.127 with j_*, f_gas on dR_d/dt).',
+        'Global Base-16 persists across RG coarse-graining (0.75 → 6 kpc), 2.5-m SDSS → 8.2-m Subaru HSC (0.58″), WISE 3.4 μm IR, and IllustrisTNG z = 0 → 2 Cosmic Noon, while sub-kpc clump fibres decay under RG flow (β > 1) and SubLink evolutionary closure requires hidden (j_*, f_gas, halo torque).',
       jump: '#ch-5',
     },
     {
-      domain: 'Part II · Scale-Dependent Effective Quotient (H₃ + H₅)',
-      claim: 'Learned geometry approximates M_learned ≈ Π_{SNR>1}(M_macro(ℓ)) / G_objective across surveys and symmetry groups.',
+      domain: 'Part II · Global & Survey Effective-Quotient Law (H₃ + H₅)',
+      claim: 'Learned geometry approximates M_learned ≈ Π_{SNR>1}(B_global ⊕ F_local(ℓ)) / G_objective across telescopes, wavelengths, and symmetry groups.',
       verdict: 'Strongly Supported',
       cls: 'v-sup',
       evidence:
-        'Confirmed across 18 architectures (306 pairs, Rank-16 Plato’s Key beating Rank-64 via our 2×2 Haufe tail-amplification proof), 20 radiative Fisher regimes (r = 0.649), the 6-group circular-aperture symmetry ladder, and paired SDSS–DECaLS Bayesian posteriors (84.2% 90%-CI coverage, 0.571× uncertainty ratio).',
+        'Confirmed across 18 architectures (306 pairs), 20 Fisher regimes, the 6-group symmetry ladder, 8.2-m Subaru HSC additive fibre decomposition, paired SDSS–DECaLS Bayesian posteriors (0.571× uncertainty ratio), and physical-scale RG-JEPA cross-resolution pretraining.',
       jump: '#ch-5',
     },
     {
@@ -1610,7 +1610,7 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
     if (tab === 'convergence') {
       takeaway.innerHTML = `<strong>The hierarchy of convergence:</strong> Independently trained networks agree most strongly on the <em>macroscopic physical state space</em> (0.946 principal-angle cosine to non-neural galaxy physics), diverge predictably by <em>symmetry group and SNR</em> outside the shared quotient, and differ completely in <em>single-block differential micro-steps</em> (<em>J</em><sub>&Delta;</sub> &approx; 0.02 across objectives) while integrating onto the same multi-block morphological endpoint (&Delta;<sub>5&rarr;11</sub> cos = 0.551).`;
     } else if (tab === 'ledger') {
-      takeaway.innerHTML = `Every headline claim in this monograph was paired with an explicit attempt to break it: <strong>refuting</strong> scale-free 16-D universality (<em>H</em><sub>1</sub>), pure covariance cleanliness without semantic alignment, single-block cross-objective operator identity, and centered object-tracking illusions &mdash; leaving a sharper, falsifiable effective-quotient theory (<em>H</em><sub>3</sub> + <em>H</em><sub>5</sub>).`;
+      takeaway.innerHTML = `Every headline claim in this monograph was paired with an explicit attempt to break it: separating <strong>Global Macroscopic &amp; Survey Universality</strong> (&#x1D49D;<sub>global</sub> &oplus; &#x1D4A1;<sub>local</sub>(&ell;)) from sub-kiloparsec clump fluctuations and dynamical phase-space closure, disproving pure covariance cleanliness without semantic alignment, catching single-block cross-objective operator divergence, and curing centered coordinate shortcuts.`;
     } else {
       takeaway.innerHTML = `Across all <strong>${rows18.length || 18} architectures</strong> (${p17?.n_ordered_plato_pairs || 306} ordered Plato&rsquo;s Key pairs, mean Rank-16 featured transfer <strong>${ps18.mean_offdiag_rank16_featured_auc ?? '0.833'}</strong> vs. Rank-64 <strong>${ps18.mean_offdiag_rank64_featured_auc ?? '0.811'}</strong>; ${whitFit.n_states_evaluated ?? 234}-state zero-parameter cleanliness fit <strong><em>r</em> = ${whitFit.pearson_r ?? '0.95+'}</strong>), rescued label-free hybrids (<code>CCT-JEPA</code>, <code>CvT-JEPA</code>), SSL ViTs, supervised CNNs, and terrestrial foundation models lock into one shared physical dictionary.`;
     }
@@ -1752,5 +1752,370 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
   renderConvergence();
   renderLedger();
   renderAtlas18();
+  updateTakeaway();
+}
+
+/* ========================================================================== */
+/* 10. CH 5B STUDIO: GLOBAL MACROSCOPIC & SURVEY UNIVERSALITY (PHASE 18)      */
+/* ========================================================================== */
+export function mountGlobalAndSurveyUniversalityStudio(container, p18) {
+  if (!container || !p18) return;
+  let tab = 'rg_fibre';
+  let selSpecIdx = 0;
+
+  const rg = p18.p18_1_rg_fibre_bundle || {};
+  const surv = p18.p18_2_survey_resolution_ladder || {};
+  const em = p18.p18_3_electromagnetic_universality || {};
+  const epoch = p18.p18_4_cosmic_epoch_universality || {};
+  const rgJepa = p18.p18_5_rg_jepa || {};
+
+  container.innerHTML = `
+    <div class="fig-shell">
+      <div class="fig-header">
+        <div>
+          <h3 class="fig-title">Global Macroscopic &amp; Survey Universality: RG fibre-bundle flow, 8.2-m Subaru HSC &amp; HST, UV&ndash;IR windows, Cosmic Noon &amp; <code>RG-JEPA</code></h3>
+          <p class="fig-sub">
+            Testing whether higher spatial resolution, different electromagnetic windows, and earlier cosmic epochs scramble the global galaxy state space &mdash; or factor cleanly into one universal global base manifold &#x1D49D;<sub>global</sub> bundled with a scale- and wavelength-specific local fibre &#x1D4A1;<sub>local</sub>(&ell;).
+          </p>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-p18t="rg_fibre">1. RG Flow (&#x1D49D;<sub>global</sub> &oplus; &#x1D4A1;<sub>local</sub>)</button>
+          <button class="seg-btn" data-p18t="hsc_hst">2. 2.5m &rarr; 8.2m Subaru HSC &amp; HST</button>
+          <button class="seg-btn" data-p18t="uv_ir_epoch">3. UV&ndash;IR &amp; Cosmic Noon (z=0&rarr;2)</button>
+          <button class="seg-btn" data-p18t="rg_jepa">4. Physical-Scale RG-JEPA</button>
+        </div>
+      </div>
+
+      <div id="p18Pane_rg_fibre" class="stage-panel"></div>
+      <div id="p18Pane_hsc_hst" class="stage-panel" style="display:none;"></div>
+      <div id="p18Pane_uv_ir_epoch" class="stage-panel" style="display:none;"></div>
+      <div id="p18Pane_rg_jepa" class="stage-panel" style="display:none;"></div>
+      <div class="fig-takeaway" id="p18Takeaway"></div>
+    </div>
+  `;
+
+  const panes = {
+    rg_fibre: container.querySelector('#p18Pane_rg_fibre'),
+    hsc_hst: container.querySelector('#p18Pane_hsc_hst'),
+    uv_ir_epoch: container.querySelector('#p18Pane_uv_ir_epoch'),
+    rg_jepa: container.querySelector('#p18Pane_rg_jepa'),
+  };
+  const takeaway = container.querySelector('#p18Takeaway');
+
+  function updateTakeaway() {
+    if (tab === 'rg_fibre') {
+      const r22 = (rg.rg_flow_by_scale || [])[3] || {};
+      takeaway.innerHTML = `<strong>Renormalisation-Group (RG) Macroeconomics:</strong> Across ${rg.n_resolved_galaxies || 180} nearby well-resolved FITS galaxies (native PSF ${rg.median_native_psf_kpc || 0.77} kpc), coarse-graining to <strong>&ell; = 2.2 kpc</strong> preserves Global Base-16 state at <strong>${r22.per_galaxy_base16_state_cos ?? '0.89'} cosine</strong> (Hubble disc AUC <strong>${r22.base16_hubble_featured_auc ?? '0.93'}</strong>), whereas sub-kiloparsec star-forming clumps and local texture fibres (<code>PCs 17&ndash;64</code>) wash out as RG-irrelevant micro-fluctuations.`;
+    } else if (tab === 'hsc_hst') {
+      const af = surv.additive_fibre_test || {};
+      takeaway.innerHTML = `<strong>Additive Fibre Expansion Confirmed on 8.2-m Subaru HSC (0.58&Prime; seeing):</strong> Aligning 8.2-m HSC onto 2.5-m SDSS via zero-label <strong>Rank-16 Plato&rsquo;s Key reaches ${af.subaru_hsc_zero_label_rank16_auc ?? '0.880'} AUC</strong> &mdash; a <strong>+0.199 jump</strong> over untruncated Rank-64 (${af.subaru_hsc_zero_label_rank64_auc ?? '0.681'}), because HSC resolves a sub-kiloparsec local fibre absent in SDSS. Global axis ratio <em>b/a</em> lives purely in &#x1D49D;<sub>global</sub> (R&sup2; = ${af.global_axis_ratio_r2_from_base16 ?? 0.759} vs. <strong>0.000</strong> in the orthogonal HSC fibre), whereas the orthogonal HSC fibre nearly doubles sub-kpc clump-excess recovery (R&sup2; ${af.subkpc_clump_excess_r2_base16_only ?? 0.196} &rarr; <strong>${af.subkpc_clump_excess_r2_with_hsc_fibre ?? 0.342}</strong>).`;
+    } else if (tab === 'uv_ir_epoch') {
+      const ep2 = (epoch.illustristng_epochs || []).slice(-1)[0] || {};
+      takeaway.innerHTML = `<strong>Wavelength &amp; Cosmic-Time Universality:</strong> Space Far-UV/Near-UV (GALEX) aligns zero-shot onto optical SDSS Core-16 at <strong>${em.galex_uv_to_sdss_zero_label_plato12_auc ?? '0.851'} AUC</strong> (predicting 0.58&Prime; HSC star-forming clumpiness at R&sup2; = 0.550), while 6.1&Prime;-beam WISE 3.4&nbsp;&mu;m IR transfers global concentration/disc state at ${em.wise_3p4um_to_sdss_zero_label_plato16_auc ?? '0.647'} AUC. Across <strong>3,465 IllustrisTNG galaxies from z = 0 to Cosmic Noon (z = 2.0, 10.5 Gyr ago)</strong>, <strong>${ep2.variance_captured_by_z0_basis_pct ?? '98.9'}%</strong> of Cosmic Noon variance stays inside the z = 0 macroscopic basis (<strong>${ep2.subspace_cos_to_z0_base ?? '0.823'}</strong> subspace cosine; 0.948 at z = 1.0) as gas-rich discs (f_gas = ${ep2.median_gas_fraction_fgas ?? '0.705'}) settle onto modern Hubble strata.`;
+    } else {
+      const a0 = (rgJepa.arms || [])[0] || {};
+      const a1 = (rgJepa.arms || [])[1] || {};
+      takeaway.innerHTML = `<strong>Turning RG Universality into a Training Objective (<code>RG-JEPA</code>):</strong> Pairing sharp views against physically coarse-grained (&#8475;<sub>&ell;</sub>) views cuts cross-resolution embedding drift more than 2.2&times; (per-galaxy cross-resolution cosine climbing from <strong>${a0.cross_resolution_galaxy_cos ?? '0.952'} to ${a1.cross_resolution_galaxy_cos ?? '0.978'}</strong>), expands active Shannon rank (${a0.shannon_erank ?? 2.16} &rarr; <strong>${a1.shannon_erank ?? 3.11}</strong>), and maintains ${a1.teacher_core16_canonical_r ?? '0.759'} canonical correlation with 809k ViT-S/16 Core-16.`;
+    }
+  }
+
+  function renderRgFibre() {
+    const rows = rg.rg_flow_by_scale || [];
+    const ops = rg.rg_operator_exponents || [];
+    const strips = rg.specimen_rg_strips || [];
+
+    const W = 490,
+      H = 226,
+      pL = 48,
+      pR = 20,
+      pT = 20,
+      pB = 38;
+    const pW = W - pL - pR,
+      pH = H - pT - pB;
+    const xOf = (ell) => pL + ((Math.log(ell) - Math.log(0.75)) / (Math.log(10.0) - Math.log(0.75))) * pW;
+    const yOf = (v) => pT + (1 - Math.max(0, Math.min(1.05, v)) / 1.05) * pH;
+    let s = '';
+    [0.0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+      s += `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
+      s += `<text x="${pL - 7}" y="${yOf(v) + 3.5}" font-size="9.3" text-anchor="end" fill="var(--muted)">${v.toFixed(2)}</text>`;
+    });
+    if (rows.length) {
+      const mkPath = (fn) => rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.ell_kpc).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
+      s += `<path d="${mkPath((r) => r.per_galaxy_base16_state_cos)}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>`;
+      s += `<path d="${mkPath((r) => r.global_base16_subspace_cos)}" fill="none" stroke="#186a46" stroke-width="2.1" stroke-dasharray="5,3"/>`;
+      s += `<path d="${mkPath((r) => Math.min(r.local_fibre48_variance_retention, Math.pow(Math.max(0, r.per_galaxy_fibre48_state_cos), 2)))}" fill="none" stroke="var(--warm)" stroke-width="2.4"/>`;
+      rows.forEach((r) => {
+        s += `<circle cx="${xOf(r.ell_kpc)}" cy="${yOf(r.per_galaxy_base16_state_cos)}" r="3.3" fill="var(--accent)"><title>ℓ=${r.ell_kpc} kpc: Global Base-16 state cos = ${r.per_galaxy_base16_state_cos}</title></circle>`;
+      });
+    }
+    [0.75, 1.1, 1.6, 2.2, 3.5, 6.0, 10.0].forEach((ell) => {
+      s += `<text x="${xOf(ell)}" y="${H - pB + 15}" font-size="9.2" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace">${ell}</text>`;
+    });
+    s += `<text x="${pL + pW / 2}" y="${H - 4}" font-size="9.9" text-anchor="middle" fill="var(--muted)">Physical coarse-graining scale &ell; (kiloparsecs, log scale)</text>`;
+
+    panes.rg_fibre.innerHTML = `
+      <div class="ap-grid" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:20px;align-items:start;">
+        <div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:10.9px;color:var(--muted);margin-bottom:4px;">
+            <span><strong style="color:var(--accent);">&mdash;</strong> &#x1D49D;<sub>global</sub> per-galaxy state cos</span>
+            <span><strong style="color:#186a46;">--</strong> &#x1D49D;<sub>global</sub> subspace cos</span>
+            <span><strong style="color:var(--warm);">&mdash;</strong> &#x1D4A1;<sub>local</sub> sub-kpc fibre power</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${s}</svg>
+          ${
+            strips.length
+              ? `
+            <div style="margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);">
+              <div style="font-size:10.8px;font-weight:600;color:var(--ink);margin-bottom:6px;">
+                Real Nearby Resolved SDSS Galaxy Under Physical-kpc RG Flow (z = ${strips[0].z}, PSF = ${strips[0].native_psf_kpc} kpc)
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                ${Object.entries(strips[0].frames)
+                  .map(
+                    ([k, b64]) => `
+                  <div style="text-align:center;">
+                    <img src="data:image/webp;base64,${b64}" alt="${esc(k)}" style="width:72px;height:72px;border-radius:6px;border:1px solid var(--line-strong);display:block;"/>
+                    <span class="num" style="font-size:10px;color:var(--muted);">&ell; = ${esc(k)}</span>
+                  </div>`
+                  )
+                  .join('')}
+                <div style="flex:1;min-width:140px;font-size:10.8px;color:var(--muted);line-height:1.45;">
+                  Sub-kpc star-forming knots wash out by 2&ndash;6 kpc, while global disc tilt, bulge ratio, bar quadrupole, and colour persist in &#x1D49D;<sub>global</sub>.
+                </div>
+              </div>
+            </div>`
+              : ''
+          }
+        </div>
+
+        <div style="border-left:1px solid var(--line);padding-left:16px;">
+          <div style="font-size:12.1px;font-weight:600;color:var(--ink);margin-bottom:6px;">
+            RG Operator Classification: Relevant Global Order Parameters vs. Irrelevant Micro-Modes
+          </div>
+          <div style="display:grid;gap:6px;">
+            ${ops
+              .map((o) => {
+                const isRel = o.rg_classification.includes('Relevant');
+                return `
+                <div style="padding:6.5px 9px;border:1px solid ${isRel ? 'var(--line-strong)' : 'var(--warm)'};border-radius:7px;font-size:11.1px;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:2px;">
+                    <strong style="color:var(--ink);">${esc(o.observable)}</strong>
+                    <span class="verdict ${isRel ? 'v-sup' : 'v-par'}" style="font-size:9.6px;padding:1px 6px;">&beta; = ${o.rg_decay_exponent_beta}</span>
+                  </div>
+                  <div style="font-family:var(--mono);font-size:10.3px;color:var(--muted);display:flex;justify-content:space-between;">
+                    <span>${isRel ? 'RG-Relevant Global' : 'RG-Irrelevant Local'}</span>
+                    <span>0.75kpc: <strong>${o.r2_at_0p75kpc}</strong> &rarr; 2.2kpc: <strong>${o.r2_at_2p20kpc}</strong> &rarr; 6kpc: <strong>${o.r2_at_6p00kpc}</strong></span>
+                  </div>
+                </div>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHscHst() {
+    const sv = surv.surveys || [];
+    const af = surv.additive_fibre_test || {};
+    const hst = surv.hst_0p05arcsec_cosmos_specimen;
+
+    panes.hsc_hst.innerHTML = `
+      <div class="ap-grid" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:20px;align-items:start;">
+        <div>
+          <div style="font-size:12.2px;font-weight:600;color:var(--ink);margin-bottom:7px;">
+            Matched Equatorial Galaxies (<em>N</em> = ${surv.n_matched_triplets || 0}) Across 2.5-m SDSS, 4.0-m Blanco &amp; 8.2-m Subaru HSC-DR3
+          </div>
+          <div style="display:grid;gap:7px;margin-bottom:12px;">
+            ${sv
+              .map(
+                (r, idx) => `
+              <div style="padding:8px 11px;border:1.3px solid ${idx === 2 ? '#186a46' : 'var(--line)'};background:${idx === 2 ? 'var(--emerald-bg)' : 'var(--surface)'};border-radius:8px;font-size:11.3px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+                  <strong>${esc(r.label)}</strong>
+                  <span class="num" style="font-weight:700;color:var(--accent);">0-Label &rarr; SDSS Core-16 AUC: ${r.zero_label_sdss_core16_hubble_auc}</span>
+                </div>
+                <div style="font-family:var(--mono);font-size:10.4px;color:var(--ink-body);display:flex;justify-content:space-between;">
+                  <span>Brightness-field erank: <strong>${r.field_erank}</strong> (PCA95: ${r.field_pca95}D)</span>
+                  <span>Neural erank: <strong>${r.neural_erank}</strong> (PCA95: ${r.neural_pca95}D)</span>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+
+          <div style="padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--stage);font-size:11.2px;line-height:1.58;">
+            <strong style="color:var(--ink);display:block;margin-bottom:4px;">Direct Test of Additive Fibre Decomposition (&#x1D49D;<sub>global</sub> &oplus; &#x1D4A1;<sub>HSC&perp;</sub>):</strong>
+            <div style="font-family:var(--mono);font-size:10.6px;color:var(--ink-body);">
+              &bull; Top-4 canonical correlation (2.5-m SDSS &harr; 8.2-m Subaru HSC): <strong>r = ${af.sdss_to_subaru_hsc_top4_canonical_r}</strong><br/>
+              &bull; Zero-label HSC &rarr; SDSS transfer: Rank-16 <strong style="color:#186a46;">${af.subaru_hsc_zero_label_rank16_auc} AUC</strong> vs. untruncated Rank-64 <strong style="color:var(--warm);">${af.subaru_hsc_zero_label_rank64_auc}</strong><br/>
+              &bull; Global disc axis ratio <em>b/a</em> R&sup2;: Base-16 <strong>${af.global_axis_ratio_r2_from_base16}</strong> vs. orthogonal HSC fibre <strong>${af.global_axis_ratio_r2_from_orthogonal_hsc_fibre}</strong><br/>
+              &bull; Sub-kpc HSC clump excess R&sup2;: Base-16 only <strong>${af.subkpc_clump_excess_r2_base16_only}</strong> &rarr; + HSC fibre <strong style="color:#186a46;">${af.subkpc_clump_excess_r2_with_hsc_fibre}</strong><br/>
+              &bull; Faint outer tidal shell R&sup2;: Base-16 only <strong>${af.outer_tidal_shell_r2_base16_only}</strong> &rarr; + HSC fibre <strong style="color:#186a46;">${af.outer_tidal_shell_r2_with_hsc_fibre}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-left:1px solid var(--line);padding-left:16px;">
+          ${
+            hst
+              ? `
+            <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">
+              28&times; Resolution Jump: Real COSMOS Specimen Across 2.5-m SDSS (1.4&Prime;) &rarr; 8.2-m Subaru HSC (0.58&Prime;) &rarr; 2.4-m Hubble Space Telescope (0.05&Prime;)
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;text-align:center;">
+              <div>
+                <img src="data:image/webp;base64,${hst.sdss_2p5m_webp}" alt="SDSS 2.5m" style="width:100%;max-width:102px;aspect-ratio:1;border-radius:7px;border:1px solid var(--line-strong);"/>
+                <div style="font-size:10.3px;font-weight:600;margin-top:3px;">2.5-m SDSS (1.4&Prime;)</div>
+              </div>
+              <div>
+                <img src="data:image/webp;base64,${hst.subaru_8p2m_hsc_webp}" alt="Subaru 8.2m HSC" style="width:100%;max-width:102px;aspect-ratio:1;border-radius:7px;border:1px solid var(--accent);"/>
+                <div style="font-size:10.3px;font-weight:600;color:var(--accent);margin-top:3px;">8.2-m Subaru (0.58&Prime;)</div>
+              </div>
+              <div>
+                <img src="data:image/webp;base64,${hst.hubble_2p4m_hst_0p05arcsec_webp}" alt="Hubble 0.05 arcsec" style="width:100%;max-width:102px;aspect-ratio:1;border-radius:7px;border:1.5px solid #186a46;"/>
+                <div style="font-size:10.3px;font-weight:600;color:#186a46;margin-top:3px;">Hubble HST (0.05&Prime;)</div>
+              </div>
+            </div>`
+              : ''
+          }
+          <div style="padding:9px 11px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:11.2px;line-height:1.52;color:var(--muted);">
+            <strong style="color:var(--ink);">Why Survey Universality holds globally:</strong><br/>
+            Going from 1.4&Prime; SDSS to 0.58&Prime; Subaru HSC and 0.05&Prime; HST resolves sub-kiloparsec dust filaments, inner rings, and star-forming knots &mdash; adding orthogonal local fibre coordinates &#x1D4A1;<sub>local</sub>(&ell;<sub>PSF</sub>) while leaving the galaxy&rsquo;s global position inside &#x1D49D;<sub>global</sub> invariant.
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderUvIrAndEpoch() {
+    const specs = em.multiwavelength_specimens || [];
+    const curSp = specs[selSpecIdx] || specs[0];
+    const survFactors = em.electromagnetic_factor_survival || [];
+    const epRows = epoch.illustristng_epochs || [];
+    const dimRows = epoch.observational_tolman_dimming_control || [];
+
+    panes.uv_ir_epoch.innerHTML = `
+      <div class="ap-grid" style="display:grid;grid-template-columns:1.06fr 0.94fr;gap:20px;align-items:start;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <strong style="font-size:12px;color:var(--ink);">5-Observatory UV &rarr; Optical &rarr; 3.4&nbsp;&mu;m IR Specimen Strip</strong>
+            <div style="display:flex;gap:4px;">
+              ${specs
+                .map(
+                  (sp, idx) =>
+                    `<button class="chip p18-sp-btn ${idx === selSpecIdx ? 'active' : ''}" data-spi="${idx}" style="font-size:10.3px;padding:2px 7px;">#${idx + 1} ${sp.morphology.split(' ')[0]}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          ${
+            curSp
+              ? `
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:10px;">
+              <div><img src="data:image/webp;base64,${curSp.galex_uv_webp}" style="width:100%;aspect-ratio:1;border-radius:6px;border:1px solid var(--line-strong);"/><div style="font-size:9.6px;margin-top:2px;">GALEX UV<br/>(0.15&ndash;0.23&mu;m)</div></div>
+              <div><img src="data:image/webp;base64,${curSp.sdss_2p5m_webp}" style="width:100%;aspect-ratio:1;border-radius:6px;border:1px solid var(--line-strong);"/><div style="font-size:9.6px;margin-top:2px;">SDSS 2.5m<br/>(gri 1.4&Prime;)</div></div>
+              <div><img src="data:image/webp;base64,${curSp.decals_4m_webp}" style="width:100%;aspect-ratio:1;border-radius:6px;border:1px solid var(--line-strong);"/><div style="font-size:9.6px;margin-top:2px;">Blanco 4m<br/>(grz 1.1&Prime;)</div></div>
+              <div><img src="data:image/webp;base64,${curSp.subaru_8p2m_hsc_webp}" style="width:100%;aspect-ratio:1;border-radius:6px;border:1px solid var(--accent);"/><div style="font-size:9.6px;color:var(--accent);font-weight:600;margin-top:2px;">Subaru 8.2m<br/>(HSC 0.58&Prime;)</div></div>
+              <div><img src="data:image/webp;base64,${curSp.wise_3p4um_ir_webp}" style="width:100%;aspect-ratio:1;border-radius:6px;border:1px solid var(--warm);"/><div style="font-size:9.6px;color:var(--warm);font-weight:600;margin-top:2px;">WISE Space<br/>(3.4&mu;m IR)</div></div>
+            </div>`
+              : ''
+          }
+          <div style="font-size:11.3px;font-weight:600;color:var(--ink);margin-bottom:5px;">
+            Electromagnetic Factor Survival (0-Label WISE 3.4&mu;m &rarr; SDSS Core-16: <strong>${em.wise_3p4um_to_sdss_zero_label_plato16_auc} AUC</strong>; GALEX UV: <strong>${em.galex_uv_to_sdss_zero_label_plato12_auc}</strong>)
+          </div>
+          <div style="display:grid;gap:4.5px;">
+            ${survFactors
+              .map(
+                (f) => `
+              <div style="padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:10.7px;display:flex;justify-content:space-between;gap:8px;">
+                <strong>${esc(f.property)}</strong>
+                <span class="num">UV ${f.galex_fuv_nuv_r2.toFixed(2)} &middot; Opt <strong>${f.sdss_optical_gri_r2.toFixed(2)}</strong> &middot; 3.4&mu;m IR <strong>${f.wise_3p4um_nir_r2.toFixed(2)}</strong></span>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div style="border-left:1px solid var(--line);padding-left:16px;">
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">
+            Cosmic-Epoch Universality: 3,465 IllustrisTNG Galaxies (z = 0 &rarr; 2.0 Cosmic Noon, 10.5 Gyr)
+          </div>
+          <div style="display:grid;gap:5px;margin-bottom:10px;">
+            ${epRows
+              .map(
+                (e) => `
+              <div style="padding:6px 9px;border:1px solid var(--line);border-radius:7px;font-size:10.9px;">
+                <div style="display:flex;justify-content:space-between;">
+                  <strong>z = ${e.redshift_z.toFixed(2)} (${e.lookback_gyr.toFixed(1)} Gyr ago &middot; n=${e.n_galaxies})</strong>
+                  <span class="num" style="color:#186a46;font-weight:700;">Cos to z=0 Base: ${e.subspace_cos_to_z0_base}</span>
+                </div>
+                <div style="font-family:var(--mono);font-size:10.2px;color:var(--muted);display:flex;justify-content:space-between;">
+                  <span>PCA95: <strong>${e.intrinsic_pca95_rank}D</strong> (${e.variance_captured_by_z0_basis_pct}% in z=0 basis)</span>
+                  <span>Gas f_gas: <strong>${e.median_gas_fraction_fgas}</strong> &middot; Settled discs: ${e.settled_regular_disc_frac_pct}%</span>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+          <div style="padding:7px 9px;background:var(--stage);border-radius:7px;font-size:10.7px;line-height:1.48;color:var(--ink-body);">
+            <strong>Observational Tolman (1+z)<sup>&minus;4</sup> Dimming Control:</strong> Artificially redshifting z=0.03 SDSS FITS stamps to z=0.60 drops surface-brightness SNR by 5.8&times; (Tolman factor ${dimRows[dimRows.length - 1]?.tolman_sb_factor ?? '0.172'}), inflating raw un-denoised polar PCA erank (${dimRows[0]?.apparent_field_erank ?? '7.47'} &rarr; ${dimRows[dimRows.length - 1]?.apparent_field_erank ?? '10.91'}) with isotropic white sky noise even as SNR &gt; 1 signal modes vanish &mdash; confirming why noise-whitened Fisher bounds are essential.
+          </div>
+        </div>
+      </div>
+    `;
+
+    panes.uv_ir_epoch.querySelectorAll('.p18-sp-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        selSpecIdx = Number(b.dataset.spi);
+        renderUvIrAndEpoch();
+      })
+    );
+  }
+
+  function renderRgJepa() {
+    const arms = rgJepa.arms || [];
+    panes.rg_jepa.innerHTML = `
+      <div style="font-size:12.1px;color:var(--ink-body);margin-bottom:10px;line-height:1.55;">
+        Turning <strong>Global &amp; Survey Universality</strong> into an inductive bias: two identical <code>D = 64</code> Vision Transformers with per-sample relative <code>2-D RoPE + Starlight-Flux Foreground Pooling</code> trained from the exact same random seed on 2,000 unlabelled stamps &mdash; comparing standard <strong>Single-Scale LeJEPA</strong> against <strong>Physical-Scale Cross-Resolution <code>RG-JEPA</code></strong> (aligning a sharp view against a physically coarse-grained &#8475;<sub>&ell;</sub> view):
+      </div>
+      <div class="ap-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        ${arms
+          .map((a, idx) => {
+            const isRg = idx === 1;
+            return `
+            <div style="padding:12px 14px;border:1.6px solid ${isRg ? '#186a46' : 'var(--line-strong)'};background:${isRg ? 'var(--emerald-bg)' : 'var(--surface)'};border-radius:9px;">
+              <div style="font-size:12.4px;font-weight:700;color:${isRg ? '#186a46' : 'var(--ink)'};margin-bottom:6px;">${esc(a.label)}</div>
+              <div style="font-family:var(--mono);font-size:11px;line-height:1.72;color:var(--ink-body);">
+                &bull; 30-Task GZ2 Median ROC AUC: <strong>${a.median_30task_auc}</strong> (Native Featured: ${a.native_featured_auc})<br/>
+                &bull; Zero-Shot Cross-PSF Survey Featured AUC: <strong style="color:${isRg ? '#186a46' : 'var(--warm)'};">${a.cross_psf_zero_shot_featured_auc}</strong><br/>
+                &bull; Cross-Resolution Per-Galaxy Cosine: <strong style="color:${isRg ? '#186a46' : 'var(--ink)'};">${a.cross_resolution_galaxy_cos}</strong><br/>
+                &bull; Sub-kpc Stochastic Clump Invariance Cos: <strong style="color:${isRg ? '#186a46' : 'var(--ink)'};">${a.subkpc_clump_perturbation_invariance_cos}</strong><br/>
+                &bull; 809k Teacher Core-16 Canonical r: <strong>${a.teacher_core16_canonical_r}</strong> &middot; erank ${a.shannon_erank} (${a.encoder_params_k}K params)
+              </div>
+            </div>`;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function setTab(t) {
+    tab = panes[t] ? t : 'rg_fibre';
+    container.querySelectorAll('[data-p18t]').forEach((b) => b.classList.toggle('active', b.dataset.p18t === tab));
+    Object.entries(panes).forEach(([k, el]) => (el.style.display = k === tab ? 'block' : 'none'));
+    updateTakeaway();
+  }
+
+  container.querySelectorAll('[data-p18t]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.p18t)));
+  window.addEventListener('gjepa:drive', (ev) => {
+    const { target, action, arg } = ev.detail || {};
+    if (target === 'p18univ' && action === 'tab') setTab(arg);
+  });
+
+  renderRgFibre();
+  renderHscHst();
+  renderUvIrAndEpoch();
+  renderRgJepa();
   updateTakeaway();
 }

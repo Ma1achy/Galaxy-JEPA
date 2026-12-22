@@ -49,6 +49,7 @@ import {
   mountCh8FundamentalPlaneCard,
   mountSpatialFunnelAndCapacityExplorer,
   mountGrandSynthesisMatrix,
+  mountGlobalAndSurveyUniversalityStudio,
 } from './components/Phase15And16SynthesisFigures.js';
 import { bindGlobalProseDrivers } from './components/GalaxySpecimenModal.js';
 
@@ -528,6 +529,7 @@ async function init() {
     p16aData,
     p16bData,
     p17Data,
+    p18Data,
   ] = await Promise.all([
     loadJson('./data/core.json'),
     loadJson('./data/phase11f_goodfire_microscope.json'),
@@ -564,6 +566,7 @@ async function init() {
     loadJson('./data/ext_p16a_universal_state_coarse_graining.json', true),
     loadJson('./data/ext_p16b_multisurvey_and_tng_dynamics.json', true),
     loadJson('./data/ext_p17_dissertation_18models.json', true),
+    loadJson('./data/ext_p18_global_survey_universality.json', true),
   ]);
 
   // Prologue & Intro Roadmap
@@ -624,6 +627,9 @@ async function init() {
   );
   safeMount('UniversalStateSpace', () =>
     mountUniversalStateSpaceExplorer(document.getElementById('widgetUniversalStateSpace'), p16aData, p16bData)
+  );
+  safeMount('GlobalSurveyUniversality', () =>
+    mountGlobalAndSurveyUniversalityStudio(document.getElementById('widgetGlobalSurveyUniversality'), p18Data)
   );
   safeMount('TomographyAndNuisance', () => mountTomographyAndNuisance(document.getElementById('widgetTomography'), coreData));
 
