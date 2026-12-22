@@ -262,48 +262,48 @@ export function mountIntroThreeConvergenceRoadmap(container, plateMeta) {
 
   const pillars = {
     physical: {
-      kicker: 'Pillar I · Chapters 1–5',
-      title: 'Global Macroscopic & Survey Universality (RG Base ⊕ Local Fibre)',
-      eq: 'E(ℓ) ≅ B_global ⊕ F_local(ℓ)   :   d_int ≈ 4.7–7.5 per stratum  →  ~14–18D global RG base',
+      kicker: 'Part I & II · Chapters 1–5',
+      title: 'Big-Picture Body Plans vs. Fine Local Details',
+      eq: '5 to 7 traits per galaxy type   →   ~16 shared global coordinates   +   extra clump axes on sharper mirrors',
       summary:
-        'At individual-star scales every galaxy is unique, yet integrating out sub-kiloparsec star-forming clumps via Renormalisation-Group (RG) coarse-graining leaves a universal global macroscopic base manifold B_global — verified across 2.5-m SDSS, 4.0-m Blanco DECaLS, 8.2-m Subaru HSC (0.58″), GALEX UV, WISE 3.4 μm IR, and 10.5 Gyr of IllustrisTNG Cosmic Noon evolution.',
+        'Every galaxy has a global body plan (size, bulge-vs-disc balance, tilt, colour, dust, central bar, main spiral arms) and fine sub-kiloparsec weather (individual star-forming clumps). Upgrading from 2.5-m SDSS to the 8.2-m Subaru telescope or Hubble leaves the 16-D big-picture map unchanged while adding extra axes on top for newly visible clumps — and the same 16-D room holds across space UV and 10.5 billion years of simulated cosmic history.',
       jump: '#ch-5',
-      jumpLbl: 'Jump to Ch. 5 Effective & RG Theory →',
+      jumpLbl: 'Jump to Ch. 5 Body Plans vs. Details →',
       specimens: [
-        { gi: 14, tag: 'Smooth Elliptical (4.7-D)', note: 'Virialised spheroid on the 2-D Fundamental Plane (R² = 0.960 from Core-16 + z).' },
-        { gi: 88, tag: 'Edge-On Spindle (4.8-D)', note: '90° viewing projection hides azimuthal m = 2 bars & spiral pitch along the line of sight.' },
-        { gi: 204, tag: 'Barred Grand Spiral (7.5-D)', note: 'Opens m = 2 inner bar quadrupole, logarithmic spiral pitch, and radial colour gradient.' },
-        { gi: 412, tag: 'Tidal Merger (+PCs 17–64)', note: 'Non-equilibrium interaction activating lopsided m = 1 dipole and outer tidal tail modes.' },
+        { gi: 14, tag: 'Smooth Elliptical (4.7-D)', note: 'Relaxed round galaxy sitting on the Fundamental Plane (radius predicted at R² = 0.960 from 16-D + distance).' },
+        { gi: 88, tag: 'Edge-On Disc (4.8-D)', note: 'Viewing a disc at 90° hides face-on bar angles and spiral winding along our line of sight.' },
+        { gi: 204, tag: 'Barred Grand Spiral (7.5-D)', note: 'Turns on central bar strength/angle, two-arm spiral pitch, and radial colour gradients all at once.' },
+        { gi: 412, tag: 'Colliding Merger (+PCs 17–64)', note: 'Active tidal collision lighting up finer asymmetric tail dimensions beyond the 16-D core.' },
       ],
     },
     geometric: {
-      kicker: 'Pillar II · Chapters 4–5',
-      title: 'Symmetry-Quotient Geometry & Zero-Parameter Neuron Cleanliness',
-      eq: 'M_learned(s, G)  ≈  Π_{SNR_s ≳ 1}( M_macro(ℓ_eff) )  /  G_objective',
+      kicker: 'Part II · Chapters 4–6',
+      title: 'One Shared 16-D Room — and Why Single Neurons Look Clean',
+      eq: 'All 18 models align with zero labels in 16-D   ·   97% energy in 16 loud axes → 39:1 neuron SNR',
       summary:
-        'Different architectures and training objectives carve predictable quotients of that physical state space: contrastive MoCo-v3 retains sky orientation harmonics (10 V₀ ⊕ V₁ ⊕ 2 V₂ = 16), whereas D₄-invariant LeJEPA quotients out absolute sky angle and reflection chirality. Because 96.5–97.5% of variance concentrates inside that aligned low-rank pancake, native neurons, Haar rotations, TopK SAEs, CIFAR-100 vision backbones, and GPT-2 language neurons obey an explicit zero-parameter spectral-semantic cleanliness law.',
-      jump: '#ch-5',
-      jumpLbl: 'Jump to Ch. 5 Cleanliness Law →',
+        'Whether trained without labels, on millions of human astronomy votes, or on everyday photos of dogs and cars, all 18 models align inside one shared 16-D room with zero labels. And because 97% of variance sits inside that 16-D pancake while the other 368 axes stay quiet, almost any single slice reads out clean physics — predicting neuron cleanliness with zero free parameters across galaxy models, CIFAR-100 photos, and GPT-2 language neurons.',
+      jump: '#ch-6',
+      jumpLbl: 'Jump to Ch. 6 Clean Neurons →',
       specimens: [
-        { gi: 33, tag: 'Neuron #19 Peak (Edge-On)', note: '0.918-AUC spindle unit whose apparent "ambiguous floor" resolves 99.1% into FITS pixel geometry.' },
-        { gi: 129, tag: 'Two-Galaxy Geometric Pun', note: 'Two round cores 30 px apart match the second-moment quadrupole tensor of one tilted disc.' },
-        { gi: 311, tag: 'Chiral S-Wise Spiral', note: 'Parity-odd Spin-0⁻ handedness erased by D₄/O(2) mirror flips, retained by unflipped Zoobot.' },
-        { gi: 519, tag: 'Core-16 Plato Anchor', note: '256–512 unlabelled anchors rotate LeJEPA onto Zoobot & terrestrial DINOv2 (0.955 featured AUC).' },
+        { gi: 33, tag: 'Neuron #19 Peak (Edge-On)', note: '0.918-AUC thin-disc unit whose apparent grey "floor" resolves over 99% into real pixel shapes.' },
+        { gi: 129, tag: 'Two-Galaxy Visual Pun', note: 'Two round galaxies 30 px apart have the exact same overall elongation as one thin tilted disc.' },
+        { gi: 311, tag: 'S-Wound Spiral Handedness', note: 'Mirror handedness erased when models train with mirror flips, kept when flips are turned off.' },
+        { gi: 519, tag: 'Zero-Label Star-Chart Anchor', note: '~300 unlabelled galaxies rotate LeJEPA directly onto Zoobot (0.955 AUC) and everyday DINOv2.' },
       ],
     },
     computational: {
-      kicker: 'Pillar III · Chapters 6–10',
-      title: 'Computational Operators, Coordinate Priors & Minimal 52K Funnels',
-      eq: 'Same objective: J_Δ cos = 0.74–0.86   ·   Cross-objective: J_Δ cos ≈ 0.05  →  Δ_{5→11} cos = 0.55–0.64',
+      kicker: 'Part III · Chapters 7–11',
+      title: 'Different Small Steps, Six Lines of Code & Tiny 52K Networks',
+      eq: 'Same objective: matching 72-head circuits   ·   Different objectives: different micro-steps, same 6-layer journey',
       summary:
-        'Representational convergence does not imply identical local block operators. Two independent LeJEPA seeds build 1-to-1 isomorphic 72-head circuits, whereas LeJEPA and MoCo-v3 implement different single-block updates J_Δ (74% orthogonal tail churn) whose multi-block trajectories compose onto the same 16-D core — allowing zero-shot Frankenstein stitching. Circuit forensics also catches a 6-line WCS coordinate convention and motivates a 52K-parameter (64 tokens × 16 channels) Spatial-Semantic Funnel.',
-      jump: '#ch-10',
-      jumpLbl: 'Jump to Ch. 10 Minimal Funnels →',
+        'Two runs of the same objective wire up matching circuits, whereas different objectives take very different single-layer micro-steps that add up to the same 16-D shift — letting us stitch half of LeJEPA onto half of MoCo-v3. Opening the circuits also caught a 6-line position-tag shortcut (cured instantly by setting pos_embed = 0) and let us shrink the encoder more than 300× into 32K–71K parameters.',
+      jump: '#ch-11',
+      jumpLbl: 'Jump to Ch. 11 Tiny Networks →',
       specimens: [
-        { gi: 67, tag: 'Block-6 Causal Donor', note: 'Transplanting Core-16 tokens flips downstream frozen Blocks 7–10 to donor morphology.' },
-        { gi: 175, tag: 'MaNGA 2-D IFU Rotator', note: 'Spatial patch tokens recover V_rot / σ_{1Re} at R² = 0.743 and D_n(4000) at R² = 0.751.' },
-        { gi: 290, tag: '+32 px Shifted Specimen', note: 'Zeroing pos_embed at inference lifts +32 px off-centre recognition from 0.567 to 0.800 AUC (r = 0.974).' },
-        { gi: 610, tag: '64×16 Funnel Foreground', note: 'Pruning 192 empty-sky tokens after a wide local 3×3 stem compresses global attention 415×.' },
+        { gi: 67, tag: 'Layer-6 Transplant Donor', note: 'Swapping 16-D tokens halfway through Layer 6 makes frozen upper layers output the donor galaxy shape.' },
+        { gi: 175, tag: 'MaNGA 2-D Spin Map', note: 'Three-colour images predict 2-D disc spin (V_rot / σ) at R² = 0.743 across hexagonal fibre bundles.' },
+        { gi: 290, tag: '+32 px Shifted Test Galaxy', note: 'Deleting pos_embed at test time jumps off-centre recognition from 0.567 to 0.800 AUC with zero retraining.' },
+        { gi: 610, tag: '64-Patch Foreground Funnel', note: 'Dropping 192 empty-sky patches after Layer 3 shrinks the mid-layer state 96× without losing accuracy.' },
       ],
     },
   };
@@ -312,13 +312,13 @@ export function mountIntroThreeConvergenceRoadmap(container, plateMeta) {
     <div class="concept-card" style="margin:28px 0 10px;">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">Interactive Monograph Map &middot; Three Forms of Convergence</div>
-          <h4 class="concept-title">Explore the three scientific pillars — and click any specimen cutout to inspect it</h4>
+          <div class="concept-kicker">Interactive Guide &middot; Three Parts of the Story</div>
+          <h4 class="concept-title">Browse the three main questions — and click any galaxy thumbnail to inspect it</h4>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-pil="physical">1. Physical State Space</button>
-          <button class="seg-btn" data-pil="geometric">2. Symmetry &amp; Cleanliness</button>
-          <button class="seg-btn" data-pil="computational">3. Operators &amp; Minimal Nets</button>
+          <button class="seg-btn active" data-pil="physical">1. Body Plans vs. Details</button>
+          <button class="seg-btn" data-pil="geometric">2. Shared Map &amp; Neurons</button>
+          <button class="seg-btn" data-pil="computational">3. Circuits &amp; Tiny Nets</button>
         </div>
       </div>
       <div id="introPillarBody" style="margin-top:10px;"></div>
@@ -1512,66 +1512,66 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
 
   const HYPOTHESIS_LEDGER = [
     {
-      domain: 'Prologue · 2024 Puzzles',
-      claim: 'Binarised volunteer votes — not transformer induction bias — cause zero-collapse on uncertain branches.',
+      domain: 'Prologue · 2024 Dissertation Puzzles',
+      claim: 'Rounding split human votes to 0/1 — not transformer architecture — forces models to predict all-zeros on hard questions.',
       verdict: 'Supported',
       cls: 'v-sup',
       evidence:
-        'Fixing the 2024 Keras `=` PosEmbed (`network.py:202`) and missing CvT skip bugs lifts CCT & CvT to 0.932–0.943 featured AUC, yet 0.5-binarised BCE still induces all-zero collapse on Q4/Q6/Q8/Q9 until label-free CCT-JEPA & CvT-JEPA remove human votes.',
+        'Fixing the 2024 Keras `=` bug (`network.py:202`) and missing CvT skip connections lifts CCT & CvT to 0.93–0.94 featured AUC, yet 0.5-thresholded votes still cause all-zero collapse on uncertain branches until label-free CCT-JEPA & CvT-JEPA remove human votes.',
       jump: '#ch-0',
     },
     {
-      domain: 'Part I · Representation vs. Baselines',
-      claim: 'Fixed multi-scale mathematical operators (e.g. 2-D Morlet wavelet scattering) already match self-supervised ViTs.',
+      domain: 'Part I · Fixed Math vs. Learned Features',
+      claim: 'Fixed mathematical wavelets (2-D Morlet wavelet scattering) already match self-supervised Vision Transformers.',
       verdict: 'Refuted',
       cls: 'v-ref',
       evidence:
-        'Across 10 non-neural feature families, 2-layer Morlet wavelet scattering peaks at 0.748 median AUC (0.666 bars) because complex modulus pooling discards cross-bulge collinear phase; LeJEPA Core-16 reaches 0.795 (0.771 bars, 0.877 on full split).',
+        'Across 10 non-neural baselines, 2-layer Morlet wavelet scattering peaks at 0.748 median AUC (0.666 on bars) because magnitude pooling forgets whether clumps line up straight across the bulge; LeJEPA Core-16 reaches 0.795 (0.771 on bars).',
       jump: '#ch-2',
     },
     {
-      domain: 'Part II · Naive Microscopic vs. Global Universality (H₁ → RG Base)',
-      claim: 'Universality applies to the global macroscopic base B_global (RG fixed point), whereas sub-kpc local fibres F_local(ℓ) expand with resolution and dynamics require (j_*, f_gas).',
-      verdict: 'Supported as RG Base · Refuted Microscopically',
+      domain: 'Part II · Big-Picture Body Plans vs. Tiny Clumps',
+      claim: 'Galaxies share a universal ~16-D big-picture body plan, whereas sub-kiloparsec clumps add extra axes on sharper telescopes.',
+      verdict: 'Supported Globally · Not Star-by-Star',
       cls: 'v-par',
       evidence:
-        'Global Base-16 persists across RG coarse-graining (0.75 → 6 kpc), 2.5-m SDSS → 8.2-m Subaru HSC (0.58″), WISE 3.4 μm IR, and IllustrisTNG z = 0 → 2 Cosmic Noon, while sub-kpc clump fibres decay under RG flow (β > 1) and SubLink evolutionary closure requires hidden (j_*, f_gas, halo torque).',
+        'Blurring out sub-kpc clumps preserves the 16-D body plan (0.89 cosine) while clump axes wash away. Upgrading to 8.2-m Subaru (0.58″) transfers zero-shot into SDSS 16-D at 0.880 AUC while stacking extra clump dimensions cleanly on top — and predicting future evolution still requires hidden gas and spin.',
       jump: '#ch-5',
     },
     {
-      domain: 'Part II · Global & Survey Effective-Quotient Law (H₃ + H₅)',
-      claim: 'Learned geometry approximates M_learned ≈ Π_{SNR>1}(B_global ⊕ F_local(ℓ)) / G_objective across telescopes, wavelengths, and symmetry groups.',
+      domain: 'Part II · Telescope Blur & Training Symmetries',
+      claim: 'A model’s learned space reflects the observable physical modes above noise, filtered by the symmetries of its training objective.',
       verdict: 'Strongly Supported',
       cls: 'v-sup',
       evidence:
-        'Confirmed across 18 architectures (306 pairs), 20 Fisher regimes, the 6-group symmetry ladder, 8.2-m Subaru HSC additive fibre decomposition, paired SDSS–DECaLS Bayesian posteriors (0.571× uncertainty ratio), and physical-scale RG-JEPA cross-resolution pretraining.',
+        'Confirmed across 18 architectures (306 pairs), 20 camera blur/noise/filter settings, 6 training symmetry groups, space UV (GALEX 0.851 AUC), 10.5 Gyr of IllustrisTNG history (98.9% variance in today’s basis), and cross-resolution RG-JEPA.',
       jump: '#ch-5',
     },
     {
-      domain: 'Part II · Universal Spectral-Semantic Cleanliness',
-      claim: 'Single-neuron and TopK-SAE monosemanticity is governed by spectral concentration + variance-semantic alignment (zero free parameters).',
+      domain: 'Part II · Why Single Neurons Look Clean',
+      claim: 'Single neurons look clean whenever most variance sits in a small set of meaningful axes — with zero free parameters.',
       verdict: 'Strongly Supported',
       cls: 'v-sup',
       evidence:
-        'Closed-form equation predicts cleanliness across all 18 galaxy encoders (234 partially whitened states), CIFAR-100 vision models, and GPT-2 (124M) Layer-9 residual & MLP units; proven sharp by the identical-Σ_z tail-planted counterexample (89.1% vs. 0.0%) and Σ-metric whitened TopK SAE collapse (0.0%).',
+        'Random 384-D rotations stay just as clean as native neurons, whereas equalising variance (whitening) drops native neurons and TopK SAEs to 0% clean across all 18 galaxy models (234 states, r = 0.987), CIFAR-100 photo models, and GPT-2 (124M) language neurons.',
       jump: '#ch-6',
     },
     {
-      domain: 'Part III · Cross-Objective Operator Equivalence',
-      claim: 'Independently trained objectives (e.g. LeJEPA vs. MoCo-v3) implement identical single-block computational operators.',
-      verdict: 'Refuted Locally · Supported Globally',
+      domain: 'Part III · Do Models Take the Same Mid-Layer Steps?',
+      claim: 'Models trained with different objectives (e.g. LeJEPA vs. MoCo-v3) apply identical single-layer updates.',
+      verdict: 'Refuted Per-Layer · Supported Over 6 Layers',
       cls: 'v-par',
       evidence:
-        'Same-objective seeds achieve 1-to-1 72-head isomorphism (0.956) and J_Δ cos = 0.74–0.86, whereas cross-objective single-block J_Δ drops near 0.02 (74.4% tail gauge churn) yet composes over multi-block trajectories (Δ_{5→11} Core-16 cos = 0.551) to allow 98.8% zero-shot Frankenstein stitching.',
+        'Two runs of the same objective build 95.6% matching 72-head circuits, whereas different objectives apply very different single-layer updates (~0.02 cosine, 74% quiet-tail scratchpad churn) whose 6-layer paths add up to the same 16-D shift — letting half-models stitch together zero-shot.',
       jump: '#ch-8',
     },
     {
-      domain: 'Part III · Minimal Foreground Computation',
-      claim: 'Computing the 16-D morphological state requires wide 22M-parameter backbones rather than compact foreground relational capacity.',
+      domain: 'Part III · How Small Can a Galaxy Network Be?',
+      claim: 'Computing the 16-D galaxy map requires a 22-million-parameter, 384-channel Vision Transformer.',
       verdict: 'Refuted',
       cls: 'v-ref',
       evidence:
-        'Under matched data exposure, 70.9K-parameter ViT-Narrow (D=32) matches a 1.58M-parameter wide ViT (0.700 vs. 0.693 AUC), Block-3 pruning to 64×16 tokens retains 0.791 AUC (96× smaller state), and 32K–61K foreground students/funnels compress parameter count by 356×–672×.',
+        'On equal training data, a 70.9K-parameter narrow transformer (D = 32, 305× smaller) matches a 1.58M-parameter wide transformer (0.700 vs. 0.693 AUC), dropping 192 empty-sky patches at Layer 3 shrinks activations 96× (0.791 AUC), and distilled students fit in 32.1K parameters (672× smaller).',
       jump: '#ch-11',
     },
   ];
@@ -1580,15 +1580,15 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
     <div class="fig-shell">
       <div class="fig-header">
         <div>
-          <h3 class="fig-title">Synthesis ledger: three tiers of convergence, falsified hypotheses &amp; 18-architecture cross-check</h3>
+          <h3 class="fig-title">What we tested, what held up, and what broke across all 18 architectures</h3>
           <p class="fig-sub">
-            Compare what converges &mdash; and precisely where equivalence breaks &mdash; across physical galaxy structure, representation geometry, and internal block computation, or audit every hypothesis verdict and all 18 architectures side by side.
+            Compare the three levels of agreement (and where each one stops), browse every tested hypothesis and negative result in plain English, or inspect all 18 architectures side by side.
           </p>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-syn="convergence">Three levels of convergence</button>
-          <button class="seg-btn" data-syn="ledger">Hypothesis &amp; falsification ledger</button>
-          <button class="seg-btn" data-syn="atlas18">18-architecture synthesis table</button>
+          <button class="seg-btn active" data-syn="convergence">1. Where models agree &amp; diverge</button>
+          <button class="seg-btn" data-syn="ledger">2. Tested claims &amp; negative results</button>
+          <button class="seg-btn" data-syn="atlas18">3. All 18 models side by side</button>
         </div>
       </div>
 
@@ -1608,11 +1608,11 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
 
   function updateTakeaway() {
     if (tab === 'convergence') {
-      takeaway.innerHTML = `<strong>The hierarchy of convergence:</strong> Independently trained networks agree most strongly on the <em>macroscopic physical state space</em> (0.946 principal-angle cosine to non-neural galaxy physics), diverge predictably by <em>symmetry group and SNR</em> outside the shared quotient, and differ completely in <em>single-block differential micro-steps</em> (<em>J</em><sub>&Delta;</sub> &approx; 0.02 across objectives) while integrating onto the same multi-block morphological endpoint (&Delta;<sub>5&rarr;11</sub> cos = 0.551).`;
+      takeaway.innerHTML = `<strong>In short:</strong> Different neural networks agree strongly on a galaxy&rsquo;s <em>16-D big-picture body plan</em>, trim or expand that map predictably depending on <em>telescope sharpness and training symmetries</em>, and take very different <em>single-layer micro-steps</em> that add up to the same multi-layer shift.`;
     } else if (tab === 'ledger') {
-      takeaway.innerHTML = `Every headline claim in this monograph was paired with an explicit attempt to break it: separating <strong>Global Macroscopic &amp; Survey Universality</strong> (&#x1D49D;<sub>global</sub> &oplus; &#x1D4A1;<sub>local</sub>(&ell;)) from sub-kiloparsec clump fluctuations and dynamical phase-space closure, disproving pure covariance cleanliness without semantic alignment, catching single-block cross-objective operator divergence, and curing centered coordinate shortcuts.`;
+      takeaway.innerHTML = `Every main claim was paired with an attempt to break it: separating the 16-D global body plan from tiny sub-kiloparsec clumps and future evolution, testing whether variance concentration alone makes neurons clean, subtracting skip connections to expose single-layer differences, and sliding galaxies off-centre to catch position-tag shortcuts.`;
     } else {
-      takeaway.innerHTML = `Across all <strong>${rows18.length || 18} architectures</strong> (${p17?.n_ordered_plato_pairs || 306} ordered Plato&rsquo;s Key pairs, mean Rank-16 featured transfer <strong>${ps18.mean_offdiag_rank16_featured_auc ?? '0.833'}</strong> vs. Rank-64 <strong>${ps18.mean_offdiag_rank64_featured_auc ?? '0.811'}</strong>; ${whitFit.n_states_evaluated ?? 234}-state zero-parameter cleanliness fit <strong><em>r</em> = ${whitFit.pearson_r ?? '0.95+'}</strong>), rescued label-free hybrids (<code>CCT-JEPA</code>, <code>CvT-JEPA</code>), SSL ViTs, supervised CNNs, and terrestrial foundation models lock into one shared physical dictionary.`;
+      takeaway.innerHTML = `All <strong>${rows18.length || 18} architectures</strong> (${p17?.n_ordered_plato_pairs || 306} cross-model pairs; ${whitFit.n_states_evaluated ?? 234} whitening states) are benchmarked on the exact same zero-leakage 5,000 / 5,000 galaxy split.`;
     }
   }
 
@@ -1621,43 +1621,43 @@ export function mountGrandSynthesisMatrix(container, p17, p16b, extB) {
       <svg viewBox="0 0 920 218" style="width:100%;height:auto;display:block;margin-bottom:12px;">
         <!-- Tier 1: Physical -->
         <rect x="12" y="14" width="286" height="190" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
-        <text x="26" y="36" font-size="10.2" font-weight="700" fill="var(--accent)" letter-spacing="0.06em">LEVEL I · PHYSICAL STATE SPACE</text>
-        <text x="26" y="56" font-size="13" font-weight="700" fill="var(--ink)">What the Universe Supplies</text>
-        <text x="26" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--accent)">M_macro(ℓ) : d_int ≈ 4.7–7.5 → ~14–18D</text>
-        <text x="26" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Converges: Jeans/virial equilibrium +</text>
-        <text x="26" y="114" font-size="10.3" fill="var(--ink-body)">  Kalnajs m=0..4 collective disc modes</text>
-        <text x="26" y="130" font-size="10.3" fill="var(--ink-body)">  at ℓ ≈ 1–3 kpc (0.946 non-neural cos).</text>
-        <text x="26" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Breaks: Not scale-free (d*(ℓ) climbs at</text>
-        <text x="26" y="168" font-size="10.3" fill="var(--ink-body)">  sub-kpc scales) &amp; not dynamically closed</text>
-        <text x="26" y="184" font-size="10.3" fill="var(--ink-body)">  without hidden (j_*, f_gas, halo torque).</text>
+        <text x="26" y="36" font-size="10.2" font-weight="700" fill="var(--accent)" letter-spacing="0.06em">LEVEL 1 · GALAXY PHYSICS</text>
+        <text x="26" y="56" font-size="13" font-weight="700" fill="var(--ink)">Big-Picture Body Plan</text>
+        <text x="26" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--accent)">5–7 traits per type → ~16-D global map</text>
+        <text x="26" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Holds across 2.5-m SDSS, 4-m Blanco,</text>
+        <text x="26" y="114" font-size="10.3" fill="var(--ink-body)">  8.2-m Subaru, Space UV, and 10.5 Gyr</text>
+        <text x="26" y="130" font-size="10.3" fill="var(--ink-body)">  of simulated galaxy history.</text>
+        <text x="26" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Limit: Sharper mirrors add extra clump</text>
+        <text x="26" y="168" font-size="10.3" fill="var(--ink-body)">  axes on top, and predicting future</text>
+        <text x="26" y="184" font-size="10.3" fill="var(--ink-body)">  evolution needs hidden gas &amp; halo spin.</text>
 
         <text x="311" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
 
         <!-- Tier 2: Geometric -->
         <rect x="324" y="14" width="286" height="190" rx="9" fill="var(--surface)" stroke="#186a46" stroke-width="1.6"/>
-        <text x="338" y="36" font-size="10.2" font-weight="700" fill="#186a46" letter-spacing="0.06em">LEVEL II · QUOTIENT GEOMETRY</text>
-        <text x="338" y="56" font-size="13" font-weight="700" fill="var(--ink)">What Encoders Represent</text>
-        <text x="338" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="#186a46">Π_{SNR&gt;1}(M_macro) / G_objective</text>
-        <text x="338" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Converges: All 18 models align in Core-16</text>
-        <text x="338" y="114" font-size="10.3" fill="var(--ink-body)">  with zero labels; single units obey the</text>
-        <text x="338" y="130" font-size="10.3" fill="var(--ink-body)">  0-param spectral-semantic cleanliness law.</text>
-        <text x="338" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Breaks: Symmetries quotient spin modes</text>
-        <text x="338" y="168" font-size="10.3" fill="var(--ink-body)">  differently (16-D MoCo vs 27-D Sym-LeJEPA)</text>
-        <text x="338" y="184" font-size="10.3" fill="var(--ink-body)">  &amp; whitening (α=1) erases unit cleanliness.</text>
+        <text x="338" y="36" font-size="10.2" font-weight="700" fill="#186a46" letter-spacing="0.06em">LEVEL 2 · REPRESENTATION MAP</text>
+        <text x="338" y="56" font-size="13" font-weight="700" fill="var(--ink)">Shared Room &amp; Clean Neurons</text>
+        <text x="338" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="#186a46">306 model pairs · 39:1 pancake SNR</text>
+        <text x="338" y="98" font-size="10.3" fill="var(--ink-body)">&bull; All 18 models align in 16-D with zero</text>
+        <text x="338" y="114" font-size="10.3" fill="var(--ink-body)">  labels; loud 16-D signal makes single</text>
+        <text x="338" y="130" font-size="10.3" fill="var(--ink-body)">  neurons clean (even in CIFAR &amp; GPT-2).</text>
+        <text x="338" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Limit: Rotation invariance drops sky</text>
+        <text x="338" y="168" font-size="10.3" fill="var(--ink-body)">  angles, and equalising variance (α = 1)</text>
+        <text x="338" y="184" font-size="10.3" fill="var(--ink-body)">  wipes out single-neuron cleanliness.</text>
 
         <text x="623" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="var(--muted)">&rarr;</text>
 
         <!-- Tier 3: Computational -->
         <rect x="636" y="14" width="272" height="190" rx="9" fill="var(--surface)" stroke="var(--warm)" stroke-width="1.6"/>
-        <text x="650" y="36" font-size="10.2" font-weight="700" fill="var(--warm)" letter-spacing="0.06em">LEVEL III · CIRCUIT OPERATORS</text>
-        <text x="650" y="56" font-size="13" font-weight="700" fill="var(--ink)">How Layers Compute It</text>
-        <text x="650" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--warm)">J_Δ ≈ 0.02 (1-blk) → Δ_{5→11} = 0.551</text>
-        <text x="650" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Converges: Same-objective seeds build</text>
-        <text x="650" y="114" font-size="10.3" fill="var(--ink-body)">  1-to-1 72-head circuits; multi-block flows</text>
-        <text x="650" y="130" font-size="10.3" fill="var(--ink-body)">  stitch zero-shot &amp; distil into 32K–71K.</text>
-        <text x="650" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Breaks: Cross-objective single-block J_Δ</text>
-        <text x="650" y="168" font-size="10.3" fill="var(--ink-body)">  diverges (74% tail churn + depth warp) &amp;</text>
-        <text x="650" y="184" font-size="10.3" fill="var(--ink-body)">  stamp-grid tags induce WCS centre lock.</text>
+        <text x="650" y="36" font-size="10.2" font-weight="700" fill="var(--warm)" letter-spacing="0.06em">LEVEL 3 · INTERNAL CIRCUITS</text>
+        <text x="650" y="56" font-size="13" font-weight="700" fill="var(--ink)">Steps, Shortcuts &amp; Tiny Nets</text>
+        <text x="650" y="76" font-size="10.2" font-family="JetBrains Mono, monospace" fill="var(--warm)">1-layer ~0.02 → 6-layer path 0.55</text>
+        <text x="650" y="98" font-size="10.3" fill="var(--ink-body)">&bull; Same objective builds matching 72-head</text>
+        <text x="650" y="114" font-size="10.3" fill="var(--ink-body)">  circuits; multi-layer paths stitch</text>
+        <text x="650" y="130" font-size="10.3" fill="var(--ink-body)">  cleanly &amp; shrink to 32K–71K params.</text>
+        <text x="650" y="152" font-size="10.3" font-weight="600" fill="var(--warm)">&bull; Limit: Different objectives take</text>
+        <text x="650" y="168" font-size="10.3" fill="var(--ink-body)">  different 1-layer steps, and fixed grid</text>
+        <text x="650" y="184" font-size="10.3" fill="var(--ink-body)">  tags cause a centre-pixel shortcut.</text>
       </svg>
     `;
   }
