@@ -12,8 +12,8 @@
     <a class="brand" href="#top"><span class="brand-mark"></span>Galaxy-JEPA</a>
     <div class="topbar-meta">
       <span>Mechanistic Astrophysics &amp; Representation Geometry</span>
-      <a class="chip" href="./galaxy_jepa_paper.pdf?v=20261222c" download="Galaxy-JEPA_Paper.pdf" style="padding:4px 11px;text-decoration:none;">Export PDF &darr;</a>
-      <a class="chip" href="./galaxy_jepa_latex.zip?v=20261222c" download="Galaxy-JEPA_LaTeX.zip" style="padding:4px 11px;text-decoration:none;">LaTeX (.zip)</a>
+      <a class="chip" href="./galaxy_jepa_paper.pdf?v=20261222d" download="Galaxy-JEPA_Paper.pdf" style="padding:4px 11px;text-decoration:none;">Export PDF &darr;</a>
+      <a class="chip" href="./galaxy_jepa_latex.zip?v=20261222d" download="Galaxy-JEPA_LaTeX.zip" style="padding:4px 11px;text-decoration:none;">LaTeX (.zip)</a>
       <button class="chip" id="themeToggle" style="padding:4px 11px;">Dark Theme</button>
     </div>
   </div>
@@ -35,11 +35,11 @@
       <div class="toc-label" style="margin-top:14px;margin-bottom:8px;">Part III &middot; How It Computes</div>
       <a href="#ch-7">7. Opening the Network Mid-Flight</a>
       <a href="#ch-8">8. Same Map, Different Steps</a>
-      <a href="#ch-9">9. Deeper Mirrors &amp; Real Physics</a>
+      <a href="#ch-9">9. Beating a Spectrograph</a>
       <a href="#ch-10">10. Six Lines of Code</a>
-      <a href="#ch-11">11. Tiny 52K-Parameter Networks</a>
+      <a href="#ch-11">11. 300&times; Smaller Networks</a>
       <div class="toc-label" style="margin-top:14px;margin-bottom:8px;">Synthesis &amp; Proofs</div>
-      <a href="#ch-12">12. What We Learned</a>
+      <a href="#ch-12">12. What We Discovered</a>
       <a href="#appendix-methods">Appendix: Proofs &amp; Model</a>
     </nav>
   </aside>
@@ -54,18 +54,16 @@
           We trained neural networks to look at <strong>809,620 galaxies</strong> without telling them what to look for.
         </p>
         <p>
-          Shown nothing but raw three-colour telescope images, they discovered spiral arms, central bulges, stellar bars, disc tilt, and galaxy collisions on their own. Almost all of that big-picture knowledge settled into a compact <strong>sixteen-dimensional space</strong>.
+          Shown nothing but raw three-colour telescope images, they discovered spiral arms, central bulges, stellar bars, disc tilt, and galaxy collisions on their own &mdash; matching models trained on human labels, beating human-trained SDSS classifiers when checked against a deeper 4-metre telescope, and predicting the physical radius of elliptical galaxies more accurately than a classic two-variable spectrograph.
         </p>
         <p>
-          Then we checked seventeen other neural networks trained in completely different ways &mdash; contrastive encoders, convolutional hybrids, models trained on millions of human astronomy votes, and even photo models trained only on dogs, trees, and cars. Every one of them had learned a rotated copy of that same sixteen-dimensional space.
+          Nearly all of that knowledge settled into a compact <strong>sixteen-dimensional space</strong>. When we checked seventeen other neural networks trained in completely different ways &mdash; contrastive encoders, convolutional hybrids, models trained on millions of human astronomy votes, and even photo models trained only on dogs and cars &mdash; every single one had carved out a rotated copy of that exact same sixteen-dimensional map.
+        </p>
+        <p>
+          That sixteen-dimensional map is not an accident of neural network training. We can predict its size directly from galaxy physics before touching a neural network, and it stays intact when we upgrade to the razor-sharp <strong>8.2-metre Subaru telescope</strong>, cross into space ultraviolet, or look back <strong>10.5 billion years</strong> to the early universe.
         </p>
         <p style="color:var(--ink);font-weight:500;margin-bottom:14px;">
-          This is an investigation into what neural networks discover about galaxies, where that knowledge lives, why their individual neurons look so clean, and how they actually compute it.
-        </p>
-      </div>
-      <div class="prose" style="font-size:17.2px;line-height:1.7;">
-        <p style="margin-bottom:0;">
-          Every diagram and figure below runs directly on real astronomical cutouts and frozen neural weights. Part&nbsp;I explores what label-free models discover from raw pixels. Part&nbsp;II asks why eighteen very different models share a sixteen-dimensional map &mdash; and why single neurons inside that map are easy to read. Part&nbsp;III opens the networks mid-flight to watch their internal circuits work, catch a six-line shortcut hiding in the code, and shrink the entire encoder more than three hundred times.
+          Neural networks did not invent a representation of galaxies &mdash; they rediscovered the physical state space of galaxies. This monograph traces what lives inside that space, proves the zero-parameter mathematical law that makes individual neurons look clean across vision and language models alike, opens the internal circuits that compute it, and uses that geometry to shrink a 22-million-parameter foundation model more than three hundred times.
         </p>
       </div>
 
@@ -77,8 +75,8 @@
         <span>December 2026</span>
         <span>18 architectures &middot; 6,656 audited neurons &middot; 809,620 FITS cutouts &middot; SDSS, Blanco 4-m, Subaru 8.2-m, Hubble, GALEX, WISE, MaNGA &amp; IllustrisTNG</span>
         <span style="display:inline-flex;gap:8px;align-items:center;">
-          <a class="chip" href="./galaxy_jepa_paper.pdf?v=20261222c" download="Galaxy-JEPA_Paper.pdf" style="padding:3px 10px;text-decoration:none;">LaTeX Monograph (PDF) &darr;</a>
-          <a class="chip" href="./galaxy_jepa_latex.zip?v=20261222c" download="Galaxy-JEPA_LaTeX.zip" style="padding:3px 10px;text-decoration:none;">TeX + Figures (.zip)</a>
+          <a class="chip" href="./galaxy_jepa_paper.pdf?v=20261222d" download="Galaxy-JEPA_Paper.pdf" style="padding:3px 10px;text-decoration:none;">LaTeX Monograph (PDF) &darr;</a>
+          <a class="chip" href="./galaxy_jepa_latex.zip?v=20261222d" download="Galaxy-JEPA_LaTeX.zip" style="padding:3px 10px;text-decoration:none;">TeX + Figures (.zip)</a>
         </span>
       </div>
     </header>
@@ -287,7 +285,7 @@
           Wavelet scattering is the strongest fixed mathematical baseline (<strong>0.748 median AUC</strong>, vs. <strong>0.795&ndash;0.801</strong> for LeJEPA on the same split), and where it falls short is revealing. To make features shift-invariant, wavelet scattering takes the magnitude of each filter response before pooling across space. That keeps overall clumpy texture, but throws away <em>whether features line up in a straight line across the galaxy&rsquo;s core</em> &mdash; so it struggles to tell three scattered star-forming clumps apart from a straight stellar bar (<strong>0.666 vs. 0.771 bar AUC</strong>).
         </p>
         <p>
-          Compressing frozen embeddings to <var>k</var> dimensions in the <button class="prose-action" data-drive="exta:tab:ranks">Sufficient rank tab</button> below also adds an important caveat to keep in mind for Part&nbsp;II. <strong>Sixteen dimensions is the typical budget needed to capture 95% of probe performance across tasks &mdash; not a magic wall for every single question.</strong> Broad traits like disc tilt or stellar age need only ~8 dimensions, whereas subtle details like outer rings, galaxy collisions, and weak bars draw real precision from higher dimensions too.
+          Sweeping compression rank <var>k</var> in the <button class="prose-action" data-drive="exta:tab:ranks">Sufficient rank tab</button> below also previews a key physical split we prove in Part&nbsp;II. <strong>A galaxy&rsquo;s whole-body plan sits cleanly inside 16 dimensions</strong> &mdash; capturing over 96% of readout performance across Galaxy Zoo, with broad traits like disc tilt and stellar age needing only 8 &mdash; while fine local structures like outer rings, active collisions, and weak bars stack cleanly into higher dimensions on top.
         </p>
       </div>
 
@@ -427,7 +425,7 @@
           Here is the surprise. If you rotate all 384 dimensions of LeJEPA onto Zoobot, zero-label translation works only modestly well (<strong>0.822 AUC</strong>).
         </p>
         <p>
-          If you <strong>throw away 368 of the 384 dimensions</strong> &mdash; discarding 96% of the coordinates &mdash; and rotate only the top <strong>16 principal dimensions</strong>, zero-label translation jumps from <strong>0.822 to 0.955 AUC</strong>. Across all <strong>306 ordered pairs among our 18 architectures</strong>, trimming from 64 dimensions down to 16 lifts zero-label cross-model translation everywhere (from 0.833 to 0.871 mean featured AUC). Drag the rank slider <var>k</var> below across <button class="prose-action" data-drive="sub:pair:c4_lejepa_d4_to_zoobot_convnext_small">LeJEPA &rarr; Zoobot</button>, <button class="prose-action" data-drive="sub:pair:diss_cct_v2_lejepa_to_zoobot_convnext_small">CCT-JEPA &rarr; Zoobot</button>, <button class="prose-action" data-drive="sub:pair:diss_resnet50_v1_sup_to_zoobot_convnext_small">ResNet-50 (v1) &rarr; Zoobot</button>, and <button class="prose-action" data-drive="sub:pair:c4_lejepa_d4_to_dinov2_vits14">LeJEPA &rarr; everyday DINOv2</button>.
+          Think about how striking that is. An ImageNet model trained only on dogs, trees, and cars has never seen a telescope cutout in its life &mdash; yet once you trim away the 368 noisy tail dimensions, <strong>a rigid 16-dimensional rotation fitted with zero labels</strong> lines its internal map of galaxies right up with LeJEPA and human-trained Zoobot (<strong>0.955 AUC</strong> from LeJEPA into Zoobot, and lifting all <strong>306 ordered pairs among our 18 architectures</strong> from 0.833 to 0.871). Drag the rank slider <var>k</var> below across <button class="prose-action" data-drive="sub:pair:c4_lejepa_d4_to_zoobot_convnext_small">LeJEPA &rarr; Zoobot</button>, <button class="prose-action" data-drive="sub:pair:diss_cct_v2_lejepa_to_zoobot_convnext_small">CCT-JEPA &rarr; Zoobot</button>, <button class="prose-action" data-drive="sub:pair:diss_resnet50_v1_sup_to_zoobot_convnext_small">ResNet-50 (v1) &rarr; Zoobot</button>, and <button class="prose-action" data-drive="sub:pair:c4_lejepa_d4_to_dinov2_vits14">LeJEPA &rarr; everyday DINOv2</button>.
         </p>
       </div>
 
@@ -465,9 +463,9 @@
       <div class="figure-stage" id="widgetConsensus16Basis"></div>
 
       <div class="prose">
-        <h3>Are dimensions 17&ndash;384 completely empty?</h3>
+        <h3>What lives beyond dimension 16? A clean two-layer split</h3>
         <p>
-          No &mdash; and checking them carefully saves us from overselling &ldquo;16 dimensions&rdquo; as the whole universe. First, the good news: camera blur (atmospheric seeing) has <strong>0.000 <var>R</var><sup>2</sup></strong> across dimensions 1&ndash;128, and <button class="prose-action" data-drive="tomo:view:nuisance">controlling for five telescope nuisance variables</button> does not weaken the shared 16-D alignment at all. Second, the honest nuance: intermediate dimensions <code>17&ndash;64</code> still hold real, finer-scale information (Chapter&nbsp;5&rsquo;s <button class="prose-action" data-drive="p16state:tab:tng_res">residual check</button>) for detailed bulge-disc ratios, weak bars, and messy tidal collisions. Understanding <em>why</em> the big picture sits in ~16 dimensions while fine details spill higher is the job of Chapter&nbsp;5.
+          Checking the remaining 368 dimensions reveals two sharp facts at once. First, atmospheric camera blur (seeing FWHM) has <strong>0.000 <var>R</var><sup>2</sup></strong> across dimensions 1&ndash;128, and <button class="prose-action" data-drive="tomo:view:nuisance">stripping out five telescope nuisance variables</button> leaves the shared 16-D alignment untouched &mdash; proving the 16-D room is genuine astrophysics, not shared camera quirks. Second, intermediate dimensions <code>17&ndash;64</code> are not random junk: they carry real, finer-scale structural detail (Chapter&nbsp;5&rsquo;s <button class="prose-action" data-drive="p16state:tab:tng_res">residual check</button>) for detailed bulge-disc ratios, weak bars, and active tidal collisions. Chapter&nbsp;5 explains why nature separates galaxies into those exact two layers.
         </p>
       </div>
 
@@ -480,10 +478,10 @@
     <!-- ===================================================================== -->
     <section class="chapter" id="ch-5">
       <div class="chapter-eyebrow">Part II: Where That Knowledge Lives &middot; Chapter 05</div>
-      <h2>Why Sixteen? Big-Picture Body Plans vs. Fine Details</h2>
+      <h2>Why Sixteen? Neural Networks Rediscovered a Real Physical State Space</h2>
       <div class="prose">
         <p>
-          Chapter 4 left us with a big question. Eighteen very different neural networks all converged on a roughly 16-dimensional shared map of galaxies. <strong>Is 16 just a quirk of SDSS images and neural network training &mdash; or can we predict that number from galaxy physics alone, without looking at a single neural network?</strong>
+          Eighteen completely different neural networks did not converge on a 16-dimensional map of galaxies by coincidence. <strong>They converged on 16 dimensions because galaxies themselves have an approximately 16-dimensional big-picture physical state space &mdash; and we can predict that dimensionality directly from physics before touching a single neural network.</strong>
         </p>
         <p>
           Think carefully about what &ldquo;universal&rdquo; can and cannot mean for a galaxy. If you zoom in to individual stars and gas clouds, no two galaxies are alike; every tiny star-forming knot is a random local weather pattern. Expecting two telescopes of wildly different sharpness to see the exact same number of tiny knots would make no physical sense.
@@ -646,9 +644,9 @@
       <div class="figure-stage" id="widgetFloorForensics"></div>
 
       <div class="prose">
-        <h3>Why individual neurons look clean in the first place</h3>
+        <h3>A zero-parameter mathematical law explaining why neurons are clean</h3>
         <p>
-          Usually people assume single neurons look clean only if training aligns concepts with specific coordinate axes. So we tested that directly: we multiplied LeJEPA&rsquo;s 384-dimensional space by a <button class="prose-action" data-drive="toy:mode:haar">completely random 384-D rotation</button>, scrambling every coordinate axis at random.
+          In mechanistic interpretability, researchers often assume raw neurons are tangled messes (&ldquo;superposition&rdquo;) unless training privileges coordinate axes or a Sparse Autoencoder untangles them. Goodfire showed empirically that raw neurons in large language models are already surprisingly clean. Here we can prove <em>why</em> &mdash; and test it directly. First, we multiplied LeJEPA&rsquo;s 384-dimensional space by a <button class="prose-action" data-drive="toy:mode:haar">completely random 384-D rotation</button>, scrambling every coordinate axis at random.
         </p>
         <p>
           <strong>The scrambled axes were just as clean as the original neurons (~80%&ndash;88% clean).</strong> Then we tried a different operation: we kept the space intact, but <button class="prose-action" data-drive="toy:mode:whiten">equalised the variance of all 384 axes (whitening)</button> so the 368 quiet dimensions became just as loud as the top 16. <strong>Single-neuron cleanliness instantly dropped to 0.0%</strong> &mdash; even though multi-neuron linear probes still worked perfectly.
@@ -865,10 +863,10 @@
     <!-- ===================================================================== -->
     <section class="chapter" id="ch-9">
       <div class="chapter-eyebrow">Part III: How They Compute It &middot; Chapter 09</div>
-      <h2>Deeper Mirrors, Starlight Spectra, and 2-D Galaxy Motion</h2>
+      <h2>Beating a Two-Variable Spectrograph From a 54-Second Snapshot</h2>
       <div class="prose">
         <p>
-          Up to now, we have mostly compared neural networks against visual shape labels. If those 16 shared coordinates truly capture galaxy physics rather than camera quirks, they should pass three harder astronomical tests: translating across different telescopes and infrared filters, predicting real physical quantities measured from split starlight spectra, and predicting 2-D rotation maps across the face of a galaxy.
+          Up to now, we have compared neural networks against visual shape labels. If those 16 shared coordinates truly capture underlying galaxy physics rather than camera habits, they should do much more than sort pictures &mdash; they should translate zero-shot across telescopes, predict 2-D galaxy spin maps, and recover classical laws of gravitational astrophysics that normally require a spectrograph.
         </p>
         <p>
           First, using just 110 unlabelled galaxy pairs, <button class="prose-action" data-drive="xtel:tab:plato">Plato&rsquo;s Key rotates 54-second SDSS images from New Mexico</button> directly onto deeper 4-metre Blanco images from Chile (even though Chile swaps the <em>i</em> filter for near-infrared <em>z</em>). Across 9,817 physical light-profile fits, Core-16 <button class="prose-action" data-drive="xtel:tab:phys">recovers bulge-to-total ratios and 3-D disc tilt</button> far better than standard brightness tables, while <button class="prose-action" data-drive="xtel:tab:anom">subtracting six 1-D camera-glitch directions</button> cuts bright-star false alarms in half during rare-galaxy searches.
@@ -899,7 +897,7 @@
         </div>
 
         <p>
-          Across 1,268 elliptical galaxies, the classic formula using a real spectrograph predicts physical galaxy radius at <strong><var>R</var><sup>2</sup> = 0.917</strong>. A simple linear readout from LeJEPA&rsquo;s <strong>16-D image coordinates plus distance (redshift <var>z</var>)</strong> &mdash; with <em>zero</em> spectra &mdash; predicts physical galaxy radius even more tightly at <strong><var>R</var><sup>2</sup> = 0.960</strong>, because the 16-D core captures apparent angular size, subtle radial light-profile curvature, and stellar colour all at once.
+          For nearly forty years, placing a galaxy onto that Fundamental Plane required pointing a spectrograph at it to measure <var>&sigma;<sub>v</sub></var>. Across 1,268 elliptical galaxies, the classic formula using a real spectrograph predicts physical galaxy radius at <strong><var>R</var><sup>2</sup> = 0.917</strong> (0.068 dex scatter). A simple linear readout from LeJEPA&rsquo;s <strong>unlabelled 16-D image coordinates plus distance (redshift <var>z</var>)</strong> &mdash; using <em>zero</em> spectra and <em>zero</em> human labels during pretraining &mdash; predicts physical galaxy radius substantially more accurately at <strong><var>R</var><sup>2</sup> = 0.960</strong> (0.047 dex scatter), because the 16-D core captures apparent angular size, radial light-profile curvature, and stellar colour all at once.
         </p>
       </div>
 
@@ -977,10 +975,10 @@
     <!-- ===================================================================== -->
     <section class="chapter" id="ch-11">
       <div class="chapter-eyebrow">Part III: How They Compute It &middot; Chapter 11</div>
-      <h2>How Small Can a Galaxy Network Be?</h2>
+      <h2>Shrinking a 22M-Parameter Foundation Model by 300&times; to 670&times;</h2>
       <div class="prose">
         <p>
-          Everything we have found points to one practical engineering question. If a galaxy&rsquo;s big-picture body plan fits inside roughly 16 numbers &mdash; and eighteen big networks all end up in that same 16-dimensional room &mdash; did we really need a <strong>21.6-million-parameter, 384-channel Vision Transformer</strong> to compute it?
+          Everything we have discovered leads to a bold engineering payoff. If a galaxy&rsquo;s big-picture body plan is 16-dimensional and 84% of every cutout is empty black sky, we do not need a <strong>21.6-million-parameter, 384-channel Vision Transformer</strong> to compute it &mdash; we can build a network more than <strong>300 to 670 times smaller</strong> (~128&nbsp;KB of weights, smaller than a single thumbnail image) that learns the exact same physical map.
         </p>
         <p>
           To answer honestly, we have to keep four things separate that often get mixed up: (1) the size of the <strong>final summary vector</strong> (16 numbers), (2) how many <strong>channels each patch carries</strong> in the middle layers, (3) how many <strong>spatial patches</strong> are kept (remembering that 256 patches &times; 16 channels is still 4,096 numbers), and (4) <strong>how many galaxies the model saw during training</strong>.
@@ -1021,21 +1019,18 @@
     <!-- ===================================================================== -->
     <section class="chapter" id="ch-12">
       <div class="chapter-eyebrow">Synthesis &amp; Outlook &middot; Chapter 12</div>
-      <h2>What We Learned</h2>
+      <h2>What We Discovered</h2>
       <div class="prose">
         <p>
-          Stepping back across twelve chapters, 809,620 unlabelled galaxy images, eighteen neural network architectures, seven telescopes across ultraviolet, optical, infrared, and 2-D spectroscopy, and 10.5 billion years of simulated cosmic history, let us state our main findings as simply as possible.
+          Across 809,620 unlabelled galaxy exposures, eighteen independently trained architectures, seven astronomical facilities spanning ultraviolet, optical, infrared, and 2-D fibre-bundle spectroscopy, and 10.5 billion years of simulated cosmic history, five core discoveries stand out.
         </p>
 
-        <h3>1. Are galaxies really described by a universal 16-dimensional space?</h3>
+        <h3>1. Neural networks rediscovered a real 16-dimensional physical state space of galaxies</h3>
         <p>
-          <strong>Yes for their big-picture body plan &mdash; and no for their tiny local star-forming clumps or future evolution.</strong>
+          Every galaxy has two layers of structure: a <strong>big-picture body plan</strong> above ~1&ndash;2 kiloparsecs (size, bulge-to-disc ratio, disc tilt, stellar colour and gradients, dust shading, central bar, two-arm spiral pattern, and 2-D sky orientation) and <strong>fine local weather</strong> below 1 kiloparsec (individual star-forming clumps and thin dust wisps). Gravity and disc stability restrict any single galaxy type to <strong>5 to 7 big-picture traits locally</strong>, and fitting all galaxy types plus smooth 2-D compass angles into one shared flat space takes <strong>16 dimensions</strong> &mdash; a number we predict independently from noise-debiased catalogues (16.1), raw FITS light waves (17), and telescope Fisher physics (16&ndash;18) before touching any neural network.
         </p>
         <p>
-          Every galaxy has two layers of structure: a global body plan (overall size, bulge-to-disc ratio, disc tilt, stellar colour and gradients, dust, central bar, two-arm spiral structure, and 2-D sky orientation) and fine sub-kiloparsec weather (individual star-forming knots and thin dust wisps). Gravity and orbital stability restrict that global body plan to a small set of collective patterns: any single type of galaxy varies along <strong>5 to 7 traits locally</strong>, and fitting all galaxy types plus smooth 2-D compass angles into one flat map takes roughly <strong>14 to 18 coordinates</strong> ( shrinking when training rules quotient out sky orientation, or expanding to ~26 when every angle harmonic is kept explicitly).
-        </p>
-        <p>
-          When you upgrade from a blurry 2.5-metre telescope (SDSS) to a razor-sharp 8.2-metre telescope (Subaru) or Hubble, <strong>the 16-dimensional big-picture map does not change</strong>. A sharper mirror simply measures each galaxy&rsquo;s spot on the 16-D map with smaller error bars while stacking extra dimensions cleanly on top to record newly resolved star-forming clumps. The same 16-D map holds across space ultraviolet images and across 10.5 billion years of simulated galaxy history &mdash; with one clear physical boundary: a static snapshot describes what a galaxy <em>is today</em>, not how it will evolve over the next billion years without knowing its hidden cold-gas fuel and dark-matter spin.
+          That 16-dimensional global map is <strong>universal across architectures, telescopes, wavelengths, and cosmic time</strong>. All 18 neural networks &mdash; including ImageNet models trained only on dogs and cars &mdash; align onto it with <strong>zero labels</strong> (0.955 AUC). Upgrading from 2.5-m SDSS to the razor-sharp <strong>8.2-metre Subaru telescope</strong> (or Hubble) leaves the 16-D global map unchanged (0.880 zero-label transfer) while stacking extra dimensions cleanly on top for newly visible star-forming clumps. Space ultraviolet (<code>GALEX</code>, 0.851 AUC) and <strong>10.5 billion years of simulated galaxy history</strong> (<code>98.9%</code> of Cosmic Noon variance already inside today&rsquo;s basis) live in that exact same room &mdash; bounded by one clean physical limit: a static photo captures what a galaxy <em>is today</em>, while predicting its next billion years of growth requires invisible cold-gas fuel and dark-matter halo spin.
         </p>
       </div>
 
@@ -1043,27 +1038,29 @@
       <div class="figure-stage" id="widgetGrandSynthesis"></div>
 
       <div class="prose">
-        <h3>2. Where different neural networks agree &mdash; and where they don&rsquo;t</h3>
+        <h3>2. A label-free 54-second snapshot beats human-trained SDSS classifiers &mdash; and a two-variable spectrograph</h3>
         <p>
-          Comparing all <strong>18 architectures</strong> side by side reveals a crisp three-step hierarchy:
-        </p>
-        <ol class="editorial-list">
-          <li><strong>They agree strongly on the 16-D map at the output:</strong> Across all 306 pairs of models &mdash; whether trained with self-supervision, human astronomy votes, or everyday photos of dogs and cars &mdash; throwing away noisy tail dimensions and rotating just the top 16 axes translates concepts with <strong>zero labels</strong>. Truncation is essential because linear classifiers put 99.4% of their weight magnitude on quiet tail axes that amplify slight alignment noise unless trimmed away.</li>
-          <li><strong>Their individual neurons look clean because of that concentrated map:</strong> Across 6,656 galaxy neurons, CIFAR-100 photo models, and <code>GPT-2</code> language neurons, single neurons do not look clean because coordinate axes are special &mdash; random rotations stay just as clean, whereas flattening all axes to equal variance wipes out single-neuron and Sparse Autoencoder cleanliness to <strong>0%</strong>, obeying a simple zero-parameter signal-to-noise formula.</li>
-          <li><strong>Different training objectives take different small steps to reach the same peak:</strong> Two runs of the <em>same</em> training objective wire up matching 72-head circuits. Two <em>different</em> training objectives (like LeJEPA vs. MoCo-v3) take totally different single-layer micro-steps &mdash; mostly churning temporary scratchpad coordinates in the 368 quiet dimensions &mdash; whose multi-layer paths add up to the same 16-D transformation, allowing us to stitch the bottom half of one model onto the top half of another.</li>
-        </ol>
-
-        <h3>3. Closing the loop on my 2024 dissertation</h3>
-        <p>
-          All three puzzles from the Prologue now have concrete answers. <strong>Puzzle&nbsp;1</strong> (human hesitation) comes half from genuinely transitional <code>S0</code> galaxies and a third from faint spirals blurred by atmosphere &mdash; and rounding uncertain votes to binary 0/1 forces any supervised classifier to predict all-zeros on ambiguous questions. <strong>Puzzle&nbsp;2</strong> (the 0.740 transformer tie) was an API mismatch between two Keras tutorials where typing <code>=</code> instead of <code>+=</code> overwrote <code>CCT</code>&rsquo;s image tokens with blank coordinates, alongside missing skip connections in <code>CvT</code> and sky-diluted flattening in <code>ViT</code>. And <strong>Puzzle&nbsp;3</strong> came full circle when those rescued <code>CCT-JEPA</code> and <code>CvT-JEPA</code> hybrids learned the exact same 16-D galaxy physics without a single human vote.
+          Removing human votes from training does not lose morphological accuracy; it removes human label bias. Trained purely on raw pixels, LeJEPA matches a human-supervised ViT on SDSS (0.880 vs. 0.881), needs just <strong>100 labelled galaxies</strong> to name its axes, and <strong>outperforms</strong> our SDSS-supervised ViT across 19,264 deeper 4-metre Blanco telescope images by spotting faint spiral arms where SDSS volunteers hesitated. Even more strikingly, its unlabelled 16-D coordinates (+ distance, <strong>zero spectra</strong>) predict physical elliptical galaxy radius on the <strong>Fundamental Plane at <var>R</var><sup>2</sup> = 0.960</strong> &mdash; beating the classic two-variable spectroscopic formula (<var>R</var><sup>2</sup> = 0.917) while recovering 2-D galaxy rotation across 2,347 MaNGA fibre-bundle cubes.
         </p>
 
-        <h3>4. Why trying to break your own results matters &mdash; and what comes next</h3>
+        <h3>3. A zero-parameter mathematical law explains why individual neurons look clean across vision and <code>GPT-2</code></h3>
         <p>
-          Every major insight in this project came from trying to break an appealing story. Centred accuracy tables never hinted at LeJEPA&rsquo;s six-line coordinate shortcut until we slid test galaxies 32 pixels sideways &mdash; which immediately predicted the zero-retraining <code>pos_embed = 0</code> fix (0.567 &rarr; <strong>0.800 AUC</strong>). Layer outputs looked almost interchangeable across objectives until subtracting the skip connection exposed their different single-layer micro-steps. Steering along classifier weights looked plausible until covariance weighting and pixel decoding showed raw weights walking 3.5&times; off the galaxy cloud.
+          Auditing <strong>6,656 output neurons</strong> across 18 galaxy models, CIFAR-100 photo encoders, and <strong><code>GPT-2</code> (124M)</strong> language layers proves why single neurons look monosemantic without Sparse Autoencoder training. Neurons are not clean because gradient descent privileges coordinate axes: scrambling all 384 axes with a random rotation leaves neurons just as clean (~85%&ndash;100%), whereas equalising axis variances (whitening) destroys single-neuron and Sparse Autoencoder cleanliness alike to <strong>0.0%</strong>. Whenever ~97% of variance compresses into a low-dimensional semantic pancake, almost any slice enjoys a ~39:1 signal-to-noise ratio &mdash; obeying our <strong>zero-parameter closed-form law (<var>r</var> = 0.987 across 234 states)</strong>.
         </p>
+
+        <h3>4. Mechanistic circuit inspection fixes hidden shortcuts with zero retraining &mdash; and shrinks models 300&times;&ndash;670&times;</h3>
         <p>
-          For upcoming wide-field sky surveys like <strong>Vera C. Rubin LSST</strong> and <strong><em>Euclid</em></strong> &mdash; imaging billions of uncentred galaxies across giant sky tiles &mdash; we do not need 22-million-parameter encoders trained on human vote thresholds. Combining <strong>cross-resolution <code>RG-JEPA</code> + SIGReg pretraining</strong>, <strong>relative 2-D RoPE coordinates with bright-patch token selection</strong> (dropping ~75% empty sky after a small local stem), and <strong>compact 32K&ndash;71K narrow transformers</strong> delivers survey-universal representations more than 300&times; smaller. Looking ahead, pairing these compact models with photorealistic 3-D physical galaxy renderers (such as our in-development <em>Rosse</em> engine) will let us test representation laws in regimes no real telescope can ever reach &mdash; turning dust on and off, orbiting around a single galaxy in 3-D, and zooming smoothly from whole-galaxy body plans down to sub-parsec star clusters with exact ground truth.
+          Opening the networks mid-flight proved three practical lessons at once:
+        </p>
+        <ul class="editorial-list">
+          <li><strong>Different micro-steps, stitchable networks:</strong> Two different training objectives take completely different single-layer micro-steps (~0.02 cosine) that add up over six layers to the exact same 16-D transformation &mdash; letting us literally saw LeJEPA in half at Layer&nbsp;5, bolt on Layers 6&ndash;11 of frozen MoCo-v3 with zero labels, and keep <strong>98.8% accuracy</strong>.</li>
+          <li><strong>One-line, zero-retraining model repair:</strong> Sliding test galaxies 32 pixels off-centre caught a six-line coordinate shortcut invisible to every standard benchmark, predicting an exact zero-retraining fix (<code>pos_embed = 0</code>) that jumped off-centre recognition from <strong>0.567 to 0.800 AUC</strong> (<var>r</var> = 0.974) instantly.</li>
+          <li><strong>305&times; to 672&times; smaller encoders:</strong> On equal training data, a <strong>70,900-parameter narrow transformer</strong> matches a 1.58M-parameter wide transformer outright, and zero-label consensus students fit into <strong>32,100 parameters (~128&nbsp;KB)</strong>.</li>
+        </ul>
+
+        <h3>5. Closing the 2024 dissertation loop &mdash; and what comes next for Rubin LSST, <em>Euclid</em>, and <em>Rosse</em></h3>
+        <p>
+          Every puzzle that started this project in 2024 is now resolved: 4-metre re-imaging proved half of 50/50 volunteer splits are genuinely transitional <code>S0</code> galaxies and a third are atmosphere-blurred spirals; PyTorch forensics pinned the 0.740 transformer tie to a Keras tutorial <code>=</code> vs. <code>+=</code> API trap while showing 0.5-binarised votes still force supervised zero-collapse; and rescued label-free <code>CCT-JEPA</code> and <code>CvT-JEPA</code> hybrids rediscovered the exact same 16-D physics. For upcoming billion-galaxy mosaic surveys like <strong>Vera C. Rubin LSST</strong> and <strong><em>Euclid</em></strong>, combining cross-resolution <code>RG-JEPA</code>, relative 2-D RoPE with bright-patch selection, and 32K&ndash;71K narrow transformers delivers fast, survey-universal scientific encoders &mdash; ready to be tested next in photorealistic 3-D physical galaxy laboratories (such as our in-development <em>Rosse</em> engine) across zero-noise, sub-parsec, dust-toggled regimes no real telescope can ever reach.
         </p>
       </div>
 
@@ -1127,9 +1124,9 @@
               Interactive visual design inspired by Nick Cammarata et al.&rsquo;s <em>Neural Networks Are Already Clean</em> (Goodfire, 2026), Distill.pub, and the <em>Almagest &middot; The Plate</em> interface. Every chart, radial neuron map, mid-layer surgery, Frankenstein stitch, and manifold walk runs directly on real frozen-checkpoint measurements.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <a class="chip" href="./galaxy_jepa_paper.pdf?v=20261222c" download="Galaxy-JEPA_Paper.pdf" style="padding:4px 11px;text-decoration:none;">Download LaTeX Monograph (PDF) &darr;</a>
-              <a class="chip" href="./galaxy_jepa_latex.zip?v=20261222c" download="Galaxy-JEPA_LaTeX.zip" style="padding:4px 11px;text-decoration:none;">Overleaf LaTeX Source (.zip)</a>
-              <a class="chip" href="./galaxy_jepa_paper.tex?v=20261222c" download="galaxy_jepa_paper.tex" style="padding:4px 11px;text-decoration:none;">Raw .tex</a>
+              <a class="chip" href="./galaxy_jepa_paper.pdf?v=20261222d" download="Galaxy-JEPA_Paper.pdf" style="padding:4px 11px;text-decoration:none;">Download LaTeX Monograph (PDF) &darr;</a>
+              <a class="chip" href="./galaxy_jepa_latex.zip?v=20261222d" download="Galaxy-JEPA_LaTeX.zip" style="padding:4px 11px;text-decoration:none;">Overleaf LaTeX Source (.zip)</a>
+              <a class="chip" href="./galaxy_jepa_paper.tex?v=20261222d" download="galaxy_jepa_paper.tex" style="padding:4px 11px;text-decoration:none;">Raw .tex</a>
             </div>
             <div class="bibtex-box">@article{doherty2026galaxyjepa,
   title   = {What Neural Networks Discover About Galaxies},

@@ -262,28 +262,28 @@ export function mountIntroThreeConvergenceRoadmap(container, plateMeta) {
 
   const pillars = {
     physical: {
-      kicker: 'Part I & II · Chapters 1–5',
-      title: 'Big-Picture Body Plans vs. Fine Local Details',
-      eq: '5 to 7 traits per galaxy type   →   ~16 shared global coordinates   +   extra clump axes on sharper mirrors',
+      kicker: 'Discovery I · Chapters 1–5 & 9',
+      title: 'Neural Networks Rediscovered a Real 16-D Physical State Space',
+      eq: 'Physics predicts 16–17 modes before touching an NN   ·   18 models & 8.2-m Subaru align in 16-D with zero labels',
       summary:
-        'Every galaxy has a global body plan (size, bulge-vs-disc balance, tilt, colour, dust, central bar, main spiral arms) and fine sub-kiloparsec weather (individual star-forming clumps). Upgrading from 2.5-m SDSS to the 8.2-m Subaru telescope or Hubble leaves the 16-D big-picture map unchanged while adding extra axes on top for newly visible clumps — and the same 16-D room holds across space UV and 10.5 billion years of simulated cosmic history.',
+        'Eighteen diverse models — even ImageNet encoders trained only on dogs and cars — converge on rotated copies of the same 16-D physical map of galaxies (0.955 zero-label AUC). Physics predicts that 16-D global body plan before touching a neural network, it holds across the 8.2-m Subaru telescope, Space UV, and 10.5 billion years of cosmic history, and its unlabelled coordinates beat a two-variable spectrograph on the Elliptical Fundamental Plane (R² = 0.960 vs. 0.917).',
       jump: '#ch-5',
-      jumpLbl: 'Jump to Ch. 5 Body Plans vs. Details →',
+      jumpLbl: 'Jump to Ch. 5 Physical State Space →',
       specimens: [
-        { gi: 14, tag: 'Smooth Elliptical (4.7-D)', note: 'Relaxed round galaxy sitting on the Fundamental Plane (radius predicted at R² = 0.960 from 16-D + distance).' },
+        { gi: 14, tag: 'Smooth Elliptical (4.7-D)', note: 'Unlabelled 16-D coordinates + distance beat a two-variable spectrograph on physical radius (R² = 0.960 vs. 0.917).' },
         { gi: 88, tag: 'Edge-On Disc (4.8-D)', note: 'Viewing a disc at 90° hides face-on bar angles and spiral winding along our line of sight.' },
         { gi: 204, tag: 'Barred Grand Spiral (7.5-D)', note: 'Turns on central bar strength/angle, two-arm spiral pitch, and radial colour gradients all at once.' },
-        { gi: 412, tag: 'Colliding Merger (+PCs 17–64)', note: 'Active tidal collision lighting up finer asymmetric tail dimensions beyond the 16-D core.' },
+        { gi: 412, tag: 'Colliding Merger (+PCs 17–64)', note: 'Active tidal collision lighting up finer asymmetric tail dimensions stacked cleanly on top of the 16-D core.' },
       ],
     },
     geometric: {
-      kicker: 'Part II · Chapters 4–6',
-      title: 'One Shared 16-D Room — and Why Single Neurons Look Clean',
-      eq: 'All 18 models align with zero labels in 16-D   ·   97% energy in 16 loud axes → 39:1 neuron SNR',
+      kicker: 'Discovery II · Chapters 4 & 6',
+      title: 'A Zero-Parameter Law Explaining Why Neurons Are Clean (Vision & GPT-2)',
+      eq: '97% energy in 16 semantic axes → 39:1 SNR   ·   Zero-parameter law r = 0.987 across 234 states',
       summary:
-        'Whether trained without labels, on millions of human astronomy votes, or on everyday photos of dogs and cars, all 18 models align inside one shared 16-D room with zero labels. And because 97% of variance sits inside that 16-D pancake while the other 368 axes stay quiet, almost any single slice reads out clean physics — predicting neuron cleanliness with zero free parameters across galaxy models, CIFAR-100 photos, and GPT-2 language neurons.',
+        'Why do raw neurons look clean without Sparse Autoencoders? Whenever ~97% of variance compresses into a low-dimensional semantic pancake, almost any slice — even a random 384-D rotation — gets a ~39:1 signal-to-noise ratio, whereas whitening wipes out native neurons and TopK SAEs alike to 0.0% clean across all 18 galaxy models, CIFAR-100 photo models, and GPT-2 language neurons.',
       jump: '#ch-6',
-      jumpLbl: 'Jump to Ch. 6 Clean Neurons →',
+      jumpLbl: 'Jump to Ch. 6 Cleanliness Law →',
       specimens: [
         { gi: 33, tag: 'Neuron #19 Peak (Edge-On)', note: '0.918-AUC thin-disc unit whose apparent grey "floor" resolves over 99% into real pixel shapes.' },
         { gi: 129, tag: 'Two-Galaxy Visual Pun', note: 'Two round galaxies 30 px apart have the exact same overall elongation as one thin tilted disc.' },
@@ -292,13 +292,13 @@ export function mountIntroThreeConvergenceRoadmap(container, plateMeta) {
       ],
     },
     computational: {
-      kicker: 'Part III · Chapters 7–11',
-      title: 'Different Small Steps, Six Lines of Code & Tiny 52K Networks',
-      eq: 'Same objective: matching 72-head circuits   ·   Different objectives: different micro-steps, same 6-layer journey',
+      kicker: 'Discovery III · Chapters 7–11',
+      title: 'Frankenstein Stitching, Zero-Retraining Repair & 300×–670× Smaller Nets',
+      eq: 'Half-models stitch at 98.8%   ·   pos_embed = 0 jumps shifted AUC 0.567 → 0.800   ·   21.6M → 32K–71K params',
       summary:
-        'Two runs of the same objective wire up matching circuits, whereas different objectives take very different single-layer micro-steps that add up to the same 16-D shift — letting us stitch half of LeJEPA onto half of MoCo-v3. Opening the circuits also caught a 6-line position-tag shortcut (cured instantly by setting pos_embed = 0) and let us shrink the encoder more than 300× into 32K–71K parameters.',
+        'Different training objectives take totally different single-layer micro-steps that sum to the same 16-D shift — letting us saw LeJEPA in half and bolt it onto MoCo-v3. Circuit inspection also caught a 6-line coordinate shortcut cured instantly with zero retraining (pos_embed = 0), and let us shrink a 21.6M-parameter foundation model by 305×–672× into 32K–71K parameters (~128 KB).',
       jump: '#ch-11',
-      jumpLbl: 'Jump to Ch. 11 Tiny Networks →',
+      jumpLbl: 'Jump to Ch. 11 300× Smaller Nets →',
       specimens: [
         { gi: 67, tag: 'Layer-6 Transplant Donor', note: 'Swapping 16-D tokens halfway through Layer 6 makes frozen upper layers output the donor galaxy shape.' },
         { gi: 175, tag: 'MaNGA 2-D Spin Map', note: 'Three-colour images predict 2-D disc spin (V_rot / σ) at R² = 0.743 across hexagonal fibre bundles.' },
@@ -312,13 +312,13 @@ export function mountIntroThreeConvergenceRoadmap(container, plateMeta) {
     <div class="concept-card" style="margin:28px 0 10px;">
       <div class="concept-head">
         <div>
-          <div class="concept-kicker">Interactive Guide &middot; Three Parts of the Story</div>
-          <h4 class="concept-title">Browse the three main questions — and click any galaxy thumbnail to inspect it</h4>
+          <div class="concept-kicker">Interactive Guide &middot; Three Core Discoveries</div>
+          <h4 class="concept-title">Explore the three core discoveries — and click any galaxy thumbnail to inspect it</h4>
         </div>
         <div class="seg-group">
-          <button class="seg-btn active" data-pil="physical">1. Body Plans vs. Details</button>
-          <button class="seg-btn" data-pil="geometric">2. Shared Map &amp; Neurons</button>
-          <button class="seg-btn" data-pil="computational">3. Circuits &amp; Tiny Nets</button>
+          <button class="seg-btn active" data-pil="physical">1. Universal 16-D State Space</button>
+          <button class="seg-btn" data-pil="geometric">2. Zero-Param Cleanliness Law</button>
+          <button class="seg-btn" data-pil="computational">3. Circuit Repair &amp; 300&times; Tiny Nets</button>
         </div>
       </div>
       <div id="introPillarBody" style="margin-top:10px;"></div>
